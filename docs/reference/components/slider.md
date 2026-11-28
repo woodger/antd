@@ -139,6 +139,17 @@ can reopen it. Disabled hides the tooltip. Text supplements
 the input's `aria-describedby` and preserves FormItem help or
 error. Tooltip display does not call numeric callbacks.
 
+`tooltip.alignPoint` uses the pointer-entry position for single
+and pinned range tooltips. The point stays fixed as the pointer
+moves inside the control or the value changes. Another entry
+updates the point for that thumb. Focus before the first entry
+uses the thumb. The active range tooltip and the shared
+`Tooltip.UniqueProvider` panel track the current thumb. Toggling
+`alignPoint` updates the open tooltip in place. The inherited
+Tooltip trigger controls pointer capture, and its semantic
+callbacks receive the requested `alignPoint` value.
+[Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-slider-point-reference.json)
+
 `tooltip.destroyOnHidden` works in all three Slider tooltip
 modes. Precedence and lazy SSR follow standalone Tooltip.
 Content is retained by default. Inside Tooltip.UniqueProvider,

@@ -55,6 +55,7 @@
     anchor,
     describe,
     trigger,
+    alignPoint,
     anchorPoint,
     onViewportChange,
     placement = 'top',
@@ -104,7 +105,7 @@
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));
   let alignCallback = $derived(onPopupAlign ?? semanticProps?.onPopupAlign);
-  const pointAlignment = $derived(Boolean(semanticProps?.alignPoint && !grouped));
+  const pointAlignment = $derived(Boolean((alignPoint ?? semanticProps?.alignPoint) && !grouped));
   let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
   let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(alignCallback));
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
@@ -134,6 +135,7 @@
         prefixCls,
         openClassName,
         destroyOnHidden,
+        alignPoint,
         align,
         builtinPlacements,
         onPopupAlign,

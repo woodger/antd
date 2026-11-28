@@ -25,7 +25,7 @@
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import TooltipPopup from '../tooltip/TooltipPopup.svelte';
+  import SliderTooltip from './SliderTooltip.svelte';
 
   interface Interaction {
     kind: 'pointer' | 'key' | 'native';
@@ -679,27 +679,10 @@
       {/each}
     </div>
   {/if}
-  <TooltipPopup title={resolvedDisabled ? '' : tooltipTitle} open={tooltipOpen} anchor={handle} describe={control} trigger={control} placement={tooltipPlacement} arrow={tooltip === false ? false : tooltip?.arrow}
-    ownerClassName={`${prefix}-tooltip`}
-    color={tooltip === false ? undefined : tooltip?.color}
-    prefixCls={tooltip === false ? undefined : tooltip?.prefixCls}
-    openClassName={tooltip === false ? undefined : tooltip?.openClassName}
-    fresh={tooltip === false ? undefined : tooltip?.fresh}
-    id={tooltip === false ? undefined : tooltip?.id}
-    disabled={tooltip === false ? undefined : tooltip?.disabled}
-    unique={tooltip === false ? undefined : tooltip?.unique}
-    forceRender={tooltip === false ? undefined : tooltip?.forceRender}
-    zIndex={tooltip === false ? undefined : tooltip?.zIndex}
-    align={tooltip === false ? undefined : tooltip?.align}
-    builtinPlacements={tooltip === false ? undefined : tooltip?.builtinPlacements}
-    onPopupAlign={tooltip === false ? undefined : tooltip?.onPopupAlign}
-    destroyOnHidden={tooltip === false ? undefined : tooltip?.destroyOnHidden}
-    autoAdjustOverflow={tooltip === false ? undefined : tooltip?.autoAdjustOverflow}
-    getPopupContainer={(tooltip === false ? undefined : tooltip?.getPopupContainer)
-      || config.getPopupContainer}
+  <SliderTooltip title={resolvedDisabled ? '' : tooltipTitle} open={tooltipOpen}
+    options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
+    ownerClassName={`${prefix}-tooltip`} trackHoverPoint
     onDismiss={() => {
       tooltipState = { ...tooltipState, dismissed: true };
-    }} onHoverChange={(next) => {
-        popupHovered = next;
-      }} />
+    }} onHoverChange={next => { popupHovered = next; }} />
 </div>

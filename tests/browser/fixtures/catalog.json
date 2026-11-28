@@ -1713,6 +1713,11 @@
     "root": "slider-prefix-fixture"
   },
   {
+    "id": "slider-point",
+    "module": "./SliderPointFixtures.svelte",
+    "root": "slider-point-fixture"
+  },
+  {
     "id": "divider-theme",
     "module": "./DividerThemeFixtures.svelte",
     "root": "divider-theme-fixture"

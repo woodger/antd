@@ -1,0 +1,1787 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "dayjs": "1.11.23",
+    "chromium": "158.0.8127.36",
+    "source": "package/dist/antd.js"
+  },
+  "observations": [
+    {
+      "id": "single-hover",
+      "mode": "single",
+      "steps": [
+        "initial",
+        "enter-0",
+        "within-0",
+        "away"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "single-drag",
+      "mode": "single",
+      "steps": [
+        "center-0",
+        "down",
+        "drag-0",
+        "up"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            65
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 65,
+              "position": [
+                -145,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              65
+            ]
+          ]
+        },
+        {
+          "values": [
+            65
+          ],
+          "focusIndex": 0,
+          "tooltips": [],
+          "events": [
+            [
+              "change",
+              65
+            ],
+            [
+              "complete",
+              65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-touch",
+      "mode": "single",
+      "locked": true,
+      "touch": true,
+      "steps": [
+        "initial",
+        "tap-0"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "complete",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-shared",
+      "mode": "single",
+      "shared": true,
+      "steps": [
+        "enter-0",
+        "within-0",
+        "away"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "single-focus",
+      "mode": "single",
+      "steps": [
+        "focus-0",
+        "key-0",
+        "blur-0"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-configured-focus",
+      "mode": "single",
+      "trigger": "focus",
+      "steps": [
+        "enter-0",
+        "focus-0",
+        "key-0",
+        "away",
+        "blur-0"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                14,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                14,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-reactive",
+      "mode": "single",
+      "locked": true,
+      "point": false,
+      "steps": [
+        "initial",
+        "enter-0",
+        "enable",
+        "resize",
+        "key-0",
+        "disable",
+        "resize",
+        "enable",
+        "resize"
+      ],
+      "frames": [
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "semanticPoint": false,
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "semanticPoint": false,
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "semanticPoint": true,
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "semanticPoint": true,
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -16,
+                3
+              ],
+              "semanticPoint": true,
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -16,
+                3
+              ],
+              "semanticPoint": false,
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -1,
+                -4
+              ],
+              "semanticPoint": false,
+              "pointOffset": [
+                14,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -1,
+                -4
+              ],
+              "semanticPoint": true,
+              "pointOffset": [
+                14,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "values": [
+            30
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 30,
+              "position": [
+                -16,
+                3
+              ],
+              "semanticPoint": true,
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-active",
+      "mode": "range",
+      "steps": [
+        "enter-0",
+        "within-0",
+        "enter-1",
+        "focus-1",
+        "key-1"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 1,
+          "tooltips": [
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            80
+          ],
+          "focusIndex": 1,
+          "tooltips": [
+            {
+              "value": 80,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                14,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                25,
+                80
+              ]
+            ],
+            [
+              "complete",
+              [
+                25,
+                80
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-drag",
+      "mode": "range",
+      "steps": [
+        "center-0",
+        "down",
+        "drag-0",
+        "up"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -1,
+                -9
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -1,
+                -9
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            65,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 65,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                143,
+                -9
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                65,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "values": [
+            65,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [],
+          "events": [
+            [
+              "change",
+              [
+                65,
+                75
+              ]
+            ],
+            [
+              "complete",
+              [
+                65,
+                75
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-pinned",
+      "mode": "range",
+      "locked": true,
+      "steps": [
+        "initial",
+        "enter-0",
+        "within-0",
+        "enter-1",
+        "away",
+        "focus-1",
+        "key-1"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            80
+          ],
+          "focusIndex": 1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 80,
+              "position": [
+                -16,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                25,
+                80
+              ]
+            ],
+            [
+              "complete",
+              [
+                25,
+                80
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-pinned-touch",
+      "mode": "range",
+      "locked": true,
+      "touch": true,
+      "steps": [
+        "initial",
+        "tap-0",
+        "tap-1"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "complete",
+              [
+                25,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "complete",
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "complete",
+              [
+                25,
+                75
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-pinned-drag",
+      "mode": "range",
+      "locked": true,
+      "steps": [
+        "enter-1",
+        "center-0",
+        "down",
+        "drag-0",
+        "up"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            65,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 65,
+              "position": [
+                -145,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                65,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "values": [
+            65,
+            75
+          ],
+          "focusIndex": 0,
+          "tooltips": [
+            {
+              "value": 65,
+              "position": [
+                -145,
+                1
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                65,
+                75
+              ]
+            ],
+            [
+              "complete",
+              [
+                65,
+                75
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-pinned-switch",
+      "mode": "range",
+      "locked": true,
+      "steps": [
+        "enter-0",
+        "away",
+        "unlock",
+        "enter-1",
+        "away",
+        "lock",
+        "enter-0"
+      ],
+      "frames": [
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": null,
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        },
+        {
+          "values": [
+            25,
+            75
+          ],
+          "focusIndex": -1,
+          "tooltips": [
+            {
+              "value": 25,
+              "position": [
+                2,
+                3
+              ],
+              "pointOffset": [
+                -1,
+                -4
+              ],
+              "placement": "top"
+            },
+            {
+              "value": 75,
+              "position": [
+                -1,
+                -4
+              ],
+              "pointOffset": [
+                -4,
+                -11
+              ],
+              "placement": "top"
+            }
+          ],
+          "events": []
+        }
+      ]
+    }
+  ]
+}

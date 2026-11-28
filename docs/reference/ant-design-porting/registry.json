@@ -12585,6 +12585,25 @@
           "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, text formatter, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Полные SliderTooltipProps, исходный mouseup focus-open lifecycle и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer alignment for Slider tooltips",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "docs/reference/components/slider.md",
+            "tests/browser/fixtures/SliderPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-slider-point-reference.json",
+            "tests/browser/slider/slider-point.spec.ts",
+            "tests/package/slider/slider-point.ssr.test.ts"
+          ],
+          "note": "Thirteen scenarios reproduce 61 frames from Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Single and pinned range tooltips keep the entry position as a thumb moves. Pinned thumbs have independent positions that clear when their tooltips unmount. Active range and UniqueProvider panels follow the thumb. The configured Tooltip trigger determines whether pointer entry sets a point. Touch, keyboard input, dragging, pinned mode switches and DOM retention are checked. Provider semantic callbacks receive the requested alignPoint value before realignment. The React capture keeps old geometry when alignPoint changes until the viewport resizes. Svelte applies it to the open node immediately and preserves focus and its accessible description. Existing native gesture behavior keeps a focused tooltip on mouseup and leaves focus and callbacks untouched for an unchanged scalar tap."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Исходные Slider component tokens в обоих режимах и ориентациях",
           "state": "supported",

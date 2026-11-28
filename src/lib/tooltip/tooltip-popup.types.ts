@@ -24,6 +24,7 @@ export interface TooltipPopupProps {
   anchor?: Element;
   describe?: Element | ((id: string) => () => void);
   trigger?: Element;
+  alignPoint?: TooltipProps['alignPoint'];
   anchorPoint?: PopupPoint;
   onViewportChange?: () => void;
   placement?: TooltipPlacement;

@@ -182,6 +182,8 @@ export interface SliderTooltipConfig {
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
+  /** Uses the pointer entry for single and pinned range tooltips. Active range follows the thumb. */
+  alignPoint?: TooltipProps['alignPoint'];
   align?: TooltipAlignConfig;
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   onPopupAlign?: TooltipProps['onPopupAlign'];
