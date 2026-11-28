@@ -31,7 +31,8 @@ center, space-around, space-between, or space-evenly. Both support responsive
 maps. Breakpoints are xs<576, sm≥576, md≥768, lg≥992, xl≥1200, xxl≥1600, and
 xxxl≥1920. The Col xs class is the base CSS without a media query. Row selects
 an xs map entry only when xs actually matches. The largest active breakpoint
-with an entry wins.
+with an entry wins. `Breakpoint` and `GridBreakpoint` expose the same seven
+names from `@woodger/antd`.
 
 SSR leaves responsive Row align and justify unresolved. Gutter for an unknown
 width selects the largest supplied breakpoint, as in upstream useGutter.

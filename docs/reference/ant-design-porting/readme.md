@@ -102,6 +102,13 @@ from package.json. ReferenceVersion stays null until an exact version has
 been selected for review. Empty dependencies means no relationships have
 been recorded.
 
+Runtime export mappings use `exports`. Named TypeScript re-exports under
+review use `typeExports` and appear with a type label in the coverage report.
+Either kind can establish public family coverage. The component count still
+comes from the runtime Svelte component exports. The registry checks each
+registered type re-export and its source file. Package type checks cover
+the generated declarations.
+
 Features describe functional groups beyond individual TypeScript props.
 
 | State | Meaning |

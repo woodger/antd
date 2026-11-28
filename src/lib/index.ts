@@ -1,3 +1,4 @@
+export type { GetProp, GetProps, GetRef } from './component.types';
 export { default as ImagePreviewGroup } from './image/ImagePreviewGroup.svelte';
 export { default as App } from './app/app.component';
 export { useApp } from './app/app-context';
@@ -485,6 +486,7 @@ export type {
   ColSize,
   RowAlign,
   RowJustify,
+  GridBreakpoint as Breakpoint,
   GridBreakpoint,
   GridScreenMap,
   GridResponsive,

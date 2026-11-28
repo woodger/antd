@@ -3,6 +3,25 @@
 Choose a component for your task. Each reference covers configuration, examples,
 and limitations. Import components and their types from `@woodger/antd`.
 
+## Derive component types
+
+`GetProps<T>` reads props from a Svelte component or the value type from
+Svelte's `createContext` accessors. It also accepts an existing props object.
+`GetProp<T, Key>` removes `null` and `undefined` from the selected property.
+Use `GetProp<T, Key, 'Return'>` for the return types of its callable members.
+
+`GetRef<T>` reads the type of `bind:ref` when the component declares it.
+Otherwise it reads public `bind:this` exports or the `bind:nativeElement`
+type. A binding can be `undefined` before mount or after unmount.
+
+```ts
+import { Input, Select } from '@woodger/antd';
+import type { GetProp, GetRef } from '@woodger/antd';
+
+type SelectedValues = GetProp<typeof Select<number, 'multiple'>, 'value'>;
+type InputHandle = GetRef<typeof Input>;
+```
+
 ## Component references
 
 ### Application configuration
