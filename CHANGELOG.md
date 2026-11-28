@@ -70,7 +70,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Changed
 
-- The npm manifest includes author metadata.
+- The npm manifest includes author metadata and the component showcase URL.
 
 ### Fixed
 
