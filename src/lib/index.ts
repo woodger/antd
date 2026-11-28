@@ -1231,7 +1231,7 @@ export type {
   CascaderSemanticValue,
   CascaderConfig
 } from './cascader/cascader.types';
-export { default as Transfer } from './transfer/Transfer.svelte';
+export { default as Transfer } from './transfer/transfer.component';
 export type {
   TransferProps,
   TransferItem,
@@ -1242,6 +1242,8 @@ export type {
   TransferConfig,
   TransferLocale,
   TransferSearchOption,
+  TransferSearchProps,
+  TransferOperationProps,
   TransferPagination,
   TransferAction,
   TransferActionInfo,
@@ -1249,6 +1251,7 @@ export type {
   TransferRenderResult,
   TransferRenderedItem,
   TransferListProps,
+  TransferListComponentProps,
   TransferListBodyProps,
   TransferSlots,
   TransferSectionSlots,

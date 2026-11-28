@@ -186,3 +186,49 @@ through the public Input. [Browser theme tests](../../../tests/browser/transfer/
 
 Unit tests compare declarations with the UMD. SSR creates no browser
 resources. [Unit tests](../../../src/lib/theme/theme-transfer-tokens-reference.test.ts) · [SSR tests](../../../tests/package/transfer/transfer-theme.ssr.test.ts)
+
+## Standalone components
+
+Import `Transfer` to use its lists, search fields, and move controls in a
+custom layout. The three members share their implementation with the two-list
+component.
+
+- `Transfer.List` takes `TransferListComponentProps<RecordType>`. Pass records
+  with keys in `dataSource`, maintain `checkedKeys` through `onItemSelect` and
+  `onItemSelectAll`, and use `handleFilter` and `handleClear` to observe its
+  local search. `renderList` and `footer` are Svelte snippets. The footer still
+  receives `TransferListProps<RecordType>` with a resolved boolean `disabled`.
+  `styles.section` takes precedence over `style`. The list uses the supplied
+  `prefixCls` and semantic slots. Full Transfer layout styles are scoped to
+  the Transfer root, so a custom layout supplies its own container styles.
+- `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
+  the outer Input. `onChange` receives an `InputChangeEvent` on edits.
+  Clearing calls `handleClear` and restores editor focus. Supply `value` to
+  control the query, or omit it to let the search field manage the draft.
+  `aria-label` can name the editor independently of its placeholder.
+- `Transfer.Operation` takes `TransferOperationProps`. The first and second
+  entries in `actions` move right and left. `rightActive` and `leftActive`
+  enable those moves. `moveToRight` and `moveToLeft` receive the original
+  mouse event. The other entries render as additional content. With `oneWay`,
+  only the first entry moves items. Use `direction="rtl"` to flip the icons
+  and `class` and `style` to place the action container.
+
+```svelte
+<script lang="ts">
+  import { Transfer } from '@woodger/antd';
+
+  let query = $state('');
+</script>
+
+<Transfer.Search
+  aria-label="Filter records"
+  value={query}
+  onChange={event => { query = event.target.value; }}
+  handleClear={() => { query = ''; }}
+/>
+```
+
+The standalone contracts are compared with the published Ant Design 6.6.8
+bundle. [Reference](../../../tests/reference/ant-design-transfer-compound-reference.json) ·
+[Browser checks](../../../tests/browser/transfer/transfer-compound.spec.ts) ·
+[Package SSR checks](../../../tests/package/transfer/transfer-compound.ssr.test.ts)

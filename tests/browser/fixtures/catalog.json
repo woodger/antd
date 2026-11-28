@@ -1201,6 +1201,11 @@
     "root": "transfer-fixture"
   },
   {
+    "id": "transfer-compound",
+    "module": "./TransferCompoundFixtures.svelte",
+    "root": "transfer-compound-fixture"
+  },
+  {
     "id": "transfer-prefix",
     "module": "./TransferPrefixFixtures.svelte",
     "root": "transfer-prefix-fixture"

@@ -1,12 +1,15 @@
 import { expectTypeOf } from 'vitest';
 import type {
   Cascader, CascaderPanelProps, DirectoryTreeProps, Form, FormComponentProps, GetProps,
-  TimePicker, TimeRangePicker, Tree, Upload, UploadDraggerProps, useFormItemStatus
+  TimePicker, TimeRangePicker, Transfer, TransferKey, TransferListComponentProps, TransferListProps,
+  TransferOperationProps, TransferProps, TransferSearchProps, Tree, Upload, UploadDraggerProps,
+  useFormItemStatus
 } from '@woodger/antd';
 
 type Site = { value: number; label: string };
 type DirectoryNode = { key: string; title: string; path: string };
 type FormFields = { name: string };
+type TransferRecord = { key: bigint; name: string; };
 type UploadResponse = { url: string };
 
 expectTypeOf<Cascader<Site, true>>().toEqualTypeOf<InstanceType<typeof Cascader<Site, true>>>();
@@ -22,3 +25,11 @@ expectTypeOf<Upload<UploadResponse>>().toEqualTypeOf<InstanceType<typeof Upload<
 expectTypeOf<GetProps<typeof Upload.Dragger<UploadResponse>>>()
   .toEqualTypeOf<UploadDraggerProps<UploadResponse>>();
 expectTypeOf<typeof TimePicker.RangePicker>().toEqualTypeOf<typeof TimeRangePicker>();
+expectTypeOf<Transfer<Site>>().toEqualTypeOf<InstanceType<typeof Transfer<Site>>>();
+expectTypeOf<GetProps<typeof Transfer<Site>>>().toEqualTypeOf<TransferProps<Site>>();
+expectTypeOf<GetProps<typeof Transfer.List<TransferRecord>>>()
+  .toEqualTypeOf<TransferListComponentProps<TransferRecord>>();
+expectTypeOf<TransferListComponentProps['dataSource'][number]['key']>().toEqualTypeOf<TransferKey>();
+expectTypeOf<GetProps<typeof Transfer.Search>>().toEqualTypeOf<TransferSearchProps>();
+expectTypeOf<GetProps<typeof Transfer.Operation>>().toEqualTypeOf<TransferOperationProps>();
+expectTypeOf<TransferListProps<Site>['disabled']>().toEqualTypeOf<boolean>();

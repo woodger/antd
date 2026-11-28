@@ -37,6 +37,7 @@ and `LayoutSider` refer to the same Svelte component.
 | Space | `Compact`, `Addon` |
 | Statistic | `Timer` |
 | TimePicker | `RangePicker` |
+| Transfer | `List`, `Search`, `Operation` |
 | Tree | `DirectoryTree`, `useTree` |
 | Typography | `Text`, `Link`, `Title`, `Paragraph` |
 | Upload | `Dragger`, `LIST_IGNORE` |

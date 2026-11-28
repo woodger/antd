@@ -20,7 +20,7 @@
   } from './transfer.engine';
   import { transferRuRU } from './transfer.locale';
   import TransferSection from './TransferSection.svelte';
-  import TransferAction from './TransferAction.svelte';
+  import TransferOperation from './TransferOperation.svelte';
   import Empty from '../empty/Empty.svelte';
   import DefaultRenderEmpty from '../empty/DefaultRenderEmpty.svelte';
   import type {
@@ -261,22 +261,21 @@
     status && `${prefix}-status-${status}`, config.transfer?.class, props.class,
     props.rootClassName, classes.root]} style={rootStyle}>
   <TransferSection section={source} children={props.children} footer={props.footer}
-    style={source.styles.section}
-    onSearch={value => search('left', value)} />
-  <div class={[`${prefix}-actions`, classes.actions]} style={actionsStyle}>
-    <TransferAction action={actions[0]} direction="right" disabled={disabled || !rightActive}
-      onMove={() => move('right')} />
-    {#if !props.oneWay}
-      <TransferAction action={actions[1]} direction="left" disabled={disabled || !leftActive}
-        onMove={() => move('left')} />
-    {/if}
-    {#each actions.slice(props.oneWay ? 1 : 2) as action}
-      <TransferAction {action} direction="right" disabled={disabled} onMove={() => {}} extra />
-    {/each}
-  </div>
+    style={source.styles.section} />
+  <TransferOperation
+    class={join([`${prefix}-actions`, classes.actions], ' ')}
+    style={actionsStyle}
+    {actions}
+    {disabled}
+    {leftActive}
+    {rightActive}
+    direction={config.direction}
+    oneWay={props.oneWay}
+    moveToRight={() => move('right')}
+    moveToLeft={() => move('left')}
+  />
   <TransferSection section={target} children={props.children} footer={props.footer}
-    style={target.styles.section}
-    onSearch={value => search('right', value)} />
+    style={target.styles.section} />
 </div>
 
 {#snippet defaultEmpty()}

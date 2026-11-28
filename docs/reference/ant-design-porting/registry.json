@@ -14170,6 +14170,24 @@
           "note": "54 исходных CSS rules без keyframes/at-rules, theme token aliases и MIT rc-pagination. Common/nested context/local semantic slots, root и текущие semantic style priorities, ConfigProvider.transfer, locale и status. Native checkbox/labels, Tab/Space, dropdown keyboard/focus. RTL меняет физические callbacks/footer/empty sides и arrows; source/target semantics остаются логическими. SSR без DOM/timers/change callbacks. Native reset сохраняет model/query; checked DOM следует исходному React/native reset поведению. Input value attribute синхронизирован локально без изменения публичного Input."
         },
         {
+          "id": "compound-members",
+          "title": "Transfer.List, Transfer.Search, Transfer.Operation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/transfer.component.ts",
+            "src/lib/transfer/TransferList.svelte",
+            "src/lib/transfer/TransferSearch.svelte",
+            "src/lib/transfer/TransferOperation.svelte",
+            "tests/reference/ant-design-transfer-compound-reference.json",
+            "tests/package/compound-component-types.types.ts",
+            "tests/package/transfer/transfer-compound.ssr.test.ts",
+            "tests/browser/transfer/transfer-compound.spec.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. Styles use CSS strings and custom content uses snippets. The existing TransferListProps footer contract is preserved."
+        },
+        {
           "id": "advanced-api",
           "title": "React-specific API",
           "state": "missing",

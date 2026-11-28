@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import type { DropdownItem } from '../dropdown/dropdown.types';
+  import type { InputChangeEvent } from '../input/input.types';
   import type {
     TransferListProps, TransferListBodyProps, TransferSearchOption, TransferContent
   } from './transfer.types';
@@ -9,24 +10,22 @@
   import { getPaginationState } from '../pagination/pagination.engine';
   import TransferCheckbox from './TransferCheckbox.svelte';
   import TransferPagination from './TransferPagination.svelte';
+  import TransferSearch from './TransferSearch.svelte';
   import Dropdown from '../dropdown/Dropdown.svelte';
-  import Input from '../input/Input.svelte';
   import Icon from '../icon/Icon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import type { RenderEmptyContent } from '../types';
 
-  let { section, children, footer, style, onSearch }: {
+  let { section, children, footer, style }: {
     section: TransferListProps<RecordType>;
     children?: Snippet<[TransferListBodyProps<RecordType>]>;
     footer?: Snippet<[TransferListProps<RecordType>, { direction: 'left' | 'right'; }]>;
     style?: string;
-    onSearch: (value: string) => void;
   } = $props();
   let search = $state(untrack(() => typeof section.showSearch === 'object'
     ? section.showSearch.defaultValue || '' : ''));
   let page = $state(1);
   let localSize = $state(10);
-  let searchElement = $state<HTMLInputElement>();
   let searchOption: TransferSearchOption = $derived(
     typeof section.showSearch === 'object' ? section.showSearch : {}
   );
@@ -90,11 +89,6 @@
     else if (section.pagination && page !== current) page = current;
   });
 
-  $effect(() => {
-    // React syncs the value attribute of a controlled input. Native reset retains the query.
-    if (searchElement) searchElement.defaultValue = search;
-  });
-
   function command(key: string) {
     if (section.disabled) {
       return;
@@ -125,9 +119,14 @@
     }
   }
 
-  function changeSearch(value: string) {
-    search = value;
-    onSearch(value);
+  function handleFilter(event: InputChangeEvent) {
+    search = event.target.value;
+    section.handleFilter(event);
+  }
+
+  function handleClear() {
+    search = '';
+    section.handleClear();
   }
 </script>
 
@@ -204,12 +203,15 @@
     style={section.styles.body}>
     {#if section.showSearch}
       <div class={`${section.prefixCls}-list-body-search-wrapper`}>
-        <Input class={`${section.prefixCls}-list-search`} value={search}
-          bind:inputElement={searchElement}
-          disabled={section.disabled} allowClear prefix={searchIcon}
+        <TransferSearch
+          prefixCls={`${section.prefixCls}-list-search`}
+          value={search}
+          disabled={section.disabled}
           placeholder={searchOption.placeholder || section.searchPlaceholder}
           aria-label={searchOption.placeholder || section.searchPlaceholder}
-          onChange={event => changeSearch(event.type === 'click' ? '' : event.target.value)} />
+          onChange={handleFilter}
+          {handleClear}
+        />
       </div>
     {/if}
     {#if children}
@@ -270,8 +272,6 @@
       style={section.styles.footer}>{@render footer(section, { direction: section.direction })}</div>
   {/if}
 </div>
-
-{#snippet searchIcon()}<Icon name="search" />{/snippet}
 
 {#snippet itemContent(row: (typeof rows)[number])}
   <span class={[`${section.prefixCls}-list-content-item-text`, section.classNames.itemContent]}
