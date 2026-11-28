@@ -1718,6 +1718,11 @@
     "root": "slider-point-fixture"
   },
   {
+    "id": "slider-tooltip",
+    "module": "./SliderTooltipFixtures.svelte",
+    "root": "slider-tooltip-fixture"
+  },
+  {
     "id": "divider-theme",
     "module": "./DividerThemeFixtures.svelte",
     "root": "divider-theme-fixture"

@@ -162,6 +162,18 @@ export interface TooltipProps {
 /** Parameters Tooltip Slider pens; formatter=null disables the contents of the hint. */
 export interface SliderTooltipConfig {
   open?: boolean;
+  /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
+  onOpenChange?: TooltipProps['onOpenChange'];
+  /** Runs for each separate tooltip after its actual enter or leave finishes. */
+  afterOpenChange?: TooltipProps['afterOpenChange'];
+  motion?: TooltipProps['motion'];
+  trigger?: TooltipProps['trigger'];
+  showAction?: TooltipProps['showAction'];
+  hideAction?: TooltipProps['hideAction'];
+  mouseEnterDelay?: TooltipProps['mouseEnterDelay'];
+  mouseLeaveDelay?: TooltipProps['mouseLeaveDelay'];
+  focusDelay?: TooltipProps['focusDelay'];
+  blurDelay?: TooltipProps['blurDelay'];
   /** Disables the participation of handle prompts in Tooltip.UniqueProvider. */
   unique?: TooltipProps['unique'];
   /** Forwarded to each Slider tooltip. The hidden ID follows fresh. */

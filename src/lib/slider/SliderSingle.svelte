@@ -86,6 +86,8 @@
     onpointerdown,
     onpointerenter,
     onpointerleave,
+    onmouseenter,
+    onmouseleave,
     onlostpointercapture,
     onfocus,
     onblur,
@@ -170,16 +172,18 @@
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));
   let configuredTooltipOpen = $derived(tooltip === false ? false : tooltip?.open);
+  const hasTooltipRequests = $derived(tooltip !== false && Boolean(tooltip?.onOpenChange));
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipTitle = $derived(
-    tooltip === false || configuredTooltipOpen === false
+  let tooltipText = $derived(
+    tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
       ? ''
       : tooltip?.formatter === null
         ? ''
         : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
   );
+  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false ? '' : tooltipText);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed
@@ -366,18 +370,31 @@
   function handlePointerenter(
     event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
-    if (event.pointerType !== 'touch') {
-      tooltipHovered = true;
-      tooltipState = { ...tooltipState, dismissed: false };
-    }
+    if (!hasTooltipRequests && event.pointerType !== 'touch') beginTooltipHover();
     onpointerenter?.(event);
   }
 
   function handlePointerleave(
     event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
-    tooltipHovered = false;
+    if (!hasTooltipRequests) tooltipHovered = false;
     onpointerleave?.(event);
+  }
+
+  function beginTooltipHover() {
+    tooltipHovered = true;
+    tooltipState = { ...tooltipState, dismissed: false };
+  }
+
+  function handleMouseEnter(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    // Tooltip runs the pointer and compatibility mouse requests before Slider accepts hover.
+    if (hasTooltipRequests) beginTooltipHover();
+    onmouseenter?.(event);
+  }
+
+  function handleMouseLeave(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    if (hasTooltipRequests) tooltipHovered = false;
+    onmouseleave?.(event);
   }
 
   function handleKeydown(
@@ -659,6 +676,8 @@
     onpointerdown={handlePointerdown}
     onpointerenter={handlePointerenter}
     onpointerleave={handlePointerleave}
+    onmouseenter={handleMouseEnter}
+    onmouseleave={handleMouseLeave}
     onlostpointercapture={handleLostCapture}
     onkeydown={handleKeydown}
     onkeyup={handleKeyup}
@@ -679,9 +698,10 @@
       {/each}
     </div>
   {/if}
-  <SliderTooltip title={resolvedDisabled ? '' : tooltipTitle} open={tooltipOpen}
+  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipText}
+    open={tooltipOpen}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
-    ownerClassName={`${prefix}-tooltip`} trackHoverPoint
+    ownerClassName={`${prefix}-tooltip`} listenToInput
     onDismiss={() => {
       tooltipState = { ...tooltipState, dismissed: true };
     }} onHoverChange={next => { popupHovered = next; }} />

@@ -12,6 +12,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Tooltip, Popover, Popconfirm, and Typography ellipsis support pointer
   positioning with `alignPoint`.
 - Slider supports `tooltip.alignPoint` in single and range modes.
+- Slider tooltips support visibility requests, action delays, and motion callbacks.
 - Image supports controlled progress placeholders, default and custom rendering,
   and progress semantic styles.
 - `ConfigProvider.image` supplies Image defaults. Image and ImagePreviewGroup

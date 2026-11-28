@@ -1,0 +1,1469 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "chromium": "158.0.8127.36",
+    "react": "18.3.1",
+    "dayjs": "1.11.23",
+    "source": "package/dist/antd.js"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "single-default",
+        "steps": [
+          "initial",
+          "open",
+          "close"
+        ],
+        "trigger": [],
+        "motion": true
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "default",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "default",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-custom",
+        "steps": [
+          "initial",
+          "open",
+          "close",
+          "open"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-empty",
+        "steps": [
+          "initial",
+          "open",
+          "close"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": ""
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-token-off",
+        "steps": [
+          "initial",
+          "open",
+          "close"
+        ],
+        "trigger": [],
+        "motion": false,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "active-range-custom",
+        "range": true,
+        "steps": [
+          "initial",
+          "focus-first",
+          "blur-first",
+          "focus-last",
+          "blur-last"
+        ],
+        "trigger": "focus",
+        "motion": true,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "75"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-range-custom",
+        "range": true,
+        "pinned": true,
+        "steps": [
+          "initial",
+          "disable",
+          "enable",
+          "unmount"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [
+            "25",
+            "75"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25",
+            "75"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "shared-custom",
+        "shared": true,
+        "steps": [
+          "initial",
+          "open",
+          "close"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "shared-optout",
+        "shared": true,
+        "separate": true,
+        "steps": [
+          "initial",
+          "open",
+          "close"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "interrupt-close",
+        "steps": [
+          "initial",
+          "open"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe",
+        "interrupt": "close"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ],
+            [
+              "custom",
+              "leave"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "interrupt-unmount",
+        "steps": [
+          "initial",
+          "open"
+        ],
+        "trigger": [],
+        "motion": true,
+        "name": "slider-probe",
+        "interrupt": "unmount"
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "custom",
+              "enter"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-hover",
+        "steps": [
+          "initial",
+          "hover",
+          "away"
+        ],
+        "delay": 0
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              true
+            ],
+            [
+              "request",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              false
+            ],
+            [
+              "request",
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-hover-accepted",
+        "steps": [
+          "initial",
+          "hover",
+          "away"
+        ],
+        "delay": 0,
+        "reply": true
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-default-hover-delay",
+        "steps": [
+          "initial",
+          "hover",
+          "away"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-hover",
+        "pinned": true,
+        "steps": [
+          "initial",
+          "hover",
+          "away-short",
+          "wait"
+        ],
+        "delay": 0.24
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-provider-delay",
+        "pinned": true,
+        "steps": [
+          "initial",
+          "hover",
+          "away-short",
+          "wait"
+        ],
+        "providerDelay": 0.24
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-delay-unmount",
+        "pinned": true,
+        "steps": [
+          "initial",
+          "hover",
+          "away-short",
+          "unmount",
+          "wait"
+        ],
+        "delay": 0.24
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-local-zero",
+        "pinned": true,
+        "steps": [
+          "initial",
+          "hover",
+          "away-short",
+          "wait"
+        ],
+        "providerDelay": 0.24,
+        "delay": 0
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ],
+            [
+              "request",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-click-denied",
+        "closed": true,
+        "trigger": "click",
+        "steps": [
+          "initial",
+          "dispatch-click",
+          "open",
+          "dispatch-click",
+          "outside"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              true
+            ]
+          ],
+          "prevented": false
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ],
+          "prevented": false
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-click-accepted",
+        "closed": true,
+        "reply": true,
+        "trigger": "click",
+        "steps": [
+          "initial",
+          "dispatch-click",
+          "dispatch-click"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ],
+          "prevented": false
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ],
+          "prevented": false
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-context-menu",
+        "closed": true,
+        "reply": true,
+        "trigger": "contextMenu",
+        "alignPoint": true,
+        "hideAction": [],
+        "steps": [
+          "initial",
+          "dispatch-menu",
+          "dispatch-menu-alt",
+          "outside",
+          "close"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ],
+          "menuOffset": [
+            -1,
+            -4
+          ],
+          "prevented": true
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [],
+          "menuOffset": [
+            -1,
+            -4
+          ],
+          "prevented": true
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [],
+          "menuOffset": [
+            -1,
+            -4
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-context-viewport",
+        "closed": true,
+        "reply": true,
+        "trigger": "contextMenu",
+        "alignPoint": true,
+        "steps": [
+          "initial",
+          "dispatch-menu",
+          "resize"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ],
+          "menuOffset": [
+            -1,
+            -4
+          ],
+          "prevented": true
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-touch-request",
+        "pinned": true,
+        "delay": 0,
+        "touch": true,
+        "steps": [
+          "initial",
+          "tap",
+          "away"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-focus-delay",
+        "closed": true,
+        "trigger": "focus",
+        "focusDelay": 0.24,
+        "steps": [
+          "initial",
+          "focus-short",
+          "blur-first",
+          "focus-short",
+          "wait"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-blur-delay",
+        "pinned": true,
+        "trigger": "focus",
+        "blurDelay": 0.24,
+        "steps": [
+          "initial",
+          "focus-first",
+          "blur-short",
+          "wait"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-independent",
+        "closed": true,
+        "trigger": [],
+        "showAction": [
+          "click"
+        ],
+        "hideAction": [
+          "focus"
+        ],
+        "steps": [
+          "initial",
+          "dispatch-click",
+          "open",
+          "dispatch-click",
+          "focus-first",
+          "blur-first"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "request",
+              true
+            ]
+          ],
+          "prevented": false
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [],
+          "prevented": false
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-no-title",
+        "closed": true,
+        "trigger": "click",
+        "noTitle": true,
+        "steps": [
+          "initial",
+          "dispatch-click",
+          "open",
+          "dispatch-click"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [],
+          "prevented": false
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [],
+          "prevented": false
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "active-hidden-trigger",
+        "range": true,
+        "closed": true,
+        "trigger": "click",
+        "steps": [
+          "initial",
+          "dispatch-click",
+          "hover",
+          "away"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": [],
+          "prevented": false
+        },
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "pinned-escape",
+        "pinned": true,
+        "trigger": [],
+        "steps": [
+          "initial",
+          "focus-first",
+          "escape"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "active-popup-exit",
+        "range": true,
+        "trigger": "hover",
+        "delay": 0,
+        "steps": [
+          "initial",
+          "focus-first",
+          "hover-popup",
+          "away",
+          "blur-first"
+        ]
+      },
+      "frames": [
+        {
+          "panels": [],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": []
+        },
+        {
+          "panels": [
+            "25"
+          ],
+          "events": [
+            [
+              "request",
+              false
+            ]
+          ]
+        },
+        {
+          "panels": [],
+          "events": [
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -641,7 +641,7 @@
         onchange={handleChange} />
     </div>
     {#if props.tooltip !== false && props.tooltip?.open}
-      <SliderTooltip title={formatTooltip(point)} options={props.tooltip} trackHoverPoint
+      <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
         ownerClassName={`${prefixCls}-tooltip`}
         open={!disabledState[0] && props.tooltip.formatter !== null && !draggingDelete}
         anchor={handles[index]} trigger={inputs[index]}

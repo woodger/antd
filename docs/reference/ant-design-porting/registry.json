@@ -12604,6 +12604,26 @@
           "note": "Thirteen scenarios reproduce 61 frames from Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Single and pinned range tooltips keep the entry position as a thumb moves. Pinned thumbs have independent positions that clear when their tooltips unmount. Active range and UniqueProvider panels follow the thumb. The configured Tooltip trigger determines whether pointer entry sets a point. Touch, keyboard input, dragging, pinned mode switches and DOM retention are checked. Provider semantic callbacks receive the requested alignPoint value before realignment. The React capture keeps old geometry when alignPoint changes until the viewport resizes. Svelte applies it to the open node immediately and preserves focus and its accessible description. Existing native gesture behavior keeps a focused tooltip on mouseup and leaves focus and callbacks untouched for an unchanged scalar tap."
         },
         {
+          "id": "source-tooltip-actions-motion",
+          "title": "Slider tooltip action requests and motion lifecycle",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "docs/reference/components/slider.md",
+            "tests/browser/fixtures/SliderTooltipFixtures.svelte",
+            "tests/browser/fixtures/ant-design-slider-tooltip-reference.json",
+            "tests/browser/slider/slider-tooltip.spec.ts",
+            "tests/package/slider/slider-tooltip.ssr.test.ts"
+          ],
+          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Исходные Slider component tokens в обоих режимах и ориентациях",
           "state": "supported",
