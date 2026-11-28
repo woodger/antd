@@ -2,7 +2,7 @@ import type { Component, ComponentProps, createContext } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
   Breakpoint, Button, GetProp, GetProps, GetRef, Grid, GridBreakpoint, GridScreenMap, Input,
-  Select, Slider, SliderProps, Tooltip, TooltipRef
+  InputOTP, InputPassword, InputSearch, Select, Slider, SliderProps, TextArea, Tooltip, TooltipRef
 } from '@woodger/antd';
 
 type Callback = (count: number) => 'done';
@@ -39,6 +39,11 @@ type ButtonElement = HTMLButtonElement | HTMLAnchorElement;
 
 expectTypeOf<GetRef<typeof Tooltip>>().toEqualTypeOf<TooltipRef>();
 expectTypeOf<GetRef<typeof Input>>().toEqualTypeOf<InputExports>();
+expectTypeOf<Input>().toEqualTypeOf<ReturnType<typeof Input>>();
+expectTypeOf<typeof Input.OTP>().toEqualTypeOf<typeof InputOTP>();
+expectTypeOf<typeof Input.Password>().toEqualTypeOf<typeof InputPassword>();
+expectTypeOf<typeof Input.Search>().toEqualTypeOf<typeof InputSearch>();
+expectTypeOf<typeof Input.TextArea>().toEqualTypeOf<typeof TextArea>();
 expectTypeOf<GetRef<typeof Button<'/settings'>>>().toEqualTypeOf<ButtonElement>();
 expectTypeOf<GetRef<typeof Tooltip | typeof Button<'/settings'>>>()
   .toEqualTypeOf<TooltipRef | ButtonElement>();

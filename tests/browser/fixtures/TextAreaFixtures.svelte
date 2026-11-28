@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { TextArea, Form, FormItem, createForm } from '@woodger/antd';
+  import { Input, TextArea, Form, FormItem, createForm } from '@woodger/antd';
 
   let value = $state<string | undefined>('Initial\ntext');
   let readonly = $state(false);
@@ -25,7 +25,7 @@
     }}
   >
     <label for="fixture-textarea">Description</label>
-    <TextArea
+    <Input.TextArea
       id="fixture-textarea"
       name="description"
       rows={4}

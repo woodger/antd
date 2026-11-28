@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     ConfigProvider,
+    Input,
     InputPassword,
     Form,
     FormItem,
@@ -143,7 +144,7 @@
       event.preventDefault();
       events.push('submit');
     }} style="max-width:420px">
-      {#if mounted}<InputPassword
+      {#if mounted}<Input.Password
         aria-label="Password"
         name="password"
         class="password-field"

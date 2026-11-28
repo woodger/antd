@@ -1,6 +1,9 @@
 # Input
 
 Input is a text field with a value binding, prefix, suffix, and clear control.
+`Input.Search`, `Input.TextArea`, `Input.Password`, and `Input.OTP` expose
+the same components as the named imports `InputSearch`, `TextArea`,
+`InputPassword`, and `InputOTP`.
 
 ```svelte
 <script lang="ts">

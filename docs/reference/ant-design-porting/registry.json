@@ -9634,6 +9634,23 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Input.Search, Input.TextArea, Input.Password и Input.OTP",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/input.component.ts",
+            "docs/reference/components/input.md",
+            "tests/package/input/input-compound.test.ts",
+            "tests/package/public-component-types.types.ts",
+            "tests/browser/input/input-search.spec.ts",
+            "tests/browser/input/textarea.spec.ts",
+            "tests/browser/input/input-password.spec.ts",
+            "tests/browser/input/input-otp.spec.ts"
+          ],
+          "note": "Опубликованный Input в 6.6.8 объединяет четыре актуальных варианта. Свойства Svelte ссылаются на те же компоненты, что отдельные импорты, и сохраняют их props, bindings и методы. Input.Group исключён по deprecation в components/input/index.tsx."
+        },
+        {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
           "state": "unreviewed",

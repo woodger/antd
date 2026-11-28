@@ -426,7 +426,7 @@ export type {
   ButtonSlots,
   ButtonSemanticProps
 } from './button/button.types';
-export { default as Input } from './input/Input.svelte';
+export { default as Input } from './input/input.component';
 export { default as InputPassword } from './input/InputPassword.svelte';
 export { default as InputSearch } from './input/InputSearch.svelte';
 export { default as InputOTP } from './input/InputOTP.svelte';
