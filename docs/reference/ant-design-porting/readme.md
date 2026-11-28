@@ -139,6 +139,27 @@ the pinned revision. Report deterministically overwrites only status.md.
 Show prints one entry. Run test commands separately to verify execution
 and results.
 
+### Named component refs
+
+The port exports the names below from the Ant Design 6.6.8 package entry point.
+Each type describes the value of the existing Svelte binding after mount.
+
+| Binding | Types |
+| --- | --- |
+| `bind:this` | `AffixRef`, `CascaderRef`, `InputRef`, `MentionsRef`, `MenuRef`, `RefSelectProps` |
+| `bind:nativeElement` | `AvatarGroupRef`, `BreadcrumbRef`, `CardGridRef`, `CardMetaRef`, `DescriptionsRef`, `DividerRef`, `FloatButtonGroupRef`, `FloatButtonRef`, `MasonryRef`, `QRCodeRef`, `RibbonRef`, `SplitterRef`, `StatisticRef`, `TabsRef`, `TransferRef`, `WatermarkRef` |
+
+`RefSelectProps` is an alias of `SelectRef`. Use `bind:inputElement` and
+`bind:nativeElement` for the editor and root in Input and Select. `MenuRef`
+exposes `focus` and `findItem` directly. Bind `nativeElement` to read the root
+list. Mentions exposes the root through `bind:nativeElement` and excludes the
+deprecated `textarea` field from `@rc-component/mentions` 1.12.0. The deprecated
+List family and `ListItemMetaRef` are outside the port.
+
+The [type assertions](../../../tests/package/public-ref-types.types.ts) and
+[template bindings](../../../tests/package/PublicComponentRefs.svelte) compile
+against the generated package declarations.
+
 ## Storing test reference data
 
 Large Select and AutoComplete JSON measurements in `tests/browser/fixtures`

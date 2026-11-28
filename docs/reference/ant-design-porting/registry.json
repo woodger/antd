@@ -266,6 +266,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "FloatButtonGroupRef",
+          "local": [
+            "FloatButtonGroupRef"
+          ]
+        },
+        {
+          "upstream": "FloatButtonRef",
+          "local": [
+            "FloatButtonRef"
+          ]
+        }
+      ],
       "dependencies": [
         "button",
         "badge",
@@ -996,6 +1010,14 @@
           "upstream": "Divider",
           "local": [
             "Divider"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "DividerRef",
+          "local": [
+            "DividerRef"
           ]
         }
       ],
@@ -1894,6 +1916,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "MasonryRef",
+          "local": [
+            "MasonryRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "grid"
@@ -2349,6 +2379,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "SplitterRef",
+          "local": [
+            "SplitterRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -2784,6 +2822,14 @@
           "upstream": "Breadcrumb",
           "local": [
             "Breadcrumb"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "BreadcrumbRef",
+          "local": [
+            "BreadcrumbRef"
           ]
         }
       ],
@@ -3328,6 +3374,14 @@
           "upstream": "Menu",
           "local": [
             "Menu"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "MenuRef",
+          "local": [
+            "MenuRef"
           ]
         }
       ],
@@ -4301,6 +4355,14 @@
           "upstream": "Tabs",
           "local": [
             "Tabs"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "TabsRef",
+          "local": [
+            "TabsRef"
           ]
         }
       ],
@@ -5596,6 +5658,14 @@
           "upstream": "Cascader.SHOW_CHILD",
           "local": [
             "CASCADER_SHOW_CHILD"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "CascaderRef",
+          "local": [
+            "CascaderRef"
           ]
         }
       ],
@@ -9364,6 +9434,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "InputRef",
+          "local": [
+            "InputRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "space"
@@ -10151,6 +10229,14 @@
           "upstream": "Mentions.getMentions",
           "local": [
             "getMentions"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "MentionsRef",
+          "local": [
+            "MentionsRef"
           ]
         }
       ],
@@ -10994,6 +11080,14 @@
           "upstream": "Select",
           "local": [
             "Select"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "RefSelectProps",
+          "local": [
+            "RefSelectProps"
           ]
         }
       ],
@@ -13684,6 +13778,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TransferRef",
+          "local": [
+            "TransferRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "button",
@@ -16130,6 +16232,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "AvatarGroupRef",
+          "local": [
+            "AvatarGroupRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "popover"
@@ -16856,6 +16966,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "RibbonRef",
+          "local": [
+            "RibbonRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -17492,6 +17610,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "CardGridRef",
+          "local": [
+            "CardGridRef"
+          ]
+        },
+        {
+          "upstream": "CardMetaRef",
+          "local": [
+            "CardMetaRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "tabs",
@@ -18088,6 +18220,14 @@
           "upstream": "Descriptions",
           "local": [
             "Descriptions"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "DescriptionsRef",
+          "local": [
+            "DescriptionsRef"
           ]
         }
       ],
@@ -19776,6 +19916,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "QRCodeRef",
+          "local": [
+            "QRCodeRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "button",
@@ -20250,6 +20398,14 @@
           "upstream": "Statistic.Timer",
           "local": [
             "StatisticTimer"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "StatisticRef",
+          "local": [
+            "StatisticRef"
           ]
         }
       ],
@@ -26586,6 +26742,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "WatermarkRef",
+          "local": [
+            "WatermarkRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "modal",
@@ -26685,6 +26849,14 @@
           "upstream": "Affix",
           "local": [
             "Affix"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "AffixRef",
+          "local": [
+            "AffixRef"
           ]
         }
       ],

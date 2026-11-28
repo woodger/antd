@@ -22,6 +22,10 @@ type SelectedValues = GetProp<typeof Select<number, 'multiple'>, 'value'>;
 type InputHandle = GetRef<typeof Input>;
 ```
 
+`InputRef` types the `bind:this` handle. Use `bind:inputElement` for the editor
+and `bind:nativeElement` for the root. See the other named types in the
+[ref binding map](../ant-design-porting/readme.md#named-component-refs).
+
 ## Component references
 
 ### Application configuration

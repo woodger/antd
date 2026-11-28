@@ -1,4 +1,27 @@
 export type { GetProp, GetProps, GetRef } from './component.types';
+export type {
+  AffixRef,
+  AvatarGroupRef,
+  BreadcrumbRef,
+  CardGridRef,
+  CardMetaRef,
+  CascaderRef,
+  DescriptionsRef,
+  DividerRef,
+  FloatButtonGroupRef,
+  FloatButtonRef,
+  InputRef,
+  MasonryRef,
+  MentionsRef,
+  MenuRef,
+  QRCodeRef,
+  RibbonRef,
+  SplitterRef,
+  StatisticRef,
+  TabsRef,
+  TransferRef,
+  WatermarkRef
+} from './component-refs.types';
 export { default as ImagePreviewGroup } from './image/ImagePreviewGroup.svelte';
 export { default as App } from './app/app.component';
 export { useApp } from './app/app-context';
@@ -1010,6 +1033,7 @@ export type {
 export type {
   SelectProps,
   SelectRef,
+  SelectRef as RefSelectProps,
   SelectScrollKey,
   SelectScrollAlign,
   SelectScrollOffsetInfo,
