@@ -675,6 +675,23 @@
           "note": "Article/span/h1–h5/div/a; порядок strong/u/del/code/mark/kbd/i, secure blank link, Text без rows/expandable, boolean ellipsis Link. Disabled — оформление, действия остаются интерактивными. Actions start/end и nativeElement bindings. Геометрия actions сравнивается с независимым DOM/CSS-снимком официального UMD в ShadowRoot, со шрифтами текущего Chromium/Headless Shell и прежней точностью."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "The supported ellipsis tooltip options include alignPoint. A clipped Text element supplies its own pointer coordinates to the shared Tooltip surface. Browser observations compare context-menu placement, closing, reopening, and scroll dismissal with the Ant Design 6.6.8 UMD."
+        },
+        {
           "id": "copyable",
           "title": "Async text, Clipboard API, HTML и document copy fallback",
           "state": "supported",
@@ -19514,6 +19531,23 @@
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "Popover uses the initiating event position through its own surface and passes the setting through existing AvatarGroup configuration. With hideAction empty, another context-menu event moves the open popup with its content and editor intact. Scroll dismissal follows the current portal and stops observing the previous one after retargeting. Shared surfaces track their real trigger. The archived Ant Design 6.6.8 comparison records its earlier shared position on scroll."
+        },
+        {
           "id": "source-align-api",
           "title": "Align/builtinPlacements и onPopupAlign Popover",
           "state": "supported",
@@ -22322,6 +22356,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Svelte bind:ref после mount с текущими nativeElement/popupElement и forceAlign через существующий контроллер. Ref отдельно от TooltipProps, как в исходном forwardRef; полные props доступны через ComponentProps<typeof Tooltip>. Четыре официальных UMD-сценария фиксируют button/SVG, open/close/reopen, destroyOnHidden и unmount, layout shift80. Native getters отражают текущие Element/span, скрытый shell остаётся подключённым до первого открытия и после закрытия; Source lazy DIV и detached popup snapshot сознательно не копируются. Manual alignment не добавляет RAF loop или tracked dependencies и не открывает закрытый/уничтоженный popup. Browser останавливает автоматические frames, проверяет фактический shift80, DOM/draft/focus/selection, replacement trigger, body portal и cleanup. SSR не создаёт ref и не запускает DOM/timers. Callback/RefObject React заменены Svelte binding; остальные delegated props и общий аудит остаются в работе."
+        },
+        {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "The archived Ant Design 6.6.8 Trigger uses coordinates from click, context menu, and pointer entry. The standalone popup requests closure on scroll or resize for click or context-menu dismissal. Focus falls back to the element before a pointer event. The React keyboard click reports the viewport origin and puts the popup there. Svelte uses the trigger for coordinate-less clicks. UniqueProvider keeps element anchoring and tracks the current trigger after scrolling. Eighteen reference profiles cover 48 browser frames across Tooltip, Popover, Popconfirm and Typography ellipsis."
         },
         {
           "id": "source-align-api",
@@ -25566,6 +25617,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
+        },
+        {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "Popconfirm forwards alignPoint to its outer Popover. Reference profiles cover context menus, clicks, focus, window resize, and scroll. The outer popup stays connected to its original trigger and preserves the confirmation action lifecycle. Package SSR renders the hidden surface without installing viewport listeners."
         },
         {
           "id": "source-align-api",

@@ -32,6 +32,7 @@
     isTooltipCorner
   } from './tooltip.engine';
   import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
   import type { TooltipContent, TooltipSemanticProps } from './tooltip.types';
@@ -54,6 +55,8 @@
     anchor,
     describe,
     trigger,
+    anchorPoint,
+    onViewportChange,
     placement = 'top',
     align,
     builtinPlacements,
@@ -101,11 +104,12 @@
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));
   let alignCallback = $derived(onPopupAlign ?? semanticProps?.onPopupAlign);
+  const pointAlignment = $derived(Boolean(semanticProps?.alignPoint && !grouped));
   let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
-  let customPosition = $derived(explicitGeometry || Boolean(alignCallback));
+  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(alignCallback));
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
   let sourceGeometry = $derived(sourceAnchor || Boolean(config.tooltip) || typeof arrow === 'object'
-    || typeof autoAdjustOverflow === 'object' || explicitGeometry);
+    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
   let sourcePlacement = $derived(sourceGeometry || Boolean(alignCallback));
   let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
   let localClassNames = $derived(ownerClassName
@@ -152,8 +156,9 @@
     if (!customPosition) {
       return open ? actualPlacement : placement;
     }
-    return actualPosition?.sourceAlign
-      ? getPopupPlacement(callbackProps.builtinPlacements, actualPosition.sourceAlign) : undefined;
+    const align = actualPosition?.sourceAlign;
+    return align
+      ? getPopupPlacement(callbackProps.builtinPlacements, align, pointAlignment) : undefined;
   });
   let arrowPositionStyle = $derived(customPosition && actualPosition ? getPopupArrowStyle({
     align: actualPosition.sourceAlign,
@@ -332,6 +337,12 @@
   });
 
   $effect(() => {
+    if (pointAlignment && visible && anchor && popup && onViewportChange) {
+      return watchPopupViewport(anchor, popup, onViewportChange, portal.getTarget());
+    }
+  });
+
+  $effect(() => {
     const surface = popup;
     const reference = anchor;
     const source = trigger;
@@ -345,6 +356,8 @@
       get interactive() { return visible; },
       pauseAlignment: () => motion.pauseAlignment,
       get placement() { return placement; },
+      get alignPoint() { return pointAlignment; },
+      get anchorPoint() { return pointAlignment ? anchorPoint : undefined; },
       get autoAdjustOverflow() { return autoAdjustOverflow; },
       get sourcePlacement() {
         return sourcePlacement

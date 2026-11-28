@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
@@ -25,10 +26,12 @@
   let leaveDelay = $derived(options.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
   let actionOverrides = $derived(options.showAction !== undefined || options.hideAction !== undefined);
   let actions = $derived(getTooltipActions(resolvedTrigger, options.showAction, options.hideAction));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip));
   let sourceTrigger = $derived(Boolean(config.tooltip) || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu') || actionOverrides);
   let open = $state(untrack(() => options.defaultOpen ?? false));
+  let anchorPoint = $state.raw<PopupPoint>();
   let available = $derived(Boolean(resolvedTitle) || resolvedTitle === 0);
   let visible = $derived(enabled && available && (options.open ?? open));
   let mounted = $state(false);
@@ -61,6 +64,7 @@
   }
 
   function connect(element: HTMLElement) {
+    anchorPoint = undefined;
     let hovered = false;
     let focused = false;
     let popupHovered = false;
@@ -125,7 +129,10 @@
       }
       hovered = true;
       dismissed = false;
-      if (actions.show.has('hover')) request(true, getTooltipDelay(enterDelay));
+      if (actions.show.has('hover')) {
+        anchorPoint = getPopupEventPoint(event);
+        request(true, getTooltipDelay(enterDelay));
+      }
     }
 
     function handleLeave() {
@@ -194,7 +201,8 @@
       request(false);
     };
 
-    function showByClick() {
+    function showByClick(event?: MouseEvent) {
+      if (event) anchorPoint = getPopupEventPoint(event);
       dismissed = false;
       clicked = true;
       request(true);
@@ -203,15 +211,15 @@
 
     function handleClick(event: MouseEvent) {
       const show = actions.show.has('click');
-      const hide = actions.hide.has('click') || actions.hide.has('contextMenu');
-      if (inPopup(event.target) || event.defaultPrevented && !actionOverrides || !show && !hide) {
+      if (inPopup(event.target) || event.defaultPrevented && !actionOverrides
+        || !show && !clickToHide) {
         return;
       }
 
-      if (visible && hide) {
+      if (visible && clickToHide) {
         dismiss();
       }
-      else if (!visible && show) showByClick();
+      else if (!visible && show) showByClick(event);
       if (sourceTouch) touched = false;
     }
 
@@ -225,7 +233,7 @@
         dismiss();
       }
       else {
-        showByClick();
+        showByClick(event);
       }
     }
 
@@ -291,6 +299,7 @@
   <NoCompactStyle>
     <TooltipPopup title={resolvedTitle} contentAvailable={available} {runtimeStyles}
       open={visible} anchor={target} describe={target} trigger={target}
+      {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
       semanticProps={{
         ...options,

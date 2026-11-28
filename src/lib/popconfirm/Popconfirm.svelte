@@ -308,6 +308,7 @@
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}
   focusDelay={props.focusDelay} blurDelay={props.blurDelay}
+  alignPoint={props.alignPoint}
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
   id={props.id} forceRender={props.forceRender} fresh={props.fresh} zIndex={props.zIndex}
   {destroyOnHidden}

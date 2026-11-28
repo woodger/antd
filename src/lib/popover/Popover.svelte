@@ -19,6 +19,9 @@
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { consumePopconfirmTheme } from './popover-theme-context';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import {
+    getPopupEventPoint, watchPopupViewport, type PopupPoint
+  } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { connectPopoverTrigger, focusPopover } from './popover.dom';
   import { connectTooltipOpenClass } from '../tooltip/tooltip.dom';
@@ -102,6 +105,7 @@
   let leaveDelay = $derived(mouseLeaveDelay ?? config.popover?.mouseLeaveDelay ?? 0.1);
   let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
   let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || Boolean(config.popover)
     || isPopconfirm && Boolean(config.popconfirm));
   let sourceTrigger = $derived(Boolean(config.popover) || resolvedTrigger.length === 0
@@ -166,6 +170,7 @@
   let popupHovered = false;
   let popupFocused = false;
   let clicked = false;
+  let anchorPoint = $state.raw<PopupPoint>();
   let dismissed = false;
   let touched = false;
   let closing = false;
@@ -173,11 +178,12 @@
   let resumeFocus: HTMLElement | undefined;
   let active = true;
   let mounted = $state(false);
+  const pointAlignment = $derived(Boolean(props.alignPoint && !grouped));
   let explicitGeometry = $derived(Boolean(props.align || props.builtinPlacements));
-  let customPosition = $derived(explicitGeometry || Boolean(props.onPopupAlign));
+  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(props.onPopupAlign));
   let sourceGeometry = $derived(typeof arrow === 'object'
     || Boolean(config.popover) || isPopconfirm && Boolean(config.popconfirm)
-    || typeof autoAdjustOverflow === 'object' || explicitGeometry);
+    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
   let sourcePlacement = $derived(sourceGeometry || Boolean(props.onPopupAlign));
   let positionPlacements = $derived.by(() => {
     if (props.builtinPlacements) {
@@ -199,8 +205,8 @@
     if (!customPosition) {
       return shown ? actualPlacement : placement;
     }
-    return actualPosition?.sourceAlign
-      ? getPopupPlacement(positionPlacements, actualPosition.sourceAlign) : undefined;
+    const align = actualPosition?.sourceAlign;
+    return align ? getPopupPlacement(positionPlacements, align, pointAlignment) : undefined;
   });
   let arrowPositionStyle = $derived(customPosition && actualPosition ? getPopupArrowStyle({
     align: actualPosition.sourceAlign,
@@ -443,6 +449,12 @@
   }
 
   $effect(() => {
+    if (pointAlignment && visible && clickToHide && anchor && popup) {
+      return watchPopupViewport(anchor, popup, () => dismiss('trigger'), portal.getTarget());
+    }
+  });
+
+  $effect(() => {
     const surface = popup;
     const source = anchor;
 
@@ -459,6 +471,8 @@
       get placement() {
         return placement;
       },
+      get alignPoint() { return pointAlignment; },
+      get anchorPoint() { return pointAlignment ? anchorPoint : undefined; },
       get autoAdjustOverflow() {
         return autoAdjustOverflow;
       },
@@ -603,8 +617,10 @@
 
     hovered = true;
     dismissed = false;
-    if (actions.show.has('hover'))
+    if (actions.show.has('hover')) {
+      anchorPoint = getPopupEventPoint(event);
       request(true, getTooltipDelay(enterDelay));
+    }
   }
 
   function handleLeave() {
@@ -666,17 +682,16 @@
 
   function handleClick(event: MouseEvent) {
     const show = actions.show.has('click');
-    const hide = actions.hide.has('click') || actions.hide.has('contextMenu');
-    if (event.defaultPrevented && !actionOverrides || !show && !hide
+    if (event.defaultPrevented && !actionOverrides || !show && !clickToHide
       || anchor?.matches(':disabled, [aria-disabled="true"]')) {
       return;
     }
 
     if (actionOverrides) {
-      if (visible && hide) {
+      if (visible && clickToHide) {
         dismiss('trigger');
       }
-      else if (!visible && show) showByClick();
+      else if (!visible && show) showByClick(event);
       if (sourceTouch) touched = false;
       return;
     }
@@ -684,11 +699,12 @@
     if (clicked || visible && (sourceTrigger || !wanted())) {
       dismiss('trigger');
     }
-    else if (show) showByClick();
+    else if (show) showByClick(event);
     if (sourceTouch) touched = false;
   }
 
-  function showByClick() {
+  function showByClick(event?: MouseEvent) {
+    if (event) anchorPoint = getPopupEventPoint(event);
     clicked = true;
     dismissed = false;
     focusOnShow = !sourceTrigger;
@@ -706,6 +722,7 @@
       dismiss('trigger');
     }
     else {
+      anchorPoint = getPopupEventPoint(event);
       clicked = true;
       dismissed = false;
       request(true);

@@ -1,0 +1,811 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36",
+    "source": "package/dist/antd.js"
+  },
+  "observations": [
+    {
+      "id": "tooltip-element",
+      "family": "tooltip",
+      "trigger": "contextMenu",
+      "point": false,
+      "steps": [
+        "menu-a"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": false
+        }
+      ]
+    },
+    {
+      "id": "tooltip-point",
+      "family": "tooltip",
+      "trigger": "contextMenu",
+      "point": true,
+      "steps": [
+        "menu-a",
+        "force",
+        "menu-b",
+        "menu-b",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        },
+        {
+          "events": [
+            true,
+            false,
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            52
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "tooltip-focus",
+      "family": "tooltip",
+      "trigger": "focus",
+      "point": true,
+      "steps": [
+        "focus",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "tooltip-click",
+      "family": "tooltip",
+      "trigger": "click",
+      "point": true,
+      "steps": [
+        "click",
+        "resize"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            84,
+            35
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "popover-element",
+      "family": "popover",
+      "trigger": "contextMenu",
+      "point": false,
+      "steps": [
+        "menu-a"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": false
+        }
+      ]
+    },
+    {
+      "id": "popover-point",
+      "family": "popover",
+      "trigger": "contextMenu",
+      "point": true,
+      "steps": [
+        "menu-a",
+        "force",
+        "menu-b",
+        "menu-b",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        },
+        {
+          "events": [
+            true,
+            false,
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            52
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "popover-focus",
+      "family": "popover",
+      "trigger": "focus",
+      "point": true,
+      "steps": [
+        "focus",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "popover-click",
+      "family": "popover",
+      "trigger": "click",
+      "point": true,
+      "steps": [
+        "click",
+        "resize"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            84,
+            35
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "popconfirm-element",
+      "family": "popconfirm",
+      "trigger": "contextMenu",
+      "point": false,
+      "steps": [
+        "menu-a"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": false
+        }
+      ]
+    },
+    {
+      "id": "popconfirm-point",
+      "family": "popconfirm",
+      "trigger": "contextMenu",
+      "point": true,
+      "steps": [
+        "menu-a",
+        "force",
+        "menu-b",
+        "menu-b",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        },
+        {
+          "events": [
+            true,
+            false,
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            52
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "popconfirm-focus",
+      "family": "popconfirm",
+      "trigger": "focus",
+      "point": true,
+      "steps": [
+        "focus",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "popconfirm-click",
+      "family": "popconfirm",
+      "trigger": "click",
+      "point": true,
+      "steps": [
+        "click",
+        "resize"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            84,
+            35
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "tooltip-hover",
+      "family": "tooltip",
+      "trigger": "hover",
+      "point": true,
+      "steps": [
+        "hover",
+        "move",
+        "scroll",
+        "leave"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            62,
+            22
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            62,
+            22
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            62,
+            35
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    },
+    {
+      "id": "tooltip-keyboard-click",
+      "family": "tooltip",
+      "trigger": "click",
+      "point": true,
+      "steps": [
+        "keyboard-click"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            -140,
+            -166
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        }
+      ]
+    },
+    {
+      "id": "popover-repeat",
+      "family": "popover",
+      "trigger": "contextMenu",
+      "point": true,
+      "hideAction": [],
+      "steps": [
+        "menu-a",
+        "menu-b",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            52
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            65
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "tooltip-unique",
+      "family": "tooltip",
+      "trigger": "contextMenu",
+      "point": true,
+      "shared": true,
+      "steps": [
+        "menu-a",
+        "force",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            93
+          ],
+          "placement": "bottomLeft",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "popover-unique",
+      "family": "popover",
+      "trigger": "contextMenu",
+      "point": true,
+      "shared": true,
+      "steps": [
+        "menu-a",
+        "force",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            80
+          ],
+          "placement": "bottomLeft",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            0,
+            93
+          ],
+          "placement": "bottomLeft",
+          "samePanel": true
+        }
+      ]
+    },
+    {
+      "id": "typography-point",
+      "family": "typography",
+      "trigger": "contextMenu",
+      "point": true,
+      "steps": [
+        "menu-a",
+        "menu-b",
+        "menu-b",
+        "scroll"
+      ],
+      "frames": [
+        {
+          "events": [
+            true
+          ],
+          "visible": true,
+          "position": [
+            25,
+            24
+          ],
+          "placement": "rightTop",
+          "samePanel": false
+        },
+        {
+          "events": [
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        },
+        {
+          "events": [
+            true,
+            false,
+            true
+          ],
+          "visible": true,
+          "position": [
+            223,
+            52
+          ],
+          "placement": "rightTop",
+          "samePanel": true
+        },
+        {
+          "events": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "visible": false,
+          "position": null,
+          "placement": null,
+          "samePanel": null
+        }
+      ]
+    }
+  ]
+}

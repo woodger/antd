@@ -117,6 +117,8 @@ export interface TooltipProps {
   zIndex?: number;
   /** @defaultValue 'top' */
   placement?: TooltipPlacement;
+  /** Positions a separate popup at the click, context menu, or pointer-entry coordinates. */
+  alignPoint?: boolean;
   /** Superimposed on top of the selected placements entry; nested overflow is replaced in its entirety. */
   align?: TooltipAlignConfig;
   /** Replaces the entire automatically prepared map, including an empty object. */

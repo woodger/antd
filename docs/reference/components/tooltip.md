@@ -374,6 +374,27 @@ references isolate positioning from other components'
 layout. [99 UMD references](../../../tests/browser/fixtures/ant-design-overlay-corner-reference.json) · [Unit tests](../../../src/lib/tooltip/tooltip-corner-reference.test.ts) ·
 [SSR tests](../../../tests/package/popup/overlay-corner.ssr.test.ts) · [Browser tests](../../../tests/browser/popup/overlay-corner.spec.ts)
 
+### Position at the pointer
+
+Set `alignPoint` to anchor a standalone popup at the coordinates of the
+opening click, context menu, or pointer entry. Moving inside a hovered
+trigger keeps the original point. Focus uses the trigger element until
+there is a point, and a keyboard click without coordinates uses the
+trigger as well.
+
+```svelte
+<Tooltip title="Details" trigger="contextMenu" alignPoint>
+  <button type="button">Show details at the pointer</button>
+</Tooltip>
+```
+
+Click and context-menu close actions request closure on viewport resize or
+scroll in an ancestor of the trigger or the current popup container. Set
+`hideAction={[]}` to keep the popup open and let another context-menu event
+move it in place. A popup shared by `Tooltip.UniqueProvider` tracks the
+trigger element. This option also reaches Typography ellipsis and the
+Form label tooltip. [Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-overlay-point-reference.json)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply
@@ -416,8 +437,7 @@ Hover, focus, click, context menu, and arrays of these are
 supported. A repeated context menu toggles visibility, and
 an ordinary click closes that surface. The browser context
 menu is suppressed only with `contextMenu` enabled.
-Positioning anchors to the trigger as in upstream Tooltip
-without `alignPoint`. With upstream configuration, actions
+The trigger element supplies the default anchor. With upstream configuration, actions
 are independent. An enabled hover can close a panel on leave
 even if it was opened by click or focus. Events omitted from
 `trigger` leave a programmatically opened surface unchanged.
