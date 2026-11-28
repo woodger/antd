@@ -89,6 +89,13 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Checkbox, Radio, and RadioButton follow the styled FormItem context for their
   form-item wrapper classes.
 
+### Security
+
+- Require Svelte 5.59.2 or later in the 5.x line.
+- Restrict Upload navigation to web URLs and filter filename attributes from
+  file metadata. Preview and download callbacks still receive the original file.
+- Pin the registry URLs and integrity hashes of the existing build dependencies.
+
 ## [0.1.1]
 
 ### Changed
