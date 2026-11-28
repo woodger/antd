@@ -1,7 +1,7 @@
 import type { Component, ComponentProps, createContext } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
-  Breakpoint, Button, GetProp, GetProps, GetRef, GridBreakpoint, Input,
+  Breakpoint, Button, GetProp, GetProps, GetRef, Grid, GridBreakpoint, GridScreenMap, Input,
   Select, Slider, SliderProps, Tooltip, TooltipRef
 } from '@woodger/antd';
 
@@ -46,6 +46,8 @@ expectTypeOf<GetRef<Component<{ id: string }>>>().toBeNever();
 
 expectTypeOf<Breakpoint>().toEqualTypeOf<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl'>();
 expectTypeOf<Breakpoint>().toEqualTypeOf<GridBreakpoint>();
+expectTypeOf<Parameters<typeof Grid.useBreakpoint>>().toEqualTypeOf<[]>();
+expectTypeOf<ReturnType<typeof Grid.useBreakpoint>>().toEqualTypeOf<Readonly<GridScreenMap>>();
 
 // @ts-expect-error The selected key must belong to the resolved props.
 export type UnknownProp = GetProp<typeof Input, 'missingProp'>;

@@ -513,6 +513,7 @@ export type {
   LayoutSiderSemanticSlots
 } from './layout/layout.types';
 export type { LayoutLocale } from './types';
+export { Grid } from './grid/grid.svelte.js';
 export { createBreakpoint } from './grid/grid-breakpoint.model.svelte.js';
 export type {
   RowProps,

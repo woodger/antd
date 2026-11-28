@@ -1386,6 +1386,12 @@
       "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [
         {
+          "upstream": "Grid",
+          "local": [
+            "Grid"
+          ]
+        },
+        {
           "upstream": "Row",
           "local": [
             "Row"
@@ -1493,12 +1499,16 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/grid/grid.svelte.ts",
             "src/lib/grid/grid-breakpoint.test.ts",
             "src/lib/grid/grid.ssr.test.ts",
             "tests/browser/grid/grid.spec.ts",
+            "tests/browser/fixtures/ant-design-grid-breakpoint-hook-reference.json",
+            "tests/browser/grid/grid-breakpoint-hook.spec.ts",
+            "tests/package/grid/grid-breakpoint-hook.ssr.test.ts",
             "tests/package/public-component-types.types.ts"
           ],
-          "note": "CreateBreakpoint — Svelte-модель с screens и connect(window), возвращающим cleanup. SSR screens={}; внутренний Row до подключения использует null, как upstream. The public Breakpoint alias shares the seven names in GridBreakpoint and in the pinned es/_util/responsiveObserver.d.ts."
+          "note": "Grid.useBreakpoint() возвращает реактивную карту. SSR отдаёт пустой объект. Два совпавших прогона UMD 6.6.8 покрывают стандартные пороги, screen tokens ближайшего провайдера, наследование и сброс. При смене screenMD с 768 на 900 внутри смонтированного ConfigProvider в React действовал прежний порог даже после resize. Svelte следует текущей теме, как Row, заменяет подписки и очищает их при unmount. createBreakpoint() сохраняет явный connect(view, mediaQueries), screens и connected. Breakpoint и GridBreakpoint описывают семь имён из es/_util/responsiveObserver.d.ts."
         },
         {
           "id": "global-config",
