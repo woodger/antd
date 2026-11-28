@@ -1,6 +1,6 @@
 {
   "name": "@woodger/antd",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ant Design components for Svelte 5 with TypeScript and API compatibility",
   "author": {
     "name": "Stanislav Potemkin",

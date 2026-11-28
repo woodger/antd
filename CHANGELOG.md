@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.2]
+
 ### Added
 
 - Tooltip, Popover, Popconfirm, and Typography ellipsis support pointer
@@ -14,6 +16,14 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Slider supports `tooltip.alignPoint` in single and range modes.
 - Slider tooltips support visibility requests, action delays, and motion callbacks.
 - The package exports `GetProps`, `GetProp`, `GetRef`, and `Breakpoint` types.
+- Named types describe component refs, component configuration, and item data.
+- The `version` export reports the installed package version.
+- `Grid.useBreakpoint()` exposes reactive states for the responsive breakpoints.
+- `Input` exposes `Search`, `TextArea`, `Password`, and `OTP`. `Tag` exposes
+  `CheckableTag` and `CheckableTagGroup`.
+- Compound exports include `Avatar.Group`, `Layout.Sider`, `Form.Item`,
+  `Typography.Text`, `TimePicker.RangePicker`, and `Upload.Dragger`.
+  These members share the implementations and types of their named exports.
 - Image supports controlled progress placeholders, default and custom rendering,
   and progress semantic styles.
 - `ConfigProvider.image` supplies Image defaults. Image and ImagePreviewGroup
@@ -47,6 +57,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   `render` snippet.
 - Form creates a model when none is supplied and accepts reactive
   `initialValues` for initialization and reset.
+- `Form.useForm()` returns a tuple with a new model or a supplied instance.
 - Form supports custom hosts, `bind:ref`, and a `render` snippet for the full
   store. Native resets call `onreset` after restoring values. Attached models
   and refs accept `submit()` to run the form's callbacks.
@@ -57,18 +68,24 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Form rules accept Svelte snippets for errors and warnings. Validation
   results expose the original messages alongside their string metadata.
 
+### Changed
+
+- The npm manifest includes author metadata.
+
 ### Fixed
 
 - Modal restores focus and completes close callbacks when its container is
   removed during closing. Moving an open Modal preserves its original opener.
 - Modal completes an unanimated close when its container changes in the same update.
 - The ordinary Modal footer resets the inherited disabled setting.
-- The public `UploadDragger` declarations pass strict TypeScript checking.
+- Public `FormItem` and `UploadDragger` declarations pass strict TypeScript checking.
 - TypeScript resolves stylesheet imports with strict side-effect import checking.
 - Form includes CSS scroll margins when scrolling to a field or to the first error.
 - FormItem passes native attributes, events, and Grid settings to the inner row.
 - Form scrolls to Upload and UploadDragger fields and connects their file inputs
   to field labels and validation messages.
+- Form prefers the active field registration when several registrations share
+  a name. Model and ref submission methods work as direct event handlers.
 - Checkbox, Radio, and RadioButton follow the styled FormItem context for their
   form-item wrapper classes.
 
