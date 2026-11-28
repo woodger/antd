@@ -18,6 +18,9 @@
   "type": "module",
   "license": "MIT",
   "svelte": "./dist/index.js",
+  "imports": {
+    "#package.json": "./package.json"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

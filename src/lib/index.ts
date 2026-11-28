@@ -1,3 +1,4 @@
+export { version } from './version';
 export type { GetProp, GetProps, GetRef } from './component.types';
 export type {
   AffixRef,

@@ -16,7 +16,8 @@
     "TREE_SELECT_SHOW_ALL",
     "TREE_SELECT_SHOW_PARENT",
     "TREE_SELECT_SHOW_CHILD",
-    "getTabsItemId"
+    "getTabsItemId",
+    "version"
   ],
   "components": [
     {

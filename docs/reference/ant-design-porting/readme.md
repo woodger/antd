@@ -109,6 +109,10 @@ comes from the runtime Svelte component exports. The registry checks each
 registered type re-export and its source file. Package type checks cover
 the generated declarations.
 
+The `version` supporting export follows the installed package's manifest.
+`upstream.version` in the registry identifies the pinned React reference.
+[Package version check](../../../tests/package/package-version.test.ts)
+
 Features describe functional groups beyond individual TypeScript props.
 
 | State | Meaning |

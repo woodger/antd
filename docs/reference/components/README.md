@@ -2,6 +2,7 @@
 
 Choose a component for your task. Each reference covers configuration, examples,
 and limitations. Import components and their types from `@woodger/antd`.
+The `version` export reads the installed package version from its manifest.
 
 ## Derive component types
 
