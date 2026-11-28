@@ -22,13 +22,14 @@ export interface UploadFile<T = unknown> {
   /** Controlled string metadata: statusText takes precedence over message. */
   error?: Error | ProgressEvent | { statusText?: string; message?: string; };
   xhr?: XMLHttpRequest;
+  /** HTTP(S) or relative URL for the built-in filename link and download action. */
   url?: string;
   /** An empty string preserves the fallback to url and prohibits generation via previewFile. */
   thumbUrl?: string;
   /** Custom preview cache; line image uses thumbUrl or url. */
   preview?: string;
   crossOrigin?: 'anonymous' | 'use-credentials' | '';
-  /** Filename link attributes or their JSON; class/onclick/style use native Svelte API. */
+  /** Allowed filename attributes or their JSON. Event handlers take functions from object input. */
   linkProps?: HTMLAnchorAttributes | string;
   /** The available name progress of this file; progress props can overlap it. */
   'aria-label'?: string;

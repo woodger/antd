@@ -23,13 +23,105 @@ export function getUploadErrorMessage(response: unknown, error: unknown, fallbac
   return typeof message === 'string' && message ? message : fallback;
 }
 
-/** The unvalid JSON emits SyntaxError as the original filename render. */
-export function resolveUploadLinkProps(value: UploadFile['linkProps']): HTMLAnchorAttributes {
-  const parsed: unknown = typeof value === 'string' ? JSON.parse(value) : value;
+const textLinkAttributes = new Set([
+  'accesskey', 'autocapitalize', 'autocorrect', 'class', 'dir', 'download', 'draggable',
+  'hidden', 'hreflang', 'id', 'inert', 'lang', 'media', 'part', 'referrerpolicy', 'rel',
+  'role', 'spellcheck', 'style', 'tabindex', 'target', 'title', 'translate', 'type'
+]);
+const booleanLinkAttributes = new Set(['download', 'draggable', 'hidden', 'inert', 'spellcheck']);
+const localLinkTargets = new Set(['', '_self', '_parent', '_top']);
 
-  return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
-    ? parsed as HTMLAnchorAttributes
-    : {};
+/** Accepts native callbacks from code and a limited set of attributes from file metadata. */
+function isUploadLinkAttribute(name: string, value: unknown): boolean {
+  if (/^on[a-z][a-z0-9]*$/.test(name)) {
+    return typeof value === 'function';
+  }
+  if (/^(aria|data)-[a-z0-9_.:-]+$/.test(name)) {
+    return value == null || ['string', 'number', 'boolean'].includes(typeof value);
+  }
+  if (!textLinkAttributes.has(name)) {
+    return false;
+  }
+  if (value == null || typeof value === 'string') {
+    return true;
+  }
+  if (name === 'class') {
+    return typeof value === 'object' || ['number', 'bigint', 'boolean'].includes(typeof value);
+  }
+  if (name === 'tabindex') {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  return booleanLinkAttributes.has(name) && typeof value === 'boolean';
+}
+
+/** Copies the allowed own attributes. Invalid JSON retains its SyntaxError contract. */
+export function resolveUploadLinkProps(value: unknown): HTMLAnchorAttributes {
+  const parsed: unknown = typeof value === 'string' ? JSON.parse(value) : value;
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {};
+  }
+
+  const entries: [string, unknown][] = Object.entries(parsed);
+  const allowed = entries.filter(([name, attribute]) => isUploadLinkAttribute(name, attribute));
+
+  return Object.fromEntries(allowed);
+}
+
+/** Uses browser URL parsing with a stable base for relative links during SSR. */
+function parseUploadUrl(value: unknown): URL | undefined {
+  if (typeof value !== 'string' || !value.trim()) {
+    return undefined;
+  }
+
+  try {
+    const url = new URL(value, 'https://upload.invalid/');
+    return url;
+  }
+  catch {
+    return undefined;
+  }
+}
+
+/** Permits web links, keeping relative paths and fragments in their original form. */
+export function resolveUploadNavigationUrl(value: string | undefined): string | undefined {
+  const url = parseUploadUrl(value);
+
+  return url?.protocol === 'http:' || url?.protocol === 'https:' ? value : undefined;
+}
+
+/** Allows local object URLs and image data inside the thumbnail image element. */
+export function resolveUploadImageSource(value: string | undefined): string | undefined {
+  const url = parseUploadUrl(value);
+  if (!url) {
+    return undefined;
+  }
+  if (url.protocol === 'data:') {
+    return /^image\/[a-z0-9.+-]+[;,]/i.test(url.pathname) ? value : undefined;
+  }
+
+  return ['http:', 'https:', 'blob:'].includes(url.protocol) ? value : undefined;
+}
+
+/** Keeps a filename link from giving a newly opened page access to its opener. */
+export function resolveUploadLinkRel(
+  target: HTMLAnchorAttributes['target'],
+  rel: HTMLAnchorAttributes['rel']
+): HTMLAnchorAttributes['rel'] {
+  const targetName = (target === undefined ? '_blank' : target ?? '').toLowerCase();
+  const initialRel = rel === undefined ? 'noopener noreferrer' : rel;
+  if (localLinkTargets.has(targetName)) {
+    return initialRel;
+  }
+
+  const tokens = initialRel?.split(/[\t\n\f\r ]+/).filter(Boolean) ?? [];
+  const safe = tokens.filter(token => token.toLowerCase() !== 'opener');
+  const isolated = safe.some(token => /^(noopener|noreferrer)$/i.test(token));
+  if (!isolated) {
+    safe.push('noopener');
+  }
+
+  return safe.join(' ');
 }
 
 // Copies string metadata by saving a link to the original File.

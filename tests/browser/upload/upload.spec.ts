@@ -227,7 +227,7 @@ test(
     const picture = page.locator('.ant-upload-picture-card-wrapper');
 
     await picture.hover();
-    await picture.getByRole('link', { name: 'Preview file', exact: true }).click();
+    await picture.getByRole('button', { name: 'Preview file', exact: true }).click();
 
     await expect(page.getByRole('status', { name: 'Preview file', exact: true }))
       .toHaveText('pixel.png');
@@ -321,7 +321,7 @@ test(
 
     await item.hover();
 
-    const preview = item.getByRole('link', { name: 'Предпросмотр файла', exact: true });
+    const preview = item.getByRole('button', { name: 'Предпросмотр файла', exact: true });
 
     await preview.focus();
     await preview.press('Enter');

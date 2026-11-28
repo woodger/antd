@@ -2,17 +2,27 @@
   import reference from './ant-design-upload-link-props-reference.json';
   import UploadLinkPropsScope, { type UploadLinkSample } from './UploadLinkPropsScope.svelte';
 
+  const samples: UploadLinkSample[] = [
+    ...reference.cases.map(entry => entry.sample),
+    { id: 'filtered-metadata', mode: 'filtered' },
+    {
+      id: 'restricted-url',
+      listType: 'picture-card',
+      url: 'data:text/html,',
+      showDownloadIcon: true
+    }
+  ];
   let selected = $state(0);
   let live = $state(false);
   let mode = $state('default');
   let mounted = $state(true);
   let sample = $derived<UploadLinkSample>(live ? { id: 'live', mode }
-    : reference.cases[selected].sample);
+    : samples[selected]);
 </script>
 
 <section id="upload-link-props-fixture">
   <label>Upload link sample<select bind:value={selected}>
-    {#each reference.cases as entry, index}<option value={index}>{entry.sample.id}</option>{/each}
+    {#each samples as entry, index}<option value={index}>{entry.id}</option>{/each}
   </select></label>
   <label><input type="checkbox" bind:checked={live} /> Live Upload link props</label>
   <label><input type="checkbox" bind:checked={mounted} /> Mount Upload link props</label>

@@ -25,6 +25,51 @@ for (const [index, entry] of reference.cases.entries()) {
     });
 }
 
+test('Upload filters filename metadata and preserves the default opener isolation',
+  async ({ page }) => {
+    await page.goto('/?fixture=upload-link-props');
+    await page.getByRole('combobox', { name: 'Upload link sample', exact: true })
+      .selectOption({ label: 'filtered-metadata' });
+    const link = page.locator('[data-file-link="filtered"]');
+
+    await expect(link).toHaveAttribute('href', '#original-file');
+    await expect(link).toHaveAttribute('rel', 'external noopener');
+    await expect(link).not.toHaveAttribute('ping');
+    await expect(link).not.toHaveAttribute('onfocus');
+    await expect(link).not.toHaveAttribute('onclick');
+
+    await link.click();
+
+    await expect(page.getByLabel('Link props events', { exact: true }))
+      .toHaveText('["preview:one"]');
+  });
+
+test('Upload blocks unsupported navigation and retains the explicit preview callback',
+  async ({ page }) => {
+    await page.goto('/?fixture=upload-link-props');
+    await page.getByRole('combobox', { name: 'Upload link sample', exact: true })
+      .selectOption({ label: 'restricted-url' });
+    const host = page.locator('[data-upload-link-host]');
+
+    await expect(host.locator('a[href]')).toHaveCount(0);
+    await page.evaluate(() => {
+      document.body.dataset.openCalls = '0';
+      window.open = () => {
+        const count = Number(document.body.dataset.openCalls);
+        document.body.dataset.openCalls = String(count + 1);
+        return null;
+      };
+    });
+    await host.getByRole('button', { name: 'Download file', exact: true }).click();
+    const preview = host.getByRole('button', { name: 'Preview file', exact: true });
+    await preview.focus();
+    await preview.press('Enter');
+
+    await expect(page.locator('body')).toHaveAttribute('data-open-calls', '0');
+    await expect(page.getByLabel('Link props events', { exact: true }))
+      .toHaveText('["preview:one"]');
+  });
+
 test('Upload linkProps updates preserve the filename, file input and outside editor selection',
   async ({ page }) => {
     await page.goto('/?fixture=upload-link-props');

@@ -16187,7 +16187,7 @@
             "tests/package/upload/upload-link-props.ssr.test.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. Невалидный JSON выбрасывает SyntaxError, как исходный renderer."
+          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. Невалидный JSON выбрасывает SyntaxError, как исходный renderer. Upload validates the file URL and copies only allowed attributes. Serialized event values are dropped and links enforce opener isolation."
         },
         {
           "id": "list-progress-props",
@@ -16325,7 +16325,7 @@
             "tests/browser/fixtures/UploadPreviewReactivityFixtures.svelte",
             "tests/browser/upload/upload-preview-reactivity.spec.ts"
           ],
-          "note": "Непустой thumbUrl имеет приоритет над url; пустой thumbUrl сохраняет URL изображения и preview, но не вызывает previewFile при originFileObj. Генерация сохраняет guard thumbUrl===undefined. 24 raw UMD cases для picture/card/circle и пять transitions задают absent/empty/present thumbnail, URL priority, пустые источники и non-image файл. Updates сохраняют item/input DOM, thumbnail anchor до исчезновения источника и внешний draft/focus/selection. SSR использует URL без previewFile и browser resources. Реактивные чтения внутри previewFile не добавляют зависимости генерации; замена callback/файла, text/picture и thumbUrl guards сохраняются, устаревшие Promise после замены/unmount игнорируются."
+          "note": "Непустой thumbUrl имеет приоритет над url; пустой thumbUrl сохраняет URL изображения и preview, но не вызывает previewFile при originFileObj. Генерация сохраняет guard thumbUrl===undefined. 24 raw UMD cases для picture/card/circle и пять transitions задают absent/empty/present thumbnail, URL priority, пустые источники и non-image файл. Updates сохраняют item/input DOM, thumbnail anchor до исчезновения источника и внешний draft/focus/selection. SSR использует URL без previewFile и browser resources. Реактивные чтения внутри previewFile не добавляют зависимости генерации; замена callback/файла, text/picture и thumbUrl guards сохраняются, устаревшие Promise после замены/unmount игнорируются. Upload uses HTTP(S) and relative URLs for navigation. Image data and blob URLs stay in thumbnails, with onPreview available through a button."
         },
         {
           "id": "list-item-motion",

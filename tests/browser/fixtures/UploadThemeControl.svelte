@@ -23,11 +23,11 @@
   let files = $state.raw<UploadFile[]>(untrack<UploadFile[]>(() => [
     {
       uid: 'one', name: 'note.txt', status: mode === 'progress' ? 'uploading' : 'done',
-      percent: 62, url: 'data:text/plain,example'
+      percent: 62, url: '/files/note.txt'
     },
     {
       uid: 'two', name: 'broken.txt', status: 'error', response: 'Upload error',
-      url: 'data:text/plain,broken'
+      url: '/files/broken.txt'
     }
   ]));
   let events = $state<string[]>([]);
