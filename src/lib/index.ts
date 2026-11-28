@@ -43,6 +43,7 @@ export type {
   ModalConfirmFocusableConfig,
   ModalConfirmConfig,
   ModalStaticConfig,
+  ModalStaticConfig as ModalFuncProps,
   ModalStaticHandle,
   ModalConfirmHandle,
   ModalInstance,
@@ -59,6 +60,7 @@ export type {
 export { default as Image } from './image/Image.svelte';
 export type {
   ImageProps,
+  PlaceholderType,
   ImageProgressConfig,
   ImageProgressClassNames,
   ImageProgressStyles,
@@ -80,6 +82,7 @@ export { default as Mentions } from './mentions/Mentions.svelte';
 export { getMentions } from './mentions/mentions.engine';
 export type {
   MentionsProps,
+  MentionsProps as MentionProps,
   MentionsSemantic,
   MentionsSemanticProps,
   MentionsSlots,
@@ -108,7 +111,9 @@ export type {
   MenuProps,
   MenuItemType,
   MenuItem,
+  MenuItem as MenuItemProps,
   MenuSubMenu,
+  MenuSubMenu as SubMenuProps,
   MenuGroup,
   MenuDivider,
   MenuMode,
@@ -205,9 +210,11 @@ export type {
   TreeScrollOffsetInfo,
   TreeFieldNames,
   TreeModelConfig,
+  TreeModelConfig as TreeUseTreeConfig,
   TreeDataEntity,
   TreeInstance,
   TreeEventNode,
+  TreeEventNode as TreeNodeProps,
   TreeKey,
   TreeExpandAction,
   TreeDropPosition,
@@ -229,6 +236,7 @@ export { UPLOAD_LIST_IGNORE } from './upload/upload.engine';
 export type {
   UploadProps,
   UploadDraggerProps,
+  UploadDraggerProps as DraggerProps,
   UploadFile,
   UploadRcFile,
   UploadFileStatus,
@@ -333,6 +341,7 @@ export type {
   TimelineProps,
   TimelineConfig,
   TimelineItem,
+  TimelineItem as TimelineItemProps,
   TimelineContent,
   TimelineMode,
   TimelinePlacement,
@@ -498,6 +507,7 @@ export type {
   LayoutConfig,
   LayoutSectionProps,
   LayoutSiderProps,
+  LayoutSiderProps as SiderProps,
   LayoutCollapseType,
   LayoutSiderSemanticSlots
 } from './layout/layout.types';
@@ -738,7 +748,10 @@ export type {
   AlertSemanticSlots,
   AlertSemanticInfo
 } from './alert/alert.types';
-export type { AlertErrorBoundaryProps } from './alert/alert-error-boundary.types';
+export type {
+  AlertErrorBoundaryProps,
+  AlertErrorBoundaryProps as ErrorBoundaryProps
+} from './alert/alert-error-boundary.types';
 export type {
   MessageType,
   MessageKey,
@@ -750,6 +763,7 @@ export type {
   MessageSemanticSlots,
   MessageStackConfig,
   MessageConfig,
+  MessageConfig as MessageArgsProps,
   MessageOptions,
   MessageHandle,
   MessageInstance,
@@ -770,6 +784,7 @@ export type {
   NotificationRootAttributes,
   NotificationStackConfig,
   NotificationConfig,
+  NotificationConfig as NotificationArgsProps,
   NotificationOptions,
   NotificationInstance,
   NotificationHolderProps
@@ -906,6 +921,7 @@ export type {
 export type {
   CheckboxGroupProps,
   CheckboxGroupOption,
+  CheckboxOptionType,
   CheckboxGroupValue
 } from './checkbox/checkbox-group.types';
 export type {
@@ -963,6 +979,7 @@ export type {
   TableProps,
   TableColumn,
   TableColumnInput,
+  TableColumnProps,
   TableCellProps,
   TableRowProps,
   TableColumnType,
@@ -1075,7 +1092,7 @@ export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
   ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter,
   ModalClosableConfig, ModalClosable, ModalSemanticName, ModalSemanticSlots, ModalSemantic,
-  ModalWrapProps, ModalPartProps, ModalSurfaceProps
+  ModalWrapProps, ModalPartProps, ModalSurfaceProps, ModalLocale
 } from './modal/modal.types';
 export type { ConfigProviderProps } from './config-provider/ConfigProvider.svelte';
 export type { GlobalConfigProps } from './config-provider/config-provider-global';
@@ -1191,7 +1208,9 @@ export { default as CascaderPanel } from './cascader/CascaderPanel.svelte';
 export { CASCADER_SHOW_PARENT, CASCADER_SHOW_CHILD } from './cascader/cascader.engine';
 export type {
   CascaderProps,
+  CascaderAutoProps,
   CascaderPanelProps,
+  CascaderPanelAutoProps,
   CascaderOption,
   CascaderRawValue,
   CascaderPath,

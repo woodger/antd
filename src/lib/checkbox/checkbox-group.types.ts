@@ -16,6 +16,10 @@ export interface CheckboxGroupOption<Value extends CheckboxGroupValue = string> 
   onChange?: (event: CheckboxChangeEvent) => void;
 }
 
+/** Option records for string, number, or boolean checkbox group values. */
+export type CheckboxOptionType<Value extends CheckboxGroupValue = CheckboxGroupValue> =
+  CheckboxGroupOption<Value>;
+
 /** Typed array of values and independent native checkboxes for FormData. */
 export interface CheckboxGroupProps<Value extends CheckboxGroupValue = string> extends Omit<
   HTMLFieldsetAttributes,

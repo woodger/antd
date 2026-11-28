@@ -160,6 +160,39 @@ The [type assertions](../../../tests/package/public-ref-types.types.ts) and
 [template bindings](../../../tests/package/PublicComponentRefs.svelte) compile
 against the generated package declarations.
 
+### Named configuration and item types
+
+These names from the 6.6.8 package entry point describe existing Svelte APIs.
+
+| Published name | Svelte contract |
+| --- | --- |
+| `ErrorBoundaryProps` | Props of `Alert.ErrorBoundary` and `AlertErrorBoundary` |
+| `CascaderAutoProps`, `CascaderPanelAutoProps` | Configuration union discriminated by `multiple` for each component |
+| `CheckboxOptionType` | `CheckboxGroupOption` with a string, number, or boolean value |
+| `PlaceholderType` | The Image placeholder, including custom snippets and owner-supplied progress |
+| `SiderProps` | `LayoutSiderProps` |
+| `MentionProps` | `MentionsProps` |
+| `MenuItemProps`, `SubMenuProps` | Leaf and submenu definitions for `Menu.items` |
+| `MessageArgsProps`, `NotificationArgsProps` | Per-entry options for the `open` methods of `createMessage` and `createNotification` |
+| `ModalFuncProps`, `ModalLocale` | Static confirmation options and the complete set of labels used in the flattened Svelte locale |
+| `TableColumnProps` | Input definition for `Table.columns`, including inferred keys and grouped columns |
+| `TimelineItemProps` | Timeline item with the current `title`, `content`, `placement`, and `icon` fields |
+| `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
+| `DraggerProps` | Generic `UploadDraggerProps` |
+
+Cascader configurations retain the Svelte path segment type `string | number`.
+The upstream `ValueField` generic narrows segments by option field. The Svelte
+`OptionType` generic preserves the option data passed to `onChange` and snippets.
+[Package type assertions](../../../tests/package/public-props-types.types.ts) ·
+[Cascader template](../../../tests/package/PublicCascaderProps.svelte)
+
+The deprecated type names follow their API replacements. Use `AnchorItem`,
+`BreadcrumbItem`, `CollapseItem`, and `TabsItem` with `items` in place of the
+deprecated JSX children typed by `AnchorLinkProps`, `BreadcrumbItemProps`,
+`CollapsePanelProps`, and `TabPaneProps`. `FloatButtonBackTopProps` replaces
+`BackTopProps`, `DropdownProps` replaces `DropDownProps`, `StatisticTimerProps`
+replaces `CountdownProps`, and `ListyProps` replaces `ListProps`.
+
 ## Storing test reference data
 
 Large Select and AutoComplete JSON measurements in `tests/browser/fixtures`

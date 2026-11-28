@@ -1649,6 +1649,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "SiderProps",
+          "local": [
+            "SiderProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -3382,6 +3390,18 @@
           "upstream": "MenuRef",
           "local": [
             "MenuRef"
+          ]
+        },
+        {
+          "upstream": "MenuItemProps",
+          "local": [
+            "MenuItemProps"
+          ]
+        },
+        {
+          "upstream": "SubMenuProps",
+          "local": [
+            "SubMenuProps"
           ]
         }
       ],
@@ -5667,6 +5687,18 @@
           "local": [
             "CascaderRef"
           ]
+        },
+        {
+          "upstream": "CascaderAutoProps",
+          "local": [
+            "CascaderAutoProps"
+          ]
+        },
+        {
+          "upstream": "CascaderPanelAutoProps",
+          "local": [
+            "CascaderPanelAutoProps"
+          ]
         }
       ],
       "dependencies": [
@@ -6098,6 +6130,14 @@
           "upstream": "Checkbox.Group",
           "local": [
             "CheckboxGroup"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "CheckboxOptionType",
+          "local": [
+            "CheckboxOptionType"
           ]
         }
       ],
@@ -10237,6 +10277,12 @@
           "upstream": "MentionsRef",
           "local": [
             "MentionsRef"
+          ]
+        },
+        {
+          "upstream": "MentionProps",
+          "local": [
+            "MentionProps"
           ]
         }
       ],
@@ -15569,6 +15615,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "DraggerProps",
+          "local": [
+            "DraggerProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "button",
@@ -18627,6 +18681,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "PlaceholderType",
+          "local": [
+            "PlaceholderType"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "space"
@@ -20625,6 +20687,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TableColumnProps",
+          "local": [
+            "TableColumnProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "dropdown",
@@ -21835,6 +21905,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TimelineItemProps",
+          "local": [
+            "TimelineItemProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "steps"
@@ -23013,6 +23091,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TreeNodeProps",
+          "local": [
+            "TreeNodeProps"
+          ]
+        },
+        {
+          "upstream": "TreeUseTreeConfig",
+          "local": [
+            "TreeUseTreeConfig"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "form"
@@ -23802,6 +23894,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "ErrorBoundaryProps",
+          "local": [
+            "ErrorBoundaryProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -24378,6 +24478,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "MessageArgsProps",
+          "local": [
+            "MessageArgsProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -24583,6 +24691,20 @@
             "Modal",
             "ModalHolder",
             "createModal"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "ModalFuncProps",
+          "local": [
+            "ModalFuncProps"
+          ]
+        },
+        {
+          "upstream": "ModalLocale",
+          "local": [
+            "ModalLocale"
           ]
         }
       ],
@@ -25171,6 +25293,14 @@
           "local": [
             "NotificationHolder",
             "createNotification"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "NotificationArgsProps",
+          "local": [
+            "NotificationArgsProps"
           ]
         }
       ],
