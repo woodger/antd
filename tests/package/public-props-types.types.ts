@@ -1,10 +1,11 @@
 import { expectTypeOf } from 'vitest';
 import type {
-  Alert, CascaderAutoProps, CascaderPanelAutoProps, CheckboxOptionType, DraggerProps,
+  Alert, CascaderAutoProps, CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
+  CheckboxOptionType, DraggerProps,
   ErrorBoundaryProps, GetProp, GetProps, Image, LayoutSider, MentionProps, Mentions,
   Menu, MenuItemProps, MessageArgsProps, MessageInstance, Modal, ModalFuncProps, ModalLocale,
   NotificationArgsProps, NotificationInstance, PlaceholderType, SiderProps, SubMenuProps,
-  Table, TableColumnProps, Timeline, TimelineItemProps, Tree, TreeNodeProps,
+  Table, TableColumnProps, Tag, TagType, Timeline, TimelineItemProps, Tree, TreeNodeProps,
   TreeUseTreeConfig, UploadDragger, createTree
 } from '@woodger/antd';
 
@@ -43,6 +44,10 @@ expectTypeOf<TreeNodeProps<Folder>>().toEqualTypeOf<Parameters<TreeSwitcher>[0]>
 expectTypeOf<TreeUseTreeConfig>().toEqualTypeOf<NonNullable<Parameters<typeof createTree>[1]>>();
 expectTypeOf<DraggerProps<{ url: string }>>()
   .toEqualTypeOf<GetProps<typeof UploadDragger<{ url: string }>>>();
+expectTypeOf<Tag>().toEqualTypeOf<ReturnType<typeof Tag>>();
+expectTypeOf<TagType>().toEqualTypeOf<typeof Tag>();
+expectTypeOf<TagType['CheckableTag']>().toEqualTypeOf<typeof CheckableTag>();
+expectTypeOf<TagType['CheckableTagGroup']>().toEqualTypeOf<typeof CheckableTagGroup>();
 
 type Region = { value: number; label: string; code: string };
 type Path = readonly (string | number)[];

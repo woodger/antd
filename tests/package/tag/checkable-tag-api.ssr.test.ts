@@ -1,11 +1,17 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
+import { CheckableTag, CheckableTagGroup, Tag } from '@woodger/antd';
 import registry from '../../porting-registry';
 import CheckableTagApiCase from '../../browser/fixtures/CheckableTagApiCase.svelte';
 import reference from '../../browser/fixtures/ant-design-checkable-tag-api-reference.json';
 import type { CheckableTagApiCase as Sample } from '../../browser/fixtures/checkable-tag-api-presets';
 
 describe('CheckableTag callbacks and DOM SSR', () => {
+  it('exports the same checkable components from Tag and the package entry point', () => {
+    expect(Tag.CheckableTag).toBe(CheckableTag);
+    expect(Tag.CheckableTagGroup).toBe(CheckableTagGroup);
+  });
+
   it('pins callback evidence to the official archive', () => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version,

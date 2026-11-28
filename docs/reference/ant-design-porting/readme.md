@@ -176,6 +176,7 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 | `MessageArgsProps`, `NotificationArgsProps` | Per-entry options for the `open` methods of `createMessage` and `createNotification` |
 | `ModalFuncProps`, `ModalLocale` | Static confirmation options and the complete set of labels used in the flattened Svelte locale |
 | `TableColumnProps` | Input definition for `Table.columns`, including inferred keys and grouped columns |
+| `TagType` | The `Tag` component with `Tag.CheckableTag` and `Tag.CheckableTagGroup` |
 | `TimelineItemProps` | Timeline item with the current `title`, `content`, `placement`, and `icon` fields |
 | `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
 | `DraggerProps` | Generic `UploadDraggerProps` |

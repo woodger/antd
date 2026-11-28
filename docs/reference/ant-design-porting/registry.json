@@ -21581,6 +21581,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TagType",
+          "local": [
+            "TagType"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -21686,6 +21694,22 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Tag.CheckableTag, Tag.CheckableTagGroup и TagType",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tag/tag.component.ts",
+            "docs/reference/components/tag.md",
+            "tests/package/public-props-types.types.ts",
+            "tests/package/tag/checkable-tag-api.ssr.test.ts",
+            "tests/package/tag/tag-group.ssr.test.ts",
+            "tests/browser/tag/checkable-tag-api.spec.ts",
+            "tests/browser/tag/tag-group.spec.ts"
+          ],
+          "note": "Вложенные имена из Ant Design 6.6.8 ссылаются на те же Svelte-компоненты, что именованные импорты. TagType включает оба свойства с исходными сигнатурами Svelte, в том числе generic группы. Шаблоны со свойствами Tag проходят проверки SSR, DOM, событий и клавиатуры на данных закреплённого эталона."
+        },
         {
           "id": "core-v1",
           "title": "Подробный аудит согласованного API v1",
