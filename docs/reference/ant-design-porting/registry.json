@@ -355,6 +355,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "FloatButton.BackTop, FloatButton.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/float-button.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/float-button/float-button.spec.ts"
+          ],
+          "note": "BackTop is the current member of FloatButton in 6.6.8. Both members use the existing Svelte components."
+        },
+        {
           "id": "core-v1",
           "title": "Native action/href, icon/content/description, Badge/Tooltip и semantic slots",
           "state": "supported",
@@ -676,6 +690,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Typography.Text, Typography.Link, Typography.Title, Typography.Paragraph",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/typography.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/typography/typography.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "core-v1",
           "title": "Нативные варианты, типы текста, decorations и actions",
@@ -1730,6 +1758,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Layout.Header, Layout.Footer, Layout.Content, Layout.Sider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/layout/layout.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/layout/layout.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "structure",
           "title": "Layout/Header/Content/Footer, hasSider и вложенные контексты",
           "state": "supported",
@@ -2235,6 +2277,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Space.Compact, Space.Addon",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/space/space.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/space/space-compact.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "layout",
           "title": "Orientation/vertical, align, gaps, wrap и semantic styles",
@@ -5818,6 +5874,21 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Cascader.SHOW_PARENT, Cascader.SHOW_CHILD, Cascader.Panel",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/cascader/cascader.spec.ts"
+          ],
+          "note": "Panel and both strategy constants use the existing Svelte exports. Panel preserves the option and selection generics."
+        },
+        {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
           "state": "supported",
@@ -6233,6 +6304,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Checkbox.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/checkbox.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/checkbox/checkbox-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "native-core",
           "title": "Native checkbox, mixed state, формы и reset",
@@ -8043,6 +8128,25 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Form.Item, Form.List, Form.ErrorList, Form.useFormInstance, Form.useWatch, Form.Provider, Form.Item.useStatus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/form/form-list.spec.ts",
+            "tests/browser/form/form-error-list.spec.ts",
+            "tests/browser/form/form-events.spec.ts",
+            "tests/browser/form/form-watch.spec.ts",
+            "tests/browser/form/form-use-status.spec.ts"
+          ],
+          "note": "The member components keep their named exports. useFormInstance, useWatch and Item.useStatus use the documented Svelte context contracts."
+        },
         {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
@@ -10398,6 +10502,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Mentions.getMentions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/mentions/mentions.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
           "state": "supported",
@@ -10773,6 +10891,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Radio.Button, Radio.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/radio.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/radio/radio-button.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "native-core",
           "title": "Native radio, типизированный выбор, формы и reset",
@@ -13492,6 +13624,21 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "TimePicker.RangePicker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/time-picker.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/picker/time-range-picker.spec.ts"
+          ],
+          "note": "RangePicker references TimeRangePicker with its existing props and bindings."
+        },
+        {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
           "state": "supported",
@@ -15737,6 +15884,21 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Upload.Dragger, Upload.LIST_IGNORE",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/upload/upload.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/upload/upload.spec.ts"
+          ],
+          "note": "Dragger retains its response generic. LIST_IGNORE is the existing Svelte beforeUpload sentinel."
+        },
+        {
           "id": "core-v1",
           "title": "Выбор, controlled/default списки, статусы, maxCount и удаление",
           "state": "supported",
@@ -16492,6 +16654,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Avatar.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/avatar.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/avatar/avatar-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "images",
           "title": "src/srcSet, ошибка, onError и восстановление",
           "state": "supported",
@@ -17169,6 +17345,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Badge.Ribbon",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/badge/badge.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/badge/badge-ribbon.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "core-v1",
           "title": "Подробный аудит согласованного API v1",
           "state": "supported",
@@ -17531,6 +17721,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Calendar.generateCalendar",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/calendar/calendar.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/calendar/calendar.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "core-v1",
           "title": "Full/mini date и month panels, controlled/default state и события",
           "state": "supported",
@@ -17771,6 +17975,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Card.Grid, Card.Meta",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/card/card.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/card/card.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "structure",
           "title": "Title/extra/cover/body/actions, Grid и Meta",
@@ -18761,6 +18979,20 @@
         "tests/package/image/image-container.ssr.test.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Image.PreviewGroup",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/image.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/image/image-preview-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "z-index-context",
           "title": "Унаследованный слой просмотра",
@@ -20552,6 +20784,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Statistic.Timer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/statistic/statistic.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/statistic/statistic-timer.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "number",
           "title": "Числа/строки, группировка, precision без округления и formatter",
@@ -23309,6 +23555,22 @@
         "tests/browser/tree-select/tree-select-expand-action.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Tree.DirectoryTree, Tree.useTree",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/tree/directory-tree.spec.ts",
+            "tests/browser/tree/tree-data-model.spec.ts"
+          ],
+          "note": "DirectoryTree retains its data generic. useTree forwards to createTree and uses its Svelte data and getter contracts."
+        },
         {
           "id": "core-v1",
           "title": "TreeData, controlled/default раскрытие, выбор и checkbox conduction",

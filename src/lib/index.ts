@@ -58,7 +58,7 @@ export type {
   ImagePreviewGroupItem,
   ImagePreviewGroupSemanticProps
 } from './image/image-preview-group.types';
-export { default as Image } from './image/Image.svelte';
+export { default as Image } from './image/image.component';
 export type {
   ImageProps,
   PlaceholderType,
@@ -79,7 +79,7 @@ export type {
   ImagePreviewActions,
   ImagePreviewRenderInfo
 } from './image/image.types';
-export { default as Mentions } from './mentions/Mentions.svelte';
+export { default as Mentions } from './mentions/mentions.component';
 export { getMentions } from './mentions/mentions.engine';
 export type {
   MentionsProps,
@@ -189,7 +189,7 @@ export type {
   TreeSelectRootAttributes,
   TreeSelectInputAttributes
 } from './tree-select/tree-select-components.types';
-export { default as Tree } from './tree/Tree.svelte';
+export { default as Tree } from './tree/tree.component';
 export { default as DirectoryTree } from './tree/DirectoryTree.svelte';
 export { createTree } from './tree/tree-data-model';
 export type {
@@ -231,7 +231,7 @@ export type {
   TreeCheckInfo
 } from './tree/tree.types';
 export type { TreeMotionConfig, TreeMotionName, TreeMotionEvent } from './tree/tree-motion.types';
-export { default as Upload } from './upload/Upload.svelte';
+export { default as Upload } from './upload/upload.component';
 export { default as UploadDragger } from './upload/UploadDragger.svelte';
 export { UPLOAD_LIST_IGNORE } from './upload/upload.engine';
 export type {
@@ -320,7 +320,7 @@ export type {
   TextAreaSemantic,
   TextAreaChangeEvent
 } from './input/textarea.types';
-export { default as FloatButton } from './float-button/FloatButton.svelte';
+export { default as FloatButton } from './float-button/float-button.component';
 export { default as FloatButtonGroup } from './float-button/FloatButtonGroup.svelte';
 export { default as FloatButtonBackTop } from './float-button/FloatButtonBackTop.svelte';
 export type {
@@ -364,7 +364,7 @@ export type { AffixProps, AffixConfig, AffixTarget, AffixUpdatePosition } from '
 export { default as SpaceCompact } from './space/SpaceCompact.svelte';
 export { default as SpaceAddon } from './space/SpaceAddon.svelte';
 export type { SpaceCompactProps, SpaceCompactSize, SpaceAddonProps } from './space/space-compact.types';
-export { default as Space } from './space/Space.svelte';
+export { default as Space } from './space/space.component';
 export type {
   SpaceProps,
   SpaceItem,
@@ -386,7 +386,7 @@ export type {
   BreadcrumbSemantic,
   BreadcrumbConfig
 } from './breadcrumb/breadcrumb.types';
-export { default as Card } from './card/Card.svelte';
+export { default as Card } from './card/card.component';
 export { default as CardGrid } from './card/CardGrid.svelte';
 export { default as CardMeta } from './card/CardMeta.svelte';
 export type {
@@ -489,17 +489,17 @@ export { default as Tag } from './tag/tag.component';
 export type { TagType } from './tag/tag.component';
 export { default as CheckableTag } from './tag/CheckableTag.svelte';
 export { default as CheckableTagGroup } from './tag/CheckableTagGroup.svelte';
-export { default as Badge } from './badge/Badge.svelte';
+export { default as Badge } from './badge/badge.component';
 export { default as BadgeRibbon } from './badge/BadgeRibbon.svelte';
-export { default as Avatar } from './avatar/Avatar.svelte';
+export { default as Avatar } from './avatar/avatar.component';
 export { default as AvatarGroup } from './avatar/AvatarGroup.svelte';
 export { default as Divider } from './divider/Divider.svelte';
 export { default as Flex } from './flex/Flex.svelte';
-export { default as Statistic } from './statistic/Statistic.svelte';
+export { default as Statistic } from './statistic/statistic.component';
 export { default as Segmented } from './segmented/Segmented.svelte';
 export { default as Row } from './grid/Row.svelte';
 export { default as Col } from './grid/Col.svelte';
-export { default as Layout } from './layout/Layout.svelte';
+export { default as Layout } from './layout/layout.component';
 export { default as LayoutHeader } from './layout/LayoutHeader.svelte';
 export { default as LayoutContent } from './layout/LayoutContent.svelte';
 export { default as LayoutFooter } from './layout/LayoutFooter.svelte';
@@ -562,16 +562,16 @@ export type {
   DividerSemanticSlots,
   DividerSemanticInfo
 } from './divider/divider.types';
-export { default as Checkbox } from './checkbox/Checkbox.svelte';
+export { default as Checkbox } from './checkbox/checkbox.component';
 export { default as CheckboxGroup } from './checkbox/CheckboxGroup.svelte';
-export { default as Radio } from './radio/Radio.svelte';
+export { default as Radio } from './radio/radio.component';
 export { default as RadioGroup } from './radio/RadioGroup.svelte';
 export { default as Switch } from './switch/Switch.svelte';
 export { default as Pagination } from './pagination/Pagination.svelte';
 export { default as Table } from './table/table.component';
 export { default as Select } from './select/Select.svelte';
 export { default as Modal } from './modal/modal.component';
-export { default as Form } from './form/Form.svelte';
+export { default as Form } from './form/form.component';
 export { default as FormItem } from './form/FormItem.svelte';
 export { default as FormList } from './form/FormList.svelte';
 export { default as FormErrorList } from './form/FormErrorList.svelte';
@@ -1205,8 +1205,8 @@ export type {
 export { default as QRCode } from './qr-code/QRCode.svelte';
 export { default as RadioButton } from './radio/RadioButton.svelte';
 export type { RadioButtonProps } from './radio/radio.types';
-export { default as Calendar } from './calendar/Calendar.svelte';
-export { default as Cascader } from './cascader/Cascader.svelte';
+export { default as Calendar } from './calendar/calendar.component';
+export { default as Cascader } from './cascader/cascader.component';
 export { default as CascaderPanel } from './cascader/CascaderPanel.svelte';
 export { CASCADER_SHOW_PARENT, CASCADER_SHOW_CHILD } from './cascader/cascader.engine';
 export type {
@@ -1314,7 +1314,7 @@ export type {
   TourLocale,
   TourAlign
 } from './tour/tour.types';
-export { default as Typography } from './typography/Typography.svelte';
+export { default as Typography } from './typography/typography.component';
 export { default as TypographyText } from './typography/TypographyText.svelte';
 export { default as TypographyTitle } from './typography/TypographyTitle.svelte';
 export { default as TypographyParagraph } from './typography/TypographyParagraph.svelte';

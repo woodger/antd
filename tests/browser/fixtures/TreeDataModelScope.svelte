@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { createTree, type TreeFieldNames } from '@woodger/antd';
+  import { Tree, type TreeFieldNames } from '@woodger/antd';
   import reference from './ant-design-tree-data-model-reference.json';
 
   let {
@@ -15,7 +15,7 @@
   let data = $state.raw(untrack(() => initialData));
   let fields = $state.raw(untrack(() => initialFields));
   let query = $state(untrack(() => lookup));
-  const model = createTree(() => data, { get fieldNames() { return fields; } });
+  const model = Tree.useTree(() => data, { get fieldNames() { return fields; } });
   const getPath = model.getPath;
   let path = $derived(getPath(query));
   let keys = $derived(path.map(entity => ({

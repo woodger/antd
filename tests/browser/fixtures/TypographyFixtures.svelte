@@ -2,10 +2,6 @@
   import {
     ConfigProvider,
     Typography,
-    TypographyText,
-    TypographyTitle,
-    TypographyParagraph,
-    TypographyLink,
     type TypographyContent,
     type TypographyEditConfig,
     type TypographyEllipsisConfig,
@@ -255,16 +251,16 @@
             <h2>Article heading</h2><p>Article body</p>
           </Typography>
         {:else if variant === 'text'}
-          <TypographyText {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <Typography.Text {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {:else if variant === 'title'}
-          <TypographyTitle {...props} {level} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <Typography.Title {...props} {level} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {:else if variant === 'link'}
-          <TypographyLink {...props} ellipsis={Boolean(clip)} href="#destination" target="_blank"
+          <Typography.Link {...props} ellipsis={Boolean(clip)} href="#destination" target="_blank"
             children={contentMode === 'snippet' || contentMode === 'rich' ? body : data} bind:nativeElement={native} />
         {:else}
-          <TypographyParagraph {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <Typography.Paragraph {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {/if}
       {/if}

@@ -2,6 +2,7 @@
 // values are the same Svelte components with previous ref and bindings.
 import type { Component, ComponentConstructorOptions, SvelteComponent } from 'svelte';
 import TimePickerControl from './TimePicker.svelte';
+import TimeRangePicker from './time-range-picker.component';
 import { pickerAdapterProps } from './picker-adapter-props.engine';
 import { dayjsPickerDates, type PickerDateOperations } from './picker-date-operations.engine';
 import type { Dayjs } from 'dayjs';
@@ -62,6 +63,9 @@ export function createTimePickerComponent<DateType extends object>(
   return render as unknown as GeneratedTimePickerComponent<DateType>;
 }
 
-const TimePicker: TimePickerComponent<Dayjs> = createTimePickerComponent(dayjsPickerDates, true);
+const TimePickerRoot = createTimePickerComponent(dayjsPickerDates, true);
+const TimePicker: TimePickerComponent<Dayjs> & {
+  RangePicker: typeof TimeRangePicker;
+} = Object.assign(TimePickerRoot, { RangePicker: TimeRangePicker });
 
 export default TimePicker;

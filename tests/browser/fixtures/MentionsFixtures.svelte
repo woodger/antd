@@ -126,7 +126,7 @@
     aria-label="Mentions searches"
   >{JSON.stringify(searches)}</output><output
     aria-label="Mentions entities"
-  >{JSON.stringify(getMentions(value, { prefix: ['@', '#'] }))}</output><output
+  >{JSON.stringify(Mentions.getMentions(value, { prefix: ['@', '#'] }))}</output><output
     aria-label="Mentions resizes"
   >{resizes}</output><output
     aria-label="Mentions submitted"

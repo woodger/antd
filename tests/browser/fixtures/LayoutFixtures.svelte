@@ -2,10 +2,6 @@
   import {
     ConfigProvider,
     Layout,
-    LayoutHeader,
-    LayoutContent,
-    LayoutFooter,
-    LayoutSider,
     type GridBreakpoint,
     type LayoutCollapseType
   } from '@woodger/antd';
@@ -63,7 +59,7 @@
         style={'min-height:280px;'
           + 'transform:translateZ(0)'}
       >
-        {#if mounted}<LayoutSider
+        {#if mounted}<Layout.Sider
           id="fixture-sider"
           aria-label="Workspace sidebar"
           bind:collapsed
@@ -79,14 +75,14 @@
           styles={{ body: 'padding:8px' }}
         >
           <label>Sidebar draft<input /></label><button type="button">Sidebar action</button>
-        </LayoutSider>{/if}
-        <Layout id="nested-layout"><LayoutHeader id="fixture-header" style="color:white">Header</LayoutHeader><LayoutContent
+        </Layout.Sider>{/if}
+        <Layout id="nested-layout"><Layout.Header id="fixture-header" style="color:white">Header</Layout.Header><Layout.Content
           id="fixture-content"
         ><button
           type="button"
-        >Content action</button></LayoutContent><LayoutFooter
+        >Content action</button></Layout.Content><Layout.Footer
           id="fixture-footer"
-        >Footer</LayoutFooter></Layout>
+        >Footer</Layout.Footer></Layout>
       </Layout>
     </form>
   </ConfigProvider>

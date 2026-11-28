@@ -4,6 +4,49 @@ Choose a component for your task. Each reference covers configuration, examples,
 and limitations. Import components and their types from `@woodger/antd`.
 The `version` export reads the installed package version from its manifest.
 
+## Compose component families
+
+Use a parent import to access its related components. For example, `Layout.Sider`
+and `LayoutSider` refer to the same Svelte component.
+
+```svelte
+<script lang="ts">
+  import { Layout } from '@woodger/antd';
+</script>
+
+<Layout>
+  <Layout.Sider>Navigation</Layout.Sider>
+  <Layout.Content>Main content</Layout.Content>
+</Layout>
+```
+
+| Family | Members |
+| --- | --- |
+| Avatar | `Group` |
+| Badge | `Ribbon` |
+| Calendar | `generateCalendar` |
+| Card | `Grid`, `Meta` |
+| Cascader | `Panel`, `SHOW_PARENT`, `SHOW_CHILD` |
+| Checkbox | `Group` |
+| FloatButton | `BackTop`, `Group` |
+| Form | `Item`, `Item.useStatus`, `List`, `ErrorList`, `Provider`, `useFormInstance`, `useWatch` |
+| Image | `PreviewGroup` |
+| Layout | `Header`, `Footer`, `Content`, `Sider` |
+| Mentions | `getMentions` |
+| Radio | `Button`, `Group` |
+| Space | `Compact`, `Addon` |
+| Statistic | `Timer` |
+| TimePicker | `RangePicker` |
+| Tree | `DirectoryTree`, `useTree` |
+| Typography | `Text`, `Link`, `Title`, `Paragraph` |
+| Upload | `Dragger`, `LIST_IGNORE` |
+
+`Form.useWatch` uses the reactive value returned by `useFormWatch`.
+`Form.useFormInstance` and `Form.Item.useStatus` read Svelte context during
+initialization. `Tree.useTree` accepts the same data and getter options as
+`createTree`. See [Forms](../forms.md#watching-values) and
+[Tree data utilities](tree.md#data-utilities).
+
 ## Derive component types
 
 `GetProps<T>` reads props from a Svelte component or the value type from

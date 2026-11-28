@@ -113,6 +113,13 @@ The `version` supporting export follows the installed package's manifest.
 `upstream.version` in the registry identifies the pinned React reference.
 [Package version check](../../../tests/package/package-version.test.ts)
 
+The `compound-members` feature records selected properties of parent component
+exports. The reference retains the names observed in the published 6.6.8 browser
+bundle and maps them to named Svelte exports. Package tests check that both
+paths return the same component, helper, or constant.
+[Reference](../../../tests/reference/ant-design-compound-components-reference.json) ·
+[Package test](../../../tests/package/compound-components.test.ts)
+
 Features describe functional groups beyond individual TypeScript props.
 
 | State | Meaning |

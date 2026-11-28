@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    createForm, Form, FormItem, FormList, FormProvider, Input,
+    createForm, Form, FormItem, FormList, Input,
     type FormFieldSnapshot, type FormModel, type FormProviderForms, type FormProviderProps
   } from '@woodger/antd';
 
@@ -166,14 +166,14 @@
 {/snippet}
 
 <main id="form-events-fixture">
-  <FormProvider {...outer}>
-    <FormProvider {...inner} prefixCls="unused-prefix">
+  <Form.Provider {...outer}>
+    <Form.Provider {...inner} prefixCls="unused-prefix">
       {#if showAlpha}{@render formView('alpha', alpha, alphaName)}{/if}
       {@render formView('unnamed', unnamed)}
       {@render formView('empty', empty, '')}
-    </FormProvider>
+    </Form.Provider>
     {#if showPeer}{@render formView('peer', peer, peerName)}{/if}
-  </FormProvider>
+  </Form.Provider>
 
   <button id="clear-form-events" onclick={() => trace = []}>Clear events</button>
   <button id="write-form-values" onclick={programmaticWrites}>Write</button>

@@ -8,8 +8,7 @@
     Modal,
     Popover,
     Select,
-    SpaceAddon,
-    SpaceCompact
+    Space
   } from '@woodger/antd';
   import type { SpaceCompactSize } from '@woodger/antd';
 
@@ -71,7 +70,7 @@
   style="width:90px"
 />{/snippet}
 {#snippet nestedButton()}<Button class="nested-compact-button">Nested</Button>{/snippet}
-{#snippet nestedLeft()}<SpaceCompact
+{#snippet nestedLeft()}<Space.Compact
   id="nested-compact-left"
   size={nestedSize ? 'small' : undefined}
   items={[firstNestedInput, nestedButton]}
@@ -82,23 +81,23 @@
   style="width:90px"
 />{/snippet}
 {#snippet nestedEndButton()}<Button id="nested-compact-last">End</Button>{/snippet}
-{#snippet nestedRight()}<SpaceCompact size="small" items={[lastNestedInput, nestedEndButton]} />{/snippet}
+{#snippet nestedRight()}<Space.Compact size="small" items={[lastNestedInput, nestedEndButton]} />{/snippet}
 {#snippet v1()}<Button>Vertical first</Button>{/snippet}
 {#snippet v2()}<Button>Vertical middle</Button>{/snippet}
 {#snippet v3()}<Button>Vertical last</Button>{/snippet}
-{#snippet before()}<SpaceAddon
+{#snippet before()}<Space.Addon
   id="compact-addon-before"
   {variant}
   status={status || undefined}
   disabled={addonDisabled}
->https://</SpaceAddon>{/snippet}
+>https://</Space.Addon>{/snippet}
 {#snippet addonInput()}<Input aria-label="Addon address" value="example" style="width:140px" />{/snippet}
-{#snippet after()}<SpaceAddon
+{#snippet after()}<Space.Addon
   id="compact-addon-after"
   {variant}
   status={status || undefined}
   disabled={addonDisabled}
->.com</SpaceAddon>{/snippet}
+>.com</Space.Addon>{/snippet}
 {#snippet modalTrigger()}<Button onclick={() => { modal = true; }}>Open compact modal</Button><Modal
   bind:open={modal}
   title="Compact modal"
@@ -134,25 +133,25 @@
         submissions++;
       }}
     >
-      <SpaceCompact
+      <Space.Compact
         id="fixture-space-compact"
         items={reverse ? [...entries].reverse() : entries}
         size={size || undefined}
         block
       />
-      <SpaceCompact id="nested-compact" size="small" items={[nestedLeft, button, nestedRight]} />
-      <SpaceCompact
+      <Space.Compact id="nested-compact" size="small" items={[nestedLeft, button, nestedRight]} />
+      <Space.Compact
         id="vertical-compact"
         size={size || undefined}
         orientation="vertical"
         items={[v1, v2, v3]}
       />
-      <SpaceCompact
+      <Space.Compact
         id="addon-compact"
         size={size || undefined}
         items={[before, addonInput, after]}
       />
-      <SpaceCompact
+      <Space.Compact
         id="popup-compact"
         size="small"
         items={[modalTrigger, drawerTrigger, popoverTrigger]}

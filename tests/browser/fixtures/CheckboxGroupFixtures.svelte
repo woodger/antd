@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, CheckboxGroup, ConfigProvider, Form, FormItem } from '@woodger/antd';
+  import { Button, Checkbox, ConfigProvider, Form, FormItem } from '@woodger/antd';
   import { createCheckboxGroups } from './checkbox-group.model.svelte';
 
   const groups = createCheckboxGroups();
@@ -41,7 +41,7 @@
     style="background: var(--ant-color-bg-container)"
   >
     <form id="checkbox-group-native-form" onsubmit={groups.read} onreset={groups.reset}>
-      {#if groups.mounted}<CheckboxGroup
+      {#if groups.mounted}<Checkbox.Group
         aria-label="Bound group"
         options={groups.options}
         bind:value={groups.value}
@@ -49,7 +49,7 @@
         disabled={groups.groupDisabled || undefined}
         onValueChange={groups.change}
       />{/if}
-      <CheckboxGroup
+      <Checkbox.Group
         aria-label="Default group"
         options={groups.base}
         defaultValue={groups.defaults}
@@ -60,7 +60,7 @@
         htmlType="reset"
       >Reset native groups</Button></div>
     </form>
-    <CheckboxGroup
+    <Checkbox.Group
       aria-label="Mixed group"
       options={[
         { value: 0, label: 'Numeric zero' },
@@ -73,12 +73,12 @@
       form="checkbox-group-native-form"
     />
   </ConfigProvider>
-  <CheckboxGroup
+  <Checkbox.Group
     aria-label="Enabled group override"
     options={['Override choice']}
     disabled={false}
   />
-  <CheckboxGroup
+  <Checkbox.Group
     aria-label="Long group"
     options={[
       { value: 'long', label: `Long group choice ${'withoutbreaking'.repeat(20)}` },
@@ -101,7 +101,7 @@
   <form id="checkbox-group-external-form" onsubmit={groups.readExternal}><Button htmlType="submit">Read outside group</Button><Button
     htmlType="reset"
   >Reset outside group</Button></form>
-  <CheckboxGroup
+  <Checkbox.Group
     aria-label="Outside group"
     options={groups.base}
     defaultValue={[0]}
@@ -116,14 +116,14 @@
   <label><input type="checkbox" bind:checked={groups.emptyForm} /> Empty group form options</label>
   <Form form={groups.form} disabled={groups.formDisabled} onFinish={groups.finish}>
     <FormItem name="roles" label="Group roles" help="Choose two or three group roles">
-      <CheckboxGroup
+      <Checkbox.Group
         options={groups.emptyForm ? [] : [groups.base[1], groups.base[0], groups.base[2], groups.base[3]]}
         value={groups.form.values.roles}
         onValueChange={(value) => groups.form.setFieldValue('roles', value)}
       />
     </FormItem>
-    <CheckboxGroup aria-label="Form inherited group" options={['Form inherited choice']} />
-    <CheckboxGroup
+    <Checkbox.Group aria-label="Form inherited group" options={['Form inherited choice']} />
+    <Checkbox.Group
       aria-label="Form enabled override"
       options={['Form override choice']}
       disabled={false}

@@ -2,7 +2,6 @@
   import type { Snippet } from 'svelte';
   import {
     Image,
-    ImagePreviewGroup,
     type ImagePreviewGroupItem,
     type ImagePreviewRenderInfo
   } from '@woodger/antd';
@@ -44,7 +43,7 @@
   aria-label="Group rendered current"
 >{info.current}</output>{/snippet}
 <section id="image-group-fixture">
-  {#if visible}<ImagePreviewGroup
+  {#if visible}<Image.PreviewGroup
     items={explicit ? empty ? [] : items : undefined}
     preview={disabledConfig ? false : {
       open,
@@ -67,12 +66,12 @@
   >
     {#each ordered as photo (photo.key)}<Image src={photo.src} alt={photo.alt} width={100} />{/each}
     <Image src={imageTwo} alt="Group disabled" preview={false} width={100} />
-  </ImagePreviewGroup>{/if}
-  <ImagePreviewGroup><Image src={imageOne} alt="Uncontrolled first" width={80} /><Image
+  </Image.PreviewGroup>{/if}
+  <Image.PreviewGroup><Image src={imageOne} alt="Uncontrolled first" width={80} /><Image
     src={imageTwo}
     alt="Uncontrolled second"
     width={80}
-  /></ImagePreviewGroup>
+  /></Image.PreviewGroup>
   <label><input type="checkbox" bind:checked={changeOnTransform} /> Change current in transform callback</label>
   <label><input type="checkbox" bind:checked={accept} /> Accept group changes</label><label><input
     type="checkbox"

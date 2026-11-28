@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { useFormInstance, useFormWatch, type FormInstance } from '@woodger/antd';
+  import { Form, type FormInstance } from '@woodger/antd';
   import {
     describeSelection, selectHidden, selectProfile, type WatchSampleValues
   } from './form-watch-sample';
@@ -12,11 +12,11 @@
     onProfile?: (name: string) => void;
   } = $props();
 
-  const owner = useFormInstance<WatchSampleValues>();
-  const title = useFormWatch('title');
-  const profile = useFormWatch(selectProfile);
-  const counts = useFormWatch(selectHidden, { preserve: true });
-  const whole = useFormWatch();
+  const owner = Form.useFormInstance<WatchSampleValues>();
+  const title = Form.useWatch('title');
+  const profile = Form.useWatch(selectProfile);
+  const counts = Form.useWatch(selectHidden, { preserve: true });
+  const whole = Form.useWatch();
   const wholeKeys = $derived(whole.value && Object.keys(whole.value).sort());
 
   $effect(() => {

@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { useFormItemStatus } from '@woodger/antd';
+  import { Form } from '@woodger/antd';
 
   let { scope, children }: { scope: string; children?: Snippet } = $props();
-  const state = useFormItemStatus();
+  const state = Form.Item.useStatus();
 </script>
 
 <div>
