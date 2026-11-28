@@ -10,9 +10,11 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useWave } from '../wave/wave.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { useFormFeedback } from '../form/form-feedback-context';
   import { useCheckboxGroup } from './checkbox-context';
   import { createCheckableClickLock } from '../checkable.dom';
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { CheckboxChangeEvent, CheckboxProps } from './checkbox.types';
 
@@ -31,13 +33,16 @@
   const wave = useWave('Checkbox', () => resolvedDisabled);
   const form = useForm();
   const field = useFormField(() => ref);
+  const formFeedback = useFormFeedback();
   const group = useCheckboxGroup();
   const initialDefault = untrack(() => props.defaultChecked ?? false);
   const clickLock = createCheckableClickLock();
   let alive = true;
   let prefix = $derived(config.getPrefixCls('checkbox', props.prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
-  let prefixCss = $derived(getCheckboxPrefixCss(prefix, rootPrefix));
+  const runtimeStyles = useRuntimeStyles();
+  const hasCustomPrefix = $derived(prefix !== 'ant-checkbox' || rootPrefix !== 'ant');
+  let prefixCss = $derived(runtimeStyles && getCheckboxPrefixCss(prefix, rootPrefix));
   let inGroup = $derived(Boolean(group && !props.skipGroup));
   let groupValue = $derived(typeof value === 'string' || typeof value === 'number'
     || typeof value === 'boolean' ? value : undefined);
@@ -188,7 +193,7 @@
   resolvedChecked && `${prefix}-wrapper-checked`,
   resolvedDisabled && `${prefix}-wrapper-disabled`,
   config.direction === 'rtl' && `${prefix}-rtl`,
-  field && `${prefix}-wrapper-in-form-item`,
+  formFeedback.isFormItemInput && `${prefix}-wrapper-in-form-item`,
   config.checkbox?.class,
   props.class,
   contextClasses?.root,
@@ -196,8 +201,8 @@
   props.rootClassName
 ]} style={rootStyle} onclick={clickLock.label} {@attach wave}
   data-ant-checkbox-wrapper
-  data-ant-checkbox-prefix={prefixCss ? prefix : undefined}
-  data-ant-checkbox-global={prefixCss ? rootPrefix : undefined}
+  data-ant-checkbox-prefix={hasCustomPrefix ? prefix : undefined}
+  data-ant-checkbox-global={hasCustomPrefix ? rootPrefix : undefined}
   onmouseenter={event => props.onMouseEnter?.(event)}
   onmouseleave={event => props.onMouseLeave?.(event)}>
   <span bind:this={nativeElement} class={[

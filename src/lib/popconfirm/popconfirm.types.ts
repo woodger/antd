@@ -113,6 +113,8 @@ export interface PopconfirmProps<
   cancelButtonProps?: PopconfirmButtonProps<CancelHref>;
   /** @defaultValue 'top' */
   placement?: PopoverPlacement;
+  /** Forwards pointer alignment to the outer Popover. */
+  alignPoint?: TooltipProps['alignPoint'];
   /** Forwarded to Popover as an override for the selected placements entry. */
   align?: TooltipProps['align'];
   /** Replaces the entire placements Popover map, including an empty object. */

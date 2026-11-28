@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import {
-    Cascader, CascaderPanel, ConfigProvider, Form, FormItem, createForm, SpaceCompact, Button,
+    Cascader, ConfigProvider, Form, FormItem, createForm, SpaceCompact, Button,
     type CascaderContent, type CascaderOption, type CascaderPath, type CascaderRenderInfo,
     type CascaderTagInfo, type CascaderTriggerInfo, type CascaderOmittedTag
   } from '@woodger/antd';
@@ -356,7 +356,7 @@
       onchange={() => { panelValue = []; }} /> Multiple panel paths</label>
     <label><input type="checkbox" bind:checked={panelMounted} /> Mount path panel</label>
     {#if panelMounted}<div class="panel">
-      <CascaderPanel options={initialOptions()} value={panelValue} multiple={panelMultiple}
+      <Cascader.Panel options={initialOptions()} value={panelValue} multiple={panelMultiple}
         onChange={next => {
           panelValue = next ?? [];
           panelEvents = JSON.stringify(next) ?? 'undefined';

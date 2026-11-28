@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { CheckableTagGroup, ConfigProvider } from '@woodger/antd';
+  import { ConfigProvider, Tag } from '@woodger/antd';
   import type { CheckableTagGroupProps, CheckableTagGroupSemantic } from '@woodger/antd';
   import type { TagGroupCase, TagGroupSelection } from './tag-group-presets';
 
@@ -57,7 +57,7 @@
   <form onsubmit={event => event.preventDefault()}>
     <button type="button">Before tag group</button>
     {#if mounted}
-      <CheckableTagGroup
+      <Tag.CheckableTagGroup
         {...groupProps}
         id="tag-group-api"
         role="group"

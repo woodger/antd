@@ -24,6 +24,7 @@
   import type { BadgeConfig } from '../badge/badge.types';
   import type { TagConfig } from '../tag/tag.types';
   import type { AvatarConfig } from '../avatar/avatar.types';
+  import type { ImageConfig } from '../image/image.types';
   import type { TooltipConfig } from '../tooltip/tooltip.types';
   import type { PopoverConfig } from '../popover/popover.types';
   import type { PopconfirmConfig } from '../popconfirm/popconfirm.types';
@@ -75,7 +76,7 @@
   import type { TextAreaConfig } from '../input/textarea.types';
   import type { Snippet } from 'svelte';
   import { provideConfig, useConfig, type ConfigContext } from './config-context';
-  import { provideDesignTokens, useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { provideDesignTokens, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getGridMediaCss, getGridMediaScope } from '../grid/grid-style.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { ComponentSize, CSPConfig, Variant, Locale, ThemeConfig } from '../types';
@@ -130,6 +131,7 @@
     badge?: BadgeConfig;
     tag?: TagConfig;
     avatar?: AvatarConfig;
+    image?: ImageConfig;
     tooltip?: TooltipConfig;
     popover?: PopoverConfig;
     popconfirm?: PopconfirmConfig;
@@ -246,6 +248,7 @@
     badge,
     tag,
     avatar,
+    image,
     tooltip,
     popover,
     popconfirm,
@@ -312,7 +315,6 @@
   }: ConfigProviderProps = $props();
 
   const parent = useConfig();
-  const parentDesignTokens = useDesignTokenContext();
   const themeId = $props.id();
   let element = $state<HTMLDivElement>();
   function getPrefixCls(suffix?: string, custom?: string) {
@@ -328,11 +330,12 @@
     () => element,
     () => getPrefixCls()
   );
-  let gridMediaScope = $derived(designTokens.enabled
+  const runtimeStyles = useRuntimeStyles();
+  let requestedGridMediaScope = $derived(designTokens.enabled
     ? getGridMediaScope(designTokens.state.token) : undefined);
-  let parentGridMediaScope = $derived(parentDesignTokens.enabled
-    ? getGridMediaScope(parentDesignTokens.state.token) : undefined);
-  let gridMediaCss = $derived(gridMediaScope && gridMediaScope !== parentGridMediaScope
+  let gridMediaScope = $derived(runtimeStyles || requestedGridMediaScope === parent.gridMediaScope
+    ? requestedGridMediaScope : undefined);
+  let gridMediaCss = $derived(gridMediaScope && gridMediaScope !== parent.gridMediaScope
     ? getGridMediaCss(designTokens.state.token) : undefined);
   let providerLocale = $derived(resolveProviderLocale(locale));
   $effect(() => {
@@ -419,6 +422,9 @@
     },
     get avatar() {
       return avatar ?? parent.avatar;
+    },
+    get image() {
+      return image ?? parent.image;
     },
     get tooltip() {
       return tooltip ?? parent.tooltip;
@@ -600,6 +606,9 @@
     get explicitComponentSize() {
       return componentSize ?? parent.explicitComponentSize;
     },
+    get configuredComponentDisabled() {
+      return componentDisabled ?? parent.configuredComponentDisabled;
+    },
     get componentDisabled() {
       return componentDisabled ?? parent.componentDisabled;
     },
@@ -608,6 +617,9 @@
     },
     get theme() {
       return designTokens.config;
+    },
+    get gridMediaScope() {
+      return gridMediaScope;
     },
     get themeStyle() {
       return designTokens.style;

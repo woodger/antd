@@ -2,7 +2,7 @@
 
 ```svelte
 <script lang="ts">
-  import { CheckableTag, ConfigProvider, Tag } from '@woodger/antd';
+  import { ConfigProvider, Tag } from '@woodger/antd';
   let checked = $state(false);
 </script>
 
@@ -10,9 +10,9 @@
 <Tag closeIcon closeLabel="Remove required tag"
   onClose={event => event.preventDefault()}>Required tag</Tag>
 <Tag href="#tag-help" closable>Closable link</Tag>
-<CheckableTag {checked} onChange={value => { checked = value; }}>
+<Tag.CheckableTag {checked} onChange={value => { checked = value; }}>
   Show completed tasks
-</CheckableTag>
+</Tag.CheckableTag>
 
 <ConfigProvider tag={{ variant: 'outlined', style: 'letter-spacing:1px' }}>
   <Tag color="#2db7f5" styles={{ root: 'font-weight:600' }}>CSS color</Tag>
@@ -126,8 +126,8 @@ one. Hiding `closeIcon` also restores focus. Explicit focus chosen
 by the owner is preserved. Closing produces no additional
 announcement.
 
-CheckableTag is a separate export with required `children` and a
-decorative icon. It uses a native `type=button` button with
+Use `Tag.CheckableTag` or import `CheckableTag` directly. It requires `children`
+and accepts a decorative icon. It uses a native `type=button` button with
 `aria-pressed`. It does not act as a form field. `checked` defaults
 to `false` and is fully owner-controlled. `onChange` reports
 `!checked`. The owner sets the value, and there is no
@@ -152,10 +152,10 @@ and `aria-pressed`. The owner manages selected filters, combining
 them, and integrating with Form and Table. There are no hidden
 FormData fields or automatic FormItem integration.
 
-CheckableTagGroup is a separate export corresponding to
-`Tag.CheckableTagGroup`. `options` accepts strings, numbers, or
-records with `value`, `label`, `className`, and `style`. `label` also
-accepts a Snippet. Values preserve type and must be unique stable
+Use `Tag.CheckableTagGroup` or import `CheckableTagGroup` directly. `TagType`
+describes the `Tag` component value with both members. `options` accepts
+strings, numbers, or records with `value`, `label`, `className`, and `style`.
+`label` also accepts a Snippet. Values preserve type and must be unique stable
 keys. Without options, the group is empty regardless of children.
 
 ```svelte

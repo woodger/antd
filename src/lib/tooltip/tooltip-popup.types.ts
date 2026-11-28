@@ -1,4 +1,5 @@
 import type { ZIndexLayer } from '../popup/z-index-context.svelte';
+import type { PopupPoint } from '../popup/popup-geometry.dom';
 import type {
   AdjustOverflow, TooltipArrow, TooltipColor, TooltipContent, TooltipPlacement, TooltipProps
 } from './tooltip.types';
@@ -18,9 +19,14 @@ export interface TooltipPopupProps {
   forceRender?: boolean;
   zIndex?: number;
   zIndexLayer?: ZIndexLayer;
+  /** The trigger supplies its initial style setting when the popup mounts later. */
+  runtimeStyles?: boolean;
   anchor?: Element;
   describe?: Element | ((id: string) => () => void);
   trigger?: Element;
+  alignPoint?: TooltipProps['alignPoint'];
+  anchorPoint?: PopupPoint;
+  onViewportChange?: () => void;
   placement?: TooltipPlacement;
   align?: TooltipProps['align'];
   builtinPlacements?: TooltipProps['builtinPlacements'];

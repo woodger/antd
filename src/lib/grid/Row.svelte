@@ -4,7 +4,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getGridRowPrefixCss } from './grid-row-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { createBreakpoint } from './grid-breakpoint.model.svelte.js';
   import { provideGridRow } from './grid-context';
   import {
@@ -21,12 +21,15 @@
     wrap,
     class: className = '',
     style,
+    dir,
     nativeElement = $bindable(),
     ...rest
   }: RowProps = $props();
   const config = useConfig();
   let componentPrefix = $derived(config.getPrefixCls('row', prefixCls));
-  let prefixCss = $derived(getGridRowPrefixCss(componentPrefix));
+  const runtimeStyles = useRuntimeStyles();
+  const hasCustomPrefix = $derived(componentPrefix !== 'ant-row');
+  let prefixCss = $derived(runtimeStyles && getGridRowPrefixCss(componentPrefix));
   const componentTheme = useComponentTheme('Grid');
   const designTokens = useDesignTokenContext();
   const breakpoint = createBreakpoint();
@@ -51,8 +54,8 @@
   $effect(() => breakpoint.connect(window, mediaQueries));
 </script>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`grid-row-prefix:${componentPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
-  data-ant-grid-row-prefix={prefixCss ? componentPrefix : undefined}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`grid-row-prefix:${componentPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={dir ?? config.direction}
+  data-ant-grid-row-prefix={hasCustomPrefix ? componentPrefix : undefined}
   class={[
       `${componentPrefix} ant-grid-css-var`,
       componentTheme.className,

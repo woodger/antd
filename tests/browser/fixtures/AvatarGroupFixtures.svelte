@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    AvatarGroup,
+    Avatar,
     ConfigProvider,
     Drawer,
     Modal,
@@ -173,7 +173,7 @@
     ><button type="button">Before AvatarGroup</button><div
       class="surface"
       id="avatar-group-surface"
-    >{#if mounted}<AvatarGroup
+    >{#if mounted}<Avatar.Group
       id="fixture-avatar-group"
       items={members.map(
         (item): AvatarGroupItem =>
@@ -204,7 +204,7 @@
     />{/if}</div><button
       type="button"
     >After AvatarGroup</button></form>
-    <ConfigProvider locale={{ avatarGroup: { hiddenLabel: 'Custom hidden members' } }}><AvatarGroup
+    <ConfigProvider locale={{ avatarGroup: { hiddenLabel: 'Custom hidden members' } }}><Avatar.Group
       id="partial-locale-group"
       items={members}
       max={{ count: 1 }}
@@ -222,14 +222,14 @@
         drawerOpen = true;
       }}
     >Open group Drawer</button>
-    <Modal bind:open={modalOpen} title="Group host modal">{#if modalMounted}<AvatarGroup
+    <Modal bind:open={modalOpen} title="Group host modal">{#if modalMounted}<Avatar.Group
       items={members}
       max={{ count: limit }}
       aria-label="Modal team"
     />{/if}<button
       type="button"
     >After Modal group</button></Modal>
-    <Drawer bind:open={drawerOpen} title="Group host drawer">{#if drawerMounted}<AvatarGroup
+    <Drawer bind:open={drawerOpen} title="Group host drawer">{#if drawerMounted}<Avatar.Group
       items={members}
       max={{ count: limit }}
       aria-label="Drawer team"

@@ -31,20 +31,46 @@ center, space-around, space-between, or space-evenly. Both support responsive
 maps. Breakpoints are xs<576, sm≥576, md≥768, lg≥992, xl≥1200, xxl≥1600, and
 xxxl≥1920. The Col xs class is the base CSS without a media query. Row selects
 an xs map entry only when xs actually matches. The largest active breakpoint
-with an entry wins.
+with an entry wins. `Breakpoint` and `GridBreakpoint` expose the same seven
+names from `@woodger/antd`.
 
 SSR leaves responsive Row align and justify unresolved. Gutter for an unknown
 width selects the largest supplied breakpoint, as in upstream useGutter.
 After mount, media queries update Row. Col adapts in CSS without JavaScript
-or hydration. Use the explicit Svelte model with
-`const breakpoint = createBreakpoint();` and
-`$effect(() => breakpoint.connect(window));` for the Grid.useBreakpoint
-counterpart. Reactive breakpoint.screens is {} in SSR. A connection publishes
-a map from seven MediaQueryList values. Cleanup removes listeners and ignores
-late events. Breakpoint.connected reports an active connection. A new connect
-ends the previous one. The optional second argument to connect(view, mediaQueries)
-sets the complete map of seven queries. Omitting it uses the standard Grid
-thresholds.
+or hydration.
+
+## Reactive breakpoints
+
+Call `Grid.useBreakpoint()` during component initialization. The returned
+`GridScreenMap` is a reactive read-only object. Read its properties in the template or
+in `$derived`. The map is `{}` during SSR and contains all seven boolean
+matches after mount or hydration.
+
+```svelte
+<script lang="ts">
+  import { Grid } from '@woodger/antd';
+
+  const screens = Grid.useBreakpoint();
+</script>
+
+{#if screens.md}<aside>Additional details</aside>{/if}
+```
+
+The hook reads global screen tokens from the nearest `ConfigProvider`. It
+reconnects when those queries change and removes its listeners on unmount.
+In the 6.6.8 React reference, `screenMD` changed from 768 to 900 in a mounted
+provider, and the hook continued to use 768 after resizing. Svelte follows
+the current theme, as `Row` does. [Reference measurements](../../../tests/browser/fixtures/ant-design-grid-breakpoint-hook-reference.json) ·
+[Browser checks](../../../tests/browser/grid/grid-breakpoint-hook.spec.ts)
+
+Use `createBreakpoint()` to manage an explicit connection. In a component,
+`$effect(() => breakpoint.connect(window))` attaches the default seven queries
+and returns cleanup. `breakpoint.screens` is `{}` in SSR, and
+`breakpoint.connected` reports whether the connection is active. A new
+connection frees the previous listeners. Pass the full query map as
+`connect(view, mediaQueries)` to supply your own thresholds.
+
+## Layout styles and themes
 
 Both components support class, style, native attributes and events,
 bind:nativeElement, and RTL with stable DOM order. The fixture is `?fixture=grid`.

@@ -2,17 +2,20 @@
   // Registers the field and gathers its metadata, label, and help text. Descendant signals belong
   // to the current registration.
   import { onDestroy, onMount, tick, untrack, type Snippet } from 'svelte';
-  import type { FormFieldRegistration } from './form-internal';
+  import { getFormHooks, type FormFieldRegistration } from './form-internal';
   import type { FormFieldMeta } from './form.model.svelte';
   import { useForm, type FormFieldContext } from './form-context';
   import { useConfig } from '../config-provider/config-context';
-  import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getFormPrefixCss, getFormPrefixScope } from './form-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { provideFormPrefix, useFormPrefix } from './form-prefix-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { formNamePath, type NamePath } from './form-store.engine';
-  import type { FormRule } from './validation.engine';
+  import { copyFormValue, formNamePath, sameFormValue, type NamePath } from './form-store.engine';
+  import {
+    acceptsFormItemUpdate, resetsFormItem, type FormStoreUpdate
+  } from './form-update.engine';
+  import type { FormRule, FormValues } from './validation.engine';
   import { useFormList } from './form-list-context';
   import { captureFormControlResetFocus, captureFormResetFocus } from './form-reset.dom';
   import { getFormFieldElement } from './form-field.dom';
@@ -21,23 +24,32 @@
   import Row from '../grid/Row.svelte';
   import Col from '../grid/Col.svelte';
   import NoFormItemColumns from './NoFormItemColumns.svelte';
-  import type { ColProps } from '../grid/grid.types';
+  import type { ColProps, RowProps } from '../grid/grid.types';
   import { resolveFormWrapperCol } from './form-columns.engine';
-  import type { FormFeedbackIcons, FormItemTooltip as FormItemTooltipContent } from './form.types';
+  import type {
+    FormFeedbackIcons, FormItemControl, FormItemRenderContext, FormItemShouldUpdate,
+    FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormValidateTrigger
+  } from './form.types';
   import type { FormValidateStatus } from './form-error-list.types';
   import { resolveFormStatus } from './form-status.engine';
   import { resolveFormTooltip } from './form-tooltip.engine';
   import FormItemTooltip from './FormItemTooltip.svelte';
   import NoFormItemBinding from './NoFormItemBinding.svelte';
   import FormItemBinding from './FormItemBinding.svelte';
+  import FormItemControlBinding from './FormItemControlBinding.svelte';
+  import FormItemMessages from './FormItemMessages.svelte';
   import FormItemStatusProvider from './FormItemStatusProvider.svelte';
   import { useFormItemStatusContext, type FormItemStatus } from './form-item-status';
   import { useFormFeedback, type FormFeedbackContext, type FormFeedbackIcon } from './form-feedback-context';
   import { useFormItemMeta, type FormItemMetaContext } from './form-item-meta-context';
-  import { mergeFormItemMessages, type FormItemMessages } from './form-no-style.engine';
+  import { mergeFormItemMessages, type FormItemMessages as ReportedFormMessages }
+    from './form-no-style.engine';
+  import { richValidationMessages, validationMessageTexts } from './validation-message.engine';
 
   /** Connects a Form model field to its label, validation status, and accessible error description. */
-  export interface FormItemProps {
+  export interface FormItemProps extends FormItemValueAdapter, Omit<
+    RowProps, 'children' | 'class' | 'style' | 'prefixCls' | 'nativeElement' | 'id' | 'hidden'
+  > {
     /** CSS prefix for Item and its parts. Empty and undefined values inherit from ConfigProvider independently of Form. */
     prefixCls?: string;
     /** Key or path from FormList. Without name, this is layout only, with no model binding, rules, or native name. */
@@ -49,6 +61,9 @@
     /** Help content or Tooltip options. Defaults are inherited from Form. */
     tooltip?: FormItemTooltipContent;
     children: Snippet;
+    /** Renders an editor with mapped props and explicit event forwarding. Replaces children. */
+    control?: Snippet<[FormItemControl]>;
+    render?: undefined;
     /** Help text for fields without errors or warnings. Supports rich content and resets with the field. */
     help?: RenderEmptyContent;
     /** Help text next to errors or warnings. Reset recreates the content. false, null, undefined, and '' hide it. */
@@ -70,6 +85,14 @@
     colon?: boolean;
     /** Local field rules. When omitted, uses the rules from the top-level model. */
     rules?: readonly FormRule[];
+    /** Absolute paths whose control edits can revalidate this field. */
+    dependencies?: readonly NamePath[];
+    /** Observes every form update or applies a predicate to ordered store snapshots. */
+    shouldUpdate?: FormItemShouldUpdate;
+    /** Overrides the Form's value retention when this field is removed. */
+    preserve?: boolean;
+    /** Overrides the Form's validation events. Empty or false disables control-triggered checks. */
+    validateTrigger?: FormValidateTrigger;
     /** Overrides label, name, and other ${variables} in messages for this field. */
     messageVariables?: Readonly<Record<string, string>>;
     /**
@@ -78,7 +101,7 @@
      * blocking rules.
      */
     validateFirst?: boolean | 'parallel';
-    /** Automatic validation delay in ms. validateFields and submit run immediately. */
+    /** Delay in ms for control validation. Dependencies, validateFields, and submit skip the delay. */
     validateDebounce?: number;
     /** Visual status override for the metadata. '' disables automatic status and preserves errors and ARIA. */
     validateStatus?: FormValidateStatus;
@@ -96,12 +119,43 @@
     class?: string;
   }
 
+  /** A FormItem with a control snippet can omit the zero-argument children snippet. */
+  export interface FormItemControlProps extends Omit<FormItemProps, 'children' | 'control'> {
+    children?: Snippet;
+    control: Snippet<[FormItemControl]>;
+  }
+
+  /** A nameless FormItem can render a snapshot selected by shouldUpdate or dependencies. */
+  export interface FormItemRenderProps
+    extends Omit<FormItemProps, 'name' | 'children' | 'control' | 'render'> {
+    name?: never;
+    children?: Snippet;
+    control?: never;
+    /** Receives the accepted full store snapshot, including unregistered values. */
+    render: Snippet<[FormItemRenderContext]>;
+  }
+
+  // Share the attributes once so the emitted Svelte Component type can check the snippet union.
+  type ContentKeys = 'name' | 'children' | 'control' | 'render';
+  type FormItemComponentProps = Omit<FormItemProps, ContentKeys> & (
+    Pick<FormItemProps, ContentKeys>
+    | Pick<FormItemControlProps, ContentKeys>
+    | Pick<FormItemRenderProps, ContentKeys>
+  );
+
   let {
     name,
     initialValue,
     label,
     tooltip,
     children,
+    control,
+    render,
+    trigger,
+    valuePropName = 'value',
+    getValueProps,
+    getValueFromEvent,
+    normalize,
     help,
     extra,
     required,
@@ -114,6 +168,10 @@
     wrapperCol,
     colon,
     rules,
+    dependencies,
+    shouldUpdate,
+    preserve,
+    validateTrigger,
     messageVariables,
     validateFirst,
     validateDebounce,
@@ -123,9 +181,22 @@
     controlRef,
     rootClassName,
     style,
-    class: className = ''
-  }: FormItemProps = $props();
+    class: className = '',
+    ...attributes
+  }: FormItemComponentProps = $props();
 
+  const rowAttributes = $derived.by(() => {
+    const row = { ...attributes };
+    // Keep Form's private and retired props out of the rendered Grid row.
+    for (const name of [
+      '_internalItemRender', 'fieldKey', 'id', 'isListField', 'labelWrap', 'requiredMark',
+      'className', 'nativeElement'
+    ]) {
+      Reflect.deleteProperty(row, name);
+    }
+
+    return row;
+  });
   const form = useForm();
   const config = useConfig();
   const designTokens = useDesignTokenContext();
@@ -133,7 +204,8 @@
   let prefixScope = $derived(getFormPrefixScope(
     componentPrefix, config.getPrefixCls(), designTokens.state.token
   ));
-  let prefixCss = $derived(getFormPrefixCss(
+  const runtimeStyles = useRuntimeStyles();
+  let prefixCss = $derived(runtimeStyles && getFormPrefixCss(
     componentPrefix, config.getPrefixCls(), designTokens.state.token
   ));
   let prefixAttributes = $derived({ 'data-ant-form-prefix': prefixScope });
@@ -155,6 +227,16 @@
   });
   let id = $derived(htmlFor ?? `ant-field-${generatedId}`);
   let path = $derived([...(list?.prefixName ?? []), ...formNamePath(name ?? [])]);
+  let updateVersion = $state.raw<object>({});
+  const editorProps = $derived.by(() => {
+    void updateVersion;
+    if (!hasName || !form) {
+      return {};
+    }
+
+    const value = form.getFieldValue(path);
+    return getValueProps ? getValueProps(value) ?? {} : { [valuePropName]: value };
+  });
   let resolvedLayout = $derived(layout ?? form?.layout ?? 'vertical');
   let resolvedLabelAlign = $derived(labelAlign ?? form?.labelAlign ?? 'right');
   let resolvedLabelCol = $derived(labelCol ?? form?.labelCol);
@@ -172,8 +254,12 @@
   let requiredMark = $derived(form?.requiredMark ?? true);
   let tooltipOptions = $derived(resolveFormTooltip(tooltip, form?.tooltip));
   let optionalText = $derived(config.locale.Form?.optional || enUS.Form.optional);
-  let errors = $derived(hasName ? form?.getFieldError(path) ?? [] : []);
-  let warnings = $derived(hasName ? form?.getFieldWarning(path) ?? [] : []);
+  const errorContent = $derived(hasName ? form?.getFieldMessages(path, 'errors') ?? [] : []);
+  const warningContent = $derived(hasName ? form?.getFieldMessages(path, 'warnings') ?? [] : []);
+  const errors = $derived(validationMessageTexts(errorContent));
+  const warnings = $derived(validationMessageTexts(warningContent));
+  const errorMessages = $derived(richValidationMessages(errorContent));
+  const warningMessages = $derived(richValidationMessages(warningContent));
   let meta = $derived(hasName ? form?.getFieldMeta(path) : undefined);
   let ownStatus = $derived(resolveFormStatus({
     validateStatus, errors, warnings, touched: meta?.touched, validating: meta?.validating,
@@ -186,7 +272,11 @@
       return { hasFeedback: enabled };
     }
     const icons = typeof hasFeedback === 'object' && hasFeedback.icons || form?.feedbackIcons;
-    const icon = icons?.({ status: ownStatus, errors, warnings })?.[ownStatus];
+    const icon = icons?.({
+      status: ownStatus, errors, warnings,
+      ...(errorMessages && { errorMessages }),
+      ...(warningMessages && { warningMessages })
+    })?.[ownStatus];
     return { hasFeedback: enabled, icon: icon === false ? undefined
       : { status: ownStatus, prefixCls: componentPrefix, prefixScope, content: icon || undefined } };
   });
@@ -205,29 +295,65 @@
       : form?.isFieldRequired(path)))
     ?? false);
   let hasHelp = $derived(help !== undefined && help !== null && help !== false && help !== '');
-  const reportedFields = new Set<FormItemMessages>();
+  const reportedFields = new Set<ReportedFormMessages>();
   let reportVersion = $state.raw<object>({});
   let reports = $derived.by(() => {
     void reportVersion;
     return [...reportedFields];
   });
-  let messages = $derived(mergeFormItemMessages(errors, warnings, reports));
+  let messages = $derived(mergeFormItemMessages(errorContent, warningContent, reports));
   let hasReportedMessages = $derived(reports.some(field => field.errors.length || field.warnings.length));
   let descriptionId = $derived(hasLayout && (hasName || hasReportedMessages)
     && (messages.errors.length || messages.warnings.length || hasHelp)
     ? `${id}-help` : undefined);
+  // noStyle children can report during the same server render. Read their list after the editor.
+  const layoutMessages = {
+    get errors() { return messages.errors; },
+    get warnings() { return messages.warnings; },
+    get descriptionId() { return descriptionId; }
+  };
   let hasExtra = $derived(extra !== undefined && extra !== null && extra !== false && extra !== '');
   let extraId = $derived(hasLayout && hasName && hasExtra ? `${id}_extra` : undefined);
   let resetKey = $state.raw<object>({});
   let content: HTMLDivElement | undefined = $state();
+  let itemElement = $state<HTMLDivElement>();
+  let messageMargin = $state(0);
+  let withVisibleHelp = $state<boolean>();
+  const itemStyle = $derived([componentTheme.style, style].filter(Boolean).join(';') || undefined);
+  const itemClasses = $derived([
+    `${componentPrefix}-item`,
+    componentTheme.className && `ant-form-css-var ${componentTheme.className}`,
+    `${componentPrefix}-item-${resolvedLayout}`,
+    hidden && `${componentPrefix}-item-hidden`,
+    status === 'error' && `${componentPrefix}-item-has-error`,
+    status === 'warning' && `${componentPrefix}-item-has-warning`,
+    status === 'success' && `${componentPrefix}-item-has-success`,
+    status === 'validating' && `${componentPrefix}-item-is-validating`,
+    ownStatus && ownFeedback.hasFeedback && `${componentPrefix}-item-has-feedback`,
+    className,
+    rootClassName
+  ]);
+  let hasExternalMeta = false;
+  const observesUpdates = $derived(hasName
+    ? Boolean(shouldUpdate) : Boolean(render && (shouldUpdate || dependencies)));
+  const renderSnapshot = $derived.by<FormItemRenderContext>(() => {
+    void updateVersion;
+    void render;
+    void shouldUpdate;
+    void dependencies;
+    const model = form?.model;
+    // Read after the write batch has finished. A rejected later record still belongs to that render.
+    const values = model ? untrack(() => copyFormValue(model.getFieldsValue(true))) : {};
+    return { values, form: model, get ref() { return form?.ref; } };
+  });
   const controls = new Set<() => unknown>();
   let registration: FormFieldRegistration | undefined;
   let hasMetaEvent = false;
   let removeReport: (() => void) | undefined;
-  const report: FormItemMessages = {
+  const report: ReportedFormMessages = {
     get name() { return path; },
-    get errors() { return errors; },
-    get warnings() { return warnings; }
+    get errors() { return errorContent; },
+    get warnings() { return warningContent; }
   };
   const collector: FormItemMetaContext = {
     get describedBy() { return descriptionId; },
@@ -291,6 +417,14 @@
   onDestroy(releaseReport);
 
   $effect.pre(() => {
+    const model = form?.model;
+    if (model && observesUpdates) {
+      hasExternalMeta = false;
+      return getFormHooks(model)?.subscribeStoreUpdates(updateRenderContent);
+    }
+  });
+
+  $effect.pre(() => {
     const active = noStyle && hasName && help !== false;
     untrack(() => {
       if (active && (errors.length || warnings.length || meta?.touched || meta?.validating)) {
@@ -308,6 +442,10 @@
 
     // List metadata follows the row key. A regular field stores it under its model name.
     const registeredName = list ? undefined : path;
+    const getRemovalPath = list && untrack(() => {
+      const relative = formNamePath(name ?? []);
+      return relative.length > 1 ? list.captureRemovalPath(relative) : undefined;
+    });
 
     registration = {
       mountKey: Symbol('ant-design-field-mount'),
@@ -316,6 +454,28 @@
       },
       get rules() {
         return rules;
+      },
+      get dependencies() {
+        return dependencies;
+      },
+      get preserve() {
+        return preserve ?? form?.preserve;
+      },
+      getRemovalPath,
+      get validateTrigger() {
+        return validateTrigger ?? form?.validateTrigger;
+      },
+      get trigger() {
+        return trigger;
+      },
+      get valuePropName() {
+        return valuePropName;
+      },
+      get getValueFromEvent() {
+        return getValueFromEvent;
+      },
+      get normalize() {
+        return normalize;
       },
       get validateFirst() {
         return validateFirst;
@@ -365,8 +525,52 @@
   const itemStatus: FormItemStatus = {
     get status() { return status ?? ''; },
     get errors() { return errors; },
-    get warnings() { return warnings; }
+    get warnings() { return warnings; },
+    get errorMessages() { return errorMessages; },
+    get warningMessages() { return warningMessages; }
   };
+
+  function updateRenderContent(
+    previous: Readonly<FormValues>,
+    current: Readonly<FormValues>,
+    update: FormStoreUpdate
+  ) {
+    const name = hasName ? path : undefined;
+    const reset = !hasName && resetsFormItem(update, []);
+    if (reset) {
+      hasExternalMeta = false;
+    }
+
+    // The source publishes new touched metadata on the first changed external store.
+    const metaChanged = !hasName && !hasExternalMeta && update.type === 'valueUpdate'
+      && update.source === 'external' && !sameFormValue(previous, current);
+    if (metaChanged) {
+      hasExternalMeta = true;
+    }
+
+    const accepted = acceptsFormItemUpdate(previous, current, update, {
+      path: name, dependencies, shouldUpdate
+    });
+    if (!accepted && !metaChanged) {
+      return;
+    }
+
+    updateVersion = {};
+    if (reset) {
+      const restoreFocus = captureFormControlResetFocus(() => content);
+      resetKey = {};
+      if (restoreFocus) void tick().then(restoreFocus);
+    }
+  }
+
+  function dispatchControlEvent(event: string, args: readonly unknown[]) {
+    const mountKey = registration?.mountKey;
+    if (!mountKey) {
+      return false;
+    }
+
+    return form?.handleFieldEvent(mountKey, event, args) ?? false;
+  }
 
   const fieldContext: FormFieldContext = {
     get id() {
@@ -409,7 +613,8 @@
       return () => { controls.delete(getInstance); };
     },
     onBlur() {
-      if (hasName) form?.touchField(path);
+      // The control snippet forwards blur explicitly along with its other editor events.
+      if (hasName && !control) form?.handleFieldBlur(path);
     }
   };
 
@@ -430,25 +635,36 @@
   }
 </script>
 
+{#snippet renderControl()}
+  {#if control}
+    <FormItemControlBinding {control} valueProps={editorProps} onEvent={dispatchControlEvent} />
+  {:else if render}{@render render(renderSnapshot)}
+  {:else}{@render children?.()}{/if}
+{/snippet}
+
 {#snippet captionWithTooltip()}
   <RenderContent value={labelContent} />{#if tooltipOptions}<FormItemTooltip options={tooltipOptions} formPrefix={componentPrefix} formScope={prefixScope} />{/if}
 {/snippet}
 
+{#snippet fallbackHelp()}
+  {#key resetKey}<NoFormItemBinding>{#if form?.classNames?.helpItem || form?.styles?.helpItem}
+    <div {...prefixAttributes} class={form?.classNames?.helpItem} style={form?.styles?.helpItem}><RenderContent value={help} /></div>
+  {:else}<RenderContent value={help} />{/if}</NoFormItemBinding>{/key}
+{/snippet}
+
+{#snippet extraContent()}
+  {#key resetKey}<NoFormItemBinding><RenderContent value={extra} /></NoFormItemBinding>{/key}
+{/snippet}
+
 {#snippet itemLayout()}
-  <div {...prefixAttributes} data-ant-form-item class={[
-      `${componentPrefix}-item`,
-      componentTheme.className && `ant-form-css-var ${componentTheme.className}`,
-      `${componentPrefix}-item-${resolvedLayout}`,
-      hidden && `${componentPrefix}-item-hidden`,
-      status === 'error' && `${componentPrefix}-item-has-error`,
-      status === 'warning' && `${componentPrefix}-item-has-warning`,
-      status === 'success' && `${componentPrefix}-item-has-success`,
-      status === 'validating' && `${componentPrefix}-item-is-validating`,
-      ownStatus && ownFeedback.hasFeedback && `${componentPrefix}-item-has-feedback`,
-      className,
-      rootClassName
-    ]} style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}>
-    <Row {...prefixAttributes} class={[`${componentPrefix}-item-row`, componentTheme.className].filter(Boolean).join(' ')}>
+  <div {...prefixAttributes} bind:this={itemElement} data-ant-form-item
+    class={[
+      itemClasses,
+      (withVisibleHelp ?? Boolean(errors.length || warnings.length))
+        && `${componentPrefix}-item-with-help`
+    ]} style={itemStyle}>
+    <Row {...rowAttributes} {...prefixAttributes}
+      class={[`${componentPrefix}-item-row`, componentTheme.className].filter(Boolean).join(' ')}>
       {#if hasLabel}
         <Col {...prefixAttributes} {...resolvedLabelCol} class={[
           `${componentPrefix}-item-label`,
@@ -484,41 +700,34 @@
           <div {...prefixAttributes} class={`${componentPrefix}-item-control-input`}>
             <div {...prefixAttributes} bind:this={content}
               class={[`${componentPrefix}-item-control-input-content`, form?.classNames?.content]}
-              style={form?.styles?.content}>{#key resetKey}<FormItemStatusProvider value={itemStatus} meta={collector} feedback={feedbackContext}>{@render children()}</FormItemStatusProvider>{/key}</div>
+              style={form?.styles?.content}>{#key resetKey}<FormItemStatusProvider value={itemStatus} meta={collector} feedback={feedbackContext}>{@render renderControl()}</FormItemStatusProvider>{/key}</div>
           </div>
-          {#if messages.errors.length || messages.warnings.length}
-            <div {...prefixAttributes} id={descriptionId} class={[`${componentPrefix}-item-explain`, form?.classNames?.help]}
-              style={form?.styles?.help} role={messages.errors.length ? 'alert' : 'status'}>
-              {#each messages.errors as error}
-                <div {...prefixAttributes} class={[`${componentPrefix}-item-explain-error`, form?.classNames?.helpItem]}
-                  style={form?.styles?.helpItem}>{error}</div>
-              {/each}
-              {#each messages.warnings as warning}
-                <div {...prefixAttributes} class={[`${componentPrefix}-item-explain-warning`, form?.classNames?.helpItem]}
-                  style={form?.styles?.helpItem}>{warning}</div>
-              {/each}
-            </div>
-          {:else if hasHelp}
-            <div {...prefixAttributes} id={descriptionId} class={[`${componentPrefix}-item-extra`, form?.classNames?.help]}
-              style={form?.styles?.help}>
-              {#key resetKey}<NoFormItemBinding>{#if form?.classNames?.helpItem || form?.styles?.helpItem}
-                <div {...prefixAttributes} class={form?.classNames?.helpItem} style={form?.styles?.helpItem}><RenderContent value={help} /></div>
-              {:else}<RenderContent value={help} />{/if}</NoFormItemBinding>{/key}
-            </div>
-          {/if}
-          {#if hasExtra}
-            <div {...prefixAttributes} id={extraId} class={[`${componentPrefix}-item-extra`, form?.classNames?.extra]}
-              style={form?.styles?.extra}>{#key resetKey}<NoFormItemBinding><RenderContent value={extra} /></NoFormItemBinding>{/key}</div>
-          {/if}
+          <FormItemMessages
+            prefix={componentPrefix}
+            scope={prefixScope}
+            messages={layoutMessages}
+            {extraId}
+            help={hasHelp ? fallbackHelp : undefined}
+            extra={hasExtra ? extraContent : undefined}
+            item={itemElement}
+            itemClass={itemClasses}
+            {itemStyle}
+            bind:margin={messageMargin}
+            bind:withHelp={withVisibleHelp}
+          />
         </Col>
       </NoFormItemColumns>
     </Row>
+    {#if messageMargin}
+      <div {...prefixAttributes} class={`${componentPrefix}-item-margin-offset`}
+        style:margin-bottom={`${-messageMargin}px`}></div>
+    {/if}
   </div>
 {/snippet}
 
 {#snippet itemBody()}
   {#if hasLayout}{@render itemLayout()}
-  {:else}{#key resetKey}<FormItemStatusProvider value={itemStatus} feedback={feedbackContext}>{@render children()}</FormItemStatusProvider>{/key}{/if}
+  {:else}{#key resetKey}<FormItemStatusProvider value={itemStatus} feedback={feedbackContext}>{@render renderControl()}</FormItemStatusProvider>{/key}{/if}
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`form-prefix:${prefixScope}`} />{/if}{#if hasName}

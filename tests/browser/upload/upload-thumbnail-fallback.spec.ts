@@ -2,17 +2,33 @@ import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-upload-thumbnail-fallback-reference.json' with { type: 'json' };
 import { snapshotUploadThumbnailFallback } from '../upload-thumbnail-fallback-metrics';
 
+type ThumbnailSnapshot = (typeof reference.cases)[number]['result'];
+
+/** Keeps the measured image and icon while comparing the callback-only local preview. */
+function expectedThumbnail(result: ThumbnailSnapshot) {
+  if (!result.thumbnail.href?.startsWith('data:')) {
+    return result;
+  }
+
+  return {
+    ...result,
+    thumbnail: { ...result.thumbnail, tag: 'BUTTON', href: null },
+    previewHref: null
+  };
+}
+
 for (const [index, entry] of reference.cases.entries()) {
   test(`Upload thumbnail fallback matches Source for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=upload-thumbnail-fallback');
     await page.getByRole('combobox', { name: 'Upload thumbnail sample', exact: true })
       .selectOption(String(index));
 
-    await expect.poll(() => page.evaluate(snapshotUploadThumbnailFallback)).toEqual(entry.result);
+    await expect.poll(() => page.evaluate(snapshotUploadThumbnailFallback))
+      .toEqual(expectedThumbnail(entry.result));
   });
 }
 
-test('Upload thumbnail fallback preserves the row, input and source anchor until no image remains',
+test('Upload thumbnail fallback preserves the row, input and preview control until its source clears',
   async ({ page }) => {
     await page.goto('/?fixture=upload-thumbnail-fallback');
     await page.getByRole('checkbox', { name: 'Live Upload thumbnail fallback', exact: true }).check();
@@ -34,10 +50,11 @@ test('Upload thumbnail fallback preserves the row, input and source anchor until
           node.dispatchEvent(new Event('change', { bubbles: true }));
         }, step.mode);
 
-      await expect.poll(() => page.evaluate(snapshotUploadThumbnailFallback)).toEqual(step.result);
+      const expected = expectedThumbnail(step.result);
+      await expect.poll(() => page.evaluate(snapshotUploadThumbnailFallback)).toEqual(expected);
       expect(await row.evaluate((node, old) => node === old, oldRow)).toBe(true);
       expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(true);
-      sourceDisappeared ||= step.result.thumbnail.tag !== 'A';
+      sourceDisappeared ||= expected.thumbnail.tag !== 'BUTTON';
       if (!sourceDisappeared) {
         expect(await thumbnail.evaluate((node, old) => node === old, oldThumbnail)).toBe(true);
       }

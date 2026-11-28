@@ -161,6 +161,64 @@ describe('Ant Design registry', () => {
     expect(result).toContain('test results are tracked separately');
     expect(result).toContain(`/tree/${revision}/components/avatar`);
   });
+  it('validates declaration-only families and counts their coverage without a component', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'antd-registry-types-'));
+    roots.push(root);
+    const data = sample();
+    const item = data.components[0];
+    item.id = 'util';
+    item.name = 'Util';
+    item.exports = [];
+    item.typeExports = [
+      { upstream: 'GetProps', local: ['GetProps'] },
+      { upstream: 'Breakpoint', local: ['Breakpoint'] }
+    ];
+    item.features[0].evidence = ['src/lib/component.types.ts'];
+
+    const registry = projectPath(root, registryFile);
+    const index = projectPath(root, 'src/lib/index.ts');
+    await mkdir(dirname(registry), { recursive: true });
+    await mkdir(dirname(index), { recursive: true });
+    await writeFile(registry, JSON.stringify(data));
+    await writeFile(index, [
+      "export type { GetProps, Untracked } from './component.types';",
+      "export { type GridBreakpoint as Breakpoint } from './grid.types';"
+    ].join('\n'));
+    await writeFile(projectPath(root, 'src/lib/component.types.ts'),
+      'export type GetProps<T> = T; export type Untracked = never;');
+    await writeFile(projectPath(root, 'src/lib/grid.types.ts'), 'export type GridBreakpoint = "md";');
+
+    const result = await inspectRegistry(root);
+
+    expect(result.errors).toEqual([]);
+    expect(result.componentExports).toBe(0);
+    expect(coverage(item, revision)).toBe('v1-ready');
+    expect(renderReport(data, result.componentExports)).toContain('GetProps (type), Breakpoint (type)');
+
+    await writeFile(index, [
+      "export { GetProps } from './component.types';",
+      "export type { GridBreakpoint as Breakpoint } from './missing.types';"
+    ].join('\n'));
+
+    const invalid = await inspectRegistry(root);
+
+    expect(invalid.errors).toEqual([
+      'Unregistered local export: GetProps',
+      'Missing local type export: GetProps',
+      'Missing source for export: Breakpoint'
+    ]);
+  });
+  it('rejects invalid type mapping lists and duplicate public names', () => {
+    const data = sample();
+    const item = data.components[0];
+    item.typeExports = {};
+
+    expect(validateRegistry(data)).toContain('avatar: typeExports must be an array when provided');
+
+    item.typeExports = [{ upstream: 'AvatarProps', local: ['Avatar'] }];
+
+    expect(validateRegistry(data)).toContain('avatar: duplicate or invalid local export Avatar');
+  });
   it(
     'validates offline without a clone and detects missing files and unregistered exports',
     async () => {

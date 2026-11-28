@@ -15,7 +15,7 @@
 
   dayjs.extend(utc);
 
-  const CustomCalendar = generateCalendar(calendarDateAdapter);
+  const CustomCalendar = Calendar.generateCalendar(calendarDateAdapter);
   let ownerValue = $state(dayjs.utc('2024-09-15T12:34:56.789Z'));
   let ownerMode = $state<CalendarMode>('month');
   let controlledValue = $state(false);

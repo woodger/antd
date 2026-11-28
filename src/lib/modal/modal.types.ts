@@ -3,7 +3,7 @@ import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
 import type { GridResponsive } from '../grid/grid.types';
-import type { GetContainer } from '../types';
+import type { GetContainer, Locale } from '../types';
 
 export type ModalContent = string | number | boolean | null | Snippet;
 export type ModalMask = DrawerMask;
@@ -12,6 +12,9 @@ export type ModalFocusableConfig = DrawerFocusableConfig;
 export type ModalWidth = number | string | GridResponsive<number | string>;
 export type ModalButtonProps = Omit<ButtonElementProps<string | undefined>, 'nativeElement'>;
 export type ModalOkType = ButtonType | 'danger';
+
+/** Complete set of Modal action labels in the Svelte locale dictionary. */
+export type ModalLocale = Required<Pick<Locale, 'okText' | 'cancelText' | 'justOkText'>>;
 
 export type ModalSemanticName =
   'root' | 'wrapper' | 'mask' | 'container' | 'close' | 'header' | 'title' | 'body' | 'footer';

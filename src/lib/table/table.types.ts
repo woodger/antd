@@ -199,6 +199,9 @@ export interface TableColumnInput<Row extends object>
   children?: readonly TableColumnInput<Row>[];
 }
 
+/** Column definition as accepted in Table's columns array. */
+export type TableColumnProps<Row extends object = Record<string, unknown>> = TableColumnInput<Row>;
+
 /** Common properties of columns. Subsidiary Tree is set in columns. */
 export type TableColumnDefaults<Row extends object> = Partial<Omit<TableColumnInput<Row>, 'children'>>;
 

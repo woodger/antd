@@ -3,7 +3,9 @@ import {
   filterUploadFile,
   getUploadErrorMessage,
   limitUploadList,
+  resolveUploadImageSource,
   resolveUploadLinkProps,
+  resolveUploadNavigationUrl,
   uploadAccept,
   uploadIsImage,
   updateUploadList
@@ -45,7 +47,31 @@ describe('resolveUploadLinkProps', () => {
   it('preserves native attributes and callback references from object input', () => {
     const attributes = { target: '_self', onclick: () => {} };
 
-    expect(resolveUploadLinkProps(attributes)).toBe(attributes);
+    const resolved = resolveUploadLinkProps(attributes);
+
+    expect(resolved.target).toBe(attributes.target);
+    expect(resolved.onclick).toBe(attributes.onclick);
+  });
+
+  it('filters unrecognized attributes and accepts only functions as event handlers', () => {
+    const entries = {
+      title: 'Filename title',
+      onclick: '',
+      OnFocus: '',
+      href: '#ignored',
+      ping: '/telemetry',
+      'data-file': 'preview',
+      'aria-label': 'Open file'
+    };
+    const json = JSON.stringify(entries);
+
+    for (const value of [entries, json]) {
+      expect(resolveUploadLinkProps(value)).toEqual({
+        title: 'Filename title',
+        'data-file': 'preview',
+        'aria-label': 'Open file'
+      });
+    }
   });
 
   it('parses JSON attributes without changing empty values or native style strings', () => {
@@ -62,6 +88,29 @@ describe('resolveUploadLinkProps', () => {
   it('rejects invalid JSON instead of silently losing consumer attributes', () => {
     expect(() => resolveUploadLinkProps('{broken')).toThrow(SyntaxError);
   });
+});
+
+describe('Upload URLs', () => {
+  it.each(['#part', '../image.png', '//example.invalid/file', 'HTTPS://example.invalid/file'])(
+    'preserves a web URL %s', url => {
+      expect(resolveUploadNavigationUrl(url)).toBe(url);
+      expect(resolveUploadImageSource(url)).toBe(url);
+    }
+  );
+
+  it.each(['', 'https://', 'javascript:', ' JaVaScRiPt:\t', 'data:text/html,'])(
+    'rejects a malformed or unsupported destination %j', url => {
+      expect(resolveUploadNavigationUrl(url)).toBeUndefined();
+      expect(resolveUploadImageSource(url)).toBeUndefined();
+    }
+  );
+
+  it.each(['data:image/png;base64,', 'blob:https://example.invalid/image'])(
+    'keeps local media %s restricted to image sources', url => {
+      expect(resolveUploadImageSource(url)).toBe(url);
+      expect(resolveUploadNavigationUrl(url)).toBeUndefined();
+    }
+  );
 });
 
 describe('Upload source list and accept semantics', () => {

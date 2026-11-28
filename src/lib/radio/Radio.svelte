@@ -6,10 +6,12 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useWave } from '../wave/wave.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { useFormFeedback } from '../form/form-feedback-context';
   import { useRadioGroup, useRadioOptionType } from './radio-context';
   import { connectRadio, syncRadioPeers } from './radio.dom';
   import { createCheckableClickLock } from '../checkable.dom';
   import { getRadioPrefixCss } from './radio-prefix.engine';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { RadioChangeEvent, RadioProps } from './radio.types';
 
@@ -26,6 +28,7 @@
   const wave = useWave('Radio', () => resolvedDisabled);
   const form = useForm();
   const field = useFormField(() => ref);
+  const formFeedback = useFormFeedback();
   const group = useRadioGroup();
   const optionType = useRadioOptionType();
   const initialDefault = untrack(() => props.defaultChecked ?? false);
@@ -38,7 +41,9 @@
   let radioPrefix = $derived(config.getPrefixCls('radio', props.prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   let prefix = $derived(`${radioPrefix}${button ? '-button' : ''}`);
-  let prefixCss = $derived(getRadioPrefixCss(radioPrefix, rootPrefix));
+  const runtimeStyles = useRuntimeStyles();
+  const hasCustomPrefix = $derived(radioPrefix !== 'ant-radio' || rootPrefix !== 'ant');
+  let prefixCss = $derived(runtimeStyles && getRadioPrefixCss(radioPrefix, rootPrefix));
   let resolvedChecked = $derived(group ? group.value === value : checked ?? initialDefault);
   let resolvedDefault = $derived(group ? group.defaultValue === value : initialDefault);
   let resolvedDisabled = $derived(
@@ -222,7 +227,7 @@
     resolvedDisabled && `${prefix}-wrapper-disabled`,
     config.direction === 'rtl' && `${prefix}-wrapper-rtl`,
     group?.block && `${prefix}-wrapper-block`,
-    field && `${prefix}-wrapper-in-form-item`,
+    formFeedback.isFormItemInput && `${prefix}-wrapper-in-form-item`,
     config.radio?.class,
     props.class,
     props.rootClassName,
@@ -231,8 +236,8 @@
   ]} style={rootStyle} title={props.title} {@attach wave}
   data-ant-radio-wrapper={!button || undefined}
   data-ant-radio-button-wrapper={button || undefined}
-  data-ant-radio-prefix={prefixCss ? radioPrefix : undefined}
-  data-ant-radio-global={prefixCss ? rootPrefix : undefined}
+  data-ant-radio-prefix={hasCustomPrefix ? radioPrefix : undefined}
+  data-ant-radio-global={hasCustomPrefix ? rootPrefix : undefined}
   onclick={clickLock.label}
   onmouseenter={event => props.onMouseEnter?.(event)}
   onmouseleave={event => props.onMouseLeave?.(event)}>

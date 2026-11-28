@@ -42,14 +42,38 @@ Placeholder=true uses the upstream img background. A snippet renders until load
 and can render on its own without preview when src is missing. After mount,
 a cached complete img is handled so the placeholder can clear.
 
-Preview configuration includes src, open, onOpenChange, afterOpenChange, cover,
-closeIcon, mask, focusTrap, movable, wheel, scaleStep, minScale, maxScale, and
-onTransform. Preview.src can differ from the thumbnail. Open remains controlled
-when onOpenChange is omitted. Without open, the component owns state.
+`placeholder={{ progress: true }}` replaces the thumbnail and preview with an
+indeterminate loading surface. The owner enables the thumbnail request by
+setting `progress` to `false` or removing the progress configuration.
+An ordinary placeholder snippet can cover the resumed request until the image loads.
+`progress.percent` rounds finite values and clamps them to 0–100. A finite
+value gives the surface a progressbar role and a percentage label. An omitted
+or non-finite value sets `aria-busy` and announces `Loading` in a polite status.
+
+`progress.render` takes a snippet with the default rail and the rounded
+percentage. The rail snippet renders when a finite percentage is available.
+For indeterminate progress, the render snippet receives `0`. The `root`,
+`content`, `rail`, and `indicator` slots accept
+`classNames.placeholder.progress` and CSS strings in `styles.placeholder.progress`.
+The progress root takes `width`, `height`, `styles.root`, and `style`, followed
+by `styles.placeholder.progress.root`. [React measurements](../../../tests/browser/fixtures/ant-design-image-progress-reference.json)
+
+Preview configuration includes src, alt, open, onOpenChange, afterOpenChange,
+motionName, cover, closeIcon, mask, focusTrap, movable, wheel, scaleStep, minScale,
+maxScale, and onTransform. Open remains controlled when onOpenChange is omitted.
+Without open, the component owns state.
 Programmatic open changes leave onOpenChange untouched. Cover accepts a boolean,
 snippet, or { coverNode, placement }, with top, bottom, and center placement.
 As in the 6.6.8 runtime, default cover=true creates an empty hover surface.
 CloseIcon accepts a boolean, null, or snippet. False and null hide the button.
+
+`preview.src` and `preview.alt` set the preview source and description. The
+thumbnail keeps its own source and description. Omit `preview.alt` to reuse
+the thumbnail's `alt`. An explicit `undefined` removes the preview image's
+alt attribute, and an empty string leaves it empty. The viewer uses the
+localized preview label when its alternative text is absent or empty.
+`imageRender` and `actionsRender` receive the configured image metadata
+even when the visible image uses a fallback. [React measurements](../../../tests/browser/fixtures/ant-design-image-preview-metadata-reference.json)
 
 The viewer is a native dialog and opens only after SSR. Its DOM stays mounted
 after the first opening. FocusTrap defaults to true. False allows focus outside
@@ -57,8 +81,48 @@ the viewer. Escape closes the top preview and focus returns to the opener.
 Closing or unmounting releases scroll unless an open host Modal still needs
 the lock. Mask accepts a boolean or { enabled, blur, closable }. Closable
 defaults to true. ClassNames.popup.root on Image and ImagePreviewGroup and
-preview.zIndex apply to the viewer. AfterOpenChange follows native visibility
-changes. The rc-motion fade timing is still outside the port.
+preview.zIndex apply to the viewer.
+
+`preview.getContainer` accepts a selector, an `Element`, a `DocumentFragment`
+such as a `ShadowRoot`, a getter, or `false`. `false` keeps the viewer inline.
+A local setting takes priority over `ConfigProvider.getPopupContainer`. The
+selected getter receives no arguments and runs in the browser, including while
+the preview is closed. The default is the nearest host dialog or `document.body`.
+A missing selector uses `document.body`. The viewer appears once it is connected
+to the document, including when the owner inserts a detached target or fragment.
+For a nested preview with `focusTrap: false`, use a target within its host dialog
+to keep the preview interactive.
+
+Changing the resolved container recreates the viewer panel while preserving the
+transform and opener. The new panel reports `afterOpenChange(true)` after its
+opening phase. A different getter that returns the same target preserves the
+panel and focused control. A portaled preview inherits the
+owner's CSS variables, and `styles.popup.root` can override them. Load the
+stylesheet inside a `ShadowRoot` used as a destination. [React measurements](../../../tests/browser/fixtures/ant-design-image-container-reference.json)
+
+## Preview motion
+
+`preview.motionName` defaults to `<image-prefix>-preview-fade`. The first
+opening uses `appear`, later openings use `enter`, and closing uses `leave`.
+Each phase applies the base name and its phase, start, and active classes to
+the viewer root. The built-in motion fades the viewer and scales its body with
+the theme's `motionDurationSlow`. A custom name uses the corresponding CSS
+transition or keyframe animation on the viewer root.
+
+A thumbnail click or keyboard activation sets the body transform origin to the
+event target's center in viewport coordinates. Programmatic opening before the
+first thumbnail activation uses the origin from `styles.popup.body` or CSS.
+An individual Image keeps the last thumbnail origin across close and reopen.
+An independent `previewPrefixCls` keeps the body scaling and the source motion
+name.
+
+`onOpenChange` requests a visibility change. `afterOpenChange` runs after the
+last active phase settles. Closing retains the native dialog and its scroll
+lock through the exit, then restores focus before the callback. An empty motion
+name, a theme with `token.motion: false`, and the browser's reduced-motion
+preference skip the animation. Svelte also completes a named phase when its CSS
+produces no effect. In the React reference, such a name can leave the preview
+visible after closing. [React measurements](../../../tests/browser/fixtures/ant-design-image-motion-reference.json)
 
 The default transform is x=y=rotate=0, scale=1, and flipX=flipY=false.
 MinScale defaults to 1, maxScale to 50, and scaleStep to 0.5. Toolbar zoom
@@ -78,10 +142,38 @@ contains transform and image, and toolbar info also has current, total, and
 actions. Call info.actions.onReset to reset. Native Pointer Events and capture
 handle mouse and touch interaction and clean up on unmount.
 
-Themes, RTL, Russian and English accessible labels, and reduced motion are
-supported. The image recipe extracts 48 rules and excludes the progress wrapper
-and rc-motion. Icons come from Ant Design Icons SVG 4.6.0 with the existing
-MIT license. The fixture is `?fixture=image`.
+## Preview action buttons
+
+`actionsRender(original, info)` receives the six toolbar buttons as snippets in
+`info.icons`. The snippets retain the button labels, actions, and disabled states.
+`prevIcon` and `nextIcon` are available for groups with at least two images.
+Render `original()` to use the complete toolbar with its semantic styles.
+
+```svelte
+<script lang="ts">
+  import { Image, type ImagePreviewRenderInfo } from '@woodger/antd';
+  import type { Snippet } from 'svelte';
+</script>
+
+{#snippet toolbar(_original: Snippet, info: ImagePreviewRenderInfo)}
+  <div>
+    {@render info.icons.zoomOutIcon()}
+    {@render info.icons.zoomInIcon()}
+  </div>
+{/snippet}
+
+<Image src="/photo.jpg" alt="Photo" preview={{ actionsRender: toolbar }} />
+```
+
+The standard Image and ImagePreviewGroup wrappers replace `preview.icons` with
+their built-in artwork, as in Ant Design 6.6.8. Image semantic resolvers receive
+that effective record. Use `closeIcon` to customize the close control and
+`actionsRender` to customize the toolbar. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
+
+The preview supports themes, RTL, Russian and English accessible labels, and
+reduced motion. The image recipe extracts 58 rules and four progress keyframes.
+Icons come from Ant Design Icons SVG 4.6.0 with the existing MIT license.
+The fixtures are `?fixture=image` and `?fixture=image-motion`.
 
 ConfigProvider.theme.components.Image sets zIndexPopup, previewOperationSize,
 previewOperationColor, previewOperationHoverColor, previewOperationColorDisabled,
@@ -89,18 +181,49 @@ and progressAnimationDuration. The shared theme applies to the thumbnail and
 viewer, including ImagePreviewGroup. Aliases, algorithms, cssVar prefix and key,
 and nested providers are supported. `styles.root` takes priority over thumbnail
 variables. A theme change preserves the viewer, transforms, current, and focus.
-ProgressAnimationDuration is currently available as a CSS variable.
-Placeholder.progress and its animation remain outside the port.
+`progressAnimationDuration` controls the ink and rail animations. The browser
+fixture `?fixture=image-progress` checks animation, progress updates, and the
+return to the interactive thumbnail.
 
 The viewer adds 1 to the owner layer. An explicit `preview.zIndex` sets the layer,
-including 0. A root viewer without an explicit value uses `zIndexPopup`. The
-browser orders native dialogs in the top layer. With `preview.zIndex=0`, React
+including 0. A root viewer uses `styles.popup.root` for its custom layer and
+defaults to `zIndexPopup`. The browser orders native dialogs in the top layer.
+With `preview.zIndex=0`, React
 6.6.8 uses the Image CSS token, and Svelte applies 0. [Owner layer](../theme-context.md#layering-nested-panels)
 
-The port supports styles.root on Image and classNames.popup.root on Image and
-ImagePreviewGroup. The remaining semantic slots, placeholder progress and render,
-ConfigProvider.image, getContainer, icons and React info.icons wrappers, and
-upstream fade, appear, leave, and mousePosition motion are still outside the port.
-Deprecated aliases are excluded. The pinned UMD measurements confirm styles.root
-and classNames.popup.root. Upstream omits nested preview.classNames from its
-current preview type and ignores it. [Supported styling measurements](../../../tests/reference/ant-design-image-current-styling-observation.json)
+## Semantics and provider defaults
+
+`classNames` and `styles` accept a slot record or a resolver `({ props }) => slots`.
+The slots `root`, `image`, and `cover` address the thumbnail wrapper, its native
+`img`, and the preview cover. Both Image and ImagePreviewGroup expose `popup.root`,
+`popup.mask`, `popup.body`, `popup.footer`, `popup.actions`, and `popup.close`.
+The actions slot applies to the original toolbar when a snippet renders it.
+
+`ConfigProvider.image` supplies `class`, `style`, `fallback`, `classNames`,
+`styles`, and `preview.mask` and `preview.closeIcon` defaults. An omitted `image`
+inherits the parent record. An explicit record replaces it, including an empty
+object. The fallback applies to Image and its standalone viewer. A group viewer
+uses the group's own `fallback`.
+
+Classes accumulate from the provider and the component. Thumbnail CSS declarations
+apply in provider-to-local order. Within the `image` slot, each layer's `style`
+comes after its semantic CSS. While progress is active, `style` applies to its root.
+A local `styles.popup` replaces each supplied slot, and a local
+`styles.placeholder.progress` replaces that progress style record. The preview layer
+applies its resolved `z-index` after `styles.popup.root`.
+
+Preview mask fields inherit individually. An undefined close icon inherits from
+the provider. In the Svelte API, `closeIcon: null` hides the close button.
+The pinned React example with a provider icon renders that icon for a local
+`null`. React also flattens nested progress classes in the test case. Svelte
+applies the progress classes from both layers.
+
+An Image semantic resolver receives the effective `preview`, including its
+container and a boolean `mask`. The resolver receives `preview: null` when
+preview is disabled. A group resolver receives its
+items and other group props except `preview` and `previewPrefixCls`. The provider's
+resolver can receive either shape. Use the top-level semantic fields for settings
+that affect the viewer. In the pinned React capture, the semantic fields under
+`ConfigProvider.image.preview` have no effect. [React measurements](../../../tests/browser/fixtures/ant-design-image-semantics-reference.json)
+
+Remaining work covers upstream fade, appear, leave, and mouse-position motion.

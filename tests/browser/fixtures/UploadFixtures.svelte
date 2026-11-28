@@ -1,11 +1,9 @@
 <script lang="ts">
   import {
     Upload,
-    UploadDragger,
     Button,
     Form,
     createForm,
-    UPLOAD_LIST_IGNORE,
     type UploadFile,
     type UploadChangeParam,
     type UploadRequestOptions
@@ -81,7 +79,7 @@
         }
         : undefined}
       beforeUpload={async file => {
-        if (file.name.startsWith('ignore')) return UPLOAD_LIST_IGNORE;
+        if (file.name.startsWith('ignore')) return Upload.LIST_IGNORE;
         if (file.name.startsWith('reject')) throw Error('rejected');
         if (mode === 'manual') return false;
         if (mode === 'transform')
@@ -95,7 +93,7 @@
       <Button disabled={readonly || undefined}>Choose files</Button>
     </Upload>
   {/if}
-  <UploadDragger
+  <Upload.Dragger
     aria-label="Drop files"
     multiple
     accept=".txt"
@@ -107,7 +105,7 @@
     class="ant-upload-text"
   >Drop or select files</p><p
     class="ant-upload-hint"
-  >Text files</p></UploadDragger>
+  >Text files</p></Upload.Dragger>
   <Upload
     aria-label="Default upload"
     defaultFileList={[{ uid: 'initial', name: 'initial.txt', status: 'done' }]}

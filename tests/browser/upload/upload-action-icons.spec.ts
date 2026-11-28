@@ -2,6 +2,15 @@ import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-upload-action-icons-reference.json' with { type: 'json' };
 import { snapshotUploadActionIcons } from '../upload-action-icons-metrics';
 
+type ActionSnapshot = (typeof reference.cases)[number]['result'];
+
+/** The fixture's image data previews invoke the callback through a button. */
+function expectedControls(result: ActionSnapshot) {
+  return result.map(row => row.map(control => control.tag === 'A'
+    ? { ...control, tag: 'BUTTON' }
+    : control));
+}
+
 for (const [index, entry] of reference.cases.entries()) {
   test(`Upload action icons match Source content and visibility for ${entry.sample.id}`,
     async ({ page }) => {
@@ -9,7 +18,8 @@ for (const [index, entry] of reference.cases.entries()) {
       await page.getByRole('combobox', { name: 'Upload action sample', exact: true })
         .selectOption(String(index));
 
-      await expect.poll(() => page.evaluate(snapshotUploadActionIcons)).toEqual(entry.result);
+      await expect.poll(() => page.evaluate(snapshotUploadActionIcons))
+        .toEqual(expectedControls(entry.result));
     });
 }
 
@@ -59,7 +69,8 @@ test('Upload action icon updates preserve controls, input and the outside editor
           node.dispatchEvent(new Event('change', { bubbles: true }));
         }, step.mode);
 
-      await expect.poll(() => page.evaluate(snapshotUploadActionIcons)).toEqual(step.result);
+      await expect.poll(() => page.evaluate(snapshotUploadActionIcons))
+        .toEqual(expectedControls(step.result));
       expect(await preview.evaluate((node, old) => node === old, oldPreview)).toBe(true);
       expect(await download.evaluate((node, old) => node === old, oldDownload)).toBe(true);
       expect(await remove.evaluate((node, old) => node === old, oldRemove)).toBe(true);

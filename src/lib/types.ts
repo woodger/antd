@@ -34,7 +34,7 @@ export type PopupOverflow = 'viewport' | 'scroll';
 /** Scroll targeted Affix/Anchor; getter is only invoked in the browser. */
 export type GetTargetContainer = () => HTMLElement | Window;
 
-/** Container Modal/Drawer: false leaves DOM in place; the function is called only in the browser. */
+/** Container for Modal, Drawer, or Image preview. False keeps it inline. Getters run in the browser. */
 export type GetContainer = string | Element | DocumentFragment
   | (() => Element | DocumentFragment) | false;
 
@@ -62,7 +62,7 @@ export interface ThemeConfig extends DesignTokenConfig {
   hashed?: boolean;
   /** Prefix by default ant; key is generated for each provider with local theme. */
   cssVar?: { prefix?: string; key?: string; };
-  /** Components use published CSS; the setting is inherited together with the source theme. */
+  /** New component instances use prebuilt rules. Token variables stay active. */
   zeroRuntime?: boolean;
 }
 

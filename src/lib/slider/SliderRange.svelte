@@ -23,9 +23,10 @@
   import { useSliderInternal } from './slider-internal-context';
   import { sliderSemantics } from './slider-semantic.engine';
   import { getSliderPrefixCss } from './slider-prefix.engine';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { SliderRangeProps } from './slider-range.types';
-  import TooltipPopup from '../tooltip/TooltipPopup.svelte';
+  import SliderTooltip from './SliderTooltip.svelte';
 
   let { value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
     SliderRangeProps = $props();
@@ -55,7 +56,8 @@
   let blurCallbacks: Pick<SliderRangeProps, 'onBlur' | 'onblur'> = {};
   let prefixCls = $derived(config.getPrefixCls('slider', props.prefixCls));
   let customPrefix = $derived(prefixCls !== 'ant-slider');
-  let prefixCss = $derived(getSliderPrefixCss(prefixCls));
+  const runtimeStyles = useRuntimeStyles();
+  let prefixCss = $derived(runtimeStyles && getSliderPrefixCss(prefixCls));
   let orientation = $derived(props.orientation ?? 'horizontal');
   let direction = $derived(getSliderDirection(orientation, props.reverse ?? false,
     (internal?.direction ?? config.direction) === 'rtl'));
@@ -639,28 +641,12 @@
         onchange={handleChange} />
     </div>
     {#if props.tooltip !== false && props.tooltip?.open}
-      <TooltipPopup title={formatTooltip(point)}
+      <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
         ownerClassName={`${prefixCls}-tooltip`}
         open={!disabledState[0] && props.tooltip.formatter !== null && !draggingDelete}
-        anchor={handles[index]} describe={inputs[index]} trigger={inputs[index]}
+        anchor={handles[index]} trigger={inputs[index]}
         placement={props.tooltip.placement ?? (orientation === 'vertical'
           ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}
-        arrow={props.tooltip.arrow}
-        color={props.tooltip.color}
-        prefixCls={props.tooltip.prefixCls}
-        openClassName={props.tooltip.openClassName}
-        fresh={props.tooltip.fresh}
-        id={props.tooltip.id}
-        disabled={props.tooltip.disabled}
-        unique={props.tooltip.unique}
-        forceRender={props.tooltip.forceRender}
-        zIndex={props.tooltip.zIndex}
-        align={props.tooltip.align}
-        builtinPlacements={props.tooltip.builtinPlacements}
-        onPopupAlign={props.tooltip.onPopupAlign}
-        destroyOnHidden={props.tooltip.destroyOnHidden}
-        autoAdjustOverflow={props.tooltip.autoAdjustOverflow}
-        getPopupContainer={props.tooltip.getPopupContainer || config.getPopupContainer}
         onDismiss={() => { tooltipDismissed = true; }} />
     {/if}
   {/each}
@@ -681,29 +667,11 @@
     </div>
   {/if}
   {#if props.tooltip === false || !props.tooltip?.open}
-    <TooltipPopup title={tooltipTitle} open={tooltipOpen} anchor={handles[tooltipIndex]}
-      ownerClassName={`${prefixCls}-tooltip`}
-      describe={inputs[tooltipIndex]} trigger={inputs[tooltipIndex]}
+    <SliderTooltip title={tooltipTitle} open={tooltipOpen} options={props.tooltip}
+      ownerClassName={`${prefixCls}-tooltip`} anchor={handles[tooltipIndex]}
+      trigger={inputs[tooltipIndex]}
       placement={props.tooltip === false ? 'top' : props.tooltip?.placement
         ?? (orientation === 'vertical' ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}
-      arrow={props.tooltip === false ? false : props.tooltip?.arrow}
-      color={props.tooltip === false ? undefined : props.tooltip?.color}
-      prefixCls={props.tooltip === false ? undefined : props.tooltip?.prefixCls}
-      openClassName={props.tooltip === false ? undefined : props.tooltip?.openClassName}
-      fresh={props.tooltip === false ? undefined : props.tooltip?.fresh}
-      id={props.tooltip === false ? undefined : props.tooltip?.id}
-      disabled={props.tooltip === false ? undefined : props.tooltip?.disabled}
-      unique={props.tooltip === false ? undefined : props.tooltip?.unique}
-      forceRender={props.tooltip === false ? undefined : props.tooltip?.forceRender}
-      zIndex={props.tooltip === false ? undefined : props.tooltip?.zIndex}
-      align={props.tooltip === false ? undefined : props.tooltip?.align}
-      builtinPlacements={props.tooltip === false ? undefined : props.tooltip?.builtinPlacements}
-      onPopupAlign={props.tooltip === false ? undefined : props.tooltip?.onPopupAlign}
-      destroyOnHidden={props.tooltip === false ? undefined : props.tooltip?.destroyOnHidden}
-      autoAdjustOverflow={props.tooltip === false ? undefined : props.tooltip?.autoAdjustOverflow}
-      getPopupContainer={(props.tooltip === false ? undefined : props.tooltip?.getPopupContainer)
-        || config.getPopupContainer}
-
       onDismiss={() => { tooltipDismissed = true; }} />
   {/if}
 </div>

@@ -139,6 +139,35 @@ can reopen it. Disabled hides the tooltip. Text supplements
 the input's `aria-describedby` and preserves FormItem help or
 error. Tooltip display does not call numeric callbacks.
 
+`tooltip.alignPoint` uses the pointer-entry position for single
+and pinned range tooltips. The point stays fixed as the pointer
+moves inside the control or the value changes. Another entry
+updates the point for that thumb. Focus before the first entry
+uses the thumb. The active range tooltip and the shared
+`Tooltip.UniqueProvider` panel track the current thumb. Toggling
+`alignPoint` updates the open tooltip in place. The inherited
+Tooltip trigger controls pointer capture, and its semantic
+callbacks receive the requested `alignPoint` value.
+[Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-slider-point-reference.json)
+
+`tooltip.onOpenChange(next)` reports a Tooltip action request. The
+owner can accept it by updating `tooltip.open`. Slider also opens
+its tooltip on hover, focus, and drag when `open` is omitted.
+`trigger`, `showAction`, `hideAction`, and the mouse and focus
+delays govern requests. With delegated actions, Escape and an
+enabled outside dismissal request closure. A zero-delay hover can
+report both the pointer and compatibility mouse events. A delayed
+request uses the current `open` state when its timer fires.
+
+`tooltip.afterOpenChange(next)` runs after the actual transition
+of a separate tooltip. A pinned range reports each thumb's
+transition. The active range uses one tooltip, and
+`Tooltip.UniqueProvider` owns the shared transition.
+`tooltip.motion.motionName` selects custom CSS motion. An empty
+name, disabled theme motion, or reduced motion settles the
+visibility change without animation.
+[Slider tooltip reference and event traces](../../../tests/browser/fixtures/ant-design-slider-tooltip-reference.json)
+
 `tooltip.destroyOnHidden` works in all three Slider tooltip
 modes. Precedence and lazy SSR follow standalone Tooltip.
 Content is retained by default. Inside Tooltip.UniqueProvider,
@@ -257,10 +286,9 @@ The current `SliderTooltipConfig` retains 12 placements, a text
 formatter, native popover, and input description. The container
 resolves from `tooltip.getPopupContainer`, then
 `ConfigProvider.getPopupContainer`. Slider has no root
-`getPopupContainer`. Full `SliderTooltipProps` and the upstream
-focus opening rules are partially ported. The full single-mode
-lifecycle and callback API remains pending. The native numeric,
-form, and event contracts described above are preserved.
+`getPopupContainer`. The rest of `SliderTooltipProps` and the
+upstream focus release rules remain in the migration audit.
+[Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,
 marks and dots, and handles. The empty string and `undefined`

@@ -117,6 +117,8 @@ export interface TooltipProps {
   zIndex?: number;
   /** @defaultValue 'top' */
   placement?: TooltipPlacement;
+  /** Positions a separate popup at the click, context menu, or pointer-entry coordinates. */
+  alignPoint?: boolean;
   /** Superimposed on top of the selected placements entry; nested overflow is replaced in its entirety. */
   align?: TooltipAlignConfig;
   /** Replaces the entire automatically prepared map, including an empty object. */
@@ -160,6 +162,18 @@ export interface TooltipProps {
 /** Parameters Tooltip Slider pens; formatter=null disables the contents of the hint. */
 export interface SliderTooltipConfig {
   open?: boolean;
+  /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
+  onOpenChange?: TooltipProps['onOpenChange'];
+  /** Runs for each separate tooltip after its actual enter or leave finishes. */
+  afterOpenChange?: TooltipProps['afterOpenChange'];
+  motion?: TooltipProps['motion'];
+  trigger?: TooltipProps['trigger'];
+  showAction?: TooltipProps['showAction'];
+  hideAction?: TooltipProps['hideAction'];
+  mouseEnterDelay?: TooltipProps['mouseEnterDelay'];
+  mouseLeaveDelay?: TooltipProps['mouseLeaveDelay'];
+  focusDelay?: TooltipProps['focusDelay'];
+  blurDelay?: TooltipProps['blurDelay'];
   /** Disables the participation of handle prompts in Tooltip.UniqueProvider. */
   unique?: TooltipProps['unique'];
   /** Forwarded to each Slider tooltip. The hidden ID follows fresh. */
@@ -180,6 +194,8 @@ export interface SliderTooltipConfig {
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
+  /** Uses the pointer entry for single and pinned range tooltips. Active range follows the thumb. */
+  alignPoint?: TooltipProps['alignPoint'];
   align?: TooltipAlignConfig;
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   onPopupAlign?: TooltipProps['onPopupAlign'];

@@ -2,6 +2,20 @@
 // vendor/LICENSE.rc-trigger.
 import type { PopupArea } from './popup-position.engine';
 
+export interface PopupPoint {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Captures viewport coordinates. Clicks without pointer coordinates use the trigger element. */
+export function getPopupEventPoint(event: MouseEvent): PopupPoint | undefined {
+  if (event.type === 'click' && event.detail === 0 && event.clientX === 0 && event.clientY === 0) {
+    return undefined;
+  }
+
+  return { x: event.clientX, y: event.clientY };
+}
+
 /** Finds ancestors who limit the visible area or report scrolling. */
 export function getPopupScrollers(
   element: Element,
@@ -22,6 +36,36 @@ export function getPopupScrollers(
   }
 
   return nodes;
+}
+
+/** Watches the viewport and the scroll containers of both ends of an open popup. */
+export function watchPopupViewport(
+  anchor: Element,
+  popup: Element,
+  onChange: () => void,
+  target?: HTMLElement | ShadowRoot
+) {
+  const view = popup.ownerDocument.defaultView;
+  if (!view) {
+    return;
+  }
+
+  const from = target && 'host' in target ? null : target ?? popup.parentElement;
+  const anchorScrollers = getPopupScrollers(anchor);
+  const popupScrollers = getPopupScrollers(popup, from);
+  const scrollers = new Set<EventTarget>([view, ...anchorScrollers, ...popupScrollers]);
+  for (const scroller of scrollers) {
+    scroller.addEventListener('scroll', onChange, { passive: true });
+  }
+  view.addEventListener('resize', onChange, { passive: true });
+
+  // The popup owner releases these subscriptions when the click surface closes.
+  return () => {
+    for (const scroller of scrollers) {
+      scroller.removeEventListener('scroll', onChange);
+    }
+    view.removeEventListener('resize', onChange);
+  };
 }
 
 /** Reads the numerical size of CSSOM and frames 0 for auto. */

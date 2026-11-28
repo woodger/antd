@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { FloatButton, FloatButtonGroup, FloatButtonBackTop, ConfigProvider } from '@woodger/antd';
+  import { FloatButton, ConfigProvider } from '@woodger/antd';
   import type { FloatButtonShape, FloatButtonPlacement } from '@woodger/antd';
 
   let { kind, startOpen = false }: { kind?: string; startOpen?: boolean } = $props();
@@ -47,7 +47,7 @@
   content="Two"
   onclick={() => { groupClicks++; }}
 />{/snippet}
-{#snippet top()}<FloatButtonBackTop
+{#snippet top()}<FloatButton.BackTop
   aria-label="Group back to top"
   visibilityHeight={0}
   target={() => scrollArea ?? null}
@@ -123,7 +123,7 @@
     <div style={'position:relative;'
       + 'margin:150px 140px;'
       + 'min-height:60px'}>
-      <FloatButtonGroup
+      <FloatButton.Group
         id="fixture-floating-group"
         aria-label="Floating menu"
         class="ant-float-btn-pure fixture-floating-group"
@@ -154,7 +154,7 @@
           : undefined}
       >
         {@render one()}{@render two()}{@render top()}
-      </FloatButtonGroup>
+      </FloatButton.Group>
     </div>
     <div
       id="float-scroll"
@@ -170,7 +170,7 @@
     <button type="button" onclick={() => {
       if (scrollArea) scrollArea.scrollTop = 280;
     }}>Scroll floating target</button>
-    <FloatButtonBackTop
+    <FloatButton.BackTop
       id="fixture-back-top"
       aria-label="Back to top"
       class={targetMode === 'window' || targetMode === 'document' ? '' : 'ant-float-btn-pure'}

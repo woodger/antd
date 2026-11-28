@@ -10,7 +10,10 @@
     UploadListOptions,
     UploadItemRenderActions
   } from './upload.types';
-  import { getUploadErrorMessage, resolveUploadLinkProps, uploadIsImage } from './upload.engine';
+  import {
+    getUploadErrorMessage, resolveUploadImageSource, resolveUploadLinkProps, resolveUploadLinkRel,
+    resolveUploadNavigationUrl, uploadIsImage
+  } from './upload.engine';
   import { previewImage } from './upload-preview.dom';
   import Button from '../button/Button.svelte';
   import UploadIcon from './UploadIcon.svelte';
@@ -71,8 +74,16 @@
   let picture = $derived(listType !== 'text');
   let card = $derived(listType === 'picture-card' || listType === 'picture-circle');
   let source = $derived(file.thumbUrl || thumbnail || file.url);
+  let fileHref = $derived(resolveUploadNavigationUrl(file.url));
+  let previewHref = $derived(fileHref ?? resolveUploadNavigationUrl(source));
+  let imageSource = $derived(resolveUploadImageSource(source));
   let image = $derived(isImageUrl({ ...file, thumbUrl: file.thumbUrl ?? thumbnail }));
   let linkAttributes = $derived(resolveUploadLinkProps(file.linkProps));
+  let linkRel = $derived(resolveUploadLinkRel(linkAttributes.target, linkAttributes.rel));
+  let thumbnailClass = $derived([
+    `${prefixCls}-list-item-thumbnail`,
+    !image && `${prefixCls}-list-item-file`
+  ]);
   let message = $derived(getUploadErrorMessage(file.response, file.error, locale.uploadError));
   $effect.pre(() => {
     if (file.status !== 'removed') status = file.status;
@@ -115,13 +126,19 @@
   function download(currentFile: UploadFile<T>) {
     if (onDownload) {
       onDownload(currentFile);
+      return;
     }
-    else if (currentFile.url) {
-      window.open(currentFile.url, '_blank', 'noopener');
+
+    const href = resolveUploadNavigationUrl(currentFile.url);
+    if (href) {
+      window.open(href, '_blank', 'noopener');
     }
   }
   function handleNameClick(event: MouseEvent & { currentTarget: EventTarget & HTMLAnchorElement; }) {
-    linkAttributes.onclick?.(event);
+    const handler = linkAttributes.onclick;
+    if (handler) {
+      handler.call(file.linkProps, event);
+    }
 
     if (!event.defaultPrevented) preview(event);
   }
@@ -161,7 +178,8 @@
   [data-ant-upload-item-container] :global(.ant-tooltip-trigger) { display:block; }
   :global([data-ant-upload-list-type="picture-card"]) [data-ant-upload-item-container] :global(.ant-tooltip-trigger),
   :global([data-ant-upload-list-type="picture-circle"]) [data-ant-upload-item-container] :global(.ant-tooltip-trigger) { height:100%; }
-  button[data-ant-upload-item-name] {
+  button[data-ant-upload-item-name],
+  button[data-ant-upload-preview-button] {
     padding:0;
     border:0;
     background:transparent;
@@ -176,8 +194,24 @@
 {#snippet downloadIcon()}{#if options.downloadIcon}{@render options.downloadIcon(file)}{:else}<UploadIcon name="download" />{/if}{/snippet}
 {#snippet removeIcon()}{#if options.removeIcon}{@render options.removeIcon(file)}{:else}<UploadIcon name="delete" />{/if}{/snippet}
 {#snippet previewIcon()}{#if options.previewIcon}{@render options.previewIcon(file)}{:else}<UploadIcon name="eye" />{/if}{/snippet}
+{#snippet thumbnailContent()}
+  {#if image && imageSource}
+    <img class={`${prefixCls}-list-item-image`} src={imageSource} alt={file.name}
+      crossorigin={file.crossOrigin} />
+  {:else}
+    {@render fileIcon()}
+  {/if}
+{/snippet}
 {#snippet actions()}
-  {#if card && show(options.showPreviewIcon, true) && source}<a href={file.url || source} target="_blank" rel="noopener noreferrer" aria-label={locale.previewFile} title={locale.previewFile} onclick={preview}>{@render previewIcon()}</a>{/if}
+  {#if card && show(options.showPreviewIcon, true) && source}
+    {#if previewHref}
+      <a href={previewHref} target="_blank" rel="noopener noreferrer" aria-label={locale.previewFile}
+        title={locale.previewFile} onclick={preview}>{@render previewIcon()}</a>
+    {:else if onPreview}
+      <button type="button" data-ant-upload-preview-button aria-label={locale.previewFile}
+        title={locale.previewFile} onclick={() => preview()}>{@render previewIcon()}</button>
+    {/if}
+  {/if}
   {#if show(options.showDownloadIcon, false) && status === 'done'}<Button type="text" size="small" class={`${prefixCls}-list-item-action`} disabled={false} aria-label={locale.downloadFile} title={locale.downloadFile} onclick={() => download(file)} icon={downloadIcon} />{/if}
   {#if show(options.showRemoveIcon, !disabled)}<Button type="text" size="small" class={`${prefixCls}-list-item-action`} {disabled} aria-label={locale.removeFile} title={locale.removeFile} onclick={() => onRemove(file)} icon={removeIcon} />{/if}
 {/snippet}
@@ -192,12 +226,19 @@
         `${prefixCls}-list-item-thumbnail`,
         status !== 'uploading' && `${prefixCls}-list-item-file`
       ]}>{@render fileIcon()}</div>
-    {:else}<a class={[
-        `${prefixCls}-list-item-thumbnail`,
-        !image && `${prefixCls}-list-item-file`
-      ]} href={file.url || source} target="_blank" rel="noopener noreferrer" onclick={preview}>{#if image}<img class={`${prefixCls}-list-item-image`} src={source} alt={file.name} crossorigin={file.crossOrigin} />{:else}{@render fileIcon()}{/if}</a>{/if}
+    {:else if previewHref}
+      <a class={thumbnailClass} href={previewHref} target="_blank" rel="noopener noreferrer"
+        onclick={preview}>{@render thumbnailContent()}</a>
+    {:else if onPreview}
+      <button type="button" class={thumbnailClass} data-ant-upload-preview-button
+        aria-label={file.name} onclick={() => preview()}>{@render thumbnailContent()}</button>
+    {:else}
+      <div class={thumbnailClass}>{@render thumbnailContent()}</div>
+    {/if}
   {:else}<div class={`${prefixCls}-icon`}>{@render fileIcon()}</div>{/if}
-  {#if file.url}<a data-ant-upload-item-name class={`${prefixCls}-list-item-name`} title={file.name} target="_blank" rel="noopener noreferrer" {...linkAttributes} href={file.url} onclick={handleNameClick}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</a>
+  {#if fileHref}<a data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
+    title={file.name} target="_blank" {...linkAttributes} rel={linkRel} href={fileHref}
+    onclick={handleNameClick}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</a>
   {:else if onPreview}<button type="button" data-ant-upload-item-name class={`${prefixCls}-list-item-name`} title={file.name} onclick={() => onPreview?.(file)}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</button>
   {:else}<span data-ant-upload-item-name class={`${prefixCls}-list-item-name`} title={file.name}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</span>{/if}
   {#if !card || status !== 'uploading'}<span class={[`${prefixCls}-list-item-actions`, listType === 'picture' && 'picture']}>{@render actions()}</span>{/if}

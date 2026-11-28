@@ -159,9 +159,89 @@
     "root": "form-get-fields-value-fixture"
   },
   {
+    "id": "form-events",
+    "module": "./FormEventsFixtures.svelte",
+    "root": "form-events-fixture"
+  },
+  {
+    "id": "form-lifecycle",
+    "module": "./FormLifecycleFixtures.svelte",
+    "root": "form-lifecycle-fixture"
+  },
+  {
+    "id": "form-watch",
+    "module": "./FormWatchFixtures.svelte",
+    "root": "form-watch-fixture"
+  },
+  {
+    "id": "form-validation-triggers",
+    "module": "./FormValidationTriggerFixtures.svelte",
+    "root": "form-validation-trigger-fixture"
+  },
+  {
     "id": "form-set-fields",
     "module": "./FormSetFieldsFixtures.svelte",
     "root": "form-set-fields-fixture"
+  },
+  {
+    "id": "form-controlled-fields",
+    "module": "./FormControlledFieldsFixtures.svelte",
+    "root": "form-controlled-fields-fixture"
+  },
+  {
+    "id": "form-control-adapters",
+    "module": "./FormControlAdaptersFixtures.svelte",
+    "root": "form-control-adapters-fixture"
+  },
+  {
+    "id": "form-item-update",
+    "module": "./FormItemUpdateFixtures.svelte",
+    "root": "form-item-update-fixture"
+  },
+  {
+    "id": "form-item-messages",
+    "module": "./FormItemMessagesFixtures.svelte",
+    "root": "form-item-messages-fixture"
+  },
+  {
+    "id": "form-rich-validation",
+    "module": "./FormRichValidationFixtures.svelte",
+    "root": "form-rich-validation-fixture"
+  },
+  {
+    "id": "form-choice-membership",
+    "module": "./FormChoiceMembershipFixtures.svelte",
+    "root": "form-choice-membership-fixture"
+  },
+  {
+    "id": "form-item-row",
+    "module": "./FormItemRowFixtures.svelte",
+    "root": "form-item-row-fixture"
+  },
+  {
+    "id": "form-upload-fields",
+    "module": "./FormUploadFieldsFixtures.svelte",
+    "root": "form-upload-fields-fixture"
+  },
+  {
+    "id": "form-initial-values",
+    "module": "./FormInitialValuesFixtures.svelte",
+    "root": "form-initial-values-fixture"
+  },
+  {
+    "id": "form-host",
+    "module": "./FormHostFixtures.svelte",
+    "root": "form-host-fixture"
+  },
+  {
+    "id": "form-use-form",
+    "module": "./FormUseFormFixtures.svelte",
+    "root": "form-use-form-fixture"
+  },
+  {
+    "id": "form-context-actions",
+    "module": "./FormContextActionsFixtures.svelte",
+    "root": "form-context-actions-fixture"
   },
   {
     "id": "form-reset-fields",
@@ -418,6 +498,11 @@
     "id": "tooltip-align",
     "module": "./TooltipAlignFixtures.svelte",
     "root": "tooltip-align-fixture"
+  },
+  {
+    "id": "overlay-point",
+    "module": "./OverlayPointFixtures.svelte",
+    "root": "overlay-point-fixture"
   },
   {
     "id": "popover",
@@ -946,6 +1031,36 @@
     "root": "image-fixture"
   },
   {
+    "id": "image-progress",
+    "module": "./ImageProgressFixtures.svelte",
+    "root": "image-progress-fixture"
+  },
+  {
+    "id": "image-semantics",
+    "module": "./ImageSemanticFixtures.svelte",
+    "root": "image-semantics-fixture"
+  },
+  {
+    "id": "image-container",
+    "module": "./ImageContainerFixtures.svelte",
+    "root": "image-container-fixture"
+  },
+  {
+    "id": "image-action-icons",
+    "module": "./ImageActionIconsFixtures.svelte",
+    "root": "image-action-icons-fixture"
+  },
+  {
+    "id": "image-motion",
+    "module": "./ImageMotionFixtures.svelte",
+    "root": "image-motion-fixture"
+  },
+  {
+    "id": "image-preview-metadata",
+    "module": "./ImagePreviewMetadataFixtures.svelte",
+    "root": "image-preview-metadata-fixture"
+  },
+  {
     "id": "image-preview-group",
     "module": "./ImageGroupFixtures.svelte",
     "root": "image-group-fixture"
@@ -1201,6 +1316,11 @@
     "id": "theme-context",
     "module": "./ThemeContextFixtures.svelte",
     "root": "theme-context-fixture"
+  },
+  {
+    "id": "theme-zero-runtime",
+    "module": "./ThemeZeroRuntimeFixtures.svelte",
+    "root": "theme-zero-runtime-fixture"
   },
   {
     "id": "control-theme",
@@ -1598,6 +1718,16 @@
     "root": "slider-prefix-fixture"
   },
   {
+    "id": "slider-point",
+    "module": "./SliderPointFixtures.svelte",
+    "root": "slider-point-fixture"
+  },
+  {
+    "id": "slider-tooltip",
+    "module": "./SliderTooltipFixtures.svelte",
+    "root": "slider-tooltip-fixture"
+  },
+  {
     "id": "divider-theme",
     "module": "./DividerThemeFixtures.svelte",
     "root": "divider-theme-fixture"
@@ -1806,6 +1936,11 @@
     "id": "config-provider",
     "module": "./ConfigProviderFixtures.svelte",
     "root": "config-provider-fixture"
+  },
+  {
+    "id": "config-use-config",
+    "module": "./ConfigProviderUseConfigFixtures.svelte",
+    "root": "config-use-config-fixture"
   },
   {
     "id": "input-select",

@@ -11,23 +11,30 @@ const scopes = ['target', 'candidate', 'excluded'];
 // An inaccessible path is treated as missing.
 const exists = path => access(path).then(() => true, () => false);
 
-// Reads value export names from the barrel without loading components.
-export function publicExports(source) {
+// Separates runtime and explicit TypeScript re-exports without loading components.
+function barrelExports(source) {
   const ast = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
-  const exports = new Map();
+  const values = new Map();
+  const types = new Map();
+
   for (const node of ast.statements) {
     if (!ts.isExportDeclaration(node)
-      || node.isTypeOnly
       || !node.exportClause
       || !ts.isNamedExports(node.exportClause)) {
       continue;
     }
     for (const item of node.exportClause.elements) {
-      if (!item.isTypeOnly)
-        exports.set(item.name.text, node.moduleSpecifier?.text ?? null);
+      const exports = node.isTypeOnly || item.isTypeOnly ? types : values;
+      exports.set(item.name.text, node.moduleSpecifier?.text ?? null);
     }
   }
-  return exports;
+
+  return { values, types };
+}
+
+// Reads value export names from the barrel without loading components.
+export function publicExports(source) {
+  return barrelExports(source).values;
 }
 
 // Counts named re-exports of default only from component modules.
@@ -110,6 +117,7 @@ export function validateRegistry(data) {
     }
 
     validateExportMappings(item.exports, label);
+    if (Array.isArray(item.typeExports)) validateExportMappings(item.typeExports, label);
     validateFeatures(item, label);
   }
 
@@ -143,6 +151,10 @@ export function validateRegistry(data) {
     for (const field of ['exports', 'dependencies', 'features', 'evidence', 'upstreamPackages']) {
       require(Array.isArray(item[field]), `${label}: ${field} must be an array`);
     }
+    require(
+      item.typeExports === undefined || Array.isArray(item.typeExports),
+      `${label}: typeExports must be an array when provided`
+    );
     for (const field of ['dependencies', 'evidence']) {
       if (Array.isArray(item[field])) {
         require(
@@ -232,7 +244,7 @@ export function validateRegistry(data) {
       require(typeof feature.note === 'string', `${label}/${feature.id}: missing note`);
       if (feature.state === 'supported') {
         require(
-          item.exports.length > 0 && feature.evidence?.length > 0 && item.reviewedRevision !== null,
+          hasPublicExports(item) && feature.evidence?.length > 0 && item.reviewedRevision !== null,
           `${label}/${feature.id}: supported requires exports, review revision and evidence`
         );
       }
@@ -288,9 +300,14 @@ export function validateRegistry(data) {
   }
 }
 
+// A family may expose a runtime surface, a declaration contract, or both.
+function hasPublicExports(item) {
+  return item.exports.length > 0 || item.typeExports?.length > 0;
+}
+
 // Determines the scope required for v1 at a particular upstream revision.
 export function coverage(item, revision) {
-  if (!item.exports.length) {
+  if (!hasPublicExports(item)) {
     return 'not-started';
   }
   const required = item.features.filter(feature => feature.requiredForV1);
@@ -301,7 +318,7 @@ export function coverage(item, revision) {
   return required.every(feature => feature.state === 'supported') ? 'v1-ready' : 'partial';
 }
 
-// Checks discrepancies in both directions and preserves name order in diagnostics.
+// Checks discrepancies in both directions for runtime exports, keeping name order in diagnostics.
 function checkRegisteredExports(data, exports, errors) {
   const registered = new Set(data.supportingExports);
   for (const component of data.components) {
@@ -320,6 +337,21 @@ function checkRegisteredExports(data, exports, errors) {
       errors.push(`Unregistered local export: ${name}`);
     }
   }
+}
+
+// Resolves the explicit type mappings for families covered by the declaration audit.
+function registeredTypeSources(data, types, errors) {
+  const mappings = data.components.flatMap(item => item.typeExports ?? []);
+  const names = mappings.flatMap(mapping => mapping.local);
+  const sources = [];
+  for (const name of names) {
+    if (!types.has(name)) {
+      errors.push(`Missing local type export: ${name}`);
+      continue;
+    }
+    sources.push([name, types.get(name)]);
+  }
+  return sources;
 }
 
 // Resolves source TypeScript and Svelte modules from a path in index.ts.
@@ -357,10 +389,11 @@ export async function inspectRegistry(root, { requireUpstream = false } = {}) {
   }
 
   const index = await readFile(projectPath(root, 'src/lib/index.ts'), 'utf8');
-  const exports = publicExports(index);
-  checkRegisteredExports(data, exports, errors);
+  const { values, types } = barrelExports(index);
+  checkRegisteredExports(data, values, errors);
+  const typeSources = registeredTypeSources(data, types, errors);
 
-  for (const [name, source] of exports) {
+  for (const [name, source] of [...values, ...typeSources]) {
     if (!source?.startsWith('./')) {
       errors.push(`Export source must be local: ${name}`);
       continue;
@@ -459,7 +492,10 @@ function renderComponentRow(item, revision) {
   const name = escape(item.name);
   const category = escape(item.category);
   const scope = item.scope;
-  const names = item.exports.flatMap(entry => entry.local).join(', ') || '—';
+  const names = [
+    ...item.exports.flatMap(entry => entry.local),
+    ...(item.typeExports ?? []).flatMap(entry => entry.local.map(name => `${name} (type)`))
+  ].join(', ') || '—';
   const status = states[coverage(item, revision)];
   const remaining = escape(gaps);
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, ConfigProvider, Radio, RadioButton, RadioGroup } from '@woodger/antd';
+  import { Badge, ConfigProvider, Radio } from '@woodger/antd';
 
   let size = $state<'small' | 'medium' | 'large' | 'inherit'>('inherit');
   let parentSize = $state<'small' | 'medium' | 'large'>('medium');
@@ -70,7 +70,7 @@
       data = JSON.stringify([...new FormData(form)]);
     }}>
       <div class="holder">
-        {#if mounted}<RadioGroup
+        {#if mounted}<Radio.Group
           options={useOptions ? [
             { value: 'day', label: 'Options day' },
             { value: 'week', label: 'Options week' }
@@ -87,22 +87,22 @@
           onValueChange={next => events.push(String(next))}
           class="fixture-radio-buttons"
         >
-          <RadioButton value="month" bind:inputElement bind:nativeElement>Button month</RadioButton>
-          <RadioButton value="year" disabled={locked}>Button year</RadioButton>
+          <Radio.Button value="month" bind:inputElement bind:nativeElement>Button month</Radio.Button>
+          <Radio.Button value="year" disabled={locked}>Button year</Radio.Button>
           <Radio value="day">Button day</Radio>
-        </RadioGroup>{/if}
+        </Radio.Group>{/if}
       </div>
-      <RadioButton name="standalone-button" value="yes" bind:checked>Standalone button</RadioButton>
+      <Radio.Button name="standalone-button" value="yes" bind:checked>Standalone button</Radio.Button>
       <div>
         <button type="submit">Read button FormData</button>
         <button type="reset">Reset button form</button>
         <button type="button" onclick={() => inputElement?.focus()}>Focus button ref</button>
       </div>
     </form>
-    <RadioGroup class="badge-radio-buttons" aria-label="Badge radio buttons" defaultValue="a" orientation="vertical" size="small">
-      <Badge count={1}><RadioButton value="a">Badge A</RadioButton></Badge>
-      <Badge count={2}><RadioButton value="b">Badge B</RadioButton></Badge>
-    </RadioGroup>
+    <Radio.Group class="badge-radio-buttons" aria-label="Badge radio buttons" defaultValue="a" orientation="vertical" size="small">
+      <Badge count={1}><Radio.Button value="a">Badge A</Radio.Button></Badge>
+      <Badge count={2}><Radio.Button value="b">Badge B</Radio.Button></Badge>
+    </Radio.Group>
   </ConfigProvider>
   <output aria-label="Radio button value">{String(value)}</output>
   <output aria-label="Radio button events">{events.join(',')}</output>

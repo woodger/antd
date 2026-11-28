@@ -9,7 +9,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { isolateFormItemStyle } from '../form/form-item-status';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { resolveModalClose } from './modal-close.engine';
   import { getModalLayout } from './modal-layout.engine';
   import { resolveModalPart, resolveModalSemantics, type ModalSemanticBody }
@@ -27,6 +27,7 @@
   import { getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
   import type { ModalContent, ModalProps as ModalComponentProps } from './modal.types';
   import ModalActionButton from './ModalActionButton.svelte';
+  import ModalFooterScope from './ModalFooterScope.svelte';
   import Icon from '../icon/Icon.svelte';
   import Skeleton from '../skeleton/Skeleton.svelte';
 
@@ -108,7 +109,10 @@
   let rootPrefix = $derived(config.getPrefixCls());
   const iconPrefix = $derived(config.iconPrefixCls);
   const customIconPrefix = $derived(iconPrefix === 'anticon' ? undefined : iconPrefix);
-  let prefixCss = $derived(getModalPrefixCss(componentPrefix, rootPrefix, iconPrefix));
+  const runtimeStyles = useRuntimeStyles();
+  let prefixCss = $derived(
+    runtimeStyles && getModalPrefixCss(componentPrefix, rootPrefix, iconPrefix)
+  );
   const prefixScope = $derived(customIconPrefix
     ? `modal-prefix:${componentPrefix}:${rootPrefix}:${customIconPrefix}`
     : `modal-prefix:${componentPrefix}:${rootPrefix}`);
@@ -116,7 +120,7 @@
   const designTheme = useDesignTokenContext();
   const placement = $derived(centered ?? config.modal?.centered);
   const layout = $derived(getModalLayout(
-    width, height, placement, componentPrefix, designTheme.state.token
+    width, height, placement, componentPrefix, designTheme.state.token, runtimeStyles
   ));
   const layer = useZIndex('container', () => zIndex);
   provideZIndex(() => layer.contextZIndex);
@@ -160,6 +164,7 @@
   let backdrop = $state<HTMLDivElement>();
   let backdropPointer: number | undefined;
   let presented = $state(false);
+  let openingTrigger: HTMLElement | undefined;
   let visited = $state(false);
   let panelMotion = $state.raw<CssMotionState>({});
   let maskMotion = $state.raw<CssMotionState>({});
@@ -209,6 +214,8 @@
   let runtime = $state.raw<{
     sync(open: boolean, settings: ModalMotionSettings, movingMask: boolean): void;
     closed(): void;
+    closeDetached(): void;
+    canAnimateClose(options: ModalMotionSettings): boolean;
     end(part: ModalMotionPart, event: CssMotionEvent): void;
   }>();
   const container = createDialogContainer(() => ({
@@ -216,7 +223,11 @@
     open,
     getContainer,
     getPopupContainer: config.getPopupContainer,
-    resolveWhenClosed: renderDialog,
+    // A detached panel or an immediate close settles on the current attachment.
+    resolveWhenClosed: renderDialog && (
+      open || !presented || untrack(() =>
+        dialog?.isConnected === true && runtime?.canAnimateClose(motionSettings) !== false)
+    ),
     portalByDefault: !interaction.native && (open || presented || maskLeaving),
     style: dialogStyle,
     onPointerDown: event => {
@@ -240,14 +251,27 @@
 
   $effect(() => {
     const current = runtime;
+    const node = dialog;
+    const connected = container.connected;
     const requested = open;
     const settings = motionSettings;
     const movingMask = maskLeaving;
-    if (!current || !container.connected || !dialog?.isConnected) {
+    if (!current || !node) {
       return;
     }
 
-    untrack(() => current.sync(requested, settings, movingMask));
+    if (!node.isConnected) {
+      if (!requested) {
+        queueMicrotask(() => {
+          if (runtime === current && !open && !node.isConnected) {
+            current.closeDetached();
+          }
+        });
+      }
+      return;
+    }
+
+    if (connected) untrack(() => current.sync(requested, settings, movingMask));
   });
 
   $effect(() => {
@@ -273,8 +297,12 @@
     function sync(visible: boolean, options: ModalMotionSettings, movingMask: boolean) {
       if (visible) {
         releaseMask();
-        if (node.open) focus.sync();
-        else focus.open();
+        if (node.open) {
+          focus.sync();
+        }
+        else {
+          openingTrigger = focus.open(openingTrigger);
+        }
 
         shown = node.open;
         if (shown) {
@@ -353,6 +381,7 @@
       shown = false;
       const restore = pendingRestore ?? focus.close();
       pendingRestore = undefined;
+      openingTrigger = undefined;
       motion.closed();
       const destroy = destroyOnHidden === true && forceRender !== true;
       const afterCloseButton = closeCallbacks?.afterClose;
@@ -369,7 +398,20 @@
       }
     }
 
-    const current = { sync, closed, end: motion.end };
+    /** Completes an owner-requested close when removing the portal prevents a native close event. */
+    function closeDetached() {
+      if (!shown) {
+        return;
+      }
+
+      pendingRestore ??= focus.close();
+      motion.reset();
+      closed();
+    }
+
+    const current = {
+      sync, closed, closeDetached, canAnimateClose: motion.canAnimateClose, end: motion.end
+    };
     panelMotion = {};
     maskMotion = {};
     visited = true;
@@ -383,6 +425,7 @@
       if (runtime === current) {
         runtime = undefined;
         presented = false;
+        if (!open) openingTrigger = undefined;
       }
 
       if (active && active !== document.body && !isPopupFocusWithin(node, active)) {
@@ -541,6 +584,59 @@
     margin: auto;
   }
   .ant-svelte-dialog[data-ant-modal-layout] { max-width: var(--ant-svelte-modal-max-width); }
+  .ant-svelte-dialog[data-ant-modal-layout='static'] {
+    --ant-svelte-modal-max-width: calc(100vw - 2 * var(--ant-margin, 16px));
+    --ant-svelte-modal-top: 100px;
+    --ant-svelte-modal-active-sm: initial;
+    --ant-svelte-modal-active-md: initial;
+    --ant-svelte-modal-active-lg: initial;
+    --ant-svelte-modal-active-xl: initial;
+    --ant-svelte-modal-active-xxl: initial;
+    --ant-svelte-modal-active-xxxl: initial;
+    --ant-svelte-modal-width: var(--ant-svelte-modal-active-xxxl,
+      var(--ant-svelte-modal-active-xxl,
+      var(--ant-svelte-modal-active-xl,
+      var(--ant-svelte-modal-active-lg,
+      var(--ant-svelte-modal-active-md,
+      var(--ant-svelte-modal-active-sm,
+      var(--ant-svelte-modal-width-xs, var(--ant-svelte-modal-width-fallback))))))));
+  }
+  @media (max-width: 767px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-max-width: calc(100vw - 16px);
+      --ant-svelte-modal-top: calc(100px + var(--ant-margin-xs, 8px));
+    }
+  }
+  @media (min-width: 576px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-sm: var(--ant-svelte-modal-width-sm);
+    }
+  }
+  @media (min-width: 768px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-md: var(--ant-svelte-modal-width-md);
+    }
+  }
+  @media (min-width: 992px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-lg: var(--ant-svelte-modal-width-lg);
+    }
+  }
+  @media (min-width: 1200px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-xl: var(--ant-svelte-modal-width-xl);
+    }
+  }
+  @media (min-width: 1600px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-xxl: var(--ant-svelte-modal-width-xxl);
+    }
+  }
+  @media (min-width: 1920px) {
+    .ant-svelte-dialog[data-ant-modal-layout='static'] {
+      --ant-svelte-modal-active-xxxl: var(--ant-svelte-modal-width-xxxl);
+    }
+  }
   .ant-svelte-dialog[data-ant-modal-top] {
     --ant-svelte-modal-offset: min(var(--ant-svelte-modal-top, 100px), max(0px, 100dvh - 96px));
     inset-block-start: var(--ant-svelte-modal-offset);
@@ -724,11 +820,13 @@
     {#if footer !== null && !loading}
       <div data-ant-modal-footer class={[`${componentPrefix}-footer`, classes.footer]}
         style={styles.footer}>
-        {#if footer}
-          {@render footer(defaultFooter, { OkBtn, CancelBtn })}
-        {:else}
-          {@render defaultFooter()}
-        {/if}
+        <ModalFooterScope>
+          {#if footer}
+            {@render footer(defaultFooter, { OkBtn, CancelBtn })}
+          {:else}
+            {@render defaultFooter()}
+          {/if}
+        </ModalFooterScope>
       </div>
     {/if}
   </div>

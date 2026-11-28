@@ -101,6 +101,8 @@ export interface PopoverProps {
   blurDelay?: number;
   /** @defaultValue 'top' */
   placement?: PopoverPlacement;
+  /** Positions a separate popup at the click, context menu, or pointer-entry coordinates. */
+  alignPoint?: TooltipProps['alignPoint'];
   /** Superimposed on top of the selected placements entry; nested overflow is replaced in its entirety. */
   align?: TooltipProps['align'];
   /** Replaces the entire automatically prepared map, including an empty object. */

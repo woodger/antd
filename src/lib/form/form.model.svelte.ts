@@ -2,16 +2,25 @@
 // verification numbers separately protect against outdated responses.
 import { tick, untrack } from 'svelte';
 import { FormValidationError } from './FormValidationError';
-import { setFormHooks, type FormFieldRegistration } from './form-internal';
+import {
+  setFormHooks, type FormCallbackProvider, type FormFieldRegistration, type FormRemovalPath
+} from './form-internal';
 import { focusFormField, getFormFieldElement, scrollFormField } from './form-field.dom';
-import type { FormScrollOptions } from './form.types';
-import type { ValidateMessages } from './validation-messages.types';
-import { mergeValidationMessages } from './validation-message.engine';
+import { readFormControlValue } from './form-control.engine';
+import type { FormStoreListener, FormStoreUpdate } from './form-update.engine';
+import type { FormScrollOptions, FormValidateTrigger } from './form.types';
+import type {
+  FormFieldMessages, FormValidationMessage, ValidateMessages
+} from './validation-messages.types';
+import {
+  copyValidationMessages, mergeValidationMessages, snapshotValidationMessages, validationMessageTexts
+} from './validation-message.engine';
 import {
   containsFormPath,
   copyFormValue,
   formNamePath,
   getFormValue,
+  hasFormValue,
   mergeFormValues,
   sameFormPath,
   sameFormValue,
@@ -30,6 +39,7 @@ import {
   type FormValues,
   type ValidationRule
 } from './validation.engine';
+import type { ValidationMessages } from './validation-nested.engine';
 
 export type SubmissionResult<Values extends FormValues> =
   | { status: 'success'; }
@@ -48,7 +58,7 @@ export interface FormValidateOptions {
 }
 
 /** The binding state; the name retains the path segment types. */
-export interface FormFieldMeta {
+export interface FormFieldMeta extends FormFieldMessages {
   touched: boolean;
   validating: boolean;
   errors: readonly string[];
@@ -70,7 +80,7 @@ export interface FormGetFieldsValueConfig {
 }
 
 /** Missing properties are saved; metadata updates only known bindings. */
-export interface FormFieldData {
+export interface FormFieldData extends FormFieldMessages {
   name: NamePath;
   value?: unknown;
   touched?: boolean;
@@ -80,6 +90,14 @@ export interface FormFieldData {
   /** Accepted as in upstream, but computed validated does not replace. */
   validated?: boolean;
 }
+
+/** The field value and metadata at the time a Form change is published. */
+export interface FormFieldSnapshot extends FormFieldMeta {
+  value: unknown;
+}
+
+// A snapshot fed back through Form.fields does not replace the running validator.
+const fieldSnapshotOrigin = Symbol('ant-design-form-field-snapshot');
 
 /** Reactive values, validation and submit one form; the instance is not shared globally. */
 export interface FormInstance<Values extends FormValues> {
@@ -139,6 +157,29 @@ export interface FormInstance<Values extends FormValues> {
   submit(onFinish: (values: Values) => void | Promise<void>): Promise<SubmissionResult<Values>>;
 }
 
+type FormSubmitHandler<Values extends FormValues> = Parameters<FormInstance<Values>['submit']>[0];
+
+interface FormModelSubmit<Values extends FormValues> {
+  (): void;
+  (onFinish: FormSubmitHandler<Values>): Promise<SubmissionResult<Values>>;
+}
+
+/** The model created by createForm, with an explicit entry point for control events. */
+export interface FormModel<Values extends FormValues> extends FormInstance<Values> {
+  /** Validates and runs the attached Form's submission callbacks. */
+  get submit(): FormModelSubmit<Values>;
+  /** Allows the callback-based submission operation to be wrapped. */
+  set submit(run: FormInstance<Values>['submit']);
+  /** Records a control edit and runs validation for the event. The default is onChange. */
+  changeFieldValue<const Path extends NamePath>(
+    name: Path,
+    value: NamePathValue<Values, Path>,
+    trigger?: string
+  ): void;
+  /** Handles a validation event without writing a value or marking the field touched. */
+  validateFieldOn(name: NamePath, trigger: string): void;
+}
+
 interface StoredField {
   path: (string | number)[];
   persistent?: boolean;
@@ -146,8 +187,8 @@ interface StoredField {
   registrationOrder?: number;
   initialValueOrder?: number;
   metaCache?: FormFieldMeta;
-  errors?: string[];
-  warnings?: string[];
+  errors?: FormValidationMessage[];
+  warnings?: FormValidationMessage[];
   touched: boolean;
   dirty: boolean;
   validating: boolean;
@@ -160,10 +201,29 @@ interface FieldSelection {
   field?: StoredField;
 }
 
+interface ValidationRequest {
+  source: 'explicit' | 'control' | 'dependency' | 'refresh';
+  validateOnly?: boolean;
+  trigger?: string;
+  changedList?: StoredField;
+}
+
+interface PendingFieldRemoval {
+  resolvePath: FormRemovalPath;
+  isListField?: boolean;
+}
+
 type FieldBinding = FieldSelection & { field: StoredField; };
 
+/** Matches configured event names without treating false as a trigger. */
+function allowsValidationTrigger(triggers: FormValidateTrigger, event: string): boolean {
+  return typeof triggers === 'string'
+    ? triggers !== '' && triggers === event
+    : triggers !== false && triggers.includes(event);
+}
+
 /** Preserves numeric path segments, including infinities and the strict equality rule for NaN. */
-function fieldSelectionKey(path: FieldSelection['path']): string | symbol {
+function fieldSelectionKey(path: readonly (string | number)[]): string | symbol {
   if (path.some(part => typeof part === 'number' && Number.isNaN(part))) {
     return Symbol();
   }
@@ -213,19 +273,29 @@ export function createForm<Values extends FormValues>({
 }: {
   initialValues: Values;
   rules?: FormRules<Values>;
-}): FormInstance<Values> {
-  const defaults = copyFormValue(initialValues);
+}): FormModel<Values> {
+  const modelDefaults = copyFormValue(initialValues);
+  let defaults = modelDefaults;
   let valuesRevision = $state(0);
   let validationSequence = 0;
   let latestValidationRun = 0;
+  let submissionRevision = 0;
+  let mountedForms = 0;
+  let storeLifetime = 0;
+  let restoreDefaultsOnMount = false;
   let registrationOrder = 0;
   let initialValueOrder = 0;
   let values = $state<Values>(copyFormValue(defaults));
   let resetKey = $state.raw<object>({});
   // At teardown Svelte reads the previous $state; the registry stores up-to-date registrations.
   const fieldRegistry = new Set<StoredField>();
+  const pendingRemovals: PendingFieldRemoval[] = [];
   const validationDelays = new Map<StoredField, () => void>();
   const messageProviders = new Set<() => ValidateMessages | undefined>();
+  const callbackProviders = new Set<FormCallbackProvider<Values>>();
+  const storeListeners = new Set<FormStoreListener>();
+  let storeSnapshot: Readonly<Values> | undefined;
+  const controlDrivenFields = new WeakSet<StoredField>();
   let fields = $state.raw<StoredField[]>([]);
   let isSubmitting = $state(false);
   let submissionError = $state.raw<unknown>();
@@ -235,17 +305,34 @@ export function createForm<Values extends FormValues>({
     return formNamePath(field.registration?.name ?? field.path);
   }
 
-  // Compares the full path, keeping the difference of the string key and the index.
+  // A new editor can register before its predecessor releases a persistent field record.
   function findField(name: NamePath): StoredField | undefined {
-    return fields.find((field) => sameFormPath(fieldPath(field), name));
+    let unmounted: StoredField | undefined;
+    for (const field of fields) {
+      if (!sameFormPath(fieldPath(field), name)) {
+        continue;
+      }
+      if (field.registration) {
+        return field;
+      }
+      unmounted ??= field;
+    }
+
+    return unmounted;
+  }
+
+  // A name can refer to multiple editors. The mount key identifies the emitting registration.
+  function findFieldByMountKey(mountKey: symbol): StoredField | undefined {
+    return fields.find((field) => field.registration?.mountKey === mountKey);
   }
 
   // Copies the arrays so that the listener does not change the metadata in the repository.
-  function fieldMeta(field: StoredField): FormFieldMeta {
+  function fieldMeta(field: StoredField, path = fieldPath(field)): FormFieldMeta {
+    const messages = snapshotValidationMessages(field.errors, field.warnings);
+
     return {
-      name: [...fieldPath(field)], touched: field.touched, validating: field.validating,
-      validated: field.validated, errors: [...(field.errors ?? [])],
-      warnings: [...(field.warnings ?? [])]
+      name: [...path], touched: field.touched, validating: field.validating,
+      validated: field.validated, ...messages
     };
   }
 
@@ -318,23 +405,85 @@ export function createForm<Values extends FormValues>({
       ?? [];
   }
 
-  function rootErrors(entries: readonly FieldError[]): FieldErrors<Values> {
+  // Falsy defined initial values count, even when the field has never been touched.
+  function isValidationDirty(field: StoredField, path = fieldPath(field)) {
+    return field.dirty || field.touched || field.registration?.initialValue !== undefined
+      || getFormValue(defaults, path) !== undefined;
+  }
+
+  // Follow the live paths and stop at pristine fields. Visit each registration once even in cycles.
+  function dependentFields(names: readonly NamePath[]): FieldBinding[] {
+    const byDependency = new Map<string | symbol, StoredField[]>();
+    for (const field of fields) {
+      for (const path of field.registration?.dependencies ?? []) {
+        const key = fieldSelectionKey(formNamePath(path));
+        const group = byDependency.get(key);
+        if (group) {
+          group.push(field);
+        }
+        else {
+          byDependency.set(key, [field]);
+        }
+      }
+    }
+
+    const visited = new Set<StoredField>();
+    const result: FieldBinding[] = [];
+    for (const name of names) {
+      visit(formNamePath(name));
+    }
+
+    return result;
+
+    // Preserve the registration and path at the time an edit traverses the graph.
+    function visit(namePath: (string | number)[]) {
+      const list = byDependency.get(fieldSelectionKey(namePath));
+      if (!list) {
+        return;
+      }
+
+      for (const field of list) {
+        if (visited.has(field)) {
+          continue;
+        }
+        visited.add(field);
+
+        const path = fieldPath(field);
+        if (path.length && isValidationDirty(field, path)) {
+          result.push({ path, field });
+          visit(path);
+        }
+      }
+    }
+  }
+
+  function rootErrors(
+    entries: readonly { name: FieldError['name']; errors: readonly string[] }[]
+  ): FieldErrors<Values> {
     return Object.fromEntries(entries.filter((field) => field.name.length === 1)
       .map((field) => [field.name[0], [...field.errors]])) as FieldErrors<Values>;
   }
 
   function getFieldsError(names?: readonly NamePath[]): FieldError[] {
-    return names
-      ? names.map((name) => ({
-        name: formNamePath(name),
-        errors: [...(findField(name)?.errors ?? [])],
-        warnings: [...(findField(name)?.warnings ?? [])]
-      }))
-      : fields.map((field) => ({
-        name: fieldPath(field),
-        errors: [...(field.errors ?? [])],
-        warnings: [...(field.warnings ?? [])]
-      }));
+    if (names) {
+      return names.map(name => {
+        const path = formNamePath(name);
+        const field = findField(path);
+        const messages = snapshotValidationMessages(field?.errors, field?.warnings);
+        return { name: path, ...messages };
+      });
+    }
+
+    return fields.map(field => ({
+      name: fieldPath(field),
+      ...snapshotValidationMessages(field.errors, field.warnings)
+    }));
+  }
+
+  // Reads one message list so error and warning accessors keep separate reactive dependencies.
+  function getFieldMessages(name: NamePath, kind: keyof ValidationMessages) {
+    const field = findField(name);
+    return field?.[kind] ?? [];
   }
 
   function isFieldTouched(name: NamePath): boolean {
@@ -393,18 +542,15 @@ export function createForm<Values extends FormValues>({
         continue;
       }
 
-      const meta: FormFieldMeta | null = field ? {
-        touched: field.touched,
-        validating: field.validating,
-        errors: [...(field.errors ?? [])],
-        warnings: [...(field.warnings ?? [])],
-        name: [...path],
-        validated: field.validated
-      } : null;
-      if (!filter || filter(meta)) {
-        const currentValue = getFormValue(values, path);
-        result = setFormValue(result, path, currentValue);
+      if (filter) {
+        const meta = field ? fieldMeta(field, path) : null;
+        if (!filter(meta)) {
+          continue;
+        }
       }
+
+      const currentValue = getFormValue(values, path);
+      result = setFormValue(result, path, currentValue);
     }
 
     for (const path of lists) {
@@ -444,7 +590,93 @@ export function createForm<Values extends FormValues>({
     return projectFieldValues(selected, select);
   }
 
-  // Confirms that for the field there was and the expectation of debounce was canceled.
+  // All mounted observers can read the same projection without subscribing to validation metadata.
+  const watchValues = $derived(getFieldsValue());
+
+  // Share one immutable root per write without copying the store when there are no observers.
+  function readStoreSnapshot(): Readonly<Values> | undefined {
+    if (storeListeners.size) {
+      storeSnapshot ??= untrack(() => ({ ...values }));
+      return storeSnapshot;
+    }
+  }
+
+  // Predicates run in store order. Reads in a predicate cannot subscribe the writer's effect.
+  function notifyStoreUpdate(previous: Readonly<Values> | undefined, update: FormStoreUpdate) {
+    if (!previous) {
+      return;
+    }
+
+    const current = readStoreSnapshot();
+    if (current) {
+      const listeners = [...storeListeners];
+      untrack(() => {
+        for (const listener of listeners) {
+          listener(previous, current, update);
+        }
+      });
+    }
+  }
+
+  // The last attached Form owns callbacks for this model until its registration is released.
+  function currentCallbackProvider() {
+    return [...callbackProviders].at(-1);
+  }
+
+  // Build both arguments from one field snapshot, including current indexed paths in lists.
+  function publishFieldsChange(
+    names: readonly NamePath[],
+    owner = currentCallbackProvider()
+  ) {
+    if (!names.length || !owner) {
+      return;
+    }
+
+    untrack(() => {
+      if (owner !== currentCallbackProvider()) {
+        return;
+      }
+
+      const onFieldsChange = owner()?.onFieldsChange;
+      if (!onFieldsChange) {
+        return;
+      }
+
+      const allFields: FormFieldSnapshot[] = [];
+      const changedFields: FormFieldSnapshot[] = [];
+      for (const { path, field } of fieldBindings()) {
+        const value = getFormValue(values, path);
+        const snapshot = { ...fieldMeta(field, path), value: copyFormValue(value) };
+        Object.defineProperty(snapshot, fieldSnapshotOrigin, { value: true });
+        allFields.push(snapshot);
+
+        if (names.some((name) => sameFormPath(name, path))) {
+          changedFields.push(snapshot);
+        }
+      }
+
+      if (changedFields.length) {
+        onFieldsChange(changedFields, allFields);
+      }
+    });
+  }
+
+  // The edited path can include data outside the projection of mounted fields, such as a list row.
+  function publishValueChange(name: NamePath, dependencies: readonly NamePath[]) {
+    untrack(() => {
+      const onValuesChange = currentCallbackProvider()?.()?.onValuesChange;
+      if (onValuesChange) {
+        const value = getFormValue(values, name);
+        const changed = setFormValue({}, name, value) as FormValueProjection<Values>;
+        const all = setFormValue(getFieldsValue(), name, value) as FormValueProjection<Values>;
+        onValuesChange(changed, all);
+      }
+
+      publishFieldsChange([name, ...dependencies]);
+    });
+  }
+
+  // Releases a waiting debounce timer or dependency frame when its field is superseded.
   function cancelValidationDelay(field: StoredField): boolean {
     const cancel = validationDelays.get(field);
     if (!cancel) {
@@ -456,26 +688,43 @@ export function createForm<Values extends FormValues>({
     return true;
   }
 
-  // Finishes waiting both after the timer and after an obvious cancellation.
-  function delayValidation(field: StoredField, delay: number): Promise<boolean> {
+  // Resolves true when the scheduled wait elapses, or false when the owner cancels it.
+  function delayValidation(field: StoredField, delay: number | 'frame'): Promise<boolean> {
     return new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        validationDelays.delete(field);
-        resolve(true);
-      }, delay);
-      validationDelays.set(field, () => {
+      let cancel: () => void;
+
+      function finish(elapsed: boolean) {
+        if (validationDelays.get(field) === cancel) {
+          validationDelays.delete(field);
+        }
+        resolve(elapsed);
+      }
+
+      if (delay === 'frame' && typeof requestAnimationFrame === 'function'
+        && typeof cancelAnimationFrame === 'function') {
+        const frame = requestAnimationFrame(() => finish(true));
+        cancel = () => {
+          cancelAnimationFrame(frame);
+          finish(false);
+        };
+        validationDelays.set(field, cancel);
+
+        return;
+      }
+
+      const timer = setTimeout(() => finish(true), delay === 'frame' ? 0 : delay);
+      cancel = () => {
         clearTimeout(timer);
-        validationDelays.delete(field);
-        resolve(false);
-      });
+        finish(false);
+      };
+      validationDelays.set(field, cancel);
     });
   }
 
   // Runs selected checks at the same time and rejects an outdated shot.
   async function validate(
     selected: readonly StoredField[],
-    validateOnly = false,
-    triggered = false
+    { source, validateOnly = false, trigger, changedList }: ValidationRequest
   ): Promise<Values> {
     if (!validateOnly) {
       for (const field of selected) {
@@ -491,13 +740,18 @@ export function createForm<Values extends FormValues>({
     const validationRun = ++validationSequence;
     // Promises share freshness tracking. validateOnly leaves the visible validation's field.run unchanged.
     latestValidationRun = validationRun;
-    const entries = selected.map((field) => ({
-      field,
-      path: fieldPath(field),
-      run: field.run,
-      hasRules: fieldRules(field).length > 0,
-      delay: triggered ? field.registration?.validateDebounce : undefined
-    }));
+    const publishesChanges = source !== 'refresh' || changedList !== undefined;
+    const callbacks = publishesChanges ? currentCallbackProvider() : undefined;
+    const entries = selected.map((field) => {
+      const hasRules = fieldRules(field).length > 0;
+      const publishes = Boolean(callbacks && hasRules && (!changedList || changedList === field));
+      const event = source === 'control' ? trigger : field === changedList ? 'onChange' : undefined;
+      const debounced = source === 'refresh' || (source === 'control' && !!event);
+      return {
+        field, path: fieldPath(field), run: field.run, hasRules, publishes, event,
+        delay: debounced ? field.registration?.validateDebounce : undefined
+      };
+    });
 
     if (!validateOnly) {
       for (const { field, hasRules } of entries) {
@@ -510,6 +764,9 @@ export function createForm<Values extends FormValues>({
 
         field.run = validationRun;
         field.validating = true;
+        if (source === 'control' || source === 'dependency' || field === changedList) {
+          field.errors = [];
+        }
         field.warnings = [];
         field.dirty = true;
         field.validated = false;
@@ -517,7 +774,37 @@ export function createForm<Values extends FormValues>({
       }
     }
 
-    const results = await Promise.all(entries.map(validateEntry));
+    let results;
+    try {
+      if (callbacks) {
+        const started = entries.filter((entry) => entry.publishes).map(({ path }) => path);
+        publishFieldsChange(started, callbacks);
+      }
+    }
+    finally {
+      // A throwing listener must not leave validation pending forever.
+      results = await Promise.all(entries.map(validateEntry));
+    }
+
+    if ((callbacks || storeListeners.size) && valuesRevision === snapshotRevision) {
+      const validatedPaths: NamePath[] = [];
+      const completed: NamePath[] = [];
+      for (const [index, entry] of entries.entries()) {
+        const { field, path, run, hasRules, publishes } = entry;
+        if (hasRules && !results[index].cancelled && field.run === (validateOnly ? run : validationRun)
+          && fields.includes(field) && sameFormPath(path, fieldPath(field))) {
+          validatedPaths.push(path);
+          if (publishes) completed.push(path);
+        }
+      }
+
+      if (storeListeners.size && (validatedPaths.length || entries.every(entry => !entry.hasRules))) {
+        notifyStoreUpdate(readStoreSnapshot(), { type: 'validateFinish', names: validatedPaths });
+      }
+      if (callbacks && valuesRevision === snapshotRevision) {
+        publishFieldsChange(completed, callbacks);
+      }
+    }
 
     const nextErrors = results.filter((field) => field.errors.length);
 
@@ -534,11 +821,30 @@ export function createForm<Values extends FormValues>({
 
     return snapshot;
 
-    // Rules and messages are read when you start a specific field. After await, only the owner of
-    // the current inspection can publish its result.
-    async function validateEntry({ field, path, hasRules, delay }: (typeof entries)[number]) {
+    // A control event publishes pending metadata before the control finishes its own handler.
+    // Dependent rule factories run after the UI has had a frame to apply changes from the edit.
+    async function validateEntry(
+      { field, path, hasRules, delay, event }: (typeof entries)[number]
+    ): Promise<FieldError & { cancelled?: boolean }> {
       if (!hasRules) {
         return { name: path, errors: [], warnings: [] };
+      }
+
+      if (source === 'dependency') {
+        if (!isCurrent(field, path)) {
+          return cancelledEntry(field, path);
+        }
+
+        const elapsed = await delayValidation(field, 'frame');
+        if (!elapsed || !isCurrent(field, path)) {
+          return cancelledEntry(field, path);
+        }
+      }
+      else if (source === 'control') {
+        await tick();
+        if (!isCurrent(field, path)) {
+          return cancelledEntry(field, path);
+        }
       }
 
       let rules: readonly ValidationRule<Values>[];
@@ -553,6 +859,12 @@ export function createForm<Values extends FormValues>({
         throw error;
       }
 
+      if (event) {
+        rules = rules.filter(({ validateTrigger }) =>
+          !validateTrigger || allowsValidationTrigger(validateTrigger, event)
+        );
+      }
+
       const messageContext = {
         name: path.map(String).join('.'),
         variables: { label: path.map(String).join('.'), ...field.registration?.messageVariables },
@@ -560,15 +872,13 @@ export function createForm<Values extends FormValues>({
       };
       const validateFirst = field.registration?.validateFirst;
       if (delay) {
-        const elapsed = await delayValidation(field, delay);
-        if (!elapsed || field.run !== validationRun || valuesRevision !== snapshotRevision
-          || !fields.includes(field) || !sameFormPath(path, fieldPath(field))) {
-          if (field.run === validationRun) {
-            field.validating = false;
-            notifyFieldMeta(field);
-          }
+        if (!isCurrent(field, path)) {
+          return cancelledEntry(field, path);
+        }
 
-          return { name: path, errors: [], warnings: [], cancelled: true };
+        const elapsed = await delayValidation(field, delay);
+        if (!elapsed || !isCurrent(field, path)) {
+          return cancelledEntry(field, path);
         }
       }
 
@@ -579,14 +889,30 @@ export function createForm<Values extends FormValues>({
         field.validating = false;
 
         if (valuesRevision === snapshotRevision && sameFormPath(path, fieldPath(field))) {
-          field.errors = messages.errors;
-          field.warnings = messages.warnings;
+          field.errors = copyValidationMessages(messages.errors);
+          field.warnings = copyValidationMessages(messages.warnings);
           field.validated = true;
         }
         notifyFieldMeta(field);
       }
 
-      return { name: path, ...messages };
+      return { name: path, ...snapshotValidationMessages(messages.errors, messages.warnings) };
+    }
+
+    // A pending timer or frame cannot continue with another value or a reassigned list row.
+    function isCurrent(field: StoredField, path: NamePath) {
+      return field.run === validationRun && valuesRevision === snapshotRevision
+        && fieldRegistry.has(field) && sameFormPath(path, fieldPath(field));
+    }
+
+    // Only clear the pending flag if a newer check has not claimed this field.
+    function cancelledEntry(field: StoredField, path: (string | number)[]) {
+      if (field.run === validationRun) {
+        field.validating = false;
+        notifyFieldMeta(field);
+      }
+
+      return { name: path, errors: [], warnings: [], cancelled: true };
     }
   }
 
@@ -616,33 +942,135 @@ export function createForm<Values extends FormValues>({
     }
 
     if (settings?.dirty) {
-      selected = selected.filter((field) => field.dirty || field.touched
-        || field.registration?.initialValue !== undefined
-        || getFormValue(defaults, fieldPath(field)) !== undefined);
+      selected = selected.filter((field) => isValidationDirty(field));
     }
 
-    return validate(selected, settings?.validateOnly);
+    return validate(selected, { source: 'explicit', validateOnly: settings?.validateOnly });
   }
 
-  // After changing the list, you check the touched fields if you do not submit.
-  function revalidateTouched() {
+  // Automatic checks keep validation errors in the model; programming errors still surface.
+  function validateAutomatically(selected: readonly StoredField[], request: ValidationRequest) {
+    void validate(selected, request).catch((error: unknown) => {
+      if (!(error instanceof FormValidationError)) {
+        throw error;
+      }
+    });
+  }
+
+  // A declared event or dependency opts a binding into the control validation path.
+  function usesControlValidation(field: StoredField) {
+    const registration = field.registration;
+    return controlDrivenFields.has(field) || registration?.validateTrigger !== undefined
+      || registration?.dependencies !== undefined;
+  }
+
+  // Checks the field's event configuration before individual rules are filtered.
+  function validateControlEvent(field: StoredField, trigger: string, sharedPath?: NamePath) {
+    const triggers = field.registration?.validateTrigger ?? 'onChange';
+    if (!allowsValidationTrigger(triggers, trigger) || !fieldRules(field).length) {
+      return;
+    }
+
+    const selected = sharedPath === undefined ? [field] : fields.filter((candidate) =>
+      sameFormPath(sharedPath, fieldPath(candidate))
+    );
+    validateAutomatically(selected, { source: 'control', trigger });
+  }
+
+  // Dispatches through the originating editor and reports when it must receive the committed value.
+  function handleFieldEvent(mountKey: symbol, event: string, args: readonly unknown[]) {
+    const field = findFieldByMountKey(mountKey);
+    const registration = field?.registration;
+    if (!field || !registration) {
+      return false;
+    }
+
+    const name = fieldPath(field);
+    const writesValue = event === (registration.trigger ?? 'onChange');
+    controlDrivenFields.add(field);
+    if (writesValue) {
+      applyControlValue(field, name, () => {
+        const extract = registration.getValueFromEvent;
+        if (extract) {
+          return extract(...args);
+        }
+
+        return readFormControlValue(registration.valuePropName ?? 'value', args);
+      });
+    }
+
+    validateControlEvent(field, event, name);
+    return writesValue;
+  }
+
+  // Returns the affected paths so a control edit can include them in its field-change callback.
+  function startDependentValidation(names: readonly NamePath[]) {
+    const dependents = untrack(() => dependentFields(names));
+    if (dependents.length) {
+      validateAutomatically(dependents.map(({ field }) => field), { source: 'dependency' });
+    }
+
+    return dependents.map(({ path }) => path);
+  }
+
+  // Dependent fields enter validation before either value-change callback sees the new store.
+  function publishControlEdit(name: NamePath, previous: Readonly<Values> | undefined) {
+    notifyStoreUpdate(previous, { type: 'valueUpdate', source: 'internal', names: [name] });
+    const dependents = startDependentValidation([name]);
+    notifyStoreUpdate(previous, { type: 'dependenciesUpdate', names: [name, ...dependents] });
+    publishValueChange(name, dependents);
+  }
+
+  // Compatibility for manually wired fields, including list paths that change after a flush.
+  function revalidateTouched(
+    { explicitTouch = false, changedList }: { explicitTouch?: boolean; changedList?: StoredField } = {}
+  ) {
     if (isSubmitting) {
       return;
     }
 
-    const selected = fields.filter((field) => field.touched);
+    const selected = fields.filter((field) => {
+      if (field === changedList) {
+        return allowsValidationTrigger(field.registration?.validateTrigger ?? 'onChange', 'onChange');
+      }
+
+      return field.touched && (explicitTouch || !usesControlValidation(field));
+    });
 
     if (selected.length) {
-      void validate(selected, false, true).catch((error: unknown) => {
-        if (!(error instanceof FormValidationError)) {
-          throw error;
-        }
-      });
+      validateAutomatically(selected, { source: 'refresh', changedList });
     }
+  }
+
+  function markTouched(field: StoredField) {
+    field.touched = true;
+    field.dirty = true;
+    notifyFieldMeta(field);
+  }
+
+  // Touch precedes extraction and normalization. Validation uses the value committed by this edit.
+  function applyControlValue(field: StoredField, name: NamePath, readValue: () => unknown) {
+    markTouched(field);
+    const previous = getFormValue(values, name);
+    const value = readValue();
+    const normalize = field.registration?.normalize;
+    // Keep the old root while preserving field identities for the synchronous normalizer.
+    const nextValue = normalize ? normalize(value, previous, { ...values }) : value;
+    if (previous === nextValue) {
+      return;
+    }
+
+    const previousStore = readStoreSnapshot();
+    const next = setFormValue(values, name, nextValue) as Values;
+    updateValues(next);
+    valuesRevision++;
+    submissionError = undefined;
+    publishControlEdit(name, previousStore);
   }
 
   // Updates the current proxy keys by saving the model’s reader links.
   function updateValues(next: Values) {
+    storeSnapshot = undefined;
     // Svelte lists inherited names only in the presence of own property in the original target.
     if (Object.keys(next).some((name) => !Object.hasOwn(values, name)
       && Object.hasOwn(Object.prototype, name))) {
@@ -660,6 +1088,74 @@ export function createForm<Values extends FormValues>({
     }
   }
 
+  // A field batch applies values and metadata in the caller's order without validating.
+  function applyFieldUpdates(updates: readonly FormFieldData[], controlled: boolean) {
+    const previousStore = readStoreSnapshot();
+    for (const update of updates) {
+      const { name, ...data } = update;
+      const hasValue = 'value' in data;
+
+      if (hasValue) {
+        const next = setFormValue(values, name, data.value) as Values;
+        const changed = !sameFormValue(values, next);
+        // Equal controlled echoes can read their data from the store itself.
+        if (!controlled || changed) {
+          updateValues(next);
+        }
+        else {
+          storeSnapshot = undefined;
+        }
+
+        if (changed) {
+          valuesRevision++;
+          submissionError = undefined;
+
+          for (const field of fields) {
+            if (containsFormPath(name, fieldPath(field))) {
+              cancelValidationDelay(field);
+              field.run = ++validationSequence;
+              const wasValidating = field.validating;
+              field.validating = false;
+              if (wasValidating) notifyFieldMeta(field);
+            }
+          }
+        }
+      }
+
+      const keepValidator = controlled && Object.hasOwn(update, fieldSnapshotOrigin);
+      for (const field of fields) {
+        if (!sameFormPath(name, fieldPath(field))
+          || (!field.registration && !fieldRules(field).length)) {
+          continue;
+        }
+
+        if ('touched' in update) field.touched = !!update.touched;
+        if ('validating' in update && !keepValidator) {
+          cancelValidationDelay(field);
+          field.run = ++validationSequence;
+          field.validating = !!update.validating;
+          field.validated = !field.validating;
+        }
+        if ('errorMessages' in update) {
+          field.errors = copyValidationMessages(update.errorMessages ?? []);
+        }
+        else if ('errors' in update) {
+          field.errors = [...(update.errors ?? [])];
+        }
+        if ('warningMessages' in update) {
+          field.warnings = copyValidationMessages(update.warningMessages ?? []);
+        }
+        else if ('warnings' in update) {
+          field.warnings = [...(update.warnings ?? [])];
+        }
+        field.dirty = true;
+        notifyFieldMeta(field);
+      }
+
+      notifyStoreUpdate(previousStore, { type: 'setField', name, hasValue });
+    }
+  }
+
   // Purifies the result of the field and deprives the previous verification of the right to publish.
   function clearField(field: StoredField) {
     cancelValidationDelay(field);
@@ -670,7 +1166,201 @@ export function createForm<Values extends FormValues>({
     notifyFieldMeta(field);
   }
 
-  const form: FormInstance<Values> = {
+  // Resets flags and messages and releases work owned by the previous field lifetime.
+  function resetFieldMetadata(field: StoredField) {
+    cancelValidationDelay(field);
+    field.errors = undefined;
+    field.warnings = undefined;
+    field.touched = false;
+    field.dirty = false;
+    field.validating = false;
+    field.validated = false;
+    field.run = ++validationSequence;
+  }
+
+  // Discard after the Svelte flush so sibling registrations and keyed list moves are visible.
+  function scheduleFieldRemoval(registration: FormFieldRegistration) {
+    if (registration.preserve !== false) {
+      return;
+    }
+
+    const path = formNamePath(registration.name);
+    const resolvePath = registration.isListField ? registration.getRemovalPath : () => path;
+    if (!resolvePath) {
+      return;
+    }
+
+    if (!pendingRemovals.length) {
+      queueMicrotask(discardUnmountedValues);
+    }
+    pendingRemovals.push({ resolvePath, isListField: registration.isListField });
+  }
+
+  // A restored parent represents its whole initial value, including nested list entries.
+  function discardUnmountedValues() {
+    const removals = pendingRemovals.splice(0);
+    if (!removals.length) {
+      return;
+    }
+
+    const mountedPaths = new Set<string | symbol>();
+    for (const field of fieldRegistry) {
+      if (field.registration) {
+        mountedPaths.add(fieldSelectionKey(fieldPath(field)));
+      }
+    }
+
+    const updates = new Map<string | symbol, { path: readonly (string | number)[]; value: unknown }>();
+    for (const { resolvePath, isListField } of removals) {
+      const path = resolvePath((name) => getFormValue(values, name));
+      if (!path?.length) {
+        continue;
+      }
+
+      const key = fieldSelectionKey(path);
+      if (mountedPaths.has(key)) {
+        continue;
+      }
+
+      const value = isListField ? undefined : getFormValue(defaults, path);
+      if (!Object.is(getFormValue(values, path), value)) {
+        updates.set(key, { path, value });
+      }
+    }
+
+    let next = values;
+    const restored: NamePath[] = [];
+    const ordered = [...updates.values()].sort((first, second) => first.path.length - second.path.length);
+    for (const { path, value } of ordered) {
+      if (!restored.some((parent) => containsFormPath(parent, path))) {
+        next = setFormValue(next, path, value, true) as Values;
+        restored.push(path);
+      }
+    }
+    if (next === values) {
+      return;
+    }
+
+    const previous = readStoreSnapshot();
+    updateValues(next);
+    valuesRevision++;
+    submissionError = undefined;
+    notifyStoreUpdate(previous, { type: 'remove', names: restored });
+    if (mountedForms) {
+      const names = ordered.map(({ path }) => path);
+      const dependents = startDependentValidation(names);
+      notifyStoreUpdate(previous, { type: 'dependenciesUpdate', names: [...names, ...dependents] });
+    }
+  }
+
+  // Clearing the last owner invalidates work from that attachment and defers defaults until remount.
+  function clearDetachedForm() {
+    storeLifetime++;
+    pendingRemovals.length = 0;
+    latestValidationRun = ++validationSequence;
+    for (const field of fieldRegistry) {
+      resetFieldMetadata(field);
+    }
+
+    storeSnapshot = undefined;
+    values = {} as Values;
+    valuesRevision++;
+    submissionRevision++;
+    isSubmitting = false;
+    submissionError = undefined;
+    restoreDefaultsOnMount = true;
+  }
+
+  // Form defaults take priority on reset. Connecting a model fills gaps beneath its current store.
+  function setInitialValues(initial: PartialFormValues<Values> | undefined, seed: boolean) {
+    defaults = initial === undefined ? modelDefaults : mergeFormValues(modelDefaults, initial);
+    if (!seed) {
+      return;
+    }
+
+    untrack(() => {
+      if (initial === undefined && !restoreDefaultsOnMount) {
+        return;
+      }
+
+      restoreDefaultsOnMount = false;
+      const next = mergeFormValues(defaults, values);
+      if (!sameFormValue(values, next)) {
+        updateValues(next);
+        valuesRevision++;
+      }
+    });
+  }
+
+  let submit = wrapSubmission(submitWithFinish);
+
+  /** Each read keeps its delegate when a caller wraps the callback-based submission method. */
+  function wrapSubmission(run: FormInstance<Values>['submit']): FormModelSubmit<Values> {
+    function submit(): void;
+    function submit(onFinish: FormSubmitHandler<Values>): Promise<SubmissionResult<Values>>;
+    function submit(onFinish?: FormSubmitHandler<Values>) {
+      if (typeof onFinish === 'function') {
+        return run.call(form, onFinish);
+      }
+      const provider = currentCallbackProvider();
+      const attachedSubmit = provider?.()?.submit;
+      if (attachedSubmit) {
+        attachedSubmit();
+      }
+      else {
+        void run.call(form, () => {});
+      }
+    }
+    return submit;
+  }
+
+  async function submitWithFinish(onFinish: FormSubmitHandler<Values>): Promise<SubmissionResult<Values>> {
+    if (isSubmitting) {
+      return { status: 'busy' };
+    }
+
+    const callbacks = currentCallbackProvider();
+    const revision = ++submissionRevision;
+    isSubmitting = true;
+    submissionError = undefined;
+
+    for (const field of fields) {
+      field.touched = true;
+      notifyFieldMeta(field);
+    }
+
+    try {
+      const result = await validateFields();
+      if (revision !== submissionRevision) {
+        const error = new FormValidationError<Values>(result, {}, true);
+        return { status: 'invalid', error };
+      }
+      if (callbacks && callbacks === currentCallbackProvider()) {
+        callbacks()?.onProviderFinish?.(result);
+      }
+      await onFinish(result);
+
+      return { status: 'success' };
+    }
+    catch (error) {
+      if (error instanceof FormValidationError) {
+        return { status: 'invalid', error };
+      }
+
+      if (revision === submissionRevision) {
+        submissionError = error;
+      }
+
+      return { status: 'failed', error };
+    }
+    finally {
+      if (revision === submissionRevision) {
+        isSubmitting = false;
+      }
+    }
+  }
+
+  const form: FormModel<Values> = {
     get values() {
       void valuesRevision;
 
@@ -678,7 +1368,10 @@ export function createForm<Values extends FormValues>({
     },
     get errors() {
       return rootErrors(fields.filter((field) => field.errors !== undefined)
-        .map((field) => ({ name: fieldPath(field), errors: field.errors ?? [], warnings: [] })));
+        .map(field => ({
+          name: fieldPath(field),
+          errors: validationMessageTexts(field.errors ?? [])
+        })));
     },
     get isSubmitting() {
       return isSubmitting;
@@ -695,13 +1388,11 @@ export function createForm<Values extends FormValues>({
     getFieldsError,
     // An unknown path returns an empty list, like a field without errors.
     getFieldError(name) {
-      const field = findField(name);
-      return field?.errors ?? [];
+      return validationMessageTexts(getFieldMessages(name, 'errors'));
     },
     // Warnings are read separately from the errors that block submitted.
     getFieldWarning(name) {
-      const field = findField(name);
-      return field?.warnings ?? [];
+      return validationMessageTexts(getFieldMessages(name, 'warnings'));
     },
     getFieldInstance<Instance = unknown>(name: NamePath) {
       const registration = controlRegistration(name);
@@ -732,11 +1423,34 @@ export function createForm<Values extends FormValues>({
       return field ? resolveValidationRules(fieldRules(field), form)
         .some((rule) => rule.required && !rule.warningOnly) : false;
     },
+    changeFieldValue(name, value, trigger = 'onChange') {
+      const field = ensureField(name);
+      controlDrivenFields.add(field);
+      applyControlValue(field, name, () => value);
+      validateControlEvent(field, trigger);
+    },
+    validateFieldOn(name, trigger) {
+      const field = findField(name);
+      if (field) {
+        controlDrivenFields.add(field);
+        validateControlEvent(field, trigger);
+      }
+    },
     setFieldValue(name, value) {
+      const previous = readStoreSnapshot();
       if (Object.is(getFormValue(values, name), value)) {
         const field = findField(name);
         if (field) field.dirty = true;
 
+        // An explicit undefined entry can suppress a default when a Form attaches later.
+        if (value === undefined && !hasFormValue(values, formNamePath(name))) {
+          const next = setFormValue(values, name, value) as Values;
+          updateValues(next);
+          valuesRevision++;
+        }
+        // Even equal writes publish a fresh store root to predicates.
+        storeSnapshot = undefined;
+        notifyStoreUpdate(previous, { type: 'setField', name, hasValue: true });
         return;
       }
 
@@ -751,9 +1465,11 @@ export function createForm<Values extends FormValues>({
 
       valuesRevision++;
       submissionError = undefined;
+      notifyStoreUpdate(previous, { type: 'setField', name, hasValue: true });
       revalidateTouched();
     },
     setFieldsValue(next) {
+      const previous = readStoreSnapshot();
       const merged = mergeFormValues(values, next);
 
       for (const field of fields) {
@@ -763,9 +1479,7 @@ export function createForm<Values extends FormValues>({
           field.validated = true;
         }
 
-        const parent = getFormValue(next, path.slice(0, -1));
-        const provided = parent !== null && typeof parent === 'object'
-          && path.length > 0 && Object.hasOwn(parent, path[path.length - 1]);
+        const provided = hasFormValue(next, path);
 
         if (!Object.is(getFormValue(values, path), getFormValue(merged, path))
           || provided) {
@@ -776,62 +1490,21 @@ export function createForm<Values extends FormValues>({
       updateValues(merged);
       valuesRevision++;
       submissionError = undefined;
+      notifyStoreUpdate(previous, { type: 'valueUpdate', source: 'external' });
       revalidateTouched();
     },
     setFields(updates) {
-      for (const update of updates) {
-        const { name, ...data } = update;
-
-        if ('value' in data) {
-          const next = setFormValue(values, name, data.value) as Values;
-          const changed = !sameFormValue(values, next);
-          updateValues(next);
-
-          if (changed) {
-            valuesRevision++;
-            submissionError = undefined;
-
-            for (const field of fields) {
-              if (containsFormPath(name, fieldPath(field))) {
-                cancelValidationDelay(field);
-                field.run = ++validationSequence;
-                const wasValidating = field.validating;
-                field.validating = false;
-                if (wasValidating) notifyFieldMeta(field);
-              }
-            }
-          }
-        }
-
-        for (const field of fields) {
-          if (!sameFormPath(name, fieldPath(field))
-            || (!field.registration && !fieldRules(field).length)) {
-            continue;
-          }
-
-          if ('touched' in update) field.touched = !!update.touched;
-          if ('validating' in update) {
-            cancelValidationDelay(field);
-            field.run = ++validationSequence;
-            field.validating = !!update.validating;
-            field.validated = !field.validating;
-          }
-          if ('errors' in update) field.errors = [...(update.errors ?? [])];
-          if ('warnings' in update) field.warnings = [...(update.warnings ?? [])];
-          field.dirty = true;
-          notifyFieldMeta(field);
-        }
-      }
+      applyFieldUpdates(updates, false);
     },
     touchField(name) {
       const field = ensureField(name);
-      field.touched = true;
-      field.dirty = true;
-      notifyFieldMeta(field);
-      revalidateTouched();
+      markTouched(field);
+      revalidateTouched({ explicitTouch: true });
     },
     resetFields(names) {
+      const previous = readStoreSnapshot();
       if (names?.length === 0) {
+        notifyStoreUpdate(previous, { type: 'reset', names });
         return;
       }
 
@@ -872,19 +1545,13 @@ export function createForm<Values extends FormValues>({
       }
       else {
         valuesRevision++;
+        storeSnapshot = undefined;
         values = next;
         resetKey = {};
       }
 
       for (const field of selected) {
-        cancelValidationDelay(field);
-        field.errors = undefined;
-        field.warnings = undefined;
-        field.touched = false;
-        field.dirty = false;
-        field.validating = false;
-        field.validated = false;
-        field.run = ++validationSequence;
+        resetFieldMetadata(field);
         notifyFieldMeta(field);
       }
 
@@ -894,38 +1561,14 @@ export function createForm<Values extends FormValues>({
         (first.registrationOrder ?? 0) - (second.registrationOrder ?? 0)
       );
       for (const field of selected) field.registration?.onReset?.();
+      notifyStoreUpdate(previous, { type: 'reset', names });
     },
     validateFields,
-    async submit(onFinish) {
-      if (isSubmitting) {
-        return { status: 'busy' };
-      }
-
-      isSubmitting = true;
-      submissionError = undefined;
-
-      for (const field of fields) {
-        field.touched = true;
-        notifyFieldMeta(field);
-      }
-
-      try {
-        const result = await validateFields();
-        await onFinish(result);
-
-        return { status: 'success' };
-      }
-      catch (error) {
-        if (error instanceof FormValidationError) {
-          return { status: 'invalid', error };
-        }
-
-        submissionError = error;
-
-        return { status: 'failed', error };
-      } finally {
-        isSubmitting = false;
-      }
+    get submit() {
+      return submit;
+    },
+    set submit(run) {
+      submit = wrapSubmission(run);
     }
   };
 
@@ -943,29 +1586,73 @@ export function createForm<Values extends FormValues>({
     get resetKey() {
       return resetKey;
     },
+    setInitialValues,
+    attachForm(getClearOnDestroy) {
+      mountedForms++;
+
+      return () => {
+        mountedForms--;
+        if (!mountedForms && getClearOnDestroy()) {
+          clearDetachedForm();
+        }
+      };
+    },
     registerValidateMessages(getMessages) {
       messageProviders.add(getMessages);
       return () => { messageProviders.delete(getMessages); };
     },
+    registerCallbacks(getCallbacks) {
+      callbackProviders.add(getCallbacks);
+      return () => { callbackProviders.delete(getCallbacks); };
+    },
+    subscribeStoreUpdates(listener) {
+      storeListeners.add(listener);
+      return () => {
+        storeListeners.delete(listener);
+        if (!storeListeners.size) storeSnapshot = undefined;
+      };
+    },
+    setControlledFields: (updates) => applyFieldUpdates(updates, true),
+    getWatchValues: () => watchValues,
+    getFieldMessages,
     getFieldMeta(name) {
       const field = findField(name);
 
       return field ? fieldMeta(field) : undefined;
     },
+    handleFieldBlur(name) {
+      const field = ensureField(name);
+      if (usesControlValidation(field)) {
+        validateControlEvent(field, 'onBlur');
+      }
+      else {
+        markTouched(field);
+        revalidateTouched();
+      }
+    },
+    handleFieldEvent,
     initializeField: initializeFieldValue,
     initializeList: initializeFieldValue,
     markFieldMounted(mountKey) {
-      const field = fields.find((field) => field.registration?.mountKey === mountKey);
+      const field = findFieldByMountKey(mountKey);
       if (field) field.initialValueOrder = ++initialValueOrder;
     },
     changeList(name, next) {
+      const previous = readStoreSnapshot();
       updateValues(setFormValue(values, name, next) as Values);
       valuesRevision++;
       submissionError = undefined;
       const list = ensureField(name);
-      clearField(list);
-      list.touched = true;
-      list.dirty = true;
+      if (list.registration?.validateTrigger === undefined) {
+        clearField(list);
+      }
+      else {
+        // With explicit triggers, an edit retains the manual result until validation runs again.
+        cancelValidationDelay(list);
+        list.run = ++validationSequence;
+        list.validating = false;
+      }
+      markTouched(list);
 
       for (const field of fields) {
         if (field !== list && containsFormPath(name, fieldPath(field))) {
@@ -976,18 +1663,20 @@ export function createForm<Values extends FormValues>({
         }
       }
 
+      publishControlEdit(name, previous);
+
       // The names of keyed rows will be updated with flush; the metadata remains with the previous line instance.
-      void tick().then(revalidateTouched);
+      void tick().then(() => revalidateTouched({ changedList: list }));
     },
     registerField(registration) {
       return untrack(() => {
         initializeFieldValue(registration.name, registration.initialValue);
+        const registeredLifetime = storeLifetime;
 
-        let field = findField(registration.name);
-
-        if (!field || field.registration) field = addField(registration.name);
-
-        const registered = field;
+        const available = fields.find(field =>
+          !field.registration && sameFormPath(fieldPath(field), registration.name)
+        );
+        const registered = available ?? addField(registration.name);
         registered.registration = registration;
         registered.registrationOrder = ++registrationOrder;
         registered.initialValueOrder = ++initialValueOrder;
@@ -997,7 +1686,14 @@ export function createForm<Values extends FormValues>({
           notifyFieldMeta(registered);
         }
 
+        if (registration.initialValue !== undefined) {
+          notifyStoreUpdate(readStoreSnapshot(), {
+            type: 'valueUpdate', source: 'internal', names: [registration.name]
+          });
+        }
+
         return () => {
+          controlDrivenFields.delete(registered);
           notifyFieldMeta(registered, true);
           if (cancelValidationDelay(registered)) {
             registered.run = ++validationSequence;
@@ -1005,14 +1701,8 @@ export function createForm<Values extends FormValues>({
           }
 
           if (registered.persistent) {
-            if (registration.rules !== undefined) {
-              registered.run = ++validationSequence;
-              registered.errors = undefined;
-              registered.warnings = undefined;
-              registered.touched = false;
-              registered.dirty = false;
-              registered.validating = false;
-              registered.validated = false;
+            if (registration.rules !== undefined || registration.preserve === false) {
+              resetFieldMetadata(registered);
             }
 
             registered.registration = undefined;
@@ -1021,6 +1711,10 @@ export function createForm<Values extends FormValues>({
             registered.run = ++validationSequence;
             fieldRegistry.delete(registered);
             fields = [...fieldRegistry];
+          }
+
+          if (registeredLifetime === storeLifetime) {
+            scheduleFieldRemoval(registration);
           }
         };
       });

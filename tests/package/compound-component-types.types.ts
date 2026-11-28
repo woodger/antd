@@ -1,0 +1,24 @@
+import { expectTypeOf } from 'vitest';
+import type {
+  Cascader, CascaderPanelProps, DirectoryTreeProps, Form, FormComponentProps, GetProps,
+  TimePicker, TimeRangePicker, Tree, Upload, UploadDraggerProps, useFormItemStatus
+} from '@woodger/antd';
+
+type Site = { value: number; label: string };
+type DirectoryNode = { key: string; title: string; path: string };
+type FormFields = { name: string };
+type UploadResponse = { url: string };
+
+expectTypeOf<Cascader<Site, true>>().toEqualTypeOf<InstanceType<typeof Cascader<Site, true>>>();
+expectTypeOf<GetProps<typeof Cascader.Panel<Site, true>>>()
+  .toEqualTypeOf<CascaderPanelProps<Site, true>>();
+expectTypeOf<Form<FormFields>>().toEqualTypeOf<InstanceType<typeof Form<FormFields>>>();
+expectTypeOf<GetProps<typeof Form<FormFields>>>().toEqualTypeOf<FormComponentProps<FormFields>>();
+expectTypeOf<typeof Form.Item.useStatus>().toEqualTypeOf<typeof useFormItemStatus>();
+expectTypeOf<Tree<DirectoryNode>>().toEqualTypeOf<InstanceType<typeof Tree<DirectoryNode>>>();
+expectTypeOf<GetProps<typeof Tree.DirectoryTree<DirectoryNode>>>()
+  .toEqualTypeOf<DirectoryTreeProps<DirectoryNode>>();
+expectTypeOf<Upload<UploadResponse>>().toEqualTypeOf<InstanceType<typeof Upload<UploadResponse>>>();
+expectTypeOf<GetProps<typeof Upload.Dragger<UploadResponse>>>()
+  .toEqualTypeOf<UploadDraggerProps<UploadResponse>>();
+expectTypeOf<typeof TimePicker.RangePicker>().toEqualTypeOf<typeof TimeRangePicker>();

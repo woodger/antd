@@ -36,7 +36,8 @@ export function createPopupContainer(getOptions: () => PopupContainerOptions) {
     if (current) queueMicrotask(() => current.syncTheme());
   });
 
-  return (node: HTMLElement) => {
+  /** Moves the surface to the current portal target and releases it when the target changes. */
+  function attach(node: HTMLElement) {
     const target = container;
     if (!target) {
       return;
@@ -77,5 +78,10 @@ export function createPopupContainer(getOptions: () => PopupContainerOptions) {
         if (connection === current) connection = undefined;
       };
     });
-  };
+  }
+
+  return Object.assign(attach, {
+    /** Reads the resolved target without invoking the caller's container getter again. */
+    getTarget: () => container
+  });
 }

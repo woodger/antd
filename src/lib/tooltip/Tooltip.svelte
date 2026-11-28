@@ -23,7 +23,9 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
+  import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
     getTooltipActions,
     getTooltipContent,
@@ -57,6 +59,7 @@
   } = $derived(props);
 
   const config = useConfig();
+  const runtimeStyles = useRuntimeStyles();
   const layer = useZIndex('container', () => props.zIndex);
   provideZIndex(() => layer.contextZIndex);
   const external = getContext<TooltipAnchor | undefined>(anchorKey);
@@ -72,6 +75,7 @@
   let leaveDelay = $derived(mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
   let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
   let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || Boolean(external || config.tooltip));
   let sourceTrigger = $derived(Boolean(external || config.tooltip) || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu') || actionOverrides);
@@ -92,6 +96,7 @@
   let focused = false;
   let popupHovered = false;
   let clicked = false;
+  let anchorPoint = $state.raw<PopupPoint>();
   let dismissed = false;
   let touched = false;
   let active = true;
@@ -236,8 +241,10 @@
 
     hovered = true;
     dismissed = false;
-    if (actions.show.has('hover'))
+    if (actions.show.has('hover')) {
+      anchorPoint = getPopupEventPoint(event);
       request(true, getTooltipDelay(enterDelay));
+    }
   }
 
   function handleLeave() {
@@ -301,11 +308,12 @@
       request(false, getTooltipDelay(leaveDelay));
   }
 
-  function showByClick() {
+  function showByClick(event?: MouseEvent) {
     if (anchor?.matches(':disabled, [aria-disabled="true"]')) {
       return;
     }
 
+    if (event) anchorPoint = getPopupEventPoint(event);
     dismissed = false;
     clicked = true;
     request(true);
@@ -314,15 +322,14 @@
 
   function handleClick(event: MouseEvent) {
     const show = actions.show.has('click');
-    const hide = actions.hide.has('click') || actions.hide.has('contextMenu');
-    if (event.defaultPrevented && !actionOverrides || !show && !hide) {
+    if (event.defaultPrevented && !actionOverrides || !show && !clickToHide) {
       return;
     }
 
-    if (visible && hide) {
+    if (visible && clickToHide) {
       dismiss();
     }
-    else if (!visible && show) showByClick();
+    else if (!visible && show) showByClick(event);
     if (sourceTouch) touched = false;
   }
 
@@ -336,7 +343,7 @@
       dismiss();
     }
     else {
-      showByClick();
+      showByClick(event);
     }
   }
 
@@ -373,9 +380,11 @@
 </style>
 
 {#if !external}<span bind:this={wrapper} role="presentation" class={['ant-tooltip-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>{/if}{#if renderPopup}<NoCompactStyle><TooltipPopup bind:this={popupController} title={content} color={props.color} prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host} {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
+  {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}
   sourceAnchor={Boolean(external)}
   outsideEvents={actionOverrides ? 'mouse' : undefined}
   zIndexLayer={layer}
+  {runtimeStyles}
   semanticProps={{ ...props, open: providedOpen, trigger: resolvedTrigger,
     mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}
   onDismiss={dismiss} onHoverChange={handlePopupHover} /></NoCompactStyle>{/if}

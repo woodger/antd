@@ -7,6 +7,95 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Added
+
+- Tooltip, Popover, Popconfirm, and Typography ellipsis support pointer
+  positioning with `alignPoint`.
+- Slider supports `tooltip.alignPoint` in single and range modes.
+- Slider tooltips support visibility requests, action delays, and motion callbacks.
+- The package exports `GetProps`, `GetProp`, `GetRef`, and `Breakpoint` types.
+- Named types describe component refs, component configuration, and item data.
+- The `version` export reports the installed package version.
+- `Grid.useBreakpoint()` exposes reactive states for the responsive breakpoints.
+- `Input` exposes `Search`, `TextArea`, `Password`, and `OTP`. `Tag` exposes
+  `CheckableTag` and `CheckableTagGroup`.
+- Compound exports include `Avatar.Group`, `Layout.Sider`, `Form.Item`,
+  `Typography.Text`, `TimePicker.RangePicker`, and `Upload.Dragger`.
+  These members share the implementations and types of their named exports.
+- Image supports controlled progress placeholders, default and custom rendering,
+  and progress semantic styles.
+- `ConfigProvider.image` supplies Image defaults. Image and ImagePreviewGroup
+  support semantic classes and styles on the viewer and callback resolvers.
+- Image and ImagePreviewGroup support `preview.getContainer` and inherit
+  `ConfigProvider.getPopupContainer`.
+- Image and ImagePreviewGroup expose reusable preview buttons through
+  `actionsRender` and support the upstream artwork selection rules.
+- Image and ImagePreviewGroup support named preview motion, thumbnail-based
+  transform origins, and visibility callbacks after the animation.
+- Image and ImagePreviewGroup support `preview.alt`. ImagePreviewGroup also
+  accepts a preview source shared by all items.
+- `ConfigProvider.useConfig()` exposes the inherited size and disabled settings
+  to Svelte components.
+- `ConfigProvider.theme.zeroRuntime` uses prebuilt component styles and keeps
+  scoped theme variables active.
+- Form publishes value and field changes from explicitly wired control events
+  and FormList operations. FormProvider coordinates changes and successful
+  submissions across named forms.
+- Form, FormItem, and validation rules support configurable validation events.
+  FormItem can revalidate from edits to its declared field dependencies.
+- Form and FormItem support field value retention. Form can clear a detached
+  model and restore its initial values on reattachment.
+- Form exposes reactive field and selector watches and access to the nearest
+  form model.
+- Form accepts external field records through `fields` and preserves pending
+  validation when `onFieldsChange` feeds the field snapshots back.
+- FormItem maps editor properties and events through the `control` snippet
+  and supports synchronous normalization before a control edit reaches the store.
+- FormItem supports `shouldUpdate` and dependency-selected snapshots in a
+  `render` snippet.
+- Form creates a model when none is supplied and accepts reactive
+  `initialValues` for initialization and reset.
+- `Form.useForm()` returns a tuple with a new model or a supplied instance.
+- Form supports custom hosts, `bind:ref`, and a `render` snippet for the full
+  store. Native resets call `onreset` after restoring values. Attached models
+  and refs accept `submit()` to run the form's callbacks.
+- Form provides mounted refs to descendants, render snippets, and FormProvider
+  callbacks for imperative submission.
+- FormItem animates connected validation messages and reserves space through
+  their exit while the field description follows current validation state.
+- Form rules accept Svelte snippets for errors and warnings. Validation
+  results expose the original messages alongside their string metadata.
+
+### Changed
+
+- The npm manifest includes author metadata and the component showcase URL.
+
+### Fixed
+
+- Modal restores focus and completes close callbacks when its container is
+  removed during closing. Moving an open Modal preserves its original opener.
+- Modal completes an unanimated close when its container changes in the same update.
+- The ordinary Modal footer resets the inherited disabled setting.
+- Public `FormItem` and `UploadDragger` declarations pass strict TypeScript checking.
+- TypeScript resolves stylesheet imports with strict side-effect import checking.
+- Form includes CSS scroll margins when scrolling to a field or to the first error.
+- FormItem passes native attributes, events, and Grid settings to the inner row.
+- Form scrolls to Upload and UploadDragger fields and connects their file inputs
+  to field labels and validation messages.
+- Form prefers the active field registration when several registrations share
+  a name. Model and ref submission methods work as direct event handlers.
+- Checkbox, Radio, and RadioButton follow the styled FormItem context for their
+  form-item wrapper classes.
+
+### Security
+
+- Require Svelte 5.59.2 or later in the 5.x line.
+- Restrict Upload navigation to web URLs and filter filename attributes from
+  file metadata. Preview and download callbacks still receive the original file.
+- Pin the registry URLs and integrity hashes of the existing build dependencies.
+
 ## [0.1.1]
 
 ### Changed

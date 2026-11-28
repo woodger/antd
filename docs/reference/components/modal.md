@@ -102,6 +102,16 @@ open. Consumers supply ShadowRoot styles. Native dialog mode
 retains modality, `inert`, and focus restoration in any
 container.
 
+If the host disappears during close, Modal releases modality and finishes the
+close callbacks in their usual order. Changing a connected target during an
+animated close discards the old panel and its animation. A move while open
+keeps the original opener as the focus restore target. In the captured React
+move, focus ended on the document body.
+
+When motion is disabled, the close settles before moving the retained panel to
+its new container.
+[Container close measurements](../../../tests/browser/fixtures/ant-design-dialog-container-commit-reference.json)
+
 The reference uses `@rc-component/dialog` 1.10.0 and portal 2.1.3.
 Their licenses are included. [Dialog license](../../../src/lib/vendor/LICENSE.rc-dialog) ·
 [Portal license](../../../src/lib/vendor/LICENSE.rc-portal)
@@ -248,6 +258,10 @@ element with class suffix `-confirm-btns`. When rendering the
 buttons individually, the Snippet supplies the group markup.
 Cancel appears when `okCancel` allows it.
 
+The ordinary Modal footer resets the inherited disabled setting and
+keeps the configured size. Explicit Button `disabled` and Modal button
+options still apply. [ConfigProvider.useConfig](../config-provider.md#reading-size-and-disabled-settings)
+
 `closable` accepts a boolean or an object with `closeIcon`,
 `disabled`, ARIA attributes, `role`, `onClose`, and `afterClose`.
 `disabled` applies to the close button. Escape and backdrop
@@ -269,8 +283,7 @@ availability.
 In upstream, `confirmLoading` blocks Cancel through the callback.
 Svelte also retains disabled styling and behavior for Cancel and
 the close button. While loading, Button itself uses native
-`disabled`. In an ordinary Modal, OK inherits
-`componentDisabled` if its button settings omit `disabled`.
+`disabled`.
 [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-modal-actions-reference.json) · [Chromium](../../../tests/browser/modal/modal-actions.spec.ts)
 · [SSR and types](../../../tests/package/modal/modal-actions.ssr.test.ts) · [Hydration](../../../tests/browser/modal/modal-actions-hydration.spec.ts)
 

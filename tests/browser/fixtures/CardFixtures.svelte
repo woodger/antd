@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Card, CardGrid, CardMeta, ConfigProvider } from '@woodger/antd';
+  import { Card, ConfigProvider } from '@woodger/antd';
 
   let loading = $state(false);
   let small = $state(false);
@@ -74,11 +74,11 @@
           onTabChange={key => { changes.push(`${key}:${activeTabKey}`); }}
         >
           {#if grids}
-            <CardGrid style="width:50%" hoverable={false}>First grid</CardGrid><CardGrid
+            <Card.Grid style="width:50%" hoverable={false}>First grid</Card.Grid><Card.Grid
               style="width:50%"
-            >Second grid</CardGrid>
+            >Second grid</Card.Grid>
           {:else}
-            <CardMeta {avatar} title="Card owner" description="Project description" />
+            <Card.Meta {avatar} title="Card owner" description="Project description" />
             <label>Card draft <input aria-label="Card draft" value="Initial draft" /></label>
           {/if}
         </Card>

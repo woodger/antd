@@ -232,3 +232,13 @@ export interface CascaderProps<
   /** The input ref is unavailable with custom children. */
   inputElement?: HTMLInputElement;
 }
+
+/** `multiple` selects the path shape and change callback for a Cascader configuration. */
+export type CascaderAutoProps<OptionType extends CascaderOption = CascaderOption> =
+  | CascaderProps<OptionType>
+  | (CascaderProps<OptionType, true> & { multiple: true; });
+
+/** `multiple` selects the path shape and change callback for a panel configuration. */
+export type CascaderPanelAutoProps<OptionType extends CascaderOption = CascaderOption> =
+  | CascaderPanelProps<OptionType>
+  | (CascaderPanelProps<OptionType, true> & { multiple: true; });

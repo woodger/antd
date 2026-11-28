@@ -10,14 +10,15 @@ Empty `hideAction` leaves confirm and cancel buttons enabled. Pending
 Promise protection and the existing disabled contract are preserved.
 `Popover.disabled` and `Popconfirm.disabled` have separate rules.
 
-`align`, `builtinPlacements`, and `onPopupAlign` also pass to the outer
-Popover. The callback receives its DOM. Moving it preserves the
+`alignPoint`, `align`, `builtinPlacements`, and `onPopupAlign` pass to
+the outer Popover. The callback receives its DOM. Moving it preserves the
 description and buttons. `bind:ref` passes to the same Popover and uses
 the shared `PopoverRef`. `forceAlign` preserves pending confirmation and
 parked focus. `id`, `forceRender`, `fresh`, and `zIndex` also pass through.
 Changing the ID or layer preserves the pending Promise, current content,
 and parked focus. The result still follows controlled ownership and
-stale-request protection. [Nested popup layers](../theme-context.md#layering-nested-panels)
+stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer) ·
+[Nested popup layers](../theme-context.md#layering-nested-panels)
 
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.

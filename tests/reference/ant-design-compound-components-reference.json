@@ -1,0 +1,145 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "dayjs": "1.11.23"
+  },
+  "families": [
+    {
+      "name": "Avatar",
+      "members": {
+        "Group": "AvatarGroup"
+      }
+    },
+    {
+      "name": "Badge",
+      "members": {
+        "Ribbon": "BadgeRibbon"
+      }
+    },
+    {
+      "name": "Card",
+      "members": {
+        "Grid": "CardGrid",
+        "Meta": "CardMeta"
+      }
+    },
+    {
+      "name": "Checkbox",
+      "members": {
+        "Group": "CheckboxGroup"
+      }
+    },
+    {
+      "name": "FloatButton",
+      "members": {
+        "BackTop": "FloatButtonBackTop",
+        "Group": "FloatButtonGroup"
+      }
+    },
+    {
+      "name": "Image",
+      "members": {
+        "PreviewGroup": "ImagePreviewGroup"
+      }
+    },
+    {
+      "name": "Layout",
+      "members": {
+        "Header": "LayoutHeader",
+        "Footer": "LayoutFooter",
+        "Content": "LayoutContent",
+        "Sider": "LayoutSider"
+      }
+    },
+    {
+      "name": "Radio",
+      "members": {
+        "Button": "RadioButton",
+        "Group": "RadioGroup"
+      }
+    },
+    {
+      "name": "Space",
+      "members": {
+        "Compact": "SpaceCompact",
+        "Addon": "SpaceAddon"
+      }
+    },
+    {
+      "name": "Statistic",
+      "members": {
+        "Timer": "StatisticTimer"
+      }
+    },
+    {
+      "name": "Typography",
+      "members": {
+        "Text": "TypographyText",
+        "Link": "TypographyLink",
+        "Title": "TypographyTitle",
+        "Paragraph": "TypographyParagraph"
+      }
+    },
+    {
+      "name": "Calendar",
+      "members": {
+        "generateCalendar": "generateCalendar"
+      }
+    },
+    {
+      "name": "Mentions",
+      "members": {
+        "getMentions": "getMentions"
+      }
+    },
+    {
+      "name": "Cascader",
+      "members": {
+        "SHOW_PARENT": "CASCADER_SHOW_PARENT",
+        "SHOW_CHILD": "CASCADER_SHOW_CHILD",
+        "Panel": "CascaderPanel"
+      }
+    },
+    {
+      "name": "Form",
+      "members": {
+        "Item": "FormItem",
+        "List": "FormList",
+        "ErrorList": "FormErrorList",
+        "useFormInstance": "useFormInstance",
+        "useWatch": "useFormWatch",
+        "Provider": "FormProvider"
+      }
+    },
+    {
+      "name": "Form.Item",
+      "members": {
+        "useStatus": "useFormItemStatus"
+      }
+    },
+    {
+      "name": "Tree",
+      "members": {
+        "DirectoryTree": "DirectoryTree",
+        "useTree": "createTree"
+      }
+    },
+    {
+      "name": "Upload",
+      "members": {
+        "Dragger": "UploadDragger",
+        "LIST_IGNORE": "UPLOAD_LIST_IGNORE"
+      }
+    },
+    {
+      "name": "TimePicker",
+      "members": {
+        "RangePicker": "TimeRangePicker"
+      }
+    }
+  ]
+}

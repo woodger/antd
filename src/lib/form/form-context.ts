@@ -1,15 +1,23 @@
+// Shares field behavior and the live model of the nearest Form with descendant controls.
 import { getContext, onDestroy, onMount, setContext } from 'svelte';
 import type { FormFieldRegistration } from './form-internal';
-import type { FormFeedbackIcons, FormRequiredMark, FormSemanticSlots, FormTooltipProps } from './form.types';
+import type {
+  FormFeedbackIcons, FormRef, FormRequiredMark, FormSemanticSlots, FormTooltipProps,
+  FormValidateTrigger
+} from './form.types';
 import type { FormValidateStatus } from './form-error-list.types';
-import type { FormFieldMeta } from './form.model.svelte';
+import type { FormFieldMeta, FormInstance } from './form.model.svelte';
 import type { ColProps } from '../grid/grid.types';
 import type { NamePath } from './form-store.engine';
 import type { Variant } from '../types';
 import { useConfig } from '../config-provider/config-context';
-import type { FormRule } from './validation.engine';
+import type { FormRule, FormValues } from './validation.engine';
+import type { FormValidationMessage } from './validation-messages.types';
+import type { ValidationMessages } from './validation-nested.engine';
 
 export interface FormContext {
+  readonly model: FormInstance<FormValues>;
+  readonly ref: FormRef<FormValues> | undefined;
   readonly variant?: Variant;
   readonly disabled: boolean;
   readonly submitting: boolean;
@@ -24,14 +32,16 @@ export interface FormContext {
   readonly styles?: FormSemanticSlots;
   readonly tooltip?: FormTooltipProps;
   readonly feedbackIcons?: FormFeedbackIcons;
+  readonly validateTrigger?: FormValidateTrigger;
+  readonly preserve?: boolean;
   readonly resetKey?: object;
-  getFieldError(name: NamePath): readonly string[];
-  getFieldWarning(name: NamePath): readonly string[];
+  getFieldMessages(name: NamePath, kind: keyof ValidationMessages): readonly FormValidationMessage[];
   getFieldMeta(name: NamePath): (Pick<FormFieldMeta, 'touched' | 'validating'>
     & Partial<Pick<FormFieldMeta, 'validated'>>) | undefined;
   isFieldRequired(name: NamePath): boolean;
   hasRequiredRules(rules: readonly FormRule[]): boolean;
-  touchField(name: NamePath): void;
+  handleFieldBlur(name: NamePath): void;
+  handleFieldEvent(mountKey: symbol, event: string, args: readonly unknown[]): boolean;
   registerField?(field: FormFieldRegistration): (() => void) | undefined;
   markFieldMounted(mountKey: symbol): void;
   getFieldValue(name: NamePath): unknown;
@@ -59,10 +69,33 @@ export interface FormFieldContext {
 const formKey = Symbol('ant-design-form');
 const fieldKey = Symbol('ant-design-form-field');
 
+/** A reactive reference to the model of the nearest Form. */
+export interface FormInstanceRef<Values extends FormValues> {
+  readonly current: FormInstance<Values> | undefined;
+  /** The nearest Form's imperative handle after it mounts. */
+  readonly ref?: FormRef<Values>;
+}
+
+/** Captures the nearest Form during component initialization and follows model replacement. */
+export function useFormInstance<Values extends FormValues = FormValues>(): FormInstanceRef<Values> {
+  // The context erases the schema. Both getters use the caller's schema for the nearest Form.
+  const context = getContext<FormContext | undefined>(formKey);
+  return {
+    get current() {
+      return context?.model as FormInstance<Values> | undefined;
+    },
+    get ref() {
+      return context?.ref as FormRef<Values> | undefined;
+    }
+  };
+}
+
+/** Publishes the form context owned by this component. */
 export function provideForm(form: FormContext) {
   setContext(formKey, form);
 }
 
+/** Reads form settings with the effective disabled state of the nearest ConfigProvider. */
 export function useForm(): FormContext | undefined {
   const parent = getContext<FormContext | undefined>(formKey);
   if (!parent) {
@@ -78,10 +111,12 @@ export function useForm(): FormContext | undefined {
   return form;
 }
 
+/** Sets the field association for the controls in this scope. */
 export function provideFormField(field: FormFieldContext | undefined) {
   setContext(fieldKey, field);
 }
 
+/** Reads field attributes and keeps a control registration until it unmounts. */
 export function useFormField(getInstance?: () => unknown): FormFieldContext | undefined {
   const parent = getContext<FormFieldContext | undefined>(fieldKey);
   const config = useConfig();

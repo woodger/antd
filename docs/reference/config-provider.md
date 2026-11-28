@@ -19,6 +19,10 @@ the button itself, it gets the class `save-button`.
 
 ## Components and inheritance
 
+`image` supplies classes, CSS, and fallback for Image. Image and ImagePreviewGroup
+use its viewer slots, mask, and close icon defaults. A nested provider with an
+explicit `image` object replaces the inherited record. [Image configuration](components/image.md#semantics-and-provider-defaults)
+
 The shared prefix applies to App, Layout, LayoutSider, LayoutHeader, LayoutContent,
 LayoutFooter, Statistic and its Timer, QRCode, Timeline, Steps, Divider, Flex,
 Segmented, Avatar, AvatarGroup, Badge, BadgeRibbon, Tag, CheckableTag,
@@ -107,6 +111,29 @@ Svelte slots. SSR keeps the existing hidden shells without opening popups or
 creating DOM containers. [Reference data](../../tests/browser/fixtures/ant-design-popup-prefix-reference.json) ·
 [Browser tests](../../tests/browser/popup/popup-prefix.spec.ts) ·
 [SSR tests](../../tests/package/popup/popup-prefix.ssr.test.ts)
+
+## Reading size and disabled settings
+
+Call `ConfigProvider.useConfig()` when initializing a child component.
+The result exposes reactive getters for `componentSize` and
+`componentDisabled`. Read the getters in markup or through `$derived`
+to follow changes to the nearest scope.
+
+```svelte
+<script lang="ts">
+  import { ConfigProvider } from '@woodger/antd';
+
+  const settings = ConfigProvider.useConfig();
+  const { componentSize, componentDisabled } = $derived(settings);
+</script>
+```
+
+Without a configured size, `componentSize` is `undefined`. The shared
+disabled setting defaults to `false`. Nested providers and Form supply
+their own settings or inherit the parent values. Inside a pending Form
+submission, the hook still reports the configured state while native
+controls follow the submission lock. The ordinary Modal footer has an
+enabled scope that inherits the configured size. [React measurements](../../tests/browser/fixtures/ant-design-config-use-config-reference.json)
 
 ## Style nonce
 

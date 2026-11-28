@@ -7,6 +7,7 @@ import {
   type TooltipSourcePlacement
 } from '../tooltip/tooltip.engine';
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
+import type { PopupPoint } from './popup-geometry.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
 
 const openPopups = new WeakMap<Document, HTMLElement[]>();
@@ -58,6 +59,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
   /** For a virtual anchor, the placement name is determined by the point of the panel itself. */
   alignPoint?: boolean;
+  /** Changes positioning while retaining the real anchor for visibility and focus. */
+  anchorPoint?: PopupPoint;
   onAlign?: (position: TooltipPosition) => void;
   onPlacement: (placement: TooltipPlacement, position: TooltipPosition) => void;
   onDismiss: (reason: 'escape' | 'outside', outsideTarget?: Node) => void;
@@ -181,7 +184,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     openPopups.set(document, stack);
 
     const bounds = options.measurePopup?.() ?? popup.getBoundingClientRect();
-    const positionRect = options.getAnchorRect?.(rect, bounds) ?? rect;
+    const point = options.anchorPoint;
+    const positionRect = point
+      ? DOMRect.fromRect(point) : options.getAnchorRect?.(rect, bounds) ?? rect;
     const position = options.getPosition?.(positionRect, bounds, viewport) ?? getTooltipPosition(
       positionRect,
       bounds,

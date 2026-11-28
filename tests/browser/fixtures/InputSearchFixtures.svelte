@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     ConfigProvider,
+    Input,
     InputSearch,
     Button,
     SpaceCompact,
@@ -140,7 +141,7 @@
     }}
   >
     <form onsubmit={event => event.preventDefault()} style="max-width:420px">
-      {#if mounted}<InputSearch
+      {#if mounted}<Input.Search
         aria-label="Search query"
         name="query"
         class="search-field"

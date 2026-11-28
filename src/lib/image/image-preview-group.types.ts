@@ -1,10 +1,12 @@
 import type { Snippet } from 'svelte';
-import type { ImageElementData, ImagePreviewConfig } from './image.types';
+import type {
+  ImageElementData, ImagePreviewConfig, ImagePreviewIcons, ImageSemantic
+} from './image.types';
 export type ImagePreviewGroupItem = string | ImageElementData;
 /** Setting the total viewer ImagePreviewGroup and the managed image index. */
 export interface ImagePreviewGroupConfig extends Omit<
   ImagePreviewConfig,
-  'onOpenChange' | 'src' | 'cover'
+  'onOpenChange' | 'cover'
 > {
   /** Managed zero-based index; default for local state — 0. */
   current?: number;
@@ -19,10 +21,15 @@ export interface ImagePreviewGroupProps {
   previewPrefixCls?: string;
   /** An explicit list, including an empty one, takes precedence over registering child Image. */
   items?: readonly ImagePreviewGroupItem[];
+  /** Replaces the artwork record used by the child-opened viewer when preview is false. */
+  icons?: ImagePreviewIcons;
   /** @defaultValue true */
   preview?: boolean | ImagePreviewGroupConfig;
-  /** General preview root class; other semantic slots have not yet been moved. */
-  classNames?: { popup?: { root?: string; }; };
+  classNames?: ImageSemantic<ImagePreviewGroupSemanticProps>;
+  styles?: ImageSemantic<ImagePreviewGroupSemanticProps>;
   fallback?: string;
   children?: Snippet;
 }
+
+/** As in PreviewGroup, the viewer configuration is outside the semantic resolver input. */
+export type ImagePreviewGroupSemanticProps = Omit<ImagePreviewGroupProps, 'preview' | 'previewPrefixCls'>;

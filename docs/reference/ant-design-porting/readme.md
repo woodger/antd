@@ -102,6 +102,24 @@ from package.json. ReferenceVersion stays null until an exact version has
 been selected for review. Empty dependencies means no relationships have
 been recorded.
 
+Runtime export mappings use `exports`. Named TypeScript re-exports under
+review use `typeExports` and appear with a type label in the coverage report.
+Either kind can establish public family coverage. The component count still
+comes from the runtime Svelte component exports. The registry checks each
+registered type re-export and its source file. Package type checks cover
+the generated declarations.
+
+The `version` supporting export follows the installed package's manifest.
+`upstream.version` in the registry identifies the pinned React reference.
+[Package version check](../../../tests/package/package-version.test.ts)
+
+The `compound-members` feature records selected properties of parent component
+exports. The reference retains the names observed in the published 6.6.8 browser
+bundle and maps them to named Svelte exports. Package tests check that both
+paths return the same component, helper, or constant.
+[Reference](../../../tests/reference/ant-design-compound-components-reference.json) ·
+[Package test](../../../tests/package/compound-components.test.ts)
+
 Features describe functional groups beyond individual TypeScript props.
 
 | State | Meaning |
@@ -131,6 +149,61 @@ a missing clone explicitly. With --upstream it requires a clean checkout of
 the pinned revision. Report deterministically overwrites only status.md.
 Show prints one entry. Run test commands separately to verify execution
 and results.
+
+### Named component refs
+
+The port exports the names below from the Ant Design 6.6.8 package entry point.
+Each type describes the value of the existing Svelte binding after mount.
+
+| Binding | Types |
+| --- | --- |
+| `bind:this` | `AffixRef`, `CascaderRef`, `InputRef`, `MentionsRef`, `MenuRef`, `RefSelectProps` |
+| `bind:nativeElement` | `AvatarGroupRef`, `BreadcrumbRef`, `CardGridRef`, `CardMetaRef`, `DescriptionsRef`, `DividerRef`, `FloatButtonGroupRef`, `FloatButtonRef`, `MasonryRef`, `QRCodeRef`, `RibbonRef`, `SplitterRef`, `StatisticRef`, `TabsRef`, `TransferRef`, `WatermarkRef` |
+
+`RefSelectProps` is an alias of `SelectRef`. Use `bind:inputElement` and
+`bind:nativeElement` for the editor and root in Input and Select. `MenuRef`
+exposes `focus` and `findItem` directly. Bind `nativeElement` to read the root
+list. Mentions exposes the root through `bind:nativeElement` and excludes the
+deprecated `textarea` field from `@rc-component/mentions` 1.12.0. The deprecated
+List family and `ListItemMetaRef` are outside the port.
+
+The [type assertions](../../../tests/package/public-ref-types.types.ts) and
+[template bindings](../../../tests/package/PublicComponentRefs.svelte) compile
+against the generated package declarations.
+
+### Named configuration and item types
+
+These names from the 6.6.8 package entry point describe existing Svelte APIs.
+
+| Published name | Svelte contract |
+| --- | --- |
+| `ErrorBoundaryProps` | Props of `Alert.ErrorBoundary` and `AlertErrorBoundary` |
+| `CascaderAutoProps`, `CascaderPanelAutoProps` | Configuration union discriminated by `multiple` for each component |
+| `CheckboxOptionType` | `CheckboxGroupOption` with a string, number, or boolean value |
+| `PlaceholderType` | The Image placeholder, including custom snippets and owner-supplied progress |
+| `SiderProps` | `LayoutSiderProps` |
+| `MentionProps` | `MentionsProps` |
+| `MenuItemProps`, `SubMenuProps` | Leaf and submenu definitions for `Menu.items` |
+| `MessageArgsProps`, `NotificationArgsProps` | Per-entry options for the `open` methods of `createMessage` and `createNotification` |
+| `ModalFuncProps`, `ModalLocale` | Static confirmation options and the complete set of labels used in the flattened Svelte locale |
+| `TableColumnProps` | Input definition for `Table.columns`, including inferred keys and grouped columns |
+| `TagType` | The `Tag` component with `Tag.CheckableTag` and `Tag.CheckableTagGroup` |
+| `TimelineItemProps` | Timeline item with the current `title`, `content`, `placement`, and `icon` fields |
+| `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
+| `DraggerProps` | Generic `UploadDraggerProps` |
+
+Cascader configurations retain the Svelte path segment type `string | number`.
+The upstream `ValueField` generic narrows segments by option field. The Svelte
+`OptionType` generic preserves the option data passed to `onChange` and snippets.
+[Package type assertions](../../../tests/package/public-props-types.types.ts) ·
+[Cascader template](../../../tests/package/PublicCascaderProps.svelte)
+
+The deprecated type names follow their API replacements. Use `AnchorItem`,
+`BreadcrumbItem`, `CollapseItem`, and `TabsItem` with `items` in place of the
+deprecated JSX children typed by `AnchorLinkProps`, `BreadcrumbItemProps`,
+`CollapsePanelProps`, and `TabPaneProps`. `FloatButtonBackTopProps` replaces
+`BackTopProps`, `DropdownProps` replaces `DropDownProps`, `StatisticTimerProps`
+replaces `CountdownProps`, and `ListyProps` replaces `ListProps`.
 
 ## Storing test reference data
 

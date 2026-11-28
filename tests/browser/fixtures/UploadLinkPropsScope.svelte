@@ -6,6 +6,8 @@
     noUrl?: boolean;
     noPreview?: boolean;
     thumbnail?: boolean;
+    url?: string;
+    showDownloadIcon?: boolean;
   }
 </script>
 
@@ -20,6 +22,16 @@
       || sample.listType === 'picture-circle' ? sample.listType : 'text'
   );
   let linkProps = $derived.by<UploadFile['linkProps']>(() => {
+    if (sample.mode === 'filtered') {
+      return JSON.stringify({
+        title: 'Metadata title',
+        rel: 'external opener',
+        onclick: '',
+        OnFocus: '',
+        ping: '/telemetry',
+        'data-file-link': 'filtered'
+      });
+    }
     if (sample.mode === 'attributes' || sample.mode === 'json') {
       const attributes = {
         target: '_self',
@@ -59,7 +71,7 @@
     uid: 'one',
     name: 'alpha.txt',
     status: 'done',
-    url: sample.noUrl ? undefined : '#original-file',
+    url: sample.noUrl ? undefined : sample.url ?? '#original-file',
     thumbUrl: sample.thumbnail ? 'data:text/plain,thumbnail' : undefined,
     linkProps
   });
@@ -68,6 +80,7 @@
 <ConfigProvider locale={enUS} theme={{ cssVar: {}, token: { motion: false } }}>
   <section data-upload-link-host>
     <Upload {listType} fileList={[file]} isImageUrl={() => false}
+      showUploadList={sample.showDownloadIcon ? { showDownloadIcon: true } : undefined}
       onPreview={sample.noPreview ? undefined : file => events.push(`preview:${file.uid}`)}>
       <button type="button">Upload</button>
     </Upload>

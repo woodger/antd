@@ -32,6 +32,16 @@ index 0 as the fallback. Items do not render thumbnails automatically. The group
 fallback applies to the viewer. Individual Image.fallback is excluded from
 registration data.
 
+`preview.src` overrides the active item's source for the entire group. An
+explicit `undefined` or empty string clears the item source and lets the
+group's fallback apply. The active item still supplies its other native image
+attributes. `preview.alt` sets the viewer image's description and takes
+precedence over the active item's alt. When the property is omitted, Svelte
+keeps the item's description. An empty or absent resulting alt gives the
+dialog its localized preview label. The image and action snippets receive
+these effective values, while navigation continues to use the active item
+index. [React measurements](../../../tests/browser/fixtures/ant-design-image-preview-metadata-reference.json)
+
 Preview configuration supports open and onOpenChange, current and onChange,
 countRender, and shared viewer, transform, and render snippet settings. Current
 is zero-based and defaults to 0. Prev, next, and the physical Left and Right keys
@@ -49,18 +59,38 @@ starts uncontrolled current at 0. Reopening from a thumbnail uses the selected
 thumbnail index. External controlled current changes preserve the transform.
 User navigation resets it without a scale transition.
 
+The default `preview.motionName` uses the group base prefix and `-preview-fade`.
+Thumbnail activation sets the transform origin to the center of the event
+target. A close request from the viewer clears that origin, and the leave phase
+uses the default or `styles.popup.body` origin. A controlled close from the
+owner keeps the last thumbnail origin. `afterOpenChange` follows the settled
+phase. [Preview motion](image.md#preview-motion)
+
 CountRender(current, total) receives one-based current. Render info for
 imageRender and actionsRender contains zero-based current, total, and actions.
 Info.actions.onActive(offset) takes a relative offset as in rc-image runtime.
+The `info.icons` snippets render the operation buttons. With at least two
+images, `prevIcon` and `nextIcon` navigate the group and follow the RTL artwork.
 Refs, DOM, and focus management belong to the shared viewer. Closing returns
-focus to the thumbnail that opened the group.
+focus to the thumbnail that opened the group. [Preview action buttons](image.md#preview-action-buttons)
 
 Removing images or items updates the list and leaves the owner responsible for a
 valid current index. The viewer can be closed even with an empty list. In another
 preserved rc-image 1.10.0 case, preview=false on the group clears its configuration
-while child Image can still open the viewer. Set Image.preview=false to disable
-a particular thumbnail.
+and skips the provider's container. A child Image can still open the fullscreen
+viewer. Set Image.preview=false to disable a particular thumbnail.
+
+In this child-opened mode, a top-level `ImagePreviewGroup.icons` record replaces
+the default artwork. Its `prev` and `next` entries follow the navigation action
+in either direction. Omit the prop to retain the defaults. An explicit
+`undefined` or an empty record leaves the controls without glyphs. The buttons
+retain their accessible names and actions. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
+
+`preview.getContainer` uses the same types and local-before-provider resolution as
+the single viewer. Changing the destination while open recreates the panel and
+preserves the current index and transform. [Image preview containers](image.md)
 
 The fixture is `?fixture=image-preview-group`. SSR renders children and leaves
-DOM registration and the viewer inactive. The semantic, configuration, container,
-icon, and upstream motion limitations are shared with Image and listed above.
+DOM registration and the viewer inactive. Group viewers share Image's
+`classNames.popup` and `styles.popup` slots and the provider's mask and close icon
+defaults. [Image appearance and provider defaults](image.md#semantics-and-provider-defaults)

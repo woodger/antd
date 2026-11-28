@@ -23,8 +23,9 @@
   } from './slider-range.engine';
   import { sliderSemantics } from './slider-semantic.engine';
   import { getSliderPrefixCss } from './slider-prefix.engine';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import TooltipPopup from '../tooltip/TooltipPopup.svelte';
+  import SliderTooltip from './SliderTooltip.svelte';
 
   interface Interaction {
     kind: 'pointer' | 'key' | 'native';
@@ -85,6 +86,8 @@
     onpointerdown,
     onpointerenter,
     onpointerleave,
+    onmouseenter,
+    onmouseleave,
     onlostpointercapture,
     onfocus,
     onblur,
@@ -122,7 +125,8 @@
   let orientation = $derived(orientationProp ?? 'horizontal');
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
   let customPrefix = $derived(prefix !== 'ant-slider');
-  let prefixCss = $derived(getSliderPrefixCss(prefix));
+  const runtimeStyles = useRuntimeStyles();
+  let prefixCss = $derived(runtimeStyles && getSliderPrefixCss(prefix));
   let options = $derived(resolveSliderOptions({ min, max, step: step ?? undefined }));
   let markEntries = $derived(sliderRangeMarks(marks));
   let hasDecorations = $derived(markEntries.length > 0 || Boolean(dots));
@@ -168,16 +172,18 @@
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));
   let configuredTooltipOpen = $derived(tooltip === false ? false : tooltip?.open);
+  const hasTooltipRequests = $derived(tooltip !== false && Boolean(tooltip?.onOpenChange));
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipTitle = $derived(
-    tooltip === false || configuredTooltipOpen === false
+  let tooltipText = $derived(
+    tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
       ? ''
       : tooltip?.formatter === null
         ? ''
         : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
   );
+  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false ? '' : tooltipText);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed
@@ -364,18 +370,31 @@
   function handlePointerenter(
     event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
-    if (event.pointerType !== 'touch') {
-      tooltipHovered = true;
-      tooltipState = { ...tooltipState, dismissed: false };
-    }
+    if (!hasTooltipRequests && event.pointerType !== 'touch') beginTooltipHover();
     onpointerenter?.(event);
   }
 
   function handlePointerleave(
     event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
-    tooltipHovered = false;
+    if (!hasTooltipRequests) tooltipHovered = false;
     onpointerleave?.(event);
+  }
+
+  function beginTooltipHover() {
+    tooltipHovered = true;
+    tooltipState = { ...tooltipState, dismissed: false };
+  }
+
+  function handleMouseEnter(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    // Tooltip runs the pointer and compatibility mouse requests before Slider accepts hover.
+    if (hasTooltipRequests) beginTooltipHover();
+    onmouseenter?.(event);
+  }
+
+  function handleMouseLeave(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    if (hasTooltipRequests) tooltipHovered = false;
+    onmouseleave?.(event);
   }
 
   function handleKeydown(
@@ -657,6 +676,8 @@
     onpointerdown={handlePointerdown}
     onpointerenter={handlePointerenter}
     onpointerleave={handlePointerleave}
+    onmouseenter={handleMouseEnter}
+    onmouseleave={handleMouseLeave}
     onlostpointercapture={handleLostCapture}
     onkeydown={handleKeydown}
     onkeyup={handleKeyup}
@@ -677,27 +698,11 @@
       {/each}
     </div>
   {/if}
-  <TooltipPopup title={resolvedDisabled ? '' : tooltipTitle} open={tooltipOpen} anchor={handle} describe={control} trigger={control} placement={tooltipPlacement} arrow={tooltip === false ? false : tooltip?.arrow}
-    ownerClassName={`${prefix}-tooltip`}
-    color={tooltip === false ? undefined : tooltip?.color}
-    prefixCls={tooltip === false ? undefined : tooltip?.prefixCls}
-    openClassName={tooltip === false ? undefined : tooltip?.openClassName}
-    fresh={tooltip === false ? undefined : tooltip?.fresh}
-    id={tooltip === false ? undefined : tooltip?.id}
-    disabled={tooltip === false ? undefined : tooltip?.disabled}
-    unique={tooltip === false ? undefined : tooltip?.unique}
-    forceRender={tooltip === false ? undefined : tooltip?.forceRender}
-    zIndex={tooltip === false ? undefined : tooltip?.zIndex}
-    align={tooltip === false ? undefined : tooltip?.align}
-    builtinPlacements={tooltip === false ? undefined : tooltip?.builtinPlacements}
-    onPopupAlign={tooltip === false ? undefined : tooltip?.onPopupAlign}
-    destroyOnHidden={tooltip === false ? undefined : tooltip?.destroyOnHidden}
-    autoAdjustOverflow={tooltip === false ? undefined : tooltip?.autoAdjustOverflow}
-    getPopupContainer={(tooltip === false ? undefined : tooltip?.getPopupContainer)
-      || config.getPopupContainer}
+  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipText}
+    open={tooltipOpen}
+    options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
+    ownerClassName={`${prefix}-tooltip`} listenToInput
     onDismiss={() => {
       tooltipState = { ...tooltipState, dismissed: true };
-    }} onHoverChange={(next) => {
-        popupHovered = next;
-      }} />
+    }} onHoverChange={next => { popupHovered = next; }} />
 </div>

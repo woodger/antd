@@ -16,7 +16,8 @@
     "TREE_SELECT_SHOW_ALL",
     "TREE_SELECT_SHOW_PARENT",
     "TREE_SELECT_SHOW_CHILD",
-    "getTabsItemId"
+    "getTabsItemId",
+    "version"
   ],
   "components": [
     {
@@ -266,6 +267,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "FloatButtonGroupRef",
+          "local": [
+            "FloatButtonGroupRef"
+          ]
+        },
+        {
+          "upstream": "FloatButtonRef",
+          "local": [
+            "FloatButtonRef"
+          ]
+        }
+      ],
       "dependencies": [
         "button",
         "badge",
@@ -339,6 +354,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "FloatButton.BackTop, FloatButton.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/float-button.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/float-button/float-button.spec.ts"
+          ],
+          "note": "BackTop is the current member of FloatButton in 6.6.8. Both members use the existing Svelte components."
+        },
         {
           "id": "core-v1",
           "title": "Native action/href, icon/content/description, Badge/Tooltip и semantic slots",
@@ -662,6 +691,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Typography.Text, Typography.Link, Typography.Title, Typography.Paragraph",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/typography.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/typography/typography.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "core-v1",
           "title": "Нативные варианты, типы текста, decorations и actions",
           "state": "supported",
@@ -673,6 +716,23 @@
             "tests/browser/fixtures/ant-design-typography-actions-reference.json"
           ],
           "note": "Article/span/h1–h5/div/a; порядок strong/u/del/code/mark/kbd/i, secure blank link, Text без rows/expandable, boolean ellipsis Link. Disabled — оформление, действия остаются интерактивными. Actions start/end и nativeElement bindings. Геометрия actions сравнивается с независимым DOM/CSS-снимком официального UMD в ShadowRoot, со шрифтами текущего Chromium/Headless Shell и прежней точностью."
+        },
+        {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "The supported ellipsis tooltip options include alignPoint. A clipped Text element supplies its own pointer coordinates to the shared Tooltip surface. Browser observations compare context-menu placement, closing, reopening, and scroll dismissal with the Ant Design 6.6.8 UMD."
         },
         {
           "id": "copyable",
@@ -979,6 +1039,14 @@
           "upstream": "Divider",
           "local": [
             "Divider"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "DividerRef",
+          "local": [
+            "DividerRef"
           ]
         }
       ],
@@ -1347,6 +1415,12 @@
       "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [
         {
+          "upstream": "Grid",
+          "local": [
+            "Grid"
+          ]
+        },
+        {
           "upstream": "Row",
           "local": [
             "Row"
@@ -1362,6 +1436,14 @@
           "upstream": "Grid.useBreakpoint",
           "local": [
             "createBreakpoint"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "Breakpoint",
+          "local": [
+            "Breakpoint"
           ]
         }
       ],
@@ -1446,11 +1528,16 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/grid/grid.svelte.ts",
             "src/lib/grid/grid-breakpoint.test.ts",
             "src/lib/grid/grid.ssr.test.ts",
-            "tests/browser/grid/grid.spec.ts"
+            "tests/browser/grid/grid.spec.ts",
+            "tests/browser/fixtures/ant-design-grid-breakpoint-hook-reference.json",
+            "tests/browser/grid/grid-breakpoint-hook.spec.ts",
+            "tests/package/grid/grid-breakpoint-hook.ssr.test.ts",
+            "tests/package/public-component-types.types.ts"
           ],
-          "note": "CreateBreakpoint — Svelte-модель с screens и connect(window), возвращающим cleanup. SSR screens={}; внутренний Row до подключения использует null, как upstream."
+          "note": "Grid.useBreakpoint() возвращает реактивную карту. SSR отдаёт пустой объект. Два совпавших прогона UMD 6.6.8 покрывают стандартные пороги, screen tokens ближайшего провайдера, наследование и сброс. При смене screenMD с 768 на 900 внутри смонтированного ConfigProvider в React действовал прежний порог даже после resize. Svelte следует текущей теме, как Row, заменяет подписки и очищает их при unmount. createBreakpoint() сохраняет явный connect(view, mediaQueries), screens и connected. Breakpoint и GridBreakpoint описывают семь имён из es/_util/responsiveObserver.d.ts."
         },
         {
           "id": "global-config",
@@ -1601,6 +1688,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "SiderProps",
+          "local": [
+            "SiderProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -1662,6 +1757,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Layout.Header, Layout.Footer, Layout.Content, Layout.Sider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/layout/layout.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/layout/layout.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "structure",
           "title": "Layout/Header/Content/Footer, hasSider и вложенные контексты",
@@ -1865,6 +1974,14 @@
           "upstream": "Masonry",
           "local": [
             "Masonry"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "MasonryRef",
+          "local": [
+            "MasonryRef"
           ]
         }
       ],
@@ -2161,6 +2278,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Space.Compact, Space.Addon",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/space/space.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/space/space-compact.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "layout",
           "title": "Orientation/vertical, align, gaps, wrap и semantic styles",
           "state": "supported",
@@ -2320,6 +2451,14 @@
           "upstream": "Splitter",
           "local": [
             "Splitter"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "SplitterRef",
+          "local": [
+            "SplitterRef"
           ]
         }
       ],
@@ -2758,6 +2897,14 @@
           "upstream": "Breadcrumb",
           "local": [
             "Breadcrumb"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "BreadcrumbRef",
+          "local": [
+            "BreadcrumbRef"
           ]
         }
       ],
@@ -3302,6 +3449,26 @@
           "upstream": "Menu",
           "local": [
             "Menu"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "MenuRef",
+          "local": [
+            "MenuRef"
+          ]
+        },
+        {
+          "upstream": "MenuItemProps",
+          "local": [
+            "MenuItemProps"
+          ]
+        },
+        {
+          "upstream": "SubMenuProps",
+          "local": [
+            "SubMenuProps"
           ]
         }
       ],
@@ -4278,6 +4445,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TabsRef",
+          "local": [
+            "TabsRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -4487,7 +4662,8 @@
             "tests/package/tabs/tabs-overflow.ssr.test.ts",
             "tests/browser/tabs/tabs-overflow.spec.ts",
             "tests/browser/fixtures/TabsOverflowFixtures.svelte",
-            "tests/browser/fixtures/ant-design-tabs-overflow-metrics.json"
+            "tests/browser/fixtures/ant-design-tabs-overflow-metrics.json",
+            "docs/reference/components/tabs.md"
           ],
           "note": "Перенесены source visible range с floor на trailing edge, hidden tabs/operations, More icon precedence, locale listbox, hover/click/focus/contextMenu, delays, placement, visible/onVisibleChange, popupRender(menu,{restTabs,onClose}), overlay style/class/callback, container, autofocus и min-overlay width. Native scroll сохраняется; тот же Add переносится в operations с placeholder и исходным card gutter. More keyboard повторяет source Up/Down, включая первый Up к предпоследнему; popup menu имеет native option/close sibling buttons и Home/End. Mouse option закрывает menu, More hover keyboard сохраняет его, close только запрашивает edit. Официальный UMD задаёт 35 эталонов icon/layout/RTL/locale и 3 сценария выбора/scroll. Native adaptations: MouseEvent/PointerEvent для keyboard activation, encoded panel IDs, доступное имя пустой More, отсутствие stale aria-activedescendant и owned focus из portal. Контролируемая visible перекрывает internal requests/onClose; onVisibleChange заменяет pointer/dismiss callback, keyboard и aria-expanded используют internal open как в rc-tabs. Raw overlay, autoDestroy, openClassName, раздельные actions/touch и motion описаны отдельной feature. Arrow, align/alignPoint, placements/builtinPlacements и onPopupAlign описаны отдельной feature. Raw prefixCls пока не перенесён. Source tokens/semantic/config и наследование ConfigProvider.getPopupContainer описаны отдельными features."
         },
@@ -5572,6 +5748,26 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "CascaderRef",
+          "local": [
+            "CascaderRef"
+          ]
+        },
+        {
+          "upstream": "CascaderAutoProps",
+          "local": [
+            "CascaderAutoProps"
+          ]
+        },
+        {
+          "upstream": "CascaderPanelAutoProps",
+          "local": [
+            "CascaderPanelAutoProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "select",
@@ -5677,6 +5873,21 @@
         "tests/package/cascader/cascader-prefix.ssr.test.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Cascader.SHOW_PARENT, Cascader.SHOW_CHILD, Cascader.Panel",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/cascader/cascader.spec.ts"
+          ],
+          "note": "Panel and both strategy constants use the existing Svelte exports. Panel preserves the option and selection generics."
+        },
         {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
@@ -6004,6 +6215,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "CheckboxOptionType",
+          "local": [
+            "CheckboxOptionType"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "form"
@@ -6085,6 +6304,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Checkbox.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/checkbox.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/checkbox/checkbox-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "native-core",
           "title": "Native checkbox, mixed state, формы и reset",
@@ -7458,6 +7691,24 @@
           ]
         },
         {
+          "upstream": "Form.Provider",
+          "local": [
+            "FormProvider"
+          ]
+        },
+        {
+          "upstream": "Form.useFormInstance",
+          "local": [
+            "useFormInstance"
+          ]
+        },
+        {
+          "upstream": "Form.useWatch",
+          "local": [
+            "useFormWatch"
+          ]
+        },
+        {
           "upstream": "Form.Item.useStatus",
           "local": [
             "useFormItemStatus"
@@ -7829,6 +8080,11 @@
         "tests/browser/fixtures/form-message-variables-cases.ts",
         "tests/browser/fixtures/ant-design-form-message-variables-reference.json",
         "tests/package/form/form-message-variables.ssr.test.ts",
+        "src/lib/form/form-rich-validation.test.ts",
+        "tests/browser/fixtures/FormRichValidationFixtures.svelte",
+        "tests/browser/fixtures/ant-design-form-rich-validation-reference.json",
+        "tests/browser/form/form-rich-validation.spec.ts",
+        "tests/package/form/form-rich-validation.ssr.test.ts",
         "src/lib/form/validation-messages.types.ts",
         "src/lib/form/form-validate-messages.test.ts",
         "tests/browser/form/form-validate-messages.spec.ts",
@@ -7872,6 +8128,41 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Form.Item, Form.List, Form.ErrorList, Form.useFormInstance, Form.useWatch, Form.Provider, Form.Item.useStatus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/form/form-list.spec.ts",
+            "tests/browser/form/form-error-list.spec.ts",
+            "tests/browser/form/form-events.spec.ts",
+            "tests/browser/form/form-watch.spec.ts",
+            "tests/browser/form/form-use-status.spec.ts"
+          ],
+          "note": "The member components keep their named exports. useFormInstance, useWatch and Item.useStatus use the documented Svelte context contracts."
+        },
+        {
+          "id": "use-form",
+          "title": "Form.useForm creates or reuses a form model",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.component.ts",
+            "docs/reference/forms.md",
+            "tests/reference/ant-design-form-use-form-reference.json",
+            "tests/package/form/form-use-form.types.ts",
+            "tests/package/form/form-use-form.ssr.test.ts",
+            "tests/browser/form/form-use-form.spec.ts",
+            "tests/browser/form/form-host.spec.ts"
+          ],
+          "note": "Two runs against the published 6.6.8 bundle agree on the one-item tuple, empty stores, identity of supplied instances, SSR initial values, field writes, submission and reset. The Svelte entry point uses the existing typed form model and also accepts structural instances supported by Form."
+        },
         {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
@@ -7938,7 +8229,209 @@
             "tests/browser/fixtures/ant-design-form-validation-concurrency-observation.json",
             "tests/package/form/form-validation-options.ssr.test.ts"
           ],
-          "note": "NamePath и FormList core перенесены: массивы, add/remove/move, stable keys, вложенный prefix, initialValue/reset и custom validators, warningOnly и FormErrorList с prefixCls списка, validateOnly/recursive/dirty. Полный API остаётся partial: полный набор правил и field lifecycle, field adapters и остальные настройки Form ещё не перенесены."
+          "note": "NamePath, list operations, validation, field lifecycle and adapters, connected message motion, and Form root APIs are tracked in the individual features below. The overall API and renderer audit remains open."
+        },
+        {
+          "id": "change-events-and-provider",
+          "title": "Form change callbacks and Form.Provider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/Form.svelte",
+            "src/lib/form/FormProvider.svelte",
+            "src/lib/form/form-provider-context.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "docs/reference/forms.md",
+            "tests/browser/fixtures/FormEventsFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-events-observation.json",
+            "tests/browser/form/form-events.spec.ts",
+            "tests/browser/form/form-events-hydration.spec.ts",
+            "tests/package/form/form-events.ssr.test.ts",
+            "tests/package/form/form-events.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6) receives value, field, and validation events and forwards descendant fields and successful submissions through nested providers in inside-out order. Svelte controls use changeFieldValue, while programmatic setters stay silent. Existing submit passes the full model snapshot and marks fields touched. The firstValidationFinished and duplicatePreviousUnmounted observations show two upstream defects: reject the first validator after a second edit has validated successfully to see the rejection reported against the newer value, or unmount a previous form from its own subtree to see the same-name peer disappear from the ancestor registry. Svelte suppresses the stale completion and retains live registrations."
+        },
+        {
+          "id": "field-triggers-and-dependencies",
+          "title": "Form validation triggers and field dependencies",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/FormList.svelte",
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/validation.engine.ts",
+            "tests/browser/fixtures/FormValidationTriggerFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-validation-trigger-observation.json",
+            "tests/browser/form/form-validation-triggers.spec.ts",
+            "tests/package/form/form-validation-triggers.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): Form and local event name/array/false with inheritance, rule filters, silent programmatic writes and explicit validation, list inheritance and indexed paths, absolute dependencies and dirty transitive traversal, pending callbacks before onValuesChange, rule factories after the UI update without event debounce. Custom Svelte controls send events through changeFieldValue or validateFieldOn. The writeDuringBlur capture shows that the source applies an old value's error after a blur callback replaces the value. The cycle capture shows the edited field's validator running again after the direct check has superseded it. The port cancels both stale checks and also cancels pending dependency frames on reset or removal. Svelte snippets read reactive values for render-only dependencies."
+        },
+        {
+          "id": "field-preserve-and-clear-on-destroy",
+          "title": "Form preserve and model disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/FormList.svelte",
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/form-store.engine.ts",
+            "tests/browser/fixtures/FormLifecycleFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-lifecycle-observation.json",
+            "tests/browser/form/form-lifecycle.spec.ts",
+            "tests/package/form/form-lifecycle.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): form and field preserve precedence, local defaults on remount, duplicate paths, removal-triggered dependency checks, clearOnDestroy and reattachment over model defaults. The pinned build closes over the initial clearOnDestroy flag (detachAfterPropChange), clears data on a still-attached shared model (oneSharedOwnerLeaves), and uses obsolete indexes after keyed list moves (movedFieldUnmount, listUnmount, nestedListUnmount, rowRemoval). Svelte uses current disposal options, clears after the last owner, resolves row paths by key, and restores an entire list's default without pruning its restored descendants. Model replacement preserves the Svelte editor and invalidates old submissions."
+        },
+        {
+          "id": "watch-and-form-instance",
+          "title": "Form value watches and model context",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/form-context.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/form-watch.svelte.ts",
+            "tests/browser/fixtures/ant-design-form-watch-observation.json",
+            "tests/browser/form/form-watch.spec.ts",
+            "tests/browser/form/form-watch-hydration.spec.ts",
+            "tests/package/form/form-watch.ssr.test.ts",
+            "tests/package/form/form-watch.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): field, root and selector watches, explicit or nearest model, registered projection and preserve, SSR selector fallback, registration, writes, reset, list moves and disposal. Svelte uses reactive getters for the selection and context model. In the source capture, preserveToggle stays stale until another write, modelChanged and oldModelWrite show that a watcher remains connected to the previous form, and nonSerializableEquality shows distinct opaque values and null versus undefined conflated by JSON comparison. Svelte follows current options, shares the registered projection and preserves opaque identity."
+        },
+        {
+          "id": "controlled-fields",
+          "title": "Form fields with external state and validator feedback",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/form.types.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "tests/browser/fixtures/FormControlledFieldsFixtures.svelte",
+            "tests/browser/fixtures/FormControlledFieldsEcho.svelte",
+            "tests/browser/fixtures/ant-design-form-controlled-fields-observation.json",
+            "tests/browser/form/form-controlled-fields.spec.ts",
+            "tests/package/form/form-controlled-fields.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): fields applies ordered silent updates after mount, skips arrays that reuse records, reapplies new records, and preserves a pending validator when onFieldsChange feeds allFields back. SSR uses model defaults. Svelte also tracks reactive record edits and applies current entries to a replacement model while retaining the existing control DOM. In echoStaleCompletion, the pinned React build publishes an error from a previous value through onFieldsChange, where feeding allFields back overrides the current external message. Svelte retains the replacement and discards the obsolete result."
+        },
+        {
+          "id": "field-control-adapters",
+          "title": "FormItem value mapping and event adapters",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/FormItemControlBinding.svelte",
+            "src/lib/form/form-control.engine.ts",
+            "src/lib/form/form-control.engine.test.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-form-control-adapters-observation.json",
+            "tests/browser/form/form-control-adapters.spec.ts",
+            "tests/package/form/form-control-adapters.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): trigger, valuePropName, getValueFromEvent, getValueProps and synchronous normalize. The Svelte control snippet spreads mapped props and explicitly forwards original arguments in place of React child cloning. The emitting field is touched before extraction, supplies the previous field and full store, publishes changed values before validation, and preserves editor identity when an equal normalized value is restored. Custom write and validation events, shared-path adapters and validators, programmatic writes, reset, SSR and hydration are verified. Plain children and explicit model edits retain their Svelte contracts."
+        },
+        {
+          "id": "field-render-updates",
+          "title": "FormItem shouldUpdate and dependency-driven rendering",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/form-update.engine.ts",
+            "src/lib/form/form-update.engine.test.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-form-item-update-observation.json",
+            "tests/browser/form/form-item-update.spec.ts",
+            "tests/package/form/form-item-update.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): boolean and predicate shouldUpdate, internal and external source information, setFields batch base and intermediate stores, metadata and validation notices, initialValue registration, preserve disposal, and whole versus selective reset. The first external metadata transition of a nameless source Item refreshes its content even when the predicate rejects the write. Svelte supplies the accepted full snapshot to a named render snippet on a nameless Item. Current model actions and ordinary field bindings remain reactive. Named fields also evaluate the source predicate and refresh mapped control props for accepted notices. Snapshot selection, final batch output, replacement model, focus and hydration are checked."
+        },
+        {
+          "id": "initial-values-and-owned-model",
+          "title": "Form initialValues and automatically created model",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/form.types.ts",
+            "tests/browser/fixtures/ant-design-form-initial-values-observation.json",
+            "tests/browser/form/form-initial-values.spec.ts",
+            "tests/package/form/form-initial-values.ssr.test.ts",
+            "tests/package/form/form-initial-values.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): automatic model, Form and Item or List default precedence, pre-existing model values, nested merge and whole arrays, silent default changes, selective and full reset, preserve=false restoration, dirty validation and reattachment with detached writes. Initial values, focus and input identity are measured on SSR and hydration. Svelte keeps createForm defaults as fallbacks and follows the live form prop. Dropping that prop returns to the same local model within an attachment. The control snippet forwards edits to the Svelte model."
+        },
+        {
+          "id": "form-host-render-and-ref",
+          "title": "Form root component, render callback, ref and submission events",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/form-ref.engine.ts",
+            "src/lib/form/form.types.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-form-host-observation.json",
+            "tests/browser/form/form-host.spec.ts",
+            "tests/package/form/form-host.ssr.test.ts",
+            "tests/package/form/form-host.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): native, intrinsic, custom and omitted roots, optional native ref forwarding, root ID and explicit overrides, full-store render callback, ref and model submit with the same mounted callbacks, native submit interception and reset callback order. Svelte uses a named render snippet, a nativeElement binding for custom hosts, and a stable FormRef that follows the active model and host. It retains the native name, generated field IDs, full-store submission snapshot, asynchronous submission guard and explicit submit callback overload. SSR, hydration, native and custom submit/reset events, model replacement and detachment are verified."
+        },
+        {
+          "id": "contextual-form-refs",
+          "title": "Mounted Form submission handles in context, render snippets, and providers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/Form.svelte",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/form-context.ts",
+            "src/lib/form/form-provider-context.ts",
+            "src/lib/form/form-ref.engine.ts",
+            "src/lib/form/form.types.ts",
+            "tests/browser/fixtures/ant-design-form-context-actions-observation.json",
+            "tests/browser/form/form-context-actions.spec.ts",
+            "tests/browser/form/form-host.spec.ts",
+            "tests/package/form/form-host.ssr.test.ts",
+            "tests/package/form/form-host.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 submits through the form context, Form and Item render callbacks, and the provider's map. All four captures return void and call the provider before the form's finish callback. The React Item render callback receives a separate form object. Svelte supplies the current model and the same mounted FormRef used by bind:ref. Context and snippets expose ref, and provider events expose refs keyed alongside forms. A callback-only structural model can submit through the handle with its original receiver. Runtime checks cover a frozen model, model replacement, duplicate names, retained registry snapshots, detached refs, SSR, and strict hydration. A directly assigned click handler uses the zero-argument overload."
+        },
+        {
+          "id": "item-row-attributes",
+          "title": "FormItem Grid row attributes, events, and layout",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/grid/Row.svelte",
+            "tests/browser/fixtures/FormItemRowFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-item-row-observation.json",
+            "tests/browser/form/form-item-row.spec.ts",
+            "tests/package/form/form-item-row.ssr.test.ts"
+          ],
+          "note": "The styled Grid row receives native attributes, custom data, events, and Grid layout props. The outer item retains class, rootClassName, and style, and Form's scoping attributes keep priority. noStyle omits the row until hidden restores it. A local row dir takes precedence over the Svelte Grid direction default. Independent Ant Design 6.6.8 observations cover initial props, live updates with a custom prefix and RTL, row event targets, noStyle, and hidden. Public props and the rendered package are checked separately."
         },
         {
           "id": "dayjs-values",
@@ -8085,6 +8578,26 @@
           "note": "Текущие errors/warnings, non-null help (включая false/0/пустую строку), helpStatus, fieldId и callback видимости; class заменяет React className, snippets заменяют ReactNode. Вложенный FormList задаёт prefixCls без изменения соседних FormItem. Темы Form, opacity/height motion, CSS easing, deadline 500 ms, debounce очистки 10 ms, disabled/reduced motion и cleanup перенесены. Порядок leaving rows сверён с неизменённым diffKeys @rc-component/motion 1.3.3; в поставке есть MIT-лицензия. Обычные сообщения сохраняют key при перестановке, дубликаты получают уникальные keys. Дефект неизменённого UMD 6.6.8 с текстом toString зафиксирован: после обновления остаются 7 DOM-сообщений вместо переданных 5; здесь лишние строки не сохраняются. Help/helpItem наследуют Form semantics. Native List prefix сохраняет приоритет; без списка используется ближайший styled Item через noStyle, затем ConfigProvider. Canonical media-scoped explain styles подключены."
         },
         {
+          "id": "item-message-motion",
+          "title": "FormItem connected validation messages and reserved spacing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/FormItemMessages.svelte",
+            "src/lib/form/FormMessageMotion.svelte",
+            "src/lib/form/form-error-list-state.svelte.ts",
+            "src/lib/form/FormErrorList.svelte",
+            "src/lib/motion/css-motion.dom.ts",
+            "tests/browser/fixtures/FormItemMessagesFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-item-messages-observation.json",
+            "tests/browser/form/form-item-messages.spec.ts",
+            "tests/browser/form/form-item-messages-hydration.spec.ts",
+            "tests/package/form/form-item-messages.ssr.test.ts"
+          ],
+          "note": "Connected explain rows and extra share the additional container. The measured bottom margin is offset after the row and the additional container reserves margin plus extra height until the holder finishes leaving. The item and list defer clearing independently. Nonempty messages render with the active Svelte field metadata so ARIA references remain valid. Leaving rows are hidden from the accessibility tree. The last visible fallback-help height is reserved when blur replaces it with messages, keeping the next click target steady. Native fallback help, alert/status roles, noStyle owner routing, and editor identity are preserved. Keyed rows and the holder use upstream help motion phases, including the deadline and motion disabled. Three independent UMD profiles record initial, appear, replace, and clear with geometry, phases, and focus. Browser coverage includes a custom prefix, reduced motion, early removal, and strict hydration of initial messages."
+        },
+        {
           "id": "validation-options",
           "title": "ValidateFields: validateOnly, recursive, dirty и параллельные запросы",
           "state": "supported",
@@ -8198,13 +8711,14 @@
         {
           "id": "dom-methods",
           "title": "GetFieldInstance, focusField, and scrollToField",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/form/form.model.svelte.ts",
             "src/lib/form/FormItem.svelte",
             "src/lib/index.ts",
             "src/lib/form/form-field.dom.ts",
+            "src/lib/vendor/compute-scroll-into-view.ts",
             "src/lib/form/form-context.ts",
             "src/lib/form/form-internal.ts",
             "src/lib/form/form.types.ts",
@@ -8215,7 +8729,26 @@
             "tests/browser/fixtures/FormDomScrollFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-dom-observation.json"
           ],
-          "note": "Автоматические refs Input/TextArea, InputNumber, checkables/groups, Switch, Select, Slider, OTP, pickers, Rate, Mentions, AutoComplete, TreeSelect, Cascader и Transfer. Где опубликован bind:ref, возвращается он; остальные refs — стабильные Svelte handles либо опубликованный native element. Явный controlRef пользовательского поля имеет приоритет и сохраняет identity/receiver, native id служит fallback. Смонтированные bindings выбираются точным typed NamePath; reset, замена модели, удаление и keyed FormList очищают/обновляют ссылки. SSR не обращается к DOM. Прокрутка использует существующий compute-scroll-into-view 3.0.2, if-needed/nearest по умолчанию, alignment, boundary element/predicate, hidden overflow, native/custom behavior и optional focus. Сверено с неизменённым UMD; source коллизии underscore refs и number/string paths не повторяются. CSS scroll-margin пока не участвует в расчёте: bundled compute 3.1.1 и wrapper 3.1.0 дважды применяют margins, обрезают control и вызывают drift при повторной прокрутке; raw наблюдение сохранено отдельно. Это ограничение оставляет feature partial; полный Form API не заявлен."
+          "note": "Автоматические refs Input/TextArea, InputNumber, checkables/groups, Switch, Select, Slider, OTP, pickers, Rate, Mentions, AutoComplete, TreeSelect, Cascader и Transfer. Где опубликован bind:ref, возвращается он; остальные refs — стабильные Svelte handles либо опубликованный native element. Явный controlRef пользовательского поля имеет приоритет и сохраняет identity/receiver, native id служит fallback. Смонтированные bindings выбираются точным typed NamePath; reset, замена модели, удаление и keyed FormList очищают/обновляют ссылки. SSR не обращается к DOM. Прокрутка использует существующий compute-scroll-into-view 3.0.2, if-needed/nearest по умолчанию, alignment, boundary element/predicate, hidden overflow, native/custom behavior и optional focus. Сверено с неизменённым UMD; source коллизии underscore refs и number/string paths не повторяются. Form один раз применяет вычисленный CSS scroll-margin к рамке контрола после transform, сохраняя знак размеров при перекрещивании границ. Отступ участвует в if-needed, вариантах выравнивания и расчёте действий custom behavior. Сравнение 20 состояний UMD 6.6.8 и нативной прокрутки Chromium фиксирует случаи обрезания и дрейфа при повторной прокрутке: bundled compute 3.1.1 и wrapper 3.1.0 оба применяют margin. Браузерные тесты сравнивают результат с нативной прокруткой в текущем браузере, включая разные знаки отступов, transform, scrollToFirstError и smooth."
+        },
+        {
+          "id": "upload-field-registration",
+          "title": "Upload and UploadDragger form refs and input associations",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "docs/reference/components/upload.md",
+            "src/lib/upload/Upload.svelte",
+            "src/lib/upload/UploadDragger.svelte",
+            "src/lib/form/form-context.ts",
+            "tests/browser/fixtures/FormUploadFieldsFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-upload-fields-observation.json",
+            "tests/browser/form/form-upload-fields.spec.ts",
+            "tests/browser/form/form-upload-fields-hydration.spec.ts",
+            "tests/package/form/form-upload-fields.ssr.test.ts"
+          ],
+          "note": "Named Upload and UploadDragger fields expose live UploadRef handles. scrollToField and scrollToFirstError use the wrapper element. The file input has an associated ID when a trigger is present and enabled, alongside required, invalid, and description attributes. Svelte combines local and Form descriptions. Upload controls the multipart field name, and an editor in the trigger or list uses its own field binding. Independent Ant Design 6.6.8 captures cover ordinary, noStyle, display-only, and disabled controls, submission order and scroll actions, reset, removal, and a trigger with a nested input. Svelte coverage also checks file chooser activation, model replacement, retained handle values, SSR, and strict hydration."
         },
         {
           "id": "validate-first",
@@ -8347,7 +8880,7 @@
             "tests/browser/fixtures/ant-design-form-debounce-observation.json",
             "tests/package/form/form-validate-debounce.ssr.test.ts"
           ],
-          "note": "FormItem.validateDebounce задаёт задержку в ms для автоматической validation; undefined/0 сохраняют немедленный запуск. Pending входит в validating; новый автоматический/обычный запрос отменяет прежний timer. Rules/validateFirst/delay и snapshot значения фиксируются до ожидания; props действуют на следующий запуск. ValidateFields/submit обходят задержку, validateOnly выполняется сразу и не отменяет видимую попытку. Сохранены прежние native blur/touched triggers, повторная проверка touched bindings при записи, model-owned rules, ручная ruleless metadata, полный snapshot и защита outOfDate. Reset/setFields value/validating, unmount и смена list path исключают устаревшие validators. Таймеры очищаются при field cleanup; уже запущенные Promise не заменяют свежие сообщения. 35 raw UMD-состояний с управляемыми часами подтверждают burst, explicit/silent/submit, reset, изменения delay и нулевой режим. Отдельно записан дефект source: validator стартует после unmount; Svelte отменяет такую работу. Browser проверяет реальный input/blur, ARIA, FormData, focus/selection, remount; unit покрывает независимые задержки, rules snapshots и model lifecycle. SSR не регистрирует browser field и не запускает validation. Полный validateTrigger/event adapter API пока не перенесён."
+          "note": "FormItem.validateDebounce задаёт задержку в ms для автоматической validation; undefined/0 сохраняют немедленный запуск. Pending входит в validating; новый автоматический/обычный запрос отменяет прежний timer. Rules/validateFirst/delay и snapshot значения фиксируются до ожидания; props действуют на следующий запуск. ValidateFields/submit обходят задержку, validateOnly выполняется сразу и не отменяет видимую попытку. Сохранены прежние native blur/touched triggers, повторная проверка touched bindings при записи, model-owned rules, ручная ruleless metadata, полный snapshot и защита outOfDate. Reset/setFields value/validating, unmount и смена list path исключают устаревшие validators. Таймеры очищаются при field cleanup; уже запущенные Promise не заменяют свежие сообщения. 35 raw UMD-состояний с управляемыми часами подтверждают burst, explicit/silent/submit, reset, изменения delay и нулевой режим. Отдельно записан дефект source: validator стартует после unmount; Svelte отменяет такую работу. Browser проверяет реальный input/blur, ARIA, FormData, focus/selection, remount; unit покрывает независимые задержки, rules snapshots и model lifecycle. SSR не регистрирует browser field и не запускает validation. validateTrigger и явная передача событий описаны в field-triggers-and-dependencies. React-адаптеры пропсов проверяются отдельно."
         },
         {
           "id": "columns",
@@ -8487,7 +9020,7 @@
             "tests/browser/fixtures/ant-design-form-scroll-first-reference.json",
             "tests/package/form/form-scroll-first.ssr.test.ts"
           ],
-          "note": "Form.scrollToFirstError принимает boolean/FormScrollOptions; local prop целиком заменяет ConfigProvider.form.scrollToFirstError. True вызывает публичный scrollToField первого errorFields.name с block nearest; options заменяют defaults, включая focus/behavior. False отключает и прокрутку, и фокус. OnFinishFailed вызывается перед действием; после tick проверяются active/model owner, outOfDate не вызывает DOM работу. В отсутствие обоих settings сохранён прежний native автофокус первой ошибки, включая config record reset {}; source 6.6.8 без настройки не фокусирует. Это явное сохранение существующего Svelte контракта, raw source reset-state приложен. 15 неизменённых UMD-сценариев подтверждают argument/options identity, callback order, фактические scrollTop/target bounds и focus, nested NamePath, второе ошибочное поле после valid first, уже видимый control, config inherit/replace/reset и local priority. Native browser сверяет source requests/order во всех случаях, source focus/geometry при явном setting; config-reset отдельно проверяет native default focus. Reactive props сохраняют control/value/focus/selection; reset, replace/unmount во время validation и непосредственно в onFinishFailed не вызывают поздний scroll. SSR/types не требуют DOM, prop не уходит в form attrs. Используются существующие scroll/focus/ref механизмы; согласованное исключение source scroll-margin bug сохранено."
+          "note": "Form.scrollToFirstError принимает boolean/FormScrollOptions; local prop целиком заменяет ConfigProvider.form.scrollToFirstError. True вызывает публичный scrollToField первого errorFields.name с block nearest; options заменяют defaults, включая focus/behavior. False отключает и прокрутку, и фокус. OnFinishFailed вызывается перед действием; после tick проверяются active/model owner, outOfDate не вызывает DOM работу. В отсутствие обоих settings сохранён прежний native автофокус первой ошибки, включая config record reset {}; source 6.6.8 без настройки не фокусирует. Это явное сохранение существующего Svelte контракта, raw source reset-state приложен. 15 неизменённых UMD-сценариев подтверждают argument/options identity, callback order, фактические scrollTop/target bounds и focus, nested NamePath, второе ошибочное поле после valid first, уже видимый control, config inherit/replace/reset и local priority. Native browser сверяет source requests/order во всех случаях, source focus/geometry при явном setting; config-reset отдельно проверяет native default focus. Reactive props сохраняют control/value/focus/selection; reset, replace/unmount во время validation и непосредственно в onFinishFailed не вызывают поздний scroll. SSR/types не требуют DOM, prop не уходит в form attrs. Прокрутка использует вычисленный scroll-margin первого контрола. В браузере scroll-margin-block-end сверяется с нативной прокруткой при сохранении порядка вызовов и фокуса."
         },
         {
           "id": "label-tooltips",
@@ -8674,6 +9207,23 @@
           "note": "FormItem.noStyle убирает ItemHolder/layout, label/help/extra/class/style, сохраняя native binding, registration, initialValue, validation, controlRef и reset. Hidden имеет приоритет и сохраняет скрытый ItemHolder. Private onMetaChange activates collectors в порядке первых metadata events; parent list: own errors/warnings, затем children с dedup по typed NamePath. Parent visual status и useFormItemStatus остаются собственными, как source; noStyle без собственного status/metadata наследует visual status ближайшего Item. Вложенные noStyle передают сообщения ближайшему styled Item; FormList live paths/keyed metadata следуют move/insert/remove, очистка и async unmount освобождают отчёт. Help=false отключает report. Двадцать raw UMD-состояний и event-order/transition observations закреплены на 6.6.8; hidden/nameless/standalone, inherited/explicit statuses и parent-owned hook metadata сопоставлены с source. Native обязательность сохраняет required вместо исходного aria-required; visual error сохраняет прежний aria-invalid. Source defects не повторены: dangling собственные help/extra descriptions заменены реальным parent list или отсутствуют; dynamic noStyle/help не оставляют stale parent messages. Смена render branch/remount и reset сохраняют значения/metadata; native focus/selection восстанавливаются через field ref без DOM wrapper, caller-moved focus приоритетнее. SSR собирает model-owned errors и connected parent description, публичные типы не требуют DOM. Прежние native model-owned metadata/reset/trigger semantics не изменены. Полный feedback, dependencies и field adapters остаются отдельными пробелами."
         },
         {
+          "id": "choice-control-layout-context",
+          "title": "Styled FormItem wrapper context for Checkbox, Radio, and RadioButton",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/checkbox/Checkbox.svelte",
+            "src/lib/radio/Radio.svelte",
+            "src/lib/form/form-feedback-context.ts",
+            "tests/browser/fixtures/FormChoiceMembershipFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-choice-membership-reference.json",
+            "tests/browser/form/form-choice-membership.spec.ts",
+            "tests/package/form/form-choice-membership.ssr.test.ts"
+          ],
+          "note": "Eighteen server-rendered Ant Design 6.6.8 cases cover standalone controls, named and nameless styled items, standalone and nested noStyle fields, and hidden noStyle items. The earlier Svelte build gave standalone noStyle controls a styled item class. The wrappers now follow FormItem layout context. Browser checks also switch the global prefix and verify the same named, checked, focused checkbox input remains mounted."
+        },
+        {
           "id": "rule-transform",
           "title": "ValidationRule.transform: значение для отдельного правила",
           "state": "supported",
@@ -8809,6 +9359,29 @@
             "tests/package/form/form-message-variables.ssr.test.ts"
           ],
           "note": "Строковые rule.message и результаты native validator поддерживают однократную подстановку ${label}/${name}, rule aliases min/max/len/type/required/pattern/enum и messageVariables readonly Record<string,string>. Строковый label используется без normalization, иначе String(name); programmatic model без Item использует dot path. Name вложенного правила включает literal child key, aliases принадлежат child rule; label и явные variables наследуются от Item. Явные own variables перекрывают defaults/aliases, unknown даёт undefined, backslash экранирует placeholder; replacement не обрабатывается повторно. Контекст фиксируется до debounce/async и обновляется при следующей validation. Native ordinary messages, русские defaults/first-error, validator(value,values), metadata setFields и submit errors сохранены; manual errors остаются literal. Двадцать два unmodified UMD-состояния фиксируют aliases, rich/empty/null/numeric labels, array/zero NamePath, enum/pattern, escaping, nested object/array и inherited names. Source ошибочно теряет label имени 0, использует inherited constructor/toString и параметры root rule для object child; Native исправляет эти случаи, raw errors сохранены. Reactive props, async/debounce capture, warning channels, nested cycles и публичный SSR проверяются; ValidateMessages поддерживается отдельной feature. Новых npm dependencies и runtime React нет."
+        },
+        {
+          "id": "rich-validation-messages",
+          "title": "Markup in Form rule messages and field metadata",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/validation-message.engine.ts",
+            "src/lib/form/validation-messages.types.ts",
+            "src/lib/form/validation.engine.ts",
+            "src/lib/form/validation-nested.engine.ts",
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/FormItemMessages.svelte",
+            "src/lib/form/FormList.svelte",
+            "src/lib/form/form-rich-validation.test.ts",
+            "tests/browser/fixtures/FormRichValidationFixtures.svelte",
+            "tests/browser/fixtures/ant-design-form-rich-validation-reference.json",
+            "tests/browser/form/form-rich-validation.spec.ts",
+            "tests/browser/form/form-item-messages-hydration.spec.ts",
+            "tests/package/form/form-rich-validation.ssr.test.ts"
+          ],
+          "note": "The verified Ant Design 6.6.8 UMD reports React elements in quiet validation, failed submission, stored errors and warnings, and setFields. It renders nested noStyle markup in the owning item while the child description ID is unresolved. Svelte uses its existing association to the owning description and keeps help as the fallback for an empty list. Rules accept snippets with optional explicit text in a record. Field metadata preserves the existing string lists and exposes the complete rich lists only when present. FormItem and its noStyle collector, FormList, controlled field snapshots, status, and feedback use the same stored messages. SSR and hydration cover actual markup and descriptions. Locale template functions and custom validator return types keep their text contract."
         },
         {
           "id": "validate-messages",
@@ -8988,7 +9561,7 @@
             "tests/browser/fixtures/form-feedback-picker-hydration.client.ts",
             "tests/browser/fixtures/form-feedback-picker-hydration.server.ts"
           ],
-          "note": "FormItem.hasFeedback=true/{icons}, Form.feedbackIcons, FormFeedbackIcons/FormFeedbackInfo и отдельный внутренний feedback context сохраняют публичный useFormItemStatus. Custom false подавляет значок, прочие falsy значения выбирают default, true/empty arrays сохраняют пустой wrapper. Local renderer заменяет Form defaults целиком. Validated success при untouched включается только с hasFeedback. Styled Item вычисляет renderer и без consumer; noStyle наследует parent icon/flag при undefined, локальный false подавляет их. Hidden noStyle использует styled scope. Form сбрасывает feedback/status, сохраняя outer metadata/isFormItemInput; InputOTP и TreeSelect popup изолируют feedback. TreeSelect использует Form status context, включая маску вложенного Form, и добавляет in-form-item/has-feedback. Его local status не меняет Form icon. 45 unmodified UMD6.6.8 случаев /31 действие, 12 DOM-free SSR, отдельный SSR no-consumer callback, generic public types, strict hydration, async completion/reset/disposal и live prefixes. Четыре SVG glyphs извлечены из закреплённого UMD; общие Native icons не менялись. Source useStatus diagnostic после nested Form reset записан raw; Native hook сохраняет отсутствие React diagnostics. Input/TextArea/InputNumber/Select и составные InputPassword/InputSearch используют общий renderer; 128 дополнительных unmodified UMD случаев /118 переходов /20 DOM-free SSR. Input/InputNumber добавляют значок после пользовательского suffix, TextArea — между clear и счётчиком. InputNumber/Select добавляют has-feedback/in-form-item. Calendar header сохраняет feedback/status и сбрасывает только isFormItemInput, Pagination наследует оба признака. ColorPicker panel и Mentions popupRender сбрасывают feedback/status. Переключение hasFeedback у Input/TextArea может менять wrapper и снимать focus, как в Source; смена status/icon сохраняет input, native refs/values/events и ARIA. Strict hydration проверена для четырёх controls. Остальные Form feedback consumers подключены отдельным этапом: Cascader, AutoComplete, Mentions, Transfer и date/time single/range. 184 дополнительных UMD cases/192actions/47DOM-freeSSR плюс3 callback traces; raw Source replay совпадает побайтно. Source affix/editor lifecycle Mentions,2 Transfer search icons,2 icons custom AutoComplete Input/TextArea и Date/Range suffixIcon prop/config сверены; статус/иконка сохраняют editor, feedback toggle следует Source affix boundaries. Pickers не получают in-form-item. Native Mentions root остаётся DIV; остальная Form motion ещё переносится. Сохранён согласованный focus recovery SpaceCompact: после toggle hasFeedback InputSearch получает новый input с восстановленным focus; raw UMD6.6.8 при тех же переходах меняет input и теряет focus. Browser test явно выделяет только это отличие, исходная запись не меняется."
+          "note": "FormItem.hasFeedback=true/{icons}, Form.feedbackIcons, FormFeedbackIcons/FormFeedbackInfo и отдельный внутренний feedback context сохраняют публичный useFormItemStatus. Custom false подавляет значок, прочие falsy значения выбирают default, true/empty arrays сохраняют пустой wrapper. Local renderer заменяет Form defaults целиком. Validated success при untouched включается только с hasFeedback. Styled Item вычисляет renderer и без consumer; noStyle наследует parent icon/flag при undefined, локальный false подавляет их. Hidden noStyle использует styled scope. Form сбрасывает feedback/status, сохраняя outer metadata/isFormItemInput; InputOTP и TreeSelect popup изолируют feedback. TreeSelect использует Form status context, включая маску вложенного Form, и добавляет in-form-item/has-feedback. Его local status не меняет Form icon. 45 unmodified UMD6.6.8 случаев /31 действие, 12 DOM-free SSR, отдельный SSR no-consumer callback, generic public types, strict hydration, async completion/reset/disposal и live prefixes. Четыре SVG glyphs извлечены из закреплённого UMD; общие Native icons не менялись. Source useStatus diagnostic после nested Form reset записан raw; Native hook сохраняет отсутствие React diagnostics. Input/TextArea/InputNumber/Select и составные InputPassword/InputSearch используют общий renderer; 128 дополнительных unmodified UMD случаев /118 переходов /20 DOM-free SSR. Input/InputNumber добавляют значок после пользовательского suffix, TextArea — между clear и счётчиком. InputNumber/Select добавляют has-feedback/in-form-item. Calendar header сохраняет feedback/status и сбрасывает только isFormItemInput, Pagination наследует оба признака. ColorPicker panel и Mentions popupRender сбрасывают feedback/status. Переключение hasFeedback у Input/TextArea может менять wrapper и снимать focus, как в Source; смена status/icon сохраняет input, native refs/values/events и ARIA. Strict hydration проверена для четырёх controls. Остальные Form feedback consumers подключены отдельным этапом: Cascader, AutoComplete, Mentions, Transfer и date/time single/range. 184 дополнительных UMD cases/192actions/47DOM-freeSSR плюс3 callback traces; raw Source replay совпадает побайтно. Source affix/editor lifecycle Mentions,2 Transfer search icons,2 icons custom AutoComplete Input/TextArea и Date/Range suffixIcon prop/config сверены; статус/иконка сохраняют editor, feedback toggle следует Source affix boundaries. Pickers не получают in-form-item. Native Mentions root остаётся DIV. Анимация и геометрия сообщений FormItem проверяются в item-message-motion. Сохранён согласованный focus recovery SpaceCompact: после toggle hasFeedback InputSearch получает новый input с восстановленным focus; raw UMD6.6.8 при тех же переходах меняет input и теряет focus. Browser test явно выделяет только это отличие, исходная запись не меняется."
         }
       ]
     },
@@ -9029,6 +9602,14 @@
           "upstream": "Input.OTP",
           "local": [
             "InputOTP"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "InputRef",
+          "local": [
+            "InputRef"
           ]
         }
       ],
@@ -9172,6 +9753,23 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Input.Search, Input.TextArea, Input.Password и Input.OTP",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/input.component.ts",
+            "docs/reference/components/input.md",
+            "tests/package/input/input-compound.test.ts",
+            "tests/package/public-component-types.types.ts",
+            "tests/browser/input/input-search.spec.ts",
+            "tests/browser/input/textarea.spec.ts",
+            "tests/browser/input/input-password.spec.ts",
+            "tests/browser/input/input-otp.spec.ts"
+          ],
+          "note": "Опубликованный Input в 6.6.8 объединяет четыре актуальных варианта. Свойства Svelte ссылаются на те же компоненты, что отдельные импорты, и сохраняют их props, bindings и методы. Input.Group исключён по deprecation в components/input/index.tsx."
+        },
         {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
@@ -9822,6 +10420,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "MentionsRef",
+          "local": [
+            "MentionsRef"
+          ]
+        },
+        {
+          "upstream": "MentionProps",
+          "local": [
+            "MentionProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "form",
@@ -9905,6 +10517,20 @@
         "tests/package/mentions/mentions-prefix.ssr.test.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Mentions.getMentions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/mentions/mentions.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
@@ -10281,6 +10907,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Radio.Button, Radio.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/radio.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/radio/radio-button.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "native-core",
           "title": "Native radio, типизированный выбор, формы и reset",
@@ -10662,6 +11302,14 @@
           "upstream": "Select",
           "local": [
             "Select"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "RefSelectProps",
+          "local": [
+            "RefSelectProps"
           ]
         }
       ],
@@ -12262,6 +12910,45 @@
           "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, text formatter, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Полные SliderTooltipProps, исходный mouseup focus-open lifecycle и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer alignment for Slider tooltips",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "docs/reference/components/slider.md",
+            "tests/browser/fixtures/SliderPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-slider-point-reference.json",
+            "tests/browser/slider/slider-point.spec.ts",
+            "tests/package/slider/slider-point.ssr.test.ts"
+          ],
+          "note": "Thirteen scenarios reproduce 61 frames from Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Single and pinned range tooltips keep the entry position as a thumb moves. Pinned thumbs have independent positions that clear when their tooltips unmount. Active range and UniqueProvider panels follow the thumb. The configured Tooltip trigger determines whether pointer entry sets a point. Touch, keyboard input, dragging, pinned mode switches and DOM retention are checked. Provider semantic callbacks receive the requested alignPoint value before realignment. The React capture keeps old geometry when alignPoint changes until the viewport resizes. Svelte applies it to the open node immediately and preserves focus and its accessible description. Existing native gesture behavior keeps a focused tooltip on mouseup and leaves focus and callbacks untouched for an unchanged scalar tap."
+        },
+        {
+          "id": "source-tooltip-actions-motion",
+          "title": "Slider tooltip action requests and motion lifecycle",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "docs/reference/components/slider.md",
+            "tests/browser/fixtures/SliderTooltipFixtures.svelte",
+            "tests/browser/fixtures/ant-design-slider-tooltip-reference.json",
+            "tests/browser/slider/slider-tooltip.spec.ts",
+            "tests/package/slider/slider-tooltip.ssr.test.ts"
+          ],
+          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Исходные Slider component tokens в обоих режимах и ориентациях",
           "state": "supported",
@@ -12953,6 +13640,21 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "TimePicker.RangePicker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/time-picker.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/picker/time-range-picker.spec.ts"
+          ],
+          "note": "RangePicker references TimeRangePicker with its existing props and bindings."
+        },
+        {
           "id": "z-index-context",
           "title": "Унаследованный слой панели",
           "state": "supported",
@@ -13310,6 +14012,14 @@
           "upstream": "Transfer",
           "local": [
             "Transfer"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "TransferRef",
+          "local": [
+            "TransferRef"
           ]
         }
       ],
@@ -15096,6 +15806,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "DraggerProps",
+          "local": [
+            "DraggerProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "button",
@@ -15181,6 +15899,21 @@
         "tests/browser/upload/upload-preview-reactivity.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Upload.Dragger, Upload.LIST_IGNORE",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/upload/upload.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/upload/upload.spec.ts"
+          ],
+          "note": "Dragger retains its response generic. LIST_IGNORE is the existing Svelte beforeUpload sentinel."
+        },
         {
           "id": "core-v1",
           "title": "Выбор, controlled/default списки, статусы, maxCount и удаление",
@@ -15454,7 +16187,7 @@
             "tests/package/upload/upload-link-props.ssr.test.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. Невалидный JSON выбрасывает SyntaxError, как исходный renderer."
+          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. Невалидный JSON выбрасывает SyntaxError, как исходный renderer. Upload validates the file URL and copies only allowed attributes. Serialized event values are dropped and links enforce opener isolation."
         },
         {
           "id": "list-progress-props",
@@ -15592,7 +16325,7 @@
             "tests/browser/fixtures/UploadPreviewReactivityFixtures.svelte",
             "tests/browser/upload/upload-preview-reactivity.spec.ts"
           ],
-          "note": "Непустой thumbUrl имеет приоритет над url; пустой thumbUrl сохраняет URL изображения и preview, но не вызывает previewFile при originFileObj. Генерация сохраняет guard thumbUrl===undefined. 24 raw UMD cases для picture/card/circle и пять transitions задают absent/empty/present thumbnail, URL priority, пустые источники и non-image файл. Updates сохраняют item/input DOM, thumbnail anchor до исчезновения источника и внешний draft/focus/selection. SSR использует URL без previewFile и browser resources. Реактивные чтения внутри previewFile не добавляют зависимости генерации; замена callback/файла, text/picture и thumbUrl guards сохраняются, устаревшие Promise после замены/unmount игнорируются."
+          "note": "Непустой thumbUrl имеет приоритет над url; пустой thumbUrl сохраняет URL изображения и preview, но не вызывает previewFile при originFileObj. Генерация сохраняет guard thumbUrl===undefined. 24 raw UMD cases для picture/card/circle и пять transitions задают absent/empty/present thumbnail, URL priority, пустые источники и non-image файл. Updates сохраняют item/input DOM, thumbnail anchor до исчезновения источника и внешний draft/focus/selection. SSR использует URL без previewFile и browser resources. Реактивные чтения внутри previewFile не добавляют зависимости генерации; замена callback/файла, text/picture и thumbUrl guards сохраняются, устаревшие Promise после замены/unmount игнорируются. Upload uses HTTP(S) and relative URLs for navigation. Image data and blob URLs stay in thumbnails, with onPreview available through a button."
         },
         {
           "id": "list-item-motion",
@@ -15700,6 +16433,8 @@
             "tests/browser/fixtures/ant-design-upload-ref-reference.json",
             "tests/browser/fixtures/ant-design-upload-ref-transport-reference.json",
             "tests/package/upload/upload-ref.ssr.test.ts",
+            "tests/package/upload/upload-ref-declarations.test.ts",
+            "tests/package/upload/upload-ref.types.ts",
             "docs/reference/components/upload.md"
           ],
           "note": "Активный UploadRef из Upload.tsx предоставляет onBatchStart/onProgress/onSuccess/onError, getter текущего fileList и upload.abort; Dragger передаёт те же методы. 18 raw UMD cases задают manual/mixed batch, LIST_IGNORE, maxCount, controlled hold/accept, membership guards, JSON/plain success, xhr и error. onBatchStart не запускает beforeUpload или транспорт. Два дополнительных raw UMD cases проверяют реальный customRequest, imperative completion, повторный abort и следующий progress. Прямые callbacks не закрывают transport request; imperative success сохраняет возможность abort. Прежний прямой abort и bindable nativeElement/inputElement сохранены, refs также доступны через bind:this. Native held ref после unmount не публикует callbacks и очищает DOM refs/делегированный upload; внешний draft/focus сохраняется. SSR не запускает callbacks или browser resources. React.Component/saveUploader renderer binding и opaque ReactElement rendering относятся к отдельной framework boundary."
@@ -15754,6 +16489,14 @@
           "upstream": "Avatar.Group",
           "local": [
             "AvatarGroup"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "AvatarGroupRef",
+          "local": [
+            "AvatarGroupRef"
           ]
         }
       ],
@@ -15926,6 +16669,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Avatar.Group",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/avatar.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/avatar/avatar-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "images",
           "title": "src/srcSet, ошибка, onError и восстановление",
@@ -16483,6 +17240,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "RibbonRef",
+          "local": [
+            "RibbonRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -16595,6 +17360,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Badge.Ribbon",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/badge/badge.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/badge/badge-ribbon.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "core-v1",
           "title": "Подробный аудит согласованного API v1",
@@ -16958,6 +17737,20 @@
       ],
       "features": [
         {
+          "id": "compound-members",
+          "title": "Calendar.generateCalendar",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/calendar/calendar.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/calendar/calendar.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
+        {
           "id": "core-v1",
           "title": "Full/mini date и month panels, controlled/default state и события",
           "state": "supported",
@@ -17119,6 +17912,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "CardGridRef",
+          "local": [
+            "CardGridRef"
+          ]
+        },
+        {
+          "upstream": "CardMetaRef",
+          "local": [
+            "CardMetaRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "tabs",
@@ -17184,6 +17991,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Card.Grid, Card.Meta",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/card/card.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/card/card.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "structure",
           "title": "Title/extra/cover/body/actions, Grid и Meta",
@@ -17718,6 +18539,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "DescriptionsRef",
+          "local": [
+            "DescriptionsRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "grid"
@@ -18114,6 +18943,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "PlaceholderType",
+          "local": [
+            "PlaceholderType"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "space"
@@ -18153,9 +18990,25 @@
         "tests/package/image/image-prefix.ssr.test.ts",
         "tests/browser/fixtures/ant-design-image-independent-preview-reference.json",
         "tests/browser/image/image-independent-preview.spec.ts",
-        "tests/package/image/image-independent-preview.ssr.test.ts"
+        "tests/package/image/image-independent-preview.ssr.test.ts",
+        "tests/browser/image/image-container.spec.ts",
+        "tests/package/image/image-container.ssr.test.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Image.PreviewGroup",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/image.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/image/image-preview-group.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "z-index-context",
           "title": "Унаследованный слой просмотра",
@@ -18232,15 +19085,148 @@
             "tests/browser/image/image-theme.spec.ts",
             "tests/browser/fixtures/ant-design-image-theme-reference.json"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: исходная подготовка zIndexPopup, previewOperationSize, трёх operation colors и progressAnimationDuration через общий token engine. Цвета получают абсолютную alpha 0.65/0.85/0.25; zIndexPopup без px. Component variables применяются отдельно к thumbnail и viewer Image/ImagePreviewGroup, до styles.root/preview.zIndex. Проверяются aliases/algorithms/dark/compact, zero/undefined, именованные cssVar, single/group/RTL/nested/reset/sibling scopes и реактивная смена без потери DOM/transforms/current/focus/refs. Native dialog stack поверх Modal сохранён. ProgressAnimationDuration проверен только как CSS variable: placeholder.progress/render и фактическая progress-анимация остаются в extended-api."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: исходная подготовка zIndexPopup, previewOperationSize, трёх operation colors и progressAnimationDuration через общий token engine. Цвета получают абсолютную alpha 0.65/0.85/0.25; zIndexPopup без px. Component variables применяются отдельно к thumbnail и viewer Image/ImagePreviewGroup, до styles.root/preview.zIndex. Проверяются aliases/algorithms/dark/compact, zero/undefined, именованные cssVar, single/group/RTL/nested/reset/sibling scopes и реактивная смена без потери DOM/transforms/current/focus/refs. Native dialog stack поверх Modal сохранён. The placeholder-progress feature verifies progressAnimationDuration on the rendered ink layers."
+        },
+        {
+          "id": "placeholder-progress",
+          "title": "Image loading progress, render snippet, and semantic styles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImageProgress.svelte",
+            "src/lib/image/image.types.ts",
+            "src/lib/vendor/image.css",
+            "src/lib/vendor/image-prefix.css.js",
+            "tests/package/image/image.ssr.test.ts",
+            "tests/browser/image/image-progress.spec.ts",
+            "tests/browser/fixtures/ant-design-image-progress-reference.json",
+            "docs/reference/components/image.md"
+          ],
+          "note": "Pinned Ant Design 6.6.8 replaces the thumbnail while progress is active. Finite values are rounded and clamped and receive progressbar semantics. Indeterminate progress exposes a polite Loading status. The Svelte render snippet receives the default rail and percentage, and semantic slots take CSS strings. The official CSS supplies the ink and rail keyframes for the canonical and local prefixes. Existing boolean and snippet placeholders retain their Svelte behavior."
+        },
+        {
+          "id": "semantics-and-provider",
+          "title": "Image and group semantic slots and ConfigProvider image defaults",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/image-semantic.engine.ts",
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "tests/browser/image/image-semantics.spec.ts",
+            "tests/browser/fixtures/ant-design-image-semantics-reference.json",
+            "tests/package/image/image.ssr.test.ts",
+            "docs/reference/components/image.md"
+          ],
+          "note": "Pinned 6.6.8 UMD covers thumbnail and all six popup slots, callback props, style precedence, provider replacement, fallback, mask, and close icon. The port preserves closeIcon=null as an explicit opt-out and accumulates the progress classes that the upstream placeholder schema flattens. The upstream semantic fields inside image.preview are inert. The active top-level fields control the viewer."
+        },
+        {
+          "id": "preview-container",
+          "title": "Image and PreviewGroup getContainer and provider inheritance",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/image.types.ts",
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "src/lib/dialog/dialog-container.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-image-container-reference.json",
+            "tests/browser/image/image-container.spec.ts",
+            "tests/package/image/image-container.ssr.test.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Twelve Ant Design 6.6.8 measurements cover the body default, provider and local precedence, zero-argument getters while closed, selector/element/callback/false, missing and same-update targets, and group preview=false. A new destination recreates the panel and reports afterOpenChange(true) while keeping transforms, current, and the original opener. The same destination keeps the panel and focus. SSR defers getters and panel rendering. Svelte retains the closed native panel and uses its nearest host dialog by default when nested. Group preview=false skips the provider and keeps the existing fullscreen panel. Detached targets and ShadowRoot use the shared connection, theme and scroll-lock lifecycle."
+        },
+        {
+          "id": "preview-action-icons",
+          "title": "Image preview artwork and reusable actionsRender buttons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/image.types.ts",
+            "src/lib/image/image-preview-group.types.ts",
+            "src/lib/image/ImagePreviewIcons.svelte",
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "tests/browser/fixtures/ant-design-image-action-icons-reference.json",
+            "tests/browser/image/image-action-icons.spec.ts",
+            "tests/package/image/image-action-icons.ssr.test.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Twelve Ant Design 6.6.8 UMD cases establish the actionsRender info.icons buttons, render order, zoom bounds, group navigation and RTL glyphs. Svelte exposes the same controls as snippets, with previous and next available for groups of at least two images. The effective preview supplies built-in artwork. Top-level group icons replace that artwork in child-opened preview=false mode, with omitted, explicit undefined and partial records handled as in the source. Built-in navigation uses prev/next without deprecated left/right aliases."
+        },
+        {
+          "id": "preview-metadata",
+          "title": "Preview source and alternative text",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "src/lib/image/image.types.ts",
+            "src/lib/image/image-preview-group.types.ts",
+            "tests/browser/fixtures/ant-design-image-preview-metadata-reference.json",
+            "tests/browser/image/image-preview-metadata.spec.ts",
+            "tests/package/image/image-preview-metadata.ssr.test.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Sixteen Ant Design 6.6.8 UMD cases and five steps of a live group update cover preview.alt, group preview.src, absent and explicit undefined values, fallback, child configuration, empty items, and both render payloads. The group source overrides the active item's src. Other item attributes, selection, and transform state remain associated with the current item."
+        },
+        {
+          "id": "preview-native-metadata",
+          "title": "Accessible viewer names and empty image sources",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "tests/browser/fixtures/ant-design-image-preview-metadata-reference.json",
+            "tests/browser/image/image-preview-metadata.spec.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Ant Design 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d drops the active group's item alt when preview.alt is omitted, so the image and dialog lose the label in the group-default reference case. Svelte keeps the item text and the localized native dialog label when the effective alt is empty or absent. An empty effective source produces no DOM src attribute, while render snippets keep the empty string."
         },
         {
           "id": "extended-api",
-          "title": "Progress placeholder, full semantic, configuration, and icon API, container, and motion",
-          "state": "missing",
+          "title": "Preview fade and transform-origin motion",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "Нет placeholder.progress/render, остальных slots classNames/styles, ConfigProvider.image, getContainer, icons и React info.icons node wrappers. Deprecated aliases исключены из переноса. ImageRender/actionsRender имеют native Snippet adaptation. Rc-motion fade/appear/leave и mousePosition transform origin ещё не перенесены."
+          "evidence": [
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/ImagePreviewGroup.svelte",
+            "src/lib/image/image-preview-motion.dom.ts",
+            "src/lib/image/image-prefix.engine.ts",
+            "src/lib/image/image.types.ts",
+            "tests/browser/fixtures/ant-design-image-motion-reference.json",
+            "tests/browser/image/image-motion.spec.ts",
+            "tests/package/image/image-motion.ssr.test.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Eleven Ant Design 6.6.8 UMD cases record the appear, enter and leave classes, themed default fade, named CSS, thumbnail center, individual and group origin lifetimes and completion callbacks. Closing resets image transforms at the start of leave. The shared CSSMotion controller handles phase replacement and ignores descendant completion events. The viewer stays deferred until mount."
+        },
+        {
+          "id": "preview-native-motion",
+          "title": "Native preview lifetime, motion accessibility and CSS fallback",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/image-preview-motion.dom.ts",
+            "src/lib/image/image-prefix.engine.ts",
+            "tests/browser/fixtures/ant-design-image-motion-reference.json",
+            "tests/browser/image/image-motion.spec.ts",
+            "docs/reference/components/image.md"
+          ],
+          "note": "The native dialog and scroll lock remain through exit, and the closed DOM is retained. Svelte honors prefers-reduced-motion and settles missing CSS, including the group preview=false path that stays visible in the React reference. An independent viewer prefix retains body scaling through scoped CSS while keeping the upstream phase names."
         },
         {
           "id": "component-prefix",
@@ -19071,6 +20057,23 @@
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "Popover uses the initiating event position through its own surface and passes the setting through existing AvatarGroup configuration. With hideAction empty, another context-menu event moves the open popup with its content and editor intact. Scroll dismissal follows the current portal and stops observing the previous one after retargeting. Shared surfaces track their real trigger. The archived Ant Design 6.6.8 comparison records its earlier shared position on scroll."
+        },
+        {
           "id": "source-align-api",
           "title": "Align/builtinPlacements и onPopupAlign Popover",
           "state": "supported",
@@ -19248,6 +20251,14 @@
           "upstream": "QRCode",
           "local": [
             "QRCode"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "QRCodeRef",
+          "local": [
+            "QRCodeRef"
           ]
         }
       ],
@@ -19728,6 +20739,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "StatisticRef",
+          "local": [
+            "StatisticRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "skeleton"
@@ -19781,6 +20800,20 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Statistic.Timer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/statistic/statistic.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/browser/statistic/statistic-timer.spec.ts"
+          ],
+          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+        },
         {
           "id": "number",
           "title": "Числа/строки, группировка, precision без округления и formatter",
@@ -19941,6 +20974,14 @@
           "upstream": "Table",
           "local": [
             "Table"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "TableColumnProps",
+          "local": [
+            "TableColumnProps"
           ]
         }
       ],
@@ -20830,6 +21871,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TagType",
+          "local": [
+            "TagType"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -20935,6 +21984,22 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Tag.CheckableTag, Tag.CheckableTagGroup и TagType",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tag/tag.component.ts",
+            "docs/reference/components/tag.md",
+            "tests/package/public-props-types.types.ts",
+            "tests/package/tag/checkable-tag-api.ssr.test.ts",
+            "tests/package/tag/tag-group.ssr.test.ts",
+            "tests/browser/tag/checkable-tag-api.spec.ts",
+            "tests/browser/tag/tag-group.spec.ts"
+          ],
+          "note": "Вложенные имена из Ant Design 6.6.8 ссылаются на те же Svelte-компоненты, что именованные импорты. TagType включает оба свойства с исходными сигнатурами Svelte, в том числе generic группы. Шаблоны со свойствами Tag проходят проверки SSR, DOM, событий и клавиатуры на данных закреплённого эталона."
+        },
         {
           "id": "core-v1",
           "title": "Подробный аудит согласованного API v1",
@@ -21151,6 +22216,14 @@
           "upstream": "Timeline",
           "local": [
             "Timeline"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "TimelineItemProps",
+          "local": [
+            "TimelineItemProps"
           ]
         }
       ],
@@ -21881,6 +22954,23 @@
           "note": "Svelte bind:ref после mount с текущими nativeElement/popupElement и forceAlign через существующий контроллер. Ref отдельно от TooltipProps, как в исходном forwardRef; полные props доступны через ComponentProps<typeof Tooltip>. Четыре официальных UMD-сценария фиксируют button/SVG, open/close/reopen, destroyOnHidden и unmount, layout shift80. Native getters отражают текущие Element/span, скрытый shell остаётся подключённым до первого открытия и после закрытия; Source lazy DIV и detached popup snapshot сознательно не копируются. Manual alignment не добавляет RAF loop или tracked dependencies и не открывает закрытый/уничтоженный popup. Browser останавливает автоматические frames, проверяет фактический shift80, DOM/draft/focus/selection, replacement trigger, body portal и cleanup. SSR не создаёт ref и не запускает DOM/timers. Callback/RefObject React заменены Svelte binding; остальные delegated props и общий аудит остаются в работе."
         },
         {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "The archived Ant Design 6.6.8 Trigger uses coordinates from click, context menu, and pointer entry. The standalone popup requests closure on scroll or resize for click or context-menu dismissal. Focus falls back to the element before a pointer event. The React keyboard click reports the viewport origin and puts the popup there. Svelte uses the trigger for coordinate-less clicks. UniqueProvider keeps element anchoring and tracks the current trigger after scrolling. Eighteen reference profiles cover 48 browser frames across Tooltip, Popover, Popconfirm and Typography ellipsis."
+        },
+        {
           "id": "source-align-api",
           "title": "Align/builtinPlacements и onPopupAlign",
           "state": "supported",
@@ -22315,6 +23405,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "TreeNodeProps",
+          "local": [
+            "TreeNodeProps"
+          ]
+        },
+        {
+          "upstream": "TreeUseTreeConfig",
+          "local": [
+            "TreeUseTreeConfig"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "form"
@@ -22467,6 +23571,22 @@
         "tests/browser/tree-select/tree-select-expand-action.spec.ts"
       ],
       "features": [
+        {
+          "id": "compound-members",
+          "title": "Tree.DirectoryTree, Tree.useTree",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree.component.ts",
+            "docs/reference/components/README.md",
+            "tests/reference/ant-design-compound-components-reference.json",
+            "tests/package/compound-components.test.ts",
+            "tests/package/compound-component-types.types.ts",
+            "tests/browser/tree/directory-tree.spec.ts",
+            "tests/browser/tree/tree-data-model.spec.ts"
+          ],
+          "note": "DirectoryTree retains its data generic. useTree forwards to createTree and uses its Svelte data and getter contracts."
+        },
         {
           "id": "core-v1",
           "title": "TreeData, controlled/default раскрытие, выбор и checkbox conduction",
@@ -23104,6 +24224,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "ErrorBoundaryProps",
+          "local": [
+            "ErrorBoundaryProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -23680,6 +24808,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "MessageArgsProps",
+          "local": [
+            "MessageArgsProps"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider"
       ],
@@ -23888,6 +25024,20 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "ModalFuncProps",
+          "local": [
+            "ModalFuncProps"
+          ]
+        },
+        {
+          "upstream": "ModalLocale",
+          "local": [
+            "ModalLocale"
+          ]
+        }
+      ],
       "dependencies": [
         "button",
         "config-provider",
@@ -24074,7 +25224,7 @@
             "tests/browser/fixtures/ant-design-dialog-container-commit-reference.json",
             "tests/browser/drawer/drawer-container-timing.spec.ts"
           ],
-          "note": "GetContainer: false, Element, DocumentFragment/ShadowRoot, selector и функция без аргументов. Undefined наследует global getter; Modal вызывает его без trigger. Первый перенос готового контейнера сохраняет SSR DOM; новая функция с тем же target сохраняет state/draft/selection/focus, смена target пересоздаёт содержимое. Detached nodes/DocumentFragment ожидают подключения; стили ShadowRoot принадлежат потребителю. Native modal/inert/fullscreen/scroll lock, возврат фокуса, прежний SSR shell и lifecycle сохранены. 36 UMD-эталонов покрывают priorities, payload, undefined/false, selectors, retention и remount. Полный аудит семейства и остальной Modal API ещё не завершены. Head-style condition расположен вне keyed dialog range: перенос не удаляет исходный insertion anchor и не создаёт self-observer loop. Default/custom shared prefix сохраняют target remount; Drawer во время leave отменяет motion/старое destruction state и остаётся закрытым до следующего открытия. Два прогона UMD для 12 сочетаний selector, getContainer, ConfigProvider и положения host в шаблоне подтверждают итоговый узел, когда он появляется при открытии. Native разрешает контейнер после обновления DOM, сохраняет модальность и возвращает фокус, если владелец удаляет target при закрытии."
+          "note": "GetContainer: false, Element, DocumentFragment/ShadowRoot, selector и функция без аргументов. Undefined наследует global getter; Modal вызывает его без trigger. Первый перенос готового контейнера сохраняет SSR DOM; новая функция с тем же target сохраняет state/draft/selection/focus, смена target пересоздаёт содержимое. Detached nodes/DocumentFragment ожидают подключения; стили ShadowRoot принадлежат потребителю. Native modal/inert/fullscreen/scroll lock, возврат фокуса, прежний SSR shell и lifecycle сохранены. 36 UMD-эталонов покрывают priorities, payload, undefined/false, selectors, retention и remount. Полный аудит семейства и остальной Modal API ещё не завершены. Head-style condition расположен вне keyed dialog range: перенос не удаляет исходный insertion anchor и не создаёт self-observer loop. Default/custom shared prefix сохраняют target remount; Drawer во время leave отменяет motion/старое destruction state и остаётся закрытым до следующего открытия. Два прогона UMD для 12 сочетаний selector, getContainer, ConfigProvider и положения host в шаблоне подтверждают итоговый узел, когда он появляется при открытии. Native разрешает контейнер после обновления DOM, сохраняет модальность и возвращает фокус, если владелец удаляет target при закрытии. Two measurements of each late-container case confirm focus restoration and the order closable.afterClose, afterClose, afterOpenChange(false) after target removal. The detached Modal completes close against its existing attachment. A connected target move during animated close preserves the cancellation of the old panel. With panel motion disabled, the connected target change follows the completed close and its callbacks, matching the UMD measurement. The native port preserves the original opener through an open retarget. In the measured React retarget, focus ended on body."
         },
         {
           "id": "component-theme",
@@ -24280,7 +25430,7 @@
             "tests/browser/modal/modal-actions-hydration.spec.ts",
             "tests/package/modal/modal-actions.ssr.test.ts"
           ],
-          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранены нативный disabled при loading и прежнее наследование componentDisabled у OK обычного Modal. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация."
+          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация."
         },
         {
           "id": "modal-semantic-dom",
@@ -24320,6 +25470,21 @@
             "tests/package/modal/modal-static.ssr.test.ts"
           ],
           "note": "21 профиль UMD 6.6.8 в двух прогонах. Пять глобальных методов возвращают destroy/update, рендерятся с отложенным применением настроек и завершают отдельный корень. Покрыты ConfigProvider.config, holderRender, локаль, direction/type, контейнер, полная функциональная замена настроек, скрытие и повторный показ, loading, исходный afterClose и разный порядок отмены с кнопки и Escape. destroyAll снимает контекстные панели без событий закрытия, сохраняя Svelte-завершение await с false. При SSR глобальных корней и таймеров нет. После повторного открытия старое async-действие не закрывает актуальную панель. Диалог получает вычисленные CSS-переменные скрытого корня после переноса в body. Цвета панели, заголовка и кнопки сверены с обычным окном в legacy dark и dark с CSS variables, с holderRender и пользовательским контейнером. Проверены живая смена акцента, фокус и очистка корня."
+        },
+        {
+          "id": "footer-disabled-context",
+          "title": "The ordinary Modal footer resets inherited disabled state",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/ModalFooterScope.svelte",
+            "tests/browser/fixtures/ant-design-config-use-config-reference.json",
+            "tests/browser/config-provider/config-use-config.spec.ts",
+            "tests/package/config-provider/config-use-config.ssr.test.ts",
+            "docs/reference/components/modal.md"
+          ],
+          "note": "Under a disabled small ConfigProvider, the Ant Design 6.6.8 body control remains disabled and the footer inherits the size with disabled set to false. Custom and standard actions use the enabled scope, while explicit disabled controls stay disabled. The context boundary adds no DOM wrapper."
         },
         {
           "id": "native-zero-title",
@@ -24458,6 +25623,14 @@
           "local": [
             "NotificationHolder",
             "createNotification"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "NotificationArgsProps",
+          "local": [
+            "NotificationArgsProps"
           ]
         }
       ],
@@ -25108,6 +26281,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
+        },
+        {
+          "id": "source-point-alignment",
+          "title": "Pointer positioning and dismissal through alignPoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "docs/reference/components/tooltip.md",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/OverlayPointFixtures.svelte",
+            "tests/browser/fixtures/ant-design-overlay-point-reference.json",
+            "tests/browser/popup/overlay-point.spec.ts",
+            "tests/package/tooltip/overlay-point.ssr.test.ts"
+          ],
+          "note": "Popconfirm forwards alignPoint to its outer Popover. Reference profiles cover context menus, clicks, focus, window resize, and scroll. The outer popup stays connected to its original trigger and preserves the confirmation action lifecycle. Package SSR renders the hidden surface without installing viewport listeners."
         },
         {
           "id": "source-align-api",
@@ -26012,6 +27202,14 @@
           ]
         }
       ],
+      "typeExports": [
+        {
+          "upstream": "WatermarkRef",
+          "local": [
+            "WatermarkRef"
+          ]
+        }
+      ],
       "dependencies": [
         "config-provider",
         "modal",
@@ -26111,6 +27309,14 @@
           "upstream": "Affix",
           "local": [
             "Affix"
+          ]
+        }
+      ],
+      "typeExports": [
+        {
+          "upstream": "AffixRef",
+          "local": [
+            "AffixRef"
           ]
         }
       ],
@@ -27090,6 +28296,39 @@
           "note": "prefixCls, iconPrefixCls и theme применяются при отложенном рендере. Holder snippet захватывается в момент вызова, а его локальный провайдер управляет настройками собственных детей. Проверены общий префикс кнопок, пространство имён иконки, RTL, частичные локали с удалением провайдера и изоляция обычного App. На сервере глобальная конфигурация не меняется."
         },
         {
+          "id": "use-config",
+          "title": "ConfigProvider.useConfig for inherited size and disabled settings",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/config-provider/config-provider.component.ts",
+            "src/lib/config-provider/config-context.ts",
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "src/lib/form/Form.svelte",
+            "src/lib/modal/ModalFooterScope.svelte",
+            "tests/browser/fixtures/ant-design-config-use-config-reference.json",
+            "tests/browser/config-provider/config-use-config.spec.ts",
+            "tests/package/config-provider/config-use-config.ssr.test.ts",
+            "docs/reference/config-provider.md"
+          ],
+          "note": "Ant Design 6.6.8 reports false and an undefined size outside providers. Three states across seven scopes distinguish explicit medium, inherited small, explicit false, and Form overrides. The hook keeps the configured disabled value during submission, including nested providers in Form help. Svelte retains native submission blocking for controls. Modal body and footer report their respective disabled settings with the inherited size. The Svelte getters follow scope updates on the same mounted consumer."
+        },
+        {
+          "id": "image-component-config",
+          "title": "ConfigProvider image defaults for thumbnails and viewers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "src/lib/config-provider/config-context.ts",
+            "src/lib/image/image-semantic.engine.ts",
+            "tests/browser/image/image-semantics.spec.ts",
+            "tests/browser/fixtures/ant-design-image-semantics-reference.json",
+            "docs/reference/components/image.md"
+          ],
+          "note": "Image settings inherit as a record. A supplied child record replaces it. The Image semantics-and-provider feature covers class and style defaults, fallback, mask field inheritance, close icon, and the preserved Svelte preview contracts."
+        },
+        {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
           "state": "unreviewed",
@@ -27149,6 +28388,27 @@
             "docs/reference/theme-context.md"
           ],
           "note": "token/algorithm/components merge, inherit=false с сохранением hashed/cssVar/zeroRuntime, runtime [] fallback, component algorithm true/false/custom chains, source Theme cache, текущие записи/поля ComponentTokenMap без deprecated API и React, raw/CSS-variable tokens и исходные hashes. Глобальные CSS variables при SSR и реактивных обновлениях, custom CSS prefix bridge, local generated key, явный inline style priority и theme boundaries/portals ColorPicker/Tour. Полные outputs/order/meta сверяются с официальным UMD в 23 сценариях. Компонентные overrides рассчитываются в GlobalToken; полное визуальное применение всех ComponentToken остаётся частичным. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) ThemeCache затирает цепочку [A, B] при записи [A] и выбрасывает TypeError при вытеснении. Svelte сохраняет обе записи, индексирует вытеснение по снимкам непустых цепочек и сохраняет исходный массив алгоритмов внутри темы."
+        },
+        {
+          "id": "zero-runtime-styles",
+          "title": "Component stylesheet registration under theme.zeroRuntime",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/theme/theme-config.engine.ts",
+            "src/lib/theme/theme-context.svelte.ts",
+            "src/lib/theme/ThemeScopeStyle.svelte",
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "src/lib/button/Button.svelte",
+            "src/lib/grid/Col.svelte",
+            "src/lib/modal/modal-layout.engine.ts",
+            "src/lib/vendor/dropdown-motion.css",
+            "tests/reference/ant-design-theme-zero-runtime-observation.json",
+            "tests/browser/theme/theme-zero-runtime.spec.ts",
+            "tests/package/theme/theme-zero-runtime.ssr.test.ts",
+            "docs/reference/theme-context.md"
+          ],
+          "note": "The mode is captured per mounted component, including for later prefix changes and Tooltip's lazy popup. Zero-runtime mode skips generated component and motion CSS while keeping classes, namespace markers, token variables, and nonce. Canonical Dropdown motion and responsive Grid and Modal use packaged styles. A nested provider can reenable generated CSS, including Grid media rules that its parent skipped. The React capture records tokens, prefix renames, nested settings, and responsive widths with and without the prebuilt stylesheet. Svelte removes generated sheets with their owners or when a prefix is released."
         },
         {
           "id": "compact-spacing",
@@ -27586,9 +28846,11 @@
             "tests/browser/fixtures/ant-design-dialog-container-reference.json",
             "tests/browser/dialog/dialog-container.spec.ts",
             "tests/browser/dialog/dialog-container-interaction.spec.ts",
-            "tests/package/dialog/dialog-container.ssr.test.ts"
+            "tests/package/dialog/dialog-container.ssr.test.ts",
+            "tests/browser/image/image-container.spec.ts",
+            "tests/package/image/image-container.ssr.test.ts"
           ],
-          "note": "Добавлен исходный getPopupContainer с необязательным trigger и результатом HTMLElement | ShadowRoot. Отсутствующий/undefined prop наследует родителя через исходный truthy merge; theme.inherit=false не сбрасывает container context. Подключены Tabs и ColorPicker с разными source priorities и own-undefined правилами, общие Tooltip/Popover/Popconfirm, Dropdown, Slider и Tooltip Typography; Tour и Mentions намеренно не читают глобальный getter, как Ant Design. 30 UMD-эталонов задают nesting, local/More overrides, trigger payload, shadow containers и сохранение содержимого при замене функции с тем же контейнером. Native SSR shell и modal fallback сохраняются, browser getter не выполняется на сервере; ShadowRoot styles принадлежат потребителю. 52 дополнительных UMD-эталона подтверждают overlay priorities и visible handle payload Slider, включая особый global-before-legacy порядок; default native inline DOM и retained SSR shells сохранены. Ещё 32 UMD-эталона Select/AutoComplete подтверждают local → global fallback, native root payload, closed timing, search/selection/focus и замену функции с тем же контейнером; custom textarea и multiple сохраняют FormData, theme updates и cleanup. 40 новых UMD-эталонов покрывают TreeSelect и Cascader: исходный local → global fallback, div.ant-select либо custom children trigger, gap=4px, nested/undefined/theme reset, ShadowRoot и сохранение editor/state при замене callback. CascaderPanel игнорирует container context; native refs/lazy/keyboard/theme lifecycle сохраняются. Ещё 54 UMD-эталона покрывают четыре Date/Time single/range exports: source root trigger/defaultOpen arity, local → global fallback, ShadowRoot, gap/min-width/RTL placement и сохранение state/focus. Native conditional panel lifetime сохранён. Ещё 32 UMD-эталона Menu подтверждают own-undefined отключение global getter, native title trigger, force render/inline copies, ShadowRoot, remount при смене target и сохранение state/focus при замене функции. Ещё 36 UMD-эталонов Modal/Drawer подтверждают local getContainer → global fallback, вызов без аргументов у Modal и body trigger у Drawer, false/selectors/DOM/ShadowRoot, timing, retention и remount. Native modal/SSR contracts сохранены; source inline-геометрия Drawer, остальной Menu popup API и прочие исходные consumers ещё требуют переноса; полный provider API не заявлен."
+          "note": "Добавлен исходный getPopupContainer с необязательным trigger и результатом HTMLElement | ShadowRoot. Отсутствующий/undefined prop наследует родителя через исходный truthy merge; theme.inherit=false не сбрасывает container context. Подключены Tabs и ColorPicker с разными source priorities и own-undefined правилами, общие Tooltip/Popover/Popconfirm, Dropdown, Slider и Tooltip Typography; Tour и Mentions намеренно не читают глобальный getter, как Ant Design. 30 UMD-эталонов задают nesting, local/More overrides, trigger payload, shadow containers и сохранение содержимого при замене функции с тем же контейнером. Native SSR shell и modal fallback сохраняются, browser getter не выполняется на сервере; ShadowRoot styles принадлежат потребителю. 52 дополнительных UMD-эталона подтверждают overlay priorities и visible handle payload Slider, включая особый global-before-legacy порядок; default native inline DOM и retained SSR shells сохранены. Ещё 32 UMD-эталона Select/AutoComplete подтверждают local → global fallback, native root payload, closed timing, search/selection/focus и замену функции с тем же контейнером; custom textarea и multiple сохраняют FormData, theme updates и cleanup. 40 новых UMD-эталонов покрывают TreeSelect и Cascader: исходный local → global fallback, div.ant-select либо custom children trigger, gap=4px, nested/undefined/theme reset, ShadowRoot и сохранение editor/state при замене callback. CascaderPanel игнорирует container context; native refs/lazy/keyboard/theme lifecycle сохраняются. Ещё 54 UMD-эталона покрывают четыре Date/Time single/range exports: source root trigger/defaultOpen arity, local → global fallback, ShadowRoot, gap/min-width/RTL placement и сохранение state/focus. Native conditional panel lifetime сохранён. Ещё 32 UMD-эталона Menu подтверждают own-undefined отключение global getter, native title trigger, force render/inline copies, ShadowRoot, remount при смене target и сохранение state/focus при замене функции. Ещё 36 UMD-эталонов Modal/Drawer подтверждают local getContainer → global fallback, вызов без аргументов у Modal и body trigger у Drawer, false/selectors/DOM/ShadowRoot, timing, retention и remount. Native modal/SSR contracts сохранены; source inline-геометрия Drawer, остальной Menu popup API и прочие исходные consumers ещё требуют переноса; полный provider API не заявлен. Image and ImagePreviewGroup use the provider fallback with zero arguments. The local preview container takes priority, and group preview=false clears the inherited container."
         },
         {
           "id": "badge-config",
@@ -28519,11 +29781,31 @@
       "id": "util",
       "name": "Util",
       "category": "other",
-      "scope": "candidate",
-      "scopeReason": "Служебные React API; требуется решение об эквивалентах Svelte.",
+      "scope": "target",
+      "scopeReason": "The pinned antd entry point exports GetProp, GetProps, and GetRef. The port adapts those helpers to Svelte 5 component props, context, and references.",
       "upstreamPath": "components/_util",
-      "reviewedRevision": null,
+      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [],
+      "typeExports": [
+        {
+          "upstream": "GetProp",
+          "local": [
+            "GetProp"
+          ]
+        },
+        {
+          "upstream": "GetProps",
+          "local": [
+            "GetProps"
+          ]
+        },
+        {
+          "upstream": "GetRef",
+          "local": [
+            "GetRef"
+          ]
+        }
+      ],
       "dependencies": [],
       "upstreamPackages": [],
       "priority": "unassigned",
@@ -28532,11 +29814,17 @@
       "features": [
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Public component, context, and reference type helpers",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Объём v1 требует согласования; публичный аналог отсутствует."
+          "evidence": [
+            "src/lib/component.types.ts",
+            "src/lib/index.ts",
+            "docs/reference/components/README.md#derive-component-types",
+            "tests/package/public-component-types.types.ts",
+            "tests/package/PublicComponentTypes.svelte"
+          ],
+          "note": "The published 6.6.8 declarations verify props and context extraction, non-nullable property selection, callable return types, and ref unions. Svelte 5 uses ComponentProps and createContext accessors. GetRef follows bind:ref, public bind:this exports, and bind:nativeElement in order. Built-package checks cover generic Select and Slider props plus template bindings for Input, Tooltip, and Button."
         }
       ]
     }

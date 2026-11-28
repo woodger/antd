@@ -60,6 +60,17 @@ to the React renderer. [18 raw cases](../../../tests/browser/fixtures/ant-design
 [Two transport scenarios](../../../tests/browser/fixtures/ant-design-upload-ref-transport-reference.json) · [Browser tests](../../../tests/browser/upload/upload-ref.spec.ts) ·
 [SSR tests](../../../tests/package/upload/upload-ref.ssr.test.ts) · [Controller tests](../../../src/lib/upload/upload-controller.engine.test.ts)
 
+`UploadDragger` keeps the response type `T` on the `onSuccess`
+and `onError` ref methods. The package test checks the emitted
+declarations with `skipLibCheck: false`.
+[Ref declaration test](../../../tests/package/upload/upload-ref-declarations.test.ts)
+
+Inside a named FormItem, Form can scroll to the Upload or UploadDragger wrapper
+and read its live UploadRef. The enabled file input gets the FormItem label
+association when a trigger is present. Use the Upload name for the multipart
+field. Editors rendered in trigger and list snippets use their own field
+association. [Form methods](../forms.md#focus-and-scrolling)
+
 If the first `onChange` synchronously unmounts the component,
 the rest of the batch stops before additional callbacks, status
 changes, and requests. In Ant Design 6.6.8, `onBatchStart`
@@ -110,7 +121,8 @@ remain with the consumer.
 `onRemove` can return `false` or `Promise<false>` to block removal.
 Once accepted, the request is canceled and `onChange` receives
 `status='removed'`. Preview and download use `onPreview` and
-`onDownload`. Without callbacks, links open `url`. Disabled
+`onDownload`. The built-in links and download action open HTTP(S)
+or relative `url` values. Callbacks receive the original file. Disabled
 hides remove by default and blocks it even with
 `showRemoveIcon=true`. Preview and download stay available as
 upstream. `showUploadList` takes `false` or an object with
@@ -121,9 +133,12 @@ booleans or predicates. `extra` is a `Snippet<[UploadFile]>`.
 thumbnails. By default they follow the upstream 200px canvas
 preview, including GIF and SVG. Progress appears after 300ms.
 
-A nonempty `thumbUrl` takes precedence over `url`. Empty
-`thumbUrl` retains the image and preview from `url` without
-calling `previewFile`. Generation runs only with
+A nonempty `thumbUrl` takes precedence over `url` for thumbnails.
+Thumbnails accept web URLs, image data URLs, and blob URLs.
+Built-in preview links open web URLs. A local thumbnail can use
+the `onPreview` callback through a button. Empty `thumbUrl` retains
+the image and preview from `url` without calling `previewFile`.
+Generation runs only with
 `thumbUrl === undefined` and `originFileObj`. Changing state
 read within `previewFile` alone leaves generation untouched.
 Replacing the file or handler still recalculates the preview,
@@ -311,12 +326,14 @@ the item, input, progress root, and external editor.
 [Browser tests](../../../tests/browser/upload/upload-progress.spec.ts) · [SSR tests](../../../tests/package/upload/upload-progress.ssr.test.ts)
 
 `UploadFile.linkProps` supplies filename link attributes as an
-object or JSON with native Svelte keys such as `class`,
-`onclick`, and CSS string `style`. Defaults are
+object or JSON. The allowed attributes include display properties
+such as `class`, `title`, and CSS string `style`, link hints such
+as `download`, and scalar `aria-*` and `data-*` values. Native
+event handlers accept functions from object input. Defaults are
 `target="_blank"`, `rel="noopener noreferrer"`, and
-`title=file.name`. `linkProps` can override them. `href` always
-comes from `file.url`. Attributes apply only to the linked name,
-excluding the thumbnail, preview action, and names without a URL.
+`title=file.name`. Links that open another browsing context
+enforce opener isolation. The filename `href` comes from the
+validated `file.url`. The attributes apply to the linked name.
 
 `linkProps.onclick` runs before `onPreview`.
 `preventDefault()` cancels preview. Returning `false` and

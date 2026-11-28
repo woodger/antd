@@ -1,13 +1,20 @@
 # Forms and validation
 
-`createForm()` stores form values and errors. `Form` manages submission.
+`Form` manages submission and owns a form model by default. Use `Form.useForm()`
+or `createForm()` to supply an explicit model.
 `FormItem` associates a field with its label and messages, and `FormList`
 handles arrays of fields.
 
 ## Contents
 
 - [Values and fields](#values-and-fields)
+- [Control adapters](#control-adapters)
+- [Conditional rendering](#conditional-rendering)
+- [Watching values](#watching-values)
 - [Validation](#validation)
+- [Change events and FormProvider](#change-events-and-formprovider)
+- [External field state](#external-field-state)
+- [Form wrappers and refs](#form-wrappers-and-refs)
 - [Submission](#submission)
 - [Reset](#reset)
 - [Field arrays with FormList](#formlist)
@@ -17,6 +24,32 @@ handles arrays of fields.
 - [Layout and accessibility](#layout-and-accessibility)
 
 ## Values and fields
+
+### Creating an explicit model
+
+`Form.useForm<Values>()` returns a one-item tuple containing a new form model.
+Destructure it in the component's script and pass the model to `Form`.
+`Form.initialValues` seeds the model before the first field renders.
+
+```svelte
+<script lang="ts">
+  import { Form, Input } from '@woodger/antd';
+
+  const [form] = Form.useForm<{ title: string }>();
+</script>
+
+<Form {form} initialValues={{ title: 'Draft' }}>
+  <Form.Item name="title" label="Title">
+    {#snippet control(editor)}
+      <Input {...editor.props} onChange={event => editor.emit('onChange', event)} />
+    {/snippet}
+  </Form.Item>
+</Form>
+```
+
+`Form.useForm(existingForm)` returns the supplied instance in the tuple.
+Use `createForm({ initialValues, rules })` to configure defaults and validation
+rules directly on the model.
 
 ### Values and paths
 
@@ -52,7 +85,7 @@ segments with `_`. Supply a custom name when needed.
 `createForm` rules. `createForm.rules` accepts top-level fields only. Use
 `FormItem.rules` or nested rules for a nested path. Model rules apply even
 without a FormItem in the DOM. Unmounting the field removes local rules and
-keeps the value. When `name` changes, errors and `touched` from model rules
+keeps the value by default. When `name` changes, errors and `touched` from model rules
 stay associated with the old name. In FormList, local field state follows the
 row's `key`. [Nested rules](#nested-rules)
 
@@ -65,25 +98,89 @@ new instance through a model method to update one.
 
 ### Initial values
 
-`FormItem.initialValue` fills in a missing value before rendering the field,
-including SSR. The model's `initialValues` takes precedence, including
+`Form` creates an isolated model when `form` is omitted. Descendants can get
+the active model with `useFormInstance()`. Provide `Form.initialValues` to seed
+the store before the first field renders, including during SSR.
+
+```svelte
+<script lang="ts">
+  import { Form, FormItem, Input } from '@woodger/antd';
+</script>
+
+<Form initialValues={{ title: 'Draft' }}>
+  <FormItem name="title" label="Title">
+    {#snippet control(editor)}
+      <Input {...editor.props} onChange={(event) => editor.emit('onChange', event)} />
+    {/snippet}
+  </FormItem>
+</Form>
+```
+
+With an explicit library model, existing store entries take priority on
+attachment, including explicitly written `undefined`. `Form.initialValues`
+fills gaps within plain objects. Arrays are treated as whole values.
+Changing the prop preserves the current store and updates the defaults for
+reset, dirty validation, and non-preserved field removal. At reset,
+`Form.initialValues` takes priority over defaults from `createForm`.
+Omitting the prop restores those model
+defaults as the source for future resets. Switching the `form` prop connects
+the fields to the selected model, and removing it returns the form to its own
+model. An external structural model manages its own defaults.
+
+`FormItem.initialValue` fills in a missing value before rendering the field.
+The effective form defaults take precedence, including
 `null`, `false`, `0`, and `''`. An `undefined` value falls back to the field's
 `initialValue`. A field that appears later leaves an existing value intact.
 Initial values leave `touched` unset and count in validation with `dirty`.
-Connect `value` and `onValueChange` to the model explicitly.
+Connect the editor through the `control` snippet or use explicit model bindings.
 
 Changing `initialValue` leaves the current value in place. Reset uses the
-field's current `initialValue` if the exact path has no value in the original
-model `initialValues`. Objects and arrays are copied. `Date`, Day.js, and other
+field's current `initialValue` if the exact path has no effective default.
+Objects and arrays are copied. `Date`, Day.js, and other
 class instances are preserved. When several fields specify `initialValue`
 for one path, the first mounted field fills it. Reset leaves conflicting
 field defaults unresolved. With overlapping parent and descendant paths,
 mount order also affects the initial values.
 
-Initialize a `FormList` array through the list's `initialValue` or the model's
-`initialValues`. A list field's `initialValue` applies when it is created.
+Initialize a `FormList` array through `Form.initialValues`, model defaults, or
+the list's own `initialValue`. A list field's `initialValue` applies when it is created.
 Resetting just that field does not restore the list field default. Resetting
 the entire list remounts rows and reapplies their initial values.
+[React observations](../../tests/browser/fixtures/ant-design-form-initial-values-observation.json)
+
+### Field retention and form disposal
+
+`Form.preserve` defaults to `true`. A `FormItem` can override it. With
+`preserve={false}`, removing a field restores that path from the effective
+form defaults. If there is no default for the path, a top-level field
+becomes `undefined` and a nested field is removed from its container. A field's
+own `initialValue` fills the path again when the field mounts. Changing
+`name` releases the previous path while keeping the editor. Another mounted
+field at the exact same path keeps the current value.
+
+Direct fields inside a list row keep the value owned by the list operations.
+For a nested field in a row that remains in the list, `preserve={false}` removes
+the field value at the row's current index. Removing a row through `FormList`
+also removes its values. A top-level `FormList` inherits `Form.preserve` and
+restores its model default when it unmounts with retention disabled.
+
+Discarding a field may revalidate fields that depend on it in the mounted form.
+It does not send `onValuesChange`. In Svelte the discard follows the flush that
+removes the field, so other registrations and list moves in that update are
+already visible.
+
+`clearOnDestroy` defaults to `false`. With it enabled, a `Form` clears all
+values, including unregistered ones, when it is the last owner to detach from
+its `createForm` model. Detaching can also happen when the `form` prop switches
+to another model. Reattaching a cleared model restores its initial values and
+applies any writes made while it was detached. Pending validation and
+submission state from the cleared attachment cannot affect the next one.
+
+The pinned React build uses the initial `clearOnDestroy` value at unmount,
+can empty a model still used by another form, and can clear a neighboring
+row when it releases a field after a move. Svelte uses the current option,
+tracks mounted model owners and resolves removed fields using their row keys.
+[React observations](../../tests/browser/fixtures/ant-design-form-lifecycle-observation.json)
 
 ### Nameless fields
 
@@ -104,6 +201,161 @@ state. It defaults to `false`. A hidden field still participates in validation,
 submission, and FormData, so a required error can block submission. Hidden
 field elements stay out of Tab navigation and the accessibility tree. Reset
 remounts their contents just as it does for visible fields.
+
+## Control adapters
+
+The `control` snippet connects a named FormItem to an editor inside a Form
+using its own or an explicit `createForm` model. Spread `editor.props` on the
+editor and forward the original callback arguments to `editor.emit`. The
+snippet takes precedence when both `control` and `children` are supplied.
+
+```svelte
+<FormItem
+  name="code"
+  label="Code"
+  validateTrigger="onBlur"
+  normalize={(value: string) => value.trim()}
+>
+  {#snippet control(editor)}
+    <Input
+      {...editor.props}
+      onChange={(event) => editor.emit('onChange', event)}
+      onBlur={(event) => editor.emit('onBlur', event)}
+    />
+  {/snippet}
+</FormItem>
+```
+
+- `valuePropName` defaults to `'value'`. Set it to `'checked'` for a Checkbox.
+  `getValueProps` can supply a different set of editor props from the stored
+  value. Mapping runs during SSR and follows model changes on the client.
+- `trigger` defaults to `'onChange'` and selects the event that writes to the
+  store. `getValueFromEvent` receives all the forwarded arguments. The default
+  extractor reads the configured property on the first argument's target
+  when present and otherwise takes the first argument itself.
+- `normalize` receives the extracted value, previous field value, and full
+  previous store, including unregistered values. It runs synchronously before
+  the write. Explicit `changeFieldValue` calls can also normalize an already
+  extracted value. Initial values and programmatic setters use the values
+  they were given.
+- `validateTrigger` selects validation events independently of the write
+  event. Forward each configured event through `emit`, including blur.
+  Call your own handler after `emit` when it needs the committed value.
+
+Editors sharing a path use the adapter of the editor that emitted the event.
+Validation requested by that editor checks the registered rules at the
+shared path. [React observations](../../tests/browser/fixtures/ant-design-form-control-adapters-observation.json)
+
+## Conditional rendering
+
+A `Form` can receive a named `render` snippet. It supplies the live
+`FormRenderContext` with `values` from the full store, including unregistered
+values, and the active `form` model. The snippet takes precedence when both
+`render` and ordinary children are supplied.
+
+```svelte
+<Form initialValues={{ word: 'Draft' }}>
+  {#snippet render({ values, form })}
+    <output>{values.word}</output>
+    <button type="button" onclick={() => form.resetFields()}>Reset</button>
+  {/snippet}
+</Form>
+```
+
+The snippet can read defaults during SSR. Its values update after control
+edits, programmatic writes, reset, and model replacement. Use
+`FormComponentProps` when declaring props for an empty or render-only form.
+
+A nameless FormItem can render a section from a selected snapshot of the
+form. The `render` snippet receives `values` for that display and `form` for
+actions on the live model.
+
+```svelte
+<FormItem noStyle shouldUpdate={(previous, current) => previous.delivery !== current.delivery}>
+  {#snippet render({ values })}
+    {#if values.delivery === 'courier'}
+      <FormItem name="address" label="Delivery address">
+        {#snippet control(editor)}
+          <Input {...editor.props} onChange={(event) => editor.emit('onChange', event)} />
+        {/snippet}
+      </FormItem>
+    {/if}
+  {/snippet}
+</FormItem>
+```
+
+`shouldUpdate={true}` accepts all store notifications. A function receives
+the previous and current store values in write order. Its third argument
+has `source: 'internal'` for a control write and `source: 'external'` for
+`setFieldsValue`. A batch of `setFields` records shares one previous snapshot
+and supplies each intermediate store. The rendered section uses the final
+snapshot when any record in the batch is accepted. Metadata-only records
+and validation completion can notify a predicate with the same store.
+
+Use `dependencies` instead of a predicate to refresh a section when the form
+notifies those paths of a control edit. The first changed external store can
+also refresh a nameless section when its touched metadata first changes.
+Named fields keep their usual value bindings. Accepted updates refresh the
+mapped properties of a named field's `control` editor.
+
+The initial snapshot includes all current values during SSR and hydration.
+Ordinary updates preserve the rendered nodes. Full reset recreates the
+section and restores the initial snapshot. Resetting another field keeps the
+section mounted. [React observations](../../tests/browser/fixtures/ant-design-form-item-update-observation.json)
+
+## Watching values
+
+`useFormWatch` observes a field path or a selector. Call it during component
+initialization and read its `value` getter in markup, `$derived`, or `$effect`.
+With no explicit model, it uses the nearest `Form`. `useFormInstance()` gives
+access to that model through its `current` getter, including after the form
+receives another model.
+
+```svelte
+<script lang="ts">
+  import { useFormInstance, useFormWatch } from '@woodger/antd';
+
+  type Fields = { profile: { name: string }; draft?: string };
+
+  const owner = useFormInstance<Fields>();
+  const name = useFormWatch<Fields, readonly ['profile', 'name']>(['profile', 'name']);
+  const draft = useFormWatch(
+    (values) => values.draft ?? '',
+    { get form() { return owner.current; }, preserve: true }
+  );
+</script>
+
+<p>{name.value ?? ''}</p>
+<p>{draft.value}</p>
+<button type="button" onclick={() => owner.current?.resetFields()}>Reset the form</button>
+```
+
+The observed values come from `getFieldsValue()` by default. This includes
+registered fields and their projected paths. Set `preserve: true` to select
+from the full model, including values without a mounted field. Omitting the
+path, or passing `[]`, observes the whole chosen projection. The option is
+independent of field retention through `Form.preserve`.
+
+Pass a model directly or through the `form` option. Reactive getters for
+`form`, `preserve`, and a first argument of the form `{ get path() { … } }`
+allow those selections to change in place. A path can be a literal key or an
+array of typed segments. Selectors should be pure and accept a partial model.
+
+Watches follow edits, programmatic writes, reset, field registration, list
+reordering, and model disposal. Equal object and array results keep the
+previous selection. Opaque objects such as class instances retain their
+identity. Outside a form, `useFormInstance().current` is `undefined`.
+
+During SSR and the first hydration pass, a path reads `undefined` and a
+selector reads an empty object. The watch publishes the current selection
+after mount.
+
+In the pinned React build, changing models can leave a watch connected to
+the old model, and changing the watch's `preserve` option can leave a stale
+selection until another write. JSON comparison also conflates some distinct
+selections, including opaque instances and `undefined` versus `null` in
+arrays. Svelte follows the current options and compares values structurally,
+with identity for class instances. [React observations](../../tests/browser/fixtures/ant-design-form-watch-observation.json)
 
 ## Validation
 
@@ -190,9 +442,210 @@ including while awaiting an asynchronous validator.
 FormItem puts errors before warnings, with errors taking priority. A warning
 contributes to the accessible description and leaves aria-invalid unset. Stale
 validation results stay discarded after an edit, reset, or field removal.
-Blur marks a field touched. Changing any field revalidates touched fields,
-including validators that depend on other values. The dependencies prop is
-outside the current API.
+Controls using `setFieldValue` with neither configured validation events nor
+dependencies retain the original behavior. Blur marks a field touched, and
+writes revalidate touched fields.
+
+### Validation triggers and dependencies
+
+`Form.validateTrigger` configures the default validation events for its fields.
+`FormItem.validateTrigger` replaces that setting for one field. The default
+event for controls wired with `changeFieldValue` is `onChange`. Pass an event
+name or a list of names. `false` and `[]` disable control-triggered validation.
+Each rule can restrict its own events with `validateTrigger`. Validation from
+`validateFields`, submission, or a dependency checks all the field's rules.
+
+Form-aware controls such as Input report blur to the enclosing FormItem. With
+`validateTrigger="onBlur"`, changing the value still updates the store and
+sends change notifications. Blur starts validation without marking an
+untouched field touched. A custom control can pass an event name as the third
+argument to `changeFieldValue`, or call `validateFieldOn(name, event)` for an
+event that does not change the value.
+
+```svelte
+<Form {form} validateTrigger="onBlur">
+  <FormItem name="password" label="Password">
+    <InputPassword
+      value={form.values.password}
+      onValueChange={(value) => form.changeFieldValue('password', value)}
+    />
+  </FormItem>
+  <FormItem
+    name="confirmation"
+    label="Confirm password"
+    dependencies={['password']}
+    rules={[{
+      validator: (value, values) => {
+        if (value !== values.password) return 'Passwords do not match.';
+      }
+    }]}
+  >
+    <InputPassword
+      value={form.values.confirmation}
+      onValueChange={(value) => form.changeFieldValue('confirmation', value)}
+    />
+  </FormItem>
+</Form>
+```
+
+Dependencies are full paths from the form root, including numeric indices
+inside a list. A change along a dependency path revalidates the dependent
+field after it has been edited, validated, or initialized with a defined value.
+Chains stop at pristine fields. A `FormList` operation changes the list path,
+and editing one row changes that row's field path. Programmatic setters do
+not trigger dependency validation.
+
+Dependent fields enter validation before `onValuesChange`. Their rules run
+after the UI has applied changes from the edit, without waiting for the event
+debounce. Svelte snippets can read reactive model values directly when they
+only need to update the UI.
+
+The pinned React build can apply an error from a blur check after the
+user's blur handler has replaced the value. In a dependency cycle, it
+also invokes the edited field's already superseded validator a second time.
+Svelte cancels both obsolete checks. [React observations](../../tests/browser/fixtures/ant-design-form-validation-trigger-observation.json)
+
+## Change events and FormProvider
+
+Connect a control's value event to `form.changeFieldValue(name, value)` to
+publish user edits. It marks the field touched and applies the configured
+validation triggers and debounce.
+
+```svelte
+<FormProvider onFormFinish={(name, { values, forms }) => {
+  if (name === 'editor') forms.summary?.setFieldValue('title', values.title);
+}}>
+  <Form
+    form={editor}
+    name="editor"
+    onValuesChange={(changed, all) => updateDraft(changed, all)}
+    onFieldsChange={(changed, all) => updateFieldStatus(changed, all)}
+  >
+    <FormItem name="title">
+      <Input
+        value={editor.values.title}
+        onValueChange={(title) => editor.changeFieldValue('title', title)}
+      />
+    </FormItem>
+    <Button htmlType="submit">Save</Button>
+  </Form>
+
+  <Form form={summary} name="summary">
+    <FormItem name="title">
+      <Input value={summary.values.title} readonly />
+    </FormItem>
+  </Form>
+</FormProvider>
+```
+
+`onValuesChange` receives the changed path and the values of the form's
+registered fields, with the edited path included in both. Nested paths retain
+their object or array structure. `onFieldsChange` receives the changed field
+snapshots and the form's field snapshots. Each includes the path, value, touched
+and validation flags, errors, and warnings. The changed entries are also
+entries of the second array.
+
+For the edit itself, `onValuesChange` precedes `onFieldsChange`. Dependent
+validation can start before both. Validation start and completion publish
+field metadata as well. Explicit `validateFields` also
+publishes field events, including a `validateOnly` check that leaves metadata
+unchanged. Superseded results stay out of the callbacks. `FormList` operations
+publish their array path, and automatic list validation waits for keyed rows to
+settle. Initialization, reset, `setFields`, `setFieldValue`, and `setFieldsValue`
+are silent.
+
+`FormProvider` adds no element to the DOM. Its `onFormChange` and
+`onFormFinish` receive the form name and the named models mounted inside that
+provider. Empty and omitted names still send events. Registration names change
+with the `Form` name or its model, and models leave the registry when the form
+unmounts. A name shared by several mounted forms points to the most recent
+registration. When that registration leaves, the previous live form is restored.
+
+Both provider events include `refs` for the same names as `forms`.
+For example, `info.refs?.checkout?.submit()` submits the mounted checkout form.
+The handle follows the form through model and host changes.
+
+Events reach the nearest provider first, then enclosing providers, then the
+form's own callback. Successful submission uses the same values snapshot for
+these callbacks, including any unregistered values kept by the Svelte model.
+Calling `form.submit(onFinish)` on a mounted model also notifies providers and
+uses the supplied callback. Validation errors and obsolete results leave
+`onFormFinish` uncalled.
+
+The source comparison covers nested scopes, empty names, asynchronous
+validation, and registration changes. Ant Design 6.6.8 can report an older
+validator's rejection for a newer field value, and it drops a live registry
+entry when an independently mounted form with the same name unmounts. The
+Svelte model discards the stale result and releases only the departing
+registration. [React observations](../../tests/browser/fixtures/ant-design-form-events-observation.json)
+
+## External field state
+
+Pass `fields` when an external store owns the form's values or field metadata.
+Each record is a `FormFieldData` patch. Form applies the patches in order
+after the client registers its fields. SSR and initial hydration use the
+model's defaults. An empty array or an omitted prop supplies zero patches.
+
+```svelte
+<script lang="ts">
+  import { createForm, Form, FormItem, Input, type FormFieldData } from '@woodger/antd';
+
+  const form = createForm({ initialValues: { username: 'Anna' } });
+  let fields = $state<readonly FormFieldData[]>([{ name: 'username', value: 'Anna' }]);
+</script>
+
+<Form {form} {fields} onFieldsChange={(_, allFields) => { fields = allFields; }}>
+  <FormItem name="username" label="Username" rules={[{ required: true }]}>
+    <Input
+      value={form.getFieldValue('username')}
+      onValueChange={(value) => form.changeFieldValue('username', value)}
+    />
+  </FormItem>
+</Form>
+```
+
+External patches are silent and use the same omitted-property and unregistered
+path semantics as [setFields](#updating-fields-in-a-batch). Reusing unchanged
+records in a new array leaves local edits in place. Replacing a record or
+editing a reactive record reapplies the batch. When the `form` model changes,
+the current batch is applied to that model.
+
+Passing `allFields` back directly preserves the validator that produced the
+snapshot. To take control of `validating`, supply a new record with that flag.
+The pinned React build can publish an error for the earlier value after a
+replacement, and feeding that snapshot back replaces the external error. Form
+keeps the newer external message when the obsolete validation settles.
+[React observations](../../tests/browser/fixtures/ant-design-form-controlled-fields-observation.json)
+
+## Form wrappers and refs
+
+`component` defaults to the native `form` tag and accepts another HTML tag or
+a Svelte component. The host receives the root classes, styles, attributes,
+and submit and reset handlers. The `name` prop also supplies the host ID
+when no `id` prop is present. Fields keep their own generated IDs and label
+associations.
+
+A custom wrapper can spread `FormRootProps` onto its host. Bind the optional
+`nativeElement` prop to forward that host through the form ref.
+
+```svelte
+<script lang="ts">
+  import type { FormRootProps } from '@woodger/antd';
+
+  let { children, nativeElement = $bindable(), ...attributes }: FormRootProps = $props();
+</script>
+
+<section {...attributes} bind:this={nativeElement}>
+  {@render children()}
+</section>
+```
+
+`bind:ref` exposes a `FormRef` with the model's methods and its current
+`nativeElement`. The handle stays mounted when the form changes its host or
+model. A `Form` with `component={false}` renders only the content and supplies
+the form context and ref. Its `nativeElement` is undefined, as it is for a custom
+component that omits native ref forwarding. Unmounting clears the ref binding.
+[React observations](../../tests/browser/fixtures/ant-design-form-host-observation.json)
 
 ## Submission
 
@@ -212,13 +665,32 @@ const result = await form.submit(({ profile }) => {
 });
 ```
 
+`ref.submit()` and the zero-argument `submit()` on a model from
+`createForm()` run the attached Form's callbacks, including when it has no
+wrapper. Both calls return void. The overload with an explicit callback
+continues to return a submission result. A detached model can run validation
+with `submit()`.
+
+The model and ref methods can also be used directly as click handlers.
+
+After mount, `useFormInstance().ref` and the `ref` in Form and FormItem
+render snippets expose the same handle as `bind:ref`. Call `ref?.submit()`
+to run the owner's callbacks, including when the form uses an external
+model that requires an explicit submission callback. Read the supplied model
+from `current` or the snippet's `form`. Before mount and outside a Form, the
+contextual handle is undefined.
+
 Submitting with `<Button htmlType="submit">` inside Form calls onFinish after
 successful validation. Field errors go to onFinishFailed. Errors from
 onFinish go to onError and appear in a shared message. Form sets novalidate
-so its own rules control validation. Implement server-side validation in the
-application.
+so its own rules control validation. Native submit is intercepted at the
+owning Form and respects its disabled state. A programmatic submission still
+runs on a disabled Form. Implement server-side validation in the application.
 
 ## Reset
+
+A native reset restores the form model before calling the supplied
+`onreset` handler. That handler receives the original, cancelled DOM event.
 
 `resetFields(names?)` restores initial values at the selected paths.
 Omitting the argument resets the entire model. An empty array changes
@@ -247,7 +719,7 @@ selection. The associated HTML control regains focus after remount if it
 stays on the page and the user has not moved focus. Unassociated elements
 leave focus alone.
 
-Resetting a FormList remounts its rows. The model's initialValues takes
+Resetting a FormList remounts its rows. The effective form defaults take
 precedence over the current initialValue of the root list. When several lists
 set initialValue for the same path, reset leaves conflicting defaults unresolved.
 
@@ -287,7 +759,10 @@ wrapper and passes fields, operations, and list errors to children.
           <button type="button" onclick={() => remove(field.name)}>Delete</button>
         {/each}
         <div class="ant-form-item">
-          <FormErrorList errors={meta.errors} warnings={meta.warnings} />
+          <FormErrorList
+            errors={meta.errorMessages ?? meta.errors}
+            warnings={meta.warningMessages ?? meta.warnings}
+          />
         </div>
         <button type="button" onclick={() => add({ name: '' })}>Add</button>
       {/snippet}
@@ -304,10 +779,10 @@ includes only existing entries with their original indexes.
 
 FormItem and nested FormList names are relative to the nearest list.
 `setFieldValue` and `getFieldValue` take full paths from the form root.
-A nested independent form starts a new path. The array in model initialValues
-takes precedence, including []. A missing array can use list initialValue.
-Reset uses model initialValues or the list's current initialValue. Hiding a
-list preserves its values and removes its local rules.
+A nested independent form starts a new path. An array in the effective form
+defaults takes precedence, including []. A missing array can use list
+initialValue. Reset uses those defaults or the list's current initialValue. Unmounting
+a list removes its local rules and preserves its values by default.
 
 `add(defaultValue, insertIndex)` inserts a row at the supplied index or appends
 when the index is missing or invalid. Remove takes an index or an array of
@@ -315,8 +790,10 @@ indexes. Duplicates and absent indexes leave unrelated rows intact. Move
 moves a row with its key and ignores fractional indexes.
 
 List rules support custom `validator(value, values)`. Errors go to meta.errors,
-and warningOnly warnings go to meta.warnings. Validation that resolves after
-a row is removed or reset leaves the removed field's errors cleared.
+and warningOnly warnings go to meta.warnings. A rule can supply a text or
+[rich message](#rich-validation-messages), including when the validator rejects.
+Validation that resolves after a row is removed or reset leaves the removed
+field's errors cleared.
 
 A list's prefixCls sets the prefix of the nested FormErrorList and leaves
 neighboring FormItem prefixes alone. Empty or undefined inherits the
@@ -324,20 +801,22 @@ ConfigProvider prefix, ant-form by default.
 
 ## FormErrorList
 
-Pass the list's `meta.errors` and `meta.warnings` to FormErrorList, as in the
-preceding example. Add ant-form-item to the wrapper for message styles. With a
-custom prefix, use the matching `<prefix>-item`. FormErrorList presents
-messages without registering a field or changing form values.
+Pass the list's `meta.errorMessages ?? meta.errors` and
+`meta.warningMessages ?? meta.warnings` to FormErrorList. Add ant-form-item
+to the wrapper for message styles. With a custom prefix, use the matching
+`<prefix>-item`. FormErrorList presents messages without registering a field
+or changing form values.
 
-Errors precede warnings. Messages can be strings, numbers, nested arrays, and
-snippets. Any help value other than null or undefined replaces both lists,
+Errors precede warnings. Messages can be strings, numbers, nested arrays,
+snippets, and `{ text, content }` records. Any help value other than null or
+undefined replaces both lists,
 including false, 0, and the empty string. HelpStatus sets the status class.
 FieldId sets id to `${fieldId}_help`. Class adds a container class. The
 container is omitted when there are no messages.
 
 Clearing errors and warnings waits 10 ms so a brief intermediate empty list
-can keep the messages visible. Enter and exit are animated. Motion={false}
-and the system's reduced-motion setting disable animation.
+can keep the messages visible. Enter and exit are animated. Set `theme.token.motion`
+to `false` in ConfigProvider or enable reduced motion to disable animation.
 OnVisibleChanged runs after entry or exit, excluding the initial empty list
 and unmount. Reinsertion during exit cancels the previous callback. Duplicate
 messages get separate keys, and reordering text messages preserves their DOM.
@@ -526,7 +1005,7 @@ Missing templates use the Russian defaults, including with built-in ruRU and enU
 ValidateMessage accepts a string or a zero-argument function that returns a string.
 The template runs only when its rule fails. Printf formatting (%s, %d, %j, %%)
 runs before `${variables}` substitution and receives the field path followed by
-rule parameters. Rule.message interprets only `${...}`. An invalid date uses
+rule parameters. String rule messages interpret only `${...}`. An invalid date uses
 types.date, and a timestamp range uses number. Date.format, date.parse, and
 date.invalid are available in the types and add no checks. The default template
 supplies a custom error without Error.message. String validator results and
@@ -537,6 +1016,47 @@ the next run and leave old errors intact. SSR does not run validation.
 CreateForm without Form uses default messages. An undefined result or a
 throw from a template callback falls back to the regular message and keeps
 the field invalid.
+
+### Rich validation messages
+
+A rule's `message` accepts a string, a Svelte snippet, or a record with a
+snippet in `content` and plain text in `text`.
+
+```svelte
+{#snippet accountMessage()}
+  Choose an <a href="/accounts/help">account name</a>.
+{/snippet}
+
+<FormItem name="account" label="Account" rules={[
+  { required: true, message: { text: 'Choose an account name.', content: accountMessage } }
+]}>
+  <Input
+    value={form.values.account}
+    onValueChange={(value) => form.setFieldValue('account', value)}
+  />
+</FormItem>
+```
+
+The connected description renders the snippet. Controls inside it do not
+bind to the validated field. The same rules apply to warnings and to
+`noStyle` messages displayed by the nearest styled item.
+
+The model's `errors` and `warnings` remain arrays of strings. Each rich
+message contributes its explicit `text` or an empty string for a bare snippet.
+Substitution applies to plain rule messages. The record's text stays literal.
+
+Use `errorMessages` and `warningMessages` to access the original content
+alongside any strings in the same list. They are available on the entries
+returned by `getFieldsError()`, the `errorFields` on a validation failure,
+field snapshots, FormList metadata, `useFormItemStatus()`, and feedback icon
+callbacks. The corresponding list is present when it contains a rich message.
+An error from `validateFields({ validateOnly: true })` includes the same
+message metadata while the displayed messages stay unchanged.
+
+Set these lists through `setFields` or controlled `Form.fields`. Passing one
+overrides the corresponding string list, and an explicit `undefined` clears
+that list. Rich content supplied through a model can also render during SSR.
+[Ant Design 6.6.8 observations](../../tests/browser/fixtures/ant-design-form-rich-validation-reference.json)
 
 ### Validation order and delay
 
@@ -555,11 +1075,12 @@ blocking rule passes. Changes to validateFirst take effect on the next run.
 Late results after completion leave messages intact. ValidateOnly uses the
 selected mode without changing visible field state.
 
-FormItem.validateDebounce delays automatic validation by the given number of
+FormItem.validateDebounce delays control validation by the given number of
 milliseconds. Undefined or 0 starts it immediately. The waiting period counts
 as validating. Restarting replaces the timer and keeps stale values from
 validator. Rules, validateFirst, and the delay are captured for the run.
-Prop changes apply next time. ValidateFields and submit bypass the delay.
+Prop changes apply next time. ValidateFields, submit, and dependency checks
+bypass the delay.
 ValidateOnly starts immediately and leaves pending visible validation running.
 Reset, manually setting value or validating, and unmount cancel delayed
 validation. Started runs guard against stale results.
@@ -698,6 +1219,12 @@ out in a wrapping row. The default is vertical. A local FormItem.layout
 (horizontal or vertical) takes precedence. Undefined restores inheritance.
 Layout changes preserve field DOM, values, state, focus, and selection.
 
+A styled FormItem forwards HTML and ARIA attributes, native events, and Grid
+settings such as gutter, align, justify, and wrap to its inner row. Class,
+rootClassName, and style apply to the outer item. A noStyle item forwards
+these attributes only when hidden restores its layout. Use htmlFor to
+associate the label with a custom control.
+
 ### Size and disabled state
 
 `Form.size` sets small, medium, or large for the form and its components.
@@ -779,6 +1306,16 @@ place of help, and extra stays visible. Numeric 0 renders and appears in
 aria-describedby. Updating help or extra preserves the field and focus.
 Reset remounts descriptions and their local state.
 
+Styled FormItem places validation messages and extra content in a connected
+container below the editor. It reserves space through the leave transition and
+keeps surviving message nodes when the order changes. Brief empty lists delay
+visual collapse. The field description and invalid state follow current metadata,
+including fallback help while old messages leave. The item reserves its computed
+bottom margin and the height of extra content. It also holds the previous height
+of fallback help when validation replaces it, so a blur during a click can keep
+the next control in place. ConfigProvider motion settings and reduced motion
+also apply here.
+
 Elements inside label, extra, help, and tooltip inherit form disabled, size,
 and variant. They are independent of the main field value and do not receive
 its id, name, status, error ARIA attributes, or ref. Input in an auxiliary
@@ -815,8 +1352,7 @@ Transfer, and date and time pickers. Depending on the component, a custom suffix
 may appear beside the icon or replace it. For date and time pickers it replaces
 the icon entirely. Toggling hasFeedback may replace an Input or TextArea wrapper
 and lose focus. In Mentions, it may also replace the text field and close the
-suggestion list. A custom Input in AutoComplete can show both icons. Some form
-animations remain outside the current support.
+suggestion list. A custom Input in AutoComplete can show both icons.
 
 ### useFormItemStatus
 
@@ -857,6 +1393,10 @@ reordered. The parent's status and useFormItemStatus describe its own field.
 NoStyle inherits the parent's visual status when it has no status, errors,
 warnings, pending validation, or touched state of its own.
 
+Checkbox, Radio, and RadioButton get their form-item wrapper class from a
+styled FormItem. A nested noStyle item inherits that class context. A standalone
+noStyle item still supplies the native field name and registration.
+
 ### Styles and themes
 
 Form and FormItem accept rootClassName. FormItem also accepts string style.
@@ -892,6 +1432,11 @@ local prefix. The FormList prefix takes precedence for its FormErrorList.
 input and selection controls register automatically. If a component exposes
 bind:ref, getFieldInstance returns it. Otherwise, it returns an object with
 nativeElement and supported methods, or the HTML element itself.
+
+Upload and UploadDragger register an UploadRef with live nativeElement,
+inputElement, fileList, and transport methods. Both scroll methods use the
+Upload wrapper. A named FormItem also supplies the file input's label
+association, required and invalid states, and descriptions.
 
 Form.scrollToFirstError scrolls to the first error after onFinishFailed.
 The form setting replaces ConfigProvider.form.scrollToFirstError in full.
@@ -939,4 +1484,9 @@ By default, it scrolls to the nearest edge if needed. It supports block,
 inline, scrollMode, behavior, boundary, skipOverflowHiddenElements, and focus.
 A custom callback can handle scrolling. A promise it returns is left unawaited.
 An unknown path leaves the page alone. The methods are safe during SSR
-without DOM controls. CSS scroll-margin remains outside the scroll calculation.
+without DOM controls.
+
+`scrollToField` applies the target's computed CSS `scroll-margin` once to its
+transformed border box before checking visibility and calculating alignment.
+The result drives default scrolling, custom `behavior` actions, and
+`scrollToFirstError`. [CSS Scroll Snap](https://drafts.csswg.org/css-scroll-snap-1/#scroll-margin)

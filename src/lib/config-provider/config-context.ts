@@ -23,6 +23,7 @@ import type { BadgeRibbonConfig } from '../badge/badge-ribbon.types';
 import type { BadgeConfig } from '../badge/badge.types';
 import type { TagConfig } from '../tag/tag.types';
 import type { AvatarConfig } from '../avatar/avatar.types';
+import type { ImageConfig } from '../image/image.types';
 import type { TooltipConfig } from '../tooltip/tooltip.types';
 import type { PopoverConfig } from '../popover/popover.types';
 import type { PopconfirmConfig } from '../popconfirm/popconfirm.types';
@@ -88,6 +89,8 @@ export interface ConfigContext {
   readonly timeline?: TimelineConfig;
   readonly steps?: StepsConfig;
   readonly layout?: LayoutConfig;
+  /** Scope of the registered Grid media rules for the current theme. */
+  readonly gridMediaScope?: string;
   readonly select?: SelectConfig;
   readonly treeSelect?: TreeSelectConfig;
   readonly tree?: TreeConfig;
@@ -105,6 +108,7 @@ export interface ConfigContext {
   readonly badge?: BadgeConfig;
   readonly tag?: TagConfig;
   readonly avatar?: AvatarConfig;
+  readonly image?: ImageConfig;
   readonly tooltip?: TooltipConfig;
   readonly popover?: PopoverConfig;
   readonly popconfirm?: PopconfirmConfig;
@@ -164,8 +168,10 @@ export interface ConfigContext {
   readonly floatButton?: FloatButtonConfig;
   readonly floatButtonGroup?: FloatButtonGroupConfig;
   readonly componentSize: ComponentSize;
-  // Divider distinguishes an explicit size from the shared medium fallback.
+  /** Size configured in the current scope, before controls apply their own defaults. */
   readonly explicitComponentSize?: ComponentSize;
+  /** The setting exposed by useConfig, independent of temporary submission blocking. */
+  readonly configuredComponentDisabled: boolean;
   readonly componentDisabled: boolean;
   readonly direction: 'ltr' | 'rtl';
   readonly theme: ResolvedThemeConfig;
@@ -179,6 +185,7 @@ const defaultConfig: ConfigContext = {
   getPrefixCls: (suffix, custom) => custom || (suffix ? `ant-${suffix}` : 'ant'),
   iconPrefixCls: 'anticon',
   componentSize: 'medium',
+  configuredComponentDisabled: false,
   componentDisabled: false,
   direction: 'ltr',
   theme: { mode: 'light', primary: 'blue', compact: false },

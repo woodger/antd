@@ -1,3 +1,28 @@
+export { version } from './version';
+export type { GetProp, GetProps, GetRef } from './component.types';
+export type {
+  AffixRef,
+  AvatarGroupRef,
+  BreadcrumbRef,
+  CardGridRef,
+  CardMetaRef,
+  CascaderRef,
+  DescriptionsRef,
+  DividerRef,
+  FloatButtonGroupRef,
+  FloatButtonRef,
+  InputRef,
+  MasonryRef,
+  MentionsRef,
+  MenuRef,
+  QRCodeRef,
+  RibbonRef,
+  SplitterRef,
+  StatisticRef,
+  TabsRef,
+  TransferRef,
+  WatermarkRef
+} from './component-refs.types';
 export { default as ImagePreviewGroup } from './image/ImagePreviewGroup.svelte';
 export { default as App } from './app/app.component';
 export { useApp } from './app/app-context';
@@ -19,6 +44,7 @@ export type {
   ModalConfirmFocusableConfig,
   ModalConfirmConfig,
   ModalStaticConfig,
+  ModalStaticConfig as ModalFuncProps,
   ModalStaticHandle,
   ModalConfirmHandle,
   ModalInstance,
@@ -29,22 +55,35 @@ export { getPaginationState } from './pagination/pagination.engine';
 export type {
   ImagePreviewGroupProps,
   ImagePreviewGroupConfig,
-  ImagePreviewGroupItem
+  ImagePreviewGroupItem,
+  ImagePreviewGroupSemanticProps
 } from './image/image-preview-group.types';
-export { default as Image } from './image/Image.svelte';
+export { default as Image } from './image/image.component';
 export type {
   ImageProps,
+  PlaceholderType,
+  ImageProgressConfig,
+  ImageProgressClassNames,
+  ImageProgressStyles,
+  ImageConfig,
+  ImagePopupSlots,
+  ImageSemantic,
+  ImageSemanticProps,
+  ImageSlots,
   ImagePreviewConfig,
+  ImagePreviewIcons,
+  ImagePreviewActionIcons,
   ImageTransform,
   ImageTransformAction,
   ImageInfo,
   ImagePreviewActions,
   ImagePreviewRenderInfo
 } from './image/image.types';
-export { default as Mentions } from './mentions/Mentions.svelte';
+export { default as Mentions } from './mentions/mentions.component';
 export { getMentions } from './mentions/mentions.engine';
 export type {
   MentionsProps,
+  MentionsProps as MentionProps,
   MentionsSemantic,
   MentionsSemanticProps,
   MentionsSlots,
@@ -73,7 +112,9 @@ export type {
   MenuProps,
   MenuItemType,
   MenuItem,
+  MenuItem as MenuItemProps,
   MenuSubMenu,
+  MenuSubMenu as SubMenuProps,
   MenuGroup,
   MenuDivider,
   MenuMode,
@@ -148,7 +189,7 @@ export type {
   TreeSelectRootAttributes,
   TreeSelectInputAttributes
 } from './tree-select/tree-select-components.types';
-export { default as Tree } from './tree/Tree.svelte';
+export { default as Tree } from './tree/tree.component';
 export { default as DirectoryTree } from './tree/DirectoryTree.svelte';
 export { createTree } from './tree/tree-data-model';
 export type {
@@ -170,9 +211,11 @@ export type {
   TreeScrollOffsetInfo,
   TreeFieldNames,
   TreeModelConfig,
+  TreeModelConfig as TreeUseTreeConfig,
   TreeDataEntity,
   TreeInstance,
   TreeEventNode,
+  TreeEventNode as TreeNodeProps,
   TreeKey,
   TreeExpandAction,
   TreeDropPosition,
@@ -188,12 +231,13 @@ export type {
   TreeCheckInfo
 } from './tree/tree.types';
 export type { TreeMotionConfig, TreeMotionName, TreeMotionEvent } from './tree/tree-motion.types';
-export { default as Upload } from './upload/Upload.svelte';
+export { default as Upload } from './upload/upload.component';
 export { default as UploadDragger } from './upload/UploadDragger.svelte';
 export { UPLOAD_LIST_IGNORE } from './upload/upload.engine';
 export type {
   UploadProps,
   UploadDraggerProps,
+  UploadDraggerProps as DraggerProps,
   UploadFile,
   UploadRcFile,
   UploadFileStatus,
@@ -276,7 +320,7 @@ export type {
   TextAreaSemantic,
   TextAreaChangeEvent
 } from './input/textarea.types';
-export { default as FloatButton } from './float-button/FloatButton.svelte';
+export { default as FloatButton } from './float-button/float-button.component';
 export { default as FloatButtonGroup } from './float-button/FloatButtonGroup.svelte';
 export { default as FloatButtonBackTop } from './float-button/FloatButtonBackTop.svelte';
 export type {
@@ -298,6 +342,7 @@ export type {
   TimelineProps,
   TimelineConfig,
   TimelineItem,
+  TimelineItem as TimelineItemProps,
   TimelineContent,
   TimelineMode,
   TimelinePlacement,
@@ -319,7 +364,7 @@ export type { AffixProps, AffixConfig, AffixTarget, AffixUpdatePosition } from '
 export { default as SpaceCompact } from './space/SpaceCompact.svelte';
 export { default as SpaceAddon } from './space/SpaceAddon.svelte';
 export type { SpaceCompactProps, SpaceCompactSize, SpaceAddonProps } from './space/space-compact.types';
-export { default as Space } from './space/Space.svelte';
+export { default as Space } from './space/space.component';
 export type {
   SpaceProps,
   SpaceItem,
@@ -341,7 +386,7 @@ export type {
   BreadcrumbSemantic,
   BreadcrumbConfig
 } from './breadcrumb/breadcrumb.types';
-export { default as Card } from './card/Card.svelte';
+export { default as Card } from './card/card.component';
 export { default as CardGrid } from './card/CardGrid.svelte';
 export { default as CardMeta } from './card/CardMeta.svelte';
 export type {
@@ -381,7 +426,7 @@ export type {
   ButtonSlots,
   ButtonSemanticProps
 } from './button/button.types';
-export { default as Input } from './input/Input.svelte';
+export { default as Input } from './input/input.component';
 export { default as InputPassword } from './input/InputPassword.svelte';
 export { default as InputSearch } from './input/InputSearch.svelte';
 export { default as InputOTP } from './input/InputOTP.svelte';
@@ -440,20 +485,21 @@ export { default as SkeletonNode } from './skeleton/SkeletonNode.svelte';
 export { default as Empty } from './empty/empty.component';
 export { default as Result } from './result/result.component';
 export { default as Steps } from './steps/Steps.svelte';
-export { default as Tag } from './tag/Tag.svelte';
+export { default as Tag } from './tag/tag.component';
+export type { TagType } from './tag/tag.component';
 export { default as CheckableTag } from './tag/CheckableTag.svelte';
 export { default as CheckableTagGroup } from './tag/CheckableTagGroup.svelte';
-export { default as Badge } from './badge/Badge.svelte';
+export { default as Badge } from './badge/badge.component';
 export { default as BadgeRibbon } from './badge/BadgeRibbon.svelte';
-export { default as Avatar } from './avatar/Avatar.svelte';
+export { default as Avatar } from './avatar/avatar.component';
 export { default as AvatarGroup } from './avatar/AvatarGroup.svelte';
 export { default as Divider } from './divider/Divider.svelte';
 export { default as Flex } from './flex/Flex.svelte';
-export { default as Statistic } from './statistic/Statistic.svelte';
+export { default as Statistic } from './statistic/statistic.component';
 export { default as Segmented } from './segmented/Segmented.svelte';
 export { default as Row } from './grid/Row.svelte';
 export { default as Col } from './grid/Col.svelte';
-export { default as Layout } from './layout/Layout.svelte';
+export { default as Layout } from './layout/layout.component';
 export { default as LayoutHeader } from './layout/LayoutHeader.svelte';
 export { default as LayoutContent } from './layout/LayoutContent.svelte';
 export { default as LayoutFooter } from './layout/LayoutFooter.svelte';
@@ -463,10 +509,12 @@ export type {
   LayoutConfig,
   LayoutSectionProps,
   LayoutSiderProps,
+  LayoutSiderProps as SiderProps,
   LayoutCollapseType,
   LayoutSiderSemanticSlots
 } from './layout/layout.types';
 export type { LayoutLocale } from './types';
+export { Grid } from './grid/grid.svelte.js';
 export { createBreakpoint } from './grid/grid-breakpoint.model.svelte.js';
 export type {
   RowProps,
@@ -474,6 +522,7 @@ export type {
   ColSize,
   RowAlign,
   RowJustify,
+  GridBreakpoint as Breakpoint,
   GridBreakpoint,
   GridScreenMap,
   GridResponsive,
@@ -513,27 +562,30 @@ export type {
   DividerSemanticSlots,
   DividerSemanticInfo
 } from './divider/divider.types';
-export { default as Checkbox } from './checkbox/Checkbox.svelte';
+export { default as Checkbox } from './checkbox/checkbox.component';
 export { default as CheckboxGroup } from './checkbox/CheckboxGroup.svelte';
-export { default as Radio } from './radio/Radio.svelte';
+export { default as Radio } from './radio/radio.component';
 export { default as RadioGroup } from './radio/RadioGroup.svelte';
 export { default as Switch } from './switch/Switch.svelte';
 export { default as Pagination } from './pagination/Pagination.svelte';
 export { default as Table } from './table/table.component';
 export { default as Select } from './select/Select.svelte';
 export { default as Modal } from './modal/modal.component';
-export { default as Form } from './form/Form.svelte';
+export { default as Form } from './form/form.component';
 export { default as FormItem } from './form/FormItem.svelte';
 export { default as FormList } from './form/FormList.svelte';
 export { default as FormErrorList } from './form/FormErrorList.svelte';
+export { default as FormProvider } from './form/FormProvider.svelte';
 export {
   createForm,
   type FormInstance,
+  type FormModel,
   type FormValidateOptions,
   type FormFieldMeta,
   type FormFilterFunc,
   type FormGetFieldsValueConfig,
   type FormFieldData,
+  type FormFieldSnapshot,
   type SubmissionResult
 } from './form/form.model.svelte.js';
 export { FormValidationError } from './form/FormValidationError';
@@ -699,7 +751,10 @@ export type {
   AlertSemanticSlots,
   AlertSemanticInfo
 } from './alert/alert.types';
-export type { AlertErrorBoundaryProps } from './alert/alert-error-boundary.types';
+export type {
+  AlertErrorBoundaryProps,
+  AlertErrorBoundaryProps as ErrorBoundaryProps
+} from './alert/alert-error-boundary.types';
 export type {
   MessageType,
   MessageKey,
@@ -711,6 +766,7 @@ export type {
   MessageSemanticSlots,
   MessageStackConfig,
   MessageConfig,
+  MessageConfig as MessageArgsProps,
   MessageOptions,
   MessageHandle,
   MessageInstance,
@@ -731,6 +787,7 @@ export type {
   NotificationRootAttributes,
   NotificationStackConfig,
   NotificationConfig,
+  NotificationConfig as NotificationArgsProps,
   NotificationOptions,
   NotificationInstance,
   NotificationHolderProps
@@ -867,6 +924,7 @@ export type {
 export type {
   CheckboxGroupProps,
   CheckboxGroupOption,
+  CheckboxOptionType,
   CheckboxGroupValue
 } from './checkbox/checkbox-group.types';
 export type {
@@ -924,6 +982,7 @@ export type {
   TableProps,
   TableColumn,
   TableColumnInput,
+  TableColumnProps,
   TableCellProps,
   TableRowProps,
   TableColumnType,
@@ -994,6 +1053,7 @@ export type {
 export type {
   SelectProps,
   SelectRef,
+  SelectRef as RefSelectProps,
   SelectScrollKey,
   SelectScrollAlign,
   SelectScrollOffsetInfo,
@@ -1026,14 +1086,16 @@ export type {
 export type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select/select-icons.types';
 export type { SelectComponents, SelectRootAttributes, SelectInputAttributes, SelectInputOwnProps, SelectRootRegistration, SelectInputRegistration, SelectRootContext, SelectInputContext, SelectRootComponent, SelectInputComponent } from './select/select-components.types';
 export type {
-  FormProps, FormConfig, FormScrollOptions, FormRequiredMark, FormRequiredMarkInfo, FormLocale,
+  FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormConfig, FormScrollOptions,
+  FormRequiredMark, FormRequiredMarkInfo, FormLocale,
+  FormProviderProps, FormProviderForms, FormProviderChangeInfo, FormProviderFinishInfo, FormValidateTrigger,
   FormSemanticSlots, FormSemantic, FormTooltipProps, FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
 } from './form/form.types';
 export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
   ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter,
   ModalClosableConfig, ModalClosable, ModalSemanticName, ModalSemanticSlots, ModalSemantic,
-  ModalWrapProps, ModalPartProps, ModalSurfaceProps
+  ModalWrapProps, ModalPartProps, ModalSurfaceProps, ModalLocale
 } from './modal/modal.types';
 export type { ConfigProviderProps } from './config-provider/ConfigProvider.svelte';
 export type { GlobalConfigProps } from './config-provider/config-provider-global';
@@ -1045,9 +1107,18 @@ export type {
   WaveEffectInfo,
   ShowWaveEffect
 } from './wave/wave.types';
-export type { FormItemProps } from './form/FormItem.svelte';
+export type { FormItemProps, FormItemControlProps, FormItemRenderProps } from './form/FormItem.svelte';
+export type {
+  FormItemControl, FormItemValueAdapter, FormItemRenderContext, FormItemShouldUpdate,
+  FormItemUpdateInfo
+} from './form/form.types';
 export type { ValidateMessage, ValidateMessages } from './form/validation-messages.types';
+export type { FormValidationMessage, FormFieldMessages } from './form/validation-messages.types';
 export { useFormItemStatus } from './form/form-item-status';
+export { useFormInstance, type FormInstanceRef } from './form/form-context';
+export {
+  useFormWatch, type FormWatchOptions, type FormWatchPath, type FormWatchSelector, type FormWatchValue
+} from './form/form-watch.svelte.js';
 export type { FormItemStatus } from './form/form-item-status';
 export type { FormErrorListProps, FormValidateStatus } from './form/form-error-list.types';
 export type {
@@ -1068,7 +1139,7 @@ export type {
   FormValues
 } from './form/validation.engine';
 export type { FieldError } from './form/validation.engine';
-export type { NamePath, NamePathValue, PartialFormValues } from './form/form-store.engine';
+export type { NamePath, NamePathValue, PartialFormValues, FormValueProjection } from './form/form-store.engine';
 export type { AntDesignLocale } from './locale.types';
 export {
   ruRU,
@@ -1134,13 +1205,15 @@ export type {
 export { default as QRCode } from './qr-code/QRCode.svelte';
 export { default as RadioButton } from './radio/RadioButton.svelte';
 export type { RadioButtonProps } from './radio/radio.types';
-export { default as Calendar } from './calendar/Calendar.svelte';
-export { default as Cascader } from './cascader/Cascader.svelte';
+export { default as Calendar } from './calendar/calendar.component';
+export { default as Cascader } from './cascader/cascader.component';
 export { default as CascaderPanel } from './cascader/CascaderPanel.svelte';
 export { CASCADER_SHOW_PARENT, CASCADER_SHOW_CHILD } from './cascader/cascader.engine';
 export type {
   CascaderProps,
+  CascaderAutoProps,
   CascaderPanelProps,
+  CascaderPanelAutoProps,
   CascaderOption,
   CascaderRawValue,
   CascaderPath,
@@ -1241,7 +1314,7 @@ export type {
   TourLocale,
   TourAlign
 } from './tour/tour.types';
-export { default as Typography } from './typography/Typography.svelte';
+export { default as Typography } from './typography/typography.component';
 export { default as TypographyText } from './typography/TypographyText.svelte';
 export { default as TypographyTitle } from './typography/TypographyTitle.svelte';
 export { default as TypographyParagraph } from './typography/TypographyParagraph.svelte';

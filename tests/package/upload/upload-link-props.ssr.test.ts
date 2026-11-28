@@ -38,4 +38,25 @@ describe('UploadFile.linkProps', () => {
     expect(body).not.toContain('Custom title');
     expect(body).not.toContain('download="report.txt"');
   });
+
+  it('filters serialized link metadata and keeps the new browsing context isolated', () => {
+    const { body } = render(UploadLinkPropsScope, {
+      props: { sample: { id: 'filtered', mode: 'filtered' } }
+    });
+
+    expect(body).toContain('href="#original-file"');
+    expect(body).toContain('title="Metadata title"');
+    expect(body).toContain('rel="external noopener"');
+    expect(body).not.toMatch(/\b(?:ping|onfocus|onclick)=/i);
+  });
+
+  it('renders a callback button when a file has no permitted navigation URL', () => {
+    const { body } = render(UploadLinkPropsScope, {
+      props: { sample: { id: 'restricted', listType: 'picture-card', url: 'data:text/html,' } }
+    });
+
+    expect(body).toContain('data-ant-upload-preview-button');
+    expect(body).toContain('aria-label="Preview file"');
+    expect(body).not.toMatch(/\bhref="data:/i);
+  });
 });
