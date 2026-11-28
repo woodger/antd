@@ -234,6 +234,11 @@
     "root": "form-host-fixture"
   },
   {
+    "id": "form-use-form",
+    "module": "./FormUseFormFixtures.svelte",
+    "root": "form-use-form-fixture"
+  },
+  {
     "id": "form-context-actions",
     "module": "./FormContextActionsFixtures.svelte",
     "root": "form-context-actions-fixture"

@@ -1,7 +1,7 @@
 # Forms and validation
 
-`Form` manages submission and owns a form model by default. Use `createForm()`
-to supply an explicit model.
+`Form` manages submission and owns a form model by default. Use `Form.useForm()`
+or `createForm()` to supply an explicit model.
 `FormItem` associates a field with its label and messages, and `FormList`
 handles arrays of fields.
 
@@ -24,6 +24,32 @@ handles arrays of fields.
 - [Layout and accessibility](#layout-and-accessibility)
 
 ## Values and fields
+
+### Creating an explicit model
+
+`Form.useForm<Values>()` returns a one-item tuple containing a new form model.
+Destructure it in the component's script and pass the model to `Form`.
+`Form.initialValues` seeds the model before the first field renders.
+
+```svelte
+<script lang="ts">
+  import { Form, Input } from '@woodger/antd';
+
+  const [form] = Form.useForm<{ title: string }>();
+</script>
+
+<Form {form} initialValues={{ title: 'Draft' }}>
+  <Form.Item name="title" label="Title">
+    {#snippet control(editor)}
+      <Input {...editor.props} onChange={event => editor.emit('onChange', event)} />
+    {/snippet}
+  </Form.Item>
+</Form>
+```
+
+`Form.useForm(existingForm)` returns the supplied instance in the tuple.
+Use `createForm({ initialValues, rules })` to configure defaults and validation
+rules directly on the model.
 
 ### Values and paths
 
@@ -90,7 +116,7 @@ the store before the first field renders, including during SSR.
 </Form>
 ```
 
-With an explicit `createForm` model, existing store entries take priority on
+With an explicit library model, existing store entries take priority on
 attachment, including explicitly written `undefined`. `Form.initialValues`
 fills gaps within plain objects. Arrays are treated as whole values.
 Changing the prop preserves the current store and updates the defaults for

@@ -21,7 +21,8 @@
     includeField?: boolean;
   } = $props();
 
-  const model = createForm({ initialValues: { word: 'start', untouched: 'extra' } });
+  const initialModel = createForm({ initialValues: { word: 'start', untouched: 'extra' } });
+  const [model] = Form.useForm(initialModel);
   const replacement = createForm({ initialValues: { word: 'replacement', untouched: 'other' } });
   let submitCalls = $state(0);
   const submit = model.submit;

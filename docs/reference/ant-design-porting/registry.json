@@ -8148,6 +8148,22 @@
           "note": "The member components keep their named exports. useFormInstance, useWatch and Item.useStatus use the documented Svelte context contracts."
         },
         {
+          "id": "use-form",
+          "title": "Form.useForm creates or reuses a form model",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.component.ts",
+            "docs/reference/forms.md",
+            "tests/reference/ant-design-form-use-form-reference.json",
+            "tests/package/form/form-use-form.types.ts",
+            "tests/package/form/form-use-form.ssr.test.ts",
+            "tests/browser/form/form-use-form.spec.ts",
+            "tests/browser/form/form-host.spec.ts"
+          ],
+          "note": "Two runs against the published 6.6.8 bundle agree on the one-item tuple, empty stores, identity of supplied instances, SSR initial values, field writes, submission and reset. The Svelte entry point uses the existing typed form model and also accepts structural instances supported by Form."
+        },
+        {
           "id": "core-v1",
           "title": "Detailed audit of the agreed v1 API",
           "state": "unreviewed",

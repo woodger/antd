@@ -29,7 +29,7 @@ and `LayoutSider` refer to the same Svelte component.
 | Cascader | `Panel`, `SHOW_PARENT`, `SHOW_CHILD` |
 | Checkbox | `Group` |
 | FloatButton | `BackTop`, `Group` |
-| Form | `Item`, `Item.useStatus`, `List`, `ErrorList`, `Provider`, `useFormInstance`, `useWatch` |
+| Form | `Item`, `Item.useStatus`, `List`, `ErrorList`, `Provider`, `useForm`, `useFormInstance`, `useWatch` |
 | Image | `PreviewGroup` |
 | Layout | `Header`, `Footer`, `Content`, `Sider` |
 | Mentions | `getMentions` |
@@ -41,6 +41,7 @@ and `LayoutSider` refer to the same Svelte component.
 | Typography | `Text`, `Link`, `Title`, `Paragraph` |
 | Upload | `Dragger`, `LIST_IGNORE` |
 
+`Form.useForm` returns a tuple with the new or supplied form model.
 `Form.useWatch` uses the reactive value returned by `useFormWatch`.
 `Form.useFormInstance` and `Form.Item.useStatus` read Svelte context during
 initialization. `Tree.useTree` accepts the same data and getter options as
