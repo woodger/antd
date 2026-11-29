@@ -63,8 +63,9 @@ Svelte Snippets, and nested readonly arrays. An empty title string
 disables the card. The title supplies the dialog name and the
 description supplies its accessible description.
 [Rendering arrays and retaining content](popover.md#title-and-content)
-`icon` accepts decorative Button content, including a string, number,
-or Svelte Snippet. `undefined` keeps the warning sign. `null`, `false`, and
+`icon` accepts decorative Button content, including nested readonly arrays
+of strings, numbers, and Svelte Snippets. `undefined` keeps the warning sign.
+`null`, `false`, and
 the empty string remove the slot. `children` contains one main DOM node,
 usually a Button. Its attributes and handlers are preserved.
 
@@ -112,8 +113,14 @@ a safe message with `role=alert`. `onError(error)` receives the original
 error as `unknown`. Technical details are withheld from the message.
 Retrying clears it. Set the message with `locale.confirmErrorText`.
 
-`okText` and `cancelText` accept Button content, including numbers and
-Svelte Snippets. For `null` or `undefined`, labels come from
+`okText` and `cancelText` accept Button content, including nested arrays.
+The same applies to the icons in `okButtonProps` and `cancelButtonProps`.
+With `fresh={false}`, a closed panel retains the last values of the array
+entries, including nested entries. Captures inside mounted Snippets remain
+reactive. With `fresh`, hidden arrays update immediately.
+[React reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json)
+
+For `null` or `undefined`, labels come from
 `locale.popconfirm` and then the shared locale. Empty strings and
 `false` leave labels empty. `0` renders as a number. React 6.6.8 uses
 the locale label for those three values. `ruRU` and `enUS` are supported,

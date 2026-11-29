@@ -905,6 +905,11 @@
     "root": "button-fixture"
   },
   {
+    "id": "button-content",
+    "module": "./ButtonContentFixtures.svelte",
+    "root": "button-content-fixture"
+  },
+  {
     "id": "button-prefix",
     "module": "./ButtonPrefixFixtures.svelte",
     "root": "button-prefix-fixture"

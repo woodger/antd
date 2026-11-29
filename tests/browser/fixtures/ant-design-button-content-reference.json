@@ -1,0 +1,1498 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "util": {
+      "version": "1.14.0",
+      "archiveSha256": "358d124681cac23927ca880cb8322047f6c68ae1c13a52419407fbbef04278ed"
+    }
+  },
+  "cases": [
+    {
+      "name": "button-mixed",
+      "family": "button",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-flat",
+      "family": "button",
+      "variant": "flat",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Apply 0 now",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 now"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-empty",
+      "family": "button",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": []
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-number",
+      "family": "button",
+      "variant": "number",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "0",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": null,
+                  "text": "0"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-null-runs",
+      "family": "button",
+      "variant": "null-runs",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "First0Last",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "First"
+                },
+                {
+                  "tag": null,
+                  "text": "0"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Last"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-sparse",
+      "family": "button",
+      "variant": "sparse",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "First0Last",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "First"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "0Last"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-nan",
+      "family": "button",
+      "variant": "nan",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "FirstNaN0Last",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "First"
+                },
+                {
+                  "tag": null,
+                  "text": "NaN"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "0Last"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk",
+      "family": "button",
+      "variant": "cjk",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-one",
+      "family": "button",
+      "variant": "cjk-one",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确 定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确 定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-gap",
+      "family": "button",
+      "variant": "cjk-gap",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-empty",
+      "family": "button",
+      "variant": "cjk-empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-disabled",
+      "family": "button",
+      "variant": "cjk-one",
+      "autoInsertSpace": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-link",
+      "family": "button",
+      "variant": "cjk-one",
+      "type": "link",
+      "href": "#target",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "a",
+              "text": "确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-cjk-icon",
+      "family": "button",
+      "variant": "cjk-one",
+      "icon": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "I0确定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "icon",
+                  "markTag": "i",
+                  "text": "I0"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-empty-icon",
+      "family": "button",
+      "variant": "empty",
+      "icon": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "I0",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "icon",
+                  "markTag": "i",
+                  "text": "I0"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-local-loading",
+      "family": "button",
+      "variant": "mixed",
+      "loading": "local",
+      "icon": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "L0Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": true,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "local-spinner",
+                  "markTag": "b",
+                  "text": "L0"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "button-provider-loading",
+      "family": "button",
+      "variant": "mixed",
+      "loading": "provider",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "P1Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": true,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "provider-spinner",
+                  "markTag": "b",
+                  "text": "P1"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-mixed",
+      "family": "float",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-number",
+      "family": "float",
+      "variant": "number",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "0",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": null,
+                  "text": "0"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-cjk-one",
+      "family": "float",
+      "variant": "cjk-one",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确 定",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确 定"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-empty",
+      "family": "float",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": []
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-cjk-with-badge",
+      "family": "float",
+      "variant": "cjk-one",
+      "badge": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "确定3",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "确定"
+                },
+                {
+                  "tag": "span",
+                  "badge": true,
+                  "text": "3"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-group-close",
+      "family": "float-group",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "I0",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": true,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "icon",
+                  "markTag": "i",
+                  "text": "I0"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-back-top",
+      "family": "float-back-top",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "I5",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": true,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "mark": "icon",
+                  "markTag": "i",
+                  "text": "I5"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "float-tooltip-array",
+      "family": "float",
+      "variant": "mixed",
+      "tooltip": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": null,
+          "tooltip": null,
+          "visible": null,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-mixed",
+      "family": "popconfirm",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Apply 0 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Apply 0 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I0",
+          "tooltip": null,
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-empty",
+      "family": "popconfirm",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I0",
+          "tooltip": null,
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-retained",
+      "family": "popconfirm",
+      "variant": "state",
+      "fresh": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Run 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I1",
+          "tooltip": null,
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "closed",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Run 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I1",
+          "tooltip": null,
+          "visible": false,
+          "retained": [
+            true,
+            true
+          ]
+        },
+        {
+          "frame": "updated",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Run 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I1",
+          "tooltip": null,
+          "visible": false,
+          "retained": [
+            true,
+            true
+          ]
+        },
+        {
+          "frame": "reopened",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+02Run 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+02"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I2",
+          "tooltip": null,
+          "visible": true,
+          "retained": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-fresh",
+      "family": "popconfirm",
+      "variant": "state",
+      "fresh": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Run 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I1",
+          "tooltip": null,
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "closed",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+01Run 1 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+01"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 1 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I1",
+          "tooltip": null,
+          "visible": false,
+          "retained": [
+            true,
+            true
+          ]
+        },
+        {
+          "frame": "updated",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+02Run 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+02"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I2",
+          "tooltip": null,
+          "visible": false,
+          "retained": [
+            true,
+            true
+          ]
+        },
+        {
+          "frame": "reopened",
+          "actions": [
+            {
+              "tag": "button",
+              "text": "Back 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Back 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "text": "+02Run 2 changes",
+              "cjk": false,
+              "iconOnly": false,
+              "floatIconOnly": false,
+              "loading": false,
+              "parts": [
+                {
+                  "tag": "span",
+                  "icon": true,
+                  "text": "+02"
+                },
+                {
+                  "tag": "span",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "Run 2 "
+                },
+                {
+                  "tag": "strong",
+                  "mark": "label",
+                  "markTag": "strong",
+                  "color": "rgb(13, 66, 117)",
+                  "text": "changes"
+                }
+              ]
+            }
+          ],
+          "messageIcon": "I2",
+          "tooltip": null,
+          "visible": true,
+          "retained": [
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

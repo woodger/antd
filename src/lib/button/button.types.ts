@@ -1,10 +1,9 @@
-import type { Snippet } from 'svelte';
 import type {
   HTMLButtonAttributes,
   HTMLAnchorAttributes,
   MouseEventHandler
 } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 export type ButtonType = 'default' | 'primary' | 'dashed' | 'text' | 'link';
 export type ButtonVariant = 'outlined' | 'dashed' | 'solid' | 'filled' | 'text' | 'link';
 export type ButtonColor =
@@ -25,7 +24,8 @@ export type ButtonColor =
   | 'lime'
   | 'gold';
 export type ButtonShape = 'default' | 'circle' | 'round' | 'square';
-export type ButtonContent = string | number | boolean | null | undefined | Snippet;
+/** Content can combine scalar values and Snippets in nested readonly arrays. */
+export type ButtonContent = RenderEmptyContent;
 export type ButtonSlots = Partial<Record<'root' | 'icon' | 'content', string>>;
 export type ButtonLoading = boolean | { delay?: number; icon?: ButtonContent; };
 /** Ant Design button with native attributes, visual variants, and loading. */

@@ -130,6 +130,21 @@
           "note": "Исходный приоритет полных/неполных color+variant, локальных/context semantic слоёв; Размер определяется local, Compact и ConfigProvider; deprecated Group удалён. Вложенный явно заданный config заменяет родительский целиком."
         },
         {
+          "id": "nested-action-content",
+          "title": "Nested label, icon and loading content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/button/ButtonLabel.svelte",
+            "docs/reference/components/button.md",
+            "tests/browser/fixtures/ant-design-button-content-reference.json",
+            "tests/browser/button/button-content.spec.ts",
+            "tests/browser/button/button-content-hydration.spec.ts",
+            "tests/package/button/button-content.ssr.test.ts"
+          ],
+          "note": "В UMD 6.6.8 сверены объединение текстовых фрагментов, исходное количество детей для CJK, обособленные числа, семантика текста и локальные/context иконки загрузки. В Svelte Snippet сохраняет собственную разметку внутри семантического span. SSR и строгая гидратация сохраняют нативные button/a и их содержимое, фокус и Enter."
+        },
+        {
           "id": "compact-context",
           "title": "Размеры и классы Space.Compact",
           "state": "supported",
@@ -381,6 +396,20 @@
             "tests/package/popup/overlay-container.ssr.test.ts"
           ],
           "note": "Сохранены renderable zero, shape/type, native forms/disabled, приоритет стилей. Snippet заменяет ReactNode; используются существующие Svelte Button/Badge/Tooltip контракты. Deprecated description удалён, включая унаследованный API Group/BackTop; сохранён content. Параметры tooltip пересылают оба getter. Два профиля подтверждают приоритет и получение нативной кнопки."
+        },
+        {
+          "id": "nested-action-content",
+          "title": "Nested content, group and BackTop icons, and tooltip arrays",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/FloatButton.svelte",
+            "docs/reference/components/float-button.md",
+            "tests/browser/fixtures/ant-design-button-content-reference.json",
+            "tests/browser/button/button-content.spec.ts",
+            "tests/package/button/button-content.ssr.test.ts"
+          ],
+          "note": "Content, closeIcon и context backTopIcon принимают вложенные массивы. Сверены порядок частей, 0 и Badge. UMD 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) при tooltip=['Hint ', [0, ' ', node]] трактует массив как объект параметров, из-за чего подсказка не открывается при наведении. Svelte передаёт массив как title для Tooltip."
         },
         {
           "id": "group",
@@ -27055,6 +27084,20 @@
             "tests/package/popconfirm/popconfirm-action-content.ssr.test.ts"
           ],
           "note": "Сверены оформление okType=danger, приоритеты type/danger/color/variant, локаль и разметка подписей/иконки по UMD 6.6.8. Совместимый onClick выполняется после отмены или вызова подтверждения, а для синхронного успеха после закрытия. Нативный onclick сохраняет приоритет и preventDefault до действия. Ошибки и Promise следуют защитам Svelte; fresh управляет выбором Snippet в закрытой панели. Nullish fallback сохраняет явную пустую подпись, false и 0. В UMD эти значения выбирают локаль, а числовая иконка 0 оказывается вне слота. Svelte выводит её в декоративном aria-hidden слоте."
+        },
+        {
+          "id": "nested-action-content",
+          "title": "Nested button labels and icons with closed-panel retention",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "docs/reference/components/popconfirm.md",
+            "tests/browser/fixtures/ant-design-button-content-reference.json",
+            "tests/browser/button/button-content.spec.ts",
+            "tests/package/button/button-content.ssr.test.ts"
+          ],
+          "note": "okText, cancelText, icon и иконки обеих кнопок принимают вложенные массивы. UMD 6.6.8 подтверждает сохранение содержимого и DOM кнопок при закрытии и обновление при fresh. Svelte также сохраняет снимок вложенных реактивных значений, при этом захваты уже смонтированных Snippets продолжают обновляться."
         },
         {
           "id": "action-links",

@@ -1,14 +1,18 @@
 # FloatButton, FloatButtonGroup, and FloatButtonBackTop
 
 FloatButton keeps native Button and href behavior, type=default or primary,
-shape=circle or square, icon, and content. Text, numbers, booleans, and snippets
-represent content. The number 0 keeps the fallback icon inactive. Without
+shape=circle or square, icon, and content. Text, numbers, booleans, and Snippets
+can be combined in nested readonly arrays. The number 0 and supplied content
+arrays keep the fallback icon inactive. Without
 renderable content or an icon, it uses FileTextOutlined from the pinned icons-svg.
 The button is 40px and fixed at inline-end 24px and bottom 48px. The standard icon
 is fontSizeIcon × 1.5, or 18px. Group shape takes priority over child shape.
 Native htmlType, disabled, and events use the Button API.
 
-Tooltip accepts scalars, snippets, or Tooltip props. Zero displays a tooltip.
+Tooltip accepts scalars, Snippets, arrays of content, or Tooltip props. Zero
+displays a tooltip. In React 6.6.8, a direct array is interpreted as a props
+object and shows no tooltip. In Svelte it is rendered as Tooltip content.
+[React reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json)
 Badge accepts Badge props except status, text, title, and children. The runtime
 also excludes those props. Semantic classNames and styles for root, icon, and
 content accept an object or a { props } callback that may return undefined.
@@ -39,9 +43,9 @@ Placement stays physical for top, bottom, left, and right, including in RTL.
 Open with onOpenChange is controlled, so the owner can decline a request.
 Without open, the group owns state. Disabled blocks menu toggling and leaves
 children's disabled state alone. Clicking outside closes the menu. Clicking an
-item keeps it open. CloseIcon and semantic root, list, item, itemIcon,
-itemContent, trigger, triggerIcon, and triggerContent slots are available locally
-and through ConfigProvider.floatButtonGroup.
+item keeps it open. `closeIcon` accepts Button content. The icon and the
+root, list, item, itemIcon, itemContent, trigger, triggerIcon, and
+triggerContent slots are available locally and through ConfigProvider.floatButtonGroup.
 
 FloatButtonBackTop accepts target={() => window | document | element | null},
 visibilityHeight (400), duration (450ms), and showProgress. SSR displays it only
@@ -51,8 +55,9 @@ a cubic scroll to 0 before the user callback. Reduced motion makes it instant.
 Unmount cancels its animation frames and listeners. Bind:nativeElement is
 available on FloatButton and FloatButtonBackTop and exposes the group div on Group.
 
-ConfigProvider.floatButton.backTopIcon supplies the FloatButtonBackTop icon. As in
-upstream 6.6.8, FloatButton's global class, style, and semantic slots are declared
+ConfigProvider.floatButton.backTopIcon supplies the FloatButtonBackTop icon,
+including nested arrays. As in upstream 6.6.8, FloatButton's global class,
+style, and semantic slots are declared
 but unused. Local props apply. A nested provider inherits its config when
 undefined and replaces it as a whole when given an object.
 

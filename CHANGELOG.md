@@ -11,6 +11,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Render nested content arrays in Popover, Popconfirm, and AvatarGroup's
   overflow panel, with the popup cache applying to the array entries.
+- Support nested labels and icons in Button, FloatButton and its members,
+  and Popconfirm actions, including custom loading indicators.
+- Render direct FloatButton tooltip arrays as Tooltip content.
 
 ### Fixed
 

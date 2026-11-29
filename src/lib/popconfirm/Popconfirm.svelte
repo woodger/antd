@@ -164,8 +164,21 @@
     return {
       ...current,
       title: captureRenderContent(current.title),
-      description: captureRenderContent(current.description)
+      description: captureRenderContent(current.description),
+      icon: captureRenderContent(current.icon),
+      okText: captureRenderContent(current.okText),
+      cancelText: captureRenderContent(current.cancelText),
+      okButtonProps: captureAction(current.okButtonProps),
+      cancelButtonProps: captureAction(current.cancelButtonProps)
     };
+  }
+
+  // Snapshot only the nested icon, leaving handlers and the action's href type intact.
+  function captureAction<T extends PopconfirmActionOptions>(options: T | undefined) {
+    if (options && Array.isArray(options.icon)) {
+      return { ...options, icon: captureRenderContent(options.icon) };
+    }
+    return options;
   }
 
   $effect.pre(() => {
@@ -291,8 +304,7 @@
     <div class={`${rendered.prefix}-message`}>
       {#if showIcon}<span class={[`${rendered.prefix}-message-icon`, rendered.semantics.classNames.icon]}
         style={rendered.semantics.styles.icon} aria-hidden="true"><span class="anticon">{#if rendered.icon === undefined}<Icon name="warning" />
-        {:else if typeof rendered.icon === 'function'}{@render rendered.icon()}
-        {:else if typeof rendered.icon !== 'boolean'}{rendered.icon}{/if}</span></span>{/if}
+        {:else}<RenderContent value={rendered.icon} />{/if}</span></span>{/if}
       <div data-ant-popconfirm-message-text="" class={`${rendered.prefix}-message-text`}>
         <div id={titleId} class={[`${rendered.prefix}-title`, rendered.semantics.classNames.title]}
           style={rendered.semantics.styles.title}><RenderContent value={rendered.title} /></div>
