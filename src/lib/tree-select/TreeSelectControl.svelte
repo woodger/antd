@@ -1,7 +1,7 @@
 <script lang="ts" generics="ValueType extends TreeSelectValue = TreeSelectValue, Data extends object = TreeSelectNode, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends TreeSelectEditorElement = HTMLInputElement">
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
-  import { flushSync, onMount, tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import type {
     TreeSelectProps,
     TreeSelectSearchConfig,
@@ -42,11 +42,8 @@
   import { createTreeSelectComponentAnchor } from './tree-select-component-anchor.dom';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from './tree-select-align.dom';
   import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
-  import { treeSelectMotionName } from './tree-select-motion.engine';
-  import { treeSelectMotionCss } from './tree-select-motion-css.engine';
-  import {
-    createTreeSelectPopupMotion, type TreeSelectPopupMotionState
-  } from './tree-select-motion.dom';
+  import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
+  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
   import {
     getPopupPlacement, type PopupFlipCache, type PopupSourceAlign
   } from '../popup/popup-position.engine';
@@ -188,8 +185,8 @@
   const runtimeStyles = useRuntimeStyles();
   let selectPrefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
   let treePrefixCss = $derived(runtimeStyles && getTreeSelectPrefixCss(treePrefix, rootPrefix));
-  let popupMotionName = $derived(treeSelectMotionName(animation, transitionName, prefix, rootPrefix));
-  let popupMotionCss = $derived(runtimeStyles && treeSelectMotionCss(prefix, rootPrefix));
+  let popupMotionName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
+  let popupMotionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('treeSelect', () => ({ variant }));
   let appearance = $derived(variantContext.variant);
   const form = useForm();
@@ -353,13 +350,16 @@
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !tagsReady
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
-  let popupMotionState = $state.raw<TreeSelectPopupMotionState>({
-    revision: 0, running: false, present: false, renderReady: true
-  });
-  let popupPresent = $derived(visible || popupMotionState.present);
-  let popupMotion: ReturnType<typeof createTreeSelectPopupMotion> | undefined;
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
+  const popupMotion = createSelectPopupMotion({
+    get visible() { return visible; },
+    get name() { return popupMotionName; },
+    get enabled() { return tokens.token.motion; },
+    get alignment() { return popupAlignment; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  let popupPresent = $derived(visible || popupMotionState.present);
   let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion));
   let sourceAlignmentUsed = $state(untrack(() => popupAlign !== undefined
     || builtinPlacements !== undefined || config.popupOverflow !== undefined));
@@ -650,7 +650,7 @@
         renderReady: popupMotionState.renderReady,
         constrainX: !sourceAlignmentUsed,
         motion: popupMotionState,
-        onMotionTransitionEnd: event => popupMotion?.complete(event.revision),
+        onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
         container: getPopupContainer || config.getPopupContainer
           ? surface.parentNode as HTMLElement | ShadowRoot : surface.ownerDocument.body
       })),
@@ -727,41 +727,12 @@
       sourceAnchor?.destroy();
     };
   });
-  function attachPopupMotion(node: HTMLElement) {
-    const current = createTreeSelectPopupMotion(node, {
-      publish(state, commit) {
-        popupMotionState = state;
-        if (commit) flushSync();
-        // Phase classes can change the CSS plane inside this RAF; numeric alignment stays paused.
-        queueMicrotask(() => popupAlignment?.refreshFrame());
-      },
-      async prepare() {
-        await tick();
-        popupAlignment?.forceAlign();
-        await Promise.resolve();
-      },
-      visibleChanged(next) {
-        if (next) popupAlignment?.forceAlign();
-      }
-    });
-    popupMotion = current;
-    $effect(() => {
-      const next = visible;
-      const name = popupMotionName;
-      const enabled = tokens.token.motion;
-      untrack(() => current.sync(next, name, enabled));
-    });
-    return () => {
-      current.destroy();
-      if (popupMotion === current) popupMotion = undefined;
-    };
-  }
   $effect(() => {
     const state = popupMotionState;
     if (sourceAlignmentUsed || visible || shown || !state.running) {
       return;
     }
-    const motion = popupMotion;
+    const motion = popupMotion.current;
     let active = true;
     // Native hides offscreen triggers. Their cancelled CSS effects cannot finish a closed panel.
     queueMicrotask(() => {
@@ -1750,7 +1721,7 @@
     rootClassName, classes.root, classes.popup.root
   ]} style={initialPopupStyle}
   {@attach popupStyle.attach}
-  {@attach attachPopupMotion}
+  {@attach popupMotion.attach}
   {@attach portal}
   onfocusout={blurWithin} onmousedown={customPopup ? popupMouseDown : undefined}>
   {#snippet menu()}

@@ -34,7 +34,7 @@
   } from './cascader.engine';
   import { connectCascaderTags, measureCascaderInput } from './cascader.dom';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
   import { getCascaderPrefixCss } from './cascader-prefix.engine';
@@ -49,6 +49,8 @@
   import { getSelectTagText } from '../select/select-tag-text.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
+  import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
+  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
@@ -98,6 +100,8 @@
     classNames,
     styles,
     popupMatchSelectWidth = false,
+    animation,
+    transitionName,
     placement,
     popupAlign,
     builtinPlacements,
@@ -133,6 +137,7 @@
     semanticProps?: CascaderProps<OptionType, Multiple>;
   } = $props();
   const config = useConfig();
+  const tokens = useToken();
   let selectPrefix = $derived(config.getPrefixCls('select', prefixCls));
   let cascaderPrefix = $derived(config.getPrefixCls('cascader', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
@@ -143,6 +148,12 @@
   );
   let cascaderPrefixCss = $derived(
     runtimeStyles && getCascaderPrefixCss(cascaderPrefix, selectPrefix, rootPrefix)
+  );
+  const popupMotionName = $derived(
+    selectPopupMotionName(animation, transitionName, selectPrefix, rootPrefix)
+  );
+  const popupMotionCss = $derived(
+    runtimeStyles && !panel && selectPopupMotionCss(selectPrefix, rootPrefix)
   );
   const variantContext = useVariant('cascader', () => ({ variant }));
   const controlRef = {
@@ -238,6 +249,15 @@
     current?: ReturnType<typeof createTreeSelectAlign>;
     snapshot?: TreeSelectAlignSnapshot;
   } = { open: false };
+  const popupMotion = createSelectPopupMotion({
+    get visible() { return popupVisible; },
+    get name() { return popupMotionName; },
+    get enabled() { return tokens.token.motion; },
+    get hidden() { return !shown; },
+    get alignment() { return alignment.current; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  const popupPresent = $derived(popupVisible || popupMotionState.present);
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
   let tagCount = $derived(maxTagCount === 'responsive' ? responsiveCount
@@ -252,7 +272,13 @@
     css.popup.root,
     typeof popupMatchSelectWidth === 'number' ? `width:${popupMatchSelectWidth}px` : undefined
   ].filter(Boolean).join(';'));
-  let popupLayers = $derived([componentStyle, layer.style, popupStyle]);
+  let popupLayers = $derived([
+    componentStyle,
+    layer.style,
+    !popupVisible ? 'pointer-events:none' : undefined,
+    popupMotionState.style,
+    popupStyle
+  ]);
   const popupOverlay = createOverlayStyle(() => popupLayers);
   const portal = createPopupContainer(() => ({
     open: popupVisible,
@@ -376,7 +402,7 @@
   });
   $effect(() => {
     // Use resolved visibility so changing the prop spread preserves the alignment cache.
-    if (!popupVisible || !popup || !anchor) {
+    if (!popupPresent || !popup || !anchor) {
       return;
     }
     const trigger = anchor;
@@ -389,6 +415,10 @@
       popupOverflow: config.popupOverflow,
       style: serializeInlineStyleLayers(popupLayers),
       open: popupVisible,
+      inMotion: popupMotionState.running,
+      renderReady: popupMotionState.renderReady,
+      motion: popupMotionState,
+      onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
       container: getPopupContainer || config.getPopupContainer
         ? surface.parentNode as HTMLElement | ShadowRoot : surface.ownerDocument.body
     })), undefined, alignment.snapshot));
@@ -402,6 +432,7 @@
       maxWidth: false,
       constrainWidth: false,
       allowOffscreenAnchor: true,
+      get interactive() { return untrack(() => popupVisible); },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
       get preserveFocus() { return untrack(() => !children); },
@@ -423,7 +454,8 @@
       if (alignment.open) alignment.snapshot = source.snapshot();
       if (alignment.current === source) alignment.current = undefined;
       source.destroy();
-      const retarget = alignment.open && surface.isConnected && root?.isConnected && anchor !== trigger;
+      const retarget = surface.isConnected && root?.isConnected && anchor !== trigger
+        && (alignment.open || popupMotionState.present);
       disconnectPopup(Boolean(retarget));
     };
   });
@@ -799,7 +831,7 @@
     onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onScroll={onPopupScroll} />
 {/snippet}
 
-{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`cascader-control-prefix:${selectPrefix}:${rootPrefix}`} />{/if}{#if cascaderPrefixCss}<ThemeScopeStyle css={cascaderPrefixCss} scope={`cascader-prefix:${cascaderPrefix}:${selectPrefix}:${rootPrefix}`} />{/if}{#if panel}
+{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`cascader-control-prefix:${selectPrefix}:${rootPrefix}`} />{/if}{#if cascaderPrefixCss}<ThemeScopeStyle css={cascaderPrefixCss} scope={`cascader-prefix:${cascaderPrefix}:${selectPrefix}:${rootPrefix}`} />{/if}{#if popupMotionCss}<ThemeScopeStyle css={popupMotionCss} scope={`cascader-popup-motion:${selectPrefix}:${rootPrefix}`} />{/if}{#if panel}
   <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-path-choice-panel
     data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined} {...attributes} bind:this={root} id={controlId} dir={resolvedDirection}
     class={[`${cascaderPrefix}-panel ant-cascader-css-var`, !options.length && `${cascaderPrefix}-panel-empty`,
@@ -1024,17 +1056,21 @@
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
-        bind:this={popup} popover="manual" hidden={!visible || !shown}
+        data-ant-cascader-motion
+        bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,
           cascaderTheme.className,
           cascaderTheme.className && `${cascaderPrefix}-source-theme`,
           rtl && `${cascaderPrefix}-dropdown-rtl`,
           alignedPopupPlacement && `${selectPrefix}-dropdown-placement-${alignedPopupPlacement}`,
+          popupMotionState.className,
+          !popupPresent && `${selectPrefix}-dropdown-hidden`,
           rootClassName, classes.popup.root
         ]} dir={resolvedDirection}
         style={initialPopupStyle}
         {@attach popupOverlay.attach}
+        {@attach popupMotion.attach}
         {@attach portal}
         onfocusout={blurWithin}>
         {#if popupRender}<CascaderPopupContent {popupRender} menu={menus} />

@@ -1,11 +1,11 @@
 /** rc-motion1.3.3 useStatus/useStepQueue, Trigger3.10.1 Popup; MIT, vendor licenses. */
 import { createCssMotionFrame } from '../motion/css-motion-frame.dom';
-import type { TreeSelectMotionFrameState } from './tree-select-motion-frame.dom';
+import type { TreeSelectMotionFrameState } from '../tree-select/tree-select-motion-frame.dom';
 
 type MotionStatus = NonNullable<TreeSelectMotionFrameState['status']>;
 type MotionStep = NonNullable<TreeSelectMotionFrameState['step']>;
 
-export interface TreeSelectPopupMotionState extends TreeSelectMotionFrameState {
+export interface SelectPopupMotionState extends TreeSelectMotionFrameState {
   running: boolean;
   present: boolean;
   renderReady: boolean;
@@ -14,10 +14,10 @@ export interface TreeSelectPopupMotionState extends TreeSelectMotionFrameState {
 }
 
 /** Visible changes drive phases; name/context updates preserve an already active Source phase. */
-export function createTreeSelectPopupMotion(
+export function connectSelectPopupMotion(
   node: HTMLElement,
   options: {
-    publish: (state: TreeSelectPopupMotionState, commit?: boolean) => void;
+    publish: (state: SelectPopupMotionState, commit?: boolean) => void;
     prepare: () => void | Promise<unknown>;
     visibleChanged: (visible: boolean) => void;
   }
@@ -32,7 +32,7 @@ export function createTreeSelectPopupMotion(
   let enabled = true;
   let status: MotionStatus | undefined;
   let step: MotionStep | undefined;
-  let rendered: Pick<TreeSelectPopupMotionState, 'present' | 'className' | 'style'> = {
+  let rendered: Pick<SelectPopupMotionState, 'present' | 'className' | 'style'> = {
     present: false
   };
 
@@ -128,6 +128,16 @@ export function createTreeSelectPopupMotion(
     finish();
   }
 
+  /** A hidden surface cannot paint the leave phase or emit its CSS end event. */
+  function finishHiddenLeave(current: number) {
+    if (!active || current !== revision || visible || status !== 'leave') {
+      return;
+    }
+
+    step = undefined;
+    finish();
+  }
+
   function handleEnd(event: Event) {
     if (event.target === node) complete();
   }
@@ -136,6 +146,7 @@ export function createTreeSelectPopupMotion(
 
   return {
     complete,
+    finishHiddenLeave,
     sync(next: boolean, nextName: string, motionEnabled: boolean) {
       if (!active) {
         return;

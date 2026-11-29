@@ -1,0 +1,3023 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js"
+  },
+  "ssr": {
+    "expanded": "false",
+    "popup": false,
+    "leaks": []
+  },
+  "cases": [
+    {
+      "name": "default",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.945,
+          "scaleY": 0.989,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "custom",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-enter",
+            "audit-cascader-enter-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-enter",
+            "audit-cascader-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-enter",
+            "audit-cascader-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-enter",
+            "audit-cascader-renamed-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-enter",
+            "audit-cascader-renamed-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-enter",
+            "audit-cascader-renamed-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-leave",
+            "audit-cascader-renamed-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-leave",
+            "audit-cascader-renamed-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-leave",
+            "audit-cascader-renamed-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-enter",
+            "audit-cascader-renamed-enter-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-renamed-enter",
+            "audit-cascader-renamed-enter-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "animation-priority",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-appear",
+            "leaf-choice-dropdown-audit-spin-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-leave",
+            "leaf-choice-dropdown-audit-spin-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-leave",
+            "leaf-choice-dropdown-audit-spin-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "leaf-choice-dropdown-audit-spin-leave",
+            "leaf-choice-dropdown-audit-spin-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "top-placement",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.945,
+          "scaleY": 0.989,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideDownOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "empty-name",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "disabled",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "initial-open",
+      "initial": {
+        "phases": [
+          "audit-cascader-appear",
+          "audit-cascader-appear-prepare"
+        ],
+        "visible": true,
+        "pointerEvents": "auto",
+        "opacity": 1,
+        "scaleY": 1,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "true",
+        "draft": {
+          "value": "Initial draft",
+          "selection": [
+            13,
+            13
+          ]
+        },
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-appear",
+            "audit-cascader-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-leave",
+            "audit-cascader-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "cascaderAuditOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    },
+    {
+      "name": "transition",
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "pointerEvents": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "editorFocused": false,
+        "expanded": "false",
+        "leaks": []
+      },
+      "steps": [
+        {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-start"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 0.75,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-appear",
+            "audit-cascader-transition-appear-active"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "true",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-leave",
+            "audit-cascader-transition-leave-start"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-leave",
+            "audit-cascader-transition-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [
+            "audit-cascader-transition-leave",
+            "audit-cascader-transition-leave-active"
+          ],
+          "visible": true,
+          "pointerEvents": "none",
+          "opacity": 1,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "pointerEvents": "none",
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": true,
+          "expanded": "false",
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "leaks": []
+        }
+      ]
+    }
+  ]
+}

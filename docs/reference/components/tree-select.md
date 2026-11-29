@@ -669,8 +669,8 @@ off named transition. Local dropdown and shared motion
 namespaces are independent. The consumer supplies CSS for a
 custom name. The `tree-select-popup-motion` recipe ports 110
 rules and eight slide and move keyframes from the pinned
-bundle, scoped to TreeSelect popup and leaving adjacent
-Selects intact. Canonical CSS is in `styles.css`.
+bundle. Its selectors target TreeSelect and Cascader popup
+owners. Canonical CSS is in `styles.css`.
 `tree-select-popup-motion-prefix` generates a custom namespace
 template without new canonical SSR head scopes.
 

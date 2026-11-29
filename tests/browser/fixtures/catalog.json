@@ -1216,6 +1216,11 @@
     "root": "cascader-alignment-fixture"
   },
   {
+    "id": "cascader-motion",
+    "module": "./CascaderMotionFixtures.svelte",
+    "root": "cascader-motion-fixture"
+  },
+  {
     "id": "transfer",
     "module": "./TransferFixtures.svelte",
     "root": "transfer-fixture"

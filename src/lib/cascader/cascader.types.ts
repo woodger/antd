@@ -79,6 +79,8 @@ export interface CascaderSemantic {
     variant: 'outlined' | 'borderless' | 'filled' | 'underlined';
     /** Resolved Form status. The local Cascader.status accepts error or warning. */
     status?: FormValidateStatus;
+    animation?: string;
+    transitionName?: string;
     popupAlign?: CascaderPopupAlign;
     builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
     /** The remaining source props pass through as provided. Narrow their types before use. */
@@ -212,6 +214,10 @@ export interface CascaderProps<
   styles?: CascaderSemanticValue<string>;
   /** @defaultValue false */
   popupMatchSelectWidth?: boolean | number;
+  /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
+  animation?: string;
+  /** Undefined uses the shared slide-up name. An empty string disables named motion. */
+  transitionName?: string;
   /**
    * The local getter overrides ConfigProvider. Custom children provide their own DOM trigger.
    * CascaderPanel uses no popup container.

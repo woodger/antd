@@ -6016,7 +6016,7 @@
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "Popup motion, React components and ref shapes, development warnings, ValueField inference, and fully generic semantic props remain open. Popup alignment and renderEmpty have their own verified entries."
+          "note": "The inherited choiceTransitionName field is pending. rc-select 1.10.1 omits it from the Attributes passed through SelectInput. React components and ref shapes, development warnings, ValueField inference, and fully generic semantic props remain open. Popup motion, popup alignment, and renderEmpty have their own verified entries."
         },
         {
           "id": "cascader-theme-tokens",
@@ -6234,6 +6234,42 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "Ant Design 6.6.8 with rc-cascader 1.22.0, rc-select 1.10.1, and the shared rc-trigger alignment controller. Two matching React UMD captures cover four cases and eight states. A local align shallowly overrides the selected placement, and an empty map replaces defaults. Map-only changes update the placement class and keep cached coordinates until the next alignment trigger, exercised by resizing the viewport. With no active entry, a local align update schedules a measurement. Numeric and percentage offsets, target offsets, search, caret, focus, and popup identity match the capture. Semantic callbacks receive the original objects. SSR keeps the popup shell hidden and leaves alignment settings out of DOM attributes."
+        },
+        {
+          "id": "popup-motion",
+          "title": "Cascader popup motion, retained content, and CSS names",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/popup/select-popup-motion.dom.ts",
+            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/select-popup-motion.engine.ts",
+            "tools/ant-design-css-recipes.json",
+            "tests/reference/ant-design-cascader-motion-reference.json",
+            "tests/browser/cascader/cascader-motion.spec.ts",
+            "tests/browser/cascader/cascader-motion-hydration.spec.ts",
+            "tests/package/cascader/cascader-motion.ssr.test.ts",
+            "tests/package/cascader/cascader-motion.types.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 React UMD captures cover eight cases. Animation takes precedence over transitionName. Default and namespaced slide and move styles use the verified shared Select recipe. Appear, enter, leave, descendant event isolation, disabled motion preparation, custom CSS animations and transitions, live names, interrupted leave, and retained draft match the measured contract. Both popup owners use the same phase controller. The initially open shell hydrates with the same input, focus, draft, and selection."
+        },
+        {
+          "id": "native-popup-motion-frame",
+          "title": "Native fixed Cascader popup and initially open server shell",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/tree-select-motion-frame.dom.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/reference/ant-design-cascader-motion-reference.json",
+            "tests/browser/cascader/cascader-motion.spec.ts",
+            "tests/browser/cascader/cascader-motion-hydration.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "React uses an absolute popup. Native preserves its fixed top layer, projecting suppressed transform transitions onto a WAAPI Animation on the same node. The raw reference retains the CSS transition constructor and the port checks the clock and visual progress in its native frame. A leave settles when the trigger has no layout and the Native surface is hidden, preserving the closed state when the trigger returns. In the initially open SSR case React records aria-expanded=false and an absent popup, while Native retains its existing configured open state and hidden hydration shell. Unedited defaultValue inputs keep the native initial caret. Dirty drafts and selection are checked directly."
         }
       ]
     },
@@ -14569,11 +14605,11 @@
         "tests/browser/tree-select-semantic-metrics.ts",
         "tests/browser/tree-select/tree-select-semantic.spec.ts",
         "tests/package/tree-select/tree-select-semantic.ssr.test.ts",
-        "src/lib/tree-select/tree-select-motion.engine.ts",
-        "src/lib/tree-select/tree-select-motion.engine.test.ts",
-        "src/lib/tree-select/tree-select-motion.dom.ts",
+        "src/lib/popup/select-popup-motion.engine.ts",
+        "src/lib/popup/select-popup-motion.engine.test.ts",
+        "src/lib/popup/select-popup-motion.dom.ts",
         "src/lib/motion/css-motion-frame.dom.ts",
-        "src/lib/tree-select/tree-select-motion-css.engine.ts",
+        "src/lib/popup/select-popup-motion.model.svelte.ts",
         "src/lib/tree-select/tree-select-motion-frame.dom.ts",
         "src/lib/tree-select/tree-select-align.dom.ts",
         "src/lib/tree-select/tree-select-align-surface.dom.ts",
@@ -15701,11 +15737,11 @@
           "evidence": [
             "src/lib/tree-select/TreeSelectControl.svelte",
             "src/lib/tree-select/tree-select.types.ts",
-            "src/lib/tree-select/tree-select-motion.engine.ts",
-            "src/lib/tree-select/tree-select-motion.engine.test.ts",
-            "src/lib/tree-select/tree-select-motion.dom.ts",
+            "src/lib/popup/select-popup-motion.engine.ts",
+            "src/lib/popup/select-popup-motion.engine.test.ts",
+            "src/lib/popup/select-popup-motion.dom.ts",
             "src/lib/motion/css-motion-frame.dom.ts",
-            "src/lib/tree-select/tree-select-motion-css.engine.ts",
+            "src/lib/popup/select-popup-motion.model.svelte.ts",
             "src/lib/tree-select/tree-select-motion-frame.dom.ts",
             "src/lib/tree-select/tree-select-align.dom.ts",
             "src/lib/tree-select/tree-select-align-surface.dom.ts",
