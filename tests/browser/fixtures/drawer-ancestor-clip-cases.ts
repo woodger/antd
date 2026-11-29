@@ -17,9 +17,10 @@ const extentPoints = [[112, 225], [147, 225], [178, 225], [285, 225], [442, 225]
 const standardPolygon = '<polygon points=".065,.18 .73,.1 .88,.7 .15,.58"/>';
 
 /** Shares the trusted clip definition between the browser fixture and the upstream capture. */
-function definition(units: 'userSpaceOnUse' | 'objectBoundingBox', children: string) {
+function definition(units: 'userSpaceOnUse' | 'objectBoundingBox', children: string, attributes = '') {
+  const extra = attributes ? ` ${attributes}` : '';
   return '<svg width="0" height="0" aria-hidden="true"><defs>'
-    + `<clipPath id="drawer-portal-clip" clipPathUnits="${units}">${children}</clipPath>`
+    + `<clipPath id="drawer-portal-clip" clipPathUnits="${units}"${extra}>${children}</clipPath>`
     + '</defs></svg>';
 }
 
@@ -30,6 +31,54 @@ const compoundDefinition = '<svg width="310" height="140" viewBox="0 0 100 50" a
   + '<path clip-rule="evenodd" d="M.03 .15 H.90 V.72 H.03 Z M.20 .28 H.55 V.61 H.20 Z"/>'
   + '<ellipse cx=".36" cy=".42" rx=".07" ry=".13" transform="translate(.03 -.01)"/>'
   + '</clipPath></g></defs></svg>';
+
+const reusedDefinition = '<svg width="180" height="80" viewBox="0 0 2 1" aria-hidden="true" '
+  + 'style="position:absolute;pointer-events:none"><defs><g transform="translate(8 12)">'
+  + '<polygon id="drawer-portal-shape" points=".065,.18 .73,.1 .88,.7 .15,.58" '
+  + 'transform="translate(.02 .06)"/></g><g transform="translate(3 10)">'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox" transform="translate(11 -5)">'
+  + '<use href="#drawer-portal-shape" x=".02" y=".03" transform="scale(.94)"/>'
+  + '</clipPath></g></defs></svg>';
+
+const reusedWindingDefinition = '<svg width="180" height="80" viewBox="0 0 2 1" aria-hidden="true" '
+  + 'style="position:absolute;pointer-events:none"><defs>'
+  + '<path id="drawer-portal-shape" d="M.03 .08 H.73 V.65 H.03 Z M.20 .23 H.45 V.51 H.20 Z"/>'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox" clip-rule="evenodd">'
+  + '<use href="#drawer-portal-shape" x="7%" y="10%"/>'
+  + '</clipPath></defs></svg>';
+
+const nestedChildDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
+  + '<clipPath id="drawer-portal-child" clipPathUnits="objectBoundingBox">'
+  + '<rect x=".28" y=".10" width=".42" height=".63"/></clipPath>'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">'
+  + '<polygon points=".065,.18 .73,.1 .88,.7 .15,.58" clip-path="url(#drawer-portal-child)"/>'
+  + '<ellipse cx=".28" cy=".48" rx=".04" ry=".06"/>'
+  + '</clipPath></defs></svg>';
+
+const nestedResourceDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
+  + '<clipPath id="drawer-portal-end" clipPathUnits="objectBoundingBox">'
+  + '<rect x=".24" y=".32" width=".64" height=".49"/></clipPath>'
+  + '<clipPath id="drawer-portal-middle" clipPathUnits="userSpaceOnUse" clip-path="url(#drawer-portal-end)">'
+  + '<rect x="135" y="45" width="390" height="128"/></clipPath>'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox" '
+  + 'clip-path="url(#drawer-portal-middle)" transform="translate(34 -14)">'
+  + '<rect x=".10" y=".10" width=".65" height=".66"/>'
+  + '</clipPath></defs></svg>';
+
+const nestedCSSDefinition = definition('objectBoundingBox',
+  '<rect x=".13" y=".13" width=".67" height=".62" transform="translate(.04 .05)" '
+  + 'style="clip-path:inset(9% 33% 20% 17%) fill-box"/>');
+
+const clippedUseDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
+  + '<clipPath id="drawer-portal-shape-clip" clipPathUnits="objectBoundingBox">'
+  + '<rect x=".13" y=".12" width=".72" height=".84"/></clipPath>'
+  + '<clipPath id="drawer-portal-use-clip" clipPathUnits="objectBoundingBox">'
+  + '<rect x=".25" y=".19" width=".71" height=".73"/></clipPath>'
+  + '<polygon id="drawer-portal-shape" points=".065,.18 .73,.1 .88,.7 .15,.58" '
+  + 'clip-path="url(#drawer-portal-shape-clip)"/>'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">'
+  + '<use href="#drawer-portal-shape" x=".05" y=".06" clip-path="url(#drawer-portal-use-clip)"/>'
+  + '</clipPath></defs></svg>';
 
 export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
   {
@@ -132,6 +181,91 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     svgClip: compoundDefinition,
     size: 238,
     points: [[250, 204], [312, 240], [410, 249], [389, 279], [439, 250], [553, 235], [555, 343]]
+  },
+  {
+    name: 'ancestor-svg-perspective-use',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: reusedDefinition,
+    size: 238,
+    points: [
+      [215, 167], [315, 233], [270, 240], [440, 233], [553, 235],
+      [552, 310], [180, 197], [620, 325], [546, 278]
+    ]
+  },
+  {
+    name: 'ancestor-svg-use-winding',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: reusedWindingDefinition,
+    size: 238,
+    points: [[240, 205], [287, 211], [342, 261], [365, 229], [527, 221], [549, 309], [631, 331]]
+  },
+  {
+    name: 'ancestor-svg-nested-child',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: nestedChildDefinition,
+    size: 238,
+    points: [[215, 167], [315, 233], [332, 254], [270, 240], [440, 233], [553, 235], [552, 310]]
+  },
+  {
+    name: 'ancestor-svg-nested-resource',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: nestedResourceDefinition,
+    size: 238,
+    points: [[305, 212], [335, 215], [440, 233], [552, 235], [642, 235], [552, 289], [466, 286]]
+  },
+  {
+    name: 'ancestor-svg-resource-transform',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: definition('objectBoundingBox', '<rect x=".10" y=".10" width=".65" height=".66"/>',
+      'transform="translate(34 -14)"'),
+    size: 238,
+    points: [[240, 210], [260, 210], [370, 260], [553, 235], [552, 309], [505, 331]]
+  },
+  {
+    name: 'ancestor-svg-resource-css-transform',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: definition('objectBoundingBox', '<rect x=".10" y=".10" width=".40" height=".40"/>',
+      'style="translate:34px -14px;rotate:5deg;scale:1.03 .98;transform-origin:0 0"'),
+    size: 238,
+    points: [[225, 191], [249, 202], [312, 200], [490, 230], [519, 234], [465, 266], [338, 263]]
+  },
+  {
+    name: 'ancestor-svg-nested-css',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: nestedCSSDefinition,
+    size: 238,
+    points: [[250, 215], [299, 227], [345, 229], [548, 233], [524, 260], [392, 296], [446, 276]]
+  },
+  {
+    name: 'ancestor-svg-nested-use',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: clippedUseDefinition,
+    size: 238,
+    points: [[305, 230], [378, 253], [520, 240], [543, 253], [545, 313], [595, 305], [636, 245]]
   },
   {
     name: 'ancestor-perspective-inset',

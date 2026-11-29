@@ -14,6 +14,12 @@ export type DrawerClipRadii = readonly [PopupPlanePoint, PopupPlanePoint, PopupP
 export interface DrawerClipOutline {
   contours: readonly (readonly PopupPlanePoint[])[];
   evenOdd: boolean;
+  clips?: readonly DrawerClipOutlineGroup[];
+}
+
+export interface DrawerClipOutlineGroup {
+  outlines: readonly DrawerClipOutline[];
+  clips?: readonly DrawerClipOutlineGroup[];
 }
 
 interface Line {

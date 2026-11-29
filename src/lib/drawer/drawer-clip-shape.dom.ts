@@ -20,7 +20,7 @@ export function createDrawerClipShapeReader(document: Document) {
   return read;
 
   /** Samples only when the caller needs a new contour for a shape or reference size. */
-  function read(shape: string, width: number, height: number) {
+  function read(shape: string, width: number, height: number, scale = 1) {
     const motionPath = shape.replace(/^path\(\s*(?:evenodd|nonzero)\s*,\s*/, 'path(');
     marker.style.removeProperty('offset-path');
     marker.style.setProperty('offset-path', `${motionPath} border-box`, 'important');
@@ -28,21 +28,27 @@ export function createDrawerClipShapeReader(document: Document) {
 
     frame.style.setProperty('width', `${width}px`, 'important');
     frame.style.setProperty('height', `${height}px`, 'important');
+    frame.style.setProperty('zoom', String(scale), 'important');
     document.documentElement.append(frame);
     try {
       const bounds = frame.getBoundingClientRect();
+      const contours = sampleDrawerClipContours(readAt, pathEnd);
       return {
-        contours: sampleDrawerClipContours(readAt, pathEnd),
+        contours: scale === 1 ? contours : contours.map(points =>
+          points.map(({ x, y }) => ({ x: x / scale, y: y / scale }))),
         evenOdd: /^(?:path|shape|polygon)\(\s*evenodd\b/.test(shape)
       };
 
-      /** Converts a point at the given progress back to the shape's CSS reference size. */
+      /** Samples normalized SVG lengths in projected pixels for the contour's error tolerance. */
       function readAt(progress: number) {
         marker.style.setProperty('offset-distance', `${progress * 100}%`, 'important');
         const point = marker.getBoundingClientRect();
         const scaleX = bounds.width && width ? width / bounds.width : 1;
         const scaleY = bounds.height && height ? height / bounds.height : 1;
-        return { x: (point.x - bounds.x) * scaleX, y: (point.y - bounds.y) * scaleY };
+        return {
+          x: (point.x - bounds.x) * scaleX * scale,
+          y: (point.y - bounds.y) * scaleY * scale
+        };
       }
     }
     finally {

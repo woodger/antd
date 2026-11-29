@@ -164,3 +164,38 @@ test('Drawer keeps paint, pointer dismissal and focus consistent when an ancesto
     await expect(events).toHaveText('true,pointerup,false');
     await expect(page.getByRole('button', { name: opener })).toBeFocused();
   });
+
+test('Drawer removes a nested SVG clip from an open masked editor', async ({ page }) => {
+  const sample = drawerAncestorClipCases.find(entry => entry.name === 'ancestor-svg-nested-child');
+  const referenceClip = reference.cases.find(entry => entry.name === sample?.name);
+  if (!sample || !referenceClip) throw new Error('Missing Drawer nested SVG measurements');
+  await open(page, sample.name);
+  await page.addStyleTag({ content: solidDrawerPaint });
+  await expectHits(page, sample.points, referenceClip.hits);
+
+  const modal = page.locator(dialog);
+  const original = await modal.elementHandle();
+  const draft = page.getByRole('textbox', { name: 'Drawer draft' });
+  await draft.fill('Draft behind the nested clip');
+  await draft.evaluate((node: HTMLInputElement) => node.setSelectionRange(0, 5));
+  const polygon = page.locator('#drawer-portal-clip polygon');
+  const maskPoint = [[315, 233]] as const;
+  expect(await sampleColors(page, maskPoint)).toEqual([backgroundPaint]);
+
+  await polygon.evaluate(node => { node.removeAttribute('clip-path'); });
+
+  await expectHits(page, maskPoint, ['mask']);
+  expect(await sampleColors(page, maskPoint)).toEqual([maskPaint]);
+  expect(await modal.evaluate((node, old) => node === old, original)).toBe(true);
+  await expect(draft).toBeFocused();
+  await expect(draft).toHaveValue('Draft behind the nested clip');
+  expect(await draft.evaluate((node: HTMLInputElement) => [
+    node.selectionStart, node.selectionEnd
+  ])).toEqual([0, 5]);
+
+  await page.mouse.click(315, 233);
+
+  await expect(modal).toHaveCount(0);
+  await expect(page.getByLabel('Drawer portal events')).toHaveText('true,pointerup,false');
+  await expect(page.getByRole('button', { name: opener })).toBeFocused();
+});

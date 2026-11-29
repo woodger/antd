@@ -315,14 +315,18 @@ reference boxes and winding rules for CSS shapes. Basic shapes can
 follow a relative perspective between the ancestor and the Drawer.
 SVG `url()` clips with direct geometry from the same document can extend
 past the source box in either `clipPathUnits` system, and their outlines
-can follow perspective. The projection preserves each shape's winding
-rule and the union of the shapes. Changes to a live SVG definition update
-the mask and panel while the same modal stays open.
+can follow perspective. SVG `<use>` can reuse that geometry with its own
+position, transform and inherited winding rule. A nested clip intersects
+the shape or the whole resource it belongs to. A clip on one shape leaves
+its siblings available for the union. The reference box is resolved at
+each link, including nested CSS basic shapes with an SVG fill box. Edits to
+an SVG definition update the mask and panel while the same modal stays open.
 
 For resources whose outlines are opaque to the Drawer, the browser applies
 the SVG clip when an affine mapping is available. A URL requiring projected
-outlines from text, reused graphics, nested clips, or external files can
-still leave the Drawer painted outside the author's clip.
+text outlines or geometry from an external file can still leave the Drawer
+painted outside the author's clip. A reused shape whose geometry changes
+when it inherits the instance's CSS variables can also project differently.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

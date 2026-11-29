@@ -19,7 +19,7 @@ import {
   unprojectDrawerClipPoint,
   type DrawerClipBox
 } from './drawer-overflow.engine';
-import { findDrawerSVGClip, readDrawerSVGClipOutlines } from './drawer-svg-clip.dom';
+import { createDrawerSVGClipReader, findDrawerSVGClip } from './drawer-svg-clip.dom';
 
 interface AncestorClip {
   node: HTMLElement;
@@ -52,6 +52,7 @@ export function createDrawerAncestorClipReader(
   view: DrawerWindow,
   readPlane: ReturnType<typeof createDrawerClipPlaneReader>
 ) {
+  const readSVGClip = createDrawerSVGClipReader(view);
   let readShape: ReturnType<typeof createDrawerClipShapeReader> | undefined;
   const outlines = new WeakMap<HTMLElement, {
     key: string;
@@ -127,14 +128,8 @@ export function createDrawerAncestorClipReader(
         return drawerCSSClipLayer(clip, extent, extent, affine);
       }
 
-      const outlines = resource && readDrawerSVGClipOutlines(
-        view,
-        resource,
-        border,
-        project,
-        Boolean(affine)
-      );
-      if (outlines) return { outlines };
+      const geometry = resource && readSVGClip(resource, border, project, Boolean(affine));
+      if (geometry) return geometry;
 
       // An opaque URL can be delegated to an affine SVG element in the browser.
       if (affine) return drawerCSSClipLayer(clip, border, border, affine);

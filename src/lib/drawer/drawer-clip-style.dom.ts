@@ -5,7 +5,7 @@ import { drawerReferenceBox, overflowRadii } from './drawer-overflow.dom';
 import {
   roundedDrawerClipCorners,
   type DrawerClipBox,
-  type DrawerClipOutline
+  type DrawerClipOutlineGroup
 } from './drawer-overflow.engine';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -17,7 +17,7 @@ export type DrawerAuthoredClip = { url: string; } | { points: PopupPlanePoint[];
   | { shape: string; reference: DrawerClipBox; };
 
 export type DrawerClipLayer = { points: readonly PopupPlanePoint[]; }
-  | { outlines: readonly DrawerClipOutline[]; }
+  | DrawerClipOutlineGroup
   | { value: string; extent: DrawerClipBox; viewBox?: string; transform?: string; };
 
 export interface DrawerClipping {
@@ -101,7 +101,7 @@ export function createDrawerClipStyle(dialog: HTMLDialogElement) {
       definitions[index] = definition;
       paintDefinition(definition, layer, previous);
       if (definition.svg.parentNode !== dialog) dialog.append(definition.svg);
-      previous = definition.url;
+      previous = definition.root.url;
     }
 
     releaseAfter(stack.length);
@@ -125,11 +125,10 @@ function paintDefinition(
   layer: DrawerClipLayer,
   previous: string | undefined
 ) {
-  const { svg, clip, rect } = definition;
-  if (previous) clip.setAttribute('clip-path', previous);
-  else clip.removeAttribute('clip-path');
+  const { svg, root, rect, defs, nested } = definition;
 
   if ('value' in layer) {
+    setClipReference(root.clip, previous);
     if (layer.viewBox) svg.setAttribute('viewBox', layer.viewBox);
     else svg.removeAttribute('viewBox');
     if (layer.transform) rect.setAttribute('transform', layer.transform);
@@ -137,32 +136,62 @@ function paintDefinition(
 
     setRect(rect, layer.extent);
     rect.style.clipPath = layer.value;
-    if (rect.parentNode !== clip) clip.replaceChildren(rect);
+    if (rect.parentNode !== root.clip) root.clip.replaceChildren(rect);
+    releaseNested(0);
     return;
   }
 
   svg.removeAttribute('viewBox');
-  const outlines = 'points' in layer
-    ? [{ contours: [layer.points], evenOdd: false }]
-    : layer.outlines;
-  paintOutlines(definition, outlines);
+  const group = 'points' in layer
+    ? { outlines: [{ contours: [layer.points], evenOdd: false }] }
+    : layer;
+  let used = 0;
+  paintGroup(root, group, previous);
+  releaseNested(used);
+
+  /** Chains group intersections and clips each shape before the browser unions the paths. */
+  function paintGroup(
+    { clip, paths }: ReturnType<typeof createClipResource>,
+    { outlines, clips }: DrawerClipOutlineGroup,
+    previousClip?: string
+  ) {
+    setClipReference(clip, paintIntersections(clips, previousClip));
+    for (const [index, outline] of outlines.entries()) {
+      const path = paths[index] ?? clip.ownerDocument.createElementNS(svgNamespace, 'path');
+      paths[index] = path;
+      path.setAttribute('clip-rule', outline.evenOdd ? 'evenodd' : 'nonzero');
+      path.setAttribute('d', outline.contours.map(svgContour).join(' '));
+      setClipReference(path, paintIntersections(outline.clips));
+    }
+    paths.length = outlines.length;
+    if (clip.childElementCount !== paths.length || paths[0]?.parentNode !== clip) {
+      clip.replaceChildren(...paths);
+    }
+  }
+
+  /** Retains definitions across geometry updates while preserving each intersection's scope. */
+  function paintIntersections(clips: readonly DrawerClipOutlineGroup[] | undefined, url?: string) {
+    for (const group of clips ?? []) {
+      const resource = nested[used] ?? createClipResource(svg.ownerDocument);
+      nested[used++] = resource;
+      if (!resource.clip.parentNode) defs.append(resource.clip);
+
+      paintGroup(resource, group, url);
+      url = resource.url;
+    }
+    return url;
+  }
+
+  /** Drops paths that are no longer referenced after a live SVG edit or a change to affine CSS. */
+  function releaseNested(length: number) {
+    for (const { clip } of nested.splice(length)) clip.remove();
+  }
 }
 
-/** Preserves each shape's winding rule and lets SVG union the child silhouettes. */
-function paintOutlines(
-  { clip, paths }: ReturnType<typeof createDefinition>,
-  outlines: readonly DrawerClipOutline[]
-) {
-  for (const [index, outline] of outlines.entries()) {
-    const path = paths[index] ?? clip.ownerDocument.createElementNS(svgNamespace, 'path');
-    paths[index] = path;
-    path.setAttribute('clip-rule', outline.evenOdd ? 'evenodd' : 'nonzero');
-    path.setAttribute('d', outline.contours.map(svgContour).join(' '));
-  }
-  paths.length = outlines.length;
-  if (clip.childElementCount !== paths.length || paths[0]?.parentNode !== clip) {
-    clip.replaceChildren(...paths);
-  }
+/** Clears stale nested references when an SVG shape or resource loses its clip. */
+function setClipReference(element: SVGElement, url: string | undefined) {
+  if (url) element.setAttribute('clip-path', url);
+  else element.removeAttribute('clip-path');
 }
 
 /** Sets the rectangle in the source reference box's units. */
@@ -175,7 +204,6 @@ function setRect(rect: SVGRectElement, box: DrawerClipBox) {
 
 /** Allocates one scoped clipping resource with an independent percentage reference box. */
 function createDefinition(document: Document) {
-  const id = `ant-drawer-clip-${++clipId}`;
   const svg = document.createElementNS(svgNamespace, 'svg');
   svg.setAttribute('width', '0');
   svg.setAttribute('height', '0');
@@ -184,13 +212,20 @@ function createDefinition(document: Document) {
   svg.style.pointerEvents = 'none';
 
   const defs = document.createElementNS(svgNamespace, 'defs');
-  const clip = document.createElementNS(svgNamespace, 'clipPath');
-  const paths: SVGPathElement[] = [];
+  const root = createClipResource(document);
+  const nested: ReturnType<typeof createClipResource>[] = [];
   const rect = document.createElementNS(svgNamespace, 'rect');
-  clip.id = id;
-  defs.append(clip);
+  defs.append(root.clip);
   svg.append(defs);
-  return { svg, clip, paths, rect, url: `url(#${id})` };
+  return { svg, defs, root, rect, nested };
+}
+
+/** Creates a separately addressable SVG union used by the dialog or by another clipping path. */
+function createClipResource(document: Document) {
+  const clip = document.createElementNS(svgNamespace, 'clipPath');
+  clip.id = `ant-drawer-clip-${++clipId}`;
+  const paths: SVGPathElement[] = [];
+  return { clip, paths, url: `url(#${clip.id})` };
 }
 
 /** Formats a polygon point in CSS pixel units. */
