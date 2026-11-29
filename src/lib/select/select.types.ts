@@ -4,6 +4,7 @@ import type { ComponentSize, RenderEmptyContent, SelectOption } from '../types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollConfig, VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { SelectComponents } from './select-components.types';
 import type { SelectOptionSnapshot } from './select-data.types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select-icons.types';
@@ -23,6 +24,8 @@ type SelectCustomStyleKey = `--${string}` | `Webkit${string}` | `Moz${string}` |
 export type SelectCSSProperties = SelectKnownCSSProperties
   | (SelectKnownCSSProperties & Readonly<Partial<Record<SelectCustomStyleKey, SelectCSSValue>>>);
 export type SelectStyle = string | SelectCSSProperties | null;
+/** Select panel alignment with pixel and percentage offsets. */
+export type SelectPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 export type SelectPopupContent = string | number | boolean | null | undefined
   | Snippet<[origin: Snippet]> | readonly SelectPopupContent[];
 /** Pure producer is also called when closed popup; nullish result does not replace the menu. */
@@ -253,8 +256,14 @@ export interface SelectProps<
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */
   transitionName?: string;
-  /** The physical angle of the popup; by default bottomLeft, in RTL – bottomRight. */
+  /** Physical popup corner. Defaults to bottomLeft or bottomRight in RTL. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
+  /** Shallow overrides for the alignment entry selected by placement. */
+  popupAlign?: SelectPopupAlign;
+  /** Replaces the built-in placement map, including when supplied as an empty object. */
+  builtinPlacements?: Readonly<Record<string, SelectPopupAlign>>;
+  /** Local writing direction. Undefined inherits ConfigProvider. */
+  direction?: 'ltr' | 'rtl';
   /** Local ?? ConfigProvider ?? true. false and numeric values keep the field width as the minimum. */
   popupMatchSelectWidth?: boolean | number;
   /** An omitted prop inherits ConfigProvider. An explicit undefined enables the upstream default. */

@@ -5204,7 +5204,26 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [],
-          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion. Остаются настройки placement, popupAlign, builtinPlacements и различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+        },
+        {
+          "id": "popup-placement",
+          "title": "AutoComplete popup alignment and local direction",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "src/lib/select/select.types.ts",
+            "src/lib/tree-select/tree-select-align.dom.ts",
+            "tests/reference/ant-design-select-alignment-reference.json",
+            "tests/browser/select/select-alignment.spec.ts",
+            "tests/browser/select/select-alignment-hydration.spec.ts",
+            "tests/package/select/select-alignment.ssr.test.ts",
+            "tests/package/select/select-alignment.types.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "AutoComplete delegates physical placement, local direction, popupAlign, and builtinPlacements to the shared Select alignment controller. The pinned React sample checks explicit RTL placement, live direction, the map class update before the next geometry measurement, and the configured scroll region. Search, caret, focus, popup identity, and semantic props survive live changes. SSR preserves the closed editor and consumes the alignment settings before DOM spreads."
         },
         {
           "id": "popup-motion",
@@ -12090,7 +12109,7 @@
             "src/lib/select/select.types.ts",
             "src/lib/select/Select.svelte"
           ],
-          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Popup motion покрыт в popup-motion. Остаются popupAlign, builtinPlacements и различия callback/search. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются."
+          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются."
         },
         {
           "id": "popup-motion",
@@ -12340,7 +12359,7 @@
         },
         {
           "id": "popup-placement",
-          "title": "Четыре физических placement и default по direction",
+          "title": "Physical popup positions, local direction, and alignment maps",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -12352,9 +12371,14 @@
             "tests/browser/fixtures/ant-design-popup-overflow-placement-ssr-reference.json",
             "tests/browser/popup/popup-overflow.spec.ts",
             "tests/package/popup/popup-overflow.ssr.test.ts",
+            "tests/reference/ant-design-select-alignment-reference.json",
+            "tests/browser/select/select-alignment.spec.ts",
+            "tests/browser/select/select-alignment-hydration.spec.ts",
+            "tests/package/select/select-alignment.ssr.test.ts",
+            "tests/package/select/select-alignment.types.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Current placement bottomLeft/bottomRight/topLeft/topRight consumed before DOM spread; omitted/undefined choose bottomLeft or bottomRight in RTL. Явный prop передаётся в Source cache/controller; ColorPicker format Select получает исходный bottomRight. Три дополнительных independently repeated UMD cases/9actions используют высокий viewport до открытия, чтобы topLeft не совпадал с автоматическим flip default; три DOM-free SSR сохраняют закрытую панель и отсутствие leaked props. Numeric nested popup sizes и прочий Select popup API этим переносом не заявлены."
+          "note": "Physical placement defaults to bottomLeft or bottomRight from local direction and then ConfigProvider. ColorPicker format Select requests bottomRight. Local popupAlign shallowly overrides the selected builtinPlacements entry. The empty map, percent offsets in a positioned portal, numeric overflow, position-only movement, and resize-triggered measurement match the pinned React sample. Two matching Ant Design 6.6.8 UMD runs cover nine Select family profiles and 20 states. The fixed popover retains its native DOM parent and projects the source position. SSR stays closed and preserves raw semantic settings without leaking their keys into HTML."
         },
         {
           "id": "popup-match-select-width",

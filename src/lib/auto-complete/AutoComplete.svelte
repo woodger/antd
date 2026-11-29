@@ -96,6 +96,10 @@
     defaultOpen = false,
     animation,
     transitionName,
+    placement,
+    popupAlign,
+    builtinPlacements,
+    direction: localDirection,
     showSearch,
     onChange,
     onSelect,
@@ -139,6 +143,10 @@
   type Entry = SelectDataRow<string, OptionType>;
   const config = useConfig();
   const tokens = useToken();
+  const direction = $derived(localDirection ?? config.direction);
+  const requestedPlacement = $derived(
+    placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
+  );
   let { virtual, ...nativeAttributes } = $derived(attributes);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
@@ -446,7 +454,9 @@
     const node = popup;
     const anchor = root;
     const source = untrack(() => createTreeSelectAlign(anchor, node, () => untrack(() => ({
-      placement: config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft',
+      placement: requestedPlacement,
+      popupAlign,
+      builtinPlacements,
       popupOverflow: config.popupOverflow,
       open: visible,
       inMotion: popupMotionState.running,
@@ -857,7 +867,7 @@
       disabled: blocked,
       readonly,
       required: attributes.required ?? field?.required,
-      dir: attributes.dir ?? config.direction,
+      dir: attributes.dir ?? direction,
       autocomplete: attributes.autocomplete ?? 'off',
       role: 'combobox',
       'aria-label': attributes['aria-label'] ?? field?.label,
@@ -1080,6 +1090,7 @@
     const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       ...remaining } = nativeAttributes;
     const generated = { ...remaining,
+      ...(localDirection !== undefined && remaining.dir === undefined ? { dir: localDirection } : {}),
       ...(Object.hasOwn(componentProps, 'name') ? { name } : {}),
       ...(Object.hasOwn(componentProps, 'readonly') ? { readonly } : {}),
       onfocusin: componentRootFocus, onfocusout: componentRootBlur,
@@ -1389,7 +1400,7 @@
   <SelectOptionList model={optionList} renderItem={optionRow} id={`${controlId}_list`}
     prefixCls={prefix} class={semantics.classes.popup.list} style={semantics.styles.popup.list}
     bind:listElement={menuElement}
-    direction={config.direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
+    {direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
     onScroll={onPopupScroll} />
 {:else}<div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox" id={`${controlId}_list`} aria-label={listLabel}>{#if typeof notFoundContent === 'function'}{@render notFoundContent()}{:else}{notFoundContent ?? ''}{/if}</div>{/if}
 {/snippet}
@@ -1409,10 +1420,10 @@
       bind:this={popup} popover="manual" hidden={!popupVisible || !shown}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
-          componentTheme.className && config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
+          componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
           popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
-          rootClassName, semantics.classes.popup.root]} dir={config.direction}
+          rootClassName, semantics.classes.popup.root]} dir={direction}
       {...selectStyleAttributes(popupRootStyle)} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
       onmouseenter={reservePointerUpdate}
@@ -1436,7 +1447,7 @@
   {...{ loadingIcon: selectIconAttribute(loadingIcon) }}
   data-ant-auto-complete-customize={Boolean(children) || undefined}
   data-ant-auto-complete-legacy-color={legacyColor || undefined}
-  bind:this={defaultRoot} dir={config.direction}
+  bind:this={defaultRoot} dir={direction}
   data-ant-auto-complete-component-input={Boolean(inputSlot) || undefined}
   {...selectComponentHydrationAttributes(Boolean(inputSlot))}
   {...inputSlot ? componentRootAttributes : {}}
@@ -1447,7 +1458,7 @@
       componentTheme.className,
       componentTheme.className && `${prefix}-source-theme`,
       componentTheme.className && showClear && `${prefix}-allow-clear`,
-      componentTheme.className && config.direction === 'rtl' && `${prefix}-rtl`,
+      componentTheme.className && direction === 'rtl' && `${prefix}-rtl`,
       `${prefix}-${appearance}`,
       resolvedSize === 'large' && `${prefix}-lg`,
       resolvedSize === 'small' && `${prefix}-sm`,
@@ -1460,7 +1471,7 @@
       loading && `${prefix}-loading`,
       feedback.isFormItemInput && `${prefix}-in-form-item`,
       children && `${prefix}-customize`,
-      compactClasses(prefix, config.direction, compact),
+      compactClasses(prefix, direction, compact),
       config.select?.class,
       className,
       semantics.rootClass

@@ -59,6 +59,10 @@ Moving the popup preserves Select tokens, search, focus, and FormData.
 ShadowRoot needs its own styles. Replacing a function with one that returns
 the same container preserves the field and list.
 
+`placement`, `direction`, `popupAlign`, and `builtinPlacements`
+follow Select. A local direction overrides the provider. An explicit
+placement still identifies a physical corner. [Popup alignment](select.md#popup-alignment)
+
 Arrow keys skip unavailable options. Enter or Tab selects the active option,
 and IME Enter skips selection. Backfill temporarily changes display text
 until confirmation. Rc-select runtime defaults defaultActiveFirstOption to

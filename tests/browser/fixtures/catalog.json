@@ -2368,6 +2368,11 @@
     "root": "select-popup-motion-fixture"
   },
   {
+    "id": "select-alignment",
+    "module": "./SelectAlignmentFixtures.svelte",
+    "root": "select-alignment-fixture"
+  },
+  {
     "id": "config-prefix",
     "module": "./ConfigPrefixFixtures.svelte",
     "root": "config-prefix-fixture"

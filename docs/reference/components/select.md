@@ -226,14 +226,33 @@ fixed native popover with field width, position updates,
 outside and Escape dismissal, and focus retention. Without a
 getter it keeps the existing DOM parent. `placement` accepts
 `bottomLeft`, `bottomRight`, `topLeft`, and `topRight`. The
-default is `bottomLeft` or `bottomRight` in RTL. The getter
+default is `bottomLeft` or `bottomRight` in RTL. A local
+`direction` overrides the provider for the field and list. The getter
 is skipped during SSR and before first opening. ShadowRoot
 requires its own styles. Replacing the getter with the same
-container preserves list DOM, search, and selection. Closing
-Select removes its list. AutoComplete retains its mounted
-popup until unmount. `?fixture=select-container` compares 32
+container preserves list DOM, search, and selection. The default
+Select list unmounts after its leave phase. AutoComplete retains a
+visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts)
+
+### Popup alignment
+
+`builtinPlacements` replaces the placement map, including when
+supplied as `{}`. `popupAlign` shallowly overrides the selected
+entry. Both use `SelectPopupAlign` for points, pixel and percentage
+offsets, target offsets, and overflow options.
+
+On an open panel, replacing the map can update the placement class at
+the cached coordinates. A later alignment trigger, such as a window
+resize, measures the new geometry. With an entry for the current
+placement, an offset update also waits for the next alignment trigger.
+Without an entry, changing `popupAlign` schedules a measurement.
+The editor, its text and selection, and the popup node survive these updates.
+[React capture](../../../tests/reference/ant-design-select-alignment-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-alignment.spec.ts) ·
+[Hydration](../../../tests/browser/select/select-alignment-hydration.spec.ts) ·
+[SSR](../../../tests/package/select/select-alignment.ssr.test.ts)
 
 `popupMatchSelectWidth` controls list width. `true` uses the
 field width, `false` sizes to content with field width as its

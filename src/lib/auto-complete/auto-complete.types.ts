@@ -4,8 +4,8 @@ import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 import type { SelectComponents } from '../select/select-components.types';
 import type {
-  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupRender, SelectRef,
-  SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
+  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupAlign,
+  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
 } from '../select/select.types';
 
 /** Shared Select methods. nativeElement and inputElement remain separate bindable props. */
@@ -134,6 +134,14 @@ export interface AutoCompleteProps<
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */
   transitionName?: string;
+  /** Physical popup corner. Defaults to bottomLeft or bottomRight in RTL. */
+  placement?: SelectProps['placement'];
+  /** Shallow overrides for the alignment entry selected by placement. */
+  popupAlign?: SelectPopupAlign;
+  /** Replaces the built-in placement map, including when supplied as an empty object. */
+  builtinPlacements?: Readonly<Record<string, SelectPopupAlign>>;
+  /** Local writing direction. Undefined inherits ConfigProvider. */
+  direction?: SelectProps['direction'];
   /** Inherits ConfigProvider.select. The combobox stays editable when false. */
   showSearch?: boolean | AutoCompleteSearchConfig<OptionType>;
   /** Free typing and selection. Clearing can emit undefined followed by an empty string. */

@@ -1077,6 +1077,7 @@ export type {
   SelectTagInfo,
   SelectCSSProperties,
   SelectStyle,
+  SelectPopupAlign,
   SelectPopupContent,
   SelectPopupRender,
   SelectPopupClassNames,

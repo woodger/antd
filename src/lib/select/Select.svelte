@@ -125,6 +125,9 @@
     animation,
     transitionName,
     placement,
+    popupAlign,
+    builtinPlacements,
+    direction: localDirection,
     popupMatchSelectWidth,
     listHeight = 256,
     listItemHeight,
@@ -174,6 +177,10 @@
 
   const config = useConfig();
   const tokens = useToken();
+  const direction = $derived(localDirection ?? config.direction);
+  const requestedPlacement = $derived(
+    placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
+  );
   let { virtual, title: rootTitle, ...nativeAttributes } = $derived(attributes);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
@@ -560,7 +567,7 @@
   const initialInputStyle = untrack(inputStyle.initialStyle);
   const initialContentStyle = untrack(() => serializeSelectStyle(semantics.styles.content));
   const initialSuffixStyle = untrack(() => serializeSelectStyle(semantics.styles.suffix));
-  let compactItemClasses = $derived(compactClasses(prefix, config.direction, compact));
+  let compactItemClasses = $derived(compactClasses(prefix, direction, compact));
   // Numeric 0 remains content. null and the empty string hide the empty list.
   let hiddenEmpty = $derived(filtered.length === 0
     && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
@@ -696,7 +703,9 @@
     const popup = list;
     const anchor = reference;
     const source = untrack(() => createTreeSelectAlign(anchor, popup, () => untrack(() => ({
-      placement: placement ?? (config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft'),
+      placement: requestedPlacement,
+      popupAlign,
+      builtinPlacements,
       popupOverflow: config.popupOverflow,
       open: expanded,
       inMotion: popupMotionState.running,
@@ -881,6 +890,7 @@
       if (['tabindex', 'maxlength', 'autofocus'].includes(key) || !aria && key.startsWith('aria-')) continue;
       result[key] = value;
     }
+    if (localDirection !== undefined && result.dir === undefined) result.dir = localDirection;
     if (Object.hasOwn(componentProps, 'name')) result.name = name;
     return result;
   }
@@ -2173,7 +2183,7 @@
           bind:listElement={menuElement}
           class={semantics.classes.popup.list} style={semantics.styles.popup.list}
           id={`${controlId}_list`}
-          prefixCls={prefix} direction={config.direction} {showScrollBar} {activeIndex}
+          prefixCls={prefix} {direction} {showScrollBar} {activeIndex}
           ariaLabel={listLabel} {multiple} busy={loading}
           onScroll={onPopupScroll} />
       {:else}
@@ -2199,6 +2209,7 @@
   <SelectComponent component={rootSlot} context={rootContext} root />
   {@render componentPopup()}
 {:else}<div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+  dir={localDirection}
   data-ant-select-value-layer={selectedLayer || undefined}
   data-ant-select-compact-item={Boolean(compact) || undefined} class={[
     'container ant-select-css-var',
@@ -2238,7 +2249,7 @@
         componentTheme.className && `${prefix}-source-theme`,
         componentTheme.className && canSearch && `${prefix}-show-search`,
         componentTheme.className && showClear && `${prefix}-allow-clear`,
-        componentTheme.className && config.direction === 'rtl' && `${prefix}-rtl`,
+        componentTheme.className && direction === 'rtl' && `${prefix}-rtl`,
         loading && `${prefix}-loading`,
         multiple ? `${prefix}-multiple` : `${prefix}-single`,
         responsiveTags && `${prefix}-responsive-tags`,
@@ -2464,10 +2475,10 @@
       data-ant-select-custom-popup={customPopup || undefined}
       popover="manual"
       hidden={!popupVisible || !shown}
-      dir={config.direction}
+      dir={direction}
       class={[`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',
         componentTheme.className && filtered.length > 0 && `${prefix}-source-popup`,
-        componentTheme.className && config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
+        componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
         popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
         popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
         componentTheme.className, semantics.classes.popup.root, rootClassName]} style={initialPopupStyle}

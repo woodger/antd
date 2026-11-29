@@ -1,0 +1,949 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "cases": [
+    {
+      "name": "select-default-override",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            132,
+            262,
+            240,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "132px",
+            "262px",
+            "auto",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              132,
+              262,
+              240,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomLeft",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "132px",
+              "262px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        },
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              144,
+              266,
+              240,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomLeft",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "144px",
+              "266px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-explicit-placement",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            120,
+            112,
+            308,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-topLeft",
+          "rootDirection": "rtl",
+          "popupDirection": "rtl"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "120px",
+            "auto",
+            "auto",
+            "484px"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              52,
+              256,
+              308,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomRight",
+            "rootDirection": "rtl",
+            "popupDirection": "rtl"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "auto",
+              "256px",
+              "740px",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-percent-map",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            125,
+            100,
+            240,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-topRight",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "host",
+          "insets": [
+            "auto",
+            "auto",
+            "-292px",
+            "-156px"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": []
+    },
+    {
+      "name": "auto-complete-replace-map",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            127,
+            262,
+            240,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "127px",
+            "262px",
+            "auto",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              127,
+              262,
+              240,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-cachedBelow",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "127px",
+              "262px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        },
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              133,
+              105,
+              240,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomLeft",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "133px",
+              "105px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        },
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              132,
+              268,
+              240,
+              104
+            ],
+            "placement": null,
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "132px",
+              "268px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-sparse-map",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            124,
+            193,
+            240,
+            104
+          ],
+          "placement": null,
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "124px",
+            "193px",
+            "auto",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              142,
+              269,
+              240,
+              104
+            ],
+            "placement": null,
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "142px",
+              "269px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-local-direction",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            52,
+            256,
+            308,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-bottomRight",
+          "rootDirection": "rtl",
+          "popupDirection": "rtl"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "auto",
+            "256px",
+            "740px",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              120,
+              256,
+              308,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomLeft",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "120px",
+              "256px",
+              "auto",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-local-direction",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            120,
+            220,
+            240,
+            32
+          ],
+          "popup": [
+            120,
+            256,
+            308,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "120px",
+            "256px",
+            "auto",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              120,
+              220,
+              240,
+              32
+            ],
+            "popup": [
+              52,
+              256,
+              308,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-bottomRight",
+            "rootDirection": "rtl",
+            "popupDirection": "rtl"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "auto",
+              "256px",
+              "740px",
+              "auto"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-overflow-flip",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            473,
+            340,
+            210,
+            32
+          ],
+          "popup": [
+            428,
+            232,
+            255,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-topRight",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "auto",
+            "auto",
+            "17px",
+            "54px"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "geometry": {
+            "anchor": [
+              434,
+              294,
+              210,
+              32
+            ],
+            "popup": [
+              428,
+              232,
+              255,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-topRight",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "auto",
+              "auto",
+              "17px",
+              "54px"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        },
+        {
+          "geometry": {
+            "anchor": [
+              434,
+              294,
+              210,
+              32
+            ],
+            "popup": [
+              389,
+              186,
+              255,
+              104
+            ],
+            "placement": "ant-select-dropdown-placement-topRight",
+            "rootDirection": "ltr",
+            "popupDirection": "ltr"
+          },
+          "editor": {
+            "value": "Ci",
+            "selection": [
+              0,
+              1
+            ],
+            "focused": true,
+            "expanded": "true"
+          },
+          "semantic": true,
+          "leaks": 0,
+          "surface": {
+            "position": "absolute",
+            "parent": "document",
+            "insets": [
+              "auto",
+              "auto",
+              "78px",
+              "148px"
+            ]
+          },
+          "sameEditor": true,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-scroll-region",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "semantic": true,
+        "leaks": 0
+      },
+      "initial": {
+        "geometry": {
+          "anchor": [
+            180,
+            280,
+            240,
+            32
+          ],
+          "popup": [
+            187,
+            266,
+            240,
+            104
+          ],
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "rootDirection": "ltr",
+          "popupDirection": "ltr"
+        },
+        "editor": {
+          "value": "Ci",
+          "selection": [
+            0,
+            1
+          ],
+          "focused": true,
+          "expanded": "true"
+        },
+        "semantic": true,
+        "leaks": 0,
+        "surface": {
+          "position": "absolute",
+          "parent": "document",
+          "insets": [
+            "187px",
+            "266px",
+            "auto",
+            "auto"
+          ]
+        },
+        "sameEditor": true,
+        "samePopup": true
+      },
+      "steps": []
+    }
+  ]
+}
