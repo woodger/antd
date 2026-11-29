@@ -17,8 +17,9 @@ tests cover transitions and cleanup. SSR tests cover the closed
 native shell without DOM or timers. [Upstream runs](../../../tests/browser/fixtures/ant-design-modal-loading-source-manifest.json) ·
 [Browser tests](../../../tests/browser/modal/modal-loading.spec.ts) · [SSR tests](../../../tests/package/modal/modal-loading.ssr.test.ts)
 
-`title` and `children` are optional. `title` takes a scalar or
-Snippet. An empty title, `null`, or `false` removes the header.
+`title` and `children` are optional. Both accept scalars, Snippets,
+and nested readonly arrays of content. An empty title, `null`, or
+`false` removes the header.
 Numeric zero is visible. Without a visible title, supply
 `aria-label` or `aria-labelledby`. Explicit ARIA naming applies
 to the dialog. `aria-labelledby` takes precedence, then a
@@ -177,6 +178,12 @@ and removes the panel after hiding. With `forceRender={true}`,
 the panel is retained. Retaining it preserves DOM and drafts.
 After removal, the next opening creates a new panel.
 
+A lazy panel retains its last authored title, body, close icon,
+footer, and action content while it stays mounted after closing.
+State inside mounted Snippets stays reactive. Eager panels continue
+to render new content while closed, including the Svelte default.
+[React array measurements](../../../tests/browser/fixtures/ant-design-modal-arrays-reference.json)
+
 The panel scales from 0.2 to 1 on opening and reverses on close.
 The mask fades independently. Durations come from theme
 tokens. `theme.token.motion: false` and
@@ -231,15 +238,15 @@ and the callbacks were absent.
 including link `href` and its native handler. Local fields
 override `ConfigProvider.modal`. `okType` controls the OK
 appearance and defaults to `primary`. `okText` and
-`cancelText` accept scalars or Snippets. `undefined` uses the
-locale and `null` leaves the label empty.
+`cancelText` accept scalars, Snippets, and nested arrays.
+`undefined` uses the locale and `null` leaves the label empty.
 
 A button runs the Modal action first and then its `onclick`
 or `onClick`. In a confirmation, pressing the same button
 again during its Promise skips both handlers, even with the
 loading indicator turned off through `loading: false`.
 
-The footer receives the default group and Snippets for
+The footer Snippet receives the default group and Snippets for
 individual buttons. For example, ordinary and confirmation
 Modals can place OK before Cancel.
 
@@ -252,11 +259,14 @@ Modals can place OK before Cancel.
 <Modal bind:open {footer} okButtonProps={{ danger: true }} />
 ```
 
-A footer with no parameters still works. `footer={null}` leaves
-no buttons. In a confirmation, the default group includes an
-element with class suffix `-confirm-btns`. When rendering the
-buttons individually, the Snippet supplies the group markup.
-Cancel appears when `okCancel` allows it.
+A footer Snippet may omit parameters. A scalar or array renders
+directly, including `0`. Use `undefined` for the default buttons
+and `null` to omit the footer. An ordinary Modal wraps explicit
+content in its footer slot. In a confirmation, the default group
+includes an element with class suffix `-confirm-btns`. Direct
+content renders after the confirmation body. A Snippet that
+places buttons individually supplies its own group markup. Cancel
+appears when `okCancel` allows it.
 
 The ordinary Modal footer resets the inherited disabled setting and
 keeps the configured size. Explicit Button `disabled` and Modal button
@@ -264,6 +274,7 @@ options still apply. [ConfigProvider.useConfig](../config-provider.md#reading-si
 
 `closable` accepts a boolean or an object with `closeIcon`,
 `disabled`, ARIA attributes, `role`, `onClose`, and `afterClose`.
+`closeIcon` accepts nested arrays, including through ConfigProvider.
 `disabled` applies to the close button. Escape and backdrop
 dismissal use `keyboard` and `mask.closable`. If `closable` is
 omitted, a separate `closeIcon={null}` or `closeIcon={false}`
@@ -359,8 +370,9 @@ an object or `previous => patch`, and an awaitable `true` or
 `false` result. Confirm shows OK and Cancel. The other types
 show only OK. Default width is 416px. Close is hidden, Escape
 is enabled, and backdrop dismissal is off. Native centering
-is preserved. Title, content, icon, and button labels accept
-scalars or Snippets.
+is preserved. Title, content, icons, footer, and button labels
+accept nested readonly arrays. The same content works in global
+confirmations and in `handle.update`.
 
 `ConfigProvider.modal` supplies `infoIcon`, `successIcon`,
 `errorIcon`, and `warningIcon`. Confirm uses `warningIcon`.

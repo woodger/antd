@@ -1,0 +1,1718 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "rcDialog": {
+      "version": "1.10.0",
+      "sha256": "6d4330859616ebae83430772f5a9f0aa8821735150f002cfb73530a9b4d5ea16"
+    },
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "name": "modal-mixed",
+      "family": "modal",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-zero",
+      "family": "modal",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "0",
+            "marks": []
+          },
+          "accessibleTitle": "0",
+          "body": {
+            "text": "0",
+            "marks": []
+          },
+          "close": {
+            "text": "0",
+            "marks": []
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "0",
+                "marks": []
+              },
+              "text": "0",
+              "marks": []
+            },
+            {
+              "icon": {
+                "text": "0",
+                "marks": []
+              },
+              "text": "0",
+              "marks": []
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-empty",
+      "family": "modal",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "accessibleTitle": "",
+          "body": {
+            "text": "",
+            "marks": []
+          },
+          "close": {
+            "text": "",
+            "marks": []
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "",
+                "marks": []
+              },
+              "text": "",
+              "marks": []
+            },
+            {
+              "icon": {
+                "text": "",
+                "marks": []
+              },
+              "text": "",
+              "marks": []
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-state",
+      "family": "modal",
+      "variant": "state",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "closed",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": false,
+          "retained": true
+        },
+        {
+          "frame": "updated",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": false,
+          "retained": true
+        },
+        {
+          "frame": "reopened",
+          "title": {
+            "text": "Title 2 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 2 Title",
+          "body": {
+            "text": "Body 2 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 2 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 2 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 2 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 2 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "name": "modal-force",
+      "family": "modal",
+      "variant": "force",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "closed",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": false,
+          "retained": true
+        },
+        {
+          "frame": "updated",
+          "title": {
+            "text": "Title 2 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 2 Title",
+          "body": {
+            "text": "Body 2 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 2 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 2 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 2 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 2 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": false,
+          "retained": true
+        },
+        {
+          "frame": "reopened",
+          "title": {
+            "text": "Title 2 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 2 Title",
+          "body": {
+            "text": "Body 2 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 2 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 2 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 2 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 2 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "name": "modal-provider-close",
+      "family": "modal",
+      "variant": "provider-close",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "ProviderClose 1 ProviderClose",
+            "marks": [
+              "ProviderClose"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-nested-close",
+      "family": "modal",
+      "variant": "nested-close",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "ObjectIcon 1 ObjectIcon",
+            "marks": [
+              "ObjectIcon"
+            ]
+          },
+          "icon": null,
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-footer",
+      "family": "modal",
+      "variant": "footer",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [],
+          "footer": {
+            "wrapper": true,
+            "text": "Footer 1 Footer",
+            "marks": [
+              "Footer"
+            ]
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-footer-zero",
+      "family": "modal",
+      "variant": "footer-zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [],
+          "footer": {
+            "wrapper": true,
+            "text": "0",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-footer-false",
+      "family": "modal",
+      "variant": "footer-false",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-footer-empty",
+      "family": "modal",
+      "variant": "footer-empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "modal-no-footer",
+      "family": "modal",
+      "variant": "no-footer",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": null,
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-mixed",
+      "family": "confirm",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-zero",
+      "family": "confirm",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "0",
+            "marks": []
+          },
+          "accessibleTitle": "0",
+          "body": {
+            "text": "0",
+            "marks": []
+          },
+          "close": {
+            "text": "0",
+            "marks": []
+          },
+          "icon": {
+            "text": "0",
+            "marks": []
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "0",
+                "marks": []
+              },
+              "text": "0",
+              "marks": []
+            },
+            {
+              "icon": {
+                "text": "0",
+                "marks": []
+              },
+              "text": "0",
+              "marks": []
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-empty",
+      "family": "confirm",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "accessibleTitle": "",
+          "body": {
+            "text": "",
+            "marks": []
+          },
+          "close": {
+            "text": "",
+            "marks": []
+          },
+          "icon": {
+            "text": "",
+            "marks": []
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "",
+                "marks": []
+              },
+              "text": "",
+              "marks": []
+            },
+            {
+              "icon": {
+                "text": "",
+                "marks": []
+              },
+              "text": "",
+              "marks": []
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-state",
+      "family": "confirm",
+      "variant": "state",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "updated",
+          "title": {
+            "text": "Title 2 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 2 Title",
+          "body": {
+            "text": "Body 2 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 2 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 2 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 2 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 2 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 2 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "name": "confirm-provider-icon",
+      "family": "confirm",
+      "variant": "provider-icon",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "ProviderIcon 1 ProviderIcon",
+            "marks": [
+              "ProviderIcon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-footer",
+      "family": "confirm",
+      "variant": "footer",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "Footer 1 Footer",
+            "marks": [
+              "Footer"
+            ]
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-footer-zero",
+      "family": "confirm",
+      "variant": "footer-zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "0",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-footer-false",
+      "family": "confirm",
+      "variant": "footer-false",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-footer-empty",
+      "family": "confirm",
+      "variant": "footer-empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "confirm-no-footer",
+      "family": "confirm",
+      "variant": "no-footer",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    },
+    {
+      "name": "static-state",
+      "family": "static",
+      "variant": "state",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 1 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 1 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 1 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 1 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": null
+        },
+        {
+          "frame": "updated",
+          "title": {
+            "text": "Title 2 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 2 Title",
+          "body": {
+            "text": "Body 2 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 2 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [
+            {
+              "icon": {
+                "text": "Back 2 Back",
+                "marks": [
+                  "Back"
+                ]
+              },
+              "text": "Cancel 2 Cancel",
+              "marks": [
+                "Cancel"
+              ]
+            },
+            {
+              "icon": {
+                "text": "Run 2 Run",
+                "marks": [
+                  "Run"
+                ]
+              },
+              "text": "Confirm 2 Confirm",
+              "marks": [
+                "Confirm"
+              ]
+            }
+          ],
+          "footer": {
+            "wrapper": true,
+            "text": "",
+            "marks": []
+          },
+          "visible": true,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "name": "static-footer",
+      "family": "static",
+      "variant": "footer",
+      "frames": [
+        {
+          "frame": "initial",
+          "title": {
+            "text": "Title 1 Title",
+            "marks": [
+              "Title"
+            ]
+          },
+          "accessibleTitle": "Title 1 Title",
+          "body": {
+            "text": "Body 1 Body",
+            "marks": [
+              "Body"
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "marks": [
+              "Close"
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "marks": [
+              "Icon"
+            ]
+          },
+          "actions": [],
+          "footer": {
+            "wrapper": false,
+            "text": "Footer 1 Footer",
+            "marks": [
+              "Footer"
+            ]
+          },
+          "visible": true,
+          "retained": null
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support nested labels and icons in Button, FloatButton and its members,
   and Popconfirm actions, including custom loading indicators.
 - Render direct FloatButton tooltip arrays as Tooltip content.
+- Support nested content and direct footers in Modal and its confirmations.
 
 ### Fixed
 

@@ -3,9 +3,10 @@ import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
 import type { GridResponsive } from '../grid/grid.types';
-import type { GetContainer, Locale } from '../types';
+import type { GetContainer, Locale, RenderEmptyContent } from '../types';
 
-export type ModalContent = string | number | boolean | null | Snippet;
+/** Content may contain scalars and Snippets in nested readonly arrays. */
+export type ModalContent = Exclude<RenderEmptyContent, undefined>;
 export type ModalMask = DrawerMask;
 export type ModalMaskConfig = DrawerMaskConfig;
 export type ModalFocusableConfig = DrawerFocusableConfig;
@@ -93,20 +94,22 @@ export interface ModalConfig {
   styles?: ModalSemantic;
 }
 
-/** Modal native dialog with open and snippets of content/footer. */
+/** Native dialog with bindable visibility and customizable content. */
 export interface ModalProps extends ModalSurfaceProps {
   /** Local prefix Modal and parts; an empty line inherits ConfigProvider. */
   prefixCls?: string;
   /** Maintenances bind:open. */
   open?: boolean;
-  /** Obligatory title; scalar or Snippet. Zero remains visible. */
+  /** Optional title used for the accessible name. Zero remains visible. */
   title?: ModalContent;
-  children?: Snippet;
+  /** Content inside the body, including authored Snippets and arrays. */
+  children?: ModalContent;
   /** The non-empty explicit name overlaps the automatically linked title. */
   'aria-label'?: string;
   /** Explicit id overlaps the automatically linked title. */
   'aria-labelledby'?: string;
-  footer?: ModalFooter | null;
+  /** Undefined selects the default actions. A Snippet receives the default group and buttons. */
+  footer?: ModalFooter | Exclude<ModalContent, Snippet>;
   /** Pixels, CSS-length or breakpoint Grid values. @defaultValue 520 */
   width?: ModalWidth;
   /** Panel Height in pixels or CSS-Length. */

@@ -25818,6 +25818,23 @@
           "note": "Публичные ModalProps/ModalContent выделены в type boundary; прежний Modal.svelte type export сохранён. Missing/empty/null/false title не создаёт header, scalar/Snippet title связан с native h2 id, children optional. Explicit aria-labelledby/непустой aria-label имеют приоритет перед generated name. Native dialog/bind:open/SSR shell/centering/title close-space/callbacks и retained children сохранены; title updates не пересоздают input/dialog и не теряют draft/selection/focus. Общий аудит семейства и imperative API остаются отдельными задачами."
         },
         {
+          "id": "nested-modal-content",
+          "title": "Nested title, body, icons, actions and footer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/ModalConfirmation.svelte",
+            "src/lib/modal/modal.types.ts",
+            "docs/reference/components/modal.md",
+            "tests/browser/fixtures/ant-design-modal-arrays-reference.json",
+            "tests/browser/modal/modal-arrays.spec.ts",
+            "tests/browser/modal/modal-arrays-hydration.spec.ts",
+            "tests/package/modal/modal-arrays.ssr.test.ts"
+          ],
+          "note": "UMD 6.6.8 подтверждает порядок вложенных фрагментов, число 0, пустые массивы, приоритеты closeIcon и различие прямого footer и группы действий. Проверены обычное окно, Modal.useModal и Modal.confirm, включая обновления и сохранение DOM. Lazy-панель хранит последние открытые значения как @rc-component/dialog 1.10.0. forceRender продолжает закрытый рендер. Сохранён eager SSR по умолчанию и живые захваты смонтированных Snippets. Native гидратация и обновления во время Promise сохраняют черновик и действие."
+        },
+        {
           "id": "loading-body",
           "title": "Loading Skeleton тела Modal",
           "state": "supported",

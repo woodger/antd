@@ -395,6 +395,11 @@
     "root": "modal-content-fixture"
   },
   {
+    "id": "modal-arrays",
+    "module": "./ModalArrayFixtures.svelte",
+    "root": "modal-arrays-fixture"
+  },
+  {
     "id": "modal-controller",
     "module": "./ModalControllerFixtures.svelte",
     "root": "modal-controller-fixture"
