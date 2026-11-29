@@ -113,11 +113,12 @@ pending async copy. Without the upstream theme, the previous CSS defaults
 apply.
 
 Tooltip uses the shared native popover inside the root in place of a
-React portal to the body. It supports the 12 shared placements, container
-getters, color, local popup `prefixCls` and `openClassName`, and semantic
-styles. Callbacks receive the resolved trigger and delays and the owner's
-input `open` value. Configuration updates preserve popup DOM, input,
-selection, and focus. The ellipsis tooltip uses the nearest
+React portal to the body. It supports the 12 shared placements,
+`getPopupContainer`, `getTooltipContainer`, color, local popup
+`prefixCls` and `openClassName`, and semantic styles. The container
+getters follow Tooltip precedence. Callbacks receive the resolved trigger,
+delays, and the owner's input `open` value. Configuration updates preserve
+popup DOM, input, selection, and focus. The ellipsis tooltip uses the nearest
 `Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
 panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and

@@ -1,7 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../test';
 import reference from '../fixtures/ant-design-overlay-container-reference.json' with { type: 'json' };
+import tooltipReference from '../fixtures/ant-design-tooltip-container-reference.json' with { type: 'json' };
 import type { OverlayContainerCase } from '../fixtures/overlay-container-presets';
+
+const cases = [...reference.cases, ...tooltipReference.cases];
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=overlay-container');
@@ -9,7 +12,18 @@ test.beforeEach(async ({ page }) => {
 
 function selector(component: OverlayContainerCase['component']) {
   return component === 'dropdown' ? '.ant-dropdown'
-    : component === 'popover' || component === 'popconfirm' ? '.ant-popover' : '.ant-tooltip';
+    : component === 'popover' || component === 'popconfirm' || component === 'avatar-group'
+      ? '.ant-popover' : '.ant-tooltip';
+}
+
+/** The overflow button and sort button are the actual triggers in Svelte. */
+function expectedSnapshot(sample: (typeof cases)[number]) {
+  const { snapshot } = sample;
+  if (sample.component === 'avatar-group' || sample.component === 'table-sorter') {
+    return { ...snapshot, calls: snapshot.calls.map(call => ({ ...call, tag: 'button' })) };
+  }
+
+  return snapshot;
 }
 
 async function open(page: Page, sample: OverlayContainerCase) {
@@ -18,7 +32,7 @@ async function open(page: Page, sample: OverlayContainerCase) {
   await page.evaluate(async () => {
     for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
   });
-  const source = reference.cases.find(item => item.name === sample.name)!;
+  const source = cases.find(item => item.name === sample.name)!;
   await expect(page.getByLabel('Overlay container calls', { exact: true }))
     .toHaveText(JSON.stringify(source.beforeOpen));
   if (sample.component === 'typography') await page.locator('[data-overlay-trigger=typography]').hover();
@@ -55,12 +69,12 @@ async function check(page: Page, label: string, value: boolean) {
   }, value);
 }
 
-for (const sample of reference.cases) {
+for (const sample of cases) {
   test(`container precedence matches the official source for ${sample.name}`, async ({ page }) => {
     await open(page, sample as OverlayContainerCase);
 
     await expect.poll(() => snapshot(page, sample.component as OverlayContainerCase['component']))
-      .toEqual(sample.snapshot);
+      .toEqual(expectedSnapshot(sample));
     await expect(page.locator('[getpopupcontainer],[gettooltipcontainer]')).toHaveCount(0);
   });
 
@@ -94,10 +108,37 @@ for (const sample of reference.cases) {
           page,
           sample.component as OverlayContainerCase['component']
         ))
-          .toEqual(sample.snapshot);
+          .toEqual(expectedSnapshot(sample));
       });
   }
 }
+
+test('Popover moves an open alias portal and cleans it up on unmount', async ({ page }) => {
+  const sample = tooltipReference.cases.find(item => item.name === 'popover-alias')!;
+  await open(page, sample as OverlayContainerCase);
+  const popup = page.locator('.ant-popover:popover-open');
+  const draft = page.getByLabel('Overlay draft', { exact: true });
+  await draft.fill('Moving draft');
+  await draft.evaluate(input => (input as HTMLInputElement).setSelectionRange(2, 8));
+  const original = await popup.elementHandle();
+
+  await check(page, 'Alternate overlay container', true);
+
+  await expect(page.locator('#overlay-child').locator(popup)).toBeVisible();
+  expect(await popup.evaluate((node, previous) => node === previous, original)).toBe(true);
+  await expect(draft).toHaveValue('Moving draft');
+  await expect(draft).toBeFocused();
+  expect(await draft.evaluate(input => {
+    return [(input as HTMLInputElement).selectionStart, (input as HTMLInputElement).selectionEnd];
+  })).toEqual([2, 8]);
+
+  await draft.press('Escape');
+
+  await expect(popup).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Overlay trigger', exact: true })).toBeFocused();
+  await check(page, 'Mount overlay component', false);
+  await expect(page.locator('.ant-popover')).toHaveCount(0);
+});
 
 for (const component of ['tooltip', 'popover', 'popconfirm', 'dropdown', 'slider-range'] as const) {
   test(`custom ${component} container follows parent changes and releases portal DOM`, async ({ page }) => {

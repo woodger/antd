@@ -1,6 +1,7 @@
 # Popconfirm
 
-`getPopupContainer` passes to Popover with the same precedence.
+`getPopupContainer` and `getTooltipContainer` pass to Popover
+with the same precedence.
 Theme context and the action Promise survive moving the popup into the
 container. Placement accounts for that portal's clipping and transforms.
 Trigger and hover delays inherit from

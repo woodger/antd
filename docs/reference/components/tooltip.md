@@ -238,9 +238,9 @@ stage. The group then applies its own `mouseEnterDelay` and
 its lifecycle and alignment. Custom `afterOpenChange` and
 `onPopupAlign` apply to a standalone panel. The group retains
 a hidden shell after first open and selects a container in
-`body` or an open native dialog. `getPopupContainer`, `forceRender`,
-and `destroyOnHidden` control the standalone panel when using
-`unique={false}`.
+`body` or an open native dialog. The container getters,
+`forceRender`, and `destroyOnHidden` control the standalone
+panel when using `unique={false}`.
 
 In Svelte, `popupElement` returns the shared panel for the
 current owner, and `aria-describedby` references its actual ID.
@@ -336,15 +336,21 @@ During SSR the surface is hidden. Positioning and
 description retains existing IDs and tracks changes. Cleanup
 removes only the Tooltip ID.
 
-The container resolves from `getPopupContainer` and then
-`ConfigProvider.getPopupContainer`. `undefined` retains the
-fallback. The getter receives the original DOM trigger,
-including SVG, and runs only in the browser after opening.
+### Popup containers
+
+The container resolves from `getPopupContainer`, then
+`getTooltipContainer`, then `ConfigProvider.getPopupContainer`.
+`undefined` keeps the next fallback. The selected getter receives
+the original DOM trigger, including SVG, after the first opening or
+`forceRender` in the browser.
 A new function returning the same container preserves DOM,
 state, focus, and selection. The portal carries inherited
 variables and preserves precedence of its own component
 tokens. Nested popups keep their own coordinates and arrow
 color.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
+[Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
+[Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 
 Strings, numbers, and rich Snippets are supported. Use the
 provider for a shared panel. `autoAdjustOverflow` also accepts
@@ -463,8 +469,9 @@ CSS strings. Tooltip supports `root`, `container`, and
 `arrow`. Popover adds `title` and `content`, and Popconfirm
 adds `icon`. Popconfirm title and content style the confirmation
 heading and description. Callbacks see resolved trigger and
-delays. Popover and Popconfirm also get placement, and Tooltip
-gets original `builtinPlacements` and container getter.
+delays. Popover and Popconfirm also get placement. Tooltip
+gets the original `builtinPlacements` and `getTooltipContainer`,
+and reports the selected getter as `getPopupContainer`.
 In callbacks, `open` is the owner's original prop even when
 uncontrolled visibility changes. Callbacks also run during
 SSR before DOM is available.

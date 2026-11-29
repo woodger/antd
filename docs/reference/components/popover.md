@@ -207,12 +207,13 @@ while respecting owner changes. Positioning and trigger links
 are set up after hydration, and the surface is hidden during
 SSR.
 
-`getPopupContainer` selects a container using the Tooltip
-rules. Local `undefined` retains the provider fallback. The
-getter is skipped until first opening or `forceRender`, and
-during SSR. Container and theme changes retain the native
-popup lifecycle. The DOM stays where it is when the container
-is unchanged.
+`getPopupContainer` takes precedence, followed by
+`getTooltipContainer` and `ConfigProvider.getPopupContainer`.
+Local `undefined` retains the next fallback. The selected getter
+runs after first opening or `forceRender` in the browser. Container
+and theme changes retain the native popup lifecycle. Returning the
+same container preserves the popup DOM.
+[Tooltip container rules](tooltip.md#popup-containers)
 
 Empty `title` and `content` disable display and ARIA links.
 Either being a Snippet counts as content. The owner controls

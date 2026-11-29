@@ -1494,8 +1494,9 @@ stays in the header.
 
 `column.filterDropdownProps.getPopupContainer` takes precedence
 for that column's outer panel. Its nested menu uses Table or
-provider settings. Sort tooltip containers come from
-`showSorterTooltip.getPopupContainer` and ConfigProvider.
+provider settings. Sort tooltip containers resolve from
+`showSorterTooltip.getPopupContainer`, then
+`showSorterTooltip.getTooltipContainer`, then ConfigProvider.
 
 Container resolution takes place in the browser. Moving an
 open panel preserves the filter draft.

@@ -1290,8 +1290,9 @@ children, followed by the standard question icon. A custom requiredMark
 snippet receives the label with its tooltip.
 
 The icon stays out of Tab navigation, and a click leaves field focus alone.
-The tooltip goes into body by default. Set getPopupContainer to choose another
-container.
+The tooltip goes into `body` by default. It selects a container from
+`getPopupContainer`, `getTooltipContainer`, or
+`ConfigProvider.getPopupContainer`, in that order.
 
 ### Field descriptions
 

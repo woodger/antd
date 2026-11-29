@@ -100,7 +100,9 @@
   let actualPosition = $state.raw<TooltipPosition>();
   let resolvedAlign = $derived(align ?? semanticProps?.align);
   let configuredPlacements = $derived(builtinPlacements ?? semanticProps?.builtinPlacements);
-  let configuredContainer = $derived(getPopupContainer || config.getPopupContainer);
+  let configuredContainer = $derived(
+    getPopupContainer || semanticProps?.getTooltipContainer || config.getPopupContainer
+  );
   // The portal owns the built-in tooltip fallback. Semantic props reflect configuration.
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));

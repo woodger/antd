@@ -149,8 +149,10 @@ export interface TooltipProps {
   mouseEnterDelay?: number;
   /** Closure delay in seconds. */
   mouseLeaveDelay?: number;
-  /** Local function → ConfigProvider; undefined inherits fallback. */
+  /** Takes precedence over getTooltipContainer and ConfigProvider. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Selects the portal when getPopupContainer is absent, before ConfigProvider. */
+  getTooltipContainer?: (triggerNode: HTMLElement) => HTMLElement;
   class?: string;
   style?: string;
   /** Applied to popup; class/style save native wrapper contract. */
@@ -205,4 +207,6 @@ export interface SliderTooltipConfig {
   formatter?: ((value: number) => string | null) | null;
   /** Has priority over ConfigProvider; Slider does not have root getPopupContainer. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Used when neither tooltip.getPopupContainer nor ConfigProvider supplies a getter. */
+  getTooltipContainer?: TooltipProps['getTooltipContainer'];
 }

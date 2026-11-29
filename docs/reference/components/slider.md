@@ -285,9 +285,11 @@ and retains priority on theme updates.
 The current `SliderTooltipConfig` retains 12 placements, a text
 formatter, native popover, and input description. The container
 resolves from `tooltip.getPopupContainer`, then
-`ConfigProvider.getPopupContainer`. Slider has no root
-`getPopupContainer`. The rest of `SliderTooltipProps` and the
-upstream focus release rules remain in the migration audit.
+`ConfigProvider.getPopupContainer`, then
+`tooltip.getTooltipContainer`. The local getters go inside
+`tooltip` for both single and range modes. The rest of
+`SliderTooltipProps` and the upstream focus release rules remain
+in the migration audit.
 [Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,

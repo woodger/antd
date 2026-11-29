@@ -6,7 +6,7 @@
     "source": "package/dist/antd.min.js",
     "react": "18.3.1",
     "snapshot": "visible content plus retained inputs/avatars; native popup shell is excluded",
-    "currentApiScope": "Deprecated getter/destroy alias profiles are excluded; current measured frames are retained."
+    "currentApiScope": "This capture covers getPopupContainer and destroyOnHidden."
   },
   "cases": [
     {

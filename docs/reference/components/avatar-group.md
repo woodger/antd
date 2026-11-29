@@ -120,10 +120,10 @@ in place. After a rejected open, the next click can request it again.
 Snippets. `false` retains their DOM and state after the first open.
 Retained content stays reactive under Svelte Popover's rules. An
 explicit `destroyOnHidden=undefined` removes the group default, so
-Popover keeps its content. `getPopupContainer` has the same
-precedence and lifecycle as in Popover. The getter receives the
-native +N button. An item moving between the visible group and
-Popover gets a new Avatar instance. Image preview inside the list
+Popover keeps its content. `getPopupContainer` and
+`getTooltipContainer` follow Popover precedence and lifecycle. The
+getter receives the native +N button. An item moving between the
+visible group and Popover gets a new Avatar instance. Image preview inside the list
 keeps Popover open. The first Escape closes the preview and returns
 focus to the image. The next closes Popover and returns focus to +N.
 

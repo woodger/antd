@@ -8,7 +8,7 @@
     "styles": "runtime CSS-in-JS only; static antd.css is not loaded",
     "scope": "destroyOnHidden and legacy precedence; motion disabled; component content/state after first open, closed updates and reopen",
     "nativeBoundary": "Svelte retains its hidden shell and eager default SSR content; source initial lazy mounts are recorded separately",
-    "currentApiScope": "Deprecated getter/destroy alias profiles are excluded; current measured frames are retained."
+    "currentApiScope": "This capture covers getPopupContainer and destroyOnHidden."
   },
   "viewport": {
     "width": 700,

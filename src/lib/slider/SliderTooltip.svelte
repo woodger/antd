@@ -37,6 +37,8 @@
 
   const config = useConfig();
   const tooltip = $derived(options === false ? undefined : options);
+  // Upstream Slider supplies the provider as the primary Tooltip getter.
+  const popupContainer = $derived(tooltip?.getPopupContainer || config.getPopupContainer);
   const tooltipTrigger = $derived(tooltip?.trigger ?? config.tooltip?.trigger ?? 'hover');
   const actions = $derived(getTooltipActions(tooltipTrigger, tooltip?.showAction, tooltip?.hideAction));
   const enterDelay = $derived(tooltip?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
@@ -216,7 +218,7 @@
   align={tooltip?.align} builtinPlacements={tooltip?.builtinPlacements}
   onPopupAlign={tooltip?.onPopupAlign} destroyOnHidden={tooltip?.destroyOnHidden}
   autoAdjustOverflow={tooltip?.autoAdjustOverflow}
-  getPopupContainer={tooltip?.getPopupContainer || config.getPopupContainer}
+  getPopupContainer={popupContainer}
   semanticProps={{ ...tooltip, title, open, placement, trigger: tooltipTrigger,
     arrow: options === false ? false : tooltip?.arrow,
     mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}

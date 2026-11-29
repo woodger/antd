@@ -138,8 +138,10 @@ export interface PopconfirmProps<
   mouseLeaveDelay?: number;
   /** @defaultValue true */
   autoAdjustOverflow?: boolean | AdjustOverflow;
-  /** Forwarded to Popover. The local function takes precedence over ConfigProvider. */
+  /** Forwarded to Popover and takes precedence over getTooltipContainer and ConfigProvider. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Forwarded to Popover when getPopupContainer is absent, before ConfigProvider. */
+  getTooltipContainer?: TooltipProps['getTooltipContainer'];
   onOpenChange?: (open: boolean) => void;
   /** Is called after the completion of the change in the visibility of external Popover. */
   afterOpenChange?: TooltipProps['afterOpenChange'];

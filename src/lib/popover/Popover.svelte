@@ -316,7 +316,7 @@
   const portal = createPopupContainer(() => ({
     open: !grouped && (forceRender || presented),
     reference: anchor,
-    getPopupContainer: getPopupContainer || config.getPopupContainer,
+    getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
   }));
 

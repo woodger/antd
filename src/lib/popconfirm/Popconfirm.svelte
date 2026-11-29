@@ -314,6 +314,7 @@
   {destroyOnHidden}
   unique={props.unique}
   {placement} {arrow} {color} {openClassName} {autoAdjustOverflow} {getPopupContainer}
+  getTooltipContainer={props.getTooltipContainer}
   {rootClassName} classNames={{
     root: [config.popconfirm?.class, semantics.classNames.root].filter(Boolean).join(' '),
     container: semantics.classNames.container,

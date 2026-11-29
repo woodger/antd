@@ -1,0 +1,726 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "documentMode": "CSS1Compat",
+    "delegated": {
+      "tooltip": "1.5.2",
+      "tooltipArchiveSha256": "c19c1ecec627a92bb02715c3e45190dca347c132dd705f9f4109e0dc1453c9c5"
+    }
+  },
+  "cases": [
+    {
+      "name": "tooltip-alias",
+      "component": "tooltip",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "tooltip",
+            "tag": "button"
+          }
+        ]
+      },
+      "refresh": {
+        "same": true,
+        "value": "Retained overlay draft",
+        "selection": [
+          2,
+          8
+        ],
+        "focused": true,
+        "count": "1"
+      }
+    },
+    {
+      "name": "tooltip-primary-over-alias",
+      "component": "tooltip",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "tooltip",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tooltip-undefined-primary",
+      "component": "tooltip",
+      "alias": true,
+      "local": "undefined",
+      "child": "child",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "tooltip",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "popover-alias",
+      "component": "popover",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "popover",
+            "tag": "button"
+          }
+        ]
+      },
+      "refresh": {
+        "same": true,
+        "value": "Retained overlay draft",
+        "selection": [
+          2,
+          8
+        ],
+        "focused": true,
+        "count": "1"
+      }
+    },
+    {
+      "name": "popover-primary-over-alias",
+      "component": "popover",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "popover",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "popover-undefined-primary",
+      "component": "popover",
+      "alias": true,
+      "local": "undefined",
+      "child": "child",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "popover",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "popconfirm-alias",
+      "component": "popconfirm",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "popconfirm",
+            "tag": "button"
+          }
+        ]
+      },
+      "refresh": {
+        "same": true,
+        "value": "Retained overlay draft",
+        "selection": [
+          2,
+          8
+        ],
+        "focused": true,
+        "count": "1"
+      }
+    },
+    {
+      "name": "popconfirm-primary-over-alias",
+      "component": "popconfirm",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "popconfirm",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "popconfirm-undefined-primary",
+      "component": "popconfirm",
+      "alias": true,
+      "local": "undefined",
+      "child": "child",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "popconfirm",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tooltip-alias-svg",
+      "component": "tooltip",
+      "alias": true,
+      "svg": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "svg",
+            "tag": "svg"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-provider-over-alias",
+      "component": "slider",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "parent"
+        ],
+        "calls": [
+          {
+            "getter": "parent",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-alias-without-provider",
+      "component": "slider",
+      "alias": true,
+      "parent": "none",
+      "tooltip": "undefined",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-primary-over-alias",
+      "component": "slider",
+      "alias": true,
+      "tooltip": "tooltip",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "tooltip"
+        ],
+        "calls": [
+          {
+            "getter": "tooltip",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-range-provider-over-alias",
+      "component": "slider-range",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "parent",
+          "parent"
+        ],
+        "calls": [
+          {
+            "getter": "parent",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-range-alias-without-provider",
+      "component": "slider-range",
+      "alias": true,
+      "parent": "none",
+      "tooltip": "undefined",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias",
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slider-range-primary-over-alias",
+      "component": "slider-range",
+      "alias": true,
+      "tooltip": "tooltip",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "tooltip",
+          "tooltip"
+        ],
+        "calls": [
+          {
+            "getter": "tooltip",
+            "trigger": "slider-handle",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "typography-alias",
+      "component": "typography",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "typography",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "typography-primary-over-alias",
+      "component": "typography",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "typography",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "avatar-group-alias",
+      "component": "avatar-group",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "avatar-group",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "avatar-group-primary-over-alias",
+      "component": "avatar-group",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "avatar-group",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "float-button-alias",
+      "component": "float-button",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "float-button",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "float-button-primary-over-alias",
+      "component": "float-button",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "float-button",
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-item-alias",
+      "component": "form-item",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "form-item",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-item-primary-over-alias",
+      "component": "form-item",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "form-item",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "menu-item-alias",
+      "component": "menu-item",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "menu-item",
+            "tag": "li"
+          }
+        ]
+      }
+    },
+    {
+      "name": "menu-item-primary-over-alias",
+      "component": "menu-item",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "menu-item",
+            "tag": "li"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rate-alias",
+      "component": "rate",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "rate",
+            "tag": "li"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rate-primary-over-alias",
+      "component": "rate",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "rate",
+            "tag": "li"
+          }
+        ]
+      }
+    },
+    {
+      "name": "segmented-alias",
+      "component": "segmented",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "segmented",
+            "tag": "label"
+          }
+        ]
+      }
+    },
+    {
+      "name": "segmented-primary-over-alias",
+      "component": "segmented",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "segmented",
+            "tag": "label"
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-sorter-alias",
+      "component": "table-sorter",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "table-sorter",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-sorter-primary-over-alias",
+      "component": "table-sorter",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "table-sorter",
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-sorter-icon-alias",
+      "component": "table-sorter-icon",
+      "alias": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "table-sorter-icon",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-sorter-icon-primary-over-alias",
+      "component": "table-sorter-icon",
+      "alias": true,
+      "local": "local",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "local"
+        ],
+        "calls": [
+          {
+            "getter": "local",
+            "trigger": "table-sorter-icon",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-item-alias-without-provider",
+      "component": "form-item",
+      "alias": true,
+      "parent": "none",
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "form-item",
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "name": "form-item-inherited-alias",
+      "component": "form-item",
+      "alias": true,
+      "parent": "none",
+      "formDefaults": true,
+      "beforeOpen": [],
+      "snapshot": {
+        "targets": [
+          "alias"
+        ],
+        "calls": [
+          {
+            "getter": "alias",
+            "trigger": "form-item",
+            "tag": "span"
+          }
+        ]
+      }
+    }
+  ]
+}

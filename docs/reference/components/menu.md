@@ -235,8 +235,9 @@ has no shared content. `tooltip={false}` disables tooltips for all
 items.
 
 A `tooltip` object takes Tooltip settings including trigger events,
-`placement`, `open`, slots, and `getPopupContainer`. The getter receives
-the `li` itself. The Menu class is added to the tooltip's semantic
+`placement`, `open`, slots, `getPopupContainer`, and
+`getTooltipContainer`. The selected getter receives the `li` itself.
+The Menu class is added to the tooltip's semantic
 root. Inside a collapsed LayoutSider, tooltips also work with
 `inlineCollapsed={false}`. [Tooltip](tooltip.md)
 

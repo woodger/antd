@@ -7,6 +7,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Restore the active `getTooltipContainer` prop for Tooltip, Popover,
+  Popconfirm, and their delegated options. Slider follows the upstream
+  precedence that puts the provider ahead of this getter.
+
 ## [0.1.2]
 
 ### Added

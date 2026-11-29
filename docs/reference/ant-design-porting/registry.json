@@ -375,9 +375,12 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/float-button/float-button.ssr.test.ts",
-            "tests/browser/float-button/float-button.spec.ts"
+            "tests/browser/float-button/float-button.spec.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Сохранены renderable zero, shape/type, native forms/disabled, приоритет стилей. Snippet заменяет ReactNode; используются существующие Svelte Button/Badge/Tooltip контракты. Deprecated description удалён, включая унаследованный API Group/BackTop; сохранён content."
+          "note": "Сохранены renderable zero, shape/type, native forms/disabled, приоритет стилей. Snippet заменяет ReactNode; используются существующие Svelte Button/Badge/Tooltip контракты. Deprecated description удалён, включая унаследованный API Group/BackTop; сохранён content. Параметры tooltip пересылают оба getter. Два профиля подтверждают приоритет и получение нативной кнопки."
         },
         {
           "id": "group",
@@ -849,9 +852,10 @@
             "tests/browser/fixtures/OverlayContainerContent.svelte",
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
           ],
-          "note": "Ellipsis tooltip options передают getPopupContainer общему Tooltip; edit/copy tooltips наследуют ConfigProvider автоматически. Сохраняется локальный → provider || priority. Getter получает native typography element, не исполняется при SSR и до показа подсказки. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature."
+          "note": "Ellipsis tooltip options передают getPopupContainer и getTooltipContainer общему Tooltip с его приоритетом. Edit/copy tooltips наследуют ConfigProvider автоматически. Getter получает native typography element, не исполняется при SSR и до показа подсказки. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature. Два новых UMD-профиля проверяют getTooltipContainer и приоритет явного getPopupContainer."
         },
         {
           "id": "overlay-prefix",
@@ -3831,9 +3835,12 @@
             "tests/browser/menu/menu-tooltip.spec.ts",
             "tests/browser/menu/menu-tooltip-hydration.spec.ts",
             "tests/package/menu/menu-tooltip.ssr.test.ts",
-            "docs/reference/components/menu.md"
+            "docs/reference/components/menu.md",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-trigger 3.10.1. Два одинаковых UMD-прогона для 13 основных и шести дополнительных сценариев. Владелец Menu определяет title, collapse, настраиваемые события и open, общий Tooltip подключается к нативному li без обёртки. Проверены hover, focus и порядок Tooltip, click, select, пустые title, RTL, nested, Sider, forceRender, semantic slots и portal getter. Семантические callbacks получают getter из конфигурации, при стандартном портале он undefined. Изменение collapse сохраняет строку и фокус, временный aria-describedby удаляется при закрытии. Native сохраняет однократный запрос закрытия там, где исходник на controlled open вызывает pointerleave и mouseleave. Нулевой extra входит в подсказку при сохранении нативного короткого оформления строки. Default portal учитывает нативное модальное окно. Строгая гидратация сохраняет серверные узлы строки и подсказки, фокус и освобождает portal при unmount. Оставшиеся возможности общего Tooltip указаны в его карточке."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-trigger 3.10.1. Два одинаковых UMD-прогона для 13 основных и шести дополнительных сценариев. Владелец Menu определяет title, collapse, настраиваемые события и open, общий Tooltip подключается к нативному li без обёртки. Проверены hover, focus и порядок Tooltip, click, select, пустые title, RTL, nested, Sider, forceRender, semantic slots и оба portal getter. Семантические callbacks получают исходный getTooltipContainer и выбранный getPopupContainer; при стандартном портале оба undefined. Изменение collapse сохраняет строку и фокус, временный aria-describedby удаляется при закрытии. Native сохраняет однократный запрос закрытия там, где исходник на controlled open вызывает pointerleave и mouseleave. Нулевой extra входит в подсказку при сохранении нативного короткого оформления строки. Default portal учитывает нативное модальное окно. Строгая гидратация сохраняет серверные узлы строки и подсказки, фокус и освобождает portal при unmount. Оставшиеся возможности общего Tooltip указаны в его карточке. Новая матрица подтверждает getTooltipContainer и получение нативного li."
         },
         {
           "id": "row-events",
@@ -9287,9 +9294,12 @@
             "tests/browser/form-tooltip-metrics.ts",
             "tests/browser/fixtures/FormTooltipFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-tooltip-reference.json",
-            "tests/package/form/form-tooltip.ssr.test.ts"
+            "tests/package/form/form-tooltip.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "FormItem.tooltip принимает RenderEmptyContent или FormTooltipProps; Form.tooltip и ConfigProvider.form.tooltip задают defaults, без local Item tooltip значок отсутствует. Options объединяются по ключам config → Form → Item; {} включает наследованный title, undefined/null/false/пустая строка отключают tooltip, 0/true/arrays/snippets renderable. Icon — Svelte snippet/null, fallback children → QuestionCircleOutlined. RequiredMark renderer получает составной label+tooltip snippet, обычные подписи без tooltip сохраняют прежние аргументы. Приватный consumer использует текущий Tooltip: source hover default/явные actions, задержки/цвет/placement/options, отмену label click без блокировки click-trigger. Табуляция пропускает tabindex=-1 icon; popup в body, local getPopupContainer → global → body, общий ShadowRoot остаётся в config. Display contents native shell сохраняет исходные flex/inline размеры; source SVG из pinned UMD покрыт существующей MIT license Ant Design Icons, без новой npm зависимости. 31 UMD-состояние подтверждает content/icon presence, per-key priority, record reset/replacement, nested Form reset, custom/optional mark, label/title и точные icon offsets/dimensions/CSS, popup content/colors/placement, hover/click и cancelable label events, compact/dark/RTL. DOM dir одинаков в обеих матрицах, raw config-only RTL capture сохранён отдельно. Исходные 6.6.8/revision из reference имеют две подтверждённые неточности: isPlainObject ошибочно принимает массив за options без title; default SVG role img с aria-label question-circle входит в доступное имя поля. Svelte выводит массив как content, совпадая с измеренным title-array equivalent, и скрывает декоративный SVG от accessibility. Raw array/default icon/accessible name сохранены для последующего разбора. Native Tooltip whitespace/cache/SSR/motion/ref contracts сохранены. Reactive props сохраняют input/focus/selection, values/errors/warnings/touched и FormData; публичные типы и SSR не читают DOM. Полный help/motion, feedback, prefix и другие Form возможности остаются отдельными пробелами."
+          "note": "FormItem.tooltip принимает RenderEmptyContent или FormTooltipProps; Form.tooltip и ConfigProvider.form.tooltip задают defaults, без local Item tooltip значок отсутствует. Options объединяются по ключам config → Form → Item; {} включает наследованный title, undefined/null/false/пустая строка отключают tooltip, 0/true/arrays/snippets renderable. Icon — Svelte snippet/null, fallback children → QuestionCircleOutlined. RequiredMark renderer получает составной label+tooltip snippet, обычные подписи без tooltip сохраняют прежние аргументы. Приватный consumer использует текущий Tooltip: source hover default/явные actions, задержки/цвет/placement/options, отмену label click без блокировки click-trigger. Табуляция пропускает tabindex=-1 icon; popup в body, getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer → body, общий ShadowRoot остаётся в config. Display contents native shell сохраняет исходные flex/inline размеры; source SVG из pinned UMD покрыт существующей MIT license Ant Design Icons, без новой npm зависимости. 31 UMD-состояние подтверждает content/icon presence, per-key priority, record reset/replacement, nested Form reset, custom/optional mark, label/title и точные icon offsets/dimensions/CSS, popup content/colors/placement, hover/click и cancelable label events, compact/dark/RTL. DOM dir одинаков в обеих матрицах, raw config-only RTL capture сохранён отдельно. Исходные 6.6.8/revision из reference имеют две подтверждённые неточности: isPlainObject ошибочно принимает массив за options без title; default SVG role img с aria-label question-circle входит в доступное имя поля. Svelte выводит массив как content, совпадая с измеренным title-array equivalent, и скрывает декоративный SVG от accessibility. Raw array/default icon/accessible name сохранены для последующего разбора. Native Tooltip whitespace/cache/SSR/motion/ref contracts сохранены. Reactive props сохраняют input/focus/selection, values/errors/warnings/touched и FormData; публичные типы и SSR не читают DOM. Полный help/motion, feedback, prefix и другие Form возможности остаются отдельными пробелами. Проверены локальный getTooltipContainer, его наследование через Form.tooltip и обе ветки с ConfigProvider и без него."
         },
         {
           "id": "decoration-field-context",
@@ -11545,10 +11555,15 @@
         {
           "id": "extended-api",
           "title": "Full upstream Tooltip API",
-          "state": "missing",
+          "state": "partial",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "Rate local/shared prefixCls перенесён отдельно. Полный Tooltip API ограничен текущим Svelte Tooltip. Строковые компонентные токены и algorithms подключены; CSSObject transform имеет явную native boundary. V1-ready не означает полный React API."
+          "evidence": [
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "src/lib/rate/Rate.svelte"
+          ],
+          "note": "Rate local/shared prefixCls перенесён отдельно. Rate.tooltips передаёт параметры общему Tooltip, включая getTooltipContainer для нативного li. Остальной объём зависит от покрытия общего Tooltip. Строковые компонентные токены и algorithms подключены; CSSObject transform имеет явную native boundary. Новая матрица подтверждает приоритет обоих getter."
         }
       ]
     },
@@ -13326,9 +13341,10 @@
             "tests/browser/fixtures/OverlayContainerContent.svelte",
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
           ],
-          "note": "Обе ветки передают tooltip.getPopupContainer || ConfigProvider.getPopupContainer как getter Tooltip. Корневого getPopupContainer у Slider нет в pinned source и новый root API не добавлен. Active single/range tooltip и pinned popup каждой range handle получают соответствующий visible handle DOM div; undefined сохраняет fallback. До открытия/при SSR getter не вызывается. Container updates, HTMLElement/открытый ShadowRoot и cleanup используют общий reactive portal. Текущие priority branches входят в 39 эталонов официального UMD. Прежние native inputs/descriptions, formatter, 12 placement и focus-open adaptations сохранены; полный SliderTooltipProps ещё не перенесён."
+          "note": "Slider передаёт tooltip.getPopupContainer || ConfigProvider.getPopupContainer как основной getter Tooltip. tooltip.getTooltipContainer используется, если оба отсутствуют. Корневого getPopupContainer у Slider нет в pinned source и новый root API не добавлен. Active single/range tooltip и pinned popup каждой range handle получают соответствующий visible handle DOM div; undefined сохраняет fallback. До открытия/при SSR getter не вызывается. Container updates, HTMLElement/открытый ShadowRoot и cleanup используют общий reactive portal. 39 исходных UMD-профилей и шесть новых примеров single и pinned range фиксируют приоритет и передачу фактического handle. Прежние native inputs/descriptions, formatter, 12 placement и focus-open adaptations сохранены; полный SliderTooltipProps ещё не перенесён."
         },
         {
           "id": "corner-placements",
@@ -17244,9 +17260,12 @@
             "tests/browser/avatar/avatar-group-popover.spec.ts",
             "tests/package/avatar/avatar-group-popover.ssr.test.ts",
             "docs/reference/components/avatar.md",
-            "docs/reference/components/avatar-group.md"
+            "docs/reference/components/avatar-group.md",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined оставляет выбор legacy alias. Все существующие Svelte getters/trigger/placement/arrow/delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api."
+          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined использует обычное сохранение Popover. Оба getter, trigger, placement, arrow и delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api. Два новых UMD-профиля подтверждают приоритет getter. Svelte передаёт нативную кнопку переполнения."
         },
         {
           "id": "corner-placements",
@@ -20135,9 +20154,10 @@
             "tests/browser/fixtures/OverlayContainerContent.svelte",
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
           ],
-          "note": "Наследует source Tooltip container chain: getPopupContainer → ConfigProvider. Own undefined не отключает provider. Getter ленивый и browser-only. Reactive portal сохраняет контент, focus/selection и popup при неизменном target, переносит наследуемые CSS variables без потери своих Popover/Tooltip aliases; changes/removal overrides проверяются в DOM. Открытый ShadowRoot использует собственные стили потребителя; focus lookup и возврат на trigger учитывают фактический root. 52 общих UMD-эталона задают priority, getter payload и state retention; native default inline/top-layer surface и прежний retained content сохраняются. Destroy описан отдельной feature; motion описан в open-change-motion. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности."
+          "note": "Наследует source Tooltip container chain: getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer. Явный undefined сохраняет следующий fallback. Getter ленивый и browser-only. Reactive portal сохраняет контент, focus/selection и popup при неизменном target, переносит наследуемые CSS variables без потери своих Popover/Tooltip aliases; changes/removal overrides проверяются в DOM. Открытый ShadowRoot использует собственные стили потребителя; focus lookup и возврат на trigger учитывают фактический root. Исходные 39 UMD-профилей задают priority, getter payload и state retention; native default inline/top-layer surface и прежний retained content сохраняются. Destroy описан отдельной feature; motion описан в open-change-motion. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности. Повторная матрица для getTooltipContainer подтверждает приоритет и замену функции с прежним контейнером. Перемещение открытого Popover по alias сохраняет черновик, выделение и фокус, а Escape возвращает фокус на trigger."
         },
         {
           "id": "content-lifecycle",
@@ -20961,9 +20981,12 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/segmented/segmented.ssr.test.ts",
-            "tests/browser/segmented/segmented.spec.ts"
+            "tests/browser/segmented/segmented.spec.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Строка либо локальные TooltipProps; существующий Tooltip использует span с display:contents и native popover. Проверяются block, disabled option, клавиатура и измерения thumb."
+          "note": "Строка либо локальные TooltipProps; существующий Tooltip использует span с display:contents и native popover. Проверяются block, disabled option, клавиатура и измерения thumb. Оба container getter передаются общему Tooltip. Их приоритет и исходный label сверены с UMD."
         },
         {
           "id": "component-theme-tokens",
@@ -22144,9 +22167,12 @@
             "tests/browser/table/table-sorter-tooltip.spec.ts",
             "tests/browser/table/table-sorter-hydration.spec.ts",
             "tests/package/table/table-sorter-tooltip.ssr.test.ts",
-            "tests/package/table/table-sorter-tooltip.types.ts"
+            "tests/package/table/table-sorter-tooltip.types.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/popup/overlay-container.spec.ts",
+            "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона 14 профилей дают 50 состояний. showSorterTooltip колонки перекрывает Table. Проверены штатный текст и цикл направления, full-header и sorter-icon, отступ ячейки и отдельная зона фильтра, title со строкой и 0, placement и container, semantic CSS, управляемый open и порядок Tooltip → sort для click. В Svelte триггер focus использует кнопку сортировки. В React фокус получает th вне области Tooltip. SSR и строгая гидратация сохраняют нативную кнопку. При закрытой подсказке её доступное описание сообщает следующее направление. Открытая подсказка заголовка описывает кнопку своим содержимым. Смена цели и loading закрывают подсказку и отменяют ожидающее открытие."
+          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона 14 профилей дают 50 состояний. showSorterTooltip колонки перекрывает Table. Проверены штатный текст и цикл направления, full-header и sorter-icon, отступ ячейки и отдельная зона фильтра, title со строкой и 0, placement и оба container getter, semantic CSS, управляемый open и порядок Tooltip → sort для click. В Svelte триггер focus использует кнопку сортировки. В React фокус получает th вне области Tooltip. SSR и строгая гидратация сохраняют нативную кнопку. При закрытой подсказке её доступное описание сообщает следующее направление. Открытая подсказка заголовка описывает кнопку своим содержимым. Смена цели и loading закрывают подсказку и отменяют ожидающее открытие. Новые UMD-профили проверяют приоритет getTooltipContainer для full-header и sorter-icon. Svelte передаёт нативную кнопку или span значка."
         },
         {
           "id": "cell-spans",
@@ -23056,9 +23082,10 @@
             "tests/browser/fixtures/OverlayContainerContent.svelte",
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
           ],
-          "note": "Изучены Ant Design 6.6.8 и rc-tooltip 1.5.2 (a43ecc7977059b91c96951556c31be29981d6b72), делегирующий container Trigger 3.10.1. Локальный getPopupContainer → ConfigProvider с исходным || fallback: own undefined сохраняет следующий слой. Getter получает реальный DOM trigger, включая SVG с исходным HTMLElement в типе; до первого открытия и при SSR не вызывается. Общий reactive portal разрешает DOM-target отдельно от callback identity и сохраняет DOM/state/draft/focus/selection при замене функции с тем же контейнером. Наследуемые CSS variables копируются отдельно от component-theme variables; смена владельца переменной не стирает новый override. HTMLElement/открытый ShadowRoot, обновление container/theme и cleanup проверяются публичными browser/SSR fixtures и 39 UMD-эталоновми общего набора. Согласованный native default сохраняется: без getter скрытый SSR shell и DOM остаются inline, используется manual popover; callback count, точный React DOM и вся rc-trigger lifecycle здесь не заявлены. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности."
+          "note": "Изучены Ant Design 6.6.8 и rc-tooltip 1.5.2 (a43ecc7977059b91c96951556c31be29981d6b72), делегирующий container Trigger 3.10.1. getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer с исходным || fallback: own undefined сохраняет следующий слой. Getter получает реальный DOM trigger, включая SVG с исходным HTMLElement в типе; вызывается после первого открытия или forceRender в браузере. Общий reactive portal разрешает DOM-target отдельно от callback identity и сохраняет DOM/state/draft/focus/selection при замене функции с тем же контейнером. Наследуемые CSS variables копируются отдельно от component-theme variables; смена владельца переменной не стирает новый override. HTMLElement/открытый ShadowRoot, обновление container/theme и cleanup проверяются публичными browser/SSR fixtures и 39 UMD-профилями исходной матрицы. Согласованный native default сохраняется: без getter скрытый SSR shell и DOM остаются inline, используется manual popover; callback count, точный React DOM и вся rc-trigger lifecycle здесь не заявлены. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности. getTooltipContainer объявлен в опубликованном rc-tooltip 1.5.2 без @deprecated; Ant Design включает его в AbstractTooltipProps и выбирает в компонентах Tooltip, Popover и Popconfirm. Два побайтно совпавших захвата из Ant Design 6.6.8 дают 36 профилей, включая SVG, явный undefined, Slider и делегирующие компоненты. Semantic props сохраняют исходный getTooltipContainer, а getPopupContainer указывает на выбранную функцию. SSR не вызывает оба getter. При неизменном контейнере сохраняются DOM, состояние, фокус и выделение."
         },
         {
           "id": "arrow-overflow-options",
@@ -26521,9 +26548,10 @@
             "tests/browser/fixtures/OverlayContainerContent.svelte",
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
           ],
-          "note": "getPopupContainer передаются Popover/Tooltip с локальным → ConfigProvider || priority. Undefined наследует fallback; getter не выполняется в SSR и до первого открытия. Общий portal сохраняет snippet state/DOM, ввод/focus/selection, темы и Promise action при том же DOM-target. Native focus перед отключением buttons во время Promise берётся из фактического root. Приоритеты, trigger DOM payload и замена callback с тем же контейнером включены в 39 UMD-эталонов; native SSR shell, сохранённое содержимое и собственные callback/Promise contracts не меняются. Полный rc-trigger/motion API не заявлен."
+          "note": "Оба getter передаются Popover: getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer. Явный undefined сохраняет следующий fallback. Getter запускается после первого открытия или forceRender в браузере. Общий portal сохраняет snippet state/DOM, ввод/focus/selection, темы и Promise action при том же DOM-target. Native focus перед отключением buttons во время Promise берётся из фактического root. Приоритеты, trigger DOM payload и замена callback с тем же контейнером включены в 39 UMD-эталонов; native SSR shell, сохранённое содержимое и собственные callback/Promise contracts не меняются. Полный rc-trigger/motion API не заявлен. Новая матрица проверяет оба getter одновременно и DOM payload; замена alias с прежним контейнером сохраняет состояние и фокус."
         },
         {
           "id": "corner-placements",

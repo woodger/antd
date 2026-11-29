@@ -117,8 +117,10 @@ export interface PopoverProps {
   mouseEnterDelay?: number;
   /** Closure delay in seconds. */
   mouseLeaveDelay?: number;
-  /** Local function → ConfigProvider. */
+  /** Takes precedence over getTooltipContainer and ConfigProvider. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Selects the portal when getPopupContainer is absent, before ConfigProvider. */
+  getTooltipContainer?: TooltipProps['getTooltipContainer'];
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
