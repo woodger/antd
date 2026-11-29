@@ -4,6 +4,8 @@ import { readPopupCSSZoom } from '../popup/popup-geometry.dom';
 import { getPopupPlaneProjection } from '../popup/popup-plane.engine';
 import { connectInlineStyle } from '../style/inline-style.dom';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
+import { createDrawerOverflowReader, getDrawerBorderBox } from './drawer-overflow.dom';
+import { createDrawerOverflowStyle, cssPoint, readDrawerAuthoredClip } from './drawer-overflow-style.dom';
 
 const sampleUnit = 100;
 
@@ -14,6 +16,7 @@ export function connectDrawerLayout(
   getAuthoredStyle: () => string | undefined
 ) {
   const write = connectInlineStyle(dialog, true);
+  const overflowStyle = createDrawerOverflowStyle(dialog);
   let measure: ReturnType<typeof createDrawerLayoutProbe> | undefined;
   let frame = 0;
   let painted: { key: string; authoredStyle: string | undefined; } | undefined;
@@ -43,6 +46,7 @@ export function connectDrawerLayout(
     if (painted) {
       painted = undefined;
       write([authoredStyle]);
+      overflowStyle.clear();
     }
   }
 
@@ -58,10 +62,14 @@ export function connectDrawerLayout(
     const authoredStyle = getAuthoredStyle();
     const geometry = measure(authoredStyle, painted !== undefined);
     if (geometry) {
-      const { width, height, transform } = geometry;
-      const key = `${width}:${height}:${transform}`;
+      const { width, height, transform, overflow } = geometry;
+      const clipKey = overflow && [
+        JSON.stringify(overflow.authored), ...overflow.points.map(cssPoint)
+      ].join(':');
+      const key = `${width}:${height}:${transform}:${clipKey ?? ''}`;
       if (force || key !== painted?.key || authoredStyle !== painted?.authoredStyle) {
-        write([authoredStyle, projectedStyle(width, height, transform)]);
+        const clipPath = overflowStyle.paint(overflow);
+        write([authoredStyle, projectedStyle(width, height, transform, clipPath)]);
         painted = { key, authoredStyle };
       }
     }
@@ -79,7 +87,12 @@ export function connectDrawerLayout(
 }
 
 /** The measured plane includes the author's insets, margin, and transform. */
-function projectedStyle(width: string, height: string, transform: string): InlineStyleLayer {
+function projectedStyle(
+  width: string,
+  height: string,
+  transform: string,
+  clipPath: string | undefined
+): InlineStyleLayer {
   const declarations = [
     ['position', 'fixed'],
     ['inset', '0px auto auto 0px'],
@@ -97,6 +110,7 @@ function projectedStyle(width: string, height: string, transform: string): Inlin
     ['transform-origin', '0px 0px'],
     ['transform', transform]
   ];
+  if (clipPath) declarations.push(['clip-path', clipPath]);
   return declarations.map(([name, value]) => [name, value, 'important'] as const);
 }
 
@@ -106,6 +120,7 @@ function createDrawerLayoutProbe(
   view: NonNullable<Document['defaultView']>
 ) {
   const document = dialog.ownerDocument;
+  const readOverflow = createDrawerOverflowReader(view, document);
   const fixedMarker = document.createElement('i');
   fixedMarker.inert = true;
   fixedMarker.style.cssText = 'all:initial!important;position:fixed!important;'
@@ -211,9 +226,21 @@ function createDrawerLayoutProbe(
       }
 
       const matrix = getPopupPlaneProjection([a, b, c, d], sampleUnit);
-      if (matrix.every(Number.isFinite)) {
-        return { width: css.width, height: css.height, transform: `matrix3d(${matrix.join(',')})` };
-      }
+      if (!matrix.every(Number.isFinite)) return;
+
+      const { width, height } = getDrawerBorderBox(probe, css);
+      const points = readOverflow(probe, css, matrix, zoom, width, height);
+      // A fully clipped modal uses the viewport fallback so its controls remain reachable.
+      if (points?.length === 0) return;
+
+      return {
+        width: css.width,
+        height: css.height,
+        transform: `matrix3d(${matrix.join(',')})`,
+        overflow: points && {
+          points, authored: readDrawerAuthoredClip(view, css, width, height), width, height
+        }
+      };
     }
     finally {
       probe.remove();

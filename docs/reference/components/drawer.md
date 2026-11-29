@@ -290,13 +290,27 @@ the viewport by default.
 The native dialog follows container resizing, scrolling, and
 transforms with the same panel and focus. Clicking the local
 mask can dismiss it. The transparent backdrop outside that
-mask preserves the native focus barrier. A collapsed box uses
-viewport geometry to keep the native dialog reachable until
-the box can be measured again. If an outer scroll container
-clips the original box, the top layer can still paint the
-full box and receive pointer events beyond the scrollport.
+mask preserves the native focus barrier. A collapsed or fully
+clipped box uses viewport geometry to keep the native dialog
+reachable until its local box can be shown again.
 [React measurements](../../../tests/reference/ant-design-drawer-portal-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-portal.spec.ts)
+
+The projected panel and mask follow overflow clipping at their
+positioning containing block and its ancestors. The visible area
+accounts for scrollbars, rounded corners, axis-specific clipping,
+and `overflow-clip-margin`. A root `clip-path` can combine with that
+boundary. The browser checks cover both the border-box and content-box
+coordinates of an authored circle, as well as clicks and focus
+while an open Drawer scrolls into or out of view.
+[CSS overflow rules](https://www.w3.org/TR/CSS22/visufx.html#overflow) ·
+[React measurements](../../../tests/reference/ant-design-drawer-overflow-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-overflow.spec.ts)
+
+An explicit `clip-path` on an ancestor can still leave the native
+Drawer painted outside the ancestor's shape. This also affects a
+viewport-fixed local portal and a static ancestor between an inline
+Drawer and its positioning containing block.
 
 The reference uses `@rc-component/drawer` 1.4.2 and portal 2.1.3.
 The package retains the upstream license. [LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)

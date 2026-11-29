@@ -1,11 +1,13 @@
 <script lang="ts">
   import { ConfigProvider, Drawer } from '@woodger/antd';
+  import { drawerOverflowCases } from './drawer-overflow-cases';
   import { drawerPortalCases } from './drawer-portal-cases';
   import './drawer-portal.css';
 
   const params = new URLSearchParams(typeof window === 'undefined' ? '' : location.search);
   const name = params.get('sample') ?? 'inline-right';
-  const entry = drawerPortalCases.find(item => item.name === name);
+  const entry = drawerPortalCases.find(item => item.name === name)
+    ?? drawerOverflowCases.find(item => item.name === name);
   if (!entry) throw new Error('Unknown Drawer portal profile');
 
   const sample = entry;
@@ -41,17 +43,25 @@
   </Drawer>
 {/snippet}
 
+{#snippet scene()}
+  <div class="drawer-portal-frame" style={sample.frame}>
+    {#if sample.scroll}<div class="drawer-portal-spacer"></div>{/if}
+    <div class="drawer-portal-host" bind:this={host} style={sample.host}>
+      {#if sample.mode === 'inline' || sample.mode === 'body'}{@render panel()}{/if}
+    </div>
+  </div>
+{/snippet}
+
 <section id="drawer-portal-fixture">
   <button type="button" onclick={() => { open = true; }}>Open portal Drawer</button>
   <button type="button" onclick={() => { untrapped = !untrapped; }}>Toggle Drawer modality</button>
   <input aria-label="Drawer outside field" />
   <ConfigProvider {theme} getPopupContainer={sample.mode === 'provider' ? getContainer : undefined}>
-    <div class="drawer-portal-frame" style={sample.frame}>
-      {#if sample.scroll}<div class="drawer-portal-spacer"></div>{/if}
-      <div class="drawer-portal-host" bind:this={host} style={sample.host}>
-        {#if sample.mode === 'inline' || sample.mode === 'body'}{@render panel()}{/if}
-      </div>
-    </div>
+    {#if sample.outer}
+      <div class="drawer-portal-world" style={sample.outer}>{@render scene()}</div>
+    {:else}
+      {@render scene()}
+    {/if}
     {#if sample.mode !== 'inline' && sample.mode !== 'body'}{@render panel()}{/if}
   </ConfigProvider>
   <output aria-label="Drawer portal events">{events.join(',')}</output>

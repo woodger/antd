@@ -5,6 +5,7 @@ export interface DrawerPortalCase {
   size?: number | string;
   host?: string;
   frame?: string;
+  outer?: string;
   style?: string;
   nonModal?: boolean;
   resize?: boolean;

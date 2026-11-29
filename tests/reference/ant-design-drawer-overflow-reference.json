@@ -1,0 +1,982 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "viewport": {
+      "width": 1300,
+      "height": 1000
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "name": "nested-scrollport",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                210,
+                196
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                155
+              ],
+              "screen": [
+                210,
+                270
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                210,
+                290
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                60,
+                215
+              ],
+              "screen": [
+                210,
+                330
+              ],
+              "mask": false
+            }
+          ]
+        },
+        {
+          "scrollTop": 62,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                210,
+                196
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                155
+              ],
+              "screen": [
+                210,
+                270
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                210,
+                290
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                60,
+                215
+              ],
+              "screen": [
+                210,
+                330
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rotated-scrollport",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                193.44,
+                205.96
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                155
+              ],
+              "screen": [
+                179.32,
+                278.6
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                175.51,
+                298.23
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                60,
+                215
+              ],
+              "screen": [
+                167.87,
+                337.5
+              ],
+              "mask": false
+            }
+          ]
+        },
+        {
+          "scrollTop": 62,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                193.44,
+                205.96
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                155
+              ],
+              "screen": [
+                179.32,
+                278.6
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                175.51,
+                298.23
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                60,
+                215
+              ],
+              "screen": [
+                167.87,
+                337.5
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clip-margin",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                210,
+                196
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                169
+              ],
+              "screen": [
+                210,
+                284
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                177
+              ],
+              "screen": [
+                210,
+                292
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                190
+              ],
+              "screen": [
+                210,
+                305
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "intervening-static-overflow",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                60,
+                81
+              ],
+              "screen": [
+                210,
+                196
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                146
+              ],
+              "screen": [
+                210,
+                261
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                210,
+                290
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                215
+              ],
+              "screen": [
+                210,
+                330
+              ],
+              "mask": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "overflow-rounded",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                5,
+                4
+              ],
+              "screen": [
+                155,
+                119
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                25,
+                14
+              ],
+              "screen": [
+                175,
+                129
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                8,
+                165
+              ],
+              "screen": [
+                158,
+                280
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                39,
+                165
+              ],
+              "screen": [
+                189,
+                280
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                60,
+                175
+              ],
+              "screen": [
+                210,
+                290
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vertical-overflow-clip",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                5,
+                4
+              ],
+              "screen": [
+                155,
+                119
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                26,
+                16
+              ],
+              "screen": [
+                176,
+                131
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                211,
+                110
+              ],
+              "screen": [
+                361,
+                225
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                211,
+                166
+              ],
+              "screen": [
+                361,
+                281
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                211,
+                176
+              ],
+              "screen": [
+                361,
+                291
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "static-perspective-overflow",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                48,
+                54
+              ],
+              "screen": [
+                198,
+                169
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                65,
+                112
+              ],
+              "screen": [
+                215,
+                227
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                75,
+                176
+              ],
+              "screen": [
+                225,
+                291
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                75,
+                199
+              ],
+              "screen": [
+                225,
+                314
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                108,
+                218
+              ],
+              "screen": [
+                258,
+                333
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "intersecting-scrollports",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                3,
+                76
+              ],
+              "screen": [
+                153,
+                191
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                32,
+                81
+              ],
+              "screen": [
+                182,
+                196
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                85,
+                181
+              ],
+              "screen": [
+                235,
+                296
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                508,
+                132
+              ],
+              "screen": [
+                658,
+                247
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                523,
+                88
+              ],
+              "screen": [
+                673,
+                203
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                542,
+                87
+              ],
+              "screen": [
+                692,
+                202
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                85,
+                212
+              ],
+              "screen": [
+                235,
+                327
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "authored-circle",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                50,
+                90
+              ],
+              "screen": [
+                200,
+                205
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                172,
+                100
+              ],
+              "screen": [
+                322,
+                215
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                145
+              ],
+              "screen": [
+                370,
+                260
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                250,
+                162
+              ],
+              "screen": [
+                400,
+                277
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                260,
+                190
+              ],
+              "screen": [
+                410,
+                305
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                411,
+                123
+              ],
+              "screen": [
+                561,
+                238
+              ],
+              "mask": true
+            }
+          ]
+        },
+        {
+          "scrollTop": 62,
+          "points": [
+            {
+              "frame": [
+                50,
+                90
+              ],
+              "screen": [
+                200,
+                205
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                172,
+                100
+              ],
+              "screen": [
+                322,
+                215
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                145
+              ],
+              "screen": [
+                370,
+                260
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                250,
+                162
+              ],
+              "screen": [
+                400,
+                277
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                260,
+                190
+              ],
+              "screen": [
+                410,
+                305
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                411,
+                123
+              ],
+              "screen": [
+                561,
+                238
+              ],
+              "mask": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "authored-content-box",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                255,
+                162
+              ],
+              "screen": [
+                405,
+                277
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                270,
+                162
+              ],
+              "screen": [
+                420,
+                277
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                280,
+                159
+              ],
+              "screen": [
+                430,
+                274
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                315,
+                145
+              ],
+              "screen": [
+                465,
+                260
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                315,
+                185
+              ],
+              "screen": [
+                465,
+                300
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                460,
+                154
+              ],
+              "screen": [
+                610,
+                269
+              ],
+              "mask": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rtl-scrollbar-gutter",
+      "steps": [
+        {
+          "scrollTop": 0,
+          "points": [
+            {
+              "frame": [
+                -12,
+                68
+              ],
+              "screen": [
+                159,
+                183
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                -5,
+                68
+              ],
+              "screen": [
+                166,
+                183
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                3,
+                68
+              ],
+              "screen": [
+                174,
+                183
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                20,
+                68
+              ],
+              "screen": [
+                191,
+                183
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                165
+              ],
+              "screen": [
+                391,
+                280
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                180
+              ],
+              "screen": [
+                391,
+                295
+              ],
+              "mask": false
+            }
+          ]
+        },
+        {
+          "scrollTop": 60,
+          "points": [
+            {
+              "frame": [
+                -12,
+                68
+              ],
+              "screen": [
+                159,
+                183
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                -5,
+                68
+              ],
+              "screen": [
+                166,
+                183
+              ],
+              "mask": false
+            },
+            {
+              "frame": [
+                3,
+                68
+              ],
+              "screen": [
+                174,
+                183
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                20,
+                68
+              ],
+              "screen": [
+                191,
+                183
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                165
+              ],
+              "screen": [
+                391,
+                280
+              ],
+              "mask": true
+            },
+            {
+              "frame": [
+                220,
+                180
+              ],
+              "screen": [
+                391,
+                295
+              ],
+              "mask": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

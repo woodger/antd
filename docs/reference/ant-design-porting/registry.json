@@ -25030,7 +25030,34 @@
             "tests/browser/fixtures/DrawerPortalFixtures.svelte",
             "tests/browser/drawer/drawer-portal.spec.ts"
           ],
-          "note": "Eleven profiles in two identical Ant Design 6.6.8 captures cover inline, explicit and provider portals, authored absolute insets and percentage sizing, viewport defaults, scroll, resize, scale, rotation, zoom and perspective. Browser checks cover geometry at afterOpenChange, the native modal barrier, pointer dismissal on the local mask, focus and draft preservation during mode changes, and the viewport fallback while a local plane is collapsed. Outer overflow clipping remains an observed difference. With the same measured mask extending below a scrollport ending at y=285px, React stops hit testing the mask there. The native top layer still receives mask clicks at y=325px and y=400px."
+          "note": "Eleven profiles in two identical Ant Design 6.6.8 captures cover inline, explicit and provider portals, authored absolute insets and percentage sizing, viewport defaults, scroll, resize, scale, rotation, zoom and perspective. Browser checks cover geometry at afterOpenChange, the native modal barrier, pointer dismissal on the local mask, focus and draft preservation during mode changes, and the viewport fallback while a local plane is collapsed. Local overflow clipping is covered in popup-container-overflow."
+        },
+        {
+          "id": "popup-container-overflow",
+          "title": "Overflow clipping of a projected Drawer panel and mask",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/drawer/drawer-layout.dom.ts",
+            "src/lib/drawer/drawer-overflow.dom.ts",
+            "src/lib/drawer/drawer-overflow.engine.test.ts",
+            "src/lib/drawer/drawer-overflow-style.dom.ts",
+            "docs/reference/components/drawer.md",
+            "tests/reference/ant-design-drawer-overflow-reference.json",
+            "tests/browser/drawer/drawer-overflow.spec.ts"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 11 profiles, 15 states and 76 hit-test points. Overflow starts at the positioning containing block. The checks include nested and rotated scrollports, perspective, rounded corners, one-axis clip, clip margins, an RTL scrollbar gutter, and authored root shapes in border-box and content-box coordinates. The visible mask dismisses the native modal. A click beyond the scrollport preserves its draft and focus. A fully clipped modal uses the viewport until its local box can be shown again."
+        },
+        {
+          "id": "popup-container-ancestor-clip",
+          "title": "Explicit ancestor clip-path on the native Drawer",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/drawer.md",
+            "src/lib/drawer/drawer-overflow.dom.ts"
+          ],
+          "note": "A frame at y=115px with height 420px, overflow:visible and clip-path:inset(0 0 250px) clips the React 6.6.8 panel and mask at y=285px. The projected native panel and mask still paint at y=325px there, and the mask receives pointer input at that coordinate. Two repeated captures also confirm an inset clip on an intervening static host and on the host of a viewport-fixed portal. Each has one hit inside the inset and three outside in the native Drawer, while React clips all three exterior hits. The overflow:auto scene is covered in popup-container-overflow."
         },
         {
           "id": "component-theme",
