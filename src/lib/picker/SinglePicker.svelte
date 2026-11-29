@@ -24,8 +24,6 @@
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
-  import { connectComponentTheme } from '../theme/theme-component.dom';
-  import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -466,19 +464,9 @@
     get open() { return visible; },
     get shown() { return shown; },
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
+    get rootPrefix() { return rootPrefix; },
     get enabled() { return tokens.token.motion; }
   });
-  const popupStyle = $derived(
-    [container.frame.style, popupThemeStyle].filter(Boolean).join(';') || undefined
-  );
-  const datePopupStyle = untrack(() =>
-    time && !rootTimeProps ? undefined : createOverlayStyle(() => [popupStyle]));
-
-  // Authored declarations follow the positioning declarations and update on the same panel.
-  function attachPopupStyle(node: HTMLElement) {
-    return datePopupStyle
-      ? datePopupStyle.attach(node) : connectComponentTheme(node, popupStyle, ['z-index']);
-  }
 
   let dateTimeTarget = untrack(() => container.target);
   $effect.pre(() => {
@@ -604,8 +592,6 @@
     return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
-      applyPosition: datePopupStyle
-        ? position => untrack(() => datePopupStyle.position(position)) : undefined,
       preserveFocus: event => keepPickerEditorFocus(event, surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onVisibilityChange: next => {
@@ -1573,7 +1559,9 @@
 </script>
 <style>
   [data-picker-popup] {
-    position:fixed;
+    position:var(--ant-overlay-position, fixed);
+    min-width:var(--ant-picker-popup-anchor-width, 0px);
+    max-width:var(--ant-picker-popup-max-width, none);
     margin:0;
     padding:0;
     border:0;
@@ -1950,7 +1938,7 @@
   {/if}
   {#if !time || multipleOptions}{@render clearButton()}{/if}
 </div><NoCompactStyle>{#key container.target}{#if container.present}
-    {@const initialPopupStyle = untrack(() => popupStyle)}
+    {@const initialPopupStyle = untrack(() => container.style)}
     <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-picker-${generatedId}`} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={!shown} inert={!visible} onfocusout={blurWithin} class={[
         `${prefix}-dropdown ant-picker-css-var`,
         componentTheme.className,
@@ -1960,7 +1948,7 @@
         semantic?.classes.popup.root,
         time && rootClassName
       ]} style={initialPopupStyle}
-      {@attach attachPopupStyle} {@attach container.attachMotion} {@attach container.portal}>
+      {@attach container.attachStyle} {@attach container.attachMotion} {@attach container.portal}>
       {#if time}
         <div
           class={[`${prefix}-panel-container`,

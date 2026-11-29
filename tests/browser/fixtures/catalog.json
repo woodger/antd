@@ -1568,6 +1568,11 @@
     "root": "picker-container-fixture"
   },
   {
+    "id": "picker-portal",
+    "module": "./PickerPortalFixtures.svelte",
+    "root": "picker-portal-fixture"
+  },
+  {
     "id": "menu-overflow",
     "module": "./MenuOverflowFixtures.svelte",
     "root": "menu-overflow-fixture"

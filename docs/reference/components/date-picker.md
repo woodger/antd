@@ -588,6 +588,17 @@ FormData, and endpoint confirmation order intact.
 The fixture `?fixture=picker-container` contains tests and 54
 official UMD references. [Container tests and references](../../../tests/browser/picker/picker-container.spec.ts)
 
+In a custom portal, the minimum width follows the selector
+in the portal's CSS units. The panel uses the containing block for
+percentage sizes and follows ancestor zoom, transforms, and clipping.
+Range panels include the arrow padding and position the arrow and
+narrow inner panel relative to the active field. A live transform change
+keeps the panel, focused editor, draft, and selection.
+The reference measures range offsets again after a content resize.
+Ant Design can hold offsets from the first measurement while its
+trigger stretch settles. The Svelte panel follows the current box.
+[Portal measurements](../../../tests/reference/ant-design-picker-portal-reference.json)
+
 All four single and range date and time controls use
 `ConfigProvider.theme.components.DatePicker` for component
 tokens, as in Ant Design. Input, calendar, time columns,
@@ -679,8 +690,9 @@ DatePicker, RangePicker, TimePicker, and TimeRangePicker accept
 `transitionName`, including controls returned by `generatePicker`.
 The default uses the shared `ConfigProvider.prefixCls`, so the standard
 name is `ant-slide-up`. The built-in animation follows the resolved
-placement. A custom name uses CSS supplied by the application. An
-explicit `undefined` or empty string turns off the named transition.
+placement inside the portal's CSS plane. An enabled custom transition
+uses viewport positioning so the application's CSS controls the transform.
+An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
 

@@ -3,7 +3,9 @@ import { tick, untrack } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
 import { getPopupActiveElement } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
+import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
+import { pickerPopupAnchorWidth, pickerPopupViewportWidth } from './picker-popup-portal.dom';
 import type { DatePickerMode, DatePickerProps } from './date-picker.types';
 import type { DatePickerPanel } from './picker-components.types';
 
@@ -17,6 +19,7 @@ interface PickerPopupMotionOptions {
   readonly open: boolean;
   readonly shown: boolean;
   readonly name: string;
+  readonly rootPrefix: string;
   readonly enabled: boolean;
 }
 
@@ -116,6 +119,17 @@ export function createPickerPopup(
   });
   const frame = $derived(motion.state);
   const present = $derived(motionOptions.open || frame.present);
+  const popupStyle = $derived([frame.style, getOptions().themeStyle].filter(Boolean).join(';')
+    || undefined);
+  const style = createOverlayStyle(() => [popupStyle]);
+  let styleNode: HTMLElement | undefined;
+
+  /** The standard slide names share the projected plane with the popup alignment. */
+  function getSlide() {
+    const { name, rootPrefix } = motionOptions;
+    if (name === `${rootPrefix}-slide-up`) return 'up';
+    if (name === `${rootPrefix}-slide-down`) return 'down';
+  }
 
   /** Updates the key only when the caller actually resolves a different portal target. */
   function resolve(trigger?: HTMLElement) {
@@ -139,20 +153,41 @@ export function createPickerPopup(
       ...options,
       open: motionOptions.open,
       rendered: present,
-      getPopupContainer: options.getPopupContainer ? resolve : undefined
+      getPopupContainer: options.getPopupContainer ? resolve : undefined,
+      preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };
   });
+
+  /** Styles only the current keyed panel when a container change replaces its node. */
+  function attachStyle(node: HTMLElement) {
+    const detach = style.attach(node);
+    styleNode = node;
+    return () => {
+      if (styleNode === node) {
+        styleNode = undefined;
+        detach();
+      }
+    };
+  }
 
   /** Connects one surface to the current CSS frame and releases the matching alignment. */
   function connect(
     popup: HTMLElement, root: HTMLElement,
     props: Parameters<typeof connectPickerPopup>[2],
-    options: Omit<Parameters<typeof connectPickerPopup>[3], 'getMotion' | 'interactive'>
+    options: Pick<Parameters<typeof connectPickerPopup>[3],
+      'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'onPlacement'>
   ) {
     const current = connectPickerPopup(popup, root, props, {
       ...options,
       get interactive() { return motionOptions.open; },
-      getMotion: () => frame
+      getMotion: () => frame,
+      getSlide,
+      canProject: () => !motionOptions.enabled || !motionOptions.name || getSlide() !== undefined,
+      getTarget: portal.getTarget,
+      getAuthoredStyle: () => getOptions().themeStyle,
+      applyPosition(value, projection) {
+        if (styleNode === popup) style.position(value, projection);
+      }
     });
     alignment = current;
 
@@ -164,7 +199,8 @@ export function createPickerPopup(
   }
 
   return {
-    portal, connect, attachMotion: motion.attach,
+    portal, connect, attachStyle, attachMotion: motion.attach,
+    get style() { return popupStyle; },
     get target() { return target; },
     get frame() { return frame; },
     get present() { return present; }

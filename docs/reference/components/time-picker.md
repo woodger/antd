@@ -104,7 +104,8 @@ multiple selection rules. [Multiple selection](./date-picker.md#multiple-selecti
 
 Mask format, React diagnostics, and the full rc-trigger API remain outside
 the port. Date and time pickers share `popupAlign`, `builtinPlacements`,
-and `transitionName`. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
+and `transitionName`. TimePicker and TimeRangePicker use the custom
+container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

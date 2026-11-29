@@ -28,8 +28,6 @@
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
-  import { connectComponentTheme } from '../theme/theme-component.dom';
-  import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -61,7 +59,7 @@
   import { timeRangeSemantic } from './time-range-picker-semantic.engine';
   import { datePickerSemantic } from './date-picker-semantic.engine';
   import type { TimeRangePickerRuntimeProps } from './time-range-picker.types';
-  import { connectTimeRangePopup } from './time-range-picker-popup.dom';
+  import { connectRangePickerPopup } from './range-picker-popup.dom';
   let {
     dateOperations,
     parseTimeInput,
@@ -280,9 +278,12 @@
   let startElement = $derived(components?.input ? customInputs[0].element : nativeStart);
   let endElement = $derived(components?.input ? customInputs[1].element : nativeEnd);
   let popup = $state<HTMLDivElement>();
-  let timeWrapper = $state<HTMLDivElement>();
-  let timeContainer = $state<HTMLDivElement>();
-  let timePosition = $state({ arrow: 0, offset: 0 });
+  let popupWrapper = $state<HTMLDivElement>();
+  let panelContainer = $state<HTMLDivElement>();
+  let rangeArrow = $state<HTMLDivElement>();
+  let startField = $state<HTMLDivElement>();
+  let endField = $state<HTMLDivElement>();
+  let rangePosition = $state({ arrow: 0, offset: 0 });
   let now = $state.raw(untrack(() => adapter.getNow()));
   let panels = $state.raw<[DateType, DateType]>(untrack(() => {
     const base = initialPanel(0);
@@ -458,19 +459,9 @@
     get open() { return visible; },
     get shown() { return shown; },
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
+    get rootPrefix() { return rootPrefix; },
     get enabled() { return tokens.token.motion; }
   });
-  const popupStyle = $derived(
-    [container.frame.style, popupThemeStyle].filter(Boolean).join(';') || undefined
-  );
-  const datePopupStyle = untrack(() =>
-    time ? undefined : createOverlayStyle(() => [popupStyle]));
-
-  // Authored declarations follow the positioning declarations and update on the same panel.
-  function attachPopupStyle(node: HTMLElement) {
-    return datePopupStyle
-      ? datePopupStyle.attach(node) : connectComponentTheme(node, popupStyle, ['z-index']);
-  }
 
   $effect(() => {
     nativeElement = rootElement;
@@ -623,8 +614,6 @@
     return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
-      applyPosition: datePopupStyle
-        ? position => untrack(() => datePopupStyle.position(position)) : undefined,
       preserveFocus: event => keepPickerEditorFocus(event, surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onPlacement: next => {
@@ -643,12 +632,12 @@
     }));
   });
   $effect(() => {
-    if (!time || !visible || !rootElement || !timeWrapper || !timeContainer) {
+    if (!visible || !rootElement || !popupWrapper || !panelContainer || !rangeArrow) {
       return;
     }
-    return connectTimeRangePopup(rootElement, timeWrapper, timeContainer,
-      () => inputs()[active], () => config.direction === 'rtl', (arrow, offset) => {
-        timePosition = { arrow, offset };
+    return connectRangePickerPopup(rootElement, popupWrapper, panelContainer, rangeArrow,
+      () => active === 0 ? startField : endField, () => config.direction === 'rtl', (arrow, offset) => {
+        rangePosition = { arrow, offset };
       });
   });
   $effect(() => {
@@ -1664,9 +1653,12 @@
 
 <style>
   [data-picker-popup] {
-    position:fixed;
+    position:var(--ant-overlay-position, fixed);
+    min-width:var(--ant-picker-popup-anchor-width, 0px);
+    max-width:var(--ant-picker-popup-max-width, none);
     margin:0;
-    padding:0;
+    padding-block:calc(var(--ant-size-popup-arrow, 16px) * 2 / 3);
+    padding-inline:0;
     border:0;
     background:transparent;
     overflow:visible;
@@ -1936,7 +1928,7 @@
     >{#if typeof leadingContent === 'function'}{@render leadingContent()}
       {:else if leadingContent !== true}{leadingContent}{/if}</div>
   {/if}
-  <div class={[
+  <div bind:this={startField} class={[
       `${prefix}-input ${prefix}-input-start`,
       focused && active === 0 && `${prefix}-input-active`,
       time && previewValue && (presetHover || hover && active === 0)
@@ -1950,7 +1942,7 @@
     {/if}
   </div>
   <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else}<span class={`${prefix}-separator`} aria-hidden={time && resolvedSeparator !== undefined ? undefined : 'true'}>{#if typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else if resolvedSeparator !== undefined}{resolvedSeparator}{:else}<PickerRangeSeparator />{/if}</span>{/if}</div>
-  <div class={[
+  <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
       time && previewValue && (presetHover || hover && active === 1)
@@ -1989,12 +1981,12 @@
     {:else}<Icon name="close-circle-filled" />{/if}</button>
   {/if}
 </div><NoCompactStyle>{#key container.target}{#if container.present}
-    {@const initialPopupStyle = untrack(() => popupStyle)}
+    {@const initialPopupStyle = untrack(() => container.style)}
     <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={!shown} inert={!visible} onfocusout={blurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
           componentTheme.className,
-          time && `${prefix}-dropdown-range`,
+          `${prefix}-dropdown-range`,
           config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
           container.frame.className,
@@ -2002,7 +1994,7 @@
           time && rootClassName
         ]}
       style={initialPopupStyle}
-      {@attach attachPopupStyle}
+      {@attach container.attachStyle}
       {@attach container.attachMotion}
       {@attach container.portal}
       onkeydown={event => {
@@ -2014,43 +2006,35 @@
             inputs()[active]?.focus();
           }
         }}>
-      {#if time}
+      <div
+        bind:this={popupWrapper}
+        class={`${prefix}-range-wrapper ${prefix}-${time ? 'time' : picker}-range-wrapper`}
+      >
+        <div bind:this={rangeArrow} data-picker-range-arrow class={`${prefix}-range-arrow`}
+          style={`left:${rangePosition.arrow}px`}></div>
         <div
-          bind:this={timeWrapper}
-          class={`${prefix}-range-wrapper ${prefix}-time-range-wrapper`}
+          bind:this={panelContainer}
+          class={[
+            `${prefix}-panel-container`,
+            (time || panelReplacement) && `${prefix}-${replacementMode}-panel-container`,
+            semantic?.classes.popup.container
+          ]}
+          style={[
+            config.direction === 'rtl'
+              ? `margin-right:${rangePosition.offset}px;margin-left:auto`
+              : `margin-left:${rangePosition.offset}px;margin-right:auto`,
+            semantic?.styles.popup.container
+          ].filter(Boolean).join(';')}
+          tabindex="-1"
+          onfocusin={time ? handleTimePanelFocus : undefined}
+          onfocusout={time ? handleTimePanelBlur : undefined}
         >
-          <div data-picker-range-arrow class={`${prefix}-range-arrow`} style={`left:${timePosition.arrow}px`}></div>
-          <div
-            bind:this={timeContainer}
-            class={[
-              `${prefix}-panel-container ${prefix}-${replacementMode}-panel-container`,
-              semantic?.classes.popup.container
-            ]}
-            style={[
-              config.direction === 'rtl'
-                ? `margin-right:${timePosition.offset}px;`
-                  + `margin-left:auto`
-                : `margin-left:${timePosition.offset}px;`
-                  + `margin-right:auto`,
-              semantic?.styles.popup.container
-            ].filter(Boolean).join(';')}
-            tabindex="-1"
-            onfocusin={handleTimePanelFocus}
-            onfocusout={handleTimePanelBlur}
-          >
+          {#if time}
             {#if time.panelRender}{@render time.panelRender(timePanelLayout)}
             {:else}{@render timePanelLayout()}{/if}
-          </div>
+          {:else if panelRender}{@render panelRender(datePanelLayout)}
+          {:else}{@render datePanelLayout()}{/if}
         </div>
-      {:else}
-      <div data-picker-range-arrow class={`${prefix}-range-arrow`} style={`left:${bar.left + bar.width / 2}px`}></div>
-      <div class={[`${prefix}-panel-container`,
-          panelReplacement && `${prefix}-${replacementMode}-panel-container`,
-          dateSemantic?.classes.popup.container]}
-        style={dateSemantic?.styles.popup.container}>
-        {#if panelRender}{@render panelRender(datePanelLayout)}
-        {:else}{@render datePanelLayout()}{/if}
       </div>
-      {/if}
     </div>
 {/if}{/key}</NoCompactStyle>

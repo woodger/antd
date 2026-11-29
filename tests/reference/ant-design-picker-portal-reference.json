@@ -1,0 +1,378 @@
+{
+  "source": {
+    "release": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "viewport": {
+      "width": 1360,
+      "height": 1000
+    },
+    "rangePanelWidthsAfterOpen": [
+      194,
+      190
+    ]
+  },
+  "cases": [
+    {
+      "name": "plain",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          490,
+          401,
+          288,
+          128
+        ],
+        "size": [
+          288,
+          128
+        ],
+        "minWidth": 288,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "date-scale",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          490,
+          401,
+          288,
+          153.6
+        ],
+        "size": [
+          384,
+          128
+        ],
+        "minWidth": 384,
+        "placement": "bottomLeft"
+      },
+      "changed": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          490,
+          401,
+          288,
+          128
+        ],
+        "size": [
+          288,
+          128
+        ],
+        "minWidth": 288,
+        "placement": "bottomLeft",
+        "range": null
+      }
+    },
+    {
+      "name": "range-rotation",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          532.84,
+          236.66,
+          288.06,
+          185.42
+        ],
+        "size": [
+          269.906,
+          149.312
+        ],
+        "minWidth": 269.916,
+        "placement": "topRight"
+      },
+      "rangeSettled": {
+        "arrow": [
+          500.09,
+          369.46,
+          50.75,
+          22.66
+        ],
+        "panel": [
+          534.32,
+          247.21,
+          205.97,
+          153.2
+        ]
+      }
+    },
+    {
+      "name": "time-scale",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          489.99,
+          258.6,
+          287.99,
+          102.4
+        ],
+        "size": [
+          250.422,
+          128
+        ],
+        "minWidth": 250.435,
+        "placement": "topLeft"
+      }
+    },
+    {
+      "name": "time-range-rtl",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          489.99,
+          400.98,
+          288,
+          167.23
+        ],
+        "size": [
+          351.219,
+          149.312
+        ],
+        "minWidth": 351.22,
+        "placement": "bottomRight"
+      },
+      "rangeSettled": {
+        "arrow": [
+          562.15,
+          395,
+          40.18,
+          17.92
+        ],
+        "panel": [
+          585.3,
+          412.92,
+          155.8,
+          143.36
+        ]
+      }
+    },
+    {
+      "name": "zoom-and-scale",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          489.99,
+          401,
+          288,
+          168.95
+        ],
+        "size": [
+          266.667,
+          127.995
+        ],
+        "minWidth": 266.667,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          477.34,
+          404.83,
+          232.1,
+          126.77
+        ],
+        "size": [
+          290.609,
+          149.312
+        ],
+        "minWidth": 290.616,
+        "placement": "bottomLeft"
+      },
+      "rangeSettled": {
+        "arrow": [
+          506.09,
+          400.56,
+          41.79,
+          14.6
+        ],
+        "panel": [
+          477.95,
+          414.22,
+          159.1,
+          108.67
+        ]
+      }
+    },
+    {
+      "name": "clip-scroll",
+      "initial": {
+        "anchor": [
+          425,
+          320,
+          262,
+          32
+        ],
+        "popup": [
+          424.99,
+          181.6,
+          262,
+          134.4
+        ],
+        "size": [
+          284.781,
+          128
+        ],
+        "minWidth": 284.783,
+        "placement": "topRight"
+      },
+      "scrolled": {
+        "anchor": [
+          425,
+          320,
+          262,
+          32
+        ],
+        "popup": [
+          424.99,
+          181.59,
+          262,
+          134.4
+        ],
+        "size": [
+          284.781,
+          128
+        ],
+        "minWidth": 284.783,
+        "placement": "topRight",
+        "range": null
+      }
+    },
+    {
+      "name": "relative-size",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          440.74,
+          397.49,
+          388.57,
+          226.44
+        ],
+        "size": [
+          361.188,
+          194.844
+        ],
+        "minWidth": null,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "relative-plain",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          490,
+          401,
+          322.5,
+          173.19
+        ],
+        "size": [
+          322.5,
+          173.188
+        ],
+        "minWidth": null,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "authored-fixed",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          384.15,
+          400.98,
+          197.8,
+          147.2
+        ],
+        "size": [
+          230,
+          128
+        ],
+        "minWidth": 230,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "time-through-date-picker",
+      "initial": {
+        "anchor": [
+          490,
+          365,
+          288,
+          32
+        ],
+        "popup": [
+          504.45,
+          337.28,
+          287.88,
+          176.29
+        ],
+        "size": [
+          294.469,
+          128
+        ],
+        "minWidth": 294.479,
+        "placement": "bottomLeft"
+      }
+    }
+  ]
+}

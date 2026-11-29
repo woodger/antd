@@ -7145,7 +7145,7 @@
         "src/lib/picker/DatePickerCalendar.svelte",
         "src/lib/picker/PickerTimePanel.svelte",
         "src/lib/picker/PickerTimeColumn.svelte",
-        "src/lib/picker/time-range-picker-popup.dom.ts",
+        "src/lib/picker/range-picker-popup.dom.ts",
         "src/lib/picker/date-picker.types.ts",
         "tests/browser/picker/picker-prefix.spec.ts",
         "tests/browser/picker-prefix-metrics.ts",
@@ -7696,6 +7696,22 @@
           "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены; native conditional panel по-прежнему удаляется при закрытии, в отличие от retained popup rc-trigger."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Picker placement and sizing in custom portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.dom.ts",
+            "src/lib/picker/picker-popup-portal.dom.ts",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/range-picker-popup.dom.ts",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-portal-reference.json",
+            "tests/browser/picker/picker-portal.spec.ts"
+          ],
+          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Browser checks cover live geometry, draft and selection, keyboard focus, degenerate recovery, and slides. An enabled custom transition uses viewport positioning for its authored transform."
+        },
+        {
           "id": "popup-alignment",
           "title": "Смещения и карта размещений панели",
           "state": "supported",
@@ -7844,7 +7860,7 @@
             "src/lib/picker/DatePickerTimePanel.svelte",
             "src/lib/picker/PickerTimePanel.svelte",
             "src/lib/picker/PickerTimeColumn.svelte",
-            "src/lib/picker/time-range-picker-popup.dom.ts",
+            "src/lib/picker/range-picker-popup.dom.ts",
             "src/lib/picker/date-picker.types.ts",
             "tests/browser/picker/picker-prefix.spec.ts",
             "tests/browser/picker-prefix-metrics.ts",
@@ -13828,7 +13844,7 @@
         "src/lib/picker/RangePickerCore.svelte",
         "src/lib/picker/time-range-picker.types.ts",
         "src/lib/picker/time-range-picker.engine.ts",
-        "src/lib/picker/time-range-picker-popup.dom.ts",
+        "src/lib/picker/range-picker-popup.dom.ts",
         "src/lib/picker/time-range-picker.engine.test.ts",
         "src/lib/picker/time-range-picker.ssr.test.ts",
         "tests/package/picker/time-range-picker.ssr.test.ts",
@@ -14127,6 +14143,22 @@
           "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены; native conditional panel по-прежнему удаляется при закрытии, в отличие от retained popup rc-trigger."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Picker placement and sizing in custom portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.dom.ts",
+            "src/lib/picker/picker-popup-portal.dom.ts",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/range-picker-popup.dom.ts",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-portal-reference.json",
+            "tests/browser/picker/picker-portal.spec.ts"
+          ],
+          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Browser checks cover live geometry, draft and selection, keyboard focus, degenerate recovery, and slides. An enabled custom transition uses viewport positioning for its authored transform."
+        },
+        {
           "id": "popup-alignment",
           "title": "Смещения и карта размещений панели",
           "state": "supported",
@@ -14231,7 +14263,7 @@
             "src/lib/picker/DatePickerTimePanel.svelte",
             "src/lib/picker/PickerTimePanel.svelte",
             "src/lib/picker/PickerTimeColumn.svelte",
-            "src/lib/picker/time-range-picker-popup.dom.ts",
+            "src/lib/picker/range-picker-popup.dom.ts",
             "src/lib/picker/date-picker.types.ts",
             "tests/browser/picker/picker-prefix.spec.ts",
             "tests/browser/picker-prefix-metrics.ts",

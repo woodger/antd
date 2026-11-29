@@ -142,7 +142,7 @@ export function createPopupPortalProjection(
     zoom: number,
     fixed: boolean,
     size?: PopupLayoutSize
-  ): InlineStyleLayer {
+  ): Exclude<InlineStyleLayer, string> {
     const css = view.getComputedStyle(probe);
     const [sourceX, sourceY] = css.transformOrigin.split(' ');
     const originX = `var(--ant-overlay-motion-origin-x, ${sourceX})`;
