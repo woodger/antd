@@ -21491,6 +21491,26 @@
           "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона девяти профилей дают 33 состояния, renderToString даёт девять серверных структур. Дерево children строит шапку с colspan, rowspan и scope и задаёт порядок листьев. Служебные ячейки шапки занимают все уровни. Hidden убирает поддерево. Видимая группа без видимых детей остаётся колонкой. Скрытые определения сохраняют участие в sort/filter. Responsive применяется на верхнем уровне, пустой список скрывает колонку. Используются пороги Grid и подписка после SSR. Лист наследует fixed, явный false отключает наследование. Заголовок группы использует крайние листья для своей стороны и offset. Native сохраняет один table, измеряет листовые ширины и высоты уровней, а виртуализация сохраняет окно строк и scrollTo. Геометрия шапки и тела сравнивается с точностью до целого пикселя. Browser и строгая hydration проверяют фокус, выделение и identity редактора при обновлении видимости."
         },
         {
+          "id": "declarative-columns",
+          "title": "Table.Column and Table.ColumnGroup declarations",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.component.ts",
+            "src/lib/table/TableRoot.svelte",
+            "src/lib/table/TableColumn.svelte",
+            "src/lib/table/TableColumnGroup.svelte",
+            "src/lib/table/table-column-declarations.svelte.ts",
+            "tests/reference/ant-design-table-column-declarations-reference.json",
+            "tests/browser/table/table-column-declarations.spec.ts",
+            "tests/browser/table/table-columns-hydration.spec.ts",
+            "tests/package/table/table-column-declarations.ssr.test.ts",
+            "tests/package/table/table-column-declarations.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Svelte declarations feed the same column engine as explicit arrays. Two matching 6.6.8 UMD captures cover static members, server-rendered grouped headers and row defaults, sorting, keyed moves, insertion and removal, and explicit array priority. A hidden declaration host tracks keyed order. The existing Svelte validation rejects an empty explicit array, for which the pinned UMD renders a blank column. Array props and bindings retain their existing contracts."
+        },
+        {
           "id": "column-keys",
           "title": "Явные и вычисляемые ключи колонок Table",
           "state": "supported",

@@ -569,6 +569,51 @@ Strict hydration checks that showing a group preserves the
 active editor and selection. [Browser tests](../../../tests/browser/table/table-columns.spec.ts) ·
 [SSR tests](../../../tests/package/table/table-columns.ssr.test.ts)
 
+## Declarative columns
+
+Use `Table.Column` and `Table.ColumnGroup` as children of `Table`.
+A group accepts nested declarations. Leaf props follow the column
+definitions used in `columns`, including the same rendering snippets,
+sort and filter options, and inferred keys. In Svelte, specialize a
+component in the script block to type its row callbacks.
+
+```svelte
+<script lang="ts">
+  import { Table } from '@woodger/antd';
+
+  interface Person { id: number; name: string; score: number; tasks: number; }
+  let { people }: { people: Person[]; } = $props();
+  const Column = Table.Column<Person>;
+  const ColumnGroup = Table.ColumnGroup<Person>;
+</script>
+
+<Table dataSource={people} rowKey="id">
+  <Column key="name" dataIndex="name" title="Name" />
+  <ColumnGroup key="metrics" title="Metrics">
+    <Column key="score" dataIndex="score" title="Score"
+      sorter={(left, right) => left.score - right.score} />
+    <Column key="tasks" dataIndex="tasks" title="Tasks" />
+  </ColumnGroup>
+</Table>
+```
+
+Declarations can use conditional blocks and keyed iterations. Give
+reordered columns stable keys to retain their sorting and filtering
+identity. The declaration order becomes the column order, including
+on the server. A hidden declaration container tracks changes in
+Svelte's keyed DOM order. `bind:nativeElement` gives the visible table
+wrapper.
+
+An explicit `columns` array takes precedence over the children.
+An empty array raises the column validation error. Semantic callbacks
+receive the selected column definitions through `props.columns`.
+`TableProps<Row>` and `ComponentProps<typeof Table<Row>>` describe the
+array API. Use `TableComponentProps<Row>` to type props for either form.
+[React reference](../../../tests/reference/ant-design-table-column-declarations-reference.json) ·
+[Browser tests](../../../tests/browser/table/table-column-declarations.spec.ts) ·
+[Hydration tests](../../../tests/browser/table/table-columns-hydration.spec.ts) ·
+[SSR tests](../../../tests/package/table/table-column-declarations.ssr.test.ts)
+
 ## Column keys
 
 `columns` accepts `TableColumnInput<Row>` definitions, including

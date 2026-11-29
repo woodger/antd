@@ -63,6 +63,7 @@
     TableFilterValue,
     TableKey,
     TableProps,
+    TableProvidedValues,
     TableRowProps,
     TableScrollConfig,
     TableSorter,
@@ -84,15 +85,20 @@
   let {
     sorter = $bindable(),
     filters = $bindable(),
-    filters: providedFilters,
+    filters: inputFilters,
     current = $bindable(),
-    current: providedCurrent,
+    current: inputCurrent,
     pageSize = $bindable(),
-    pageSize: providedPageSize,
+    pageSize: inputPageSize,
     selectedRowKeys = $bindable(),
     nativeElement = $bindable(),
+    providedValues,
     ...rawProps
-  }: TableProps<Row> = $props();
+  }: TableProps<Row> & { providedValues?: TableProvidedValues; } = $props();
+
+  const providedFilters = $derived(providedValues ? providedValues.filters : inputFilters);
+  const providedCurrent = $derived(providedValues ? providedValues.current : inputCurrent);
+  const providedPageSize = $derived(providedValues ? providedValues.pageSize : inputPageSize);
 
   let {
     id: ownerId,

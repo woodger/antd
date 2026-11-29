@@ -310,6 +310,11 @@
     "root": "table-fixture"
   },
   {
+    "id": "table-column-declarations",
+    "module": "./TableColumnDeclarationFixtures.svelte",
+    "root": "table-column-declarations-fixture"
+  },
+  {
     "id": "table-filters",
     "module": "./TableFilterFixtures.svelte",
     "root": "table-filter-fixture"

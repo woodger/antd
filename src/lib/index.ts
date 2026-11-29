@@ -982,9 +982,12 @@ export type {
 } from './pagination/pagination.types';
 export type {
   TableProps,
+  TableComponentProps,
   TableColumn,
   TableColumnInput,
   TableColumnProps,
+  TableColumnDeclarationProps,
+  TableColumnGroupProps,
   TableCellProps,
   TableRowProps,
   TableColumnType,

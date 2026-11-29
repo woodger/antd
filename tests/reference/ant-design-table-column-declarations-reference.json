@@ -1,0 +1,512 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "reactVersion": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js"
+  },
+  "members": [
+    "Column",
+    "ColumnGroup"
+  ],
+  "ssr": {
+    "children": {
+      "heads": [
+        [
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 2,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "ascending"
+          },
+          {
+            "text": "Region",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "a",
+          "cells": [
+            "Ada",
+            "#3",
+            "East",
+            "Ready"
+          ]
+        },
+        {
+          "key": "i",
+          "cells": [
+            "Ivo",
+            "#9",
+            "West",
+            "Ready"
+          ]
+        }
+      ]
+    },
+    "explicit": {
+      "heads": [
+        [
+          {
+            "text": "Override",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "West"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "East"
+          ]
+        },
+        {
+          "key": "b",
+          "cells": [
+            "North"
+          ]
+        }
+      ]
+    },
+    "empty": {
+      "heads": [
+        [
+          {
+            "text": "",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "key": "b",
+          "cells": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  "browser": {
+    "sorted": {
+      "heads": [
+        [
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 2,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "descending"
+          },
+          {
+            "text": "Region",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "Ivo",
+            "#9",
+            "West",
+            "Ready"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "Ada",
+            "#3",
+            "East",
+            "Ready"
+          ]
+        }
+      ]
+    },
+    "reordered": {
+      "heads": [
+        [
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 2,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Territory",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "descending"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "Ready",
+            "West",
+            "#9",
+            "Ivo"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "Ready",
+            "East",
+            "#3",
+            "Ada"
+          ]
+        }
+      ]
+    },
+    "inserted": {
+      "heads": [
+        [
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 3,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Territory",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Unit",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "descending"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "Ready",
+            "West",
+            "Teams",
+            "#9",
+            "Ivo"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "Ready",
+            "East",
+            "Labs",
+            "#3",
+            "Ada"
+          ]
+        }
+      ]
+    },
+    "removed": {
+      "heads": [
+        [
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 2,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Territory",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "descending"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "Ready",
+            "West",
+            "#9",
+            "Ivo"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "Ready",
+            "East",
+            "#3",
+            "Ada"
+          ]
+        }
+      ]
+    },
+    "explicit": {
+      "heads": [
+        [
+          {
+            "text": "Override",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "West"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "East"
+          ]
+        },
+        {
+          "key": "b",
+          "cells": [
+            "North"
+          ]
+        }
+      ]
+    },
+    "empty": {
+      "heads": [
+        [
+          {
+            "text": "",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "key": "b",
+          "cells": [
+            ""
+          ]
+        }
+      ]
+    },
+    "restored": {
+      "heads": [
+        [
+          {
+            "text": "Stage",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          },
+          {
+            "text": "Details",
+            "colSpan": 2,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Name",
+            "colSpan": 1,
+            "rowSpan": 2,
+            "sort": null
+          }
+        ],
+        [
+          {
+            "text": "Territory",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": null
+          },
+          {
+            "text": "Score",
+            "colSpan": 1,
+            "rowSpan": 1,
+            "sort": "descending"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "key": "i",
+          "cells": [
+            "Ready",
+            "West",
+            "#9",
+            "Ivo"
+          ]
+        },
+        {
+          "key": "a",
+          "cells": [
+            "Ready",
+            "East",
+            "#3",
+            "Ada"
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "action": "sort",
+        "columnKey": "score",
+        "order": "descend",
+        "rows": [
+          "i",
+          "a"
+        ]
+      }
+    ]
+  }
+}

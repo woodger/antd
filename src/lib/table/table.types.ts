@@ -202,6 +202,16 @@ export interface TableColumnInput<Row extends object>
 /** Column definition as accepted in Table's columns array. */
 export type TableColumnProps<Row extends object = Record<string, unknown>> = TableColumnInput<Row>;
 
+/** Leaf definition supplied through Table.Column. */
+export type TableColumnDeclarationProps<Row extends object = Record<string, unknown>> =
+  Omit<TableColumnInput<Row>, 'children'>;
+
+/** A declarative group with nested Table.Column or Table.ColumnGroup components. */
+export interface TableColumnGroupProps<Row extends object = Record<string, unknown>>
+  extends TableColumnDeclarationProps<Row> {
+  children: Snippet;
+}
+
 /** Common properties of columns. Subsidiary Tree is set in columns. */
 export type TableColumnDefaults<Row extends object> = Partial<Omit<TableColumnInput<Row>, 'children'>>;
 
@@ -621,4 +631,19 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   rootClassName?: string;
   class?: string;
   style?: string;
+}
+
+/** Table accepts either an explicit column array or a snippet with column declarations. */
+export type TableComponentProps<Row extends object> =
+  | (TableProps<Row> & { children?: Snippet; })
+  | (Omit<TableProps<Row>, 'columns'> & {
+    columns?: TableProps<Row>['columns'];
+    children: Snippet;
+  });
+
+/** External values before the component's bindable state is applied. */
+export interface TableProvidedValues {
+  readonly filters: TableFilters | undefined;
+  readonly current: number | undefined;
+  readonly pageSize: number | undefined;
 }
