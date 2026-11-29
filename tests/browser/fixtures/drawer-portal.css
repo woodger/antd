@@ -1,0 +1,16 @@
+#drawer-portal-fixture .drawer-portal-host {
+  box-sizing: border-box;
+  position: fixed;
+  left: 172px;
+  top: 146px;
+  width: 624px;
+  height: 255px;
+  border: 2px solid;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+#drawer-portal-fixture .drawer-portal-spacer {
+  width: 1px;
+  height: 800px;
+}

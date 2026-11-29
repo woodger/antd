@@ -181,13 +181,11 @@
     resolveWhenClosed: !destroyOnHidden || closing || forceRender,
     portalByDefault: !interaction.native && (open || closing),
     style: dialogStyle,
-    onPointerDown: event => {
-      backdropPointer = interaction.mask.enabled && event.button === 0 && isBackdrop(event)
-        ? event.pointerId : undefined;
-    },
+    onPointerDown: handlePointerDown,
     onPointerUp: handlePointerUp,
     onPointerCancel: () => { backdropPointer = undefined; }
   }));
+  const localContainer = $derived(getContainer === false || container.target !== undefined);
   const scrollUnlocked = $derived.by(() => {
     if (!interaction.mask.enabled) return true;
     if (interaction.native) return false;
@@ -209,6 +207,7 @@
       () => interaction,
       {
         getSection: () => sectionNode,
+        getStyle: () => dialogStyle,
         getOptions: getTransitionOptions,
         paint: paintMotion,
         maskVisibility: syncMaskVisibility
@@ -289,6 +288,8 @@
     // Changing mask or focusable must update the mode of an open dialog.
     void interaction;
     void transitionOptions;
+    void dialogStyle;
+    void localContainer;
     if (!node || !current || !container.connected || !node.isConnected) {
       return;
     }
@@ -350,8 +351,18 @@
       requestClose(event);
   }
 
+  function handlePointerDown(event: PointerEvent) {
+    if (event.button === 0 && event.target === dialog && runtime?.projected) {
+      // Clicking the transparent native backdrop must leave the active control focused.
+      event.preventDefault();
+    }
+    backdropPointer = interaction.mask.enabled && event.button === 0 && isBackdrop(event)
+      ? event.pointerId : undefined;
+  }
+
   function isBackdrop(event: PointerEvent) {
-    return event.target === dialog
+    // The native backdrop retargets clicks to the dialog even beyond a local mask.
+    return event.target === dialog && !runtime?.projected
       || event.target instanceof HTMLElement
       && event.target.hasAttribute('data-ant-drawer-mask')
       && event.target.parentElement === dialog;
@@ -393,9 +404,12 @@
   }
   .ant-svelte-drawer[data-ant-drawer-maskless] { pointer-events: none; }
   .ant-svelte-drawer > [data-ant-drawer-mask-passive] { pointer-events: none; }
-  .ant-svelte-drawer[data-ant-drawer-inline] {
+  .ant-svelte-drawer[data-ant-drawer-local] {
+    width: auto;
+    height: auto;
+  }
+  .ant-svelte-drawer[data-ant-drawer-inline]:not(:modal) {
     position: absolute;
-    height: 100%;
   }
   .ant-svelte-drawer:not([open]) { display: none; }
   .ant-svelte-drawer::backdrop { background: transparent; }
@@ -463,7 +477,8 @@
   data-ant-drawer-prefix={componentPrefix}
   data-ant-drawer-placement={placement}
   data-ant-drawer-maskless={!interaction.mask.enabled || undefined}
-  data-ant-drawer-inline={!interaction.native && getContainer === false || undefined}
+  data-ant-drawer-inline={getContainer === false || undefined}
+  data-ant-drawer-local={localContainer || undefined}
   data-ant-dialog-unlocked={scrollUnlocked || undefined}
   closedby="closerequest"
   tabindex={interaction.native ? undefined : -1}

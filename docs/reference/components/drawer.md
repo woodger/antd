@@ -49,9 +49,9 @@ defaulting to `right`. RTL changes the content direction while keeping
 the side. `size` sets width for left or right and height for top or
 bottom. `default` is 378px, `large` is 736px, and a positive number
 in pixels or a valid CSS length such as 50% or 30rem can be used.
-The viewport limits size. An empty string or nonpositive or
-non-finite number uses the default. Header and footer stay in
-place, and a long body scrolls.
+The available space in the drawer's containing block limits size.
+An empty string or nonpositive or non-finite number uses the default.
+Header and footer stay in place, and a long body scrolls.
 
 `resizable` displays a resize handle at the free edge. Dragging
 changes width for left or right and height for top or bottom.
@@ -280,9 +280,23 @@ A different container recreates the panel and cancels the old
 animation. Replacing the getter with one returning the same
 container preserves DOM, state, and focus. In controlled mode,
 the default portal moves the same dialog to the nearest dialog
-or `body`. Explicit `getContainer={false}` keeps that panel in
-its original container with absolute positioning. Existing
-modal inline settings retain fullscreen geometry and the native
-focus barrier. The reference uses `@rc-component/drawer` 1.4.2
-and portal 2.1.3. The package retains the upstream license.
-[LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)
+or `body`. With `getContainer={false}`, the panel and mask use
+the original CSS containing block with absolute positioning.
+Portals also follow their CSS containing block when a root
+style sets `position: absolute` or an ancestor contains fixed
+positioning. A fixed portal without such an ancestor fills
+the viewport by default.
+
+The native dialog follows container resizing, scrolling, and
+transforms with the same panel and focus. Clicking the local
+mask can dismiss it. The transparent backdrop outside that
+mask preserves the native focus barrier. A collapsed box uses
+viewport geometry to keep the native dialog reachable until
+the box can be measured again. If an outer scroll container
+clips the original box, the top layer can still paint the
+full box and receive pointer events beyond the scrollport.
+[React measurements](../../../tests/reference/ant-design-drawer-portal-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-portal.spec.ts)
+
+The reference uses `@rc-component/drawer` 1.4.2 and portal 2.1.3.
+The package retains the upstream license. [LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)

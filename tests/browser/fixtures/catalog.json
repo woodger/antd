@@ -600,6 +600,11 @@
     "root": "drawer-geometry-fixture"
   },
   {
+    "id": "drawer-portal",
+    "module": "./DrawerPortalFixtures.svelte",
+    "root": "drawer-portal-fixture"
+  },
+  {
     "id": "drawer-focus",
     "module": "./DrawerFocusFixtures.svelte",
     "root": "drawer-focus-fixture"
