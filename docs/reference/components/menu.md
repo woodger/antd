@@ -274,6 +274,19 @@ updates, the new map immediately selects the class from the latest
 points. Coordinates are recalculated on the next geometry change,
 scroll, resize, or opening. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-popup-alignment-reference.json)
 
+A local or inherited `getPopupContainer` supplies clipping bounds
+for submenu placement. A horizontal submenu can open above the
+trigger in a scroll container and move below it as the trigger
+scrolls into view. In a scaled, zoomed or transformed container,
+Menu measures the portal's CSS coordinate space, including the
+minimum width of horizontal panels. The native popover keeps its
+node and focus while the geometry changes. The default native
+gap still applies without a Source theme or placement override.
+The measured placement supports the built-in SlideUp and ZoomBig
+animations. An enabled custom `motionName` keeps viewport
+positioning so its CSS can animate the surface transform.
+[Portal geometry measurements](../../../tests/reference/ant-design-menu-portal-geometry-reference.json)
+
 ### Trailing item icon
 
 `itemIcon` supplies content after the label and `extra`. At Menu

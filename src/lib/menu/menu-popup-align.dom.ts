@@ -6,7 +6,7 @@ import { getTooltipPosition, type TooltipPosition, type TooltipRect } from '../t
 /** Returns the position calculation for the current pair trigger and popup. */
 export function createMenuPopupPosition(
   anchor: Element,
-  getAlignment: () => ReturnType<typeof getMenuPopupAlignment>
+  getAlignment: () => ReturnType<typeof getMenuPopupAlignment> | undefined
 ) {
   const root = anchor.ownerDocument.documentElement;
   let lastGeometry = '';

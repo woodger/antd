@@ -3664,6 +3664,20 @@
           "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Submenu placement and built-in motion in custom portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/MenuSubMenu.svelte",
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "docs/reference/components/menu.md",
+            "tests/reference/ant-design-menu-portal-geometry-reference.json",
+            "tests/browser/menu/menu-portal-geometry.spec.ts"
+          ],
+          "note": "Eight profiles in two identical captures of the published 6.6.8 bundle cover container clipping and scrolling, inherited getPopupContainer, scale and zoom, horizontal stretch, rotation, RTL perspective with popupOffset, authored fixed positioning and a body portal. The browser checks the placement class and CSS pixel boxes, and verifies node identity, focus, selection, Escape, the native gap, and built-in SlideUp and ZoomBig in transformed portals. An enabled consumer-defined motionName keeps the viewport positioning path for its transform animation."
+        },
+        {
           "id": "horizontal-overflow",
           "title": "Адаптивный горизонтальный ряд и подменю переполнения",
           "state": "supported",

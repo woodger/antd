@@ -112,6 +112,18 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   let lastPosition = '';
   let lastAlignment = '';
   let flips: PopupFlipCache | undefined;
+  let stretchScaleX = 1;
+
+  // rc-trigger stretches to the physical anchor width converted to the portal's CSS plane.
+  function applyAnchorWidth(width: number, match?: boolean, variable?: string) {
+    const value = `${width / stretchScaleX}px`;
+    if (match && popup.style.minWidth !== value) {
+      popup.style.minWidth = value;
+    }
+    if (variable && popup.style.getPropertyValue(variable) !== value) {
+      popup.style.setProperty(variable, value);
+    }
+  }
 
   // Removes the popup from the interaction stack before notification and hiding.
   function hide() {
@@ -173,13 +185,12 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
         )}px)`;
     }
     const { matchAnchorWidth, anchorWidthVariable } = options;
+    let stretchWidth: number | undefined;
     if (matchAnchorWidth || anchorWidthVariable) {
       const anchorWidth = options.getAnchorWidth?.() ?? rect.width;
-      const width = `${options.constrainWidth === false ? anchorWidth
-        : Math.min(anchorWidth, Math.max(0, viewport.width - 16))}px`;
-      if (matchAnchorWidth) popup.style.minWidth = width;
-      if (anchorWidthVariable && popup.style.getPropertyValue(anchorWidthVariable) !== width)
-        popup.style.setProperty(anchorWidthVariable, width);
+      stretchWidth = options.constrainWidth === false ? anchorWidth
+        : Math.min(anchorWidth, Math.max(0, viewport.width - 16));
+      applyAnchorWidth(stretchWidth, matchAnchorWidth, anchorWidthVariable);
     }
     popup.hidden = false;
 
@@ -198,7 +209,16 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     const point = options.anchorPoint;
     const positionRect = point
       ? DOMRect.fromRect(point) : options.getAnchorRect?.(rect, bounds) ?? rect;
-    const layout = resolvePosition(positionRect, bounds, viewport);
+    let layout = resolvePosition(positionRect, bounds, viewport);
+    const scaleX = layout.scaleX ?? 1;
+    if (stretchWidth !== undefined && stretchScaleX !== scaleX) {
+      // The corrected minimum width can change the box before the first visible alignment.
+      stretchScaleX = scaleX;
+      applyAnchorWidth(stretchWidth, matchAnchorWidth, anchorWidthVariable);
+      const resized = options.measurePopup?.() ?? popup.getBoundingClientRect();
+      layout = resolvePosition(positionRect, resized, viewport);
+    }
+
     const { position } = layout;
     flips = position.flips;
     if (disposed) {
@@ -242,17 +262,12 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       options.onVisibilityChange?.(true);
   }
 
-  // Uses an owner-supplied solver first and otherwise resolves the ordinary overlay geometry.
+  // A custom portal can constrain the surface before the ordinary viewport solver runs.
   function resolvePosition(
     anchor: DOMRect,
     bounds: DOMRect,
     viewport: TooltipRect
   ): PopupMeasuredPosition {
-    const custom = options.getPosition?.(anchor, bounds, viewport);
-    if (custom) {
-      return { position: custom, bounds };
-    }
-
     const { placement, autoAdjustOverflow, align } = options;
     const gap = typeof options.gap === 'function' ? options.gap() : options.gap;
     const root = document.documentElement;
@@ -274,14 +289,20 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       bounds,
       viewport,
       { placement, autoAdjustOverflow, align, gap },
-      context
+      context,
+      getNativePosition
     );
     if (measured) return measured;
 
-    const position = getTooltipPosition(
-      anchor, bounds, viewport, placement, autoAdjustOverflow, align, gap, context
-    );
-    return { position, bounds };
+    return { position: getNativePosition(bounds), bounds };
+
+    // The unprojected box also feeds the owner solver after a live transform is removed.
+    function getNativePosition(nativeBounds: DOMRect) {
+      const custom = options.getPosition?.(anchor, nativeBounds, viewport);
+      return custom ?? getTooltipPosition(
+        anchor, nativeBounds, viewport, placement, autoAdjustOverflow, align, gap, context
+      );
+    }
   }
 
   // Measures each frame, including movements anchor without changing dimensions.

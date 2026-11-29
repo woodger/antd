@@ -13,6 +13,7 @@ import {
   type TooltipRect
 } from '../tooltip/tooltip.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
+import type { TooltipPlacement } from '../tooltip/tooltip.types';
 import {
   clipPopupArea,
   getPopupScrollers,
@@ -20,17 +21,26 @@ import {
   readPopupPortalScale
 } from './popup-geometry.dom';
 import { createPopupPortalProjection } from './popup-portal-projection.dom';
-import type { getPopupPosition, PopupArea, PopupSurfaceGeometry } from './popup-position.engine';
+import type {
+  getPopupPosition, PopupArea, PopupSourceAlign, PopupSurfaceGeometry
+} from './popup-position.engine';
 
 export interface OverlayPortalOptions {
   getTarget: () => HTMLElement | ShadowRoot | undefined;
   getAuthoredStyle: () => string | undefined;
+  /** A component can supply its Source map when the portal constrains placement. */
+  getAlignment?: () => {
+    placement: TooltipPlacement;
+    placements: Readonly<Record<string, PopupSourceAlign>>;
+    align: PopupSourceAlign;
+  } | undefined;
 }
 
 export interface PopupMeasuredPosition {
   position: TooltipPosition;
   bounds: DOMRect;
   projection?: InlineStyleLayer;
+  scaleX?: number;
 }
 
 /** Maintains one surface and releases its projection when the portal stops using it. */
@@ -86,23 +96,35 @@ export function createOverlayPortalAlignment(
     anchor: DOMRect,
     bounds: DOMRect,
     viewport: TooltipRect,
-    options: TooltipPositionOptions,
-    context: TooltipPositionContext
+    nativeOptions: TooltipPositionOptions,
+    nativeContext: TooltipPositionContext,
+    getNativePosition: (bounds: DOMRect) => TooltipPosition
   ): PopupMeasuredPosition | undefined {
     const target = portal.getTarget();
     if (!target || popup.parentNode !== target) {
       return restoreNativePosition();
     }
 
-    const viewportArea = toArea(viewport);
-    const scrollers = getPopupScrollers(popup).filter(node =>
-      node !== document.body && node !== document.documentElement);
-    const visible = clipPopupArea(viewportArea, scrollers);
-    const scroll = clipPopupArea(toArea(context.scrollRegion ?? viewport), scrollers);
     const style = view.getComputedStyle(popup);
     const zoom = readPopupCSSZoom(popup, style, view);
     const scale = readPopupPortalScale(popup, view);
     const needsProjection = zoom !== 1 || !scale || scale.some(value => value !== 1);
+    const scrollers = getPopupScrollers(popup).filter(node =>
+      node !== document.body && node !== document.documentElement);
+    if (!needsProjection && !scrollers.length) {
+      return restoreNativePosition();
+    }
+
+    const alignment = portal.getAlignment?.();
+    const options = alignment
+      ? { ...nativeOptions, placement: alignment.placement }
+      : nativeOptions;
+    const context = alignment
+      ? { ...nativeContext, builtinPlacements: alignment.placements, align: alignment.align }
+      : nativeContext;
+    const viewportArea = toArea(viewport);
+    const visible = clipPopupArea(viewportArea, scrollers);
+    const scroll = clipPopupArea(toArea(context.scrollRegion ?? viewport), scrollers);
     const clippedViewport = toViewport(visible) ?? viewport;
     const source = isTooltipCorner(options.placement)
       || usesConfiguredTooltipGeometry(options.autoAdjustOverflow, context);
@@ -114,7 +136,8 @@ export function createOverlayPortalAlignment(
         return {
           position: getTooltipAlignedPosition(plane.alignment, coords, options.placement, context),
           bounds: plane.bounds,
-          projection: plane.projection
+          projection: plane.projection,
+          scaleX: plane.scaleX
         };
       }
     }
@@ -172,11 +195,7 @@ export function createOverlayPortalAlignment(
         return;
       }
       const measured = readNativeLayout(bounds).bounds;
-      const position = getTooltipPosition(
-        anchor, measured, viewport, options.placement,
-        options.autoAdjustOverflow, options.align, options.gap, context
-      );
-      return { position, bounds: measured };
+      return { position: getNativePosition(measured), bounds: measured };
     }
   }
 }

@@ -14,7 +14,9 @@
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
-  import { getInlineStyleDeclarations, serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import {
+    getInlineStyleDeclarations, serializeInlineStyleLayers, type InlineStyleLayer
+  } from '../style/inline-style.engine';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type { TooltipPlacement } from '../tooltip/tooltip.types';
@@ -121,16 +123,21 @@
   const customMotion = $derived(popupMode === 'inline' ? lastPopupMotion : context.motion);
   const horizontalPopup = $derived(effectivePopupMode === 'horizontal' && !entry.parent);
   const rtl = $derived(context.direction === 'rtl');
-  const alignment = $derived(getMenuPopupAlignment(
+  const portalAlignment = $derived(getMenuPopupAlignment(
     horizontalPopup,
     rtl,
     context.builtinPlacements,
     item.popupOffset
   ));
+  const alignment = $derived(
+    context.builtinPlacements !== undefined || item.popupOffset !== undefined
+      ? portalAlignment : undefined
+  );
   const placementClass = $derived.by(() => {
-    if (alignment) {
+    if (alignment || alignedPoints) {
       // The map updates its class from the latest points even while coordinates await measurement.
-      const name = getPopupPlacement(alignment.placements, alignedPoints ?? alignment.align);
+      const points = alignedPoints ?? portalAlignment.align;
+      const name = getPopupPlacement(portalAlignment.placements, points);
       return name === undefined ? undefined : `${context.prefixCls}-submenu-placement-${name}`;
     }
 
@@ -177,6 +184,18 @@
     && (!inlineCopy || client && containerUsed));
   const transitionStyle = $derived(popupMotion.state.phase ? popupMotion.state.style
     : popupRequested || popupVisited ? getMenuMotionStyle(motion.eventProps?.style) : undefined);
+  const paintLayers = $derived([
+    ...popupBaseLayers, transitionStyle, item.popupStyle, context.semantics.styles.popup
+  ]);
+  const portalMotion = $derived.by((): InlineStyleLayer => {
+    const { phase, step } = popupMotion.state;
+    if (!phase || step !== 'active' || customMotion) {
+      return;
+    }
+
+    const name = horizontalPopup ? 'slide-up' : 'zoom';
+    return [['animation-name', `ant-overlay-${name}-${phase === 'leave' ? 'out' : 'in'}`]];
+  });
 
   $effect.pre(() => {
     if (popupMode !== 'inline') {
@@ -216,16 +235,41 @@
     themeStyle: popupStyle
   }));
 
+  let popupPaint: {
+    node: HTMLDivElement;
+    project: (styles: InlineStyleLayer) => void;
+  } | undefined;
   function connectPopupStyle(node: HTMLDivElement) {
-    const update = connectInlineStyle(node);
-    // Diffing the semantic layers leaves positioning and portal tokens on the surface.
-    $effect(() => update([
-      ...popupBaseLayers, transitionStyle, item.popupStyle,
-      context.semantics.styles.popup
-    ]));
+    const update = connectInlineStyle(node, true);
+    let projection: InlineStyleLayer;
+    const connection = { node, project };
+
+    // Reconciles the owner layers when a projection temporarily replaces the authored insets.
+    function paint() {
+      const projectedMotion = portalMotion;
+      update([...paintLayers, projection, projection ? projectedMotion : undefined]);
+    }
+
+    function project(styles: InlineStyleLayer) {
+      if (projection || styles) {
+        projection = styles;
+        paint();
+      }
+    }
+
+    popupPaint = connection;
+    $effect(paint);
+    return () => {
+      if (popupPaint === connection) popupPaint = undefined;
+    };
   }
 
-  function positionPopup(surface: HTMLDivElement, position: TooltipPosition) {
+  function positionPopup(
+    surface: HTMLDivElement,
+    position: TooltipPosition,
+    projected?: InlineStyleLayer
+  ) {
+    if (popupPaint?.node === surface) popupPaint.project(projected);
     alignedPoints = position.sourceAlign;
     // Explicit coordinates in popupStyle and the semantic root override Trigger's calculations.
     const properties = untrack(() => new Set([
@@ -238,10 +282,10 @@
     const arrowX = `${position.arrowX}px`;
     const arrowY = `${position.arrowY}px`;
 
-    if (!hasInset && !properties.has('left') && surface.style.left !== left) {
+    if (!projected && !hasInset && !properties.has('left') && surface.style.left !== left) {
       surface.style.left = left;
     }
-    if (!hasInset && !properties.has('top') && surface.style.top !== top) {
+    if (!projected && !hasInset && !properties.has('top') && surface.style.top !== top) {
       surface.style.top = top;
     }
     if (surface.style.getPropertyValue('--arrow-x') !== arrowX) {
@@ -381,7 +425,14 @@
       preserveFocus: false,
       isRelatedTarget: containsPopupTarget,
       getPosition,
-      applyPosition: position => positionPopup(surface, position),
+      portalAlignment: {
+        // A consumer-defined motion can animate its own transform on the live surface.
+        getTarget: () => customMotion?.motionName && context.motionEnabled
+          ? undefined : portal.getTarget(),
+        getAuthoredStyle: () => serializeInlineStyleLayers(paintLayers),
+        getAlignment: () => context.componentTheme.className ? portalAlignment : alignment
+      },
+      applyPosition: (position, projected) => positionPopup(surface, position, projected),
       onPlacement: next => {
         if (!alignment) popupPlacement = next;
       },
@@ -443,7 +494,7 @@
     outline-offset: -2px;
   }
   .menu-popup {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     margin: 0;
     border: 0;
     overflow: visible;

@@ -510,6 +510,11 @@
     "root": "overlay-portal-geometry-fixture"
   },
   {
+    "id": "menu-portal-geometry",
+    "module": "./MenuPortalGeometryFixtures.svelte",
+    "root": "menu-portal-geometry-fixture"
+  },
+  {
     "id": "overlay-point",
     "module": "./OverlayPointFixtures.svelte",
     "root": "overlay-point-fixture"

@@ -124,10 +124,12 @@ export function createPopupPortalProjection(
     };
   }
 
-  /** Renders the sampled plane and applies ZoomBig around the source origin in that plane. */
+  /** Composes built-in zoom and slide motion around the source origin in the sampled plane. */
   function renderProjection(zoom: number, fixed: boolean): InlineStyleLayer {
     const css = view.getComputedStyle(probe);
-    const [originX, originY] = css.transformOrigin.split(' ');
+    const [sourceX, sourceY] = css.transformOrigin.split(' ');
+    const originX = `var(--ant-overlay-motion-origin-x, ${sourceX})`;
+    const originY = `var(--ant-overlay-motion-origin-y, ${sourceY})`;
     const unit = Math.min(sampleUnit, probe.offsetWidth, probe.offsetHeight);
     if (!unit) {
       return;
@@ -145,6 +147,7 @@ export function createPopupPortalProjection(
 
     const transform = `matrix3d(${matrix.join(',')}) translate(${originX}, ${originY})`
       + ' scale(var(--ant-overlay-motion-scale, 1))'
+      + ' scaleY(var(--ant-overlay-motion-scale-y, 1))'
       + ` translate(calc(-1 * ${originX}), calc(-1 * ${originY}))`;
     return [
       ['position', fixed ? 'fixed' : 'absolute', 'important'],
@@ -187,7 +190,7 @@ export function createPopupPortalProjection(
       applyAlignment(alignment);
       const bounds = probe.getBoundingClientRect();
       const projection = renderProjection(zoom, fixed);
-      return projection ? { alignment, bounds, projection } : undefined;
+      return projection ? { alignment, bounds, projection, scaleX: geometry.scaleX } : undefined;
     }
     finally {
       probe.remove();
