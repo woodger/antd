@@ -11,6 +11,7 @@ const spinContent = wrapper + ' > [data-ant-spin-root] > [data-ant-spin-part="co
 const table = '[data-ant-table-part="table"]';
 
 type Edge = 'top' | 'bottom';
+type PaginationSnapshot = (typeof source.cases)[number]['states'][number]['state'];
 
 /** Choose a visible pager at the location relative to the table container. */
 function pager(page: Page, edge: Edge) {
@@ -78,6 +79,32 @@ function snapshot() {
   };
 }
 
+/** Serializes the recorded alignment with the browser running the test. */
+async function expectedSnapshot(page: Page, state: PaginationSnapshot) {
+  const pagers = await page.evaluate(recorded => {
+    const probe = document.createElement('div');
+    probe.style.display = 'flex';
+    probe.style.position = 'absolute';
+    probe.style.visibility = 'hidden';
+    document.body.append(probe);
+
+    try {
+      return recorded.map(pager => {
+        probe.dir = pager.direction;
+        probe.style.justifyContent = pager.justify;
+        const justify = getComputedStyle(probe).justifyContent;
+
+        return { ...pager, justify };
+      });
+    }
+    finally {
+      probe.remove();
+    }
+  }, state.pagers);
+
+  return { ...state, pagers };
+}
+
 /** Repeats the choice of size in a particular pager, including the portal list. */
 async function selectSize(page: Page, edge: Edge, size: string) {
   await pager(page, edge).getByRole('combobox').click();
@@ -133,9 +160,10 @@ for (const { profile, states } of source.cases) {
         await act(page, action);
       }
 
+      const expected = await expectedSnapshot(page, state);
       await expect.poll(() => page.evaluate(snapshot), {
         message: profile.id + ' ' + (action ?? 'initial')
-      }).toEqual(state);
+      }).toEqual(expected);
     }
   });
 }
