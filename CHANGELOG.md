@@ -18,6 +18,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Clear stale Message and Notification views when App replaces its root.
 - Restore the active `getTooltipContainer` prop for Tooltip, Popover,
   Popconfirm, and their delegated options. Slider follows the upstream
   precedence that puts the provider ahead of this getter.

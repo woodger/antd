@@ -51,7 +51,8 @@ changes. The registry records this difference in context handling.
 The default root is a div with upstream Ant Design typography. Component accepts
 an HTML tag, a Svelte component, or false. False renders children and holders as a
 fragment and exposes `nativeElement` as `undefined`. Changing the root remounts
-the child DOM tree and clears the holders. The same APIs work after reconnection.
+the child DOM tree and clears the holders, including notices in an external
+container. The same APIs work after reconnection.
 `bind:nativeElement` exposes the current HTML root and clears when it is removed.
 
 Local prefixCls sets the root classes. Its fallback is ConfigProvider.prefixCls

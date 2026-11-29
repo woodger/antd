@@ -28252,6 +28252,7 @@
           "evidence": [
             "src/lib/app/App.svelte",
             "src/lib/app/app.types.ts",
+            "src/lib/notice/notice-queue.model.svelte.ts",
             "src/lib/message/message.types.ts",
             "src/lib/notification/notification.types.ts",
             "tests/browser/message/message-api.spec.ts",
@@ -28260,7 +28261,7 @@
             "tests/browser/fixtures/ant-design-app-custom-root-reference.json",
             "tests/package/app/app-custom-root.ssr.test.ts"
           ],
-          "note": "App наследует и передаёт контекстные настройки Message и Notification. Пользовательский Svelte component получает children с holders, class/style, dir, атрибуты и собственные props. DOM-ref передаётся по желанию корня. React 6.6.8 и Svelte сохраняют DOM, фокус, черновик и типографику при гидратации и смене параметров. При замене корня Svelte переподключает holders с теми же API, включая пользовательский контейнер. Development warnings React при component=false остаются отдельной границей."
+          "note": "App наследует и передаёт контекстные настройки Message и Notification. Пользовательский Svelte component получает children с holders, class/style, dir, атрибуты и собственные props. DOM-ref передаётся по желанию корня. React 6.6.8 и Svelte сохраняют DOM, фокус, черновик и типографику при гидратации и смене параметров. Два прогона React 6.6.8 фиксируют очистку внешнего контейнера при замене пользовательского корня, стабильное API и открытие новых записей. Svelte повторно публикует текущую очередь при подключении holder, чтобы ранний рендер не показывал очищенные записи. Development warnings React при component=false остаются отдельной границей."
         },
         {
           "id": "native-context-lifecycle",
