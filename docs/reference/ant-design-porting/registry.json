@@ -3001,15 +3001,23 @@
             "tests/browser/dropdown/dropdown.spec.ts",
             "tests/browser/breadcrumb/breadcrumb-alignment.spec.ts"
           ],
-          "note": "Dropdown получает нативный href/target/rel вместо вложенного interactive label. Нативные кнопки вместо clickable span без href. Поддержан текущий Svelte Dropdown; произвольный React Menu API остаётся в полном объёме. Custom itemRender перенаправляет программный возврат фокуса из overlay span в первый доступный нативный control без дополнительной остановки Tab; общий Dropdown не меняется."
+          "note": "Dropdown получает нативный href/target/rel вместо вложенного interactive label. Нативные кнопки вместо clickable span без href. Custom itemRender перенаправляет программный возврат фокуса из overlay span в первый доступный нативный control без дополнительной остановки Tab; общий Dropdown не меняется."
         },
         {
           "id": "global-config",
-          "title": "Full Menu API",
-          "state": "missing",
+          "title": "Menu options and nested entries",
+          "state": "partial",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "ConfigProvider.breadcrumb class/style/semantic defaults, separator, dropdownIcon и prefixCls перенесены отдельными features. Произвольные Menu options ещё не перенесены."
+          "evidence": [
+            "src/lib/breadcrumb/breadcrumb.types.ts",
+            "src/lib/breadcrumb/breadcrumb.engine.ts",
+            "src/lib/breadcrumb/BreadcrumbEntry.svelte",
+            "tests/reference/ant-design-breadcrumb-menu-reference.json",
+            "tests/browser/breadcrumb/breadcrumb-menu.spec.ts",
+            "tests/package/breadcrumb/breadcrumb-menu.ssr.test.ts",
+            "docs/reference/components/breadcrumb.md"
+          ],
+          "note": "Breadcrumb forwards supported native Dropdown menu options and command fields. The pinned UMD comparison covers groups, dividers, submenus, command content, top-level route resolution, multiple selection, and event order. The existing native link and cancellation contracts remain in force. React-only options follow the coverage of Menu and Dropdown."
         },
         {
           "id": "source-theme-tokens",

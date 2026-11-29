@@ -1,11 +1,10 @@
 <script lang="ts" generics="Params extends Record<string, unknown> = Record<string, unknown>">
   import Dropdown from '../dropdown/Dropdown.svelte';
   import Icon from '../icon/Icon.svelte';
-  import { breadcrumbAttributes } from './breadcrumb.engine';
+  import { breadcrumbAttributes, breadcrumbDropdownMenu } from './breadcrumb.engine';
   import { focusPopover } from '../popover/popover.dom';
   import type { breadcrumbEntries } from './breadcrumb.engine';
   import type { BreadcrumbContent, BreadcrumbProps, BreadcrumbSlots } from './breadcrumb.types';
-  import type { DropdownMenuProps } from '../dropdown/dropdown.types';
 
   let {
     prefixCls = 'ant-breadcrumb',
@@ -27,22 +26,7 @@
     styles: BreadcrumbSlots;
   } = $props();
   let attributes = $derived(breadcrumbAttributes(entry.item));
-  let menu = $derived<DropdownMenuProps>({
-    onClick: entry.item.menu?.onClick,
-    items: (entry.item.menu?.items ?? []).map((item, index) => {
-      const label = item.label ?? item.title;
-      return {
-        key: String(item.key ?? index),
-        label: typeof label === 'function'
-          ? label
-          : typeof label === 'boolean' ? '' : String(label ?? ''),
-        href: item.path ? `${entry.href ?? ''}${item.path}` : undefined,
-        disabled: item.disabled,
-        danger: item.danger,
-        onClick: item.onClick
-      };
-    })
-  });
+  let menu = $derived(breadcrumbDropdownMenu(entry.item.menu, entry.href));
 </script>
 
 <style>

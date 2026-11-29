@@ -790,6 +790,11 @@
     "root": "breadcrumb-fixture"
   },
   {
+    "id": "breadcrumb-menu",
+    "module": "./BreadcrumbMenuFixtures.svelte",
+    "root": "breadcrumb-menu-fixture"
+  },
+  {
     "id": "breadcrumb-config",
     "module": "./BreadcrumbConfigFixtures.svelte",
     "root": "breadcrumb-config-fixture"

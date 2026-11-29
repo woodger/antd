@@ -381,6 +381,8 @@ export type {
   BreadcrumbProps,
   BreadcrumbItem,
   BreadcrumbMenuItem,
+  BreadcrumbMenuEntry,
+  BreadcrumbMenuProps,
   BreadcrumbContent,
   BreadcrumbSlots,
   BreadcrumbSemantic,

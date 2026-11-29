@@ -68,18 +68,26 @@ accepts the same semantic callbacks as the local props. The pinned
 `BreadcrumbItem.tsx` leaves `item.style` unused, and Svelte preserves that
 behavior. Use `styles.item` or `itemRender` for item styles.
 
-`menu.items` accepts `key`, `title`, `label`, `path`, `disabled`,
-`danger`, and `onClick`. `label` takes precedence over `title`. A truthy
+`menu` takes `BreadcrumbMenuProps` and forwards the supported Dropdown
+menu settings, including selected keys, `selectable`, `multiple`,
+`onSelect`, and `triggerSubMenuAction`. `menu.items` accepts commands,
+submenus, groups, and dividers. Commands support the Menu row options,
+including `icon`, `extra`, `class`, and `onClick`.
+
+For top-level commands, `label` takes precedence over `title`. A truthy
 `path` is appended to the resolved parent href without adding a slash.
-Navigation uses `path`. The raw `menu.items.href` on its own creates no link
-in upstream and is unused here. `dropdownProps` passes to the current Svelte
-Dropdown with `placement=bottom` by default. `dropdownIcon` resolves from
-the local prop, then `ConfigProvider.breadcrumb.dropdownIcon`, then the
-standard arrow. `null` and `undefined` fall through, `false` hides it, and
-`0` renders. Native menu links retain their `href` and support Enter, Space,
-callbacks and `preventDefault`, typeahead, and disabled state. This adapts
-the earlier flat Dropdown. Support for arbitrary React Menu options is
-pending. Theme, compact mode, and RTL come from ConfigProvider.
+A top-level `href` without a `path` keeps the command unlinked, as in
+upstream. Nested items use the Dropdown menu entry contract.
+`dropdownProps` passes to Svelte Dropdown with `placement=bottom` by
+default. `dropdownIcon` resolves from the local prop, then
+`ConfigProvider.breadcrumb.dropdownIcon`, then the standard arrow.
+`null` and `undefined` fall through, `false` hides it, and `0` renders.
+Native links support Enter, Space, callbacks, typeahead, and disabled
+state. Selection, `preventDefault`, and popup behavior follow
+Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
+[Dropdown menu](dropdown.md) ·
+[React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
+[Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
 
 `undefined` inherits the parent configuration record. An explicit object,
 including `{}`, replaces it in full. Updating styles, separator, icon, or

@@ -1,6 +1,8 @@
 import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
-import type { DropdownClickInfo, DropdownProps } from '../dropdown/dropdown.types';
+import type {
+  DropdownClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownProps
+} from '../dropdown/dropdown.types';
 
 export type BreadcrumbContent = string | number | boolean | null | Snippet;
 export type BreadcrumbSlots = Partial<Record<'root' | 'item' | 'separator', string>>;
@@ -19,22 +21,38 @@ export interface BreadcrumbConfig<
   separator?: BreadcrumbContent;
   dropdownIcon?: BreadcrumbContent;
 }
-export interface BreadcrumbMenuItem {
+/** A top-level command. A relative path is resolved against the current breadcrumb link. */
+export interface BreadcrumbMenuItem extends Omit<
+  Extract<DropdownMenuEntry, { type?: 'item'; }>,
+  'key' | 'title' | 'label' | 'onClick'
+> {
   key?: string | number;
   title?: BreadcrumbContent;
   label?: BreadcrumbContent;
   path?: string;
-  href?: string;
-  disabled?: boolean;
-  danger?: boolean;
   onClick?: (info: DropdownClickInfo) => void;
 }
+
+type BreadcrumbSubmenu = Omit<
+  Extract<DropdownMenuEntry, { type?: 'submenu'; }>,
+  'onClick'
+> & Pick<BreadcrumbMenuItem, 'onClick'>;
+
+export type BreadcrumbMenuEntry = BreadcrumbMenuItem | BreadcrumbSubmenu
+  | Extract<DropdownMenuEntry, { type: 'group' | 'divider'; }>;
+
+/** Dropdown menu settings and commands relative to a breadcrumb item. */
+export interface BreadcrumbMenuProps extends Omit<DropdownMenuProps, 'items' | 'onClick'> {
+  items?: readonly BreadcrumbMenuEntry[];
+  onClick?: (info: DropdownClickInfo) => void;
+}
+
 export interface BreadcrumbItem extends AriaAttributes {
   key?: string | number;
   href?: string;
   path?: string;
   title?: BreadcrumbContent;
-  menu?: { items?: readonly BreadcrumbMenuItem[]; onClick?: (info: DropdownClickInfo) => void; };
+  menu?: BreadcrumbMenuProps;
   dropdownProps?: Partial<Omit<DropdownProps, 'children' | 'menu'>>;
   class?: string;
   style?: string;

@@ -1,6 +1,9 @@
 // Prepares Breadcrumb items and links. Nested routes are built from accumulated path values in
 // their original order.
-import type { BreadcrumbContent, BreadcrumbItem } from './breadcrumb.types';
+import type { DropdownMenuEntry, DropdownMenuProps } from '../dropdown/dropdown.types';
+import type {
+  BreadcrumbContent, BreadcrumbItem, BreadcrumbMenuEntry, BreadcrumbMenuProps
+} from './breadcrumb.types';
 
 // Distinguishes empty content from significant numeric zero.
 export function breadcrumbHasContent(value: BreadcrumbContent | undefined): boolean {
@@ -55,4 +58,39 @@ export function breadcrumbAttributes(item: BreadcrumbItem): Record<string, unkno
   return Object.fromEntries(
     Object.entries(item).filter(([key]) => key.startsWith('data-') || key.startsWith('aria-'))
   );
+}
+
+/** Delegates menu configuration to Dropdown and resolves the breadcrumb's top-level commands. */
+export function breadcrumbDropdownMenu(
+  menu: BreadcrumbMenuProps | undefined,
+  href: string | undefined
+): DropdownMenuProps {
+  const { items = [], ...options } = menu ?? {};
+  const entries = items.map((item, index) => breadcrumbDropdownEntry(item, index, href));
+
+  return { ...options, items: entries };
+}
+
+/** Keeps nested entries in the Dropdown menu tree and resolves the path of a top-level command. */
+function breadcrumbDropdownEntry(
+  item: BreadcrumbMenuEntry,
+  index: number,
+  parentHref: string | undefined
+): DropdownMenuEntry {
+  const key = String(item.key ?? index);
+  if (item.type === 'divider' || item.type === 'group' || 'children' in item) {
+    return { ...item, key };
+  }
+
+  const { title, label, path, ...command } = item;
+  const content = label ?? title;
+  const text = typeof content === 'boolean' ? '' : content ?? '';
+  const href = path ? `${parentHref ?? ''}${path}` : undefined;
+
+  return {
+    ...command,
+    key,
+    label: typeof text === 'function' ? text : String(text),
+    href
+  };
 }
