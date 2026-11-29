@@ -6016,7 +6016,7 @@
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "Не перенесены arbitrary popup align/motion, renderEmpty, React components/refs/dev warnings и автоматический вывод значения по generic ValueField и полные generic типы всех semantic props. Svelte callbacks/native semantics задокументированы отдельно; v1-ready не означает полный React API."
+          "note": "Popup motion, React components and ref shapes, development warnings, ValueField inference, and fully generic semantic props remain open. Popup alignment and renderEmpty have their own verified entries."
         },
         {
           "id": "cascader-theme-tokens",
@@ -6217,6 +6217,23 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "Pinned Antd6.6.8/rc-trigger3.10.1: Стандартная Source карта действует и без getPopupContainer. Custom children используют фактический DOM trigger; CascaderPanel остаётся inline и не читает режим. Один scale-aware alignment controller владеет stretch шириной; лишний физический ResizeObserver writer удалён. При поиске с default width в viewport200 Source действительно оставляет popup220 вне viewport: прежний search viewport cap удалён. Отдельные numeric-wide cases задают width1600 в viewport1200; фактическая Source ширина1600 сохранена. Native retained popup, trigger refs/handlers, paths, search и focus сохраняются. Общие61 independently repeated raw UMD cases/212actions и61 DOM-free SSR фиксируют omitted/own undefined, inheritance/reset, viewport/document/clipping/ShadowRoot, RTL, local map precedence, live cache, query/caret/events и no leaked props. Четыре strict hydration сценария проверяют существующие identities, FormData, connected blur и cleanup/late silence. Числа размеров/координат не нормализуются под Source. Fractional border-box берётся из существующего ResizeObserver с freshness guard; generated projection передаёт точные values без CSSOM text round-trip."
+        },
+        {
+          "id": "popup-align",
+          "title": "Cascader popupAlign and builtinPlacements",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/tree-select/tree-select-align.dom.ts",
+            "tests/reference/ant-design-cascader-alignment-reference.json",
+            "tests/browser/cascader/cascader-alignment.spec.ts",
+            "tests/package/cascader/cascader-alignment.ssr.test.ts",
+            "tests/package/cascader/cascader-alignment.types.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Ant Design 6.6.8 with rc-cascader 1.22.0, rc-select 1.10.1, and the shared rc-trigger alignment controller. Two matching React UMD captures cover four cases and eight states. A local align shallowly overrides the selected placement, and an empty map replaces defaults. Map-only changes update the placement class and keep cached coordinates until the next alignment trigger, exercised by resizing the viewport. With no active entry, a local align update schedules a measurement. Numeric and percentage offsets, target offsets, search, caret, focus, and popup identity match the capture. Semantic callbacks receive the original objects. SSR keeps the popup shell hidden and leaves alignment settings out of DOM attributes."
         }
       ]
     },

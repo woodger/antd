@@ -99,6 +99,8 @@
     styles,
     popupMatchSelectWidth = false,
     placement,
+    popupAlign,
+    builtinPlacements,
     popupRender,
     tagRender,
     maxTagCount,
@@ -219,6 +221,7 @@
   let emptyOptions = $derived(!(search ? rows : options).length);
   let suppressed = $derived(notFoundContent !== undefined && !notFoundContent && emptyOptions);
   let visible = $derived(panel || rawOpen && !blocked && !suppressed);
+  let popupVisible = $derived(!panel && visible);
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let shown = $state(false);
   let focused = $state(false);
@@ -252,7 +255,7 @@
   let popupLayers = $derived([componentStyle, layer.style, popupStyle]);
   const popupOverlay = createOverlayStyle(() => popupLayers);
   const portal = createPopupContainer(() => ({
-    open: !panel && visible,
+    open: popupVisible,
     reference: anchor,
     getPopupContainer: panel ? undefined : getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
@@ -365,14 +368,15 @@
   });
   $effect.pre(() => {
     // Pre-update visibility also distinguishes a close from a same-open trigger replacement.
-    alignment.open = !panel && visible;
+    alignment.open = popupVisible;
     if (!alignment.open) {
       alignment.snapshot = undefined;
       alignment.current?.resetFlips();
     }
   });
   $effect(() => {
-    if (panel || !visible || !popup || !anchor) {
+    // Use resolved visibility so changing the prop spread preserves the alignment cache.
+    if (!popupVisible || !popup || !anchor) {
       return;
     }
     const trigger = anchor;
@@ -380,9 +384,11 @@
     const requestedPlacement = () => untrack(() => placement ?? (rtl ? 'bottomRight' : 'bottomLeft'));
     const source = untrack(() => createTreeSelectAlign(trigger, surface, () => untrack(() => ({
       placement: placement ?? (rtl ? 'bottomRight' : 'bottomLeft'),
+      popupAlign,
+      builtinPlacements,
       popupOverflow: config.popupOverflow,
       style: serializeInlineStyleLayers(popupLayers),
-      open: visible,
+      open: popupVisible,
       container: getPopupContainer || config.getPopupContainer
         ? surface.parentNode as HTMLElement | ShadowRoot : surface.ownerDocument.body
     })), undefined, alignment.snapshot));
@@ -398,7 +404,7 @@
       allowOffscreenAnchor: true,
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
-      preserveFocus: !children,
+      get preserveFocus() { return untrack(() => !children); },
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style

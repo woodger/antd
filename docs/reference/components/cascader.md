@@ -132,15 +132,28 @@ to refer to the wrapper `div`. The local getter overrides
 provider. The getter runs in the browser after the first open.
 ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
-selection. The gap to the trigger remains 4px. CascaderPanel stays
+selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
+
+`builtinPlacements` replaces the default placement map, including when
+supplied as `{}`. `popupAlign` shallowly overrides the selected entry.
+Both accept `CascaderPopupAlign` settings, including points, pixel and
+percentage offsets, target offsets, and overflow options. When the map
+changes on an open popup, the placement class can change at the current
+coordinates. The next alignment trigger, such as a window resize, applies
+the new map to the geometry. If the map has no entry for the active
+placement, changing `popupAlign` schedules an immediate realignment.
+Search text, caret, focus, and popup identity survive these updates.
+[React capture](../../../tests/reference/ant-design-cascader-alignment-reference.json) ·
+[Browser](../../../tests/browser/cascader/cascader-alignment.spec.ts) ·
+[SSR](../../../tests/package/cascader/cascader-alignment.ssr.test.ts)
 
 Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
 SSR avoids DOM access and `loadData` calls. An initially open popup
-renders hidden until mount. Arbitrary popup alignment and motion,
-React-specific components, refs and warnings, and inferring the value
-type from arbitrary generic `ValueField` remain outside this stage.
+renders hidden until mount. Popup motion, React-specific components,
+refs and warnings, and inferring the value type from arbitrary generic
+`ValueField` remain outside this stage.
 
 A nonempty `prefixCls` sets the namespace for the Select control and
 Cascader columns or Panel. An empty value inherits independent shared

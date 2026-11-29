@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { PopupSourceAlign } from '../popup/popup-position.engine';
 
 export type CascaderRawValue = string | number;
 export type CascaderPath = readonly CascaderRawValue[];
@@ -10,6 +11,8 @@ export type CascaderValue<Multiple extends boolean = false> = Multiple extends t
   : CascaderPath;
 export type CascaderContent = string | number | boolean | null | Snippet;
 export type CascaderStrategy = 'SHOW_PARENT' | 'SHOW_CHILD';
+/** Popup alignment points, offsets, and overflow constraints. */
+export type CascaderPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 
 export interface CascaderOption {
   label?: CascaderContent;
@@ -76,6 +79,8 @@ export interface CascaderSemantic {
     variant: 'outlined' | 'borderless' | 'filled' | 'underlined';
     /** Resolved Form status. The local Cascader.status accepts error or warning. */
     status?: FormValidateStatus;
+    popupAlign?: CascaderPopupAlign;
+    builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
     /** The remaining source props pass through as provided. Narrow their types before use. */
     [property: string]: unknown;
   };
@@ -213,6 +218,10 @@ export interface CascaderProps<
    */
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
+  /** Shallow overrides for the alignment entry selected by placement. */
+  popupAlign?: CascaderPopupAlign;
+  /** Replaces the default placement map when supplied, including an empty map. */
+  builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
   popupRender?: Snippet<[Snippet]>;
   tagRender?: Snippet<[CascaderTagInfo]>;
   maxTagCount?: number | 'responsive';

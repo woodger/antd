@@ -1,0 +1,159 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js"
+  },
+  "cases": [
+    {
+      "name": "default-overrides",
+      "states": {
+        "initial": {
+          "left": 12,
+          "below": 10,
+          "above": 222,
+          "width": 240,
+          "height": 180,
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        }
+      }
+    },
+    {
+      "name": "percent-map",
+      "states": {
+        "initial": {
+          "left": 0,
+          "below": -225,
+          "above": -13,
+          "width": 240,
+          "height": 180,
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        }
+      }
+    },
+    {
+      "name": "sparse-map",
+      "states": {
+        "initial": {
+          "left": 4,
+          "below": 9,
+          "above": 221,
+          "width": 240,
+          "height": 180,
+          "placement": null,
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        },
+        "replaced": {
+          "left": 22,
+          "below": 17,
+          "above": 229,
+          "width": 240,
+          "height": 180,
+          "placement": null,
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        },
+        "resized": {
+          "left": 22,
+          "below": 17,
+          "above": 229,
+          "width": 240,
+          "height": 180,
+          "placement": null,
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        }
+      }
+    },
+    {
+      "name": "replace-map",
+      "states": {
+        "initial": {
+          "left": 7,
+          "below": 10,
+          "above": 222,
+          "width": 240,
+          "height": 180,
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        },
+        "replaced": {
+          "left": 7,
+          "below": 10,
+          "above": 222,
+          "width": 240,
+          "height": 180,
+          "placement": "ant-select-dropdown-placement-topRight",
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        },
+        "resized": {
+          "left": 13,
+          "below": -223,
+          "above": -11,
+          "width": 240,
+          "height": 180,
+          "placement": "ant-select-dropdown-placement-bottomLeft",
+          "query": "North",
+          "selection": [
+            1,
+            4
+          ],
+          "focused": true,
+          "editorRetained": true,
+          "popupRetained": true
+        }
+      }
+    }
+  ]
+}
