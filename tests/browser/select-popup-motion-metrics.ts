@@ -1,6 +1,6 @@
 /** Reads visible phases and WAAPI effects through the same DOM contract in both ports. */
-export function readCascaderMotion() {
-  const root = document.querySelector('[data-cascader-motion-case]');
+export function readSelectPopupMotion(owner: 'select' | 'cascader') {
+  const root = document.querySelector(`[data-${owner}-motion-case]`);
   const editor = root?.querySelector<HTMLInputElement>('input[role="combobox"]');
   const popup = document.querySelector<HTMLElement>('.motion-audit-popup');
   const css = popup && getComputedStyle(popup);
@@ -33,5 +33,17 @@ export function readCascaderMotion() {
     leaks: Array.from(root?.querySelectorAll('[animation],[transitionname]') ?? [], node =>
       [node.getAttribute('animation'), node.getAttribute('transitionname')]
     )
+  };
+}
+
+/** Reads the query, live selection, and owner requests without relying on motion classes. */
+export function readSelectMotionInput() {
+  const root = document.querySelector('[data-select-motion-case]');
+  const editor = root?.querySelector<HTMLInputElement>('input[role="combobox"]');
+  const requests = root?.querySelector('output');
+  return {
+    value: editor?.value ?? null,
+    selection: editor ? [editor.selectionStart, editor.selectionEnd] : null,
+    requests: requests ? JSON.parse(requests.textContent ?? '[]') as boolean[] : []
   };
 }

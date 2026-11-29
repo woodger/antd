@@ -382,7 +382,8 @@ Explicit controlled `open` remains with the owner.
 SSR always emits `aria-expanded=false` without a popup or
 calls to `optionRender` or the getter. Current state applies
 on mount. React defers closing through MessageChannel.
-Svelte retains immediate native closing.
+Svelte updates the editor and open state immediately. The panel
+can still paint its [leave phase](#popup-motion).
 [25 client and React SSR scenarios](../../../tests/browser/fixtures/ant-design-select-open-reference.json) ·
 [Browser tests](../../../tests/browser/select/select-open.spec.ts) · [SSR and public types](../../../tests/package/select/select-open.ssr.test.ts)
 
@@ -470,11 +471,6 @@ behavior. Custom popup clears FormItem status and feedback
 and Compact while preserving Form disabled state, variant,
 errors, and warnings.
 
-Select's default panel unmounts on close until first use of
-a custom popup. After that it is retained even when switching
-back to the default menu. AutoComplete retains a visited
-default popup.
-
 `classNames` and `styles` take an object or pure function
 `({ props }) => map`. Metadata keeps supplied props with
 resolved variant, status, disabled state, and size. Functions
@@ -510,6 +506,30 @@ boolean or object `allowClear`. Local values take precedence.
 An explicit nested select record replaces the parent.
 AutoComplete uses the same settings and retains its
 `allowClear=false` default.
+
+## Popup motion
+
+`transitionName` defaults to `${ConfigProvider.prefixCls}-slide-up`.
+An empty string disables named motion. A nonempty `animation`
+takes precedence and uses `${selectPrefix}-dropdown-${animation}`.
+Custom names use consumer CSS. Set `theme.token.motion` to
+`false` to prepare and position the panel without an active effect.
+
+The first opening uses `appear` and later openings use `enter`.
+Closing updates `aria-expanded` and disables pointer interaction
+as `leave` begins. Reopening during leave keeps the panel.
+The default Select list unmounts after leave. Once a custom
+popup has opened, Select retains it across later closes and
+when switching back to the default menu. AutoComplete retains
+its visited panel. Transform transitions on the fixed surface
+use an animation on that same node.
+
+Initially open Select and AutoComplete render a closed editor on
+the server. The first client opening keeps the hydrated editor
+and its focus. [React captures](../../../tests/reference/ant-design-select-popup-motion-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-popup-motion.spec.ts) ·
+[Hydration](../../../tests/browser/select/select-popup-motion-hydration.spec.ts) ·
+[SSR](../../../tests/package/select/select-popup-motion.ssr.test.ts)
 
 ## Icons and clearing
 
@@ -595,7 +615,7 @@ tags submission, `maxCount`, and keyboard hooks. Full original
 records are stored losslessly in gzip. The manifest lists
 hashes and independent runs, including an additional
 pure-menu run. Native editor, ref, buttons, localized names,
-and immediate closing are preserved. A separate manifest
+and immediate open-state updates are preserved. A separate manifest
 describes public React comparisons for plain empty content
 and parent-driven closing, alongside the original corpus.
 [Browser comparison](../../../tests/browser/select/select-icons.spec.ts) · [SSR](../../../tests/package/select/select-icons.ssr.test.ts) ·
@@ -840,7 +860,7 @@ and renderer combinations remain partially covered.
 
 Replacement DOM, events, complete attributes and producer logs,
 refs, and cleanup are covered. The remaining Select and
-AutoComplete callback, search, and motion features are tracked
+AutoComplete callback and search features are tracked
 in the registry. [Browser tests](../../../tests/browser/select/select-components.spec.ts) · [SSR tests](../../../tests/package/select/select-components.ssr.test.ts)
 
 ## Tags
@@ -895,7 +915,7 @@ that value remains valid. Clear clears pending search and reports
 The owner still controls search. React defers closing via MessageChannel.
 A quick Escape and Enter can select the original option with spaces.
 Enter after close completes trims input. Svelte retains immediate
-closing and first-option selection in uncontrolled mode. Both React
+updates to the open state and first-option selection in uncontrolled mode. Both React
 observations are retained in the manifest and tags tests alongside
 the earlier raw reference.
 

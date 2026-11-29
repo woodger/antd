@@ -52,6 +52,8 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { connectPopup } from '../popup/popup.dom';
+  import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
+  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -92,6 +94,8 @@
     defaultValue,
     open,
     defaultOpen = false,
+    animation,
+    transitionName,
     showSearch,
     onChange,
     onSelect,
@@ -142,6 +146,8 @@
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  const popupName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
+  const motionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('select', () => ({ variant }));
   let appearance = $derived(variantContext.variant);
   const controlRef = {
@@ -309,6 +315,16 @@
   let popup = $state<HTMLDivElement>();
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
+  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
+  const popupMotion = createSelectPopupMotion({
+    get visible() { return visible; },
+    get name() { return popupName; },
+    get enabled() { return tokens.token.motion; },
+    get hidden() { return !shown; },
+    get alignment() { return popupAlignment; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  const popupVisible = $derived(visible || popupMotionState.present);
   let popupPlacement = $state<string>();
   let mounted = $state(false);
   let customPopupVisited = $state(false);
@@ -346,6 +362,8 @@
   let popupBefore = $derived([
     componentTheme.style,
     layer.style,
+    !visible ? 'pointer-events:none' : undefined,
+    popupMotionState.style,
     `${matchedWidth === true ? 'width' : 'min-width'}:var(${anchorWidthVariable})`
   ]);
   let popupAfter = $derived([
@@ -422,7 +440,7 @@
     });
   });
   $effect(() => {
-    if (!visible || !popup || !root) {
+    if (!popupVisible || !popup || !root) {
       return;
     }
     const node = popup;
@@ -431,16 +449,22 @@
       placement: config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft',
       popupOverflow: config.popupOverflow,
       open: visible,
+      inMotion: popupMotionState.running,
+      renderReady: popupMotionState.renderReady,
+      motion: popupMotionState,
+      onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
       style: serializeInlineStyleLayers(popupLayers),
       container: getPopupContainer || config.getPopupContainer
         ? node.parentNode as HTMLElement | ShadowRoot : node.ownerDocument.body
     }))));
+    popupAlignment = source;
     const disconnect = untrack(() => connectPopup(node, anchor, {
       placement: 'bottom',
       autoAdjustOverflow: true,
       maxWidth: false,
       constrainWidth: false,
       allowOffscreenAnchor: true,
+      get interactive() { return untrack(() => visible); },
       get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
       preserveFocus: event => {
         const path = event.composedPath();
@@ -482,6 +506,7 @@
     source.connect(disconnect.forceAlign);
     source.forceAlign();
     return () => {
+      if (popupAlignment === source) popupAlignment = undefined;
       disconnect();
       source.destroy();
     };
@@ -1378,18 +1403,21 @@
 {#if view.mounted}
     {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
     <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+      data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
       data-ant-auto-complete-custom-popup={customPopup || undefined}
-      bind:this={popup} popover="manual" hidden={!visible || !shown}
+      bind:this={popup} popover="manual" hidden={!popupVisible || !shown}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
           componentTheme.className && config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
+          popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
           rootClassName, semantics.classes.popup.root]} dir={config.direction}
       {...selectStyleAttributes(popupRootStyle)} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
       onmouseenter={reservePointerUpdate}
       {@attach popupStyle.attach}
+      {@attach popupMotion.attach}
       {@attach portal}
       aria-label={attributes['aria-label']
           ?? attributes.placeholder
@@ -1400,7 +1428,7 @@
 {/snippet}
 
 {#snippet body(view: { mounted: boolean; content: PopupContent })}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`auto-complete-prefix:${prefix}:${rootPrefix}`} />{/if}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`auto-complete-prefix:${prefix}:${rootPrefix}`} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`select-popup-motion:${prefix}:${rootPrefix}`} />{/if}
 {#if rootSlot}<SelectComponent component={rootSlot} context={rootContext} root />{@render componentPopup(view)}{:else}
 <!-- svelte-ignore a11y_no_static_element_interactions (The root forwards mouse focus to the native input, which handles the keyboard.) --><div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-auto-complete-source-theme={Boolean(componentTheme.className) || undefined}

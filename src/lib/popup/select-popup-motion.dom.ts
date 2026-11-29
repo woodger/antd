@@ -17,6 +17,7 @@ export interface SelectPopupMotionState extends TreeSelectMotionFrameState {
 export function connectSelectPopupMotion(
   node: HTMLElement,
   options: {
+    previouslyOpened: boolean;
     publish: (state: SelectPopupMotionState, commit?: boolean) => void;
     prepare: () => void | Promise<unknown>;
     visibleChanged: (visible: boolean) => void;
@@ -27,7 +28,7 @@ export function connectSelectPopupMotion(
   let revision = 0;
   let previous: boolean | undefined;
   let visible = false;
-  let seen = false;
+  let seen = options.previouslyOpened;
   let name = '';
   let enabled = true;
   let status: MotionStatus | undefined;
@@ -158,11 +159,12 @@ export function connectSelectPopupMotion(
         return;
       }
 
+      const closing = previous === true && !next;
       previous = next;
       visible = next;
       revision++;
       frames.cancel();
-      status = next ? seen ? 'enter' : 'appear' : seen && supported() ? 'leave' : undefined;
+      status = next ? seen ? 'enter' : 'appear' : closing && supported() ? 'leave' : undefined;
       seen ||= next;
       step = status ? 'prepare' : undefined;
       publish();

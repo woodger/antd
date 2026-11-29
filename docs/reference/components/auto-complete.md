@@ -48,6 +48,10 @@ outside and Escape dismissal, and cleanup. Virtual, listItemHeight,
 showScrollBar, scrollTo, and onActive follow Select. DefaultActiveFirstOption
 defaults to false. [Select list behavior](select.md#select)
 
+`animation` and `transitionName` follow Select. Closing retains the
+visited panel and the editor keeps its text and caret through the
+leave phase. [Popup motion](select.md#popup-motion)
+
 GetPopupContainer receives the Select root, including with a custom input
 or textarea. A local function overrides ConfigProvider.getPopupContainer.
 Undefined inherits it. The getter runs in the browser after opening.
@@ -121,8 +125,8 @@ Suffix, suffixIcon, loadingIcon, showSearch.searchIcon, menuItemSelectedIcon,
 and allowClear follow the shared icon rules. Components.root and
 components.input follow the shared replacement API. Children(control) takes
 precedence over components.input. Components.root replaces the whole field
-and bypasses both editor renderers. Upstream motion and generic numeric
-and object values remain outside the port. [Icon settings](select.md#icons-and-clearing) ·
+and bypasses both editor renderers. The port uses string values.
+[Icon settings](select.md#icons-and-clearing) ·
 [Field replacement API](select.md#replacing-the-root-and-input)
 
 With components.input, the editor wrapper keeps at least one text line of

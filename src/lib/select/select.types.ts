@@ -249,6 +249,10 @@ export interface SelectProps<
   open?: boolean;
   /** Initial un controlled visibility; SSR remains closed. @defaultValue false */
   defaultOpen?: boolean;
+  /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
+  animation?: string;
+  /** Undefined uses the shared slide-up name. An empty string disables named motion. */
+  transitionName?: string;
   /** The physical angle of the popup; by default bottomLeft, in RTL – bottomRight. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
   /** Local ?? ConfigProvider ?? true. false and numeric values keep the field width as the minimum. */

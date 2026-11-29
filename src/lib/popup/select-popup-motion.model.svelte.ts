@@ -16,6 +16,8 @@ export function createSelectPopupMotion(options: SelectPopupMotionOptions) {
     revision: 0, running: false, present: false, renderReady: true
   });
   let controller: ReturnType<typeof connectSelectPopupMotion> | undefined;
+  // A plain Select releases its node after leave. The next node still opens with enter.
+  let opened = false;
 
   $effect(() => {
     if (state.status !== 'leave' || !options.hidden) {
@@ -34,6 +36,7 @@ export function createSelectPopupMotion(options: SelectPopupMotionOptions) {
   /** Retains one controller across opening and closing while the popup node is mounted. */
   function attach(node: HTMLElement) {
     const current = connectSelectPopupMotion(node, {
+      previouslyOpened: opened,
       /** Publish the CSS phase before projecting its coordinates in the same frame. */
       publish(next, commit) {
         state = next;
@@ -57,7 +60,10 @@ export function createSelectPopupMotion(options: SelectPopupMotionOptions) {
 
     $effect(() => {
       const { visible, name, enabled } = options;
-      untrack(() => current.sync(visible, name, enabled));
+      untrack(() => {
+        current.sync(visible, name, enabled);
+        opened ||= visible;
+      });
     });
 
     /** Drops queued frames and listeners owned by this specific node. */

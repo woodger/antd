@@ -1,0 +1,4192 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1100,
+    "height": 720
+  },
+  "cases": [
+    {
+      "name": "select-default",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.945,
+            "scaleY": 0.989,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-enter",
+              "ant-slide-up-enter-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-enter",
+              "ant-slide-up-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-default",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-appear",
+              "ant-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-leave",
+              "ant-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.945,
+            "scaleY": 0.989,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-enter",
+              "ant-slide-up-enter-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "ant-slide-up-enter",
+              "ant-slide-up-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-1y106cm-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-prefixed-default",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0,
+            "scaleY": 0.8,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-appear",
+              "orbit-slide-up-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.966,
+            "scaleY": 0.993,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpIn",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-leave",
+              "orbit-slide-up-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-leave",
+              "orbit-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "orbit-slide-up-leave",
+              "orbit-slide-up-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.945,
+            "scaleY": 0.989,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "css-nl2uqp-antSlideUpOut",
+                "property": null,
+                "duration": 200
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-custom-animation",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "Al",
+            "selection": [
+              0,
+              1
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-leave",
+              "audit-custom-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-leave",
+              "audit-custom-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-leave",
+              "audit-custom-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-enter",
+              "audit-custom-enter-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-enter",
+              "audit-custom-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-enter",
+              "audit-custom-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-enter",
+              "audit-replaced-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-enter",
+              "audit-replaced-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-enter",
+              "audit-replaced-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-leave",
+              "audit-replaced-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-leave",
+              "audit-replaced-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-leave",
+              "audit-replaced-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-enter",
+              "audit-replaced-enter-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-replaced-enter",
+              "audit-replaced-enter-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": {
+              "value": "Saved draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": [
+              false
+            ]
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-animation-priority",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.4,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-appear",
+              "leaf-choice-dropdown-audit-spin-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionIn",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-leave",
+              "leaf-choice-dropdown-audit-spin-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-leave",
+              "leaf-choice-dropdown-audit-spin-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "leaf-choice-dropdown-audit-spin-leave",
+              "leaf-choice-dropdown-audit-spin-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 0.7,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSAnimation",
+                "name": "auditMotionOut",
+                "property": null,
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-top-transition",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-start"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 0.75,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 0.75,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-appear",
+              "audit-transition-appear-active"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-leave",
+              "audit-transition-leave-start"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-leave",
+              "audit-transition-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [
+              "audit-transition-leave",
+              "audit-transition-leave-active"
+            ],
+            "visible": true,
+            "pointerEvents": "none",
+            "opacity": 1,
+            "scaleY": 0.875,
+            "effects": [
+              {
+                "kind": "CSSTransition",
+                "name": null,
+                "property": "transform",
+                "duration": 1000
+              }
+            ],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "select-motion-disabled",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "pointerEvents": "auto",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "true",
+          "draft": null,
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": [
+              "audit-custom-appear",
+              "audit-custom-appear-prepare"
+            ],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-empty-name",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": true,
+            "pointerEvents": "auto",
+            "opacity": 1,
+            "scaleY": 1,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "true",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        },
+        {
+          "motion": {
+            "phases": [],
+            "visible": false,
+            "pointerEvents": "none",
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "draft": null,
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "auto-complete-no-options",
+      "ssr": {
+        "expanded": "false",
+        "popup": false,
+        "propAttributes": 0
+      },
+      "initial": {
+        "motion": {
+          "phases": null,
+          "visible": false,
+          "pointerEvents": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "editorFocused": false,
+          "expanded": "false",
+          "leaks": []
+        },
+        "input": {
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "requests": []
+        },
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        },
+        {
+          "motion": {
+            "phases": null,
+            "visible": false,
+            "pointerEvents": null,
+            "opacity": null,
+            "scaleY": null,
+            "effects": [],
+            "editorFocused": true,
+            "expanded": "false",
+            "leaks": []
+          },
+          "input": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ],
+            "requests": []
+          },
+          "samePopup": null
+        }
+      ]
+    }
+  ]
+}

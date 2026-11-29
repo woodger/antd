@@ -1,7 +1,7 @@
 import type { ElementHandle } from '@playwright/test';
 import reference from '../../reference/ant-design-cascader-motion-reference.json' with { type: 'json' };
-import { actCascaderMotion, cascaderMotionActions } from '../cascader-motion-driver';
-import { readCascaderMotion } from '../cascader-motion-metrics';
+import { actSelectPopupMotion, selectPopupMotionActions } from '../select-popup-motion-driver';
+import { readSelectPopupMotion } from '../select-popup-motion-metrics';
 import { cascaderMotionCases } from '../fixtures/cascader-motion-cases';
 import {
   advanceTreeSelectMotionFrames, installTreeSelectMotionClock
@@ -43,20 +43,21 @@ for (const sample of cascaderMotionCases) {
     await page.goto(`/?fixture=cascader-motion&motion=${sample.name}`);
     await expect(page.locator('[data-cascader-motion-case]')).toHaveCount(1);
     await page.evaluate(advanceTreeSelectMotionFrames, 0);
-    expect(await page.evaluate(readCascaderMotion)).toEqual(nativeMotionState(expected.initial));
+    expect(await page.evaluate(readSelectPopupMotion, 'cascader' as const))
+      .toEqual(nativeMotionState(expected.initial));
 
     const popup = page.locator('.motion-audit-popup');
     const draft = popup.locator('[data-motion-draft]');
     let originalPopup: ElementHandle<HTMLElement | SVGElement> | undefined;
     let originalDraft: ElementHandle<HTMLElement | SVGElement> | undefined;
-    const actions = cascaderMotionActions(sample);
+    const actions = selectPopupMotionActions(sample);
     expect(expected.steps).toHaveLength(actions.length);
 
     for (const [index, action] of actions.entries()) {
-      await actCascaderMotion(page, action);
+      await actSelectPopupMotion(page, 'cascader', action);
       await page.evaluate(advanceTreeSelectMotionFrames, 0);
 
-      const actual = await page.evaluate(readCascaderMotion);
+      const actual = await page.evaluate(readSelectPopupMotion, 'cascader' as const);
       expect(actual, `${index} ${JSON.stringify(action)}`)
         .toEqual(nativeMotionState(expected.steps[index]));
 
@@ -79,16 +80,16 @@ test('Cascader keeps a closed popup hidden after its trigger becomes visible aga
   await page.goto('/?fixture=cascader-motion&motion=custom');
   const anchor = page.locator('.motion-anchor');
   const popup = page.locator('.motion-audit-popup');
-  await actCascaderMotion(page, { type: 'open' });
+  await actSelectPopupMotion(page, 'cascader', { type: 'open' });
   await page.evaluate(advanceTreeSelectMotionFrames, 6);
-  await actCascaderMotion(page, { type: 'end', target: 'popup', event: 'animationend' });
+  await actSelectPopupMotion(page, 'cascader', { type: 'end', target: 'popup', event: 'animationend' });
   await page.evaluate(advanceTreeSelectMotionFrames, 4);
   await expect(popup).toBeVisible();
 
   await anchor.evaluate((node: HTMLElement) => { node.hidden = true; });
   await page.evaluate(advanceTreeSelectMotionFrames, 1);
   await expect(popup).toBeHidden();
-  await actCascaderMotion(page, { type: 'close' });
+  await actSelectPopupMotion(page, 'cascader', { type: 'close' });
   await page.evaluate(advanceTreeSelectMotionFrames, 0);
   await anchor.evaluate((node: HTMLElement) => { node.hidden = false; });
   await page.evaluate(advanceTreeSelectMotionFrames, 4);
@@ -97,7 +98,7 @@ test('Cascader keeps a closed popup hidden after its trigger becomes visible aga
   await expect(page.getByRole('combobox', { name: 'Cascader motion' }))
     .toHaveAttribute('aria-expanded', 'false');
 
-  await actCascaderMotion(page, { type: 'open' });
+  await actSelectPopupMotion(page, 'cascader', { type: 'open' });
   await page.evaluate(advanceTreeSelectMotionFrames, 6);
 
   await expect(popup).toHaveClass(/audit-cascader-enter-active/);

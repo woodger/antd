@@ -20,7 +20,7 @@ export function selectPopupMotionCss(selectPrefix: string, rootPrefix: string) {
 
   const owner = `:where([data-ant-select-prefix=${JSON.stringify(selectPrefix)}]`
     + `[data-ant-select-root-prefix=${JSON.stringify(rootPrefix)}]`
-    + ':is([data-ant-tree-select-motion],[data-ant-cascader-motion]))';
+    + ':is([data-ant-tree-select-motion],[data-ant-cascader-motion],[data-ant-select-popup-motion]))';
   return template.replace(/\.ant-select-dropdown([-\w]*)|\.ant-(slide|move)-/g,
     (_match, suffix: string | undefined, kind: string | undefined) => suffix !== undefined
       ? `.${selectPrefix}-dropdown${suffix}${owner}` : `.${rootPrefix}-${kind}-`

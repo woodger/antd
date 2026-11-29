@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
-import { actCascaderMotion } from '../cascader-motion-driver';
+import { actSelectPopupMotion } from '../select-popup-motion-driver';
 import {
   advanceTreeSelectMotionFrames, installTreeSelectMotionClock
 } from '../tree-select-motion-metrics';
@@ -59,13 +59,13 @@ test('Cascader hydrates an appearing popup around its existing editor and draft'
     expect(await editor.evaluate((node, before) => node === before, serverEditor)).toBe(true);
     expect(await draft.evaluate((node, before) => node === before, serverDraft)).toBe(true);
 
-    await actCascaderMotion(page, { type: 'close' });
+    await actSelectPopupMotion(page, 'cascader', { type: 'close' });
     await page.evaluate(advanceTreeSelectMotionFrames, 4);
     await expect(popup).toHaveClass(/audit-cascader-leave-active/);
     await expect(editor).toHaveAttribute('aria-expanded', 'false');
     await expect(popup).toHaveCSS('pointer-events', 'none');
 
-    await actCascaderMotion(page, { type: 'end', target: 'popup', event: 'animationend' });
+    await actSelectPopupMotion(page, 'cascader', { type: 'end', target: 'popup', event: 'animationend' });
     await page.evaluate(advanceTreeSelectMotionFrames, 4);
 
     await expect(popup).toBeHidden();

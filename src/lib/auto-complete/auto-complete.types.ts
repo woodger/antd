@@ -130,6 +130,10 @@ export interface AutoCompleteProps<
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
+  /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
+  animation?: string;
+  /** Undefined uses the shared slide-up name. An empty string disables named motion. */
+  transitionName?: string;
   /** Inherits ConfigProvider.select. The combobox stays editable when false. */
   showSearch?: boolean | AutoCompleteSearchConfig<OptionType>;
   /** Free typing and selection. Clearing can emit undefined followed by an empty string. */

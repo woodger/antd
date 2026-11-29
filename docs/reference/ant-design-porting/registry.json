@@ -5204,7 +5204,25 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [],
-          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Исходный motion и оставшиеся callback/search различия требуют отдельного переноса. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion. Остаются настройки placement, popupAlign, builtinPlacements и различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+        },
+        {
+          "id": "popup-motion",
+          "title": "AutoComplete popup motion and retained suggestions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "tests/reference/ant-design-select-popup-motion-reference.json",
+            "tests/browser/fixtures/select-popup-motion.types.ts",
+            "tests/browser/select/select-popup-motion.spec.ts",
+            "tests/browser/select/select-popup-motion-hydration.spec.ts",
+            "tests/package/select/select-popup-motion.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "The shared Select frame handles appear, enter and leave. Repeated Ant Design 6.6.8 UMD captures cover the default name, animation precedence with a local prefix, an empty transition name, and suppressed opening without suggestions. Escape preserves query, caret and focus. The visited panel retains its node. Initially open SSR emits a closed editor that retains its identity through strict hydration."
         },
         {
           "id": "source-select-theme",
@@ -12045,7 +12063,7 @@
         },
         {
           "id": "native-empty-zero-and-close",
-          "title": "Visible numeric empty content and immediate native closing",
+          "title": "Visible numeric empty content and immediate native open-state updates",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
@@ -12061,18 +12079,38 @@
             "tests/browser/fixtures/ant-design-select-icons-tags-enter-immediate-reference.json",
             "tests/browser/fixtures/ant-design-select-icons-tags-enter-immediate-repeat-reference.json"
           ],
-          "note": "Для отдельного разбора: raw UMD 6.6.8 скрывает пустой dropdown при notFoundContent=0, хотя [0] отображается; Source useOpen проверяет falsy content. Native сохраняет число 0 и общий RenderEmptyContent. Null/false/empty string следуют source hiding. React закрывает через MessageChannel и временно lock-ит options; прежнее Native немедленное закрытие и удаление списка сохранены, без переноса искусственной задержки. Непосредственный Escape/Enter неуправляемого Native tags сохраняет прежний выбор первого активного варианта; controlled open получает Source input-submit до onInputKeyDown. Два новых actual Original 4-owner протокола с/без междействийного drain подтверждают различие: settled pair byte-identical, immediate pair сохраняет реальную raw-vs-trimmed race одного metadata owner; все полные записи сохранены."
+          "note": "Для отдельного разбора: raw UMD 6.6.8 скрывает пустой dropdown при notFoundContent=0, хотя [0] отображается; Source useOpen проверяет falsy content. Native сохраняет число 0 и общий RenderEmptyContent. Null/false/empty string следуют source hiding. React закрывает через MessageChannel и временно lock-ит options. Native сразу обновляет состояние закрытия. Визуальная фаза leave описана в popup-motion. Непосредственный Escape/Enter неуправляемого Native tags сохраняет прежний выбор первого активного варианта; controlled open получает Source input-submit до onInputKeyDown. Два новых actual Original 4-owner протокола с/без междействийного drain подтверждают различие: settled pair byte-identical, immediate pair сохраняет реальную raw-vs-trimmed race одного metadata owner; все полные записи сохранены."
         },
         {
           "id": "extended-api",
-          "title": "Remaining render, semantic, configuration, and motion APIs",
+          "title": "Remaining render, semantic, and configuration APIs",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/select.types.ts",
             "src/lib/select/Select.svelte"
           ],
-          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Оставшиеся callback/search и motion API требуют переноса. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются."
+          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Popup motion покрыт в popup-motion. Остаются popupAlign, builtinPlacements и различия callback/search. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются."
+        },
+        {
+          "id": "popup-motion",
+          "title": "Select popup motion, CSS names, and closing lifecycle",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select.types.ts",
+            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/select-popup-motion.engine.ts",
+            "tools/ant-design-css-recipes.json",
+            "tests/reference/ant-design-select-popup-motion-reference.json",
+            "tests/browser/fixtures/select-popup-motion.types.ts",
+            "tests/browser/select/select-popup-motion.spec.ts",
+            "tests/browser/select/select-popup-motion-hydration.spec.ts",
+            "tests/package/select/select-popup-motion.ssr.test.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD runs cover nine Select and AutoComplete profiles and 135 action results. The CSS name, phase order, opacity, scale, transform transition time, live rename, interrupted leave and descendant end events are measured. Leaving is noninteractive and ends with disposal for an ordinary Select. A visited custom popup retains the draft, selection, and node. The React capture retains every visited list. Strict hydration preserves the existing editor and starts a client appear phase."
         },
         {
           "id": "native-whitespace-tag",
