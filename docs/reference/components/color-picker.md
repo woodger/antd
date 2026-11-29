@@ -49,6 +49,22 @@ Escape restores focus, and an outside interaction closes the popup.
 The panel isolates FormItem and Compact. As upstream does, ColorPicker reports
 the value through callbacks without adding a hidden FormData field.
 
+`ConfigProvider.popover` supplies the palette's root, container, content, and
+arrow classes and styles. Root styles apply in order from Popover's
+`styles.root` and `style` to ColorPicker's `styles.popup.root`. The local
+`styles.popupOverlayInner` sets the final container styles. Svelte combines
+CSS declarations and reads `popupOverlayInner` from a local styles object or
+the resolved result of a local styles callback. Tooltip settings stay scoped
+to Tooltip.
+
+`trigger` defaults to `click`. On `hover`, Popover's `mouseEnterDelay` and
+`mouseLeaveDelay` use seconds and default to `0.1` each. Zero applies the
+request synchronously. Entering the palette cancels a pending close.
+ColorPicker resolves arrow visibility and can set `pointAtCenter` locally or
+through `ConfigProvider.colorPicker`. Popover supplies the `pointAtCenter`
+fallback. Alignment uses the theme's arrow size, corner radius, and gap.
+[Provider comparison](../../../tests/browser/color-picker/color-picker-popover.spec.ts)
+
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
 reach the bottom palette group. The open panel extends the scrollable area even
@@ -77,9 +93,9 @@ and content. A local `z-index` in `styles.popup.root` sets the palette layer.
 
 Theme updates preserve popup DOM and position, color, unfinished HEX input,
 caret, focus, and preset expansion. Local and semantic styles retain precedence.
-Popup.root.color changes the outer popup, and the content keeps the upstream
-colorText reset. The `?fixture=color-picker-theme` fixture covers checks and 15
-UMD themes. [ColorPicker theme](../../../tests/browser/color-picker/color-picker-theme.spec.ts)
+Popup.root.color changes the outer popup. The content follows its Popover slot
+and defaults to colorText. The `?fixture=color-picker-theme` fixture covers
+15 UMD themes. [ColorPicker theme](../../../tests/browser/color-picker/color-picker-theme.spec.ts)
 
 Local `prefixCls` changes the ColorPicker owner and overrides the shared
 ConfigProvider prefix. Popover, Select, Input, InputNumber, Slider, Divider,

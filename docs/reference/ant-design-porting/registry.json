@@ -6828,6 +6828,22 @@
           "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют фазы Popover zoom-big, масштаб и длительность, общий и локальный prefix, контейнер, отмену leave, destroyOnHidden и motion=false. Новый payload после destroy начинает appear, удержанный — enter. Native делает leave inert, возвращает фокус, сохраняет скрытую SSR-оболочку и поддерживает reduced motion."
         },
         {
+          "id": "popover-configuration",
+          "title": "Настройки Popover для палитры ColorPicker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "src/lib/popup/overlay-semantic.engine.ts",
+            "src/lib/popup/overlay-style.model.svelte.ts",
+            "docs/reference/components/color-picker.md",
+            "tests/reference/ant-design-color-picker-popover-reference.json",
+            "tests/browser/color-picker/color-picker-popover.spec.ts",
+            "tests/package/color-picker/color-picker-popover.ssr.test.ts"
+          ],
+          "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют семь наборов семантики и геометрии и четыре сценария задержек. Проверены порядок стилей root/container/content/arrow, параметры callback, отсутствие настроек Tooltip, центрирование и токены стрелки, нулевая задержка и отмена закрытия при входе в палитру. Обновление provider сохраняет DOM, фокус и черновик HEX. Svelte сохраняет свои CSS-строки послойно и применяет popupOverlayInner из результата callback. React заменяет вложенный объект popup.root и читает popupOverlayInner напрямую с props.styles. Исходные наблюдения сохранены в эталоне."
+        },
+        {
           "id": "advanced-trigger-theme",
           "title": "Full rc-trigger overflow and React diagnostics",
           "state": "missing",

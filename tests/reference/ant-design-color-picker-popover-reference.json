@@ -1,0 +1,1005 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1120,
+    "height": 840
+  },
+  "appearance": [
+    {
+      "name": "cascade",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(71, 72, 73)",
+            "outline-width": "9px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1170",
+            "background-color": "rgba(0, 0, 0, 0)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "5px",
+            "background-color": "rgb(221, 222, 223)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          40,
+          12
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      },
+      "updated": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root-live",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(71, 72, 73)",
+            "outline-width": "9px",
+            "outline-style": "dashed",
+            "outline-color": "rgb(81, 82, 83)",
+            "letter-spacing": "4px",
+            "word-spacing": "0px",
+            "z-index": "1170",
+            "background-color": "rgba(0, 0, 0, 0)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container-live"
+          ],
+          "style": {
+            "padding-top": "5px",
+            "background-color": "rgb(221, 222, 223)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.82"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(64, 75, 86)",
+            "padding-top": "5px"
+          }
+        },
+        "innerColor": "rgb(64, 75, 86)",
+        "title": false,
+        "position": [
+          0,
+          12
+        ]
+      },
+      "editor": {
+        "value": "ff",
+        "selection": [
+          1,
+          2
+        ],
+        "focused": true
+      },
+      "samePopup": true,
+      "sameEditor": true
+    },
+    {
+      "name": "inherited",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(31, 62, 93)",
+            "outline-width": "7px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1150",
+            "background-color": "rgb(211, 212, 213)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          40,
+          12
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    },
+    {
+      "name": "popover-hidden",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(71, 72, 73)",
+            "outline-width": "9px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1170",
+            "background-color": "rgba(0, 0, 0, 0)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          0,
+          12
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    },
+    {
+      "name": "color-centered",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-true",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(31, 62, 93)",
+            "outline-width": "7px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1150",
+            "background-color": "rgb(211, 212, 213)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          40,
+          12
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    },
+    {
+      "name": "local-corner",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-false",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(31, 62, 93)",
+            "outline-width": "7px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1150",
+            "background-color": "rgb(211, 212, 213)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          0,
+          12
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    },
+    {
+      "name": "local-hidden",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(31, 62, 93)",
+            "outline-width": "7px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1150",
+            "background-color": "rgb(211, 212, 213)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": null,
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          48,
+          4
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    },
+    {
+      "name": "arrow-tokens",
+      "initial": {
+        "trigger": {
+          "classes": [
+            "cp-config",
+            "cp-root-name"
+          ],
+          "style": {
+            "letter-spacing": "2px"
+          }
+        },
+        "popup": {
+          "classes": [
+            "cp-popup-local",
+            "cp-popup-provider",
+            "cp-root-name",
+            "pp-center-undefined",
+            "pp-config",
+            "pp-enter-0.1",
+            "pp-has-color-class-true",
+            "pp-has-palette-true",
+            "pp-leave-0.1",
+            "pp-open-true",
+            "pp-placement-bottomLeft",
+            "pp-root",
+            "pp-trigger-click"
+          ],
+          "style": {
+            "color": "rgb(31, 62, 93)",
+            "outline-width": "7px",
+            "outline-style": "solid",
+            "outline-color": "rgb(21, 42, 63)",
+            "letter-spacing": "1px",
+            "word-spacing": "3px",
+            "z-index": "1150",
+            "background-color": "rgb(211, 212, 213)"
+          }
+        },
+        "container": {
+          "classes": [
+            "pp-container"
+          ],
+          "style": {
+            "padding-top": "14px",
+            "background-color": "rgb(242, 243, 244)"
+          }
+        },
+        "arrow": {
+          "classes": [
+            "pp-arrow"
+          ],
+          "style": {
+            "opacity": "0.62"
+          }
+        },
+        "content": {
+          "classes": [
+            "pp-content"
+          ],
+          "style": {
+            "color": "rgb(44, 55, 66)",
+            "padding-top": "3px"
+          }
+        },
+        "innerColor": "rgb(44, 55, 66)",
+        "title": false,
+        "position": [
+          31,
+          18
+        ]
+      },
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "tooltip": false
+      }
+    }
+  ],
+  "hover": [
+    {
+      "name": "provider-delay",
+      "frames": [
+        {
+          "step": "entered",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "before-enter-delay",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "enter-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "opened",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "crossed",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "left",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "before-leave-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "leave-delay",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              },
+              {
+                "open": false,
+                "time": 2426
+              }
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              },
+              {
+                "open": false,
+                "time": 2426
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tooltip-isolated",
+      "frames": [
+        {
+          "step": "entered",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "before-enter-delay",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "enter-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              }
+            ]
+          }
+        },
+        {
+          "step": "opened",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              }
+            ]
+          }
+        },
+        {
+          "step": "left",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              }
+            ]
+          }
+        },
+        {
+          "step": "before-leave-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              }
+            ]
+          }
+        },
+        {
+          "step": "leave-delay",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              },
+              {
+                "open": false,
+                "time": 1296
+              }
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1100
+              },
+              {
+                "open": false,
+                "time": 1296
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "zero-delay",
+      "frames": [
+        {
+          "step": "entered",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1000
+              }
+            ]
+          }
+        },
+        {
+          "step": "opened",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1000
+              }
+            ]
+          }
+        },
+        {
+          "step": "left",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1000
+              },
+              {
+                "open": false,
+                "time": 1096
+              }
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1000
+              },
+              {
+                "open": false,
+                "time": 1096
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "default-click",
+      "frames": [
+        {
+          "step": "entered",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "before-enter-delay",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "enter-delay",
+          "state": {
+            "visible": false,
+            "requests": []
+          }
+        },
+        {
+          "step": "opened",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "left",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "before-leave-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "leave-delay",
+          "state": {
+            "visible": true,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              }
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "visible": false,
+            "requests": [
+              {
+                "open": true,
+                "time": 1240
+              },
+              {
+                "open": false,
+                "time": 1676
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
