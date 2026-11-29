@@ -313,10 +313,16 @@ positioning chain and ancestors of viewport-fixed portals. It combines
 with overflow and a clip on the Drawer itself. The browser resolves
 reference boxes and winding rules for CSS shapes. Basic shapes can
 follow a relative perspective between the ancestor and the Drawer.
-SVG `url()` clips follow 2D affine mappings within the source box.
-The projection can cut off parts of an SVG shape that extend past the
-source box. An SVG clip across different perspective planes can still
-leave the Drawer painted outside the ancestor's shape.
+SVG `url()` clips with direct geometry from the same document can extend
+past the source box in either `clipPathUnits` system, and their outlines
+can follow perspective. The projection preserves each shape's winding
+rule and the union of the shapes. Changes to a live SVG definition update
+the mask and panel while the same modal stays open.
+
+For resources whose outlines are opaque to the Drawer, the browser applies
+the SVG clip when an affine mapping is available. A URL requiring projected
+outlines from text, reused graphics, nested clips, or external files can
+still leave the Drawer painted outside the author's clip.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

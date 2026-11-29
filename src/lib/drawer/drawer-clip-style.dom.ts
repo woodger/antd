@@ -2,7 +2,11 @@
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 import type { DrawerWindow } from './drawer-clip-plane.dom';
 import { drawerReferenceBox, overflowRadii } from './drawer-overflow.dom';
-import { roundedDrawerClipCorners, type DrawerClipBox } from './drawer-overflow.engine';
+import {
+  roundedDrawerClipCorners,
+  type DrawerClipBox,
+  type DrawerClipOutline
+} from './drawer-overflow.engine';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const geometryBox = /\b(?:border|padding|content|margin|fill|stroke|view)-box\b/;
@@ -13,7 +17,7 @@ export type DrawerAuthoredClip = { url: string; } | { points: PopupPlanePoint[];
   | { shape: string; reference: DrawerClipBox; };
 
 export type DrawerClipLayer = { points: readonly PopupPlanePoint[]; }
-  | { contours: readonly (readonly PopupPlanePoint[])[]; evenOdd: boolean; }
+  | { outlines: readonly DrawerClipOutline[]; }
   | { value: string; extent: DrawerClipBox; viewBox?: string; transform?: string; };
 
 export interface DrawerClipping {
@@ -121,7 +125,7 @@ function paintDefinition(
   layer: DrawerClipLayer,
   previous: string | undefined
 ) {
-  const { svg, clip, path, rect } = definition;
+  const { svg, clip, rect } = definition;
   if (previous) clip.setAttribute('clip-path', previous);
   else clip.removeAttribute('clip-path');
 
@@ -138,11 +142,27 @@ function paintDefinition(
   }
 
   svg.removeAttribute('viewBox');
-  const contours = 'points' in layer ? [layer.points] : layer.contours;
-  const rule = 'evenOdd' in layer && layer.evenOdd ? 'evenodd' : 'nonzero';
-  path.setAttribute('clip-rule', rule);
-  path.setAttribute('d', contours.map(svgContour).join(' '));
-  if (path.parentNode !== clip) clip.replaceChildren(path);
+  const outlines = 'points' in layer
+    ? [{ contours: [layer.points], evenOdd: false }]
+    : layer.outlines;
+  paintOutlines(definition, outlines);
+}
+
+/** Preserves each shape's winding rule and lets SVG union the child silhouettes. */
+function paintOutlines(
+  { clip, paths }: ReturnType<typeof createDefinition>,
+  outlines: readonly DrawerClipOutline[]
+) {
+  for (const [index, outline] of outlines.entries()) {
+    const path = paths[index] ?? clip.ownerDocument.createElementNS(svgNamespace, 'path');
+    paths[index] = path;
+    path.setAttribute('clip-rule', outline.evenOdd ? 'evenodd' : 'nonzero');
+    path.setAttribute('d', outline.contours.map(svgContour).join(' '));
+  }
+  paths.length = outlines.length;
+  if (clip.childElementCount !== paths.length || paths[0]?.parentNode !== clip) {
+    clip.replaceChildren(...paths);
+  }
 }
 
 /** Sets the rectangle in the source reference box's units. */
@@ -165,12 +185,12 @@ function createDefinition(document: Document) {
 
   const defs = document.createElementNS(svgNamespace, 'defs');
   const clip = document.createElementNS(svgNamespace, 'clipPath');
-  const path = document.createElementNS(svgNamespace, 'path');
+  const paths: SVGPathElement[] = [];
   const rect = document.createElementNS(svgNamespace, 'rect');
   clip.id = id;
   defs.append(clip);
   svg.append(defs);
-  return { svg, clip, path, rect, url: `url(#${id})` };
+  return { svg, clip, paths, rect, url: `url(#${id})` };
 }
 
 /** Formats a polygon point in CSS pixel units. */

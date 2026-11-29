@@ -1,4 +1,4 @@
-// Calculates the visible intersection of overflow edges in CSS viewport coordinates.
+// Maps and intersects the shapes that clip a projected Drawer.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 
 export interface DrawerClipBox {
@@ -10,6 +10,11 @@ export interface DrawerClipBox {
 
 export type DrawerClipAxes = 'x' | 'y' | 'both';
 export type DrawerClipRadii = readonly [PopupPlanePoint, PopupPlanePoint, PopupPlanePoint, PopupPlanePoint];
+
+export interface DrawerClipOutline {
+  contours: readonly (readonly PopupPlanePoint[])[];
+  evenOdd: boolean;
+}
 
 interface Line {
   x: number;
@@ -39,6 +44,56 @@ export function drawerClipBounds(points: readonly PopupPlanePoint[]): DrawerClip
     box.bottom = Math.max(box.bottom, y);
   }
   return box;
+}
+
+/** Refines curved segments and retains separate contours at discontinuous move commands. */
+export function sampleDrawerClipContours(readAt: (progress: number) => PopupPlanePoint, end = 1) {
+  const sampleIntervals = 16;
+  const maxRefinements = 10;
+  const curveTolerance = 0.15;
+  const first = readAt(0);
+  let contour = [first];
+  const contours = [contour];
+  let start = { progress: 0, point: first };
+  for (let index = 1; index <= sampleIntervals; index++) {
+    const progress = Math.min(index / sampleIntervals, end);
+    const next = { progress, point: readAt(progress) };
+    append(start, next, maxRefinements);
+    start = next;
+  }
+
+  return contours.filter(points => points.length >= 3);
+
+  /** Stops refining when the arc midpoint stays within a fraction of a CSS pixel. */
+  function append(
+    from: { progress: number; point: PopupPlanePoint; },
+    to: { progress: number; point: PopupPlanePoint; },
+    refinements: number
+  ) {
+    const progress = (from.progress + to.progress) / 2;
+    const point = readAt(progress);
+    const centerX = (from.point.x + to.point.x) / 2;
+    const centerY = (from.point.y + to.point.y) / 2;
+    if (Math.hypot(point.x - centerX, point.y - centerY) <= curveTolerance) {
+      contour.push(to.point);
+      return;
+    }
+
+    if (refinements > 0) {
+      append(from, { progress, point }, refinements - 1);
+      append({ progress, point }, to, refinements - 1);
+      return;
+    }
+
+    // A large jump after refinement cannot be a continuous part of an ordinary CSS outline.
+    if (Math.hypot(to.point.x - from.point.x, to.point.y - from.point.y) > 1) {
+      contour = [to.point];
+      contours.push(contour);
+    }
+    else {
+      contour.push(point, to.point);
+    }
+  }
 }
 
 /** Projects a point that lies in front of the plane's perspective horizon. */

@@ -129,6 +129,77 @@
       ]
     },
     {
+      "name": "ancestor-svg-user-extent",
+      "root": [
+        97,
+        135,
+        620,
+        251
+      ],
+      "hits": [
+        "mask",
+        "mask",
+        "mask",
+        "mask",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "name": "ancestor-svg-object-extent",
+      "root": [
+        97,
+        135,
+        620,
+        251
+      ],
+      "hits": [
+        "mask",
+        "mask",
+        "mask",
+        "mask",
+        "mask",
+        "outside"
+      ]
+    },
+    {
+      "name": "ancestor-svg-perspective",
+      "root": [
+        167.21,
+        131.08,
+        484.93,
+        252.67
+      ],
+      "hits": [
+        "mask",
+        "mask",
+        "mask",
+        "mask",
+        "panel",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "name": "ancestor-svg-perspective-compound",
+      "root": [
+        167.21,
+        131.08,
+        484.93,
+        252.67
+      ],
+      "hits": [
+        "mask",
+        "outside",
+        "mask",
+        "outside",
+        "mask",
+        "panel",
+        "outside"
+      ]
+    },
+    {
       "name": "ancestor-perspective-inset",
       "root": [
         167.21,

@@ -1,9 +1,6 @@
 // Reads basic-shape contours from the browser when perspective prevents using an SVG affine clip.
-import type { PopupPlanePoint } from '../popup/popup-plane.engine';
+import { sampleDrawerClipContours } from './drawer-overflow.engine';
 
-const sampleIntervals = 16;
-const maxRefinements = 10;
-const curveTolerance = 0.15;
 // A closed offset-path wraps at 100%, including paths with several contours.
 const pathEnd = 1 - 2 ** -24;
 
@@ -35,7 +32,7 @@ export function createDrawerClipShapeReader(document: Document) {
     try {
       const bounds = frame.getBoundingClientRect();
       return {
-        contours: sampleContours(readAt),
+        contours: sampleDrawerClipContours(readAt, pathEnd),
         evenOdd: /^(?:path|shape|polygon)\(\s*evenodd\b/.test(shape)
       };
 
@@ -50,53 +47,6 @@ export function createDrawerClipShapeReader(document: Document) {
     }
     finally {
       frame.remove();
-    }
-  }
-}
-
-/** Refines curved segments and retains separate contours at discontinuous move commands. */
-function sampleContours(readAt: (progress: number) => PopupPlanePoint) {
-  const first = readAt(0);
-  let contour = [first];
-  const contours = [contour];
-  let start = { progress: 0, point: first };
-  for (let index = 1; index <= sampleIntervals; index++) {
-    const progress = Math.min(index / sampleIntervals, pathEnd);
-    const end = { progress, point: readAt(progress) };
-    append(start, end, maxRefinements);
-    start = end;
-  }
-
-  return contours.filter(points => points.length >= 3);
-
-  /** Stops refining when the arc midpoint stays within a fraction of a CSS pixel. */
-  function append(
-    from: { progress: number; point: PopupPlanePoint; },
-    to: { progress: number; point: PopupPlanePoint; },
-    refinements: number
-  ) {
-    const progress = (from.progress + to.progress) / 2;
-    const point = readAt(progress);
-    const centerX = (from.point.x + to.point.x) / 2;
-    const centerY = (from.point.y + to.point.y) / 2;
-    if (Math.hypot(point.x - centerX, point.y - centerY) <= curveTolerance) {
-      contour.push(to.point);
-      return;
-    }
-
-    if (refinements > 0) {
-      append(from, { progress, point }, refinements - 1);
-      append({ progress, point }, to, refinements - 1);
-      return;
-    }
-
-    // A large jump after refinement cannot be a continuous part of an ordinary CSS outline.
-    if (Math.hypot(to.point.x - from.point.x, to.point.y - from.point.y) > 1) {
-      contour = [to.point];
-      contours.push(contour);
-    }
-    else {
-      contour.push(point, to.point);
     }
   }
 }

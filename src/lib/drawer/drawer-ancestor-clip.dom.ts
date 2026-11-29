@@ -19,6 +19,7 @@ import {
   unprojectDrawerClipPoint,
   type DrawerClipBox
 } from './drawer-overflow.engine';
+import { findDrawerSVGClip, readDrawerSVGClipOutlines } from './drawer-svg-clip.dom';
 
 interface AncestorClip {
   node: HTMLElement;
@@ -88,13 +89,13 @@ export function createDrawerAncestorClipReader(
 
     const border = { left: 0, top: 0, right: width, bottom: height };
     const affine = readAffine(border, project);
+    if ('url' in clip) return readSVG(clip);
+
     if (affine) {
       const extent = getDrawerClipCoverage(node.ownerDocument, sourcePlane) ?? border;
       return drawerCSSClipLayer(clip, border, extent, affine);
     }
 
-    // SVG clipPath flattens 3D transforms, and motion-path sampling requires a basic shape.
-    if (!('shape' in clip)) return;
     const { reference, shape } = clip;
     const outline = readOutline(node, shape, reference);
     if (!outline) return;
@@ -109,12 +110,34 @@ export function createDrawerAncestorClipReader(
 
       contours.push(points);
     }
-    return { contours, evenOdd: outline.evenOdd };
+    return { outlines: [{ contours, evenOdd: outline.evenOdd }] };
 
     /** Maps a point from the ancestor's border through the screen into the dialog. */
     function project(point: PopupPlanePoint) {
       const screen = projectDrawerClipPoint(sourcePlane, point);
       if (screen) return unprojectDrawerClipPoint(dialogPlane, screen);
+    }
+
+    /** Keeps native SVG clipping where possible and maps local outlines across CSS planes. */
+    function readSVG(clip: { url: string; }): DrawerClipLayer | undefined {
+      const resource = findDrawerSVGClip(node, view, clip.url);
+      if (affine && resource
+        && resource.clipPathUnits.baseVal === view.SVGUnitTypes.SVG_UNIT_TYPE_USERSPACEONUSE) {
+        const extent = getDrawerClipCoverage(node.ownerDocument, sourcePlane) ?? border;
+        return drawerCSSClipLayer(clip, extent, extent, affine);
+      }
+
+      const outlines = resource && readDrawerSVGClipOutlines(
+        view,
+        resource,
+        border,
+        project,
+        Boolean(affine)
+      );
+      if (outlines) return { outlines };
+
+      // An opaque URL can be delegated to an affine SVG element in the browser.
+      if (affine) return drawerCSSClipLayer(clip, border, border, affine);
     }
   }
 

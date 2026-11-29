@@ -2,11 +2,34 @@ import type { DrawerPortalCase } from './drawer-portal-cases';
 
 interface DrawerAncestorClipCase extends DrawerPortalCase {
   points: readonly (readonly [number, number])[];
-  svgClip?: boolean;
+  svgClip?: string;
 }
 
 const frame = 'position:fixed;left:150px;top:115px;width:705px;height:420px';
 const host = 'position:absolute;left:22px;top:66px';
+const svgClip = 'clip-path:url("#drawer-portal-clip")';
+const svgPerspectiveFrame = `width:650px;height:290px;position:relative;perspective:740px;${svgClip}`;
+const perspectiveWorld = 'position:fixed;left:150px;top:115px;width:705px;perspective:740px';
+const tiltedHost = 'position:absolute;left:15px;top:14px;'
+  + 'transform:rotateY(32deg) rotateX(12deg);overflow:visible';
+const outsideHost = 'position:absolute;left:-55px;top:18px;transform:translateZ(0);overflow:visible';
+const extentPoints = [[112, 225], [147, 225], [178, 225], [285, 225], [442, 225], [285, 355]] as const;
+const standardPolygon = '<polygon points=".065,.18 .73,.1 .88,.7 .15,.58"/>';
+
+/** Shares the trusted clip definition between the browser fixture and the upstream capture. */
+function definition(units: 'userSpaceOnUse' | 'objectBoundingBox', children: string) {
+  return '<svg width="0" height="0" aria-hidden="true"><defs>'
+    + `<clipPath id="drawer-portal-clip" clipPathUnits="${units}">${children}</clipPath>`
+    + '</defs></svg>';
+}
+
+const compoundDefinition = '<svg width="310" height="140" viewBox="0 0 100 50" aria-hidden="true" '
+  + 'style="position:absolute;pointer-events:none"><defs><g transform="translate(7 -5)">'
+  + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox" '
+  + 'transform="translate(.02 .05)">'
+  + '<path clip-rule="evenodd" d="M.03 .15 H.90 V.72 H.03 Z M.20 .28 H.55 V.61 H.20 Z"/>'
+  + '<ellipse cx=".36" cy=".42" rx=".07" ry=".13" transform="translate(.03 -.01)"/>'
+  + '</clipPath></g></defs></svg>';
 
 export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
   {
@@ -66,11 +89,49 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
   {
     name: 'ancestor-svg',
     mode: 'local',
-    frame: `${frame};clip-path:url("#drawer-portal-clip")`,
+    frame: `${frame};${svgClip}`,
     host: 'position:absolute;left:0;top:18px;transform:translateZ(0);overflow:visible',
-    svgClip: true,
+    svgClip: definition('objectBoundingBox', standardPolygon),
     size: 180,
     points: [[172, 175], [230, 235], [210, 395], [740, 260], [748, 410], [403, 190]]
+  },
+  {
+    name: 'ancestor-svg-user-extent',
+    mode: 'local',
+    frame: `${frame};${svgClip}`,
+    host: outsideHost,
+    svgClip: definition('userSpaceOnUse', '<polygon points="-64,35 290,35 290,235 -64,235"/>'),
+    size: 180,
+    points: extentPoints
+  },
+  {
+    name: 'ancestor-svg-object-extent',
+    mode: 'local',
+    frame: `${frame};${svgClip}`,
+    host: outsideHost,
+    svgClip: definition('objectBoundingBox', '<polygon points="-.09,.09 .42,.09 .42,.56 -.09,.56"/>'),
+    size: 180,
+    points: extentPoints
+  },
+  {
+    name: 'ancestor-svg-perspective',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: definition('objectBoundingBox', standardPolygon),
+    size: 238,
+    points: [[215, 167], [315, 233], [270, 240], [440, 233], [553, 235], [552, 310], [180, 197], [620, 325]]
+  },
+  {
+    name: 'ancestor-svg-perspective-compound',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: compoundDefinition,
+    size: 238,
+    points: [[250, 204], [312, 240], [410, 249], [389, 279], [439, 250], [553, 235], [555, 343]]
   },
   {
     name: 'ancestor-perspective-inset',
