@@ -46,10 +46,8 @@ inside a native modal. Theme CSS variables use the mechanism shared with Tour.
 Local getPopupContainer takes precedence over ConfigProvider.getPopupContainer.
 Undefined uses the provider. The getter runs at the first opening or later.
 Escape restores focus, and an outside interaction closes the popup.
-DestroyOnHidden controls whether drafts are kept. Portal, listeners, and timers
-are cleaned up. The panel isolates FormItem and Compact. As upstream does,
-ColorPicker reports the value through callbacks without adding a hidden
-FormData field.
+The panel isolates FormItem and Compact. As upstream does, ColorPicker reports
+the value through callbacks without adding a hidden FormData field.
 
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
@@ -58,6 +56,14 @@ on short pages and stays open when the trigger scrolls outside the viewport.
 Tab scrolls to preset buttons so the focused color stays visible. The React
 measurements cover short 1280×360 and 1280×720 viewports and a long-page control
 case. [React measurements](../../../tests/browser/fixtures/ant-design-color-picker-short-page-source-reference.json)
+
+The palette uses Popover's `zoom-big` motion with the shared `prefixCls` and
+`motionDurationMid`. `ConfigProvider.theme.token.motion` set to `false` and
+the browser's reduced-motion preference skip animation. The closing palette
+becomes inert while it paints `leave`. `destroyOnHidden` removes its contents
+after that phase. Reopening during `leave` keeps the panel and draft. A new
+panel runs `appear` after destruction. The native popover keeps its hidden
+shell for SSR and hydration. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
 
 `ConfigProvider.theme.components.ColorPicker` supports alias overrides, component
 algorithms, dark and compact modes, cssVar prefix, and nested themes. ColorPicker
@@ -89,7 +95,7 @@ The native implementation resolves them independently. Raw nested measurements
 stay separate from the public counterpart with a unique local prefixCls.
 Each records its own DOM classes.
 
-Full rc-trigger overflow and motion and React development and PurePanel APIs
+Full rc-trigger overflow and React development and PurePanel APIs
 remain outside the port. The Svelte API uses native DOM and snippets for nodes
 and refs. The extracted CSS recipe reproduces 94 rules. FastColor and
 rc-color-picker logic retain their MIT licenses. Formatting and parsing

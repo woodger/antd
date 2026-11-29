@@ -6,7 +6,10 @@
     --ant-overlay-motion-duration: var(--ant-motion-duration-fast, 0.1s);
   }
 
-  :where([data-ant-overlay-motion][data-ant-popover]) {
+  :where(
+    [data-ant-overlay-motion][data-ant-popover],
+    [data-ant-overlay-motion][data-ant-color-picker-prefix]
+  ) {
     --ant-overlay-motion-duration: var(--ant-motion-duration-mid, 0.2s);
   }
 

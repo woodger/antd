@@ -1,5 +1,14 @@
+import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import { physicalSelectOption } from '../select-physical';
+
+/** Bounds used for pointer actions belong to the palette after its opening transform. */
+async function settledPalette(page: Page) {
+  const popup = page.getByRole('dialog', { name: 'Color picker', exact: true });
+  await expect(popup).toBeVisible();
+  await expect(popup).not.toHaveAttribute('data-ant-overlay-motion', /.+/);
+  return popup;
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=color-picker');
@@ -98,7 +107,8 @@ test('ColorPicker switches formats and edits RGB and rounded HSB fields', async 
 test('ColorPicker adds interpolated gradient stops and preserves identity while crossing', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
   await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-  const gradient = page.locator('.ant-color-picker-gradient-slider');
+  const popup = await settledPalette(page);
+  const gradient = popup.locator('.ant-color-picker-gradient-slider');
   const box = (await gradient.boundingBox())!;
   await page.mouse.click(box.x + box.width * .5, box.y + box.height / 2);
 
@@ -267,7 +277,8 @@ test('ColorPicker gives repeated Picker snippets independent palette geometry', 
   await page.getByLabel('Custom color panel', { exact: true }).check();
   await page.getByLabel('Repeat color pickers', { exact: true }).check();
   await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-  const palettes = page.locator('.ant-color-picker-select');
+  const popup = await settledPalette(page);
+  const palettes = popup.locator('.ant-color-picker-select');
 
   await expect(palettes).toHaveCount(2);
   const box = (await palettes.first().boundingBox())!;
@@ -315,7 +326,8 @@ test('ColorPicker restores the mode derived from a rejected controlled gradient 
 
 test('ColorPicker publishes palette movement before completing on pointer release', async ({ page }) => {
   await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-  const box = (await page.locator('.ant-color-picker-select').boundingBox())!;
+  const popup = await settledPalette(page);
+  const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
   await page.mouse.move(box.x + box.width * .25, box.y + box.height * .5);
   await page.mouse.down();
 
@@ -343,7 +355,8 @@ test('ColorPicker preserves source keyboard gradient deletion including one rema
 test('ColorPicker keeps controlled display during drag and accepts a completion-only update', async ({ page }) => {
   await page.getByLabel('Complete color only', { exact: true }).check();
   await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-  const box = (await page.locator('.ant-color-picker-select').boundingBox())!;
+  const popup = await settledPalette(page);
+  const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
   await page.mouse.move(box.x + box.width * .25, box.y + box.height * .5);
   await page.mouse.down();
 
@@ -389,17 +402,22 @@ test('ColorPicker keeps hover entry and leave delays and does not open from a to
 
 test('ColorPicker keeps drafts while hidden and discards them when destroyOnHidden is enabled', async ({ page }) => {
   const trigger = page.getByRole('button', { name: 'Color picker', exact: true });
+  const popup = page.locator('.color-picker-popup');
   await trigger.click();
   await page.getByLabel('Hex color', { exact: true }).fill('ff');
   await page.keyboard.press('Escape');
+  await expect(popup).toBeHidden();
   await trigger.click();
 
   await expect(page.getByLabel('Hex color', { exact: true })).toHaveValue('ff');
   await page.keyboard.press('Escape');
+  await expect(popup).toBeHidden();
   await page.getByLabel('Destroy color popup', { exact: true }).check();
   await trigger.click();
   await page.getByLabel('Hex color', { exact: true }).fill('ab');
   await page.keyboard.press('Escape');
+  await expect(popup).toBeHidden();
+  await expect(popup.locator('[data-color-picker-inner]')).toHaveCount(0);
   await trigger.click();
 
   await expect(page.getByLabel('Hex color', { exact: true })).toHaveValue('1677ff');
@@ -420,9 +438,8 @@ for (const placement of ['top', 'bottom', 'left', 'right', 'topLeft', 'topRight'
   test(`ColorPicker supports ${placement} placement without viewport overflow`, async ({ page }) => {
     await page.getByRole('combobox', { name: 'Color placement', exact: true }).selectOption(placement);
     await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-    const popup = page.getByRole('dialog', { name: 'Color picker' });
 
-    await expect(popup).toBeVisible();
+    const popup = await settledPalette(page);
     const bounds = (await popup.boundingBox())!;
 
     expect(bounds.x).toBeGreaterThanOrEqual(0);
@@ -436,7 +453,8 @@ test.describe('mobile ColorPicker', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   test('uses real palette touch and releases a cancelled gesture on unmount', async ({ page }) => {
     await page.getByRole('button', { name: 'Color picker', exact: true }).tap();
-    const box = (await page.locator('.ant-color-picker-select').boundingBox())!;
+    const popup = await settledPalette(page);
+    const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
     const cdp = await page.context().newCDPSession(page);
     try {
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [

@@ -12,6 +12,7 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
+  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupAlignment, getPopupArrowStyle, type PopupFlipCache } from '../popup/popup-position.engine';
   import { genAlphaColor, generateColor, getColorAlpha, getColorModes, getColorText,
     type ColorMode, type ColorFormat, type ColorValue } from './color-picker.engine';
@@ -62,7 +63,18 @@
   let portalOrigin: HTMLElement | undefined;
   let portalMarker: Comment | undefined;
   let visited = $state(false);
-  let rendered = $derived(open || visited && !props.destroyOnHidden);
+  const motion = useOverlayMotion(
+    // A new palette starts with appear after destroyOnHidden releases the previous payload.
+    (): HTMLDivElement | undefined => rendered ? popup : undefined,
+    () => ({
+      visible: open,
+      forceRender: false,
+      enabled: designTheme.state.token.motion,
+      defaultName: `${config.getPrefixCls()}-zoom-big`
+    })
+  );
+  const presented = $derived(open || motion.leaving);
+  const rendered = $derived(open || visited && !props.destroyOnHidden || motion.retained);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
   let containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
   let customContainer = $derived(rendered && containerGetter !== undefined);
@@ -182,13 +194,15 @@
   $effect(() => {
     const surface = popup;
     const source = anchor;
-    if (!open || !surface || !source) {
+    if (!presented || !surface || !source) {
       return;
     }
     let flips: PopupFlipCache = {};
     let previousPlacement = '';
     return untrack(() => connectPopup(surface, source, {
       trigger: host,
+      get interactive() { return open; },
+      pauseAlignment: () => motion.pauseAlignment,
       get placement() {
         return (props.placement ?? 'bottomLeft').replace(/(?:Left|Right|Top|Bottom)$/, '')
           .toLowerCase() as 'top' | 'bottom' | 'left' | 'right';
@@ -440,13 +454,15 @@
   }}>
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
     popover="manual" hidden tabindex="-1" dir={config.direction}
+    inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
     class={[popoverPrefix, prefixCls, 'ant-color-picker-css-var', 'color-picker-popup',
       componentTheme.className, designTheme.enabled && 'color-picker-source-theme',
       `${popoverPrefix}-placement-${actualPlacement}`, config.direction === 'rtl' && `${prefixCls}-rtl`,
-      props.rootClassName, classes.popup?.root]} style={initialPopupStyle}
+      props.rootClassName, classes.popup?.root, motion.className]} style={initialPopupStyle}
     {@attach node => connectComponentTheme(node, popupThemeStyle, ['z-index'])}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
+    onanimationend={motion.end} ontransitionend={motion.end}
     onpointerenter={() => {
       if (timer) clearTimeout(timer);
     }} onpointerleave={() => hover(false)}>

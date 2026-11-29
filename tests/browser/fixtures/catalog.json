@@ -1312,6 +1312,11 @@
     "kind": "short"
   },
   {
+    "id": "color-picker-motion",
+    "module": "./ColorPickerMotionFixtures.svelte",
+    "root": "color-picker-motion-fixture"
+  },
+  {
     "id": "color-picker-fixed-popup",
     "module": "./ColorPickerViewportFixtures.svelte",
     "root": "color-picker-viewport-fixture",

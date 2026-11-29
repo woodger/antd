@@ -51,7 +51,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   placement?: ColorPickerPlacement;
   arrow?: boolean | { pointAtCenter?: boolean; };
   autoAdjustOverflow?: boolean | { adjustX?: 0 | 1; adjustY?: 0 | 1; };
-  /** The hidden panel retains state by default. true destroys it on close. */
+  /** The hidden panel retains state by default. true releases its contents after leave. */
   destroyOnHidden?: boolean;
   /**
    * The local function overrides ConfigProvider. undefined preserves the provider fallback. It runs

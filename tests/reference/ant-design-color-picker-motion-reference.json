@@ -1,0 +1,1585 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1120,
+    "height": 900
+  },
+  "cases": [
+    {
+      "profile": "retained",
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "draft": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": []
+          }
+        },
+        {
+          "step": "appear",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-appear",
+              "ant-zoom-big-appear-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "open",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "descendant-end",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "node": 1,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "enter",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-enter",
+              "ant-zoom-big-enter-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "reopened",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "final-leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "final-closed",
+          "state": {
+            "node": 1,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "destroy",
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "draft": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": []
+          }
+        },
+        {
+          "step": "appear",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-appear",
+              "ant-zoom-big-appear-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "open",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "descendant-end",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "enter",
+          "state": {
+            "node": 2,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-appear",
+              "ant-zoom-big-appear-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 2,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "reopened",
+          "state": {
+            "node": 2,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 2,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "final-leave",
+          "state": {
+            "node": 2,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 2,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "final-closed",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "interrupt",
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "draft": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": []
+          }
+        },
+        {
+          "step": "appear",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "orbit-zoom-big-appear",
+              "orbit-zoom-big-appear-active"
+            ],
+            "effect": [
+              {
+                "name": "css-nl2uqp-antZoomBigIn",
+                "duration": 320,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "open",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "orbit-zoom-big-leave",
+              "orbit-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-nl2uqp-antZoomBigOut",
+                "duration": 320,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "descendant-end",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "orbit-zoom-big-leave",
+              "orbit-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-nl2uqp-antZoomBigOut",
+                "duration": 320,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "enter",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "orbit-zoom-big-enter",
+              "orbit-zoom-big-enter-active"
+            ],
+            "effect": [
+              {
+                "name": "css-nl2uqp-antZoomBigIn",
+                "duration": 320,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "reopened",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "final-leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "orbit-zoom-big-leave",
+              "orbit-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-nl2uqp-antZoomBigOut",
+                "duration": 320,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "auto",
+              "auto"
+            ],
+            "portal": true,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "final-closed",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "initially-open",
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "draft": false
+      },
+      "frames": [
+        {
+          "step": "appear",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-appear",
+              "ant-zoom-big-appear-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": []
+          }
+        },
+        {
+          "step": "open",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": []
+          }
+        },
+        {
+          "step": "leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "step": "descendant-end",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "node": 1,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "step": "enter",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-enter",
+              "ant-zoom-big-enter-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigIn",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              0.8,
+              0.8
+            ],
+            "opacity": 0,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "reopened",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "final-leave",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [
+              "ant-zoom-big-leave",
+              "ant-zoom-big-leave-active"
+            ],
+            "effect": [
+              {
+                "name": "css-1y106cm-antZoomBigOut",
+                "duration": 200,
+                "easing": "linear"
+              }
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "final-closed",
+          "state": {
+            "node": 1,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": {
+              "node": 1,
+              "value": "unfinished draft",
+              "selection": [
+                1,
+                4
+              ]
+            },
+            "requests": [
+              false,
+              true,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "motion-disabled",
+      "ssr": {
+        "domFree": true,
+        "trigger": true,
+        "popup": false,
+        "draft": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": []
+          }
+        },
+        {
+          "step": "appear",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "open",
+          "state": {
+            "node": 1,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 1,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "step": "leave",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "closed",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "enter",
+          "state": {
+            "node": 2,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 2,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "reopened",
+          "state": {
+            "node": 2,
+            "visible": true,
+            "phases": [],
+            "effect": [],
+            "scale": [
+              1,
+              1
+            ],
+            "opacity": 1,
+            "position": [
+              "360px",
+              "508px"
+            ],
+            "portal": false,
+            "inert": false,
+            "draft": {
+              "node": 2,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "requests": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "step": "final-leave",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "step": "final-closed",
+          "state": {
+            "node": null,
+            "visible": false,
+            "phases": [],
+            "effect": [],
+            "scale": null,
+            "opacity": null,
+            "position": null,
+            "portal": null,
+            "inert": null,
+            "draft": null,
+            "requests": [
+              true,
+              false,
+              true,
+              false
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

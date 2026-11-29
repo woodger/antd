@@ -6811,12 +6811,29 @@
           "note": "Trigger/presets/clear/handler используют native buttons; popup — native popover. ReactNode renderers заменены snippets; внутренний Select сохраняет существующий native combobox. ColorPicker не добавляет скрытое поле FormData, как и исходный control. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
         },
         {
+          "id": "popup-motion",
+          "title": "Анимация Popover и освобождение содержимого палитры",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "src/lib/popup/overlay-motion.css",
+            "docs/reference/components/color-picker.md",
+            "tests/reference/ant-design-color-picker-motion-reference.json",
+            "tests/browser/color-picker/color-picker-motion.spec.ts",
+            "tests/browser/color-picker/color-picker-motion-hydration.spec.ts",
+            "tests/package/color-picker/color-picker-motion.ssr.test.ts"
+          ],
+          "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют фазы Popover zoom-big, масштаб и длительность, общий и локальный prefix, контейнер, отмену leave, destroyOnHidden и motion=false. Новый payload после destroy начинает appear, удержанный — enter. Native делает leave inert, возвращает фокус, сохраняет скрытую SSR-оболочку и поддерживает reduced motion."
+        },
+        {
           "id": "advanced-trigger-theme",
-          "title": "Full rc-trigger, motion, and diagnostics",
+          "title": "Full rc-trigger overflow and React diagnostics",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [],
-          "note": "Полный rc-trigger DOM boundary для nested clipping/scaled containers, motion и React diagnostics/PurePanel не перенесены. ColorPicker не имеет собственных public component tokens; alias overrides/algorithms и независимые темы дочерних controls перенесены отдельно. Числовой viewport flip/shift, все 12 placements, arrow/pointAtCenter и custom container используют общий source engine с Tour. V1-ready не означает полный React API."
+          "note": "Полный rc-trigger DOM boundary для nested clipping/scaled containers и React diagnostics/PurePanel остаётся за рамками текущего покрытия. ColorPicker не имеет собственных public component tokens; alias overrides/algorithms и независимые темы дочерних controls перенесены отдельно. Числовой viewport flip/shift, все 12 placements, arrow/pointAtCenter и custom container используют общий source engine с Tour. V1-ready не означает полный React API."
         },
         {
           "id": "popup-container",
