@@ -1,13 +1,16 @@
 <script lang="ts">
   import { ConfigProvider, Drawer } from '@woodger/antd';
+  import { drawerAncestorClipCases } from './drawer-ancestor-clip-cases';
   import { drawerOverflowCases } from './drawer-overflow-cases';
   import { drawerPortalCases } from './drawer-portal-cases';
   import './drawer-portal.css';
 
   const params = new URLSearchParams(typeof window === 'undefined' ? '' : location.search);
   const name = params.get('sample') ?? 'inline-right';
+  const ancestorClip = drawerAncestorClipCases.find(item => item.name === name);
   const entry = drawerPortalCases.find(item => item.name === name)
-    ?? drawerOverflowCases.find(item => item.name === name);
+    ?? drawerOverflowCases.find(item => item.name === name)
+    ?? ancestorClip;
   if (!entry) throw new Error('Unknown Drawer portal profile');
 
   const sample = entry;
@@ -53,6 +56,15 @@
 {/snippet}
 
 <section id="drawer-portal-fixture">
+  {#if ancestorClip?.svgClip}
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">
+          <polygon points=".065,.18 .73,.1 .88,.7 .15,.58" />
+        </clipPath>
+      </defs>
+    </svg>
+  {/if}
   <button type="button" onclick={() => { open = true; }}>Open portal Drawer</button>
   <button type="button" onclick={() => { untrapped = !untrapped; }}>Toggle Drawer modality</button>
   <input aria-label="Drawer outside field" />

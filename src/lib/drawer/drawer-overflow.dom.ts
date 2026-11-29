@@ -1,11 +1,15 @@
 // Reads the normal-flow clipping that a modal bypasses when it enters the browser's top layer.
-import { getPopupBoxEdges } from '../popup/popup-geometry.dom';
-import { getPopupPlaneProjection, type PopupPlanePoint } from '../popup/popup-plane.engine';
+import type { PopupPlanePoint } from '../popup/popup-plane.engine';
+import {
+  createDrawerClipPlaneReader,
+  drawerHasTransform,
+  drawerLayoutParent,
+  type DrawerWindow
+} from './drawer-clip-plane.dom';
 import {
   clipDrawerPolygon,
   drawerClipArea,
   drawerClipCorners,
-  fitDrawerClipBox,
   projectDrawerClipPoint,
   roundedDrawerClipCorners,
   unprojectDrawerClipPoint,
@@ -14,75 +18,23 @@ import {
   type DrawerClipRadii
 } from './drawer-overflow.engine';
 
-type BrowserWindow = NonNullable<Document['defaultView']>;
-const sampleUnit = 100;
 const numericLength = /^(-?[\d.]+)(px|%)$/;
 
-/** Reads the used border-box size without rounding fractional edges to offsetWidth. */
-export function getDrawerBorderBox(node: HTMLElement, css: CSSStyleDeclaration) {
-  const width = Number.parseFloat(css.width);
-  const height = Number.parseFloat(css.height);
-  return {
-    width: Number.isFinite(width) ? width + boxEdges(css, 'width') : node.offsetWidth,
-    height: Number.isFinite(height) ? height + boxEdges(css, 'height') : node.offsetHeight
-  };
-}
-
-/** Resolves the effective sizing box for the computed width and height. */
-function boxEdges(css: CSSStyleDeclaration, axis: 'width' | 'height') {
-  return css.boxSizing === 'border-box' ? 0 : getPopupBoxEdges(css, axis);
-}
-
 /** Reads clipping planes in viewport coordinates and maps the intersection to the dialog. */
-export function createDrawerOverflowReader(view: BrowserWindow, document: Document) {
-  const markers = [
-    createMarker(0, 0),
-    createMarker(1, 0),
-    createMarker(1, 1),
-    createMarker(0, 1)
-  ] as const;
-
+export function createDrawerOverflowReader(
+  view: DrawerWindow,
+  readPlane: ReturnType<typeof createDrawerClipPlaneReader>
+) {
   return read;
-
-  /** Samples the containing plane without making an unpositioned scrollport positioned. */
-  function createMarker(x: number, y: number) {
-    const marker = document.createElement('i');
-    marker.inert = true;
-    marker.style.cssText = 'all:initial!important;position:absolute!important;'
-      + 'width:0!important;height:0!important;visibility:hidden!important;pointer-events:none!important';
-    return { marker, x, y };
-  }
-
-  /** Reads the clipper's actual axes, including ancestor rotation, skew and perspective. */
-  function sample(node: HTMLElement) {
-    const unit = Math.max(1, Math.min(sampleUnit, node.clientWidth, node.clientHeight));
-    for (const { marker, x, y } of markers) {
-      marker.style.setProperty('left', `${node.scrollLeft + x * unit}px`, 'important');
-      marker.style.setProperty('top', `${node.scrollTop + y * unit}px`, 'important');
-    }
-    node.append(...markers.map(({ marker }) => marker));
-    try {
-      const [a, b, c, d] = markers.map(({ marker }) => {
-        const { x, y } = marker.getBoundingClientRect();
-        return { x, y };
-      });
-      if (!drawerClipArea([a, b, c, d])) return;
-
-      return getPopupPlaneProjection([a, b, c, d], unit);
-    }
-    finally {
-      for (const { marker } of markers) marker.remove();
-    }
-  }
 
   /** Measures a clipper in its own coordinate space before mapping its actual visible edge. */
   function readBoundary(node: HTMLElement, css: CSSStyleDeclaration, transformed: boolean) {
     const axes = activeAxes(css);
     if (!axes || css.display === 'contents') return;
 
-    const bounds = node.getBoundingClientRect();
-    const { width, height } = getDrawerBorderBox(node, css);
+    const { width, height, plane } = readPlane(node, css, transformed);
     if (!(width > 0 && height > 0)) return { points: [], axes };
+    if (!plane) return;
 
     const box = overflowBox(node, css, width, height);
     if (box.left >= box.right || box.top >= box.bottom) return { points: [], axes };
@@ -90,20 +42,7 @@ export function createDrawerOverflowReader(view: BrowserWindow, document: Docume
     const corners = axes === 'both'
       ? roundedDrawerClipCorners(box, overflowRadii(view, css, box, width, height))
       : drawerClipCorners(box);
-    if (!transformed) {
-      const points = corners.map(({ x, y }) => ({
-        x: bounds.left + x * bounds.width / width,
-        y: bounds.top + y * bounds.height / height
-      }));
-      return { points, axes };
-    }
-
-    const matrix = sample(node);
-    const origin = matrix && fitDrawerClipBox(matrix, bounds, width, height);
-    if (!matrix || !origin) return;
-
-    const points = corners.map(({ x, y }) =>
-      projectDrawerClipPoint(matrix, { x: origin.x + x, y: origin.y + y }));
+    const points = corners.map(point => projectDrawerClipPoint(plane, point));
     if (points.every(point => point !== undefined)) return { points, axes };
   }
 
@@ -111,15 +50,13 @@ export function createDrawerOverflowReader(view: BrowserWindow, document: Docume
   function read(
     probe: HTMLElement,
     css: CSSStyleDeclaration,
-    plane: readonly number[],
-    zoom: number,
+    screenPlane: readonly number[],
     width: number,
     height: number
   ): readonly PopupPlanePoint[] | undefined {
     const clips = clipAncestors(view, probe, css.position === 'fixed');
     if (!clips.length) return;
 
-    const screenPlane = plane.map((value, index) => index % 4 < 2 ? value * zoom : value);
     const border = drawerClipCorners({ left: 0, top: 0, right: width, bottom: height });
     const screen = border.map(point => projectDrawerClipPoint(screenPlane, point));
     if (!screen.every(point => point !== undefined)) return;
@@ -127,8 +64,8 @@ export function createDrawerOverflowReader(view: BrowserWindow, document: Docume
     const viewport = drawerClipCorners({
       left: 0,
       top: 0,
-      right: document.documentElement.clientWidth,
-      bottom: document.documentElement.clientHeight
+      right: probe.ownerDocument.documentElement.clientWidth,
+      bottom: probe.ownerDocument.documentElement.clientHeight
     });
     let shape: readonly PopupPlanePoint[] = viewport;
     let visible: readonly PopupPlanePoint[] = screen;
@@ -162,20 +99,12 @@ function drawsOutsideBorder(css: CSSStyleDeclaration) {
     || css.outlineStyle !== 'none' || css.filter !== 'none';
 }
 
-/** Follows slotted and shadow-owned boxes to their actual layout parent. */
-function layoutParent(node: Element, view: BrowserWindow) {
-  if (node.assignedSlot || node.parentElement) return node.assignedSlot ?? node.parentElement;
-
-  const root = node.getRootNode();
-  return root instanceof view.ShadowRoot ? root.host : null;
-}
-
 /** CSS transforms and paint containment can establish a fixed containing block on static boxes. */
 function containsPositionedBox(style: CSSStyleDeclaration, fixed: boolean) {
   if (!fixed && style.position !== 'static') return true;
   const containment = style.contain.split(' ');
   const pending = style.willChange.split(',').map(value => value.trim());
-  return hasTransform(style) || style.translate !== 'none' || style.filter !== 'none'
+  return drawerHasTransform(style) || style.translate !== 'none' || style.filter !== 'none'
     || style.backdropFilter !== 'none' || style.contentVisibility !== 'visible'
     || style.transformStyle === 'preserve-3d' || style.containerType !== 'normal'
     || containment.some(value => ['paint', 'layout', 'strict', 'content'].includes(value))
@@ -185,18 +114,12 @@ function containsPositionedBox(style: CSSStyleDeclaration, fixed: boolean) {
     ].includes(value));
 }
 
-/** Marks the planes that need four points rather than an axis-aligned bounding box. */
-function hasTransform(css: CSSStyleDeclaration) {
-  return [css.transform, css.rotate, css.scale, css.perspective, css.offsetPath]
-    .some(value => value && value !== 'none');
-}
-
 /** Includes overflow at and above the containing block. The viewport handles the page overflow. */
-function clipAncestors(view: BrowserWindow, probe: HTMLElement, fixed: boolean) {
+function clipAncestors(view: DrawerWindow, probe: HTMLElement, fixed: boolean) {
   const document = probe.ownerDocument;
   const ancestors: { node: HTMLElement; style: CSSStyleDeclaration; }[] = [];
   let reachesBlock = false;
-  for (let node = probe.offsetParent; node; node = layoutParent(node, view)) {
+  for (let node = probe.offsetParent; node; node = drawerLayoutParent(node, view)) {
     const style = view.getComputedStyle(node);
     if (style.display === 'contents') continue;
     // offsetParent can stop early at a zoom boundary even when the CSS containing block is farther.
@@ -207,7 +130,7 @@ function clipAncestors(view: BrowserWindow, probe: HTMLElement, fixed: boolean) 
 
   let transformed = false;
   return ancestors.reverse().flatMap(({ node, style }) => {
-    transformed ||= hasTransform(style);
+    transformed ||= drawerHasTransform(style);
     if (node !== document.body && node !== document.documentElement && activeAxes(style)) {
       return [{ node, style, transformed }];
     }
@@ -304,7 +227,7 @@ function radiusParts(value: string) {
 }
 
 /** Resolves percentage and calculated radii against the used border-box dimension. */
-function radiusLength(view: BrowserWindow, value: string, dimension: number) {
+function radiusLength(view: DrawerWindow, value: string, dimension: number) {
   const length = numericLength.exec(value);
   if (length) {
     const number = Number(length[1]);
@@ -342,7 +265,7 @@ function fitRadii(radii: DrawerClipRadii, width: number, height: number): Drawer
 
 /** Shapes the overflow edge using the rounded border and its inward or outward offset. */
 export function overflowRadii(
-  view: BrowserWindow,
+  view: DrawerWindow,
   css: CSSStyleDeclaration,
   box: DrawerClipBox,
   width: number,

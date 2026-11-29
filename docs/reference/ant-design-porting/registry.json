@@ -25041,7 +25041,7 @@
             "src/lib/drawer/drawer-layout.dom.ts",
             "src/lib/drawer/drawer-overflow.dom.ts",
             "src/lib/drawer/drawer-overflow.engine.test.ts",
-            "src/lib/drawer/drawer-overflow-style.dom.ts",
+            "src/lib/drawer/drawer-clip-style.dom.ts",
             "docs/reference/components/drawer.md",
             "tests/reference/ant-design-drawer-overflow-reference.json",
             "tests/browser/drawer/drawer-overflow.spec.ts"
@@ -25050,14 +25050,30 @@
         },
         {
           "id": "popup-container-ancestor-clip",
-          "title": "Explicit ancestor clip-path on the native Drawer",
+          "title": "CSS shapes and SVG clips within the source box on native Drawer ancestors",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/drawer.md",
+            "src/lib/drawer/drawer-ancestor-clip.dom.ts",
+            "src/lib/drawer/drawer-clip-shape.dom.ts",
+            "src/lib/drawer/drawer-clip-style.dom.ts",
+            "tests/reference/ant-design-drawer-ancestor-clip-reference.json",
+            "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 11 profiles and 66 panel or mask hit tests. They include static and fixed positioning, rounded geometry boxes, rotated content-box percentages, intersecting ancestor, root and overflow clips, a same-document objectBoundingBox SVG reference, and perspective basic shapes including a path with an even-odd hole. A solid-color browser check compares visible paint on both sides of the clip. Removing and restoring an ancestor clip preserves the native dialog, focus, draft and selection. Backdrop clicks dismiss the modal through the visible mask. SVG extents and relative perspective are tracked separately."
+        },
+        {
+          "id": "popup-container-svg-clip",
+          "title": "SVG clips outside the source box or across different perspective planes",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/drawer/drawer-overflow.dom.ts"
+            "src/lib/drawer/drawer-ancestor-clip.dom.ts",
+            "tests/browser/fixtures/drawer-ancestor-clip-cases.ts"
           ],
-          "note": "A frame at y=115px with height 420px, overflow:visible and clip-path:inset(0 0 250px) clips the React 6.6.8 panel and mask at y=285px. The projected native panel and mask still paint at y=325px there, and the mask receives pointer input at that coordinate. Two repeated captures also confirm an inset clip on an intervening static host and on the host of a viewport-fixed portal. Each has one hit inside the inset and three outside in the native Drawer, while React clips all three exterior hits. The overflow:auto scene is covered in popup-container-overflow."
+          "note": "Two identical captures per layout verify two gaps. In ancestor-perspective-path-hole, replace the frame's basic shape with the objectBoundingBox resource from ancestor-svg. Both root boxes are [167.21, 131.08, 484.93, 252.67]. React 6.6.8 clips the mask at (180, 197) and panel at (552, 310) and (620, 325), where native surfaces receive pointer input. In ancestor-svg, set the host left to -55px and give the rectangular SVG polygon the extent [-64,35]–[290,235] in userSpaceOnUse or [-.09,.09]–[.42,.56] in objectBoundingBox. Both root boxes are [97, 135, 620, 251]. The React mask receives input at (112, 225) and (147, 225), where the native mask is clipped at the source box."
         },
         {
           "id": "component-theme",

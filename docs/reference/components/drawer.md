@@ -307,10 +307,19 @@ while an open Drawer scrolls into or out of view.
 [React measurements](../../../tests/reference/ant-design-drawer-overflow-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-overflow.spec.ts)
 
-An explicit `clip-path` on an ancestor can still leave the native
-Drawer painted outside the ancestor's shape. This also affects a
-viewport-fixed local portal and a static ancestor between an inline
-Drawer and its positioning containing block.
+An explicit `clip-path` on a local Drawer's ancestor also clips the
+panel and mask. The intersection includes static ancestors outside the
+positioning chain and ancestors of viewport-fixed portals. It combines
+with overflow and a clip on the Drawer itself. The browser resolves
+reference boxes and winding rules for CSS shapes. Basic shapes can
+follow a relative perspective between the ancestor and the Drawer.
+SVG `url()` clips follow 2D affine mappings within the source box.
+The projection can cut off parts of an SVG shape that extend past the
+source box. An SVG clip across different perspective planes can still
+leave the Drawer painted outside the ancestor's shape.
+[CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
+[React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)
 
 The reference uses `@rc-component/drawer` 1.4.2 and portal 2.1.3.
 The package retains the upstream license. [LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)

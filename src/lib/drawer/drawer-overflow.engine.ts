@@ -26,6 +26,21 @@ export function drawerClipCorners(box: DrawerClipBox) {
   ] as const;
 }
 
+/** Bounds a visible polygon when an SVG shape needs a covering rectangle. */
+export function drawerClipBounds(points: readonly PopupPlanePoint[]): DrawerClipBox | undefined {
+  const [first] = points;
+  if (!first) return;
+
+  const box = { left: first.x, top: first.y, right: first.x, bottom: first.y };
+  for (const { x, y } of points) {
+    box.left = Math.min(box.left, x);
+    box.top = Math.min(box.top, y);
+    box.right = Math.max(box.right, x);
+    box.bottom = Math.max(box.bottom, y);
+  }
+  return box;
+}
+
 /** Projects a point that lies in front of the plane's perspective horizon. */
 export function projectDrawerClipPoint(matrix: readonly number[], point: PopupPlanePoint) {
   const { x, y } = point;
