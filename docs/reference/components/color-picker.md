@@ -79,9 +79,12 @@ the document's boundaries even when its trigger is inside a scroll container.
 The native panel can remain interactive outside a clipping container, for
 example when `autoAdjustOverflow` is disabled.
 Custom portals support CSS `zoom` and positive axis-aligned scaling from
-`transform` and `scale`. Placement and arrow position update on scroll and
-when the scale changes while open. Rotation, skew, reflection, and 3D transforms
-remain open in the porting registry. [React measurements](../../../tests/reference/ant-design-color-picker-geometry-reference.json) · [Browser comparison](../../../tests/browser/color-picker/color-picker-geometry.spec.ts)
+`transform` and `scale`. For rotation, skew, reflection, and 3D perspective,
+ColorPicker measures the portal's CSS plane and projects the panel and arrow
+into the native top layer. Placement updates on container and document scroll.
+Changing or removing a transform while open preserves the panel and editor
+focus. The projected surface also honors an authored fixed position and runs
+the palette's opening and closing motion. [React measurements](../../../tests/reference/ant-design-color-picker-geometry-reference.json) · [Browser comparison](../../../tests/browser/color-picker/color-picker-geometry.spec.ts)
 
 The palette uses Popover's `zoom-big` motion with the shared `prefixCls` and
 `motionDurationMid`. `ConfigProvider.theme.token.motion` set to `false` and

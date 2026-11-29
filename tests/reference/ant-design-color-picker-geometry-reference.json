@@ -352,6 +352,339 @@
       }
     },
     {
+      "name": "rotated",
+      "initial": {
+        "anchor": [
+          288.76,
+          217.11,
+          97.01,
+          53.31
+        ],
+        "panel": [
+          202.1,
+          287.27,
+          332.83,
+          393.29
+        ],
+        "arrow": [
+          296.24,
+          274.64,
+          19.4,
+          19.4
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "rescaled": {
+        "anchor": [
+          329.48,
+          143.36,
+          87.98,
+          50.08
+        ],
+        "panel": [
+          324.63,
+          162.4,
+          301.57,
+          398.5
+        ],
+        "arrow": [
+          331.7,
+          189.01,
+          17.58,
+          19.43
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "individual-rotate",
+      "initial": {
+        "anchor": [
+          387.49,
+          432.83,
+          87.19,
+          47.09
+        ],
+        "panel": [
+          209.85,
+          106.45,
+          286.95,
+          400.07
+        ],
+        "arrow": [
+          471.91,
+          471.88,
+          16.93,
+          19.32
+        ],
+        "placement": "topRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "scrolled": {
+        "anchor": [
+          354.72,
+          225.89,
+          87.19,
+          47.09
+        ],
+        "panel": [
+          377.32,
+          219.63,
+          286.95,
+          400.07
+        ],
+        "arrow": [
+          385.28,
+          234.94,
+          16.93,
+          19.32
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          194
+        ]
+      }
+    },
+    {
+      "name": "skewed",
+      "initial": {
+        "anchor": [
+          353.38,
+          270.92,
+          99.98,
+          44.93
+        ],
+        "panel": [
+          219.23,
+          329.56,
+          343.02,
+          377.26
+        ],
+        "arrow": [
+          534.25,
+          345.88,
+          19.99,
+          18.25
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "rescaled": {
+        "anchor": [
+          400,
+          240,
+          92,
+          32
+        ],
+        "panel": [
+          234,
+          284,
+          258,
+          341
+        ],
+        "arrow": [
+          464,
+          268,
+          16,
+          16
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reflected",
+      "initial": {
+        "anchor": [
+          543,
+          165,
+          92,
+          32
+        ],
+        "panel": [
+          -27,
+          209,
+          258,
+          341
+        ],
+        "arrow": [
+          -15,
+          193,
+          16,
+          16
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          355.92,
+          248.52,
+          87.63,
+          30.76
+        ],
+        "panel": [
+          420.8,
+          100,
+          273.92,
+          327.79
+        ],
+        "arrow": [
+          424.4,
+          256.24,
+          16.41,
+          15.38
+        ],
+        "placement": "right",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "matrix-3d-zoom",
+      "initial": {
+        "anchor": [
+          377.04,
+          283.52,
+          135.87,
+          58.48
+        ],
+        "panel": [
+          339.52,
+          324.65,
+          465.32,
+          694.44
+        ],
+        "arrow": [
+          387.81,
+          303.16,
+          23.68,
+          25.13
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "scrolled": {
+        "anchor": [
+          377.04,
+          151.52,
+          135.87,
+          58.48
+        ],
+        "panel": [
+          339.52,
+          192.65,
+          465.32,
+          694.44
+        ],
+        "arrow": [
+          387.81,
+          171.16,
+          23.68,
+          25.13
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          132,
+          0
+        ]
+      }
+    },
+    {
+      "name": "authored-fixed",
+      "initial": {
+        "anchor": [
+          325.01,
+          143.82,
+          102.91,
+          45.93
+        ],
+        "panel": [
+          148.55,
+          192.42,
+          338.06,
+          362.65
+        ],
+        "arrow": [
+          397.35,
+          182.5,
+          19.55,
+          17.34
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "scrolled": {
+        "anchor": [
+          325.01,
+          33.82,
+          102.91,
+          45.93
+        ],
+        "panel": [
+          148.55,
+          82.42,
+          338.06,
+          362.65
+        ],
+        "arrow": [
+          397.35,
+          72.5,
+          19.55,
+          17.34
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          110,
+          0
+        ]
+      }
+    },
+    {
       "name": "body",
       "initial": {
         "anchor": [

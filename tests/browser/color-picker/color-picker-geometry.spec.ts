@@ -77,11 +77,13 @@ for (const sample of colorPickerGeometryCases) {
 
     await expect.poll(() => node?.evaluate(element => element.matches(':popover-open'))).toBe(true);
 
-    if (sample.name === 'forced') {
+    if (['forced', 'rotated', 'reflected', 'perspective'].includes(sample.name)) {
       const swatch = popup.getByRole('button', { name: 'rgb(35,120,4)', exact: true });
-      const bounds = await page.locator('#geometry-frame').boundingBox();
-      const color = await swatch.boundingBox();
-      expect(bounds && color && color.y >= bounds.y + bounds.height).toBe(true);
+      if (sample.name === 'forced') {
+        const bounds = await page.locator('#geometry-frame').boundingBox();
+        const color = await swatch.boundingBox();
+        expect(bounds && color && color.y >= bounds.y + bounds.height).toBe(true);
+      }
 
       await swatch.click();
 
@@ -90,22 +92,40 @@ for (const sample of colorPickerGeometryCases) {
   });
 }
 
-test('ColorPicker combines portal scale with popup motion', async ({ page }) => {
-  const expected = reference.cases.find(entry => entry.name === 'scaled');
-  if (!expected) throw new Error('Missing React reference for a scaled ColorPicker');
+for (const name of ['scaled', 'rotated']) {
+  test(`ColorPicker runs popup motion inside the ${name} portal`, async ({ page }) => {
+    const expected = reference.cases.find(entry => entry.name === name);
+    if (!expected) throw new Error(`Missing React reference for ${name}`);
 
-  await page.addInitScript(installTreeSelectMotionClock);
-  await page.goto('/?fixture=color-picker-geometry&sample=scaled&motion');
-  const popup = page.getByRole('dialog', { name: 'Color picker', exact: true });
-  await page.getByRole('button', { name: 'Choose color' }).click();
-  await page.evaluate(advanceTreeSelectMotionFrames, 8);
+    await page.addInitScript(installTreeSelectMotionClock);
+    await page.goto(`/?fixture=color-picker-geometry&sample=${name}&motion`);
+    const popup = page.getByRole('dialog', { name: 'Color picker', exact: true });
+    const trigger = page.getByRole('button', { name: 'Choose color' });
+    await trigger.click();
+    await page.evaluate(advanceTreeSelectMotionFrames, 8);
 
-  await expect(popup).toHaveClass(/ant-zoom-big-appear-active/);
-  const bounds = await popup.boundingBox();
-  expect(bounds?.width).toBeCloseTo(expected.initial.panel[2] * 0.8, 1);
+    await expect(popup).toHaveClass(/ant-zoom-big-appear-active/);
+    const bounds = await popup.boundingBox();
+    expect(bounds?.width).toBeCloseTo(expected.initial.panel[2] * 0.8, 1);
 
-  await popup.dispatchEvent('animationend', { bubbles: true });
-  await page.evaluate(advanceTreeSelectMotionFrames, 4);
+    await popup.dispatchEvent('animationend', { bubbles: true });
+    await page.evaluate(advanceTreeSelectMotionFrames, 4);
 
-  await expectGeometry(page, expected.initial);
-});
+    await expectGeometry(page, expected.initial);
+
+    const editor = popup.getByRole('textbox', { name: 'Hex color' });
+    await editor.focus();
+    await editor.press('Escape');
+    await page.evaluate(advanceTreeSelectMotionFrames, 8);
+
+    await expect(trigger).toBeFocused();
+    const leaving = page.locator('.motion-audit-popup');
+    await expect(leaving).toHaveClass(/ant-zoom-big-leave-active/);
+    await expect(leaving).toHaveAttribute('inert', '');
+
+    await leaving.dispatchEvent('animationend', { bubbles: true });
+    await page.evaluate(advanceTreeSelectMotionFrames, 4);
+
+    await expect(leaving).toBeHidden();
+  });
+}

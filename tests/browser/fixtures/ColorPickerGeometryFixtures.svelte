@@ -22,6 +22,7 @@
     <ColorPicker defaultValue="#1677ff" presets={colorPickerGeometryPresets}
       placement={sample?.placement} autoAdjustOverflow={sample?.adjust}
       getPopupContainer={sample?.body ? undefined : getContainer}
+      styles={sample?.popupStyle ? { popup: { root: sample.popupStyle } } : undefined}
       classNames={theme.token.motion ? { popup: { root: 'motion-audit-popup' } } : undefined}
       onChange={color => { selected = color.toHexString(); }}>
       <button id="geometry-anchor" style={colorPickerGeometryButton}>Choose color</button>

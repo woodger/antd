@@ -6845,26 +6845,28 @@
         },
         {
           "id": "popup-portal-geometry",
-          "title": "ColorPicker portal clipping, scroll, and axis-aligned scale",
+          "title": "ColorPicker portal clipping, scroll, and CSS transforms",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/color-picker/color-picker-alignment.dom.ts",
+            "src/lib/color-picker/color-picker-portal-projection.dom.ts",
             "src/lib/popup/popup-geometry.dom.ts",
+            "src/lib/popup/popup-plane.engine.ts",
             "docs/reference/components/color-picker.md",
             "tests/reference/ant-design-color-picker-geometry-reference.json",
             "tests/browser/color-picker/color-picker-geometry.spec.ts",
             "tests/browser/color-picker/color-picker-short-page.spec.ts"
           ],
-          "note": "Two matching captures of the published Ant Design 6.6.8 bundle cover physical trigger, panel, and arrow bounds and placement across ten cases. Only the popup's portal ancestors clip visibleFirst alignment. Covered cases include nested overflow and clip margins, autoAdjustOverflow=false, live container and document scrolling, positive nonuniform CSS transform and scale, CSS zoom, and combined scale and zoom. Live rescaling keeps the focused editor. The native panel still paints in the top layer and supports mouse selection beyond a clip when forced open on that side. Short-page document scrolling and zoom-big motion are tested separately."
+          "note": "Two matching captures of the published Ant Design 6.6.8 bundle cover physical trigger, palette, and arrow bounds and placement across 17 cases. Only the portal ancestors clip visibleFirst alignment. Cases include nested overflow and clip margins, autoAdjustOverflow=false, container and document scrolling, positive nonuniform scale, rotation, skew, reflection, perspective, combined 3D transforms and CSS zoom, and authored fixed positioning. A DOM probe measures the ordinary portal plane while the live palette stays in the native top layer. Live transform updates keep the focused editor. Browser tests cover transformed pointer targets, motion and Escape, mouse selection beyond a clip, and short-page document scrolling."
         },
         {
           "id": "advanced-trigger-theme",
-          "title": "Remaining portal transforms and React diagnostics",
+          "title": "React diagnostics and internal PurePanel",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [],
-          "note": "Matching React geometry for rotated, skewed, reflected, or 3D portal ancestors and the React diagnostics/PurePanel APIs remain open. Public ColorPicker component aliases and the independent themes of child controls are tracked separately."
+          "note": "React diagnostics and the internal PurePanel entry point remain open. ColorPicker component aliases and the independent themes of child controls are tracked separately."
         },
         {
           "id": "popup-container",

@@ -229,19 +229,20 @@
     if (!presented || !surface || !source) {
       return;
     }
-    const alignment = createColorPickerAlignment(
-      surface,
-      () => ({
+    const { clearProjection, ...alignment } = createColorPickerAlignment(surface, {
+      getOptions: () => ({
         ...arrowPlacement,
         placement: props.placement,
         autoAdjustOverflow: props.autoAdjustOverflow
       }),
-      (placement, style) => {
+      getAuthoredStyle: popupStyle.initialStyle,
+      writePosition: popupStyle.position,
+      onAlign(placement, style) {
         actualPlacement = placement;
         arrowStyle = style;
       }
-    );
-    return untrack(() => connectPopup(surface, source, {
+    });
+    const disconnect = untrack(() => connectPopup(surface, source, {
       trigger: host,
       get interactive() { return open; },
       pauseAlignment: () => motion.pauseAlignment,
@@ -259,13 +260,16 @@
       maxWidth: '100vw',
       ...alignment,
       preserveFocus: false,
-      applyPosition: popupStyle.position,
       onPlacement: () => {},
       onDismiss: reason => {
         requestOpen(false);
         if (reason === 'escape' && !open) source.focus({ preventScroll: true });
       }
     }));
+    return () => {
+      disconnect();
+      clearProjection();
+    };
   });
   onDestroy(() => {
     mounted = false;
