@@ -14,13 +14,13 @@
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
-  import { getPopupAlignment, getPopupArrowStyle, type PopupFlipCache } from '../popup/popup-position.engine';
   import { getTooltipArrow, getTooltipDelay, getTooltipPlacementConfig } from '../tooltip/tooltip.engine';
   import type { PopoverSemanticProps } from '../popover/popover.types';
   import { genAlphaColor, generateColor, getColorAlpha, getColorModes, getColorText,
     type ColorMode, type ColorFormat, type ColorValue } from './color-picker.engine';
   import type { AggregationColor } from '../color/color';
   import type { ColorPickerProps, ColorPickerSlots, ColorPickerStyles } from './color-picker.types';
+  import { createColorPickerAlignment } from './color-picker-alignment.dom';
   import { colorPickerRuRU } from './color-picker.locale';
   import ColorPickerPanel from './ColorPickerPanel.svelte';
   import { getColorPickerPrefixCss } from './color-picker-prefix.engine';
@@ -229,8 +229,18 @@
     if (!presented || !surface || !source) {
       return;
     }
-    let flips: PopupFlipCache = {};
-    let previousPlacement = '';
+    const alignment = createColorPickerAlignment(
+      surface,
+      () => ({
+        ...arrowPlacement,
+        placement: props.placement,
+        autoAdjustOverflow: props.autoAdjustOverflow
+      }),
+      (placement, style) => {
+        actualPlacement = placement;
+        arrowStyle = style;
+      }
+    );
     return untrack(() => connectPopup(surface, source, {
       trigger: host,
       get interactive() { return open; },
@@ -247,50 +257,7 @@
       allowZeroSize: () => untrack(() => designTheme.enabled),
       allowOffscreenAnchor: true,
       maxWidth: '100vw',
-      getPosition(target, bounds, viewport) {
-        const placement = props.placement ?? 'bottomLeft';
-        if (previousPlacement !== placement) flips = {};
-        previousPlacement = placement;
-        const right = viewport.x + viewport.width;
-        const bottom = viewport.y + viewport.height;
-        const documentElement = source.ownerDocument.documentElement;
-        const view = source.ownerDocument.defaultView!;
-        const fixed = view.getComputedStyle(surface).position === 'fixed';
-        const result = getPopupAlignment({
-          target,
-          popup: { left: 0, top: 0, width: bounds.width, height: bounds.height },
-          mirror: { right, bottom },
-          visible: { left: viewport.x, top: viewport.y, right, bottom },
-          htmlRegion: 'visibleFirst',
-          scroll: {
-            left: -documentElement.scrollLeft,
-            top: -documentElement.scrollTop,
-            right: documentElement.scrollWidth - documentElement.scrollLeft,
-            bottom: documentElement.scrollHeight - documentElement.scrollTop
-          },
-          scaleX: 1,
-          scaleY: 1,
-          ...arrowPlacement,
-          placement,
-          pointAtCenter: arrowPlacement.pointAtCenter ?? false,
-          flips,
-          autoAdjustOverflow: props.autoAdjustOverflow
-        });
-        flips = result.flips;
-        actualPlacement = result.placement ?? placement;
-        arrowStyle = getPopupArrowStyle(result);
-        const point = result.align.points?.[0];
-        return {
-          left: (point?.[1] === 'r' ? right - bounds.width - result.right : result.x)
-            + (fixed ? 0 : view.scrollX),
-          top: (point?.[0] === 'b' ? bottom - bounds.height - result.bottom : result.y)
-            + (fixed ? 0 : view.scrollY),
-          arrowX: result.arrowX,
-          arrowY: result.arrowY,
-          placement: actualPlacement.replace(/(?:Left|Right|Top|Bottom)$/, '')
-            .toLowerCase() as 'top' | 'bottom' | 'left' | 'right'
-        };
-      },
+      ...alignment,
       preserveFocus: false,
       applyPosition: popupStyle.position,
       onPlacement: () => {},
@@ -386,11 +353,14 @@
   .color-picker-popup {
     position: absolute;
     inset: auto;
+    top: 0;
+    left: 0;
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
     overflow: visible;
+    scale: var(--ant-color-picker-portal-scale, none);
   }
   .color-picker-popup[hidden], .color-picker-popup:not(:popover-open) { display: none; }
   .color-picker-surface { max-width: calc(100vw - 16px); }

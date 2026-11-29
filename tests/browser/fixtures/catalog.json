@@ -1306,6 +1306,11 @@
     "root": "color-picker-viewport-fixture"
   },
   {
+    "id": "color-picker-geometry",
+    "module": "./ColorPickerGeometryFixtures.svelte",
+    "root": "color-picker-geometry-fixture"
+  },
+  {
     "id": "color-picker-short-page",
     "module": "./ColorPickerViewportFixtures.svelte",
     "root": "color-picker-viewport-fixture",

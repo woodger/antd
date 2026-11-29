@@ -1,0 +1,384 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1120,
+    "height": 840
+  },
+  "cases": [
+    {
+      "name": "clipped",
+      "initial": {
+        "anchor": [
+          220,
+          452,
+          92,
+          32
+        ],
+        "panel": [
+          220,
+          99,
+          258,
+          341
+        ],
+        "arrow": [
+          232,
+          440,
+          16,
+          16
+        ],
+        "placement": "topLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "forced",
+      "initial": {
+        "anchor": [
+          220,
+          452,
+          92,
+          32
+        ],
+        "panel": [
+          220,
+          496,
+          258,
+          341
+        ],
+        "arrow": [
+          232,
+          480,
+          16,
+          16
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "nested",
+      "initial": {
+        "anchor": [
+          521,
+          144,
+          92,
+          32
+        ],
+        "panel": [
+          355,
+          188,
+          258,
+          341
+        ],
+        "arrow": [
+          585,
+          172,
+          16,
+          16
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "clip-margin",
+      "initial": {
+        "anchor": [
+          349,
+          134,
+          92,
+          32
+        ],
+        "panel": [
+          349,
+          178,
+          258,
+          341
+        ],
+        "arrow": [
+          361,
+          162,
+          16,
+          16
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "scroll",
+      "initial": {
+        "anchor": [
+          220,
+          452,
+          92,
+          32
+        ],
+        "panel": [
+          220,
+          99,
+          258,
+          341
+        ],
+        "arrow": [
+          232,
+          440,
+          16,
+          16
+        ],
+        "placement": "topLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "scrolled": {
+        "anchor": [
+          220,
+          192,
+          92,
+          32
+        ],
+        "panel": [
+          220,
+          236,
+          258,
+          341
+        ],
+        "arrow": [
+          232,
+          220,
+          16,
+          16
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          260
+        ]
+      }
+    },
+    {
+      "name": "scaled",
+      "initial": {
+        "anchor": [
+          253.5,
+          199,
+          69,
+          38.4
+        ],
+        "panel": [
+          129,
+          249.4,
+          193.5,
+          409.2
+        ],
+        "arrow": [
+          301.5,
+          230.2,
+          12,
+          19.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "rescaled": {
+        "anchor": [
+          287.8,
+          165.75,
+          101.2,
+          27.2
+        ],
+        "panel": [
+          105.2,
+          204.94,
+          283.8,
+          289.85
+        ],
+        "arrow": [
+          358.2,
+          191.34,
+          17.6,
+          13.6
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "scaled-clip",
+      "initial": {
+        "anchor": [
+          212,
+          507.05,
+          73.6,
+          36.8
+        ],
+        "panel": [
+          212,
+          102.91,
+          206.4,
+          392.15
+        ],
+        "arrow": [
+          221.6,
+          495.06,
+          12.8,
+          18.4
+        ],
+        "placement": "topLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "zoom",
+      "initial": {
+        "anchor": [
+          347.25,
+          224.75,
+          115,
+          40
+        ],
+        "panel": [
+          347.25,
+          276.75,
+          322.5,
+          426
+        ],
+        "arrow": [
+          362.25,
+          256.75,
+          20,
+          20
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "scrolled": {
+        "anchor": [
+          347.25,
+          87.75,
+          115,
+          40
+        ],
+        "panel": [
+          347.25,
+          139.75,
+          322.5,
+          426
+        ],
+        "arrow": [
+          362.25,
+          119.75,
+          20,
+          20
+        ],
+        "placement": "bottomLeft",
+        "portaled": true,
+        "scroll": [
+          137,
+          0
+        ]
+      }
+    },
+    {
+      "name": "scale-zoom",
+      "initial": {
+        "anchor": [
+          328.32,
+          371.9,
+          82.8,
+          46
+        ],
+        "panel": [
+          84.13,
+          149.95,
+          232.2,
+          489.9
+        ],
+        "arrow": [
+          316.33,
+          383.47,
+          14.4,
+          23
+        ],
+        "placement": "left",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "body",
+      "initial": {
+        "anchor": [
+          210,
+          391,
+          69,
+          38.4
+        ],
+        "panel": [
+          210,
+          441,
+          258,
+          341
+        ],
+        "arrow": [
+          222,
+          425,
+          16,
+          16
+        ],
+        "placement": "bottomLeft",
+        "portaled": false,
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

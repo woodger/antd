@@ -73,6 +73,16 @@ Tab scrolls to preset buttons so the focused color stays visible. The React
 measurements cover short 1280×360 and 1280×720 viewports and a long-page control
 case. [React measurements](../../../tests/browser/fixtures/ant-design-color-picker-short-page-source-reference.json)
 
+Placement accounts for the scroll and clip boundaries of the popup's portal
+ancestors, including `overflow-clip-margin`. A popup rendered in `body` uses
+the document's boundaries even when its trigger is inside a scroll container.
+The native panel can remain interactive outside a clipping container, for
+example when `autoAdjustOverflow` is disabled.
+Custom portals support CSS `zoom` and positive axis-aligned scaling from
+`transform` and `scale`. Placement and arrow position update on scroll and
+when the scale changes while open. Rotation, skew, reflection, and 3D transforms
+remain open in the porting registry. [React measurements](../../../tests/reference/ant-design-color-picker-geometry-reference.json) · [Browser comparison](../../../tests/browser/color-picker/color-picker-geometry.spec.ts)
+
 The palette uses Popover's `zoom-big` motion with the shared `prefixCls` and
 `motionDurationMid`. `ConfigProvider.theme.token.motion` set to `false` and
 the browser's reduced-motion preference skip animation. The closing palette

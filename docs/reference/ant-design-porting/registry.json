@@ -6844,12 +6844,27 @@
           "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют семь наборов семантики и геометрии и четыре сценария задержек. Проверены порядок стилей root/container/content/arrow, параметры callback, отсутствие настроек Tooltip, центрирование и токены стрелки, нулевая задержка и отмена закрытия при входе в палитру. Обновление provider сохраняет DOM, фокус и черновик HEX. Svelte сохраняет свои CSS-строки послойно и применяет popupOverlayInner из результата callback. React заменяет вложенный объект popup.root и читает popupOverlayInner напрямую с props.styles. Исходные наблюдения сохранены в эталоне."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "ColorPicker portal clipping, scroll, and axis-aligned scale",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/color-picker-alignment.dom.ts",
+            "src/lib/popup/popup-geometry.dom.ts",
+            "docs/reference/components/color-picker.md",
+            "tests/reference/ant-design-color-picker-geometry-reference.json",
+            "tests/browser/color-picker/color-picker-geometry.spec.ts",
+            "tests/browser/color-picker/color-picker-short-page.spec.ts"
+          ],
+          "note": "Two matching captures of the published Ant Design 6.6.8 bundle cover physical trigger, panel, and arrow bounds and placement across ten cases. Only the popup's portal ancestors clip visibleFirst alignment. Covered cases include nested overflow and clip margins, autoAdjustOverflow=false, live container and document scrolling, positive nonuniform CSS transform and scale, CSS zoom, and combined scale and zoom. Live rescaling keeps the focused editor. The native panel still paints in the top layer and supports mouse selection beyond a clip when forced open on that side. Short-page document scrolling and zoom-big motion are tested separately."
+        },
+        {
           "id": "advanced-trigger-theme",
-          "title": "Full rc-trigger overflow and React diagnostics",
+          "title": "Remaining portal transforms and React diagnostics",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [],
-          "note": "Полный rc-trigger DOM boundary для nested clipping/scaled containers и React diagnostics/PurePanel остаётся за рамками текущего покрытия. ColorPicker не имеет собственных public component tokens; alias overrides/algorithms и независимые темы дочерних controls перенесены отдельно. Числовой viewport flip/shift, все 12 placements, arrow/pointAtCenter и custom container используют общий source engine с Tour. V1-ready не означает полный React API."
+          "note": "Matching React geometry for rotated, skewed, reflected, or 3D portal ancestors and the React diagnostics/PurePanel APIs remain open. Public ColorPicker component aliases and the independent themes of child controls are tracked separately."
         },
         {
           "id": "popup-container",
