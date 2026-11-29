@@ -9,12 +9,8 @@
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
   import { getTabsMoreActions, getTabsMorePlacements } from './tabs-more.engine';
-  import {
-    getTabsMoreArea,
-    getTabsMorePosition,
-    getTabsMoreSize,
-    watchTabsMoreScroll
-  } from './tabs-more.dom';
+  import { watchTabsMoreScroll } from './tabs-more.dom';
+  import { createTabsMoreAlignment } from './tabs-more-alignment.dom';
   import { getTabsClickEvent } from './tabs.dom';
   import { createTabsPaneMotion, type TabsPaneMotionState } from './tabs-motion.dom';
   import { useToken } from '../theme/theme-context.svelte';
@@ -168,7 +164,8 @@
     mobileDevice = isTabsMobileDevice(window.navigator.userAgent);
   });
 
-  $effect(() => {
+  $effect.pre(() => {
+    // Alignment reads the rendered content and its portal on the first open.
     if (visible) rendered = true;
   });
 
@@ -359,11 +356,11 @@
     const source = button;
     const show = present;
     void alignmentKey;
-    const { requestedPlacement, table, custom, usePoint } = untrack(() => ({
-      requestedPlacement: placement,
-      table: placements,
-      custom: popupAlign,
-      usePoint: alignPoint
+    const placementOptions = untrack(() => ({
+      placement,
+      placements,
+      align: popupAlign,
+      alignPoint
     }));
     const requestedPoint = point;
     const authorStyle = overlayStyle;
@@ -372,103 +369,54 @@
       return;
     }
 
-    return untrack(() => {
-      const author = surface.ownerDocument.createElement('span').style;
-      author.cssText = authorStyle ?? '';
-      let layout: ReturnType<typeof getTabsMorePosition> | undefined;
-      let signature = '';
-      let applied = '';
-      let revision = 0;
-      const stopWatch = watchTabsMoreScroll(surface, source, () => {
-        revision++;
-        if (visible && usePoint && (actions.hide.has('click') || actions.hide.has('contextMenu')))
-          requestVisible(false);
+    return untrack(() => connectMorePosition(surface, source));
+
+    function connectMorePosition(surface: HTMLDivElement, source: HTMLButtonElement) {
+      const alignment = createTabsMoreAlignment(surface, {
+        placement: placementOptions,
+        point: requestedPoint,
+        authorStyle,
+        matchWidth: match,
+        getStyleLayers: () => [themeStyle, overlayStyle, motionState.style],
+        getContainer: () => customContainer
+          ? portalTarget ?? surface.ownerDocument.body : undefined,
+        getFlips: () => alignmentFlips,
+        isVisible: () => visible,
+        getMotion() {
+          const name = motionName;
+          const slide = name === rootPrefixCls + '-slide-up' ? 'up'
+            : name === rootPrefixCls + '-slide-down' ? 'down' : undefined;
+          const custom = Boolean(name && !slide && tokens.token.motion);
+          return { className: motionState.className, slide, custom };
+        },
+        onAlign(result) {
+          alignmentFlips = result.flips;
+          more?.onPopupAlign?.(surface, result.align);
+          if (active) {
+            actualPlacement = result.placement;
+            aligned = true;
+          }
+        }
       });
+      let parent: ParentNode | null | undefined;
+      let stopWatch: (() => void) | undefined;
       const disconnect = connectPopup(surface, source, {
         placement: 'bottom',
         autoAdjustOverflow: false,
         maxWidth: false,
         preserveFocus: false,
         allowOffscreenAnchor: Boolean(requestedPoint),
-        getPosition: anchor => {
-          const moving = /-(?:appear|enter|leave)-(?:start|active)(?:\s|$)/
-            .test(surface.className);
-          if (!layout || visible && !moving) {
-            const stretch = match ? `${anchor.width}px` : '';
-            surface.style.minWidth = author.minWidth || stretch;
-            const areas = getTabsMoreArea(surface);
-            const target = requestedPoint
-              ? { ...requestedPoint, width: 0, height: 0 } : anchor;
-            const key = JSON.stringify({
-              target: [target.left, target.top, target.width, target.height],
-              size: getTabsMoreSize(surface),
-              areas,
-              revision,
-              preparing: /-(?:appear|enter)-prepare(?:\s|$)/.test(surface.className)
-            });
-            if (key !== signature) {
-              signature = key;
-              const result = getTabsMorePosition(
-                surface,
-                target,
-                {
-                  placement: requestedPlacement,
-                  placements: table,
-                  align: custom,
-                  alignPoint: usePoint
-                },
-                alignmentFlips,
-                areas
-              );
-              if (result) {
-                layout = result;
-                alignmentFlips = result.flips;
-                more?.onPopupAlign?.(surface, result.align);
-                if (active) {
-                  actualPlacement = result.placement;
-                  aligned = true;
-                }
-              }
-            }
+        getPosition(anchor) {
+          if (parent !== surface.parentNode) {
+            stopWatch?.();
+            parent = surface.parentNode;
+            stopWatch = watchTabsMoreScroll(surface, source, handleScroll);
+            alignment.invalidate();
           }
-          return {
-            left: layout?.x ?? -surface.ownerDocument.documentElement.clientWidth * 10,
-            top: layout?.y ?? -surface.ownerDocument.documentElement.clientHeight * 10,
-            arrowX: layout?.arrowX ?? 0,
-            arrowY: layout?.arrowY ?? 0,
-            placement: 'bottom'
-          };
+
+          return alignment.measure(anchor);
         },
-        applyPosition: position => {
-          const result = layout;
-          const sourcePoint = result?.align.points?.[0];
-          const inset = result?.align.dynamicInset || result?.align._experimental?.dynamicInset;
-          const right = inset && sourcePoint?.[1] === 'r';
-          const bottom = inset && sourcePoint?.[0] === 'b';
-          const key = [
-            position.left, position.top, position.arrowX, position.arrowY,
-            right, bottom, result?.right, result?.bottom
-          ].join(':');
-          if (applied === key) {
-            return;
-          }
-          applied = key;
-          const css = surface.ownerDocument.createElement('span').style;
-          css.left = right ? 'auto' : `${position.left}px`;
-          css.right = right ? `${result!.right}px` : 'auto';
-          css.top = bottom ? 'auto' : `${position.top}px`;
-          css.bottom = bottom ? `${result!.bottom}px` : 'auto';
-          css.setProperty('--arrow-x', `${position.arrowX || 0}px`);
-          css.setProperty('--arrow-y', `${position.arrowY || 0}px`);
-          for (const name of css) {
-            const source = author.getPropertyValue(name) ? author : css;
-            surface.style.setProperty(
-              name,
-              source.getPropertyValue(name),
-              source.getPropertyPriority(name)
-            );
-          }
-        },
+        applyPosition: alignment.apply,
         onPlacement: () => {},
         onDismiss: reason => {
           if (!visible) {
@@ -500,11 +448,21 @@
           shown = next;
         }
       });
+
       return () => {
-        stopWatch();
+        stopWatch?.();
+        alignment.clearProjection();
         disconnect();
       };
-    });
+
+      function handleScroll() {
+        alignment.invalidate();
+        if (visible && placementOptions.alignPoint
+          && (actions.hide.has('click') || actions.hide.has('contextMenu'))) {
+          requestVisible(false);
+        }
+      }
+    }
   });
 
   $effect(() => {
@@ -697,7 +655,7 @@
 <style>
   [data-ant-tabs-part="nav-more"][hidden] { display: none; }
   [data-ant-tabs-part="dropdown"] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     border: 0;
     margin: 0;

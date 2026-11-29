@@ -12,7 +12,7 @@
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
-  import { createDropdownPortalFit } from './dropdown-portal-fit.dom';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { connectPopoverTrigger, focusPopover } from '../popover/popover.dom';
   import { connectTooltipOpenClass } from '../tooltip/tooltip.dom';
@@ -390,7 +390,11 @@
         getAlignment: () => designTokens.enabled || builtinPlacements
           ? { placement: requestedPlacement, placements: sourcePlacements, align: align ?? {} }
           : undefined,
-        fitPopup: createDropdownPortalFit(surface, view),
+        fitPopup: createPopupPortalFit(surface, view, probe => {
+          const width = surface.style.getPropertyValue('--ant-dropdown-anchor-width');
+          probe.style.setProperty('--ant-dropdown-layout-width', 'auto');
+          probe.style.setProperty('--ant-dropdown-anchor-width', width);
+        }),
         canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
       },
       preserveFocus: false,

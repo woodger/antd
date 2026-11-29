@@ -1,14 +1,13 @@
-// Lets the portal choose the Dropdown's used size with its own containing block and insets.
+// Lets the portal choose the popup's used size with its own containing block and insets.
 // Real content stays in the top-layer popover, including during intrinsic size measurements.
-import type { PopupPortalFit } from '../popup/popup-portal-projection.dom';
-import { getPopupBoxEdges, readPopupCSSZoom } from '../popup/popup-geometry.dom';
+import type { PopupPortalFit } from './popup-portal-projection.dom';
+import { getPopupBoxEdges, readPopupCSSZoom } from './popup-geometry.dom';
 
-const anchorWidthVariable = '--ant-dropdown-anchor-width';
-
-/** Reports the menu's intrinsic sizes through a noninteractive replaced element. */
-export function createDropdownPortalFit(
+/** Reports the popup's intrinsic sizes through a noninteractive replaced element. */
+export function createPopupPortalFit(
   popup: HTMLElement,
-  view: NonNullable<Document['defaultView']>
+  view: NonNullable<Document['defaultView']>,
+  prepareSizing: (probe: HTMLElement) => void
 ): PopupPortalFit {
   const style = popup.style;
   let sizer: HTMLCanvasElement | undefined;
@@ -62,8 +61,7 @@ export function createDropdownPortalFit(
   function prepare(probe: HTMLElement, readSize: Parameters<PopupPortalFit>[1]) {
     const content = sizer ??= createSizer();
     copyVariables(probe);
-    probe.style.setProperty('--ant-dropdown-layout-width', 'auto');
-    probe.style.setProperty(anchorWidthVariable, style.getPropertyValue(anchorWidthVariable));
+    prepareSizing(probe);
     if (content.parentNode !== probe) probe.append(content);
 
     const css = view.getComputedStyle(popup);

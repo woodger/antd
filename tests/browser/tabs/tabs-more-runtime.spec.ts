@@ -305,9 +305,13 @@ test('closing a raw overlay hides a nested Select and leaves Escape available du
     await check(page, 'Nested runtime Select', true);
     await choose(page, 'raw-destroyed');
     const select = page.getByRole('combobox', { name: 'Nested raw More select', exact: true });
+    const option = page.locator('.ant-select-dropdown').getByText('Alpha', { exact: true });
+    const accessibleOption = page.getByRole('option', { name: 'Alpha', exact: true });
     await select.click();
 
-    await expect(page.getByRole('option', { name: 'Alpha', exact: true })).toBeVisible();
+    // Virtual Select exposes a separate option for assistive technology.
+    await expect(accessibleOption).toHaveCount(1);
+    await expect(option).toBeVisible();
 
     await page.locator('.ant-tabs-nav-more').evaluate(button => (button as HTMLButtonElement).click());
     const popup = page.locator('.ant-tabs-dropdown');
@@ -315,7 +319,7 @@ test('closing a raw overlay hides a nested Select and leaves Escape available du
     await expect(popup).toHaveClass(/ant-slide-up-leave-active/);
     await popup.evaluate(node => node.getAnimations().forEach(animation => animation.pause()));
 
-    await expect(page.getByRole('option', { name: 'Alpha', exact: true })).toBeHidden();
+    await expect(option).toBeHidden();
     const consumed = await page.evaluate(() => {
       const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
       document.dispatchEvent(event);

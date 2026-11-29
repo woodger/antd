@@ -3293,7 +3293,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/dropdown/Dropdown.svelte",
-            "src/lib/dropdown/dropdown-portal-fit.dom.ts",
+            "src/lib/popup/popup-portal-fit.dom.ts",
             "src/lib/popup/overlay-portal-alignment.dom.ts",
             "docs/reference/components/dropdown.md",
             "tests/reference/ant-design-dropdown-portal-geometry-reference.json",
@@ -4775,6 +4775,21 @@
             "src/lib/vendor/LICENSE.rc-dropdown"
           ],
           "note": "Перенесён Dropdown 1.0.3 → Trigger 3.10.1: шесть физических placements, shallow align overrides, replacement placements и приоритет own builtinPlacements, включая undefined. Общий числовой useAlign сохраняет прежний вход Tour и поддерживает numeric/percent offset и targetOffset, adjust 0/false/negative, shift, flip cache, visible/scroll/visibleFirst, rounding и source placement lookup. DynamicInset и legacy _experimental.dynamicInset выбирают right/bottom; useCssRight/useCssBottom/useCssTransform/ignoreShake остаются неиспользуемыми полями исходного AlignType и сохраняются в callback. Arrow добавляет исходный div и show-arrow class; собственных стилей у Tabs arrow в upstream нет, raw overlay focus пропускает div-arrow. AlignPoint использует client coordinates click/hover/contextMenu и сохраняет fallback к кнопке для keyboard/touch без точки; minWidth по умолчанию выключен для point mode, own undefined также выключает stretch. Point + click-hide закрывается при scroll/resize, hover сохраняет точку и popup даже после ухода кнопки за viewport. OnPopupAlign получает DOM и фактический align перед записью offsets; количество callbacks не фиксируется, при нулевом scale alignment/callback пропускается. 51 эталон официального UMD задаёт coordinates, classes, CSS modes, offsets, callback payload, arrow/focus и containers. Native adaptations сохраняются: fixed top-layer surface, неограниченная portal-геометрия при clipping родителя, непрерывное слежение за layout, измерение реального border box при content-box и отдельные visibility/inert правила; CSS-строка overlayStyle идёт после offsets/arrow variables. Flip обновляет CSS insets и при неизменных координатах; autoFocus выполняется один раз за открытый сеанс. Runtime обновления не сбрасывают DOM/state/draft/selection/focus; idle/reentrant callback loop и cleanup scrollers/frames после unmount защищены тестами. More prefixCls остаётся gap. Наследование provider container описано отдельной feature."
+        },
+        {
+          "id": "more-portal-geometry",
+          "title": "Tabs More placement and sizing in custom portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/tabs-more-alignment.dom.ts",
+            "src/lib/tabs/tabs-more.dom.ts",
+            "src/lib/popup/popup-portal-fit.dom.ts",
+            "docs/reference/components/tabs.md",
+            "tests/reference/ant-design-tabs-more-portal-reference.json",
+            "tests/browser/tabs/tabs-more-portal.spec.ts"
+          ],
+          "note": "Ten profiles from two matching captures of the published 6.6.8 bundle cover clipping and container scrolling, scale and zoom, rotation, perspective, RTL menu selection, point placements, authored relative sizing and content wrapping. The browser verifies arrow boxes and offsets, trigger-width stretch, node and draft preservation, alignment before paint, and callback quiescence. Built-in slides preserve their axis and follow the selected edge during entry and leave. Zero scale suppresses alignment. Point dismissal follows a retargeted portal. An enabled custom transitionName keeps the viewport transform path."
         },
         {
           "id": "bar-extra",

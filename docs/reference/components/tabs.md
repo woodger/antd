@@ -402,11 +402,21 @@ Alignment and size updates in the same session preserve
 focus in a custom field. An updated `getPopupContainer` with
 the same DOM container preserves the portal and text
 selection. Flipping switches CSS insets even with identical
-coordinates. The native popover remains fixed in the top
-layer and tracks layout changes. Ancestor clipping contributes
+coordinates. The native popover tracks layout changes in the top
+layer. Ancestor clipping contributes
 to the available area. Measurement uses the real border box
 with custom `box-sizing:content-box`. The upstream logic's MIT
 licenses are included. [rc-dropdown](../../../src/lib/vendor/LICENSE.rc-dropdown) · [rc-trigger](../../../src/lib/vendor/LICENSE.rc-trigger)
+
+For a custom `getPopupContainer`, the panel uses the portal's
+containing block for wrapping, percentage sizes, and trigger-width
+stretch. Scale, zoom, rotation, and perspective affect the placement
+and arrow. `onPopupAlign` runs after the content renders and before
+the new position is applied. The built-in slides follow the selected
+edge after a flip. With motion enabled, a custom `transitionName`
+uses viewport positioning so its CSS controls the live transform.
+Reduced motion uses the portal geometry.
+[Portal geometry measurements](../../../tests/reference/ant-design-tabs-more-portal-reference.json)
 
 `more.visible` with `true` or `false` overrides internal
 requests and `onClose`. As in rc-tabs, `more.onVisibleChange`
@@ -546,9 +556,11 @@ portal cleanup.
 `?fixture=tabs-more-position` compares 51 official UMD
 geometry references for placements, offsets, overflow
 and regions, point targeting, arrow, callback payload, and
-container. Live checks cover DOM, state, drafts, selection,
-focus, callback loops, scroll and resize, the anchor leaving
-the viewport, and cleanup. Existing Tour scenarios also
+container. The positioning fixtures use the 81px More button from
+the recorded geometry. Text metrics have a separate check in
+`?fixture=tabs-overflow`. Live checks cover DOM, state, drafts,
+selection, focus, callback loops, scroll and resize, the anchor
+leaving the viewport, and cleanup. Existing Tour scenarios also
 cover the shared numeric engine.
 
 `?fixture=tabs-indicator` compares 52 official UMD indicator

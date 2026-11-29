@@ -1533,6 +1533,11 @@
     "root": "tabs-more-position-fixture"
   },
   {
+    "id": "tabs-more-portal",
+    "module": "./TabsMorePortalFixtures.svelte",
+    "root": "tabs-more-portal-fixture"
+  },
+  {
     "id": "popup-container",
     "module": "./PopupContainerFixtures.svelte",
     "root": "popup-container-fixture"
