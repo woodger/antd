@@ -117,6 +117,15 @@ with a parameter waits for that DOM ref, as in rc-trigger. Without a
 getter, native placement applies. SSR does not call it. The consumer
 provides ShadowRoot styles.
 
+Custom portals align the menu to the full prefix rectangle. A nearby
+container edge can flip the menu to the opposite side or the other
+edge of the prefix. Container clipping, transforms, zoom and relative
+popup sizes affect the result. Scrolling the portal or changing its
+transform repositions the open menu while keeping the editor and its
+selection. With an enabled custom `transitionName`, the menu uses
+viewport positioning so the consumer's CSS can control its transform.
+[React measurements](../../../tests/reference/ant-design-mentions-portal-reference.json) · [Browser tests](../../../tests/browser/mentions/mentions-portal.spec.ts)
+
 `popupRender` receives the built-in `menu` Snippet and
 `{ prefixCls, options, opened }`. `options` contains the filtered
 options with their original keys. During loading it contains one

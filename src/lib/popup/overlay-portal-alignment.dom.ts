@@ -31,11 +31,15 @@ export interface OverlayPortalOptions {
   fitPopup?: PopupPortalFit;
   /** A named consumer animation can own the live surface transform. */
   canProject?: () => boolean;
+  /** Keeps a collapsed portal surface hidden until its CSS plane can be measured. */
+  hideUnmeasurable?: boolean;
   /** A component can supply its Source map when the portal constrains placement. */
   getAlignment?: () => {
     placement: TooltipPlacement;
     placements: Readonly<Record<string, PopupSourceAlign>>;
     align: PopupSourceAlign;
+    /** Source alignment can use a different trigger box from native visibility and fallback. */
+    anchor?: DOMRect;
   } | undefined;
 }
 
@@ -123,6 +127,7 @@ export function createOverlayPortalAlignment(
     }
 
     const alignment = portal.getAlignment?.();
+    const sourceAnchor = alignment?.anchor ?? anchor;
     const options = alignment
       ? { ...nativeOptions, placement: alignment.placement }
       : nativeOptions;
@@ -147,6 +152,13 @@ export function createOverlayPortalAlignment(
           bounds: plane.bounds,
           projection: plane.projection,
           scaleX: plane.scaleX
+        };
+      }
+      if (portal.hideUnmeasurable) {
+        return {
+          position: getNativePosition(bounds),
+          bounds,
+          projection: [['visibility', 'hidden', 'important']]
         };
       }
     }
@@ -177,7 +189,9 @@ export function createOverlayPortalAlignment(
     /** Uses the selected positioning contract in the portal's measured areas. */
     function calculate(surface: PopupSurfaceGeometry): ReturnType<typeof getPopupPosition> {
       if (source) {
-        return getTooltipSourceAlignment(anchor, { ...surface, visible, scroll }, options, context);
+        return getTooltipSourceAlignment(
+          sourceAnchor, { ...surface, visible, scroll }, options, context
+        );
       }
 
       // Native padding, gap and side selection still apply when a portal supplies the box.

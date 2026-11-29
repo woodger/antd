@@ -1,0 +1,41 @@
+#mentions-portal-fixture .mentions-portal-stage {
+  position: fixed;
+  left: 480px;
+  top: 341px;
+  width: 270px;
+}
+
+#mentions-portal-fixture .mentions-portal-target {
+  position: fixed;
+  left: 205px;
+  top: 169px;
+  width: 610px;
+  height: 414px;
+  transform-origin: 0 0;
+}
+
+#mentions-portal-fixture .ant-mentions textarea,
+#mentions-portal-fixture .ant-mentions-measure {
+  font: 14px/20px Arial;
+}
+
+#mentions-portal-fixture .mentions-portal-content {
+  box-sizing: border-box;
+  width: 173px;
+  height: 110px;
+  padding: 8px;
+  font: 14px/20px Arial;
+}
+
+#mentions-portal-fixture .mentions-portal-content[data-wrap] {
+  width: auto;
+  height: auto;
+}
+
+#mentions-portal-fixture .mentions-portal-content p {
+  margin: 0;
+}
+
+#mentions-portal-fixture .mentions-portal-spacer {
+  height: 632px;
+}

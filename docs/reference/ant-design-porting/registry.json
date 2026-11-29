@@ -10851,6 +10851,22 @@
           "note": "24 эталона официального UMD закрепляют local-only getter без ConfigProvider fallback, HTMLElement/ShadowRoot и span префикса. Getter нулевой арности сначала получает undefined; getter с параметром ждёт DOM ref. PopupRender изолирует FormItem/SpaceCompact и сохраняет theme/locale. Закрытие и смена DOM-контейнера пересоздают custom content; новый callback с прежним контейнером сохраняет popup/editor DOM, state, focus/selection. Menu focus отменяет blur, footer вне menu закрывает подсказки. Обработчики работают внутри ShadowRoot. 13 профилей 6.6.8 в двух прогонах сверяют menu Snippet и context prefixCls/options/opened, CSS-префикс, filtered/empty/loading, выбор указателем из меню и клавиатурой из textarea, active index, автопрокрутку и завершение именованного появления. Сохранены вызов menu() и одноаргументный popupRender. SSR не вызывает getter или рендер меню. Native default inline shell и listbox/option сохранены, ARIA ссылается на отрисованные элементы."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Mention suggestions in custom portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/Mentions.svelte",
+            "src/lib/mentions/mentions.engine.ts",
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "docs/reference/components/mentions.md",
+            "tests/reference/ant-design-mentions-portal-reference.json",
+            "tests/browser/fixtures/MentionsPortalFixtures.svelte",
+            "tests/browser/mentions/mentions-portal.spec.ts"
+          ],
+          "note": "Eleven geometry profiles from two identical captures of the published 6.6.8 bundle cover the measured prefix rectangle, horizontal and vertical flips, wrapping, RTL, clipping and scrolling, transforms, CSS zoom, percentage sizing and authored fixed positioning. Separate browser cases cover collapsed portal recovery, pointer and keyboard selection, editor identity, focus and retargeting. An enabled custom transitionName keeps viewport positioning so the consumer animation can own the transform."
+        },
+        {
           "id": "component-theme",
           "title": "Исходные CSS defaults, component aliases/algorithms и изоляция popup",
           "state": "supported",

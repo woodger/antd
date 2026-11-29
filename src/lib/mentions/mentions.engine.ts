@@ -1,5 +1,14 @@
 // Streamlines Mentions variants and calculates text changes around the carriage.
 import type { MentionsConfig, MentionsEntity, MentionsOption } from './mentions.types';
+import type { PopupSourceAlign } from '../popup/popup-position.engine';
+
+/** KeywordTrigger placements from rc-mentions 1.12.0 (MIT, vendor/LICENSE.rc-mentions). */
+export const mentionPopupPlacements = {
+  bottomRight: { points: ['tl', 'br'], offset: [0, 4], overflow: { adjustX: 1, adjustY: 1 } },
+  bottomLeft: { points: ['tr', 'bl'], offset: [0, 4], overflow: { adjustX: 1, adjustY: 1 } },
+  topRight: { points: ['bl', 'tr'], offset: [0, -4], overflow: { adjustX: 1, adjustY: 1 } },
+  topLeft: { points: ['br', 'tl'], offset: [0, -4], overflow: { adjustX: 1, adjustY: 1 } }
+} satisfies Record<string, PopupSourceAlign>;
 
 export function getMentionMeasure(text: string, prefixes: readonly string[]) {
   return prefixes.reduce((last, prefix) => {

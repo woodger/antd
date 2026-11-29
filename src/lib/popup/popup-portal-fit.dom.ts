@@ -7,7 +7,7 @@ import { getPopupBoxEdges, readPopupCSSZoom } from './popup-geometry.dom';
 export function createPopupPortalFit(
   popup: HTMLElement,
   view: NonNullable<Document['defaultView']>,
-  prepareSizing: (probe: HTMLElement) => void
+  prepareSizing?: (probe: HTMLElement) => void
 ): PopupPortalFit {
   const style = popup.style;
   let sizer: HTMLCanvasElement | undefined;
@@ -61,7 +61,7 @@ export function createPopupPortalFit(
   function prepare(probe: HTMLElement, readSize: Parameters<PopupPortalFit>[1]) {
     const content = sizer ??= createSizer();
     copyVariables(probe);
-    prepareSizing(probe);
+    prepareSizing?.(probe);
     if (content.parentNode !== probe) probe.append(content);
 
     const css = view.getComputedStyle(popup);

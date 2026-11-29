@@ -1563,6 +1563,11 @@
     "root": "mentions-popup-fixture"
   },
   {
+    "id": "mentions-portal",
+    "module": "./MentionsPortalFixtures.svelte",
+    "root": "mentions-portal-fixture"
+  },
+  {
     "id": "picker-container",
     "module": "./PickerContainerFixtures.svelte",
     "root": "picker-container-fixture"

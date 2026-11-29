@@ -12,6 +12,7 @@
     getMentionMeasure,
     validateMentionSearch,
     filterMentionOption,
+    mentionPopupPlacements,
     replaceMention
   } from './mentions.engine';
   import { captureMentionsHydrationSelection, connectMentionsMeasure } from './mentions.dom';
@@ -34,6 +35,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import MentionsListbox, {
     type MentionsListboxOwner, type MentionsListboxRef
   } from './MentionsListbox.svelte';
@@ -228,6 +230,7 @@
   let baseMenuIdClaimed = false;
   let popupContainer = $state<HTMLElement | ShadowRoot>();
   let popupConnection: PopupConnection | undefined;
+  let alignedPlacement = $state<string>();
   const popupShown = $derived(visible && shown);
   // A new KeywordTrigger is created each time it appears. Current native consumers retain the empty
   // hidden wrapper when motion is off.
@@ -395,6 +398,8 @@
     if (!visible || !surface || !source || !owner) {
       return;
     }
+    const view = surface.ownerDocument.defaultView;
+    if (!view) return;
 
     const connection = untrack(() => connectPopup(surface, source, {
       trigger: owner,
@@ -408,7 +413,17 @@
       pauseAlignment: () => popupMotion.state.step === 'start' || popupMotion.state.step === 'active',
       getAnchorRect: resolvePopupAnchor,
       applyPosition: popupStyle.position,
-      onPlacement: () => { },
+      portalAlignment: {
+        getTarget: portal.getTarget,
+        getAuthoredStyle: popupStyle.initialStyle,
+        fitPopup: createPopupPortalFit(surface, view),
+        canProject: () => !transitionName || !designTheme.state.token.motion,
+        hideUnmeasurable: true,
+        getAlignment: getKeywordAlignment
+      },
+      onPlacement: (_, position) => {
+        alignedPlacement = position.alignedPlacement;
+      },
       onVisibilityChange: next => {
         shown = next;
       },
@@ -422,10 +437,26 @@
     popupConnection = connection;
 
     return () => {
-      if (popupConnection === connection) popupConnection = undefined;
+      if (popupConnection === connection) {
+        popupConnection = undefined;
+        alignedPlacement = undefined;
+      }
       connection();
     };
   });
+
+  /** Uses both edges of the Source prefix so the popup can flip away from a portal boundary. */
+  function getKeywordAlignment() {
+    if (!prefixElement) return;
+
+    const rtl = (direction ?? config.direction) === 'rtl';
+    return {
+      anchor: prefixElement.getBoundingClientRect(),
+      placement: `${placement}${rtl ? 'Left' : 'Right'}` as const,
+      placements: mentionPopupPlacements,
+      align: {}
+    };
+  }
 
   /** Updates coordinates before applying the custom transform. */
   function alignPopupBeforeAppear() {
@@ -714,7 +745,7 @@
     vertical-align: text-bottom;
   }
   .popup {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     margin: 0;
     border: 0;
     overflow: auto;
@@ -869,6 +900,7 @@
       <div {...prefixAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,
           componentTheme.className, semantics.classes.popup, popupClassName, rootClassName,
+          alignedPlacement && `${componentPrefix}-dropdown-placement-${alignedPlacement}`,
           popupMotion.state.className]}
         style={initialPopupStyle} {@attach popupStyle.attach}
         dir={config.direction} {@attach portal}
