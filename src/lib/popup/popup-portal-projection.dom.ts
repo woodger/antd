@@ -1,17 +1,26 @@
 // Measures the ordinary portal plane used by rc-trigger 3.10.1 (MIT, vendor/LICENSE.rc-trigger).
-// The probe has no content or interaction. The live surface stays in the native top layer.
+// The probe carries coordinates and intrinsic dimensions. The live surface stays in the top layer.
 import { getPopupPlaneProjection } from './popup-plane.engine';
+import { getPopupBoxEdges } from './popup-geometry.dom';
 import type { getPopupPosition, PopupSurfaceGeometry } from './popup-position.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 
 type Alignment = ReturnType<typeof getPopupPosition>;
+interface PopupLayoutSize {
+  width: string;
+  height: string;
+}
+
+/** Supplies the intrinsic content dimensions before each read of the probe's box. */
+export type PopupPortalFit = (probe: HTMLElement, readSize: () => PopupLayoutSize) => () => void;
 const sampleUnit = 100;
 
 /** Samples the portal's border-box plane without copying the popup contents. */
 export function createPopupPortalProjection(
   popup: HTMLElement,
   getAuthoredStyle: () => string | undefined,
-  referencePosition?: 'absolute'
+  referencePosition?: 'absolute',
+  fitPopup?: PopupPortalFit
 ) {
   const document = popup.ownerDocument;
   // The probe is connected and measured only from the native popup's browser controller.
@@ -60,21 +69,24 @@ export function createPopupPortalProjection(
     probe.style.setProperty('pointer-events', 'none', 'important');
     probe.style.setProperty('animation', 'none', 'important');
     probe.style.setProperty('transition', 'none', 'important');
-    probe.style.setProperty('width', style.width, 'important');
-    probe.style.setProperty('height', style.height, 'important');
-    probe.style.setProperty('min-width', '0', 'important');
-    probe.style.setProperty('max-width', 'none', 'important');
-    probe.style.setProperty('min-height', '0', 'important');
-    probe.style.setProperty('max-height', 'none', 'important');
+    if (!fitPopup) {
+      probe.style.setProperty('width', style.width, 'important');
+      probe.style.setProperty('height', style.height, 'important');
+      probe.style.setProperty('min-width', '0', 'important');
+      probe.style.setProperty('max-width', 'none', 'important');
+      probe.style.setProperty('min-height', '0', 'important');
+      probe.style.setProperty('max-height', 'none', 'important');
+    }
   }
 
   /** Measures the two inset origins that rc-trigger uses to resolve dynamic placement. */
-  function readGeometry(): PopupSurfaceGeometry {
+  function readGeometry(fit?: () => void): PopupSurfaceGeometry {
     probe.style.left = '0px';
     probe.style.top = '0px';
     probe.style.right = 'auto';
     probe.style.bottom = 'auto';
     probe.style.overflow = 'hidden';
+    fit?.();
     const rect = probe.getBoundingClientRect();
     const style = view.getComputedStyle(probe);
     const scaleX = Math.round(rect.width / Number.parseFloat(style.width) * 1000) / 1000;
@@ -84,6 +96,7 @@ export function createPopupPortalProjection(
     probe.style.top = 'auto';
     probe.style.right = '0px';
     probe.style.bottom = '0px';
+    fit?.();
     const mirror = probe.getBoundingClientRect();
 
     return {
@@ -125,7 +138,11 @@ export function createPopupPortalProjection(
   }
 
   /** Composes built-in zoom and slide motion around the source origin in the sampled plane. */
-  function renderProjection(zoom: number, fixed: boolean): InlineStyleLayer {
+  function renderProjection(
+    zoom: number,
+    fixed: boolean,
+    size?: PopupLayoutSize
+  ): InlineStyleLayer {
     const css = view.getComputedStyle(probe);
     const [sourceX, sourceY] = css.transformOrigin.split(' ');
     const originX = `var(--ant-overlay-motion-origin-x, ${sourceX})`;
@@ -147,6 +164,7 @@ export function createPopupPortalProjection(
 
     const transform = `matrix3d(${matrix.join(',')}) translate(${originX}, ${originY})`
       + ' scale(var(--ant-overlay-motion-scale, 1))'
+      + ' scaleX(var(--ant-overlay-motion-scale-x, 1))'
       + ' scaleY(var(--ant-overlay-motion-scale-y, 1))'
       + ` translate(calc(-1 * ${originX}), calc(-1 * ${originY}))`;
     return [
@@ -161,7 +179,25 @@ export function createPopupPortalProjection(
       ['scale', 'none', 'important'],
       ['offset-path', 'none', 'important'],
       ['transform-origin', '0px 0px', 'important'],
-      ['transform', transform, 'important']
+      ['transform', transform, 'important'],
+      ...readProjectedSize(css, size)
+    ];
+  }
+
+  /** Locks in the used box from the portal before rendering against the top-layer viewport. */
+  function readProjectedSize(
+    css: CSSStyleDeclaration,
+    size?: PopupLayoutSize
+  ): Exclude<InlineStyleLayer, string | undefined> {
+    if (!size) return [];
+
+    return [
+      ['width', size.width, 'important'],
+      ['height', size.height, 'important'],
+      ['min-width', css.minWidth.endsWith('px') ? css.minWidth : '0px', 'important'],
+      ['max-width', 'none', 'important'],
+      ['min-height', '0px', 'important'],
+      ['max-height', 'none', 'important']
     ];
   }
 
@@ -169,7 +205,8 @@ export function createPopupPortalProjection(
   function measure(
     style: CSSStyleDeclaration,
     zoom: number,
-    align: (geometry: PopupSurfaceGeometry) => Alignment
+    align: (geometry: PopupSurfaceGeometry) => Alignment,
+    untransformed = false
   ) {
     prepareProbe(style);
     popup.before(probe);
@@ -178,8 +215,9 @@ export function createPopupPortalProjection(
       if (referencePosition) {
         probe.style.setProperty('--ant-overlay-position', referencePosition);
       }
+      const fit = fitPopup?.(probe, readSize);
       const baseStyle = probe.style.cssText;
-      const geometry = readGeometry();
+      const geometry = readGeometry(fit);
       if (!(geometry.scaleX > 0 && geometry.scaleY > 0)
         || !Number.isFinite(geometry.scaleX) || !Number.isFinite(geometry.scaleY)) {
         return;
@@ -188,12 +226,31 @@ export function createPopupPortalProjection(
       const alignment = align(geometry);
       probe.style.cssText = baseStyle;
       applyAlignment(alignment);
+      fit?.();
       const bounds = probe.getBoundingClientRect();
-      const projection = renderProjection(zoom, fixed);
+      const projection = renderProjection(zoom, fixed, fit ? readSize() : undefined);
       return projection ? { alignment, bounds, projection, scaleX: geometry.scaleX } : undefined;
     }
     finally {
       probe.remove();
+    }
+
+    /** Preserves fractional layout units without a round trip through CSSOM's px strings. */
+    function readSize(): PopupLayoutSize {
+      const css = view.getComputedStyle(probe);
+      if (!untransformed || css.transform !== 'none'
+        || css.scale !== 'none' || css.rotate !== 'none') {
+        return { width: css.width, height: css.height };
+      }
+
+      const box = probe.getBoundingClientRect();
+      if (css.boxSizing === 'border-box') {
+        return { width: `${box.width}px`, height: `${box.height}px` };
+      }
+
+      const width = Math.max(0, box.width - getPopupBoxEdges(css, 'width'));
+      const height = Math.max(0, box.height - getPopupBoxEdges(css, 'height'));
+      return { width: `${width}px`, height: `${height}px` };
     }
   }
 }

@@ -38,12 +38,17 @@ export function isDropdownMenuKey(event: KeyboardEvent) {
     && !event.ctrlKey && !event.altKey && !event.metaKey;
 }
 
-/** The phase name follows the requested party; CSS takes into account the actual flip. */
+/** Names the phase before CSS accounts for the actual placement. */
 export function getDropdownMotionName(prefix: string, placement: DropdownPlacement) {
-  if (placement.startsWith('top')) return `${prefix}-slide-down`;
-  if (placement.startsWith('left')) return `${prefix}-slide-right`;
-  if (placement.startsWith('right')) return `${prefix}-slide-left`;
-  return `${prefix}-slide-up`;
+  return `${prefix}-slide-${getDropdownSlideDirection(placement)}`;
+}
+
+/** Chooses the slide direction that starts at the edge next to the trigger. */
+export function getDropdownSlideDirection(placement: string) {
+  if (placement.startsWith('top')) return 'down';
+  if (placement.startsWith('left')) return 'right';
+  if (placement.startsWith('right')) return 'left';
+  return 'up';
 }
 
 /** Prepares Menu parameters, saving the keys and the initial data of the items. */

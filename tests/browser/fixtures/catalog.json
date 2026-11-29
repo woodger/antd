@@ -560,6 +560,11 @@
     "root": "dropdown-placement-fixture"
   },
   {
+    "id": "dropdown-portal-geometry",
+    "module": "./DropdownPortalGeometryFixtures.svelte",
+    "root": "dropdown-portal-geometry-fixture"
+  },
+  {
     "id": "dropdown-lifecycle",
     "module": "./DropdownLifecycleFixtures.svelte",
     "root": "dropdown-lifecycle-fixture"

@@ -1,4 +1,4 @@
-/* ZoomBig and SlideUp from Ant Design 6.6.8, under MIT. See vendor/LICENSE.ant-design.
+/* ZoomBig and slides from Ant Design 6.6.8, under MIT. See vendor/LICENSE.ant-design.
  * Built-in phases are scoped to the native popup. A custom motionName uses its own CSS.
  */
 /* Projected popups animate inside their measured CSS plane. */
@@ -9,6 +9,12 @@
 }
 
 @property --ant-overlay-motion-scale-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --ant-overlay-motion-scale-x {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
@@ -77,32 +83,46 @@
   }
 }
 
-@keyframes ant-overlay-slide-up-in {
+@keyframes ant-overlay-slide-y-in {
   from {
-    --ant-overlay-motion-origin-x: 0px;
-    --ant-overlay-motion-origin-y: 0px;
     --ant-overlay-motion-scale-y: 0.8;
     opacity: 0;
   }
   to {
-    --ant-overlay-motion-origin-x: 0px;
-    --ant-overlay-motion-origin-y: 0px;
     --ant-overlay-motion-scale-y: 1;
     opacity: 1;
   }
 }
 
-@keyframes ant-overlay-slide-up-out {
+@keyframes ant-overlay-slide-y-out {
   from {
-    --ant-overlay-motion-origin-x: 0px;
-    --ant-overlay-motion-origin-y: 0px;
     --ant-overlay-motion-scale-y: 1;
     opacity: 1;
   }
   to {
-    --ant-overlay-motion-origin-x: 0px;
-    --ant-overlay-motion-origin-y: 0px;
     --ant-overlay-motion-scale-y: 0.8;
+    opacity: 0;
+  }
+}
+
+@keyframes ant-overlay-slide-x-in {
+  from {
+    --ant-overlay-motion-scale-x: 0.8;
+    opacity: 0;
+  }
+  to {
+    --ant-overlay-motion-scale-x: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes ant-overlay-slide-x-out {
+  from {
+    --ant-overlay-motion-scale-x: 1;
+    opacity: 1;
+  }
+  to {
+    --ant-overlay-motion-scale-x: 0.8;
     opacity: 0;
   }
 }

@@ -9,6 +9,17 @@ export interface PopupPoint {
   readonly y: number;
 }
 
+/** Totals the padding and border included in a measured border-box dimension. */
+export function getPopupBoxEdges(css: CSSStyleDeclaration, axis: 'width' | 'height') {
+  const edges = axis === 'width' ? ['Left', 'Right'] as const : ['Top', 'Bottom'] as const;
+  let size = 0;
+  for (const edge of edges) {
+    size += Number.parseFloat(css[`padding${edge}`]);
+    size += Number.parseFloat(css[`border${edge}Width`]);
+  }
+  return size;
+}
+
 /** Captures viewport coordinates. Clicks without pointer coordinates use the trigger element. */
 export function getPopupEventPoint(event: MouseEvent): PopupPoint | undefined {
   if (event.type === 'click' && event.detail === 0 && event.clientX === 0 && event.clientY === 0) {

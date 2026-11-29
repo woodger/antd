@@ -1,6 +1,5 @@
-// Saves the absolute panel sizes React inside the native top layer. The calculation receives the
-// dimensions at the beginning of the container, and the browser selects the final width in free
-// space.
+// Fits unprojected Dropdown panels in the top layer with dynamic left and right insets.
+// Projected panels resolve sizing in the containing block of their portal.
 import type { TooltipPosition } from '../tooltip/tooltip.engine';
 
 const rightInset = '--ant-dropdown-fit-right';
@@ -9,7 +8,7 @@ const inlineAlignment = '--ant-dropdown-fit-justify';
 
 export const dropdownFitVariables = [rightInset, bottomInset, inlineAlignment];
 
-/** Finds an area from which the absolute-surface would get an accessible width. */
+/** Finds the horizontal space available to the unprojected surface. */
 function getInlineRegion(surface: HTMLElement, customContainer: boolean) {
   const document = surface.ownerDocument;
   const viewport = document.documentElement;
@@ -31,7 +30,7 @@ function getInlineRegion(surface: HTMLElement, customContainer: boolean) {
   return { left, right: left + viewport.clientWidth };
 }
 
-/** Takes into account positioning and CSS-properties, creating concluded block. */
+/** Detects CSS positioning and containment that create an absolute containing block. */
 function establishesContainingBlock(view: Window, node: HTMLElement) {
   const style = view.getComputedStyle(node);
   const effects = [style.transform, style.translate, style.rotate, style.scale,
@@ -69,8 +68,8 @@ export function createDropdownPosition(
   }
 
   // With a sufficient location in both positions, the re-measure does not change anything.
-  function measure() {
-    if (!useSourcePlacement()) {
+  function measure(sourcePlacement = useSourcePlacement()) {
+    if (!sourcePlacement) {
       reset();
       bounds = surface.getBoundingClientRect();
       return bounds;
@@ -85,6 +84,20 @@ export function createDropdownPosition(
     write(inlineAlignment, 'unsafe left');
     bounds = surface.getBoundingClientRect();
     return bounds;
+  }
+
+  /** Writes ordinary viewport coordinates after releasing the fit-content insets. */
+  function applyViewport(position: TooltipPosition) {
+    reset();
+    write('left', `${position.left}px`);
+    write('top', `${position.top}px`);
+    applyArrow(position);
+  }
+
+  /** Updates the CSS arrow offsets in viewport or projected placement. */
+  function applyArrow(position: TooltipPosition) {
+    write('--arrow-x', `${position.arrowX}px`);
+    write('--arrow-y', `${position.arrowY}px`);
   }
 
   // Dynamic inset holds the right or bottom edge when transferring text to the menu.
@@ -106,9 +119,8 @@ export function createDropdownPosition(
     write(inlineAlignment, fromRight ? 'unsafe right' : 'unsafe left');
     write(bottomInset, bottom);
     write('top', fromBottom ? 'auto' : `${position.top}px`);
-    write('--arrow-x', `${position.arrowX}px`);
-    write('--arrow-y', `${position.arrowY}px`);
+    applyArrow(position);
   }
 
-  return { apply, measure, reset };
+  return { apply, applyArrow, applyViewport, measure, reset };
 }

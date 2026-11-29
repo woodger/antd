@@ -3287,6 +3287,21 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-dropdown 1.0.3 и rc-trigger 3.10.1. 43 профиля и 225 состояний официального UMD повторены, включая шесть боковых placements, corner flip, проценты и точки align, arrow.pointAtCenter, коррекцию по осям, RTL/portal и controlled hold/accept. ContextMenu сохраняет координату, повторное открытие перемещает тот же popup, hover leave сохраняет pending show. Click, resize и scroll родительских контейнеров запрашивают закрытие; прокрутка menu сохраняет наблюдаемую видимость и scrollTop. Fit-content и динамические insets сохраняют ширину у правого края и узкого позиционированного контейнера. Native fixed top layer, принятый click bubble, keyboard focus recovery, SSR-оболочка и обычные шесть placements сохранены. Журналы включают оба источника onOpenChange. Изменение trigger при открытом popup сохраняет DOM и активный пункт. Поведение произвольных CSS-трансформаций portal и фазы popup motion в эту сверку не входят."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Dropdown portal placement, content fitting and built-in slides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown-portal-fit.dom.ts",
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "docs/reference/components/dropdown.md",
+            "tests/reference/ant-design-dropdown-portal-geometry-reference.json",
+            "tests/browser/dropdown/dropdown-portal-geometry.spec.ts"
+          ],
+          "note": "Eight profiles from two matching Ant Design React 6.6.8 captures cover context and click triggers, clipping and scrolling, inherited containers, RTL rotation, scale and zoom, fixed panels in perspective, and widths and heights from styles.root. The menu wraps at the width computed in the ordinary portal layout. The same native popover keeps its content, focus and Escape behavior. Browser probes cover the native gap, inherited CSS variables, all four slide directions, and a placement flip. An enabled custom transitionName retains the native viewport transform path."
+        },
+        {
           "id": "source-theme-tokens",
           "title": "Source Dropdown defaults/aliases и отдельный Menu scope",
           "state": "supported",

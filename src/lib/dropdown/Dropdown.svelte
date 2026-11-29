@@ -12,17 +12,19 @@
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
+  import { createDropdownPortalFit } from './dropdown-portal-fit.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { connectPopoverTrigger, focusPopover } from '../popover/popover.dom';
   import { connectTooltipOpenClass } from '../tooltip/tooltip.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { connectInlineStyle } from '../style/inline-style.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
   import { getInlineZIndex, provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTooltipDelay, type TooltipPosition } from '../tooltip/tooltip.engine';
   import {
-    dropdownSemantics, getDropdownMatch, getDropdownMotionName, isDropdownMenuKey
+    dropdownSemantics, getDropdownMatch, getDropdownMotionName, getDropdownSlideDirection,
+    isDropdownMenuKey
   } from './dropdown.engine';
   import type { DropdownMenuContext, DropdownMenuView } from './dropdown-menu-context';
   import { useMenuMotion } from '../menu/menu-motion.svelte';
@@ -182,6 +184,17 @@
       ? 'left' as const
       : requestedPlacement.endsWith('Right') ? 'right' as const : undefined
   );
+  const sourcePlacements = $derived.by(() => {
+    const token = designTokens.state.token;
+    const pointAtCenter = typeof arrow === 'object' && arrow.pointAtCenter === true;
+    return getPopupPlacements(
+      pointAtCenter,
+      arrow ? token.sizePopupArrow : 0,
+      token.marginXXS,
+      token.borderRadius,
+      autoAdjustOverflow
+    );
+  });
   const builtinPlacements = $derived.by(() => {
     const lateral = requestedPlacement.startsWith('left') || requestedPlacement.startsWith('right');
     if (!alignPoint && !lateral && !align && typeof arrow !== 'object'
@@ -189,18 +202,38 @@
       return undefined;
     }
 
-    const token = designTokens.state.token;
-    const pointAtCenter = typeof arrow === 'object' && arrow.pointAtCenter === true;
-    return getPopupPlacements(pointAtCenter, arrow ? token.sizePopupArrow : 0, token.marginXXS,
-      token.borderRadius, autoAdjustOverflow);
+    return sourcePlacements;
   });
+  let portalAligned = $state(false);
+  const sourceAligned = $derived(Boolean(builtinPlacements) || portalAligned);
   const legacySuffix = $derived(legacyAlignment === 'left' ? 'Left'
     : legacyAlignment === 'right' ? 'Right' : '');
   const actualPlacement = $derived.by(() => {
     if (!shown) return requestedPlacement;
 
-    return builtinPlacements ? alignedPlacement : `${actualSide}${legacySuffix}`;
+    return sourceAligned ? alignedPlacement : `${actualSide}${legacySuffix}`;
   });
+  const portalMotion = $derived.by((): InlineStyleLayer => {
+    const { phase, step } = popupMotion.state;
+    if (!phase || step !== 'active' || transitionName !== undefined) return;
+
+    const requested = getDropdownSlideDirection(requestedPlacement);
+    const actual = actualPlacement ? getDropdownSlideDirection(actualPlacement) : requested;
+    const horizontal = isHorizontalSlide(requested);
+    // Source reverses the slide when a placement flips along its selected axis.
+    const motion = horizontal === isHorizontalSlide(actual) ? actual : requested;
+    const direction = phase === 'leave' ? 'out' : 'in';
+    return [
+      ['animation-name', `ant-overlay-slide-${horizontal ? 'x' : 'y'}-${direction}`],
+      ['--ant-overlay-motion-origin-x', motion === 'right' || motion === 'down'
+        ? '100%' : '0px'],
+      ['--ant-overlay-motion-origin-y', motion === 'down' ? '100%' : '0px']
+    ];
+  });
+
+  function isHorizontalSlide(motion: ReturnType<typeof getDropdownSlideDirection>) {
+    return motion === 'left' || motion === 'right';
+  }
 
   onMount(() => { mounted = true; });
 
@@ -317,9 +350,18 @@
       return;
     }
 
+    return untrack(() => connectPosition(surface, source));
+  });
+
+  // Owns the ordinary fit-content insets and the portal projection for this surface.
+  function connectPosition(surface: HTMLDivElement, source: Element) {
+    const view = surface.ownerDocument.defaultView;
+    if (!view) return;
+
+    let projection: InlineStyleLayer;
     const position = createDropdownPosition(surface, () => Boolean(builtinPlacements),
       () => Boolean(getPopupContainer || config.getPopupContainer));
-    const disconnect = untrack(() => connectPopup(surface, source, {
+    const disconnect = connectPopup(surface, source, {
       trigger: host,
       get placement() { return builtinPlacements ? requestedPlacement : legacySide; },
       get align() { return builtinPlacements ? undefined : legacyAlignment; },
@@ -340,8 +382,17 @@
       getAnchorRect(rect) {
         return alignPoint && pointer ? new DOMRect(pointer.x, pointer.y) : rect;
       },
-      measurePopup: position.measure,
-      get applyPosition() { return builtinPlacements ? position.apply : undefined; },
+      measurePopup: () => projection ? surface.getBoundingClientRect() : position.measure(),
+      applyPosition,
+      portalAlignment: {
+        getTarget: portal.getTarget,
+        getAuthoredStyle: () => popupStyle,
+        getAlignment: () => designTokens.enabled || builtinPlacements
+          ? { placement: requestedPlacement, placements: sourcePlacements, align: align ?? {} }
+          : undefined,
+        fitPopup: createDropdownPortalFit(surface, view),
+        canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
+      },
       preserveFocus: false,
       isRelatedTarget: ownsNestedTarget,
       onPlacement: (_, current) => updatePlacement(current),
@@ -355,18 +406,39 @@
           hoveredSurfaces.clear();
         }
       }
-    }));
+    });
     popupConnection = disconnect;
 
-    return () => {
+    return disconnectPosition;
+
+    function applyPosition(current: TooltipPosition, next?: InlineStyleLayer) {
+      const wasProjected = Boolean(projection);
+      projection = next;
+      if (next) position.reset();
+      if (popupPaint?.node === surface) popupPaint.project(next);
+      if (next) {
+        position.applyArrow(current);
+        return;
+      }
+
+      if (builtinPlacements || current.sourceAlign) {
+        if (wasProjected || !builtinPlacements) position.measure(true);
+        position.apply(current);
+      }
+      else {
+        position.applyViewport(current);
+      }
+    }
+
+    function disconnectPosition() {
       resumeFocus = visible && Boolean(focusedInPopup());
       closing = true;
       disconnect();
       position.reset();
       if (popupConnection === disconnect) popupConnection = undefined;
       closing = false;
-    };
-  });
+    }
+  }
 
   $effect(() => {
     const source = anchor;
@@ -397,7 +469,8 @@
   }
 
   function updatePlacement(position: TooltipPosition) {
-    if (builtinPlacements) {
+    portalAligned = Boolean(position.sourceAlign);
+    if (builtinPlacements || portalAligned) {
       alignedPlacement = position.alignedPlacement;
       arrowStyle = getPopupArrowStyle({
         align: position.sourceAlign, arrowX: position.arrowX, arrowY: position.arrowY
@@ -817,9 +890,33 @@
     };
   }
 
+  let popupPaint: {
+    node: HTMLDivElement;
+    project: (styles: InlineStyleLayer) => void;
+  } | undefined;
+
   function connectPopupStyle(surface: HTMLDivElement) {
-    const update = connectInlineStyle(surface);
-    $effect(() => update(popupStyleLayers));
+    const update = connectInlineStyle(surface, true);
+    let projection: InlineStyleLayer;
+    const connection = { node: surface, project };
+
+    function project(styles: InlineStyleLayer) {
+      if (projection || styles) {
+        projection = styles;
+        paint();
+      }
+    }
+
+    function paint() {
+      const motion = portalMotion;
+      update([...popupStyleLayers, projection, projection ? motion : undefined]);
+    }
+
+    popupPaint = connection;
+    $effect(paint);
+    return () => {
+      if (popupPaint === connection) popupPaint = undefined;
+    };
   }
 
   // The external portal extends focus and hover across the whole panel. Events from nested DOM bubble normally.
@@ -877,18 +974,18 @@
     vertical-align: middle;
   }
   [data-ant-dropdown-popup] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
-    width: max-content;
+    width: var(--ant-dropdown-layout-width, max-content);
     min-width: var(--ant-dropdown-anchor-width, 0px);
     overflow: visible;
   }
   [data-ant-dropdown-popup][data-ant-dropdown-source-align] {
-    width: fit-content;
+    width: var(--ant-dropdown-layout-width, fit-content);
     right: var(--ant-dropdown-fit-right, auto);
     bottom: var(--ant-dropdown-fit-bottom, auto);
     justify-self: var(--ant-dropdown-fit-justify, unsafe left);
@@ -924,7 +1021,7 @@
   scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} bind:this={host} id={triggerId} role="presentation" class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu} onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
-  data-ant-dropdown-source-align={builtinPlacements ? true : undefined}
+  data-ant-dropdown-source-align={sourceAligned || undefined}
   data-ant-dropdown-motion data-ant-dropdown-static-motion={!runtimeStyles || undefined}
   data-ant-dropdown-placement={actualPlacement}
   bind:this={popup} id={popupId} popover="manual" role={customContent ? 'dialog' : 'presentation'}

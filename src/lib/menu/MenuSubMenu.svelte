@@ -193,8 +193,14 @@
       return;
     }
 
-    const name = horizontalPopup ? 'slide-up' : 'zoom';
-    return [['animation-name', `ant-overlay-${name}-${phase === 'leave' ? 'out' : 'in'}`]];
+    const direction = phase === 'leave' ? 'out' : 'in';
+    if (!horizontalPopup) return [['animation-name', `ant-overlay-zoom-${direction}`]];
+
+    return [
+      ['animation-name', `ant-overlay-slide-y-${direction}`],
+      ['--ant-overlay-motion-origin-x', '0px'],
+      ['--ant-overlay-motion-origin-y', '0px']
+    ];
   });
 
   $effect.pre(() => {

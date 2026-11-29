@@ -180,6 +180,17 @@ fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
 `forceRender`.
 
+Placement uses clipping boundaries along the portal's DOM ancestry.
+The portal's CSS containing block determines the space available
+to the menu, including wrapped items, trigger-width stretching, and
+relative sizes supplied through `styles.root`. Scale, zoom, rotation,
+and perspective carry through to the open panel and its built-in
+slides. On scroll, an element-anchored panel follows its trigger
+with its content and focus intact. A context menu closes as its
+container scrolls. An enabled custom `transitionName` controls
+the live transform through native viewport positioning.
+[Portal geometry measurements](../../../tests/reference/ant-design-dropdown-portal-geometry-reference.json)
+
 ### Panel content and lifecycle
 
 `popupRender` takes a Snippet with an optional `origin` argument.
