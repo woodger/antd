@@ -38,10 +38,10 @@
   }
 </script>
 
+<!-- Adjacent blocks keep Svelte from emitting a text node before the table. -->
 {#if columns == null && children}
   <TableColumnDeclarations {children} add={declarations.add} observe={declarations.observe} />
-{/if}
-<TableCore
+{/if}<TableCore
   {...props}
   columns={columnInputs}
   {providedValues}
