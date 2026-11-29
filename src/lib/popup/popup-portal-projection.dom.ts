@@ -1,24 +1,22 @@
 // Measures the ordinary portal plane used by rc-trigger 3.10.1 (MIT, vendor/LICENSE.rc-trigger).
-// The probe has no content or interaction. The live palette stays in the native top layer.
-import { getPopupPlaneProjection } from '../popup/popup-plane.engine';
-import type { getPopupAlignment } from '../popup/popup-position.engine';
+// The probe has no content or interaction. The live surface stays in the native top layer.
+import { getPopupPlaneProjection } from './popup-plane.engine';
+import type { getPopupPosition, PopupSurfaceGeometry } from './popup-position.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 
-export type ColorPickerSurfaceGeometry = Pick<
-  Parameters<typeof getPopupAlignment>[0], 'popup' | 'mirror' | 'scaleX' | 'scaleY'
->;
-type Alignment = ReturnType<typeof getPopupAlignment>;
+type Alignment = ReturnType<typeof getPopupPosition>;
 const sampleUnit = 100;
 
-/** Samples two axes of the border-box plane without copying the palette contents. */
-export function createColorPickerPortalProjection(
+/** Samples the portal's border-box plane without copying the popup contents. */
+export function createPopupPortalProjection(
   popup: HTMLElement,
-  getAuthoredStyle: () => string | undefined
+  getAuthoredStyle: () => string | undefined,
+  referencePosition?: 'absolute'
 ) {
   const document = popup.ownerDocument;
   // The probe is connected and measured only from the native popup's browser controller.
   const view = document.defaultView!;
-  const probe = document.createElement('div');
+  const probe = document.createElement(popup.localName);
   probe.inert = true;
   probe.setAttribute('aria-hidden', 'true');
 
@@ -33,8 +31,12 @@ export function createColorPickerPortalProjection(
   /** Creates a zero-size marker in the popup's own CSS coordinate space. */
   function createMarker() {
     const node = document.createElement('i');
-    node.style.cssText = 'all:initial!important;position:absolute!important;width:0!important;'
-      + 'height:0!important;visibility:hidden!important;pointer-events:none!important;';
+    node.style.cssText = 'all:initial!important;'
+      + 'position:absolute!important;'
+      + 'width:0!important;'
+      + 'height:0!important;'
+      + 'visibility:hidden!important;'
+      + 'pointer-events:none!important;';
     return node;
   }
 
@@ -67,7 +69,7 @@ export function createColorPickerPortalProjection(
   }
 
   /** Measures the two inset origins that rc-trigger uses to resolve dynamic placement. */
-  function readGeometry(): ColorPickerSurfaceGeometry {
+  function readGeometry(): PopupSurfaceGeometry {
     probe.style.left = '0px';
     probe.style.top = '0px';
     probe.style.right = 'auto';
@@ -95,14 +97,19 @@ export function createColorPickerPortalProjection(
   /** Applies source insets beneath any explicit semantic root style. */
   function applyAlignment(result: Alignment) {
     const point = result.align.points?.[0];
-    const right = result.align.dynamicInset && point?.[1] === 'r';
-    const bottom = result.align.dynamicInset && point?.[0] === 'b';
+    const dynamicInset = result.align.dynamicInset || result.align._experimental?.dynamicInset;
+    const right = dynamicInset && point?.[1] === 'r';
+    const bottom = dynamicInset && point?.[0] === 'b';
     probe.style.left ||= right ? 'auto' : `${result.x}px`;
     probe.style.right ||= right ? `${result.right}px` : 'auto';
     probe.style.top ||= bottom ? 'auto' : `${result.y}px`;
     probe.style.bottom ||= bottom ? `${result.bottom}px` : 'auto';
-    probe.style.setProperty('--arrow-x', `${result.arrowX}px`);
-    probe.style.setProperty('--arrow-y', `${result.arrowY}px`);
+    if (!probe.style.getPropertyValue('--arrow-x')) {
+      probe.style.setProperty('--arrow-x', `${result.arrowX}px`);
+    }
+    if (!probe.style.getPropertyValue('--arrow-y')) {
+      probe.style.setProperty('--arrow-y', `${result.arrowY}px`);
+    }
   }
 
   /** Converts a physical marker to the native popover's unzoomed coordinate system. */
@@ -118,9 +125,8 @@ export function createColorPickerPortalProjection(
   }
 
   /** Renders the sampled plane and applies ZoomBig around the source origin in that plane. */
-  function renderProjection(zoom: number): InlineStyleLayer {
+  function renderProjection(zoom: number, fixed: boolean): InlineStyleLayer {
     const css = view.getComputedStyle(probe);
-    const fixed = css.position === 'fixed';
     const [originX, originY] = css.transformOrigin.split(' ');
     const unit = Math.min(sampleUnit, probe.offsetWidth, probe.offsetHeight);
     if (!unit) {
@@ -160,12 +166,16 @@ export function createColorPickerPortalProjection(
   function measure(
     style: CSSStyleDeclaration,
     zoom: number,
-    align: (geometry: ColorPickerSurfaceGeometry) => Alignment
+    align: (geometry: PopupSurfaceGeometry) => Alignment
   ) {
     prepareProbe(style);
-    const baseStyle = probe.style.cssText;
     popup.before(probe);
     try {
+      const fixed = view.getComputedStyle(probe).position === 'fixed';
+      if (referencePosition) {
+        probe.style.setProperty('--ant-overlay-position', referencePosition);
+      }
+      const baseStyle = probe.style.cssText;
       const geometry = readGeometry();
       if (!(geometry.scaleX > 0 && geometry.scaleY > 0)
         || !Number.isFinite(geometry.scaleX) || !Number.isFinite(geometry.scaleY)) {
@@ -176,7 +186,7 @@ export function createColorPickerPortalProjection(
       probe.style.cssText = baseStyle;
       applyAlignment(alignment);
       const bounds = probe.getBoundingClientRect();
-      const projection = renderProjection(zoom);
+      const projection = renderProjection(zoom, fixed);
       return projection ? { alignment, bounds, projection } : undefined;
     }
     finally {

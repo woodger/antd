@@ -2,6 +2,8 @@
 // vendor/LICENSE.rc-trigger.
 import type { PopupArea } from './popup-position.engine';
 
+type BrowserWindow = NonNullable<Document['defaultView']>;
+
 export interface PopupPoint {
   readonly x: number;
   readonly y: number;
@@ -36,6 +38,77 @@ export function getPopupScrollers(
   }
 
   return nodes;
+}
+
+/** Walks the painted ancestry through a ShadowRoot host. */
+function getPortalParent(element: Element, view: BrowserWindow) {
+  if (element.parentElement) {
+    return element.parentElement;
+  }
+
+  const root = element.getRootNode();
+  return root instanceof view.ShadowRoot ? root.host : null;
+}
+
+/** Reads a CSS scale factor, including percentages in individual scale and zoom properties. */
+function scaleFactor(value: string) {
+  const number = Number.parseFloat(value);
+  return value.endsWith('%') ? number / 100 : number;
+}
+
+/** Returns the positive planar scale, or undefined when a measured portal plane is needed. */
+export function readPopupPortalScale(
+  popup: HTMLElement,
+  view: BrowserWindow
+): [number, number] | undefined {
+  let x = 1;
+  let y = 1;
+  for (let node = getPortalParent(popup, view); node; node = getPortalParent(node, view)) {
+    const style = view.getComputedStyle(node);
+    if (style.display === 'contents') continue;
+
+    if (style.rotate !== 'none' || style.perspective !== 'none') {
+      return;
+    }
+    if (style.transform !== 'none') {
+      const matrix = new view.DOMMatrixReadOnly(style.transform);
+      if (!matrix.is2D || matrix.b || matrix.c || matrix.a <= 0 || matrix.d <= 0) {
+        return;
+      }
+      x *= matrix.a;
+      y *= matrix.d;
+    }
+    if (style.scale !== 'none') {
+      const [scaleX, scaleY = scaleX] = style.scale.split(' ');
+      const factorX = scaleFactor(scaleX);
+      const factorY = scaleFactor(scaleY);
+      if (!(factorX > 0 && factorY > 0)) {
+        return;
+      }
+      x *= factorX;
+      y *= factorY;
+    }
+  }
+
+  return [x, y];
+}
+
+/** Reads the conversion of CSS insets to physical pixels, including inherited CSS zoom. */
+export function readPopupCSSZoom(
+  popup: HTMLElement,
+  style: CSSStyleDeclaration,
+  view: BrowserWindow
+) {
+  if (popup.currentCSSZoom > 0) {
+    return popup.currentCSSZoom;
+  }
+
+  let zoom = scaleFactor(style.zoom) || 1;
+  for (let node = getPortalParent(popup, view); node; node = getPortalParent(node, view)) {
+    const ancestor = view.getComputedStyle(node);
+    if (ancestor.display !== 'contents') zoom *= scaleFactor(ancestor.zoom) || 1;
+  }
+  return zoom;
 }
 
 /** Watches the viewport and the scroll containers of both ends of an open popup. */

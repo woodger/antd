@@ -1,5 +1,10 @@
 import {
-  getPopupPlacements, getPopupPosition, type PopupFlipCache, type PopupSourceAlign
+  getPopupPlacements,
+  getPopupPosition,
+  type PopupArea,
+  type PopupFlipCache,
+  type PopupSourceAlign,
+  type PopupSurfaceGeometry
 } from '../popup/popup-position.engine';
 import type {
   AdjustOverflow,
@@ -57,13 +62,20 @@ export interface TooltipPosition {
   alignedPlacement?: string;
 }
 
-interface TooltipPositionContext {
+export interface TooltipPositionContext {
   flips?: Readonly<PopupFlipCache>;
   scrollRegion?: TooltipRect;
   source?: TooltipSourcePlacement;
   align?: PopupSourceAlign;
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
   alignPoint?: boolean;
+}
+
+export interface TooltipPositionOptions {
+  placement: TooltipPlacement;
+  autoAdjustOverflow: boolean | AdjustOverflow;
+  align?: 'left' | 'right' | 'top' | 'bottom';
+  gap?: number;
 }
 
 export interface TooltipSourcePlacement {
@@ -102,16 +114,23 @@ export function isTooltipCorner(placement: TooltipPlacement): placement is Toolt
   return placement.length > 6;
 }
 
-function getSourcePosition(
+/** These configuration entries select the Source placement engine for the four sides. */
+export function usesConfiguredTooltipGeometry(
+  autoAdjustOverflow: TooltipPositionOptions['autoAdjustOverflow'],
+  context?: TooltipPositionContext
+) {
+  return Boolean(context?.source || context?.align || context?.builtinPlacements)
+    || typeof autoAdjustOverflow === 'object';
+}
+
+/** Resolves the Source alignment using boxes and clipping areas supplied by the caller. */
+export function getTooltipSourceAlignment(
   anchor: TooltipRect,
-  popup: { width: number; height: number },
-  viewport: TooltipRect,
-  placement: TooltipPlacement,
-  autoAdjustOverflow: boolean | AdjustOverflow,
-  gap: number,
-  context: TooltipPositionContext = {}
-): TooltipPosition {
-  // Without the new object props corners use the same amount of half-arrow + offset.
+  geometry: PopupSurfaceGeometry & { visible: PopupArea; scroll: PopupArea; },
+  options: TooltipPositionOptions,
+  context: TooltipPositionContext
+) {
+  const { placement, autoAdjustOverflow, gap = 8 } = options;
   const source = context.source;
   const placements = context.builtinPlacements || getPopupPlacements(
     source?.pointAtCenter ?? false,
@@ -123,38 +142,43 @@ function getSourcePosition(
   if (!context.builtinPlacements) {
     for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
   }
-  const right = viewport.x + viewport.width;
-  const bottom = viewport.y + viewport.height;
-  // The dimension of useAlign in (0, 0) extends the scroll region to popup sizes.
-  const region = context.scrollRegion ?? {
-    ...viewport,
-    width: Math.max(viewport.width, popup.width),
-    height: Math.max(viewport.height, popup.height)
-  };
-  const result = getPopupPosition({
+
+  return getPopupPosition({
+    ...geometry,
     target: { left: anchor.x, top: anchor.y, width: anchor.width, height: anchor.height },
-    popup: { left: 0, top: 0, width: popup.width, height: popup.height },
-    mirror: { right, bottom },
-    visible: { left: viewport.x, top: viewport.y, right, bottom },
-    scroll: {
-      left: region.x,
-      top: region.y,
-      right: region.x + region.width,
-      bottom: region.y + region.height
-    },
     placements,
     align: { ...placements[placement], ...context.align },
     alignPoint: context.alignPoint,
-    scaleX: 1,
-    scaleY: 1,
     flips: context.flips
   });
+}
+
+/** Converts the chosen edge insets back to painted viewport coordinates. */
+export function getTooltipViewportInsets(
+  result: ReturnType<typeof getPopupPosition>,
+  geometry: PopupSurfaceGeometry
+) {
+  const { popup, mirror, scaleX, scaleY } = geometry;
   const point = result.align.points[0];
   const dynamicInset = result.align.dynamicInset || result.align._experimental?.dynamicInset;
 
   return {
-    left: dynamicInset && point[1] === 'r' ? right - result.right - popup.width : result.x,
-    top: dynamicInset && point[0] === 'b' ? bottom - result.bottom - popup.height : result.y,
+    left: dynamicInset && point?.[1] === 'r'
+      ? mirror.right - result.right * scaleX - popup.width : popup.left + result.x * scaleX,
+    top: dynamicInset && point?.[0] === 'b'
+      ? mirror.bottom - result.bottom * scaleY - popup.height : popup.top + result.y * scaleY
+  };
+}
+
+/** Publishes placement and arrow offsets with the existing public callback metadata. */
+export function getTooltipAlignedPosition(
+  result: ReturnType<typeof getPopupPosition>,
+  insets: Pick<TooltipPosition, 'left' | 'top'>,
+  placement: TooltipPlacement,
+  context: TooltipPositionContext
+): TooltipPosition {
+  return {
+    ...insets,
     placement: (context.align || context.builtinPlacements
       ? result.placement || placement : result.placement) as TooltipPlacement,
     arrowX: result.arrowX,
@@ -165,6 +189,40 @@ function getSourcePosition(
       alignedPlacement: result.placement
     } : {})
   };
+}
+
+/** Prepares viewport-space geometry for the standard, unprojected solver. */
+function getSourcePosition(
+  anchor: TooltipRect,
+  popup: { width: number; height: number; },
+  viewport: TooltipRect,
+  options: TooltipPositionOptions,
+  context: TooltipPositionContext = {}
+) {
+  const right = viewport.x + viewport.width;
+  const bottom = viewport.y + viewport.height;
+  // The dimension of useAlign in (0, 0) extends the scroll region to popup sizes.
+  const region = context.scrollRegion ?? {
+    ...viewport,
+    width: Math.max(viewport.width, popup.width),
+    height: Math.max(viewport.height, popup.height)
+  };
+  const geometry = {
+    popup: { left: 0, top: 0, width: popup.width, height: popup.height },
+    mirror: { right, bottom },
+    visible: { left: viewport.x, top: viewport.y, right, bottom },
+    scroll: {
+      left: region.x,
+      top: region.y,
+      right: region.x + region.width,
+      bottom: region.y + region.height
+    },
+    scaleX: 1,
+    scaleY: 1
+  };
+  const result = getTooltipSourceAlignment(anchor, geometry, options, context);
+  const insets = getTooltipViewportInsets(result, geometry);
+  return getTooltipAlignedPosition(result, insets, options.placement, context);
 }
 
 export function getTooltipDelay(seconds: number | undefined, fallback = 0.1): number {
@@ -184,9 +242,9 @@ export function getTooltipPosition(
   gap = 8,
   context?: TooltipPositionContext
 ): TooltipPosition {
-  if (isTooltipCorner(placement) || context?.source || context?.align || context?.builtinPlacements
-    || typeof autoAdjustOverflow === 'object') {
-    return getSourcePosition(anchor, popup, viewport, placement, autoAdjustOverflow, gap, context);
+  if (isTooltipCorner(placement) || usesConfiguredTooltipGeometry(autoAdjustOverflow, context)) {
+    const options = { placement, autoAdjustOverflow, gap };
+    return getSourcePosition(anchor, popup, viewport, options, context);
   }
 
   const padding = 8;

@@ -505,6 +505,11 @@
     "root": "tooltip-align-fixture"
   },
   {
+    "id": "overlay-portal-geometry",
+    "module": "./OverlayPortalGeometryFixtures.svelte",
+    "root": "overlay-portal-geometry-fixture"
+  },
+  {
     "id": "overlay-point",
     "module": "./OverlayPointFixtures.svelte",
     "root": "overlay-point-fixture"

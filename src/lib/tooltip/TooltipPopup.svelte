@@ -385,6 +385,10 @@
           + designTokens.state.token.marginXXS : undefined),
       get outsideEvents() { return outsideEvents; },
       onDismiss: reason => onDismiss(reason),
+      portalAlignment: {
+        getTarget: () => configuredContainer ? portal.getTarget() : undefined,
+        getAuthoredStyle: () => rootStyle
+      },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
         actualPlacement = next;
@@ -401,7 +405,7 @@
 
 <style>
   [data-ant-tooltip] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     margin: 0;
     padding: 0;

@@ -307,9 +307,8 @@ native anchor tracking continues without callbacks on
 unchanged animation frames. SSR and closed popups skip the
 callback. Settings pass to Typography and single, active
 range, and pinned range Slider. Box dimensions are explicit
-in geometry comparisons. Native fixed top-layer and viewport
-limits apply. Full CSS-transform and scroll-container
-clipping are outside this comparison. The fixture uses
+in geometry comparisons. The numeric reference uses native fixed
+top-layer and viewport coordinates. The fixture uses
 `?fixture=tooltip-align`. [38 UMD scenarios](../../../tests/browser/fixtures/ant-design-tooltip-align-reference.json) ·
 [Numeric engine tests](../../../src/lib/tooltip/tooltip-align-reference.test.ts) · [SSR tests](../../../tests/package/tooltip/tooltip-align.ssr.test.ts) ·
 [Browser tests](../../../tests/browser/tooltip/tooltip-align.spec.ts)
@@ -373,6 +372,20 @@ placement changes are tested. Explicit sizes in some
 references isolate positioning from other components'
 layout. [99 UMD references](../../../tests/browser/fixtures/ant-design-overlay-corner-reference.json) · [Unit tests](../../../src/lib/tooltip/tooltip-corner-reference.test.ts) ·
 [SSR tests](../../../tests/package/popup/overlay-corner.ssr.test.ts) · [Browser tests](../../../tests/browser/popup/overlay-corner.spec.ts)
+
+### Clipped and transformed portals
+
+A local or inherited `getPopupContainer` makes placement account for the
+popup's own scroll and clip ancestors. Without a custom container, placement
+uses the viewport. Tooltip reads the painted plane of a scaled, rotated,
+skewed, or 3D portal, including CSS `zoom`, and projects the popup and arrow
+into the native top layer. The chosen alignment keeps its existing gap,
+flip rules, and `align` settings. Scrolling and changing a transform update
+position while retaining the open content, draft, and focus.
+
+The shared Tooltip.UniqueProvider surface continues to use the provider's
+portal. The comparisons use separate popups, including the pointer anchor
+and authored `position: fixed`. [React measurements](../../../tests/reference/ant-design-overlay-portal-geometry-reference.json) · [Browser comparison](../../../tests/browser/popup/overlay-portal-geometry.spec.ts)
 
 ### Position at the pointer
 
@@ -468,8 +481,8 @@ configuration, Typography retains the upstream hover
 trigger. It mounts its Tooltip lazily after DOM measurement
 and skips semantic callbacks during SSR.
 
-The limits of the `fresh` cache for Snippets and of CSS transforms
-and clipping are described above.
+The `fresh` cache for Snippets and [custom portal geometry](#clipped-and-transformed-portals)
+are described above.
 
 ## Tooltip, Popover, and Popconfirm colors
 

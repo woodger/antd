@@ -3,12 +3,19 @@
 import {
   getTooltipPosition,
   type TooltipPosition,
+  type TooltipPositionContext,
   type TooltipRect,
   type TooltipSourcePlacement
 } from '../tooltip/tooltip.engine';
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
 import type { PopupPoint } from './popup-geometry.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
+import type { InlineStyleLayer } from '../style/inline-style.engine';
+import {
+  createOverlayPortalAlignment,
+  type OverlayPortalOptions,
+  type PopupMeasuredPosition
+} from './overlay-portal-alignment.dom';
 
 const openPopups = new WeakMap<Document, HTMLElement[]>();
 const popupConnections = new WeakMap<HTMLElement, { anchor: Element; }>();
@@ -86,7 +93,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   measurePopup?: () => DOMRect;
   getPosition?: (anchor: DOMRect, popup: DOMRect, viewport: TooltipRect) => TooltipPosition | undefined;
   getAnchorRect?: (current: DOMRect, popup: DOMRect) => DOMRect;
-  applyPosition?: (position: TooltipPosition) => void;
+  portalAlignment?: OverlayPortalOptions;
+  applyPosition?: (position: TooltipPosition, projection?: InlineStyleLayer) => void;
   onVisibilityChange?: (visible: boolean) => void;
 }): PopupConnection {
   const document = anchor.ownerDocument;
@@ -94,6 +102,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   const view = document.defaultView!;
   const owner = { anchor };
   popupConnections.set(popup, owner);
+  const portal = options.portalAlignment && options.applyPosition
+    ? createOverlayPortalAlignment(popup, options.portalAlignment, options.applyPosition)
+    : undefined;
   let frame = 0;
   let shown = false;
   let disposed = false;
@@ -187,28 +198,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     const point = options.anchorPoint;
     const positionRect = point
       ? DOMRect.fromRect(point) : options.getAnchorRect?.(rect, bounds) ?? rect;
-    const position = options.getPosition?.(positionRect, bounds, viewport) ?? getTooltipPosition(
-      positionRect,
-      bounds,
-      viewport,
-      options.placement,
-      options.autoAdjustOverflow,
-      options.align,
-      typeof options.gap === 'function' ? options.gap() : options.gap,
-      {
-        flips,
-        source: options.sourcePlacement,
-        align: options.sourceAlign,
-        builtinPlacements: options.builtinPlacements,
-        alignPoint: options.alignPoint,
-        scrollRegion: {
-          x: -document.documentElement.scrollLeft,
-          y: -document.documentElement.scrollTop,
-          width: Math.max(document.documentElement.scrollWidth, bounds.width),
-          height: Math.max(document.documentElement.scrollHeight, bounds.height)
-        }
-      }
-    );
+    const layout = resolvePosition(positionRect, bounds, viewport);
+    const { position } = layout;
     flips = position.flips;
     if (disposed) {
       return;
@@ -222,13 +213,19 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
 
     const onAlign = options.onAlign;
     if (onAlign) {
-      const geometry = `${signature}:${rect.x}:${rect.y}:${rect.width}:${rect.height}:${bounds.width}:${bounds.height}`;
+      const geometry = `${signature}:${rect.x}:${rect.y}:${rect.width}:${rect.height}`
+        + `:${layout.bounds.width}:${layout.bounds.height}`;
       if (manual || geometry !== lastAlignment) {
         onAlign(position);
         lastAlignment = geometry;
       }
     }
-    options.applyPosition?.(position);
+    if (portal) {
+      portal.applyPosition(position, layout.projection);
+    }
+    else {
+      options.applyPosition?.(position);
+    }
     if (signature !== lastPosition) {
       if (!options.applyPosition) {
         popup.style.left = `${position.left}px`;
@@ -243,6 +240,48 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     shown = true;
     if (!wasShown)
       options.onVisibilityChange?.(true);
+  }
+
+  // Uses an owner-supplied solver first and otherwise resolves the ordinary overlay geometry.
+  function resolvePosition(
+    anchor: DOMRect,
+    bounds: DOMRect,
+    viewport: TooltipRect
+  ): PopupMeasuredPosition {
+    const custom = options.getPosition?.(anchor, bounds, viewport);
+    if (custom) {
+      return { position: custom, bounds };
+    }
+
+    const { placement, autoAdjustOverflow, align } = options;
+    const gap = typeof options.gap === 'function' ? options.gap() : options.gap;
+    const root = document.documentElement;
+    const context: TooltipPositionContext = {
+      flips,
+      source: options.sourcePlacement,
+      align: options.sourceAlign,
+      builtinPlacements: options.builtinPlacements,
+      alignPoint: options.alignPoint,
+      scrollRegion: {
+        x: -root.scrollLeft,
+        y: -root.scrollTop,
+        width: Math.max(root.scrollWidth, bounds.width),
+        height: Math.max(root.scrollHeight, bounds.height)
+      }
+    };
+    const measured = portal?.getPosition(
+      anchor,
+      bounds,
+      viewport,
+      { placement, autoAdjustOverflow, align, gap },
+      context
+    );
+    if (measured) return measured;
+
+    const position = getTooltipPosition(
+      anchor, bounds, viewport, placement, autoAdjustOverflow, align, gap, context
+    );
+    return { position, bounds };
   }
 
   // Measures each frame, including movements anchor without changing dimensions.
@@ -356,6 +395,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       }
       popupConnections.delete(popup);
       hide();
+      portal?.clearProjection();
     };
     // Retargeting within one flush can temporarily unregister the trigger.
     if (retainSurface) {

@@ -493,6 +493,7 @@
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
+      portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
         actualPlacement = next;
@@ -837,7 +838,7 @@
     vertical-align: middle;
   }
   [data-ant-popover] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     margin: 0;
     padding: 0;

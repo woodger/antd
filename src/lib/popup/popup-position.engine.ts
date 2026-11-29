@@ -135,13 +135,16 @@ function reverse(point: string, axis: 0 | 1) {
   return letters.join('');
 }
 
-interface PopupAlignmentGeometry {
-  target: PopupRect;
+export interface PopupSurfaceGeometry {
   popup: PopupRect;
   mirror: { right: number; bottom: number; };
-  visible: PopupArea;
   scaleX: number;
   scaleY: number;
+}
+
+interface PopupAlignmentGeometry extends PopupSurfaceGeometry {
+  target: PopupRect;
+  visible: PopupArea;
   flips?: PopupFlipCache;
 }
 

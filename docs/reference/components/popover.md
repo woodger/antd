@@ -133,11 +133,11 @@ existing placement entry leaves old geometry until
 `forceAlign` or another alignment event. The reference records
 states before and after `forceAlign` for separate analysis.
 Svelte continues to track new props automatically and preserves
-drafts, selection, and focus. Fixed and top-layer positioning,
-viewport, CSS transform, and scroll-container limits remain
-the same as for Tooltip. The fixture is `?fixture=popover-align`.
+drafts, selection, and focus. Custom portals use the same clipping
+and transform measurements as Tooltip. The fixture for numerical
+placement options is `?fixture=popover-align`.
 [84 UMD scenarios](../../../tests/browser/fixtures/ant-design-popover-align-reference.json) · [SSR tests](../../../tests/package/popover/popover-align.ssr.test.ts) ·
-[Browser tests](../../../tests/browser/popover/popover-align.spec.ts)
+[Browser tests](../../../tests/browser/popover/popover-align.spec.ts) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
 
 `bind:ref` returns the shared `PopoverRef` for Popover and
 Popconfirm after mount. It is `undefined` during SSR and after

@@ -6850,7 +6850,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/color-picker/color-picker-alignment.dom.ts",
-            "src/lib/color-picker/color-picker-portal-projection.dom.ts",
+            "src/lib/popup/popup-portal-projection.dom.ts",
             "src/lib/popup/popup-geometry.dom.ts",
             "src/lib/popup/popup-plane.engine.ts",
             "docs/reference/components/color-picker.md",
@@ -20321,6 +20321,20 @@
           "note": "Popover uses the initiating event position through its own surface and passes the setting through existing AvatarGroup configuration. With hideAction empty, another context-menu event moves the open popup with its content and editor intact. Scroll dismissal follows the current portal and stops observing the previous one after retargeting. Shared surfaces track their real trigger. The archived Ant Design 6.6.8 comparison records its earlier shared position on scroll."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Popover clipping and transformed portal geometry",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "docs/reference/components/popover.md",
+            "tests/reference/ant-design-overlay-portal-geometry-reference.json",
+            "tests/browser/popup/overlay-portal-geometry.spec.ts"
+          ],
+          "note": "The separate Popover surface uses Tooltip portal measurements with an explicit or inherited getPopupContainer. The published 6.6.8 bundle provides eight Popover profiles in two matching captures. Clipping, scrolling, scale and zoom, perspective, pointer offsets, and authored fixed positioning preserve the public alignment payload. Live transform removal retains the editor, selection, and node. Browser checks also cover the existing native gap and opening motion in a transformed portal."
+        },
+        {
           "id": "source-align-api",
           "title": "Align/builtinPlacements и onPopupAlign Popover",
           "state": "supported",
@@ -23238,6 +23252,21 @@
           "note": "The archived Ant Design 6.6.8 Trigger uses coordinates from click, context menu, and pointer entry. The standalone popup requests closure on scroll or resize for click or context-menu dismissal. Focus falls back to the element before a pointer event. The React keyboard click reports the viewport origin and puts the popup there. Svelte uses the trigger for coordinate-less clicks. UniqueProvider keeps element anchoring and tracks the current trigger after scrolling. Eighteen reference profiles cover 48 browser frames across Tooltip, Popover, Popconfirm and Typography ellipsis."
         },
         {
+          "id": "popup-portal-geometry",
+          "title": "Tooltip clipping and transformed portal geometry",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "src/lib/popup/popup-portal-projection.dom.ts",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "docs/reference/components/tooltip.md",
+            "tests/reference/ant-design-overlay-portal-geometry-reference.json",
+            "tests/browser/popup/overlay-portal-geometry.spec.ts"
+          ],
+          "note": "Two matching captures of the published Ant Design 6.6.8 bundle compare 24 separate popups across Tooltip, Popover, and Popconfirm. Portal overflow and clip margins constrain alignment. Measured scale, CSS zoom, rotation, skew, and perspective preserve panel and arrow geometry in the top layer under container and document scrolling. Cases also cover custom pointer alignment, authored fixed positioning, body portals, retained editor and focus, and idle alignment callbacks. The Svelte preset gap and viewport limits remain in use where applicable. UniqueProvider controls its portal separately."
+        },
+        {
           "id": "source-align-api",
           "title": "Align/builtinPlacements и onPopupAlign",
           "state": "supported",
@@ -23261,7 +23290,7 @@
             "tests/package/tooltip/tooltip-align.ssr.test.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "BuiltinPlacements заменяет всю карту, включая пустой объект; align накладывается поверх выбранной записи без deep merge overflow. Points, offset/targetOffset с процентами и parseFloat strings, htmlRegion, dynamicInset/_experimental и autoArrow используют useAlign 3.10.1. Class выбирается по первому совпадению points; custom key/no class допустимы. Legacy CSS flags сохраняются в metadata, но Source их не использует. 38 UMD-сценариев фиксируют bbox/arrow/final align и resize без изменения координат, class, styles priority, initial callbacks и coalesced manual forceAlign, RTL и prop updates. Native fixed/top-layer, viewport limits и автоматическое anchor tracking сохраняются; полный CSS-transform/scroll-container clipping не заявлен. OnPopupAlign получает native DOM и итоговый align до координат; новые параметры передаются Typography и single/active/pinned range Slider. ForceAlign объединяет синхронные запросы в одну microtask, как Source; idle frames/SSR/closed popup не вызывают callback. Ref geometry проверки продолжают работать без animation frames; DOM/draft/focus/selection сохраняются. Выравнивание общей панели описано в unique-provider."
+          "note": "BuiltinPlacements заменяет всю карту, включая пустой объект; align накладывается поверх выбранной записи без deep merge overflow. Points, offset/targetOffset с процентами и parseFloat strings, htmlRegion, dynamicInset/_experimental и autoArrow используют useAlign 3.10.1. Class выбирается по первому совпадению points; custom key/no class допустимы. Legacy CSS flags сохраняются в metadata, но Source их не использует. 38 UMD-сценариев фиксируют bbox/arrow/final align и resize без изменения координат, class, styles priority, initial callbacks и coalesced manual forceAlign, RTL и prop updates. Native fixed/top-layer, viewport limits и автоматическое anchor tracking сохраняются. Custom portal transforms и clipping описаны в popup-portal-geometry. OnPopupAlign получает native DOM и итоговый align до координат; новые параметры передаются Typography и single/active/pinned range Slider. ForceAlign объединяет синхронные запросы в одну microtask, как Source; idle frames/SSR/closed popup не вызывают callback. Ref geometry проверки продолжают работать без animation frames; DOM/draft/focus/selection сохраняются. Выравнивание общей панели описано в unique-provider."
         },
         {
           "id": "trigger-lifecycle-options",
@@ -26565,6 +26594,20 @@
             "tests/package/tooltip/overlay-point.ssr.test.ts"
           ],
           "note": "Popconfirm forwards alignPoint to its outer Popover. Reference profiles cover context menus, clicks, focus, window resize, and scroll. The outer popup stays connected to its original trigger and preserves the confirmation action lifecycle. Package SSR renders the hidden surface without installing viewport listeners."
+        },
+        {
+          "id": "popup-portal-geometry",
+          "title": "Popconfirm clipping and transformed portal geometry",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/overlay-portal-alignment.dom.ts",
+            "docs/reference/components/popconfirm.md",
+            "tests/reference/ant-design-overlay-portal-geometry-reference.json",
+            "tests/browser/popup/overlay-portal-geometry.spec.ts"
+          ],
+          "note": "Popconfirm forwards the configured portal and alignment props to the measured Popover surface. Eight pinned React 6.6.8 cases compare physical trigger, panel, and arrow bounds, and the callback's points, offset, and htmlRegion. Clipping, scrolling, transforms, pointer alignment, and authored fixed positioning retain the mounted confirmation content."
         },
         {
           "id": "source-align-api",

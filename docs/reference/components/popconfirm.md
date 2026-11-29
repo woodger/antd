@@ -2,7 +2,8 @@
 
 `getPopupContainer` passes to Popover with the same precedence.
 Theme context and the action Promise survive moving the popup into the
-container. Trigger and hover delays inherit from
+container. Placement accounts for that portal's clipping and transforms.
+Trigger and hover delays inherit from
 `ConfigProvider.popconfirm`. Local props take precedence. The default
 trigger remains `click`. `showAction`, `hideAction`, `focusDelay`, and
 `blurDelay` pass to Popover with the same precedence and native limits.
@@ -18,7 +19,7 @@ parked focus. `id`, `forceRender`, `fresh`, and `zIndex` also pass through.
 Changing the ID or layer preserves the pending Promise, current content,
 and parked focus. The result still follows controlled ownership and
 stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer) ·
-[Nested popup layers](../theme-context.md#layering-nested-panels)
+[Nested popup layers](../theme-context.md#layering-nested-panels) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
 
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.

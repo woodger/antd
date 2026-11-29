@@ -1,10 +1,16 @@
 // Aligns the native palette against the portal's scroll boundaries. The top layer keeps its
 // document scroll behavior. Non-axis-aligned portals need a measured CSS plane for alignment.
-import { clipPopupArea, getPopupScrollers } from '../popup/popup-geometry.dom';
+import {
+  clipPopupArea,
+  getPopupScrollers,
+  readPopupCSSZoom,
+  readPopupPortalScale
+} from '../popup/popup-geometry.dom';
 import {
   getPopupAlignment,
   getPopupArrowStyle,
-  type PopupFlipCache
+  type PopupFlipCache,
+  type PopupSurfaceGeometry
 } from '../popup/popup-position.engine';
 import type {
   TooltipPosition,
@@ -13,79 +19,11 @@ import type {
 } from '../tooltip/tooltip.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import type { ColorPickerProps } from './color-picker.types';
-import {
-  createColorPickerPortalProjection,
-  type ColorPickerSurfaceGeometry
-} from './color-picker-portal-projection.dom';
+import { createPopupPortalProjection } from '../popup/popup-portal-projection.dom';
 
 type AlignmentOptions = TooltipSourcePlacement
   & Pick<ColorPickerProps, 'placement' | 'autoAdjustOverflow'>;
-type BrowserWindow = NonNullable<Document['defaultView']>;
 const portalScaleProperty = '--ant-color-picker-portal-scale';
-
-/** Walks portal parents and continues through a ShadowRoot host. */
-function getPortalParent(element: Element, view: BrowserWindow) {
-  if (element.parentElement) {
-    return element.parentElement;
-  }
-
-  const root = element.getRootNode();
-  return root instanceof view.ShadowRoot ? root.host : null;
-}
-
-/** Reads a CSS scale factor, including percentages from the individual scale property. */
-function scaleFactor(value: string) {
-  const number = Number.parseFloat(value);
-  return value.endsWith('%') ? number / 100 : number;
-}
-
-/** The positive axis-aligned case can use scale in the existing native coordinate system. */
-function readPortalScale(popup: HTMLElement, view: BrowserWindow): [number, number] | undefined {
-  let x = 1;
-  let y = 1;
-  for (let node = getPortalParent(popup, view); node; node = getPortalParent(node, view)) {
-    const style = view.getComputedStyle(node);
-    if (style.display === 'contents') continue;
-
-    if (style.rotate !== 'none' || style.perspective !== 'none') {
-      return;
-    }
-    if (style.transform !== 'none') {
-      const matrix = new view.DOMMatrixReadOnly(style.transform);
-      if (!matrix.is2D || matrix.b || matrix.c || matrix.a <= 0 || matrix.d <= 0) {
-        return;
-      }
-      x *= matrix.a;
-      y *= matrix.d;
-    }
-    if (style.scale !== 'none') {
-      const [scaleX, scaleY = scaleX] = style.scale.split(' ');
-      const factorX = scaleFactor(scaleX);
-      const factorY = scaleFactor(scaleY);
-      if (!(factorX > 0 && factorY > 0)) {
-        return;
-      }
-      x *= factorX;
-      y *= factorY;
-    }
-  }
-
-  return [x, y];
-}
-
-/** Reads the conversion of CSS insets to physical pixels, including inherited CSS zoom. */
-function readZoom(popup: HTMLElement, style: CSSStyleDeclaration, view: BrowserWindow) {
-  if (popup.currentCSSZoom > 0) {
-    return popup.currentCSSZoom;
-  }
-
-  let zoom = scaleFactor(style.zoom) || 1;
-  for (let node = getPortalParent(popup, view); node; node = getPortalParent(node, view)) {
-    const ancestor = view.getComputedStyle(node);
-    if (ancestor.display !== 'contents') zoom *= scaleFactor(ancestor.zoom) || 1;
-  }
-  return zoom;
-}
 
 /** Uses rc-trigger precision for the scale used to convert the arrow and offsets. */
 function measuredScale(painted: number, css: string) {
@@ -114,7 +52,7 @@ export function createColorPickerAlignment(
   let flips: PopupFlipCache = {};
   let previousPlacement: ColorPickerProps['placement'];
   let portalScale: [number, number] | undefined;
-  let measurePlane: ReturnType<typeof createColorPickerPortalProjection> | undefined;
+  let measurePlane: ReturnType<typeof createPopupPortalProjection> | undefined;
   let projection: InlineStyleLayer;
   let lastPosition: TooltipPosition | undefined;
 
@@ -130,7 +68,7 @@ export function createColorPickerAlignment(
 
   // Apply inherited scale before measuring bounds, independently of the popup's motion transform.
   function measurePopup() {
-    portalScale = readPortalScale(popup, view);
+    portalScale = readPopupPortalScale(popup, view);
     if (portalScale) clearProjection();
     const [x, y] = portalScale ?? [1, 1];
     const scale = x !== 1 || y !== 1 ? `${x} ${y}` : '';
@@ -168,9 +106,9 @@ export function createColorPickerAlignment(
     }, scrollers);
 
     const style = view.getComputedStyle(popup);
-    const zoom = readZoom(popup, style, view);
+    const zoom = readPopupCSSZoom(popup, style, view);
     // Both native and measured portal geometry use the same placement and flip history.
-    const calculate = (surface: ColorPickerSurfaceGeometry) => getPopupAlignment({
+    const calculate = (surface: PopupSurfaceGeometry) => getPopupAlignment({
       target,
       visible,
       scroll,
@@ -207,7 +145,7 @@ export function createColorPickerAlignment(
 
     // Only a transformed axis or perspective needs the ordinary portal's layout and painted plane.
     function projectPortal() {
-      measurePlane ??= createColorPickerPortalProjection(popup, options.getAuthoredStyle);
+      measurePlane ??= createPopupPortalProjection(popup, options.getAuthoredStyle);
       return measurePlane(style, zoom, calculate);
     }
 
