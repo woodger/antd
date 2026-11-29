@@ -3,6 +3,8 @@
   // state.
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -37,7 +39,6 @@
   } from '../tooltip/tooltip.engine';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type {
-    PopoverContent,
     PopoverProps,
     PopoverRef,
     PopoverSemanticProps,
@@ -213,8 +214,8 @@
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let hasTitle = $derived(hasContent(title));
-  let hasBody = $derived(hasContent(content));
+  let hasTitle = $derived(hasRenderableSection(title));
+  let hasBody = $derived(hasRenderableSection(content));
   let available = $derived(hasTitle || hasBody);
   let visible = $derived(!props.disabled && available && rawOpen);
   const motion = useOverlayMotion(() => popup, () => ({
@@ -239,10 +240,10 @@
     contentStyle: semantics.styles.content,
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => payload));
+  let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderedTitle = $derived(hasContent(rendered.title));
+  let renderedTitle = $derived(hasRenderableSection(rendered.title));
   let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
   let rootClasses = $derived([
     prefix,
@@ -326,22 +327,23 @@
   }
 
   $effect.pre(() => {
-    // The first forced render receives current props. Svelte still owns the captures of the opaque Snippet.
-    if (visible || fresh || forceRender && !initialized) cached = payload;
+    // The first forced render receives current props. Later closed updates depend on fresh.
+    if (visible || fresh || forceRender && !initialized) {
+      cached = capturePayload();
+    }
     if (visible || forceRender) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
 
-  function hasContent(value: PopoverContent | null | undefined) {
-    return typeof value === 'function'
-      || value !== null
-      && value !== undefined
-      && value !== false
-      && Boolean(
-        String(value).trim()
-      );
+  function capturePayload() {
+    const current = payload;
+    return {
+      ...current,
+      title: captureRenderContent(current.title),
+      content: captureRenderContent(current.content)
+    };
   }
 
   function settleVisibility(next: boolean) {
@@ -866,10 +868,10 @@
 </style>
 
 {#snippet popupSections(sections: typeof payload)}
-  {#if hasContent(sections.title)}<div data-ant-popover-title="" id={titleId} class={sections.titleClasses}
-    style={sections.titleStyle}>{#if typeof sections.title === 'function'}{@render sections.title()}{:else if typeof sections.title !== 'boolean'}{sections.title}{/if}</div>{/if}
-  {#if hasContent(sections.content)}<div class={sections.contentClasses}
-    style={sections.contentStyle}>{#if typeof sections.content === 'function'}{@render sections.content()}{:else if typeof sections.content !== 'boolean'}{sections.content}{/if}</div>{/if}
+  {#if hasRenderableSection(sections.title)}<div data-ant-popover-title="" id={titleId}
+    class={sections.titleClasses} style={sections.titleStyle}><RenderContent value={sections.title} /></div>{/if}
+  {#if hasRenderableSection(sections.content)}<div class={sections.contentClasses}
+    style={sections.contentStyle}><RenderContent value={sections.content} /></div>{/if}
 {/snippet}
 
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}

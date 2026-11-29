@@ -2,6 +2,8 @@
   // Passes through Popover visibility and handles actions for the current confirmation.
   import { onDestroy, untrack } from 'svelte';
   import type { MouseEventHandler } from 'svelte/elements';
+  import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useForm } from '../form/form-context';
   import { providePopconfirmTheme } from '../popover/popover-theme-context';
@@ -103,7 +105,7 @@
   let errorSession = $state.raw<object>();
   let active = true;
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
-  let hasTitle = $derived(typeof title === 'function' || Boolean(String(title ?? '').trim()));
+  let hasTitle = $derived(hasRenderableSection(title));
   let visible = $derived(!resolvedDisabled && hasTitle && rawOpen);
   let session = $derived(visible ? { owner: rawOpen } : null);
   const action = createPopconfirmAction(() => session, {
@@ -134,10 +136,9 @@
     okButtonProps: okButtonProps ? { ...okButtonProps } : undefined,
     cancelButtonProps: cancelButtonProps ? { ...cancelButtonProps } : undefined
   });
-  let cached = $state.raw(untrack(() => payload));
+  let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || refresh ? payload : cached);
-  let renderedDescription = $derived(typeof rendered.description === 'function'
-    || Boolean(String(rendered.description ?? '').trim()));
+  let renderedDescription = $derived(hasRenderableSection(rendered.description));
   let showIcon = $derived(
     rendered.icon !== null && rendered.icon !== false && rendered.icon !== ''
   );
@@ -148,13 +149,24 @@
   let initialized = false;
 
   $effect.pre(() => {
-    // This snippet owns its content. The outer Popover cannot freeze its props.
-    if (visible || refresh || force && !initialized) cached = payload;
+    // The confirmation snippet owns its content cache inside the outer Popover.
+    if (visible || refresh || force && !initialized) {
+      cached = capturePayload();
+    }
     if (visible || force) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
+
+  function capturePayload() {
+    const current = payload;
+    return {
+      ...current,
+      title: captureRenderContent(current.title),
+      description: captureRenderContent(current.description)
+    };
+  }
 
   $effect.pre(() => {
     const element = overlay;
@@ -283,9 +295,9 @@
         {:else if typeof rendered.icon !== 'boolean'}{rendered.icon}{/if}</span></span>{/if}
       <div data-ant-popconfirm-message-text="" class={`${rendered.prefix}-message-text`}>
         <div id={titleId} class={[`${rendered.prefix}-title`, rendered.semantics.classNames.title]}
-          style={rendered.semantics.styles.title}>{#if typeof rendered.title === 'function'}{@render rendered.title()}{:else}{rendered.title}{/if}</div>
+          style={rendered.semantics.styles.title}><RenderContent value={rendered.title} /></div>
         {#if renderedDescription}<div id={descriptionId} class={[`${rendered.prefix}-description`, rendered.semantics.classNames.content]}
-          style={rendered.semantics.styles.content}>{#if typeof rendered.description === 'function'}{@render rendered.description()}{:else}{rendered.description}{/if}</div>{/if}
+          style={rendered.semantics.styles.content}><RenderContent value={rendered.description} /></div>{/if}
       </div>
     </div>
     <div data-ant-popconfirm-buttons="" class={`${rendered.prefix}-buttons`}>

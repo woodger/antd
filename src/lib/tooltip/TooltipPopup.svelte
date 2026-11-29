@@ -3,6 +3,7 @@
   // popup.
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent } from '../render-content.engine';
   import {
     hasTooltipPopupAncestor, isolateTooltipUnique, useTooltipUnique, type TooltipUniqueOwner
   } from './tooltip-unique.model.svelte';
@@ -35,7 +36,7 @@
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
-  import type { TooltipContent, TooltipSemanticProps } from './tooltip.types';
+  import type { TooltipSemanticProps } from './tooltip.types';
 
   let props: TooltipPopupProps = $props();
   let {
@@ -204,7 +205,7 @@
     classes: [`${prefix}-container`, semantics.classNames.container],
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => ({ ...payload, title: captureContent(title) })));
+  let cached = $state.raw(untrack(() => ({ ...payload, title: captureRenderContent(title) })));
   let rendered = $derived(open || refresh ? payload : cached);
   let id = $derived(rendered.id);
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
@@ -293,18 +294,13 @@
   $effect.pre(() => {
     // The first forced render receives the current payload. Later updates while hidden use fresh.
     if (open || refresh || force && !initialized) {
-      cached = { ...payload, title: captureContent(title) };
+      cached = { ...payload, title: captureRenderContent(title) };
     }
     if (open || force) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
-
-  // The array snapshot retains no reactive proxy. Svelte still owns the Snippet's internal state.
-  function captureContent(value: TooltipContent): TooltipContent {
-    return Array.isArray(value) ? value.map(captureContent) : value;
-  }
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);

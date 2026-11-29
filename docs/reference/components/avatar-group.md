@@ -77,9 +77,10 @@ accessibility and controls. Explicit `aria-hidden=true` makes those
 decorative too. `title` replaces the list heading and `content`
 replaces the list. An explicit key with `null`, `false`, or
 `undefined` disables the corresponding default. `true` leaves an empty
-section, and `0` renders. Snippets are created after the first open
-and are not called during SSR. Without a custom title, the locale
-supplies the name. Otherwise it comes from the title or explicit
+section, and `0` renders. Arrays follow Popover's content rules. Snippets,
+including array entries, wait for the first open or `forceRender`
+in the browser. Without a custom title, the locale supplies the name.
+Otherwise it comes from the title or explicit
 `aria-label` or `aria-labelledby`. `aria-describedby` and `aria-busy`
 pass to the popup surface.
 

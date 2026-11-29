@@ -17263,9 +17263,13 @@
             "docs/reference/components/avatar-group.md",
             "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
             "tests/browser/popup/overlay-container.spec.ts",
-            "tests/package/popup/overlay-container.ssr.test.ts"
+            "tests/package/popup/overlay-container.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-overlay-content-reference.json",
+            "tests/browser/popup/overlay-content.spec.ts",
+            "tests/browser/popup/overlay-content-hydration.spec.ts",
+            "tests/package/popup/overlay-content.ssr.test.ts"
           ],
-          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined использует обычное сохранение Popover. Оба getter, trigger, placement, arrow и delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api. Два новых UMD-профиля подтверждают приоритет getter. Svelte передаёт нативную кнопку переполнения."
+          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined использует обычное сохранение Popover. Оба getter, trigger, placement, arrow и delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api. Два новых UMD-профиля подтверждают приоритет getter. Svelte передаёт нативную кнопку переполнения. The inherited Popover options accept nested arrays in the overflow heading and body. Array entries use the same fresh cache. The Svelte group defers embedded Snippets until the first open or forceRender in the browser. Two strict hydration scenarios preserve the initial trigger and panel, including a forced hidden mount."
         },
         {
           "id": "corner-placements",
@@ -20183,6 +20187,23 @@
             "docs/reference/components/popover.md"
           ],
           "note": "Исходный isReactRenderable: false опускает секцию, true создаёт пустую, 0 отображается. DestroyOnHidden управляет удалением содержимого; deprecated destroyTooltipOnHide исключён. Native default сохраняет прежнее eager/retained содержимое; удаляемые snippets не вызываются при SSR даже при начальном open/defaultOpen. Без forceRender при закрытии сначала возвращается фокус, затем удаляются title/content. Синхронный отказ function binding от открытия не блокирует повторные callbacks. Проверено по 33 UMD-последовательностям AvatarGroup, собственным SSR и standalone browser cases. Удаление и кэш при анимации описаны в open-change-motion и source-fresh-cache."
+        },
+        {
+          "id": "structured-popup-content",
+          "title": "Nested arrays in Popover title and content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popover/popover.types.ts",
+            "tests/browser/fixtures/ant-design-overlay-content-reference.json",
+            "tests/browser/popup/overlay-content.spec.ts",
+            "tests/browser/popup/overlay-content-hydration.spec.ts",
+            "tests/package/popup/overlay-content.ssr.test.ts",
+            "src/lib/render-content.engine.ts",
+            "src/lib/RenderContent.svelte"
+          ],
+          "note": "Two matching captures of the Ant Design 6.6.8 UMD record 26 profiles and 76 frames for Popover, Popconfirm, AvatarGroup and Tooltip. Nested fragments, zero, nullish and boolean children, whitespace, empty arrays, separate title and content sections, and shared panels are measured. The 25 direct comparison profiles preserve matching text, section structure, replacement-array freshness and mounted draft identity. The mutation profile records React retaining text after an in-place edit to the same array. The Svelte adapter tracks reactive array entries when visible or fresh, copies entries for the closed cache and keeps the selected Snippet and its captured state. An independent controlled shared-panel probe replaced both arrays while open and then again after closing. React retained the first text through reopen. Svelte retains live shared Popover content and Popconfirm's own hidden snapshot. Browser checks cover focus and selection, remount after destruction, and strict hydration."
         },
         {
           "id": "corner-placements",
@@ -23328,9 +23349,12 @@
             "docs/reference/components/tooltip.md",
             "tests/browser/fixtures/ant-design-tooltip-lifecycle-reference.json",
             "tests/browser/tooltip/tooltip-lifecycle.spec.ts",
-            "tests/package/tooltip/tooltip-lifecycle.ssr.test.ts"
+            "tests/package/tooltip/tooltip-lifecycle.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-overlay-content-reference.json",
+            "tests/browser/popup/overlay-content.spec.ts",
+            "src/lib/render-content.engine.ts"
           ],
-          "note": "Fresh=false фиксирует последний открытый payload: scalar/array content, container semantic class/style и legacy/color layers; true обновляет скрытый payload. Root/arrow styles остаются реактивными. Снимок вложенного массива отделён от Svelte proxy. 80 UMD-кадров закрепляют default/false/true, динамический fresh и destroyOnHidden; native eager initial content и скрытый shell сохраняются. Snippet selection кэшируется, но захваченные reactive значения и эффекты Svelte продолжают обновляться: полный React.memo opaque captures не воспроизводится. Fresh передаётся Typography и single/active range/pinned range Slider; браузер проверяет данные consumers, DOM/state retention и отложенную замену Snippet. Остальные delegated props остаются в области аудита. Скрытый id Tooltip также следует fresh cache; первый force mount получает текущий payload."
+          "note": "Fresh=false фиксирует последний открытый payload: scalar/array content, container semantic class/style и legacy/color layers; true обновляет скрытый payload. Root/arrow styles остаются реактивными. Снимок вложенного массива отделён от Svelte proxy. 80 UMD-кадров закрепляют default/false/true, динамический fresh и destroyOnHidden; native eager initial content и скрытый shell сохраняются. Snippet selection кэшируется, но захваченные reactive значения и эффекты Svelte продолжают обновляться: полный React.memo opaque captures не воспроизводится. Fresh передаётся Typography и single/active range/pinned range Slider; браузер проверяет данные consumers, DOM/state retention и отложенную замену Snippet. Остальные delegated props остаются в области аудита. Скрытый id Tooltip также следует fresh cache; первый force mount получает текущий payload. Popover and Popconfirm reuse the same recursive array snapshot. A structured Tooltip case compares a closed replacement and reopening with the previously edited input retained."
         },
         {
           "id": "imperative-ref",
@@ -26910,6 +26934,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Fresh=false сохраняет закрытые scalar title/content, ID, container/title/content class/style; root/arrow styles живые. Fresh=true обновляет скрытый payload, первый force mount после удаления берёт текущие props. Popconfirm отдельно кэширует title/description/icon и props кнопок внутри собственного Snippet; loading, disabled guards и context locale остаются текущими. Widget local state продолжает обновляться и сохраняется до destroy. 52 официальных UMD-сценария / 399 кадров фиксируют cache/fresh/force/destroy и semantic/button priorities; Svelte-owned opaque Snippet captures остаются реактивными, полная React.memo-заморозка такого содержимого не воспроизводится. Native shell/SSR/ARIA, focus и Promise guards сохраняются; список/кнопка AvatarGroup не меняются."
+        },
+        {
+          "id": "structured-popup-content",
+          "title": "Nested arrays in Popconfirm title and description",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popconfirm/popconfirm.types.ts",
+            "tests/browser/fixtures/ant-design-overlay-content-reference.json",
+            "tests/browser/popup/overlay-content.spec.ts",
+            "tests/browser/popup/overlay-content-hydration.spec.ts",
+            "tests/package/popup/overlay-content.ssr.test.ts",
+            "src/lib/render-content.engine.ts",
+            "src/lib/RenderContent.svelte"
+          ],
+          "note": "Title and description use the recursive content renderer and supply the native dialog name and description. Empty arrays keep their section. Public types retain the required title. Separate hidden snapshots retain the array structure for fresh=false, with the selected Snippet kept mounted. React 6.6.8 frames cover forceRender, closed replacement with and without fresh, reopening, a retained editor and the grouped panel. Strict hydration preserves the edited field and its DOM, and Escape with destruction clears the draft before a new mount."
         },
         {
           "id": "global-prefix-cls",

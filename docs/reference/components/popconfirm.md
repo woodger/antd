@@ -58,9 +58,11 @@ card retains its state. [Popover](./popover.md)
 </Popconfirm>
 ```
 
-`title` is required. `title` and `description` accept a string, number, or
-Svelte Snippet. Zero renders and strings are escaped. An empty title
-string disables the card. A Snippet must supply an accessible title.
+`title` is required. `title` and `description` accept strings, numbers,
+Svelte Snippets, and nested readonly arrays. An empty title string
+disables the card. The title supplies the dialog name and the
+description supplies its accessible description.
+[Rendering arrays and retaining content](popover.md#title-and-content)
 `icon` accepts decorative Button content, including a string, number,
 or Svelte Snippet. `undefined` keeps the warning sign. `null`, `false`, and
 the empty string remove the slot. `children` contains one main DOM node,

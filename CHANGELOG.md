@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Added
+
+- Render nested content arrays in Popover, Popconfirm, and AvatarGroup's
+  overflow panel, with the popup cache applying to the array entries.
+
 ### Fixed
 
 - Restore the active `getTooltipContainer` prop for Tooltip, Popover,

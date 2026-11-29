@@ -2,8 +2,9 @@
   import { untrack } from 'svelte';
   import Avatar from './Avatar.svelte';
   import Popover from '../popover/Popover.svelte';
+  import { captureRenderContent } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
-  import { ruRU } from '../types';
+  import { ruRU, type RenderEmptyContent } from '../types';
   import type { AvatarGroupItem, AvatarGroupMax } from './avatar-group.types';
   import type { AvatarShape, AvatarSize } from './avatar.types';
 
@@ -23,6 +24,8 @@
   let strings = $derived({ ...ruRU.avatarGroup, ...config.locale.avatarGroup });
   let title = $derived('title' in popover ? popover.title : strings.hiddenLabel);
   let content = $derived('content' in popover ? popover.content : hiddenItems);
+  let renderedTitle = $derived(prepareContent(title));
+  let renderedContent = $derived(prepareContent(content));
 
   $effect.pre(() => {
     const next = popover.open;
@@ -33,6 +36,13 @@
 
     if (open || popover.forceRender) visited = true;
   });
+
+  /** The overflow popup waits for a browser visit before invoking embedded Snippets. */
+  function prepareContent(value: RenderEmptyContent) {
+    return !visited && Array.isArray(value)
+      ? captureRenderContent(value, { omitSnippets: true })
+      : value;
+  }
 </script>
 
 <style>
@@ -90,8 +100,8 @@
 <Popover
   {...popover}
   bind:open={() => open, next => innerOpen = next}
-  title={typeof title === 'function' ? popupTitle : title}
-  content={typeof content === 'function' ? popupContent : content}
+  title={typeof renderedTitle === 'function' ? popupTitle : renderedTitle}
+  content={typeof renderedContent === 'function' ? popupContent : renderedContent}
   destroyOnHidden={'destroyOnHidden' in popover ? popover.destroyOnHidden : true}
   trigger={popover.trigger ?? ['hover', 'click']}
   placement={popover.placement ?? 'top'}

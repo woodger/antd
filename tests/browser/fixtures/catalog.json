@@ -475,6 +475,11 @@
     "root": "popover-lifecycle-fixture"
   },
   {
+    "id": "overlay-content",
+    "module": "./OverlayContentFixtures.svelte",
+    "root": "overlay-content-fixture"
+  },
+  {
     "id": "overlay-motion",
     "module": "./OverlayMotionFixtures.svelte",
     "root": "overlay-motion-fixture"

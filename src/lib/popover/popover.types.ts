@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { RenderEmptyContent } from '../types';
 import type {
   AdjustOverflow,
   TooltipArrow,
@@ -11,8 +12,8 @@ import type {
 
 export type PopoverPlacement = TooltipPlacement;
 export type PopoverTrigger = TooltipTrigger;
-/** False omits the section; true leaves an empty section without text; 0 is displayed. */
-export type PopoverContent = string | number | boolean | Snippet;
+/** Nested arrays render in order. Scalar false omits the section and zero is displayed. */
+export type PopoverContent = Exclude<RenderEmptyContent, null | undefined>;
 
 /** bind:ref Popover/Popconfirm: is available after mount and cleaned at unmount. */
 export interface PopoverRef {
