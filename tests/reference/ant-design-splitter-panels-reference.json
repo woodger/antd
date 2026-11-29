@@ -1,0 +1,414 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "reactVersion": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js"
+  },
+  "api": {
+    "panel": "function",
+    "standalone": ""
+  },
+  "ssr": {
+    "local": [
+      {
+        "id": "alpha",
+        "basis": "30%",
+        "grow": "0",
+        "background": "rgb(245, 246, 248)",
+        "hidden": false,
+        "label": "Alpha",
+        "draft": "Alpha draft"
+      },
+      {
+        "id": "beta",
+        "basis": "auto",
+        "grow": "1",
+        "background": "rgb(232, 238, 247)",
+        "hidden": false,
+        "label": "Beta",
+        "draft": "Beta draft"
+      }
+    ],
+    "controlled": [
+      {
+        "id": "alpha",
+        "basis": "180px",
+        "grow": "0",
+        "background": "rgb(245, 246, 248)",
+        "hidden": false,
+        "label": "Alpha",
+        "draft": "Alpha draft"
+      },
+      {
+        "id": "beta",
+        "basis": "420px",
+        "grow": "0",
+        "background": "rgb(232, 238, 247)",
+        "hidden": false,
+        "label": "Beta",
+        "draft": "Beta draft"
+      }
+    ]
+  },
+  "browser": {
+    "local": {
+      "initial": [
+        {
+          "id": "alpha",
+          "basis": "180px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Alpha draft"
+        },
+        {
+          "id": "beta",
+          "basis": "420px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "dragged": [
+        {
+          "id": "alpha",
+          "basis": "240px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Alpha draft"
+        },
+        {
+          "id": "beta",
+          "basis": "360px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "startCollapsed": [
+        {
+          "id": "alpha",
+          "basis": "0px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": true,
+          "label": "Alpha",
+          "draft": "Kept draft"
+        },
+        {
+          "id": "beta",
+          "basis": "600px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "startRetainedFocus": true,
+      "startRestored": [
+        {
+          "id": "alpha",
+          "basis": "240px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Kept draft"
+        },
+        {
+          "id": "beta",
+          "basis": "360px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "startRetainedNode": true,
+      "endCollapsed": [
+        {
+          "id": "alpha",
+          "basis": "600px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Kept draft"
+        },
+        {
+          "id": "beta",
+          "basis": "0px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": true,
+          "label": null,
+          "draft": null
+        }
+      ],
+      "endRestored": [
+        {
+          "id": "alpha",
+          "basis": "240px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Kept draft"
+        },
+        {
+          "id": "beta",
+          "basis": "360px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "endRetainedNode": false,
+      "reordered": [
+        {
+          "id": "beta",
+          "basis": "240px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Kept draft"
+        },
+        {
+          "id": "alpha",
+          "basis": "360px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Right draft"
+        }
+      ],
+      "reorderedRetainedPanel": true,
+      "reorderedRetainedNode": true,
+      "reorderedRetainedFocus": true,
+      "events": [
+        {
+          "event": "start",
+          "sizes": [
+            180,
+            420
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            0,
+            600
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            0,
+            600
+          ]
+        },
+        {
+          "event": "collapse",
+          "sizes": [
+            0,
+            600
+          ],
+          "collapsed": [
+            true,
+            false
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "collapse",
+          "sizes": [
+            240,
+            360
+          ],
+          "collapsed": [
+            false,
+            false
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            600,
+            0
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            600,
+            0
+          ]
+        },
+        {
+          "event": "collapse",
+          "sizes": [
+            600,
+            0
+          ],
+          "collapsed": [
+            false,
+            true
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "collapse",
+          "sizes": [
+            240,
+            360
+          ],
+          "collapsed": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    "controlled": {
+      "rejected": [
+        {
+          "id": "alpha",
+          "basis": "180px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Alpha draft"
+        },
+        {
+          "id": "beta",
+          "basis": "420px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "accepted": [
+        {
+          "id": "alpha",
+          "basis": "240px",
+          "grow": "0",
+          "background": "rgb(245, 246, 248)",
+          "hidden": false,
+          "label": "Alpha",
+          "draft": "Alpha draft"
+        },
+        {
+          "id": "beta",
+          "basis": "360px",
+          "grow": "0",
+          "background": "rgb(232, 238, 247)",
+          "hidden": false,
+          "label": "Beta",
+          "draft": "Beta draft"
+        }
+      ],
+      "events": [
+        {
+          "event": "start",
+          "sizes": [
+            180,
+            420
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            180,
+            420
+          ]
+        },
+        {
+          "event": "start",
+          "sizes": [
+            180,
+            420
+          ]
+        },
+        {
+          "event": "resize",
+          "sizes": [
+            240,
+            360
+          ]
+        },
+        {
+          "event": "end",
+          "sizes": [
+            240,
+            360
+          ]
+        }
+      ]
+    }
+  }
+}

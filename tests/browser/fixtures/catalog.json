@@ -1141,6 +1141,11 @@
     "root": "splitter-fixture"
   },
   {
+    "id": "splitter-panels",
+    "module": "./SplitterPanelFixtures.svelte",
+    "root": "splitter-panels-fixture"
+  },
+  {
     "id": "splitter-theme",
     "module": "./SplitterThemeFixtures.svelte",
     "root": "splitter-theme-fixture"

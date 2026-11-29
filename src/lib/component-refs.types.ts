@@ -16,7 +16,7 @@ import type Masonry from './masonry/Masonry.svelte';
 import type Mentions from './mentions/Mentions.svelte';
 import type Menu from './menu/Menu.svelte';
 import type QRCode from './qr-code/QRCode.svelte';
-import type Splitter from './splitter/Splitter.svelte';
+import type Splitter from './splitter/splitter.component';
 import type Statistic from './statistic/Statistic.svelte';
 import type Tabs from './tabs/Tabs.svelte';
 import type Transfer from './transfer/Transfer.svelte';

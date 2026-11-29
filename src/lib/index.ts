@@ -1194,7 +1194,7 @@ export type {
   MasonrySemantic,
   MasonrySemanticSlots
 } from './masonry/masonry.types';
-export { default as Splitter } from './splitter/Splitter.svelte';
+export { default as Splitter } from './splitter/splitter.component';
 export type {
   SplitterProps,
   SplitterPanelProps,

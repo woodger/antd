@@ -35,6 +35,7 @@ and `LayoutSider` refer to the same Svelte component.
 | Mentions | `getMentions` |
 | Radio | `Button`, `Group` |
 | Space | `Compact`, `Addon` |
+| Splitter | `Panel` |
 | Statistic | `Timer` |
 | Table | `Column`, `ColumnGroup`, `Summary`, `Summary.Row`, `Summary.Cell` |
 | TimePicker | `RangePicker` |

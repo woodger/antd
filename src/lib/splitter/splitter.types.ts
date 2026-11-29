@@ -5,7 +5,7 @@ export type SplitterSize = number | string;
 export type SplitterContent = string | number | boolean | null | Snippet;
 export type SplitterIconVisibility = boolean | 'auto';
 
-/** Svelte-descriptor React Splitter.Panel; the elements are saved by position, not by key. */
+/** Panel settings for both items and Splitter.Panel. Panels retain their state by position. */
 export interface SplitterPanelProps {
   children?: SplitterContent;
   /** Monitors the entire group, if at least one panel size is not null/undefined. */
@@ -60,8 +60,10 @@ export interface SplitterConfig {
 export interface SplitterProps {
   /** Local CSS prefix. Empty and undefined values inherit ConfigProvider.prefixCls. */
   prefixCls?: string;
-  /** A clear replacement of the analysis React children/Panel; the contents are given scalar or Snippet. */
+  /** When supplied, the array takes precedence over child panel declarations. */
   items?: SplitterPanelProps[];
+  /** Panel declarations written as Splitter.Panel children. */
+  children?: Snippet;
   /** Priority: orientation, boolean vertical, horizontal. */
   orientation?: SplitterOrientation;
   vertical?: boolean;

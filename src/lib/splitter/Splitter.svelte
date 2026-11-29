@@ -15,6 +15,7 @@
   let {
     prefixCls,
     items = [],
+    children,
     orientation,
     vertical,
     lazy = false,
@@ -52,6 +53,7 @@
     props: {
       prefixCls,
       items,
+      ...(children === undefined ? {} : { children }),
       orientation: actualOrientation,
       vertical: isVertical,
       lazy,

@@ -2443,7 +2443,7 @@
       "name": "Splitter",
       "category": "layout",
       "scope": "target",
-      "scopeReason": "Автономный перенос: размеры панелей, ограничения, mouse/touch drag, lazy, collapse и SSR; React Panel declarations заменяются typed items/snippets.",
+      "scopeReason": "Panel declarations and typed items, size constraints, mouse and touch drag, lazy previews, collapse, and SSR.",
       "upstreamPath": "components/splitter",
       "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [
@@ -2578,15 +2578,34 @@
         },
         {
           "id": "react-panel-api",
-          "title": "Adapting React Panel declarations to Svelte items and snippets",
+          "title": "Splitter.Panel declarations and positional panel state",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/splitter/splitter.component.ts",
+            "src/lib/splitter/SplitterRoot.svelte",
+            "src/lib/splitter/SplitterPanelDeclaration.svelte",
+            "src/lib/utils/declaration-order.svelte.ts",
+            "tests/reference/ant-design-splitter-panels-reference.json",
+            "tests/package/splitter/splitter-panels.ssr.test.ts",
+            "tests/package/splitter/splitter-panels.types.ts",
+            "tests/browser/splitter/splitter-panels.spec.ts",
+            "tests/browser/splitter/splitter-panels-hydration.spec.ts",
+            "docs/reference/components/splitter.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover the Panel member, SSR sizes and styles, controlled and uncontrolled drag, collapse callback order, and panel order after a keyed move. Declarations feed the existing panel engine. An explicit items array takes precedence. Stable snippets preserve editor state by position. Strict hydration preserves the node, draft, selection, and focus."
+        },
+        {
+          "id": "native-swapped-snippets",
+          "title": "Body identity after panel snippet replacement",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/splitter/splitter.types.ts",
-            "src/lib/splitter/splitter.ssr.test.ts",
-            "tests/browser/splitter/splitter.spec.ts"
+            "tests/reference/ant-design-splitter-panels-reference.json",
+            "tests/browser/splitter/splitter-panels.spec.ts",
+            "docs/reference/components/splitter.md"
           ],
-          "note": "Svelte не разбирает children snippets синхронно до SSR. Панели задаются items: SplitterPanelProps[] с scalar/snippet children; отдельного публичного SplitterPanel нет. Состояние/DOM сохраняются по позиции, как в useItems/InternalPanel; bind:nativeElement заменяет React ref."
+          "note": "When the panel configuration changes position, the pinned React capture retains same-type editor nodes, drafts, and focus at their physical positions. Svelte remounts contents when a different snippet reaches that position, both through declarations and through the existing items API. The pane node and measured size remain in place. A stable snippet at each position gives the same result as the React capture."
         },
         {
           "id": "component-theme-tokens",
