@@ -23,7 +23,7 @@
   import { datePickerEnUS } from './date-picker.locale';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -38,10 +38,9 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus,
+    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
     preservePickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
-  import { connectPickerPopup } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
   import PickerEditor from './PickerEditor.svelte';
@@ -136,7 +135,7 @@
     nativeElement = $bindable(),
     startInput = $bindable(),
     endInput = $bindable(),
-    ...attributes
+    ...rawAttributes
   }: RangePickerProps<DateType> & {
     dateOperations: PickerDateOperations<DateType>;
     parseTimeInput?: TimeRangeInputParser<DateType>;
@@ -162,6 +161,8 @@
     createTimeRangePickerEngine(dates, dateEngine, timeEngine);
 
   const config = useConfig();
+  const tokens = useToken();
+  const { transitionName: _transitionName, ...attributes } = $derived(rawAttributes);
   let prefix = $derived(config.getPrefixCls('picker', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
@@ -449,21 +450,28 @@
     layer.style,
     semantic?.styles.popup.root
   ].filter(Boolean).join(';') || undefined);
+  const container = createPickerPopup(() => ({
+    reference: rootElement,
+    getPopupContainer: getPopupContainer || config.getPopupContainer,
+    themeStyle: popupThemeStyle
+  }), {
+    get open() { return visible; },
+    get shown() { return shown; },
+    get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
+    get enabled() { return tokens.token.motion; }
+  });
+  const popupStyle = $derived(
+    [container.frame.style, popupThemeStyle].filter(Boolean).join(';') || undefined
+  );
   const datePopupStyle = untrack(() =>
-    time ? undefined : createOverlayStyle(() => [popupThemeStyle]));
+    time ? undefined : createOverlayStyle(() => [popupStyle]));
 
   // Authored declarations follow the positioning declarations and update on the same panel.
   function attachPopupStyle(node: HTMLElement) {
     return datePopupStyle
-      ? datePopupStyle.attach(node) : connectComponentTheme(node, popupThemeStyle, ['z-index']);
+      ? datePopupStyle.attach(node) : connectComponentTheme(node, popupStyle, ['z-index']);
   }
 
-  const container = createPickerPopup(() => ({
-    open: visible,
-    reference: rootElement,
-    getPopupContainer: getPopupContainer || config.getPopupContainer,
-    themeStyle: popupThemeStyle
-  }));
   $effect(() => {
     nativeElement = rootElement;
     return () => { nativeElement = undefined; };
@@ -609,10 +617,10 @@
   $effect(() => {
     const surface = popup;
     const anchor = rootElement;
-    if (!visible || !surface || !anchor) {
+    if (!container.present || !surface || !anchor) {
       return;
     }
-    return untrack(() => connectPickerPopup(surface, anchor, () => ({
+    return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
       applyPosition: datePopupStyle
@@ -1980,23 +1988,25 @@
     {:else if clearContent !== undefined}{clearContent}
     {:else}<Icon name="close-circle-filled" />{/if}</button>
   {/if}
-</div><NoCompactStyle>{#key container.target}{#if visible}
-    {@const initialPopupStyle = untrack(() => popupThemeStyle)}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={!shown} onfocusout={blurWithin}
+</div><NoCompactStyle>{#key container.target}{#if container.present}
+    {@const initialPopupStyle = untrack(() => popupStyle)}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={!shown} inert={!visible} onfocusout={blurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
           componentTheme.className,
           time && `${prefix}-dropdown-range`,
           config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
+          container.frame.className,
           semantic?.classes.popup.root,
           time && rootClassName
         ]}
       style={initialPopupStyle}
       {@attach attachPopupStyle}
+      {@attach container.attachMotion}
       {@attach container.portal}
       onkeydown={event => {
-          if (event.key === 'Escape') {
+          if (visible && event.key === 'Escape') {
             event.preventDefault();
             event.stopPropagation();
             send(active, 'esc');

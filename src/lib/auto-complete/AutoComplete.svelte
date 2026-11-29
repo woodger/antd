@@ -53,7 +53,7 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { connectPopup } from '../popup/popup.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
-  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -324,7 +324,7 @@
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
-  const popupMotion = createSelectPopupMotion({
+  const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupName; },
     get enabled() { return tokens.token.motion; },

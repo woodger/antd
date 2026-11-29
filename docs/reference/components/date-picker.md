@@ -585,8 +585,6 @@ as with the upstream portal. Consumers supply ShadowRoot
 styles. The getter leaves Day.js mode, UTC, precision,
 FormData, and endpoint confirmation order intact.
 
-The native panel is removed on close. Opening again recreates
-custom footer and panel state. rc-trigger retains its popup.
 The fixture `?fixture=picker-container` contains tests and 54
 official UMD references. [Container tests and references](../../../tests/browser/picker/picker-container.spec.ts)
 
@@ -674,3 +672,24 @@ the last measured point pair and current map. Replacing the
 map can update the class before positions recalculate.
 The tests compare 34 scenarios against Ant Design 6.6.8.
 [Tests](../../../tests/browser/picker/picker-alignment.spec.ts)
+
+### Popup motion
+
+DatePicker, RangePicker, TimePicker, and TimeRangePicker accept
+`transitionName`, including controls returned by `generatePicker`.
+The default uses the shared `ConfigProvider.prefixCls`, so the standard
+name is `ant-slide-up`. The built-in animation follows the resolved
+placement. A custom name uses CSS supplied by the application. An
+explicit `undefined` or empty string turns off the named transition.
+`ConfigProvider.theme.token.motion` set to `false` skips the active
+animation after preparing the panel.
+
+The panel handles `appear`, `enter`, and `leave`. On close, the panel
+becomes inert and is removed after leave. Reopening during leave keeps
+the same panel and footer state. Reopening after removal creates a new
+panel. rc-trigger retains its visited panel after leave.
+
+An initially open picker renders its hidden panel shell on the server.
+The client makes it visible after hydration. The tests check the panel
+and editor DOM identities, caret, callback order, and placement during
+motion. [Browser comparison](../../../tests/browser/picker/picker-popup-motion.spec.ts) · [Strict hydration](../../../tests/browser/picker/picker-popup-motion-hydration.spec.ts) · [Package SSR](../../../tests/package/picker/picker-popup-motion.ssr.test.ts)

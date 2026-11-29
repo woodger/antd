@@ -2,14 +2,27 @@
 import { tick, untrack } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
 import { getPopupActiveElement } from '../popup/popup.dom';
-import type { DatePickerMode } from './date-picker.types';
+import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
+import { connectPickerPopup } from './picker-popup.dom';
+import type { DatePickerMode, DatePickerProps } from './date-picker.types';
 import type { DatePickerPanel } from './picker-components.types';
 
 interface PickerPopupContainerOptions {
-  open: boolean;
   reference?: HTMLElement;
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   themeStyle?: string;
+}
+
+interface PickerPopupMotionOptions {
+  readonly open: boolean;
+  readonly shown: boolean;
+  readonly name: string;
+  readonly enabled: boolean;
+}
+
+/** The wrapper's spread lets an own undefined override the default slide-up name. */
+export function pickerPopupMotionName(props: Pick<DatePickerProps, 'transitionName'>, root: string) {
+  return Object.hasOwn(props, 'transitionName') ? props.transitionName ?? '' : `${root}-slide-up`;
 }
 
 /** An open panel adopts the focus on the current available day or time item. */
@@ -88,10 +101,23 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   };
 }
 
-/** rc-picker recreates the panel if the portal target changes. Changing the callback preserves it. */
-export function createPickerPopup(getOptions: () => PickerPopupContainerOptions) {
+/** Keeps the portal aligned until leave completes and preserves the keyed container lifetime. */
+export function createPickerPopup(
+  getOptions: () => PickerPopupContainerOptions, motionOptions: PickerPopupMotionOptions
+) {
   let target = $state<HTMLElement | ShadowRoot>();
+  let alignment: ReturnType<typeof connectPickerPopup> | undefined;
+  const motion = createPopupCssMotion({
+    get visible() { return motionOptions.open; },
+    get hidden() { return !motionOptions.shown; },
+    get name() { return motionOptions.name; },
+    get enabled() { return motionOptions.enabled; },
+    get alignment() { return alignment; }
+  });
+  const frame = $derived(motion.state);
+  const present = $derived(motionOptions.open || frame.present);
 
+  /** Updates the key only when the caller actually resolves a different portal target. */
   function resolve(trigger?: HTMLElement) {
     // Only a zero-argument getter is invoked before the root ref is available, matching rc-trigger.
     const next = getOptions().getPopupContainer!(trigger!);
@@ -100,23 +126,49 @@ export function createPickerPopup(getOptions: () => PickerPopupContainerOptions)
   }
 
   $effect.pre(() => {
-    const { open, reference, getPopupContainer } = getOptions();
+    const { reference, getPopupContainer } = getOptions();
     if (!getPopupContainer) {
       target = undefined;
     }
-    else if (open && !reference && !getPopupContainer.length) resolve(undefined);
+    else if (motionOptions.open && !reference && !getPopupContainer.length) resolve(undefined);
   });
 
   const portal = createPopupContainer(() => {
     const options = getOptions();
     return {
       ...options,
-      rendered: options.open,
+      open: motionOptions.open,
+      rendered: present,
       getPopupContainer: options.getPopupContainer ? resolve : undefined
     };
   });
 
-  return { portal, get target() { return target; } };
+  /** Connects one surface to the current CSS frame and releases the matching alignment. */
+  function connect(
+    popup: HTMLElement, root: HTMLElement,
+    props: Parameters<typeof connectPickerPopup>[2],
+    options: Omit<Parameters<typeof connectPickerPopup>[3], 'getMotion' | 'interactive'>
+  ) {
+    const current = connectPickerPopup(popup, root, props, {
+      ...options,
+      get interactive() { return motionOptions.open; },
+      getMotion: () => frame
+    });
+    alignment = current;
+
+    /** Disposes geometry after the surface or its portal is released. */
+    return () => {
+      if (alignment === current) alignment = undefined;
+      current();
+    };
+  }
+
+  return {
+    portal, connect, attachMotion: motion.attach,
+    get target() { return target; },
+    get frame() { return frame; },
+    get present() { return present; }
+  };
 }
 
 /** When replacing the contents, leaves the focus in the panel until the old button is removed. */

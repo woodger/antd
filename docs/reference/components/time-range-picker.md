@@ -87,7 +87,7 @@ minimum width and shifts a narrow time panel with an arrow under the active
 field. Set placement through popupAlign and builtinPlacements. RTL keeps the
 upstream hours, minutes, and seconds column order and changes direction inside
 the columns. Theme, compact, size, locale, and status use current library
-contexts. [Panel placement](./date-picker.md#panel-placement)
+contexts. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 The fixture is `?fixture=time-range-picker`. [Engine](../../../src/lib/picker/time-range-picker.engine.test.ts) · [SSR](../../../src/lib/picker/time-range-picker.ssr.test.ts) ·
 [Public package](../../../tests/package/picker/time-range-picker.ssr.test.ts) · [Browser](../../../tests/browser/picker/time-range-picker.spec.ts)

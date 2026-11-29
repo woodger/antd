@@ -50,7 +50,7 @@
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
-  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
@@ -249,7 +249,7 @@
     current?: ReturnType<typeof createTreeSelectAlign>;
     snapshot?: TreeSelectAlignSnapshot;
   } = { open: false };
-  const popupMotion = createSelectPopupMotion({
+  const popupMotion = createPopupCssMotion({
     get visible() { return popupVisible; },
     get name() { return popupMotionName; },
     get enabled() { return tokens.token.motion; },

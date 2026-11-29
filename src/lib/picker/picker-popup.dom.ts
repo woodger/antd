@@ -2,6 +2,7 @@
 // the new align setting is taken when re-measured.
 import type { DatePickerPopupAlign, DatePickerProps } from './date-picker.types';
 import { connectPopup } from '../popup/popup.dom';
+import type { PopupCssMotionState } from '../popup/popup-css-motion.dom';
 import { clipPopupArea, getPopupScrollers } from '../popup/popup-geometry.dom';
 import { getPopupPlacement, getPopupPosition, type PopupFlipCache } from '../popup/popup-position.engine';
 import { getTooltipPosition, type TooltipPosition, type TooltipRect } from '../tooltip/tooltip.engine';
@@ -11,8 +12,9 @@ type AlignmentProps = Pick<DatePickerProps, 'popupAlign' | 'builtinPlacements'> 
   placement: Placement;
 };
 type ConnectionOptions = Pick<Parameters<typeof connectPopup>[2],
-  'applyPosition' | 'preserveFocus' | 'onDismiss' | 'onVisibilityChange'> & {
+  'applyPosition' | 'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'interactive'> & {
   onPlacement: (placement: string | undefined) => void;
+  getMotion: () => PopupCssMotionState;
 };
 
 // rc-picker 1.12.2 PickerTrigger, MIT, vendor/LICENSE.rc-picker.
@@ -161,6 +163,13 @@ export function connectPickerPopup(
 
     const current = props();
     const placements = current.builtinPlacements ?? defaultPlacements;
+    const frame = options.getMotion();
+    // Measure the untransformed prepare frame. The animated rect cannot change the flip decision.
+    const paintedMotion = !frame.renderReady || frame.running && frame.step !== 'prepare';
+    if (position && (paintedMotion || options.interactive === false)) {
+      return { ...position, alignedPlacement: getPopupPlacement(placements, position.sourceAlign ?? {}) };
+    }
+
     const alignKey = JSON.stringify(current.popupAlign);
     const sizeKey = [
       reference.width, reference.height, bounds.width, bounds.height, viewport.width, viewport.height
@@ -192,6 +201,7 @@ export function connectPickerPopup(
   defaultView?.addEventListener('resize', invalidateAlignment, { passive: true });
   const disconnect = connectPopup(popup, anchor, {
     ...options,
+    get interactive() { return options.interactive; },
     placement: 'bottom',
     autoAdjustOverflow: true,
     maxWidth: '100vw',
@@ -205,9 +215,17 @@ export function connectPickerPopup(
   });
 
   /** Removes its own listeners together with a common popup connection. */
-  return () => {
+  function destroy() {
     scrollTargets.forEach(target => target.removeEventListener('scroll', invalidateAlignment));
     defaultView?.removeEventListener('resize', invalidateAlignment);
     disconnect();
-  };
+  }
+
+  /** Marks the next visible measurement dirty after prepare or completion. */
+  function forceAlign() {
+    invalidateAlignment();
+    disconnect.forceAlign();
+  }
+
+  return Object.assign(destroy, { forceAlign, refreshFrame: disconnect.forceAlign });
 }

@@ -507,18 +507,17 @@ test('TimeRangePicker presets submit immediately and snippets keep mode and rang
 });
 
 test('TimeRangePicker Now confirms one field and applies current time restrictions without onOk', async ({ page }) => {
-  const systemTime = new Date('2024-09-15T12:34:00.700Z');
-  await page.clock.setSystemTime(systemTime);
-  const pauseTime = new Date('2024-09-15T12:35:00.700Z');
-  await page.clock.pauseAt(pauseTime);
+  const currentTime = new Date('2024-09-15T12:35:00.700Z');
+  await page.clock.setFixedTime(currentTime);
   await control(page, 'Show interval Now').check();
+
   await start(page).click();
   await unit(page, 'Сейчас').click();
-  await page.clock.runFor(20);
 
   await expect(end(page)).toBeFocused();
   await expect(start(page)).toHaveValue('12:35:00');
   await expect(owner(page)).toHaveText(initial);
+
   await unit(page, 'Сейчас').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T12:35:00.700Z,2024-09-15T12:35:00.700Z');
@@ -663,9 +662,15 @@ test('TimeRangePicker controlled pickerValue supplies empty panel templates and 
   await control(page, 'Controlled interval panel').check();
   await button(page, 'Start empty interval').click();
   await start(page).click();
+
+  // The entrance transform moves time cells before they reach their click positions.
+  await expect(popup(page)).not.toHaveClass(/\bant-slide-up-appear\b/);
   await unit(page, 'hour 9').click();
+  // Scrolling the selected row can bring a different preview value under the pointer.
+  await page.mouse.move(1, 1);
 
   await expect(start(page)).toHaveValue('09:07:08');
+  await expect(unit(page, 'hour 9')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText('null');
   await expect(control(page, 'Interval panels')).toContainText(
     'panel:start:2024-09-15T09:07:08.100Z,2024-09-15T18:19:20.456Z:["time","time"]'
@@ -728,8 +733,9 @@ for (const rtl of [false, true]) {
 
     await expect.poll(() => container.evaluate(element =>
       parseFloat(getComputedStyle(element).marginInlineStart))).toBeGreaterThan(0);
-    await expect.poll(() => popup(page).locator('.ant-picker-range-arrow').evaluate(element =>
-      element.getAnimations().every(animation => animation.playState === 'finished'))).toBe(true);
+    // The arrow snaps into place during enter, while the panel's margin still transitions.
+    await expect.poll(() => popup(page).evaluate(element => element.getAnimations({ subtree: true })
+      .every(animation => animation.playState === 'finished'))).toBe(true);
 
     const root = await page.locator('.fixture-time-range').boundingBox();
     const surface = await popup(page).boundingBox();

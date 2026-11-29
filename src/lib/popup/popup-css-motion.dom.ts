@@ -1,11 +1,16 @@
 /** rc-motion1.3.3 useStatus/useStepQueue, Trigger3.10.1 Popup; MIT, vendor licenses. */
 import { createCssMotionFrame } from '../motion/css-motion-frame.dom';
-import type { TreeSelectMotionFrameState } from '../tree-select/tree-select-motion-frame.dom';
 
-type MotionStatus = NonNullable<TreeSelectMotionFrameState['status']>;
-type MotionStep = NonNullable<TreeSelectMotionFrameState['step']>;
+export interface PopupCssMotionFrame {
+  revision: number;
+  status?: 'appear' | 'enter' | 'leave';
+  step?: 'prepare' | 'start' | 'active' | 'activated';
+}
 
-export interface SelectPopupMotionState extends TreeSelectMotionFrameState {
+type MotionStatus = NonNullable<PopupCssMotionFrame['status']>;
+type MotionStep = NonNullable<PopupCssMotionFrame['step']>;
+
+export interface PopupCssMotionState extends PopupCssMotionFrame {
   running: boolean;
   present: boolean;
   renderReady: boolean;
@@ -14,11 +19,11 @@ export interface SelectPopupMotionState extends TreeSelectMotionFrameState {
 }
 
 /** Visible changes drive phases; name/context updates preserve an already active Source phase. */
-export function connectSelectPopupMotion(
+export function connectPopupCssMotion(
   node: HTMLElement,
   options: {
     previouslyOpened: boolean;
-    publish: (state: SelectPopupMotionState, commit?: boolean) => void;
+    publish: (state: PopupCssMotionState, commit?: boolean) => void;
     prepare: () => void | Promise<unknown>;
     visibleChanged: (visible: boolean) => void;
   }
@@ -33,7 +38,7 @@ export function connectSelectPopupMotion(
   let enabled = true;
   let status: MotionStatus | undefined;
   let step: MotionStep | undefined;
-  let rendered: Pick<SelectPopupMotionState, 'present' | 'className' | 'style'> = {
+  let rendered: Pick<PopupCssMotionState, 'present' | 'className' | 'style'> = {
     present: false
   };
 

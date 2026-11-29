@@ -1,8 +1,8 @@
 // Connects the retained popup's motion to its current alignment and cancels work on detach.
 import { flushSync, tick, untrack } from 'svelte';
-import { connectSelectPopupMotion, type SelectPopupMotionState } from './select-popup-motion.dom';
+import { connectPopupCssMotion, type PopupCssMotionState } from './popup-css-motion.dom';
 
-interface SelectPopupMotionOptions {
+interface PopupCssMotionOptions {
   readonly visible: boolean;
   readonly name: string;
   readonly enabled: boolean;
@@ -10,13 +10,13 @@ interface SelectPopupMotionOptions {
   readonly alignment?: { refreshFrame(): void; forceAlign(): void };
 }
 
-/** Shares the attachment lifecycle between the Select-based popup owners. */
-export function createSelectPopupMotion(options: SelectPopupMotionOptions) {
-  let state = $state.raw<SelectPopupMotionState>({
+/** Shares rc-motion phase and attachment state between popup owners. */
+export function createPopupCssMotion(options: PopupCssMotionOptions) {
+  let state = $state.raw<PopupCssMotionState>({
     revision: 0, running: false, present: false, renderReady: true
   });
-  let controller: ReturnType<typeof connectSelectPopupMotion> | undefined;
-  // A plain Select releases its node after leave. The next node still opens with enter.
+  let controller: ReturnType<typeof connectPopupCssMotion> | undefined;
+  // Owners that release their node after leave still reopen with enter.
   let opened = false;
 
   $effect(() => {
@@ -35,7 +35,7 @@ export function createSelectPopupMotion(options: SelectPopupMotionOptions) {
 
   /** Retains one controller across opening and closing while the popup node is mounted. */
   function attach(node: HTMLElement) {
-    const current = connectSelectPopupMotion(node, {
+    const current = connectPopupCssMotion(node, {
       previouslyOpened: opened,
       /** Publish the CSS phase before projecting its coordinates in the same frame. */
       publish(next, commit) {

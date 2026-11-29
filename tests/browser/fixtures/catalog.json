@@ -1833,6 +1833,11 @@
     "root": "picker-alignment-fixture"
   },
   {
+    "id": "picker-popup-motion",
+    "module": "./PickerPopupMotionFixtures.svelte",
+    "root": "picker-motion-fixture"
+  },
+  {
     "id": "picker-clock-options",
     "module": "./PickerClockOptionsFixtures.svelte",
     "root": "picker-clock-options-fixture"

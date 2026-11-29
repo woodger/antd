@@ -5233,7 +5233,7 @@
           "evidence": [
             "src/lib/auto-complete/AutoComplete.svelte",
             "src/lib/auto-complete/auto-complete.types.ts",
-            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/popup-css-motion.model.svelte.ts",
             "tests/reference/ant-design-select-popup-motion-reference.json",
             "tests/browser/fixtures/select-popup-motion.types.ts",
             "tests/browser/select/select-popup-motion.spec.ts",
@@ -6280,8 +6280,8 @@
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
             "src/lib/cascader/cascader.types.ts",
-            "src/lib/popup/select-popup-motion.dom.ts",
-            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/popup-css-motion.dom.ts",
+            "src/lib/popup/popup-css-motion.model.svelte.ts",
             "src/lib/popup/select-popup-motion.engine.ts",
             "tools/ant-design-css-recipes.json",
             "tests/reference/ant-design-cascader-motion-reference.json",
@@ -7516,12 +7516,32 @@
           "note": "Ant Design 6.6.8 / rc-picker 1.12.2. Два совпавших прогона 14 сценариев сверяют порядок тегов, ссылки дат, первую выделенную дату для колонок, пользовательскую панель, пресет, отмену, отклонённый controlled commit, удаление тега, пустой набор и подтверждение defaultOpenValue. Повторный выбор сравнивает часы, минуты и секунды и снимает первый совпавший тег. Обработчики сохраняют исходные объекты с полной точностью. Native корень передаёт source=time, фабричный TimePicker передаёт пустой info. Native сохраняет имя редактора, FormData, клавиатурный фокус, теги и DOM панели при строгой гидратации. В React 6.6.8 реальный двойной клик по 16 при исходных тегах 13:10:18 и 14:26:40 добавляет также 15:10:18 при delay=0 или снимает 13:10:18 при delay=80ms. Native подтверждает результат первого клика, сохраняя прежние теги. Замеры повторены дважды."
         },
         {
-          "id": "global-parity",
-          "title": "Upstream popup motion and lifecycle",
-          "state": "missing",
+          "id": "popup-motion",
+          "title": "Фазы и CSS-переходы выпадающей панели",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "Токены, prefix и семантическое оформление перенесены отдельно. Native панель удаляется при закрытии. Исходные retained popup lifecycle, полный rc-trigger и motion остаются пробелами."
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/picker-popup.dom.ts",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/popup/popup-css-motion.model.svelte.ts",
+            "tools/ant-design-css-recipes.json",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-popup-motion-reference.json",
+            "tests/browser/picker/picker-popup-motion.spec.ts",
+            "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
+            "tests/package/picker/picker-popup-motion.ssr.test.ts",
+            "tests/package/picker/picker-popup-motion.types.ts"
+          ],
+          "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонент. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. В Svelte панель становится inert при закрытии, удаляется после leave, сохраняет DOM при прерывании leave и гидратирует скрытую SSR-оболочку."
+        },
+        {
+          "id": "global-parity",
+          "title": "Full trigger and retained popup lifecycle",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": ["docs/reference/components/date-picker.md"],
+          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. rc-trigger сохраняет посещённую панель. Svelte удаляет её после leave и гидратирует скрытую оболочку при начальном open. Сохраняются отдельные различия в геометрии и жизненном цикле rc-trigger."
         },
         {
           "id": "component-config",
@@ -12119,7 +12139,7 @@
           "evidence": [
             "src/lib/select/Select.svelte",
             "src/lib/select/select.types.ts",
-            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/popup-css-motion.model.svelte.ts",
             "src/lib/popup/select-popup-motion.engine.ts",
             "tools/ant-design-css-recipes.json",
             "tests/reference/ant-design-select-popup-motion-reference.json",
@@ -13950,6 +13970,23 @@
           "note": "TimePicker и TimeRangePicker выбирают components.time и поддерживают onModeChange из самой панели. Прямой prop mode остаётся закрытым для time wrappers. В диапазоне сообщается режим каждой границы. Обычные типы props по умолчанию сужены до time. Эталон сверяет применение точного Dayjs, начальное время пустого поля, события навигации и клик OK, переход к календарю и возврат. Встроенный календарь при переходе использует ограничения владельца. SSR и снятие слоя проверены на тех же runtime exports."
         },
         {
+          "id": "popup-motion",
+          "title": "Фазы и CSS-переходы выпадающей панели времени",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md",
+            "tests/reference/ant-design-picker-popup-motion-reference.json",
+            "tests/browser/picker/picker-popup-motion.spec.ts",
+            "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
+            "tests/package/picker/picker-popup-motion.ssr.test.ts",
+            "tests/package/picker/picker-popup-motion.types.ts"
+          ],
+          "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Svelte сохраняет свою семантику подтверждения, отмены и удаления панели, а также DOM при строгой гидратации."
+        },
+        {
           "id": "advanced-api",
           "title": "Full trigger and locale API and diagnostics",
           "state": "missing",
@@ -13958,7 +13995,7 @@
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Самостоятельный TimePicker принимает одно значение. DatePicker.TimePicker и фабричный Picker.TimePicker поддерживают multiple, как зафиксировано в DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger/motion API и retained popup lifecycle остаются следующими этапами. Styles — CSS strings, nodes/renderers — Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
+          "note": "Самостоятельный TimePicker принимает одно значение. DatePicker.TimePicker и фабричный Picker.TimePicker поддерживают multiple, как зафиксировано в DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger API и отдельные различия retained popup lifecycle остаются следующими этапами. Styles — CSS strings, nodes/renderers — Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
         },
         {
           "id": "confirmation-button",
@@ -14669,9 +14706,9 @@
         "tests/package/tree-select/tree-select-semantic.ssr.test.ts",
         "src/lib/popup/select-popup-motion.engine.ts",
         "src/lib/popup/select-popup-motion.engine.test.ts",
-        "src/lib/popup/select-popup-motion.dom.ts",
+        "src/lib/popup/popup-css-motion.dom.ts",
         "src/lib/motion/css-motion-frame.dom.ts",
-        "src/lib/popup/select-popup-motion.model.svelte.ts",
+        "src/lib/popup/popup-css-motion.model.svelte.ts",
         "src/lib/tree-select/tree-select-motion-frame.dom.ts",
         "src/lib/tree-select/tree-select-align.dom.ts",
         "src/lib/tree-select/tree-select-align-surface.dom.ts",
@@ -15801,9 +15838,9 @@
             "src/lib/tree-select/tree-select.types.ts",
             "src/lib/popup/select-popup-motion.engine.ts",
             "src/lib/popup/select-popup-motion.engine.test.ts",
-            "src/lib/popup/select-popup-motion.dom.ts",
+            "src/lib/popup/popup-css-motion.dom.ts",
             "src/lib/motion/css-motion-frame.dom.ts",
-            "src/lib/popup/select-popup-motion.model.svelte.ts",
+            "src/lib/popup/popup-css-motion.model.svelte.ts",
             "src/lib/tree-select/tree-select-motion-frame.dom.ts",
             "src/lib/tree-select/tree-select-align.dom.ts",
             "src/lib/tree-select/tree-select-align-surface.dom.ts",

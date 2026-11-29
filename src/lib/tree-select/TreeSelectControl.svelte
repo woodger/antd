@@ -43,7 +43,7 @@
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from './tree-select-align.dom';
   import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
-  import { createSelectPopupMotion } from '../popup/select-popup-motion.model.svelte';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import {
     getPopupPlacement, type PopupFlipCache, type PopupSourceAlign
   } from '../popup/popup-position.engine';
@@ -352,7 +352,7 @@
   let popup = $state<HTMLDivElement>();
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
-  const popupMotion = createSelectPopupMotion({
+  const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupMotionName; },
     get enabled() { return tokens.token.motion; },

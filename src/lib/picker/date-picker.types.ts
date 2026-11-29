@@ -178,6 +178,8 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   renderExtraFooter?: Snippet<[DatePickerMode]>;
   /** Defaults to bottomLeft in LTR and bottomRight in RTL, matching rc-picker. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
+  /** Defaults to the provider's slide-up. An explicit undefined or empty name disables it. */
+  transitionName?: string;
   /** Overlays settings on the selected placement entry and replaces its nested overflow object. */
   popupAlign?: DatePickerPopupAlign;
   /** Replaces the built-in placements map, including when passed an empty object. */

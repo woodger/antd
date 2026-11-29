@@ -14,8 +14,11 @@ export function getPickerPrefixCss(prefix: string, rootPrefix: string) {
   const namespace = rootPrefix.replaceAll('.', '');
 
   return template.replace(
-    /\.ant-picker([-\w]*)|\.ant-tag-blue|--ant-date-picker-affix-color|"ant-picker"|" ant-picker"/g,
-    (match, suffix: string | undefined) => {
+    /\.ant-picker([-\w]*)|\.ant-(slide|move)-(?:up|down)|\.ant-tag-blue|--ant-date-picker-affix-color|"ant-picker"|" ant-picker"/g,
+    (match, suffix: string | undefined, motion: string | undefined) => {
+      if (motion) {
+        return `.${rootPrefix}${match.slice('.ant'.length)}`;
+      }
       if (match === '.ant-tag-blue') {
         return `.${rootPrefix}-tag-blue`;
       }

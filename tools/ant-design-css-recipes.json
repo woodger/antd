@@ -1178,14 +1178,19 @@
   {
     "id": "date-picker-prefix",
     "output": "src/lib/vendor/date-picker-prefix.css.js",
-    "expectedRules": 262,
+    "expectedRules": 368,
     "include": [
-      "^(?:\\.css-var-_R_0_)?\\.ant-picker(?![\\w])"
+      "^(?:\\.css-var-_R_0_)?\\.ant-picker(?![\\w])",
+      "^\\.ant-(?:slide|move)-(?:up|down)(?![\\w])"
     ],
     "exclude": [
       "^(?:\\.css-var-_R_0_)?\\.ant-picker-calendar"
     ],
     "replacements": [
+      {
+        "pattern": "^\\.ant-(?:slide|move)-",
+        "replacement": ":where(.ant-picker-dropdown)$&"
+      },
       {
         "pattern": "\\.css-var-_R_0_\\.ant-picker-css-var",
         "replacement": ":where(.ant-picker-css-var)"
@@ -1199,8 +1204,12 @@
         "replacement": ".ant-picker:where(.ant-picker-css-var)"
       }
     ],
-    "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Picker prefix template: single/range panels, time, variants и RTL.\n * Owner, private affix namespace и canonical tokens независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "keyframes": [
+      "antSlideUpIn", "antSlideUpOut", "antSlideDownIn", "antSlideDownOut",
+      "antMoveUpIn", "antMoveUpOut", "antMoveDownIn", "antMoveDownOut"
+    ],
+    "appendRootKeyframes": true,
+    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Picker prefix template: single/range panels, time, variants, RTL, and popup motion.\n * Owner, private affix namespace и canonical tokens независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
     "format": "module"
   },
   {
@@ -3486,7 +3495,7 @@
     "replacements": [
       {
         "pattern": "^\\.ant-(?:slide|move)-",
-        "replacement": ":where(.ant-select-dropdown)$&"
+        "replacement": ":where(.ant-select-dropdown,[data-picker-popup][data-ant-picker-prefix=\"ant-picker\"][data-ant-picker-root-prefix=\"ant\"])$&"
       },
       {
         "pattern": "\\.ant-select-dropdown([-\\w]*)",
@@ -3504,7 +3513,7 @@
       "antMoveDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases and placement overrides for Select-based controls.\n * Common motion selectors are scoped to their Select dropdown owner.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases for Select-based controls and pickers.\n * Includes placement overrides for Select-based controls.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
   },
   {
     "id": "tree-select-popup-motion-prefix",

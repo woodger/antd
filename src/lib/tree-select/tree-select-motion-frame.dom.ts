@@ -1,10 +1,8 @@
 // Removes position TreeSelect from the frame CSS motion. The measurements through proxy repeat the
 // clocks of the original surface so that the popup and the arrow move together.
-export interface TreeSelectMotionFrameState {
-  revision: number;
-  status?: 'appear' | 'enter' | 'leave';
-  step?: 'prepare' | 'start' | 'active' | 'activated';
-}
+import type { PopupCssMotionFrame } from '../popup/popup-css-motion.dom';
+
+export type TreeSelectMotionFrameState = PopupCssMotionFrame;
 
 export interface TreeSelectMotionTransitionEnd {
   revision: number;

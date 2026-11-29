@@ -102,9 +102,9 @@ Multiple is available on DatePicker.TimePicker and Picker.TimePicker from
 generatePicker. They take arrays of dates and confirm the set using the
 multiple selection rules. [Multiple selection](./date-picker.md#multiple-selection)
 
-Mask format, React diagnostics, and the full rc-trigger and motion API remain
-outside the port. Date and time pickers share popupAlign and builtinPlacements.
-[Panel placement](./date-picker.md#panel-placement)
+Mask format, React diagnostics, and the full rc-trigger API remain outside
+the port. Date and time pickers share `popupAlign`, `builtinPlacements`,
+and `transitionName`. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

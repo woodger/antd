@@ -3,6 +3,7 @@ import { advanceTreeSelectMotionFrames, setTreeSelectMotionTime } from './tree-s
 
 export type SelectPopupMotionAction =
   | { type: 'open' | 'close' | 'rename' | 'focus' | 'draft' | 'escape' }
+  | { type: 'caret'; start: number; end: number }
   | { type: 'query'; value: string; start: number; end: number }
   | { type: 'frames'; count: number }
   | { type: 'seek'; time: number }
@@ -55,11 +56,14 @@ export function selectPopupMotionActions(sample: SelectPopupMotionScenario): Sel
 /** Controls public frames and dispatches actions through the fixture's buttons and DOM. */
 export async function actSelectPopupMotion(
   page: Page,
-  owner: 'select' | 'cascader',
+  owner: 'select' | 'cascader' | 'picker',
   action: SelectPopupMotionAction
 ) {
   const popup = page.locator('.motion-audit-popup');
-  const editor = page.locator(`[data-${owner}-motion-case]`).getByRole('combobox');
+  const fixture = page.locator(`[data-${owner}-motion-case]`);
+  const editor = owner === 'picker'
+    ? fixture.locator('.motion-anchor input').first()
+    : fixture.getByRole('combobox');
   switch (action.type) {
     case 'open':
     case 'close':
@@ -73,7 +77,8 @@ export async function actSelectPopupMotion(
       await editor.press('Escape');
       break;
     case 'query':
-      await editor.fill(action.value);
+    case 'caret':
+      if (action.type === 'query') await editor.fill(action.value);
       await editor.evaluate((node: HTMLInputElement, range) => {
         node.setSelectionRange(range.start, range.end);
       }, action);
