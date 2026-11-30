@@ -10758,6 +10758,9 @@
         "tests/package/input-number/input-number-features.ssr.test.ts",
         "tests/browser/input-number/input-number.spec.ts",
         "tests/browser/input-number/input-number-features.spec.ts",
+        "tests/browser/style/input-number-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-input-number-css-object-reference.json",
+        "tests/package/style/input-number-css-object.ssr.test.ts",
         "tests/browser/fixtures/InputNumberFeaturesFixtures.svelte",
         "src/lib/vendor/input-number-features.css",
         "docs/reference/components/input-number.md",
@@ -10867,6 +10870,18 @@
             "tests/browser/input-number/input-number-features.spec.ts"
           ],
           "note": "Outlined/filled/borderless/underlined, prefix/suffix/snippets, controls icons, ConfigProvider.inputNumber и все шесть semantic slots. Сохраняются действующие темы/RTL; полный source token engine отмечен отдельно."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей InputNumber",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/input-number-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-input-number-css-object-reference.json",
+            "tests/package/style/input-number-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для style, ConfigProvider.inputNumber и шести слотов. В обычном режиме и spinner два совпадающих захвата UMD проверяют приоритет, нули, очистку и наследование. Обновления сохраняют узлы, фокус, выделение и незавершённый ввод 13. после шага стрелкой, а также последовательность onChange/onStep. SSR покрывает CSS-объекты для локального слота отдельных кнопок action."
         },
         {
           "id": "compact-context",

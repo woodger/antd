@@ -126,7 +126,11 @@ custom control icons. Content accepts strings, numbers, and Snippets.
 `rootClassName` and `nativeElement` apply to the control. Use
 SpaceCompact or SpaceAddon for surrounding composition.
 `ConfigProvider.inputNumber` supplies `variant`, `class`, `style`,
-and semantic slots. Local styles take precedence.
+and semantic slots. Local styles take precedence. Direct and semantic
+styles accept CSS text or CSS objects. A property set to `null`
+clears its inline declaration. Slots include `root`, `input`, `prefix`,
+`suffix`, `actions` for the stepper container, and `action` for
+individual native buttons.
 
 `bind:inputElement` returns the input. `bind:nativeElement` returns
 the control root. `bind:ref` returns a native input proxy with

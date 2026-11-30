@@ -5,6 +5,8 @@
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getInputNumberPrefixCss } from './input-number-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -121,14 +123,19 @@
     ? config.inputNumber.styles(info) : config.inputNumber?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
-  let classes = $derived(mergeSlots(
+  const semanticSlots = ['root', 'prefix', 'suffix', 'input', 'actions', 'action'] as const;
+  let classes = $derived(mergeClassSlots(
     { root: componentTheme.className },
     contextClasses,
     localClasses
   ));
-  let styles = $derived(mergeSlots({ root: componentTheme.style }, contextStyles,
+  let styles = $derived(mergeStyleSlots(
+    { root: componentTheme.style },
+    contextStyles,
     { root: config.inputNumber?.style },
-    localStyles, { root: props.style }, ';'));
+    localStyles,
+    { root: props.style }
+  ));
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
     'formatter', 'parser', 'controls', 'keyboard', 'changeOnWheel', 'changeOnBlur', 'mode', 'size',
@@ -145,21 +152,23 @@
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
 
-  function mergeSlots(
-    a?: InputNumberSlots,
-    b?: InputNumberSlots,
-    c?: InputNumberSlots,
-    d?: InputNumberSlots,
-    e?: InputNumberSlots,
-    separator = ' '
-  ) {
+  function mergeClassSlots(...layers: readonly (InputNumberSlots | undefined)[]) {
     const result: InputNumberSlots = {};
 
-    for (const slots of [a, b, c, d, e]) {
-      for (const [name, text] of Object.entries(slots ?? {})) {
-        const key = name as keyof InputNumberSlots;
-        result[key] = [result[key], text].filter(Boolean).join(separator);
-      }
+    for (const slot of semanticSlots) {
+      const classes = layers.map(layer => layer?.[slot]);
+      result[slot] = classes.filter(Boolean).join(' ') || undefined;
+    }
+
+    return result;
+  }
+
+  function mergeStyleSlots(...layers: readonly (InputNumberSlots<CSSStyle> | undefined)[]) {
+    const result: InputNumberSlots = {};
+
+    for (const slot of semanticSlots) {
+      const styles = layers.map(layer => layer?.[slot]);
+      result[slot] = inlineStyleText(...styles) || undefined;
     }
 
     return result;

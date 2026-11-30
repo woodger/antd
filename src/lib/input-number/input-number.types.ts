@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
 import type { InputVariant } from '../input/input.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type InputNumberValue = number | string;
 export type InputNumberContent = string | number | null | undefined | Snippet;
@@ -21,18 +22,18 @@ export interface InputNumberStepInfo {
   emitter: 'handler' | 'keyboard' | 'wheel';
 }
 
-export interface InputNumberSlots {
-  root?: string;
-  prefix?: string;
-  suffix?: string;
-  input?: string;
-  actions?: string;
-  action?: string;
+export interface InputNumberSlots<SlotValue = string> {
+  root?: SlotValue;
+  prefix?: SlotValue;
+  suffix?: SlotValue;
+  input?: SlotValue;
+  actions?: SlotValue;
+  action?: SlotValue;
 }
 
-export type InputNumberSemantic = InputNumberSlots | ((info: {
+export type InputNumberSemantic<SlotValue = string> = InputNumberSlots<SlotValue> | ((info: {
   props: InputNumberProps<InputNumberValue>;
-}) => InputNumberSlots);
+}) => InputNumberSlots<SlotValue>);
 
 type InputNumberEvent<EventType extends Event> = EventType & {
   currentTarget: EventTarget & HTMLInputElement;
@@ -78,9 +79,9 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
   /** CSS prefix control and its parts; empty/undefined inherited ConfigProvider. */
   prefixCls?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: InputNumberSemantic;
-  styles?: InputNumberSemantic;
+  styles?: InputNumberSemantic<CSSStyle>;
   type?: HTMLInputAttributes['type'];
   autoFocus?: boolean;
   autoComplete?: HTMLInputAttributes['autocomplete'];
@@ -112,8 +113,8 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
 /** Local semantic styles overlap config; config variant is inherited without local. */
 export interface InputNumberConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: InputVariant;
   classNames?: InputNumberSemantic;
-  styles?: InputNumberSemantic;
+  styles?: InputNumberSemantic<CSSStyle>;
 }

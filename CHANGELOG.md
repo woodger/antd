@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in InputNumber styles, including the editor, affixes, and controls.
 - Accept CSS objects in Rate and Segmented styles, including Segmented items, labels, and icons.
 - Accept CSS objects in Progress and Slider styles, including SVG paths, marks, and dots.
 - Accept CSS objects in Checkbox, Radio, and Switch styles, including group option styles.
