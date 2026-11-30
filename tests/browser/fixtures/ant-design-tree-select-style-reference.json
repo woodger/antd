@@ -1,0 +1,282 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1000,
+      "height": 600
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "c9691635c1a6d84813fb67fbc5089914ce02b957a3ec57c37c4fe001d1f8411c"
+  },
+  "settings": {
+    "config": {
+      "style": {
+        "--tree-config-unused": "config"
+      },
+      "styles": {
+        "root": {
+          "minHeight": 33,
+          "paddingInlineStart": 4,
+          "--tree-root": "provider",
+          "zIndex": 1040
+        },
+        "input": {
+          "fontWeight": 500,
+          "paddingInlineStart": 5
+        },
+        "prefix": {
+          "opacity": 0.6
+        },
+        "item": {
+          "fontWeight": 650,
+          "marginInlineEnd": 3
+        },
+        "itemRemove": {
+          "opacity": 0.65
+        },
+        "popup": {
+          "root": {
+            "paddingBlock": 8,
+            "--tree-popup": "provider",
+            "zIndex": 1730
+          },
+          "item": {
+            "minHeight": 29,
+            "opacity": 0.9,
+            "--tree-item": "provider"
+          },
+          "itemTitle": {
+            "fontWeight": 600,
+            "--tree-title": "provider"
+          },
+          "itemSwitcher": {
+            "opacity": 0.75
+          }
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "minHeight": 39,
+          "--tree-root": "direct"
+        },
+        "styles": {
+          "root": {
+            "minHeight": 36,
+            "--tree-root": "local"
+          },
+          "input": {
+            "paddingInlineStart": 2
+          },
+          "prefix": {
+            "marginInlineEnd": 4
+          },
+          "item": {
+            "color": "rgb(34, 45, 56)"
+          },
+          "itemRemove": {
+            "opacity": 0.5
+          },
+          "popup": {
+            "root": {
+              "paddingBlock": 3,
+              "zIndex": 1710
+            },
+            "item": {
+              "minHeight": 34
+            },
+            "itemTitle": {
+              "fontWeight": 670
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "minHeight": 38,
+          "--tree-root": null
+        },
+        "styles": {
+          "root": {
+            "paddingInlineStart": null
+          },
+          "input": {
+            "paddingInlineStart": 0,
+            "fontWeight": null
+          },
+          "item": {
+            "fontWeight": null,
+            "marginInlineEnd": 0
+          },
+          "popup": {
+            "itemTitle": {
+              "opacity": 0.8
+            },
+            "itemSwitcher": {
+              "opacity": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "keys": {
+    "root": [
+      "min-height",
+      "padding-inline-start",
+      "--tree-root",
+      "z-index",
+      "--tree-config-unused"
+    ],
+    "input": [
+      "padding-inline-start",
+      "font-weight"
+    ],
+    "prefix": [
+      "opacity",
+      "margin-inline-end"
+    ],
+    "tag": [
+      "font-weight",
+      "margin-inline-end",
+      "color"
+    ],
+    "remove": [
+      "opacity"
+    ],
+    "popup": [
+      "min-height",
+      "padding-inline-start",
+      "padding-block",
+      "--tree-root",
+      "--tree-popup",
+      "z-index"
+    ],
+    "item": [
+      "min-height",
+      "opacity",
+      "--tree-item"
+    ],
+    "title": [
+      "font-weight",
+      "opacity",
+      "--tree-title"
+    ],
+    "switcher": [
+      "opacity"
+    ]
+  },
+  "selectors": {
+    "root": ".ant-select.probe-root",
+    "input": ".probe-input",
+    "prefix": ".probe-prefix",
+    "tag": ".probe-tag",
+    "remove": ".probe-remove",
+    "popup": ".probe-popup",
+    "item": ".probe-item",
+    "title": ".probe-title",
+    "switcher": ".probe-switcher"
+  },
+  "frames": [
+    {
+      "root": {
+        "min-height": "39px",
+        "padding-inline-start": "4px",
+        "--tree-root": "direct",
+        "z-index": "1040"
+      },
+      "input": {
+        "padding-inline-start": "2px",
+        "font-weight": "500"
+      },
+      "prefix": {
+        "opacity": "0.6",
+        "margin-inline-end": "4px"
+      },
+      "tag": {
+        "font-weight": "650",
+        "margin-inline-end": "3px",
+        "color": "rgb(34, 45, 56)"
+      },
+      "remove": {
+        "opacity": "0.5"
+      },
+      "popup": {
+        "min-height": "36px",
+        "padding-inline-start": "4px",
+        "padding-block": "3px",
+        "--tree-root": "local",
+        "z-index": "1710"
+      },
+      "item": {
+        "min-height": "34px"
+      },
+      "title": {
+        "font-weight": "670"
+      },
+      "switcher": {
+        "opacity": "0.75"
+      }
+    },
+    {
+      "root": {
+        "min-height": "38px",
+        "z-index": "1040"
+      },
+      "input": {
+        "padding-inline-start": "0px"
+      },
+      "prefix": {
+        "opacity": "0.6"
+      },
+      "tag": {
+        "margin-inline-end": "0px"
+      },
+      "remove": {
+        "opacity": "0.65"
+      },
+      "popup": {
+        "min-height": "33px",
+        "padding-block": "8px",
+        "--tree-root": "provider",
+        "--tree-popup": "provider",
+        "z-index": "1730"
+      },
+      "item": {
+        "min-height": "29px",
+        "opacity": "0.9",
+        "--tree-item": "provider"
+      },
+      "title": {
+        "opacity": "0.8"
+      },
+      "switcher": {
+        "opacity": "0"
+      }
+    }
+  ]
+}

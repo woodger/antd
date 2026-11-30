@@ -1061,6 +1061,11 @@
     "root": "tree-select-fixture"
   },
   {
+    "id": "tree-select-style",
+    "module": "./TreeSelectStyleFixtures.svelte",
+    "root": "tree-select-style-fixture"
+  },
+  {
     "id": "menu-link-decoration",
     "module": "./MenuLinkDecorationFixtures.svelte",
     "root": "menu-link-decoration-fixture"

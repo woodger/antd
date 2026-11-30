@@ -15804,9 +15804,12 @@
             "tests/browser/fixtures/ant-design-tree-select-semantic-ssr-reference.json",
             "tests/browser/tree-select/tree-select-semantic.spec.ts",
             "tests/package/tree-select/tree-select-semantic.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tree-select-style-reference.json",
+            "tests/browser/tree-select/tree-select-style.spec.ts",
+            "tests/package/tree-select/tree-select-style.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Object/function classNames и CSS-строки styles покрывают control slots, clear из rc-select и popup.root/item/itemTitle/itemSwitcher. Callbacks получают исходные generic props и разрешённые size/disabled/status/variant. Root classes и styles переходят на панель, local style остаётся у поля. Popup slots объединяют классы и заменяют styles на уровне отдельного слота. Числовая ширина и popup z-index имеют исходный приоритет. CSS min/max ограничивают измеренную ширину поля, live updates сохраняют DOM/фокус/черновик. ConfigProvider.treeSelect наследует или заменяет запись целиком. Raw provider-plain-fields фиксирует поля типа className/style без применения к TreeSelect в 6.6.8, оформление задают semantic slots. SwitcherIcon использует local ?? provider, поддерживает literal/array/snippet, false и 0. TreeLine.showLeafIcon и loading priority сверены на данных с fieldNames. 24 browser и 24 DOM-free SSR UMD cases."
+          "note": "Object/function classNames и CSS-текст или CSS-объекты styles покрывают control slots, clear из rc-select и popup.root/item/itemTitle/itemSwitcher. Callbacks получают исходные generic props и разрешённые size/disabled/status/variant. Root classes и styles переходят на панель, local style остаётся у поля. Popup slots объединяют классы и заменяют styles на уровне отдельного слота. Числовая ширина и popup z-index имеют исходный приоритет. CSS min/max ограничивают измеренную ширину поля, live updates сохраняют DOM/фокус/черновик. ConfigProvider.treeSelect наследует или заменяет запись целиком. Raw provider-plain-fields фиксирует поля типа className/style без применения к TreeSelect в 6.6.8, оформление задают semantic slots. SwitcherIcon использует local ?? provider, поддерживает literal/array/snippet, false и 0. TreeLine.showLeafIcon и loading priority сверены на данных с fieldNames. 24 browser и 24 DOM-free SSR UMD cases. Two further React captures check property merging and clearing, the separate field and popup root styles, replacement of popup slots, and popup z-index priority. The native input and popup retain their identities across both frames."
         },
         {
           "id": "node-declarations",

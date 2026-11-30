@@ -313,8 +313,10 @@ part of the Form port. [UMD reference](../../../tests/browser/fixtures/ant-desig
 `classNames` and `styles` accept a slot object or function with
 `TreeSelectSemanticInfo<ValueType, Data>`. `info.props` contains
 the original props and resolved `size`, `disabled`, `status`,
-and `variant`. `open` reflects the owner's value. Styles use CSS
-strings. Field slots include `root`, `prefix`, `input`, `suffix`,
+and `variant`. `open` reflects the owner's value. `style` and
+`styles` accept CSS text and CSS objects. Field objects merge
+by property, and empty properties clear inherited declarations.
+Field slots include `root`, `prefix`, `input`, `suffix`,
 `clear`, `content`, `placeholder`, `item`, `itemContent`, and
 `itemRemove`. Tag slots apply to ordinary tags and the hidden
 tag count. `tagRender` supplies its own markup.
@@ -323,7 +325,8 @@ A string `classNames.popup` sets `popup.root`. `rootClassName`
 and `classNames.root` apply to field and panel. `popup.item`,
 `popup.itemTitle`, and `popup.itemSwitcher` style the tree node,
 its title, and its switcher. The panel receives `styles.root`,
-then `styles.popup.root`. The field's layer is separate. Panel
+then `styles.popup.root`. Direct `style` applies to the field
+alone and takes precedence over its semantic root style. Panel
 `z-index` comes from `styles.popup.root` or the owner's context.
 Numeric `popupMatchSelectWidth` overrides style `width`. The panel
 defaults to field width. With `false`, it sizes to content with
@@ -335,10 +338,11 @@ field drafts. [Owner context](../theme-context.md#layering-nested-panels)
 `ConfigProvider.treeSelect` supplies `variant`, `classNames`,
 `styles`, and `switcherIcon`. A nested object replaces the
 nearest record in full and `{}` resets it. Slot classes combine
-with local classes. A local CSS string in `styles.popup` replaces
+with local classes. A local CSS string or object in `styles.popup` replaces
 the matching provider slot. Use provider `classNames` and
 `styles` for styling. The record accepts `class` and `style` for
 Ant Design 6.6.8 type compatibility.
+[Measured CSS objects](../../../tests/browser/tree-select/tree-select-style.spec.ts)
 
 `placeholder` accepts text, a number, array, or Snippet. A text
 placeholder is also available via the native field attribute.

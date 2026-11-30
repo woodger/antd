@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
@@ -106,8 +107,8 @@ export type TreeSelectClassNames = TreeSelectControlSlots<string> & {
   /** The line is assigned popup.root. */
   popup?: string | TreeSelectPopupSlots<string>;
 };
-export type TreeSelectStyles = TreeSelectControlSlots<string> & {
-  popup?: TreeSelectPopupSlots<string>;
+export type TreeSelectStyles<Value = CSSStyle> = TreeSelectControlSlots<Value> & {
+  popup?: TreeSelectPopupSlots<Value>;
 };
 export interface TreeSelectSemanticInfo<
   ValueType extends TreeSelectValue = TreeSelectValue,
@@ -135,7 +136,7 @@ export type TreeSelectSwitcherIcon = TreeTitleContent<TreeEventNode>;
 /** Settings ConfigProvider.treeSelect. classNames and styles are used for registration. */
 export interface TreeSelectConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: Variant;
   classNames?: TreeSelectClassNames | (<ValueType extends TreeSelectValue, Data extends object,
     RootElement extends HTMLElement, EditorElement extends TreeSelectEditorElement>(
@@ -155,8 +156,10 @@ export interface TreeSelectProps<
   EditorElement extends TreeSelectEditorElement = HTMLInputElement
 > extends Omit<
   HTMLInputAttributes,
-  keyof DOMAttributes<HTMLInputElement> | 'value' | 'defaultValue' | 'size' | 'type' | 'prefix' | 'placeholder'
+  keyof DOMAttributes<HTMLInputElement> | 'value' | 'defaultValue' | 'size' | 'type'
+    | 'prefix' | 'placeholder' | 'style'
 >, Omit<DOMAttributes<EditorElement | HTMLInputElement>, 'children' | 'onchange' | 'oninput'> {
+  style?: CSSStyle;
   /** Local namespace Select/TreeSelect; an empty line inherits ConfigProvider. */
   prefixCls?: string;
   /** Inherited prop: RTL and default placement is ConfigProvider; dir native remains a separate attribute. */

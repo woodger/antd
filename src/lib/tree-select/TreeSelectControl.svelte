@@ -294,7 +294,7 @@
     ...componentProps, classNames, styles, size: semanticSize, status: resolvedStatus,
     disabled: blocked, variant: appearance
   } });
-  let semantics = $derived(treeSelectSemantics(context, semanticInfo));
+  let semantics = $derived(treeSelectSemantics(context, semanticInfo, style));
   let classes = $derived(semantics.classes);
   let css = $derived(semantics.styles);
   let resolvedSwitcher = $derived(switcherIcon ?? context?.switcherIcon);
@@ -1539,7 +1539,7 @@
     if (event.key === 'Enter') enterLocked = false;
     onKeyUp?.(event);
   }} onfocusin={rootFocus} onfocusout={rootBlur} dir={config.direction}
-  style={serializeInlineStyleLayers([componentStyle, css.root, style ?? undefined])} class={[
+  style={serializeInlineStyleLayers([componentStyle, css.root])} class={[
       `${prefix} ant-select-css-var ant-tree-select-css-var`,
       selectTheme.className,
       selectTheme.className && `${prefix}-source-theme`,
