@@ -4108,6 +4108,9 @@
             "src/lib/pagination/pagination.ssr.test.ts",
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
+            "tests/browser/pagination/pagination-size-changer.spec.ts",
+            "tests/browser/fixtures/PaginationSizeChangerFixtures.svelte",
+            "tests/browser/fixtures/ant-design-pagination-size-changer-reference.json",
             "tests/browser/checkbox/checkbox-pagination.spec.ts",
             "src/lib/pagination/Pagination.svelte",
             "tests/browser/fixtures/PopupWidthNestedCase.svelte",
@@ -4117,7 +4120,7 @@
             "tests/package/popup/popup-width.ssr.test.ts",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Auto threshold50, context/local override, numeric/string options и current size; прежние sorting/dedup/invalid filtering сохранены. onShowSizeChange перед onChange, затем Select callback; размер Pagination перекрывает Select size. Components.sizeChanger получает snippet с value/disabled/class/options/onChange; параметры showSizeChanger принадлежат встроенному Select. Deprecated selectComponentClass удалён. Встроенный Select получает popupMatchSelectWidth=false и parent-container перед spread showSizeChanger: user props перекрывают defaults, own undefined наследует provider. Проверены шесть public nested cases, actual width/stretch и local/user/global container priority; существующий Native intrinsic nav layout сохранён."
+          "note": "Auto threshold50, context/local override, numeric/string options и current size; прежние sorting/dedup/invalid filtering сохранены. onShowSizeChange перед onChange, затем Select callbacks; размер Pagination перекрывает Select size. Два совпадающих React 6.6.8 UMD-прогона подтверждают поля выбранной опции для local groups и унаследованного fieldNames, порядок callbacks при ограничении current и отсутствие Select onChange при повторе размера. Svelte onValueChange сообщает каждое числовое подтверждение до Select onChange. Components.sizeChanger получает snippet с value/disabled/class/options/onChange; параметры showSizeChanger принадлежат встроенному Select. Deprecated selectComponentClass удалён. Встроенный Select получает popupMatchSelectWidth=false и parent-container перед spread showSizeChanger: user props перекрывают defaults, own undefined наследует provider. Проверены шесть public nested cases, actual width/stretch и local/user/global container priority; существующий Native intrinsic nav layout сохранён."
         },
         {
           "id": "render-semantic",

@@ -91,11 +91,18 @@ The default jump and ellipsis icons come from `@ant-design/icons-svg`
 4.6.0 under the existing license. [MIT license](../../../src/lib/vendor/LICENSE.ant-design-icons)
 
 `showSizeChanger` accepts a boolean or supported Select props. Its
-custom `onChange` runs after `onShowSizeChange` and Pagination's main
-`onChange`. Pagination's size takes precedence over size in Select
-props. `components.sizeChanger` receives a Snippet with `value`,
+custom `onChange` runs when the selected size changes and receives
+the selected option's fields, including grouped options and aliases
+from `fieldNames`. The mapped size field holds a number. The option
+can use different keys for `value` and `label`. Pagination calls
+`onShowSizeChange` first, then
+its main `onChange`, then the Select callbacks. The Svelte
+`onValueChange` also reports a repeated selection and runs before the
+Select `onChange`. Pagination's size takes precedence over size in
+Select props. `components.sizeChanger` receives a Snippet with `value`,
 `disabled`, `class`, `options`, and `onChange`. Some advanced React
 Select props are still pending in Svelte Select.
+[React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic
 `classNames` and `styles`, `showSizeChanger`, and

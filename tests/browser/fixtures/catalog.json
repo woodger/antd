@@ -1291,6 +1291,11 @@
     "root": "pagination-features-fixture"
   },
   {
+    "id": "pagination-size-changer",
+    "module": "./PaginationSizeChangerFixtures.svelte",
+    "root": "pagination-size-changer-fixture"
+  },
+  {
     "id": "list-links",
     "module": "./ListLinksFixtures.svelte",
     "root": "list-links-fixture"

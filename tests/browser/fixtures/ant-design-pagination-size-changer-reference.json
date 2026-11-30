@@ -1,0 +1,224 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "rcPagination": "1.4.0",
+    "rcSelect": "1.10.1",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "sample": {
+        "name": "grouped",
+        "inherited": false,
+        "current": 2,
+        "options": [
+          {
+            "label": "Page sizes",
+            "options": [
+              {
+                "value": 10,
+                "label": "Ten rows",
+                "code": "ten"
+              },
+              {
+                "value": 20,
+                "label": "Twenty rows",
+                "code": "twenty"
+              }
+            ]
+          }
+        ]
+      },
+      "initial": {
+        "text": "Ten rows",
+        "page": "2",
+        "focused": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "label": "Twenty rows",
+          "size": 20,
+          "text": "Twenty rows",
+          "page": "2",
+          "focused": true,
+          "events": [
+            [
+              "size",
+              2,
+              20
+            ],
+            [
+              "change",
+              2,
+              20
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Twenty rows",
+                "size": null,
+                "caption": null,
+                "code": "twenty"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "Twenty rows",
+          "size": 20,
+          "text": "Twenty rows",
+          "page": "2",
+          "focused": true,
+          "events": []
+        },
+        {
+          "label": "Ten rows",
+          "size": 10,
+          "text": "Ten rows",
+          "page": "2",
+          "focused": true,
+          "events": [
+            [
+              "size",
+              2,
+              10
+            ],
+            [
+              "change",
+              2,
+              10
+            ],
+            [
+              "select",
+              10,
+              {
+                "value": 10,
+                "label": "Ten rows",
+                "size": null,
+                "caption": null,
+                "code": "ten"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sample": {
+        "name": "inherited-aliased",
+        "inherited": true,
+        "current": 12,
+        "fieldNames": {
+          "value": "size",
+          "label": "caption",
+          "options": "choices"
+        },
+        "options": [
+          {
+            "caption": "Page sizes",
+            "choices": [
+              {
+                "size": 10,
+                "caption": "Ten rows",
+                "code": "aliased-ten"
+              },
+              {
+                "size": 20,
+                "caption": "Twenty rows",
+                "code": "aliased-twenty"
+              }
+            ]
+          }
+        ]
+      },
+      "initial": {
+        "text": "Ten rows",
+        "page": "12",
+        "focused": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "label": "Twenty rows",
+          "size": 20,
+          "text": "Twenty rows",
+          "page": "10",
+          "focused": true,
+          "events": [
+            [
+              "size",
+              12,
+              20
+            ],
+            [
+              "change",
+              10,
+              20
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": null,
+                "label": null,
+                "size": 20,
+                "caption": "Twenty rows",
+                "code": "aliased-twenty"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "Twenty rows",
+          "size": 20,
+          "text": "Twenty rows",
+          "page": "10",
+          "focused": true,
+          "events": []
+        },
+        {
+          "label": "Ten rows",
+          "size": 10,
+          "text": "Ten rows",
+          "page": "10",
+          "focused": true,
+          "events": [
+            [
+              "size",
+              10,
+              10
+            ],
+            [
+              "change",
+              10,
+              10
+            ],
+            [
+              "select",
+              10,
+              {
+                "value": null,
+                "label": null,
+                "size": 10,
+                "caption": "Ten rows",
+                "code": "aliased-ten"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

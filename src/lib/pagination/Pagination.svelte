@@ -20,6 +20,7 @@
     PaginationContent,
     PaginationSemantic,
     PaginationSizeChangerInfo,
+    PaginationSizeChangerOption,
     PaginationSizeChangerProps
   } from './pagination.types';
   import PaginationControl from './PaginationControl.svelte';
@@ -138,6 +139,15 @@
   let selectConfig: PaginationSizeChangerProps = $derived(
     typeof showChanger === 'object' ? showChanger : {}
   );
+  let notifySelectSizeChange = $derived.by(() => {
+    // Select snapshots this handler before updating the bound size and calling onValueChange.
+    const props = selectConfig;
+    return (value: number | undefined, option: PaginationSizeChangerOption | undefined) => {
+      if (value !== undefined) {
+        props.onChange?.(value, option);
+      }
+    };
+  });
   let sizeDisabled = $derived(selectConfig.disabled ?? blocked);
   let sizeOptions = $derived(getPageSizeOptions(pageSizeOptions.map(Number), pagination.pageSize)
     .map(value => ({ value, label: `${value} ${strings.itemsPerPage}` })));
@@ -239,12 +249,13 @@
     onChange?.(next.current, next.pageSize);
   }
 
-  function chooseSelectSize(value: number, allowSame = false) {
+  function chooseSelectSize(value: number | undefined) {
+    if (value === undefined) {
+      return;
+    }
     const props = selectConfig;
-    const options = props.options ?? sizeOptions;
-    chooseSize(value, allowSame);
+    chooseSize(value);
     props.onValueChange?.(value);
-    props.onChange?.(value, options.find(option => option.value === value));
   }
 
   function readSimple(input: HTMLInputElement): string | number {
@@ -496,11 +507,9 @@
               class={[`${prefixCls}-options-size-changer`,
                   `${prefixCls}-options-size-changer-select`, selectConfig.class].filter(Boolean)
                 .join(' ')}
-              onChange={undefined}
+              onChange={notifySelectSizeChange}
               bind:value={() => pagination.pageSize, () => {}}
-              onValueChange={value => {
-                if (value !== undefined) chooseSelectSize(value);
-              }}
+              onValueChange={chooseSelectSize}
             />{/if}
           {/if}
           {#if quickGo}<div data-ant-pagination-quick class={`${prefixCls}-options-quick-jumper`}>

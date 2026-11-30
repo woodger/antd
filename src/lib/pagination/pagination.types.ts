@@ -23,9 +23,16 @@ export interface PaginationSizeChangerInfo {
   onChange: (value: number) => void;
 }
 
-/** Supported Select props; onChange preserves callback Ant Design. */
-export interface PaginationSizeChangerProps extends Omit<Partial<SelectProps<number>>, 'onChange'> {
-  onChange?: (value: number, option: SelectOption<number> | undefined) => void;
+/** Group and option records can use fieldNames in place of the canonical value and label. */
+export type PaginationSizeChangerOption = SelectOption<number>
+  | (Partial<SelectOption<number>> & Record<string, unknown>);
+
+/** The numeric size and the selected option come from the built-in Select. */
+export interface PaginationSizeChangerProps extends Omit<
+  Partial<SelectProps<number, undefined, PaginationSizeChangerOption>>,
+  'onChange'
+> {
+  onChange?: (value: number, option: PaginationSizeChangerOption | undefined) => void;
 }
 
 export interface PaginationSlots {
