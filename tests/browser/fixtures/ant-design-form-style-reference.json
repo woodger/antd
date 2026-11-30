@@ -1,0 +1,413 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "captures": 2,
+    "captureSha256": "1c2b832523c07c35b1278bdb680a93d3c90197f18ea6ca342fdc4e22868941e0"
+  },
+  "settings": {
+    "initial": "Initial account",
+    "draft": "Edited account",
+    "selection": [
+      1,
+      4
+    ],
+    "errors": [
+      "Missing"
+    ],
+    "warnings": [
+      "Caution"
+    ],
+    "extra": "Details",
+    "provider": {
+      "style": {
+        "width": 350,
+        "fontWeight": 600,
+        "lineHeight": 1.4
+      },
+      "styles": {
+        "root": {
+          "width": 325,
+          "paddingLeft": 4,
+          "color": "rgb(7, 8, 9)",
+          "--form-layer": "provider"
+        },
+        "label": {
+          "color": "rgb(17, 18, 19)",
+          "paddingLeft": 8,
+          "fontWeight": 500
+        },
+        "content": {
+          "paddingLeft": 3,
+          "paddingRight": 9,
+          "opacity": 0.8
+        },
+        "help": {
+          "marginTop": 7,
+          "color": "rgb(27, 28, 29)",
+          "fontWeight": 500
+        },
+        "helpItem": {
+          "paddingLeft": 3,
+          "color": "rgb(37, 38, 39)",
+          "opacity": 0.75
+        },
+        "extra": {
+          "marginTop": 2,
+          "color": "rgb(47, 48, 49)",
+          "fontWeight": 600
+        }
+      }
+    },
+    "phases": [
+      {
+        "replaceProvider": false,
+        "style": {
+          "width": 410,
+          "color": "rgb(51, 52, 53)"
+        },
+        "styles": {
+          "root": {
+            "width": 397,
+            "backgroundColor": "rgb(240, 241, 242)"
+          },
+          "label": {
+            "paddingLeft": 12,
+            "color": "rgb(61, 62, 63)"
+          },
+          "content": {
+            "paddingLeft": 5
+          },
+          "help": {
+            "marginTop": 10
+          },
+          "helpItem": {
+            "paddingLeft": 7,
+            "opacity": 0.5
+          },
+          "extra": {
+            "marginTop": 4
+          }
+        },
+        "itemStyle": {
+          "marginBottom": 23,
+          "paddingInlineStart": 2,
+          "backgroundColor": "rgb(201, 202, 203)"
+        }
+      },
+      {
+        "replaceProvider": false,
+        "style": {
+          "fontWeight": null,
+          "--form-layer": null
+        },
+        "styles": {
+          "root": {
+            "width": 395,
+            "color": null,
+            "paddingLeft": 0
+          },
+          "label": {
+            "color": null
+          },
+          "content": {
+            "paddingRight": null,
+            "opacity": 0
+          },
+          "help": {
+            "marginTop": null
+          },
+          "helpItem": {
+            "color": null,
+            "paddingLeft": 0
+          },
+          "extra": {
+            "color": null
+          }
+        },
+        "itemStyle": {
+          "marginBottom": 0,
+          "paddingInlineStart": 6,
+          "backgroundColor": null
+        }
+      },
+      {
+        "replaceProvider": true
+      }
+    ]
+  },
+  "measurements": {
+    "root": {
+      "selector": "[data-form-style-root]",
+      "keys": [
+        "width",
+        "padding-left",
+        "font-weight",
+        "line-height",
+        "color",
+        "background-color",
+        "--form-layer"
+      ]
+    },
+    "item": {
+      "selector": "#form-style-field > .ant-form-item",
+      "keys": [
+        "margin-bottom",
+        "padding-inline-start",
+        "background-color"
+      ]
+    },
+    "label": {
+      "selector": "#form-style-field label",
+      "keys": [
+        "color",
+        "padding-left",
+        "font-weight"
+      ]
+    },
+    "content": {
+      "selector": "#form-style-field .ant-form-item-control-input-content",
+      "keys": [
+        "padding-left",
+        "padding-right",
+        "opacity"
+      ]
+    },
+    "help": {
+      "selector": "#form-style-field .ant-form-item-explain",
+      "keys": [
+        "margin-top",
+        "color",
+        "font-weight"
+      ]
+    },
+    "helpItem": {
+      "selector": "#form-style-field .ant-form-item-explain-error",
+      "keys": [
+        "color",
+        "padding-left",
+        "opacity"
+      ]
+    },
+    "extra": {
+      "selector": "#form-style-field .ant-form-item-extra",
+      "keys": [
+        "margin-top",
+        "color",
+        "font-weight"
+      ]
+    },
+    "list": {
+      "selector": ".style-standalone",
+      "keys": [
+        "margin-top",
+        "color",
+        "font-weight"
+      ]
+    },
+    "listItem": {
+      "selector": ".style-standalone .ant-form-item-explain-error",
+      "keys": [
+        "color",
+        "padding-left",
+        "opacity"
+      ]
+    }
+  },
+  "profiles": [
+    "native",
+    "rootless"
+  ],
+  "frames": [
+    {
+      "declarations": {
+        "root": {
+          "width": "410px",
+          "padding-left": "4px",
+          "font-weight": "600",
+          "line-height": "1.4",
+          "color": "rgb(51, 52, 53)",
+          "background-color": "rgb(240, 241, 242)",
+          "--form-layer": "provider"
+        },
+        "item": {
+          "margin-bottom": "23px",
+          "padding-inline-start": "2px",
+          "background-color": "rgb(201, 202, 203)"
+        },
+        "label": {
+          "color": "rgb(61, 62, 63)",
+          "padding-left": "12px",
+          "font-weight": "500"
+        },
+        "content": {
+          "padding-left": "5px",
+          "padding-right": "9px",
+          "opacity": "0.8"
+        },
+        "help": {
+          "margin-top": "10px",
+          "color": "rgb(27, 28, 29)",
+          "font-weight": "500"
+        },
+        "helpItem": {
+          "color": "rgb(37, 38, 39)",
+          "padding-left": "7px",
+          "opacity": "0.5"
+        },
+        "extra": {
+          "margin-top": "4px",
+          "color": "rgb(47, 48, 49)",
+          "font-weight": "600"
+        },
+        "list": {
+          "margin-top": "10px",
+          "color": "rgb(27, 28, 29)",
+          "font-weight": "500"
+        },
+        "listItem": {
+          "color": "rgb(37, 38, 39)",
+          "padding-left": "7px",
+          "opacity": "0.5"
+        }
+      },
+      "editor": {
+        "value": "Edited account",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      },
+      "meta": {
+        "value": "Edited account",
+        "errors": [
+          "Missing"
+        ],
+        "warnings": [
+          "Caution"
+        ],
+        "touched": true
+      }
+    },
+    {
+      "declarations": {
+        "root": {
+          "width": "395px",
+          "padding-left": "0px",
+          "line-height": "1.4"
+        },
+        "item": {
+          "margin-bottom": "0px",
+          "padding-inline-start": "6px"
+        },
+        "label": {
+          "padding-left": "8px",
+          "font-weight": "500"
+        },
+        "content": {
+          "padding-left": "3px",
+          "opacity": "0"
+        },
+        "help": {
+          "color": "rgb(27, 28, 29)",
+          "font-weight": "500"
+        },
+        "helpItem": {
+          "padding-left": "0px",
+          "opacity": "0.75"
+        },
+        "extra": {
+          "margin-top": "2px",
+          "font-weight": "600"
+        },
+        "list": {
+          "color": "rgb(27, 28, 29)",
+          "font-weight": "500"
+        },
+        "listItem": {
+          "padding-left": "0px",
+          "opacity": "0.75"
+        }
+      },
+      "editor": {
+        "value": "Edited account",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      },
+      "meta": {
+        "value": "Edited account",
+        "errors": [
+          "Missing"
+        ],
+        "warnings": [
+          "Caution"
+        ],
+        "touched": true
+      }
+    },
+    {
+      "declarations": {
+        "root": {},
+        "item": {},
+        "label": {},
+        "content": {},
+        "help": {},
+        "helpItem": {},
+        "extra": {},
+        "list": {},
+        "listItem": {}
+      },
+      "editor": {
+        "value": "Edited account",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      },
+      "meta": {
+        "value": "Edited account",
+        "errors": [
+          "Missing"
+        ],
+        "warnings": [
+          "Caution"
+        ],
+        "touched": true
+      }
+    }
+  ]
+}

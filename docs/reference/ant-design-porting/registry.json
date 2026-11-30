@@ -9323,7 +9323,7 @@
             "tests/browser/fixtures/ant-design-form-root-reference.json",
             "tests/package/form/form-root.ssr.test.ts"
           ],
-          "note": "Form/FormItem принимают rootClassName, FormItem.style — CSS string. FormConfig включает native class/style для корня Form: context class → local class → rootClassName; inline component theme → config.style → local style. Field style идёт после компонентных токенов и позволяет локальные CSS variable overrides. Config root settings не копируются в FormItem; component=false сохраняет только контекст без root DOM/attrs/styles. Undefined record наследуется, {} и иной object заменяют его. 12 состояний неизменённого UMD подтверждают owner classes/computed color/outline/padding/margin/font-size, config replacement/local priority, field tokens и отсутствие wrapper. Live updates сохраняют input/value/errors/warnings/touched, focus/selection; SSR не forward-ит rootClassName в HTML attrs. В raw reference отдельно записан source-дефект: FormConfig.variant объявлен, но не передаётся в VariantContext и оставляет Input outlined. Этот неработающий global prop не заявлен в публичном FormConfig; действующие local Form.variant/global ConfigProvider.variant сохранены. Semantic classNames/styles перенесены в semantic-styles; прочие global Form settings остаются отдельными пробелами."
+          "note": "Form/FormItem принимают rootClassName. FormItem.style принимает CSS text или CSS object. FormConfig включает native class/style для корня Form: context class → local class → rootClassName; inline component theme → config.style → local style. Field style идёт после компонентных токенов и позволяет локальные CSS variable overrides. Config root settings не копируются в FormItem; component=false сохраняет только контекст без root DOM/attrs/styles. Undefined record наследуется, {} и иной object заменяют его. 12 состояний неизменённого UMD подтверждают owner classes/computed color/outline/padding/margin/font-size, config replacement/local priority, field tokens и отсутствие wrapper. Live updates сохраняют input/value/errors/warnings/touched, focus/selection; SSR не forward-ит rootClassName в HTML attrs. В raw reference отдельно записан source-дефект: FormConfig.variant объявлен, но не передаётся в VariantContext и оставляет Input outlined. Этот неработающий global prop не заявлен в публичном FormConfig; действующие local Form.variant/global ConfigProvider.variant сохранены. Semantic classNames/styles перенесены в semantic-styles; прочие global Form settings остаются отдельными пробелами."
         },
         {
           "id": "semantic-styles",
@@ -9346,6 +9346,21 @@
             "tests/package/form/form-semantic.ssr.test.ts"
           ],
           "note": "Form.classNames/styles и ConfigProvider.form.classNames/styles принимают object/callback с root/label/content/help/helpItem/extra. Root относится к Form; прочие slots передаются FormItem/FormErrorList через reactive FormContext. Context/local classes накапливаются; CSS root следует component theme → config.styles.root → config.style → local.styles.root → local style, прочие slots context → local. Callbacks получают native props с разрешёнными layout/disabled/requiredMark и merged colon/labelAlign/labelWrap; последние остаются undefined до внутренних label/CSS defaults. Callback может вернуть undefined. Generic callback работает с native FormProps любого Values; прежние handlers/model contracts сохранены. Nested Item наследует slots, nested Form применяет собственные props/config; component=false сохраняет slots полей без root DOM. Field extra и messages/help имеют раздельные slots; legacy help priority, доступные role/id/description и control refs/values/metadata сохранены. Лишний error class контейнера удалён, class/status/colors каждого сообщения остаются source. Для styled legacy helpItem добавлен собственный узел без изменения прежнего DOM при отсутствии slot. ErrorList внутри FormList получает help/helpItem; ранее выбранные native цвета bare standalone ErrorList сохранены, source вне FormItem наследует обычный цвет формы — raw observation приложено. 16 UMD-состояний подтверждают все слои/classes/CSS, normalized callback props, undefined return, disabled overrides, nested/reset/false scopes и ErrorList; reactive updates сохраняют input/focus/selection/metadata. Shared semantic helper расширен только типами nullable style и callback undefined, runtime остальных компонентов не меняется. Размеры описаны в size-context; root prefix, полный help override/motion и другие Form settings остаются отдельными пробелами."
+        },
+        {
+          "id": "form-css-objects",
+          "title": "CSS objects in Form, FormItem, and provider styles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/style/semantic-style.engine.ts",
+            "src/lib/style/inline-style-layers.engine.ts",
+            "tests/browser/fixtures/ant-design-form-style-reference.json",
+            "tests/browser/form/form-style.spec.ts",
+            "tests/package/form/form-style.ssr.test.ts"
+          ],
+          "note": "Два совпавших замера Ant Design 6.6.8 охватывают обновление всех шести слотов, ошибки формы и отдельный ErrorList, собственный style FormItem и Form component=false. Проверены числовые значения, CSS-переменные, снятие отдельных свойств, порядок наложения и замена записи провайдера. Смешанные строковые и объектные стили сохраняют fallback и !important. Нативный редактор сохраняет фокус, выделение и значения с errors/warnings/touched. SSR, гидратация и сериализация для custom host проверены через публичный пакет."
         },
         {
           "id": "size-context",

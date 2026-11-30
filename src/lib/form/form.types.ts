@@ -12,6 +12,7 @@ import type { Options, ScrollAction } from '../vendor/compute-scroll-into-view';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { FormFieldMessages, ValidateMessages } from './validation-messages.types';
 import type { FormValidateStatus } from './form-error-list.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export interface FormFeedbackInfo extends FormFieldMessages {
   status: FormValidateStatus;
@@ -60,19 +61,23 @@ export interface FormLocale {
   defaultValidateMessages?: ValidateMessages;
 }
 
-/** Flat class/CSS slots Form; root refers to Form, the rest to fields and ErrorList. */
-export interface FormSemanticSlots {
-  root?: string;
-  label?: string;
-  content?: string;
-  help?: string;
-  helpItem?: string;
-  extra?: string;
+/** CSS text or camel-case declarations for an authored Form style. */
+export type FormStyle = CSSStyle;
+
+/** The root belongs to Form. The remaining slots belong to fields and ErrorList. */
+export interface FormSemanticSlots<Value = string> {
+  root?: Value;
+  label?: Value;
+  content?: Value;
+  help?: Value;
+  helpItem?: Value;
+  extra?: Value;
 }
 
 /** Callback receives native props with allowed layout/disabled and default labels. */
-export type FormSemantic = FormSemanticSlots
-  | (<Values extends FormValues>(info: { props: FormProps<Values> }) => FormSemanticSlots | undefined);
+export type FormSemantic<Value = string> = FormSemanticSlots<Value>
+  | (<Values extends FormValues>(info: { props: FormProps<Values> }) =>
+    FormSemanticSlots<Value> | undefined);
 
 /** Events that validate a field. An empty array or false disables control-triggered validation. */
 export type FormValidateTrigger = string | readonly string[] | false;
@@ -177,7 +182,7 @@ export interface FormRef<Values extends FormValues = FormValues> extends FormIns
 /** Native form for reactive model, validation and asynchronous onFinish. */
 export interface FormProps<Values extends FormValues> extends Omit<
   HTMLFormAttributes,
-  'children' | 'onsubmit' | 'onreset' | 'class'
+  'children' | 'onsubmit' | 'onreset' | 'class' | 'style'
 > {
   /** An explicit model. When omitted, Form owns an isolated instance. */
   form?: FormInstance<Values>;
@@ -248,8 +253,10 @@ export interface FormProps<Values extends FormValues> extends Omit<
   onError?: (error: unknown) => void;
   /** Semantic slots classes accumulate after ConfigProvider.form.classNames. */
   classNames?: FormSemantic;
-  /** CSS-line semantic slots after config.styles; local style overlaps root. */
-  styles?: FormSemantic;
+  /** Authored styles for the root and field slots. Local declarations follow the provider. */
+  styles?: FormSemantic<FormStyle>;
+  /** Inline declarations for the form root. */
+  style?: FormStyle;
   /** Additional class native wrapper; component = false does not create root. */
   rootClassName?: string;
   class?: string;

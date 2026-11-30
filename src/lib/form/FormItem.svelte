@@ -11,6 +11,8 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { provideFormPrefix, useFormPrefix } from './form-prefix-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { copyFormValue, formNamePath, sameFormValue, type NamePath } from './form-store.engine';
   import {
     acceptsFormItemUpdate, resetsFormItem, type FormStoreUpdate
@@ -28,7 +30,7 @@
   import { resolveFormWrapperCol } from './form-columns.engine';
   import type {
     FormFeedbackIcons, FormItemControl, FormItemRenderContext, FormItemShouldUpdate,
-    FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormValidateTrigger
+    FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormStyle, FormValidateTrigger
   } from './form.types';
   import type { FormValidateStatus } from './form-error-list.types';
   import { resolveFormStatus } from './form-status.engine';
@@ -115,7 +117,7 @@
     /** Additional class for the field root. It is kept out of FormContext. */
     rootClassName?: string;
     /** Inline CSS for the root, applied after the computed component tokens. */
-    style?: string;
+    style?: FormStyle;
     class?: string;
   }
 
@@ -319,7 +321,9 @@
   let itemElement = $state<HTMLDivElement>();
   let messageMargin = $state(0);
   let withVisibleHelp = $state<boolean>();
-  const itemStyle = $derived([componentTheme.style, style].filter(Boolean).join(';') || undefined);
+  const itemStyle = $derived(
+    serializeInlineStyleLayers([componentTheme.style, inlineStyleText(style)])
+  );
   const itemClasses = $derived([
     `${componentPrefix}-item`,
     componentTheme.className && `ant-form-css-var ${componentTheme.className}`,

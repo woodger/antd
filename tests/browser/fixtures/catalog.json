@@ -2318,6 +2318,11 @@
     "root": "form-semantic-fixture"
   },
   {
+    "id": "form-style",
+    "module": "./FormStyleFixtures.svelte",
+    "root": "form-style-fixture"
+  },
+  {
     "id": "form-required-mark",
     "module": "./FormRequiredMarkFixtures.svelte",
     "root": "form-required-mark-fixture"

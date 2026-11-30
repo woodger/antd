@@ -1400,7 +1400,7 @@ noStyle item still supplies the native field name and registration.
 
 ### Styles and themes
 
-Form and FormItem accept rootClassName. FormItem also accepts string style.
+Form and FormItem accept rootClassName and inline `style` as CSS text or an object.
 ConfigProvider.form.class and style apply to the form root. Provider classes,
 local class, and rootClassName merge. Local style follows the provider style.
 Component={false} supplies form context without a form element or a field
@@ -1409,10 +1409,16 @@ layout container.
 Form.classNames, Form.styles, and the matching ConfigProvider.form settings
 accept an object or callback for root, label, content, help, helpItem, and
 extra. Root styles the form, and the other slots style fields and messages.
-Provider and form classes merge, and styles are CSS strings. Root style order
+Provider and form classes merge. Each style slot accepts CSS text or a
+camel-case CSS object. Root style order
 is component theme, config.styles.root, config.style, Form.styles.root, then
 Form.style. Other slots merge provider and form styles. The callback receives
-form props. An undefined result leaves the preceding layer in place.
+form props. An undefined result leaves the preceding layer in place. CSS
+objects merge by property. An explicit `null` or `undefined` on a property
+clears its earlier authored declaration. CSS text keeps declaration order,
+fallbacks, and `!important` priority. Custom Svelte form roots receive the
+serialized CSS text through `FormRootProps.style`.
+[Pinned style comparison](../../tests/browser/form/form-style.spec.ts)
 
 Theme.components.Form configures label color and size, required markers,
 height, and spacing. It supports nested themes, algorithms, and a custom

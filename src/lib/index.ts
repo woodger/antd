@@ -1097,7 +1097,8 @@ export type {
   FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormConfig, FormScrollOptions,
   FormRequiredMark, FormRequiredMarkInfo, FormLocale,
   FormProviderProps, FormProviderForms, FormProviderChangeInfo, FormProviderFinishInfo, FormValidateTrigger,
-  FormSemanticSlots, FormSemantic, FormTooltipProps, FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
+  FormSemanticSlots, FormSemantic, FormStyle, FormTooltipProps,
+  FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
 } from './form/form.types';
 export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
