@@ -1275,6 +1275,21 @@
           "note": "TextPaddingInline, orientationMargin и verticalMarginInline подготавливаются по 6.6.8 и применяются к корню перед semantic/user styles. OrientationMargin — безразмерная доля rail. Source component aliases/algorithms, key/hash, custom CSS-variable prefix, нули, CSS units и явный undefined сверяются с 15 официальными UMD-темами и computed styles 10 вариантов. Reactive updates сохраняют DOM и фокус соседнего input; nested/sibling scopes, inherit=false, удаление темы и unmount изолированы. Native separator, default spacing и explicit componentSize сохранены; локальный prefixCls и ConfigProvider.divider поддержаны отдельным feature."
         },
         {
+          "id": "structured-divider-label",
+          "title": "Составная подпись Divider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/divider/Divider.svelte",
+            "src/lib/divider/divider.types.ts",
+            "tests/browser/fixtures/ant-design-divider-content-reference.json",
+            "tests/browser/divider/divider-content.spec.ts",
+            "tests/package/divider/divider-content.ssr.test.ts",
+            "docs/reference/components/divider.md"
+          ],
+          "note": "RenderEmptyContent сохраняет вложенные readonly arrays, Snippets и ноль. Пустой массив и true оставляют горизонтальный слот подписи. В вертикальном режиме слот не монтируется. Три UMD-профиля сверяют rails, семантические стили, RTL, обновление подписи и сохранение фокуса. SSR покрывает массив и булево значение."
+        },
+        {
           "id": "source-extras",
           "title": "Shared ConfigProvider prefix and React development diagnostics",
           "state": "partial",

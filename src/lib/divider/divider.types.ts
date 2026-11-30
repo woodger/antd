@@ -1,6 +1,6 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
 export type DividerTitlePlacement = 'start' | 'end' | 'center' | 'left' | 'right';
@@ -21,7 +21,7 @@ export interface DividerProps extends Omit<
 > {
   /** Local BEM prefix. An empty string inherits the ConfigProvider prefix. */
   prefixCls?: string;
-  children?: Snippet | string | number | null | false;
+  children?: RenderEmptyContent;
   orientation?: DividerOrientation;
   vertical?: boolean;
   titlePlacement?: DividerTitlePlacement;

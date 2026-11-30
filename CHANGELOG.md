@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Divider labels.
 - Render structured Avatar icons and fallback content.
 - Render structured Badge.Ribbon captions and children.
 - Render structured Badge counts and status text.

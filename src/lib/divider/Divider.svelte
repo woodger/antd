@@ -4,6 +4,7 @@
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getDividerPrefixCss } from './divider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { DividerProps, DividerOrientation, DividerSemanticInfo } from './divider.types';
 
@@ -128,7 +129,9 @@
   {#if hasChildren && direction !== 'vertical'}
     <div class={[`${prefix}-rail ${prefix}-rail-start`, classes.rail]} style={railStyle}></div>
     <span class={[`${prefix}-inner-text`, classes.content]}
-      style={inlineStyleText(semanticStyles.content)}>{#if typeof children === 'function'}{@render children()}{:else}{children}{/if}</span>
+      style={inlineStyleText(semanticStyles.content)}>{#if typeof children === 'function'}{@render children()}
+      {:else if Array.isArray(children)}<RenderContent value={children} />
+      {:else if children !== true}{children}{/if}</span>
     <div class={[`${prefix}-rail ${prefix}-rail-end`, classes.rail]} style={railStyle}></div>
   {/if}
 </div>
