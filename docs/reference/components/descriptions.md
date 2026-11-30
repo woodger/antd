@@ -47,6 +47,13 @@ they apply to inner spans. Root style follows styles.root. Nested tables keep
 their own bordered and size settings and remain isolated from outer row styles.
 Themes and RTL inherit from ConfigProvider.
 
+Direct and semantic styles accept CSS text or objects, including on items.
+A property set to `null` or `''` clears an earlier declaration. In bordered
+mode, an item label or content slot can clear a property from `item.style`
+on the same cell. In unbordered mode, `item.style` remains on the cell
+and the label and content styles apply to their own spans.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-descriptions-css-object-reference.json) · [Browser test](../../../tests/browser/card/card-descriptions-css-object.spec.ts)
+
 A nonempty local `prefixCls` sets the root, header, title, extra, view, row,
 and all cell classes. Empty inherits `ConfigProvider.prefixCls`. Semantic
 callbacks receive the original local prefix. The theme variable namespace

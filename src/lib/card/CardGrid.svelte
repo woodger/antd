@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { CardGridProps } from './card.types';
   import { useConfig } from '../config-provider/config-context';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useCard } from './card-context';
   let {
     children,
@@ -19,4 +20,4 @@
 
 <div {...rest} bind:this={nativeElement} data-ant-card-grid
   class={[`${prefixCls}-grid`, hoverable && `${prefixCls}-grid-hoverable`, className]}
-  {style}>{@render children?.()}</div>
+  style={style == null ? undefined : inlineStyleText(style)}>{@render children?.()}</div>

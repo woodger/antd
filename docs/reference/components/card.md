@@ -41,6 +41,10 @@ body, extra, title, actions, and cover. Meta accepts root, section, avatar,
 title, and description. Both use an object or a ({ props }) callback.
 Root style overrides styles.root. Styles.header and styles.body style their
 slots. Meta root follows the same precedence.
+Each `styles` slot and direct `style` accepts CSS text or an object.
+A property set to `null` or `''` clears an earlier declaration. Grid
+accepts the same values in its direct `style` prop.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-card-css-object-reference.json) · [Browser test](../../../tests/browser/card/card-descriptions-css-object.spec.ts)
 
 A nonempty `Card.prefixCls` sets the root, states, header, body, cover, and
 actions. An empty value inherits `ConfigProvider.prefixCls`. Grid and Meta

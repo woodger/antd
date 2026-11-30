@@ -1,11 +1,11 @@
 import type { CardConfig, CardMetaConfig, CardProps, CardMetaProps, CardSlots, CardMetaSlots }
   from './card.types';
 
-import { mergeComponentSemantics } from '../style/semantic-style.engine';
+import { mergeComponentSemanticLayers, mergeComponentSemantics } from '../style/semantic-style.engine';
 
 /** Order of the current useMergeSemantic layers for Card. */
 export function cardSemantics(context: CardConfig | undefined, props: CardProps) {
-  return mergeComponentSemantics<keyof CardSlots, CardProps>(context, props,
+  return mergeComponentSemanticLayers<keyof CardSlots, CardProps>(context, props,
     ['root', 'header', 'body', 'title', 'extra', 'actions', 'cover']);
 }
 

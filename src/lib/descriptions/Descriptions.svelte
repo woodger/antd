@@ -6,6 +6,7 @@
   import { getGridMediaQueries } from '../grid/grid.engine';
   import { getDescriptionsPrefixCss } from './descriptions-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { descriptionsColumn, descriptionsItems, descriptionsRows } from './descriptions.engine';
   import { descriptionsSemantics } from './descriptions-semantic.engine';
@@ -92,11 +93,16 @@
       rootClassName,
       classes.root
     ]}
-  style={[componentTheme.style, slots.root].filter(Boolean).join(';')}>
+  style={inlineStyleText(componentTheme.style, slots.root)}>
   {#if title !== undefined && title !== null && title !== false && title !== '' || extra !== undefined && extra !== null && extra !== false && extra !== ''}
-    <div class={[`${prefixCls}-header`, classes.header]} style={slots.header}>
-      {#if title !== undefined && title !== null && title !== false && title !== ''}<div class={[`${prefixCls}-title`, classes.title]} style={slots.title}>{@render value(title)}</div>{/if}
-      {#if extra !== undefined && extra !== null && extra !== false && extra !== ''}<div class={[`${prefixCls}-extra`, classes.extra]} style={slots.extra}>{@render value(extra)}</div>{/if}
+    <div class={[`${prefixCls}-header`, classes.header]}
+      style={inlineStyleText(slots.header) || undefined}>
+      {#if title !== undefined && title !== null && title !== false && title !== ''}<div
+        class={[`${prefixCls}-title`, classes.title]}
+        style={inlineStyleText(slots.title) || undefined}>{@render value(title)}</div>{/if}
+      {#if extra !== undefined && extra !== null && extra !== false && extra !== ''}<div
+        class={[`${prefixCls}-extra`, classes.extra]}
+        style={inlineStyleText(slots.extra) || undefined}>{@render value(extra)}</div>{/if}
     </div>
   {/if}
   <div class={`${prefixCls}-view`}><table><tbody>

@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 import type { TabsContent, TabsExtraContent, TabsItem, TabsProps } from '../tabs/tabs.types';
 
@@ -8,27 +9,29 @@ export type CardContent = TabsContent;
 export interface CardConfig {
   variant?: CardProps['variant'];
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: CardSemantic;
-  styles?: CardSemantic;
+  styles?: CardSemantic<CSSStyle>;
 }
 /** ConfigProvider.cardMeta settings are independent of Card and follow the same record replacement rule. */
 export interface CardMetaConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: CardMetaSemantic;
-  styles?: CardMetaSemantic;
+  styles?: CardMetaSemantic<CSSStyle>;
 }
-export type CardSlots = Partial<
-  Record<'root' | 'header' | 'body' | 'extra' | 'title' | 'actions' | 'cover', string>
+export type CardSlots<Value = string> = Partial<
+  Record<'root' | 'header' | 'body' | 'extra' | 'title' | 'actions' | 'cover', Value>
 >;
-export type CardMetaSlots = Partial<
-  Record<'root' | 'section' | 'avatar' | 'title' | 'description', string>
+export type CardMetaSlots<Value = string> = Partial<
+  Record<'root' | 'section' | 'avatar' | 'title' | 'description', Value>
 >;
 /** The Card callback receives resolved size and variant and the existing native defaults for other Props. */
-export type CardSemantic = CardSlots | ((info: { props: CardProps; }) => CardSlots);
+export type CardSemantic<Value = string> = CardSlots<Value>
+  | ((info: { props: CardProps; }) => CardSlots<Value>);
 /** The Meta callback receives current Props. root is the outer CardMeta div. */
-export type CardMetaSemantic = CardMetaSlots | ((info: { props: CardMetaProps; }) => CardMetaSlots);
+export type CardMetaSemantic<Value = string> = CardMetaSlots<Value>
+  | ((info: { props: CardMetaProps; }) => CardMetaSlots<Value>);
 export interface CardTabItem extends Omit<TabsItem, 'label'> {
   label?: TabsContent;
 }
@@ -63,10 +66,10 @@ export interface CardProps extends Omit<
   onTabChange?: (key: string) => void;
   classNames?: CardSemantic;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: CardSemantic;
+  styles?: CardSemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -81,7 +84,7 @@ export interface CardGridProps extends Omit<
   /** @defaultValue true */
   hoverable?: boolean;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -97,9 +100,9 @@ export interface CardMetaProps extends Omit<
   description?: CardContent;
   classNames?: CardMetaSemantic;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: CardMetaSemantic;
+  styles?: CardMetaSemantic<CSSStyle>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

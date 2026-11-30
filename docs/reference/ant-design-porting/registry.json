@@ -18682,7 +18682,10 @@
         "src/lib/style/semantic-style.engine.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-card-css-object-reference.json",
+        "tests/browser/card/card-descriptions-css-object.spec.ts",
+        "tests/package/card/card-descriptions-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -18717,9 +18720,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/card/card.test.ts",
-            "tests/browser/card/card.spec.ts"
+            "tests/browser/card/card.spec.ts",
+            "tests/browser/fixtures/ant-design-card-css-object-reference.json",
+            "tests/browser/card/card-descriptions-css-object.spec.ts",
+            "tests/package/card/card-descriptions-css-object.ssr.test.ts"
           ],
-          "note": "Skeleton заменяет только body; root style > semantic root, header/body semantic styles. Фокус body при загрузке и восстановление при unmount — доступная Svelte-адаптация."
+          "note": "Skeleton заменяет только body; root style > semantic root, header/body semantic styles. Фокус body при загрузке и восстановление при unmount — доступная Svelte-адаптация. CSS-объекты проверены во всех слотах Card и Meta и в style Grid. Обновления сохраняют редактор, выделение и фокус."
         },
         {
           "id": "tabs",
@@ -18761,8 +18767,12 @@
           "title": "Full React Tabs API",
           "state": "missing",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "Card.tabProps передаёт поддерживаемые Svelte Tabs props, включая editable/renderTabBar/overflow, container, semantic и motion настройки. Полный React Tabs/Trigger API остаётся отдельным аудитом семейства Tabs; prefixCls Card/Grid/Meta перенесён отдельной feature."
+          "evidence": [
+            "tests/browser/fixtures/ant-design-card-css-object-reference.json",
+            "tests/browser/card/card-descriptions-css-object.spec.ts",
+            "tests/package/card/card-descriptions-css-object.ssr.test.ts"
+          ],
+          "note": "Card.tabProps передаёт поддерживаемые Svelte Tabs props, включая editable/renderTabBar/overflow, container, semantic и motion настройки. Полный React Tabs/Trigger API остаётся отдельным аудитом семейства Tabs; prefixCls Card/Grid/Meta перенесён отдельной feature. Слоты и прямые стили Card и Meta принимают CSS-объекты. Замеры 6.6.8 подтверждают приоритеты, очистку свойств и восстановление значений провайдера."
         },
         {
           "id": "inherited-variants",
@@ -19293,7 +19303,10 @@
         "tests/browser/fixtures/DescriptionsBreakpointsCase.svelte",
         "tests/browser/fixtures/DescriptionsBreakpointsFixtures.svelte",
         "tests/browser/fixtures/ant-design-descriptions-breakpoints-reference.json",
-        "tests/package/descriptions/descriptions-breakpoints.ssr.test.ts"
+        "tests/package/descriptions/descriptions-breakpoints.ssr.test.ts",
+        "tests/browser/fixtures/ant-design-descriptions-css-object-reference.json",
+        "tests/browser/card/card-descriptions-css-object.spec.ts",
+        "tests/package/card/card-descriptions-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -19325,9 +19338,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/descriptions/descriptions.ssr.test.ts",
-            "tests/browser/descriptions/descriptions.spec.ts"
+            "tests/browser/descriptions/descriptions.spec.ts",
+            "tests/browser/fixtures/ant-design-descriptions-css-object-reference.json",
+            "tests/browser/card/card-descriptions-css-object.spec.ts",
+            "tests/package/card/card-descriptions-css-object.ssr.test.ts"
           ],
-          "note": "Без явного componentSize размер large; локальный medium задаёт средний размер. Label/content styles на ячейках bordered, item-level приоритет сохранён; вложенные таблицы изолированы."
+          "note": "Без явного componentSize размер large; локальный medium задаёт средний размер. Label/content styles на ячейках bordered, item-level приоритет сохранён; вложенные таблицы изолированы. CSS-объекты элемента сохраняют приоритеты метки и значения на th/td при рамке и на отдельных span без рамки. Очистка свойств и сохранение фокуса проверены в горизонтальной и вертикальной раскладках."
         },
         {
           "id": "component-theme-tokens",
@@ -19367,9 +19383,12 @@
             "tests/browser/fixtures/DescriptionsBreakpointsFixtures.svelte",
             "tests/browser/fixtures/ant-design-descriptions-breakpoints-reference.json",
             "tests/package/descriptions/descriptions-breakpoints.ssr.test.ts",
-            "docs/reference/components/descriptions.md"
+            "docs/reference/components/descriptions.md",
+            "tests/browser/fixtures/ant-design-descriptions-css-object-reference.json",
+            "tests/browser/card/card-descriptions-css-object.spec.ts",
+            "tests/package/card/card-descriptions-css-object.ssr.test.ts"
           ],
-          "note": "Global theme.token.screen* задаёт queries responsive column/span через общий validated Grid resolver; component aliases не заменяют global thresholds. 52 raw viewport frames: default/shifted, distinct min/current values, gaps, all seven screens, inherited/reset scopes, horizontal/vertical/bordered и filled/responsive span. SSR проверяет порядок порогов до browser mount и сохраняет screens={} fallback3. Updates заменяют queries, сохраняют editor/ref/focus/selection/FormData; unmount удаляет listeners. Raw stale Source observer и отдельный public fresh mount сохранены; эта native boundary описана отдельно."
+          "note": "Global theme.token.screen* задаёт queries responsive column/span через общий validated Grid resolver; component aliases не заменяют global thresholds. 52 raw viewport frames: default/shifted, distinct min/current values, gaps, all seven screens, inherited/reset scopes, horizontal/vertical/bordered и filled/responsive span. SSR проверяет порядок порогов до browser mount и сохраняет screens={} fallback3. Updates заменяют queries, сохраняют editor/ref/focus/selection/FormData; unmount удаляет listeners. Raw stale Source observer и отдельный public fresh mount сохранены; эта native boundary описана отдельно. Прямой style и семантические слоты принимают CSS-объекты. Два прогона 6.6.8 фиксируют изменение локального слоя и восстановление стилей провайдера."
         },
         {
           "id": "component-config",
