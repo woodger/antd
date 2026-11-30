@@ -1,4 +1,5 @@
 import type { CssMotionName } from '../motion/css-motion.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 
 /** Native end event CSS motion or original deadline without DOM event. */
 export type TabsMotionEvent = Event | { deadline: true; };
@@ -7,11 +8,11 @@ export type TabsMotionEvent = Event | { deadline: true; };
 export type TabsMotionName = CssMotionName;
 
 type TabsMotionPrepare = (element: HTMLDivElement) => void | Promise<unknown>;
-type TabsMotionStyle = (element: HTMLDivElement, event: null) => string | void;
+type TabsMotionStyle = (element: HTMLDivElement, event: null) => CSSStyle | void;
 type TabsMotionEnd = (element: HTMLDivElement, event: TabsMotionEvent) => boolean | void;
 
 /**
- * Native CSSMotion for panel. Start/active returns CSS lines and gets event=null. Prepare also
+ * Native CSSMotion for panels. Start and active return CSS text or objects with event=null. Prepare
  * works when the motion is switched off; end = false postpones completion. Prepare/start sees DOM
  * with prepared classes; active reads start classes. React children/internalRef is not used
  * baseline TabPanelList.
@@ -35,7 +36,7 @@ export interface TabsPaneMotion {
   removeOnLeave?: boolean;
   leavedClassName?: string;
   /** CSSMotion eventProps: stable className/style; the remaining fields do not read TabPanelList. */
-  eventProps?: { className?: string; style?: string; [key: string]: unknown; };
+  eventProps?: { className?: string; style?: CSSStyle; [key: string]: unknown; };
   onAppearPrepare?: TabsMotionPrepare;
   onEnterPrepare?: TabsMotionPrepare;
   onLeavePrepare?: TabsMotionPrepare;

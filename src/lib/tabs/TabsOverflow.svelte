@@ -92,6 +92,7 @@
   let rendered = $state(false);
   let runtime = $state<ReturnType<typeof createTabsPaneMotion>>();
   let motionState = $state<TabsPaneMotionState>({ running: false });
+  const motionStyle = $derived(inlineStyleText(motionState.style) || undefined);
   let motionStarted = $state(false);
   let mobileDevice = $state(false);
   let mobile = $derived(mobileOverride ?? mobileDevice);
@@ -335,7 +336,7 @@
 
   $effect(() => {
     const surface = popup;
-    const cssText = motionState.style;
+    const cssText = motionStyle;
     const authorStyle = overlayStyle;
     if (!surface) {
       return;
@@ -382,7 +383,7 @@
         point: requestedPoint,
         authorStyle,
         matchWidth: match,
-        getStyleLayers: () => [themeStyle, overlayStyle, motionState.style],
+        getStyleLayers: () => [themeStyle, overlayStyle, motionStyle],
         getContainer: () => customContainer
           ? portalTarget ?? surface.ownerDocument.body : undefined,
         getFlips: () => alignmentFlips,

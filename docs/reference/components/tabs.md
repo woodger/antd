@@ -133,18 +133,21 @@ names. It supports appear, enter, and leave flags, immediate
 leave, a deadline in milliseconds, `visible`, `forceRender`,
 and `removeOnLeave` overrides, `leavedClassName`, and lifecycle
 callbacks. `eventProps.className` and `eventProps.style` apply
-in steady state. CSS phases override them. Motion sets
+in steady state. The style accepts CSS text or a CSS object.
+CSS phases override both fields. Motion sets
 `display:none` for a hidden force-rendered panel. As upstream
 CSSMotion, `leavedClassName` overrides `eventProps.className` on
 a retained panel. A custom `motionName` needs transition CSS.
 Positive `motionDeadline` finishes it without a CSS end event.
 Prepare can return a Promise and also runs at
 `theme.token.motion=false`. Start and active receive a native
-`div` and `event=null` and return a CSS string applied after
-content styles. End receives a native event or
+`div` and `event=null` and return CSS text or a CSS object applied
+after content styles. Empty CSS object property values clear the
+corresponding panel declarations during that phase. End receives a native event or
 `{ deadline: true }`. Returning `false` from end keeps the
 transition active. Prepare and start read DOM with prepare
 classes. Active reads it with start classes.
+[CSS motion measurements](../../../tests/browser/fixtures/ant-design-tabs-motion-css-object-reference.json)
 
 During leave, the outgoing panel retains DOM, local state,
 and FormData. `aria-hidden` and `inert` immediately remove it

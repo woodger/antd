@@ -9,7 +9,7 @@
   import { getTabsPrefixCss } from './tabs-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { tabsBarStyleLayers, tabsBarStyleText, tabsSemantics } from './tabs-semantic.engine';
-  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import { getTabsAnimation } from './tabs-motion.engine';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -350,7 +350,7 @@
       <TabsPanel {prefixCls} id={itemId(item.key, 'panel')} labelledBy={itemId(item.key, 'tab')} itemKey={item.key} active={selectedKey === item.key} children={item.children} forceRender={item.forceRender}
         destroyOnHidden={item.destroyOnHidden ?? rootDestroy}
         class={[classes.content, item.className].filter(Boolean).join(' ') || undefined}
-        style={inlineStyleText(slots.content, item.style) || undefined}
+        style={mergeInlineStyleLayers(slots.content, item.style) || undefined}
         motion={animation.tabPaneMotion} motionEnabled={designTokens.token.motion} />
     {:else}<div data-ant-tabs-part="empty" class={`${prefixCls}-empty`}>{config.locale.emptyText}</div>{/each}
   </div></div>

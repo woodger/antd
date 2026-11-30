@@ -1608,6 +1608,11 @@
     "root": "tabs-motion-fixture"
   },
   {
+    "id": "tabs-motion-css-object",
+    "module": "./TabsMotionCssObjectFixtures.svelte",
+    "root": "tabs-motion-css-object-fixture"
+  },
+  {
     "id": "tabs-render",
     "module": "./TabsRenderFixtures.svelte",
     "root": "tabs-render-fixture"
