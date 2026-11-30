@@ -54,7 +54,9 @@ mark, step, min, or max in the original tie-breaking order.
 marks. `dots` adds visual divisions without restricting the value.
 `included=false` hides the track and active marks and dots.
 `track=false` hides only the track. A mark label accepts text,
-a number, a Snippet, or `{ label, style }` with a CSS string.
+a number, a Snippet, or `{ label, style }` with CSS text or an object.
+Both `dotStyle` and `activeDotStyle` accept these style formats or
+a function of the dot value. The active layer follows the base dot style.
 Marks use native buttons for Tab, Enter, and Space, and are
 excluded when disabled. Mark changes normalize display and
 FormData without writing to the owner or calling callbacks.
@@ -277,6 +279,8 @@ local layers taking precedence. Slots are `root`, `tracks`,
 `track`, `rail`, and `handle`. Root styles apply as provider
 `styles.root`, provider `style`, local `styles.root`, and local
 `style`. Callbacks see input props and resolved `disabled`.
+Direct and semantic styles accept CSS text or CSS objects. A
+`null` property in an object clears that inline declaration.
 Check `props.range` before accessing the numeric or array
 value. An explicit nested record replaces the parent settings,
 and `undefined` inherits them. Root style follows theme variables

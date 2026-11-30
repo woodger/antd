@@ -22,6 +22,7 @@
   import { connectSliderRangeDrag, connectSliderRangeInput } from './slider-range.dom';
   import { useSliderInternal } from './slider-internal-context';
   import { sliderSemantics } from './slider-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -165,10 +166,13 @@
   }
 
   function decorationStyle(point: number) {
-    return [sliderRangePosition(direction, point, minimum, maximum),
-      typeof props.dotStyle === 'function' ? props.dotStyle(point) : props.dotStyle,
-      isIncluded(point) && (typeof props.activeDotStyle === 'function'
-        ? props.activeDotStyle(point) : props.activeDotStyle)].filter(Boolean).join(';');
+    const position = sliderRangePosition(direction, point, minimum, maximum);
+    const dot = typeof props.dotStyle === 'function' ? props.dotStyle(point) : props.dotStyle;
+    const active = isIncluded(point)
+      ? (typeof props.activeDotStyle === 'function' ? props.activeDotStyle(point) : props.activeDotStyle)
+      : undefined;
+
+    return inlineStyleText(position, dot, active);
   }
 
   function dispatchNative(type: 'input' | 'change', index: number) {
@@ -576,22 +580,23 @@
   `${prefixCls}-${orientation}`, (internal?.direction ?? config.direction) === 'rtl' && `${prefixCls}-rtl`,
   disabledState[0] && `${prefixCls}-disabled`, marks.length && `${prefixCls}-with-marks`,
   locked && `${prefixCls}-lock`, props.class, config.slider?.class, props.rootClassName, classNames.root]}
-  style={[componentTheme.style, styles.root].filter(Boolean).join(';') || undefined}
+  style={inlineStyleText(componentTheme.style, styles.root) || undefined}
   data-ant-slider-source={Boolean(componentTheme.className) || customPrefix || undefined}
   data-ant-slider-prefix={customPrefix ? prefixCls : undefined}
   data-ant-slider-native={customPrefix && !componentTheme.className || undefined}
   data-ant-slider-theme={config.theme.mode}
   data-ant-slider-primary={config.theme.primary} onpointerdown={handleRootPointer}>
-  <div class={[`${prefixCls}-rail`, classNames.rail]} style={styles.rail}></div>
+  <div class={[`${prefixCls}-rail`, classNames.rail]} style={inlineStyleText(styles.rail)}></div>
   {#if included && props.track !== false}
     {#if sorted.length > 1 && (classNames.tracks || styles.tracks)}
-      <div class={[`${prefixCls}-tracks`, classNames.tracks]} style={`${trackStyle(raw[0], raw[raw.length - 1])};${styles.tracks ?? ''}`}></div>
+      <div class={[`${prefixCls}-tracks`, classNames.tracks]}
+        style={inlineStyleText(trackStyle(raw[0], raw[raw.length - 1]), styles.tracks)}></div>
     {/if}
     {#each raw.slice(0, -1) as startPoint, index}
       <!-- svelte-ignore a11y_no_static_element_interactions (The draggable track is part of native slider interaction.) -->
       <div class={[`${prefixCls}-track`, `${prefixCls}-track-${index + 1}`, classNames.track,
         draggableTrack && `${prefixCls}-track-draggable`]}
-        style={[trackStyle(startPoint, raw[index + 1]), styles.track].filter(Boolean).join(';')}
+        style={inlineStyleText(trackStyle(startPoint, raw[index + 1]), styles.track)}
         onpointerdown={event => {
           if (draggableTrack) {
             start(event, -1);
@@ -611,8 +616,11 @@
       active && draggingIndex === index && `${prefixCls}-handle-dragging`,
       active && draggingIndex === index && draggingDelete && `${prefixCls}-handle-dragging-delete`,
       sliderHandleDisabled(disabled, index) && `${prefixCls}-handle-disabled`]}
-      style={[sliderRangePosition(direction, point, minimum, maximum), styles.handle,
-        internal?.handleStyle?.(index, point)].filter(Boolean).join(';')}>
+      style={inlineStyleText(
+        sliderRangePosition(direction, point, minimum, maximum),
+        styles.handle,
+        internal?.handleStyle?.(index, point)
+      )}>
       <!-- svelte-ignore a11y_role_supports_aria_props_implicit (AriaRequired preserves rc-slider's explicit public prop. Native required is passed separately.) -->
       <input {...inputAttributes} bind:this={inputs[index]} {@attach connectInput}
         type="range" class="slider-range-input"
@@ -655,7 +663,10 @@
       {#each marks as mark}
         <button type="button" class={[`${prefixCls}-mark-text`, 'range-mark',
           isIncluded(mark.value) && `${prefixCls}-mark-text-active`]}
-          style={`${sliderRangePosition(direction, mark.value, minimum, maximum)};${mark.style ?? ''}`}
+          style={inlineStyleText(
+            sliderRangePosition(direction, mark.value, minimum, maximum),
+            mark.style
+          )}
           disabled={disabledState[0]} onpointerdown={event => {
             event.stopPropagation();
             event.preventDefault();

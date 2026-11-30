@@ -1,4 +1,5 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { SliderTooltipConfig } from '../tooltip/tooltip.types';
 import type {
   SliderClassNames,
@@ -24,6 +25,7 @@ export interface SliderSingleProps extends Omit<
   | 'children'
   | 'readonly'
   | 'disabled'
+  | 'style'
 > {
   /** Maintenances bind:value. */
   value?: number | undefined;
@@ -68,9 +70,10 @@ export interface SliderSingleProps extends Omit<
   prefixCls?: string;
   classNames?: SliderSemanticValue<SliderClassNames, SliderSingleProps>;
   styles?: SliderSemanticValue<SliderStyles, SliderSingleProps>;
-  dotStyle?: string | ((value: number) => string);
-  activeDotStyle?: string | ((value: number) => string);
+  dotStyle?: CSSStyle | ((value: number) => CSSStyle);
+  activeDotStyle?: CSSStyle | ((value: number) => CSSStyle);
   class?: string;
+  style?: CSSStyle;
 }
 
 type SliderRangeExtraKeys = Exclude<keyof SliderRangeProps, keyof SliderSingleProps>;

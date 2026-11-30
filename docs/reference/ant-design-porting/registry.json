@@ -13390,6 +13390,9 @@
         "tests/package/slider/slider-range.ssr.test.ts",
         "tests/browser/slider/slider.spec.ts",
         "tests/browser/slider/slider-range.spec.ts",
+        "tests/browser/style/progress-slider-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-slider-css-object-reference.json",
+        "tests/package/style/progress-slider-css-object.ssr.test.ts",
         "tests/browser/fixtures/SliderRangeFixtures.svelte",
         "src/lib/vendor/slider-range.css",
         "docs/reference/components/slider.md",
@@ -13662,6 +13665,18 @@
             "docs/reference/components/slider.md"
           ],
           "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Полный scalar onBeforeChange/source completion lifecycle, pointer hover handle и diagnostics остаются в работе. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Slider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/progress-slider-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-slider-css-object-reference.json",
+            "tests/package/style/progress-slider-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для root, ConfigProvider.slider, пяти семантических слотов, отметок и точек обоих режимов. Два совпадающих захвата UMD в трёх фазах проверяют приоритет слоёв, нули, очистку свойств и восстановление геометрии, DOM identity, удержание фокуса и подсказок, значения и порядок событий после ввода стрелками."
         },
         {
           "id": "single-source-api",
@@ -27704,6 +27719,9 @@
         "src/lib/progress/progress-line-reference.test.ts",
         "tests/browser/progress/progress.spec.ts",
         "tests/browser/progress/progress-line.spec.ts",
+        "tests/browser/style/progress-slider-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-progress-css-object-reference.json",
+        "tests/package/style/progress-slider-css-object.ssr.test.ts",
         "tests/package/progress/progress-line.ssr.test.ts",
         "tests/browser/fixtures/ant-design-progress-line-reference.json",
         "tests/browser/fixtures/progress-native-clipping-reference.json",
@@ -27779,6 +27797,18 @@
             "tests/package/progress/progress-line.ssr.test.ts"
           ],
           "note": "Record class/style/classNames/styles наследуется целиком при undefined, явный объект заменяет его. Object/function root/body/rail/track/indicator получают props с source defaults для type/percent/size/showInfo/percentPosition. Source provider slots → provider style → local slots → local style; part styles перекрывают computed dimensions/colors. Native attrs/events и bind:nativeElement; root/ref/focus сохраняются при updates и ref очищается при unmount."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Progress",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/progress-slider-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-progress-css-object-reference.json",
+            "tests/package/style/progress-slider-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для root, ConfigProvider.progress и пяти семантических слотов. Два совпадающих захвата UMD сверяют line, steps, circle, dashboard, circular steps и миниатюрную шкалу. Три фазы проверяют нули, очистку расчётных свойств HTML и SVG, восстановление геометрии, DOM identity, открытую подсказку и каретку внешнего поля."
         },
         {
           "id": "theme-prefix",

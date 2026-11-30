@@ -5,7 +5,10 @@
   import { useConfig } from '../config-provider/config-context';
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { getInlineStyleDeclarations } from '../style/inline-style.engine';
-  import type { InlineStyleLayer } from '../style/inline-style.engine';
+  import {
+    inlineStyleText, resolveInlineStyleLayers, type InlineStyleInput
+  } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { progressCircleGradient, progressCircleLayout, progressGapPosition }
     from './progress-circle.engine';
   import type { Snippet } from 'svelte';
@@ -44,7 +47,7 @@
     gapDegree?: number;
     gapPlacement?: ProgressGapPlacement;
     classes: ProgressSemanticSlots;
-    styles: ProgressSemanticSlots;
+    styles: ProgressSemanticSlots<CSSStyle>;
     indicator?: Snippet;
   } = $props();
   const id = $props.id();
@@ -53,12 +56,14 @@
   let svg = $state<SVGSVGElement>();
   let previousTimestamp: number | undefined;
   const styleWriters = new WeakMap<SVGCircleElement, ReturnType<typeof connectInlineStyle>>();
+  let styleParser: CSSStyleDeclaration | undefined;
   let tooltipRendered = $state(false);
   let gap = $derived(gapDegree || gapDegree === 0 ? gapDegree : type === 'dashboard' ? 75 : 0);
   let gradient = $derived(Boolean(strokeColor && typeof strokeColor === 'object'));
   // Native shrinking keeps the circle square. An explicit semantic width retains the original height.
   let bodyHeight = $derived.by(() => {
-    for (const declaration of getInlineStyleDeclarations([styles.body])) {
+    const body = inlineStyleText(styles.body);
+    for (const declaration of getInlineStyleDeclarations([body])) {
       if (declaration.property === 'width' || declaration.property === 'inline-size') {
         return `${diameter}px`;
       }
@@ -106,20 +111,26 @@
     return trigger.closest<HTMLDialogElement>('dialog:modal') ?? trigger.ownerDocument.body;
   }
 
-  function writeStyle(node: SVGCircleElement, value: InlineStyleLayer[]) {
+  function writeStyle(node: SVGCircleElement, value: InlineStyleInput[]) {
     let writer = styleWriters.get(node);
     if (!writer) {
       writer = connectInlineStyle(node, true);
       styleWriters.set(node, writer);
     }
 
-    writer(value);
+    const declarations = resolveInlineStyleLayers(value, text => {
+      // The browser resolves CSS text fallbacks before merging with object properties.
+      const parser = styleParser ??= node.ownerDocument.createElement('span').style;
+      parser.cssText = text;
+      return parser.cssText;
+    });
+    writer(declarations);
   }
 
   function layers(
     path: typeof layout.rail & { percent?: number; },
-    extra?: string
-  ): InlineStyleLayer[] {
+    extra?: CSSStyle
+  ): InlineStyleInput[] {
     if (!path) {
       return [extra];
     }
@@ -136,8 +147,8 @@
     ], extra];
   }
 
-  function pathStyle(path: typeof layout.paths[number], extra?: string) {
-    return [
+  function pathStyle(path: typeof layout.paths[number], extra?: CSSStyle) {
+    const geometry = [
       path.stroke && `stroke: ${path.stroke}`,
       `stroke-dasharray: ${path.dashArray}`,
       `stroke-dashoffset: ${path.dashOffset}`,
@@ -145,9 +156,10 @@
       'transform-origin: 50px 50px',
       `transition: ${path.transition}`,
       'fill-opacity: 0',
-      `opacity: ${path.percent === 0 ? 0 : 1}`,
-      extra
+      `opacity: ${path.percent === 0 ? 0 : 1}`
     ].filter(Boolean).join(';');
+
+    return inlineStyleText(geometry, extra);
   }
 </script>
 
@@ -184,23 +196,29 @@
 {#snippet body()}
   <div class={[`${prefix}-body`, gradient && `${prefix}-circle-gradient`, classes.body]}
     data-ant-progress-circle-body data-ant-progress-part="body"
-    style={`width: ${diameter}px;`
-      + `height: ${bodyHeight};`
-      + `aspect-ratio: 1;`
-      + `font-size: ${diameter * 0.15 + 6}px;${styles.body ?? ''}`}>
+    style={inlineStyleText(
+      `width: ${diameter}px;`
+        + `height: ${bodyHeight};`
+        + `aspect-ratio: 1;`
+        + `font-size: ${diameter * 0.15 + 6}px;`,
+      styles.body
+    )}>
     <svg bind:this={svg} class={`${prefix}-circle`} viewBox="0 0 100 100"
       aria-hidden="true" focusable="false">
       {#if layout.rail}
         <circle class={[`${prefix}-circle-rail`, classes.rail]} r={layout.radius} cx="50" cy="50"
           data-ant-progress-circle-rail
           stroke={railColor} stroke-width={strokeWidth} stroke-linecap={layout.cap} fill="none"
-          style={`stroke: ${layout.rail.stroke ?? ''};`
-            + `stroke-dasharray: ${layout.rail.dashArray};`
-            + `stroke-dashoffset: ${layout.rail.dashOffset};`
-            + `transform: ${layout.rail.transform};`
-            + `transform-origin: 50px 50px;`
-            + `transition: ${layout.rail.transition};`
-            + `fill-opacity: 0;${styles.rail ?? ''}`} />
+          style={inlineStyleText(
+            `stroke: ${layout.rail.stroke ?? ''};`
+              + `stroke-dasharray: ${layout.rail.dashArray};`
+              + `stroke-dashoffset: ${layout.rail.dashOffset};`
+              + `transform: ${layout.rail.transform};`
+              + `transform-origin: 50px 50px;`
+              + `transition: ${layout.rail.transition};`
+              + `fill-opacity: 0;`,
+            styles.rail
+          )} />
       {/if}
       {#each layout.paths as path (path.index)}
         {#if !path.step && path.color && typeof path.color === 'object'}

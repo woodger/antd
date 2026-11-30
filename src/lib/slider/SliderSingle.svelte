@@ -22,6 +22,7 @@
     sliderRangePosition
   } from './slider-range.engine';
   import { sliderSemantics } from './slider-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -168,6 +169,11 @@
     ? 100 - percentage
     : percentage);
   let trackStart = $derived(direction === 'rtl' || direction === 'btt' ? 100 - percentage : 0);
+  let trackGeometry = $derived(orientation === 'horizontal'
+    ? `left:${trackStart}%;`
+      + `width:${percentage}%`
+    : `top:${trackStart}%;`
+      + `height:${percentage}%`);
   let labelledBy = $derived(indexed(ariaLabelledByForHandle) ?? attributes['aria-labelledby']
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));
@@ -493,12 +499,13 @@
   }
 
   function decorationStyle(point: number) {
-    return [
-      sliderRangePosition(direction, point, options.min, options.max),
-      typeof dotStyle === 'function' ? dotStyle(point) : dotStyle,
-      isIncluded(point) && (typeof activeDotStyle === 'function'
-        ? activeDotStyle(point) : activeDotStyle)
-    ].filter(Boolean).join(';');
+    const position = sliderRangePosition(direction, point, options.min, options.max);
+    const dot = typeof dotStyle === 'function' ? dotStyle(point) : dotStyle;
+    const active = isIncluded(point)
+      ? (typeof activeDotStyle === 'function' ? activeDotStyle(point) : activeDotStyle)
+      : undefined;
+
+    return inlineStyleText(position, dot, active);
   }
 
   function handleMark(point: number) {
@@ -594,7 +601,7 @@
     dragging && `${prefix}-lock`,
     config.direction === 'rtl' && `${prefix}-rtl`,
     className, config.slider?.class, rootClassName, classes.root
-  ]} style={[componentTheme.style, styles.root].filter(Boolean).join(';') || undefined}
+  ]} style={inlineStyleText(componentTheme.style, styles.root) || undefined}
   data-ant-slider-single={orientation}
   data-ant-slider-prefix={customPrefix ? prefix : undefined}
   data-ant-slider-native={customPrefix && !componentTheme.className || undefined}
@@ -603,24 +610,14 @@
   data-ant-slider-primary={(hasDecorations || customPrefix) && !componentTheme.className
     ? config.theme.primary : undefined}>
   <div class={[`${prefix}-rail`, classes.rail]} data-ant-slider-part="rail" aria-hidden="true"
-    style={styles.rail || undefined}></div>
+    style={inlineStyleText(styles.rail) || undefined}></div>
   {#if included && track !== false}
     {#if classes.tracks || styles.tracks}
       <div class={[`${prefix}-tracks`, classes.tracks]} aria-hidden="true"
-        style={[orientation === 'horizontal'
-          ? `left:${trackStart}%;`
-            + `width:${percentage}%`
-          : `top:${trackStart}%;`
-            + `height:${percentage}%`, styles.tracks].filter(Boolean).join(';')}></div>
+        style={inlineStyleText(trackGeometry, styles.tracks)}></div>
     {/if}
     <div class={[`${prefix}-track`, `${prefix}-track-1`, classes.track]} data-ant-slider-part="track"
-      aria-hidden="true" style={[
-      orientation === 'horizontal'
-      ? `left:${trackStart}%;`
-        + `width:${percentage}%`
-      : `top:${trackStart}%;`
-        + `height:${percentage}%`, styles.track
-    ].filter(Boolean).join(';')}></div>
+      aria-hidden="true" style={inlineStyleText(trackGeometry, styles.track)}></div>
   {/if}
   {#if stepDots.length}
     <div class={`${prefix}-step`} aria-hidden="true">
@@ -631,11 +628,10 @@
     </div>
   {/if}
   <div bind:this={handle} class={[`${prefix}-handle`, `${prefix}-handle-1`,
-      resolvedDisabled && `${prefix}-handle-disabled`, classes.handle]} data-ant-slider-part="handle" aria-hidden="true" style={[
-        orientation === 'horizontal'
-          ? `left:${position}%`
-          : `top:${position}%`, styles.handle
-      ].filter(Boolean).join(';')}></div>
+      resolvedDisabled && `${prefix}-handle-disabled`, classes.handle]}
+    data-ant-slider-part="handle" aria-hidden="true"
+    style={inlineStyleText(orientation === 'horizontal' ? `left:${position}%` : `top:${position}%`,
+      styles.handle)}></div>
   <!-- svelte-ignore a11y_role_supports_aria_props_implicit (AriaRequired preserves the upstream Slider prop. Native required is passed separately.) -->
   <input
     {...attributes}
@@ -690,7 +686,10 @@
         <button type="button" class={[`${prefix}-mark-text`, 'slider-mark',
           isIncluded(mark.value) && `${prefix}-mark-text-active`]}
           aria-label={typeof mark.label === 'boolean' ? String(mark.value) : undefined}
-          style={`${sliderRangePosition(direction, mark.value, options.min, options.max)};${mark.style ?? ''}`}
+          style={inlineStyleText(
+            sliderRangePosition(direction, mark.value, options.min, options.max),
+            mark.style
+          )}
           disabled={resolvedDisabled} onpointerdown={event => event.preventDefault()}
           onclick={() => handleMark(mark.value)}>
           {#if typeof mark.label === 'function'}{@render mark.label()}{:else if typeof mark.label !== 'boolean'}{mark.label}{/if}

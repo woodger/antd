@@ -7,6 +7,9 @@ import {
 import type { CSSProperties, CSSPropertyValue, CSSStyle } from './inline-style.types';
 
 type StyleLayer = string | CSSProperties;
+type ComputedStyle = readonly (readonly [string, string])[];
+
+export type InlineStyleInput = CSSStyle | ComputedStyle | undefined;
 
 const styleLayers = Symbol('inline-style-layers');
 type GroupedStyles = CSSProperties & { [styleLayers]: readonly StyleLayer[] };
@@ -107,11 +110,33 @@ export function mergeInlineStyleLayers(
   return Object.defineProperty(properties, styleLayers, { value: present });
 }
 
-/** Keeps property values separate for consumers that update the native style declaration. */
-export function inlineStyleEntries(
-  ...layers: readonly (CSSStyle | undefined)[]
-): InlineStyleEntries {
-  return resolveStyleEntries(presentLayers(layers));
+/** Recognizes generated values already represented as single CSS declarations. */
+function isComputedStyle(style: InlineStyleInput): style is ComputedStyle {
+  return Array.isArray(style);
+}
+
+/** Identifies layers that the native updater can use directly. */
+function isDeclarationLayer(
+  style: InlineStyleInput
+): style is string | ComputedStyle | null | undefined {
+  return style == null || typeof style === 'string' || isComputedStyle(style);
+}
+
+/** Resolves object clears while keeping generated property values separate for the DOM updater. */
+export function resolveInlineStyleLayers(
+  layers: readonly InlineStyleInput[],
+  readText?: (style: string) => string
+): readonly InlineStyleLayer[] {
+  if (layers.every(isDeclarationLayer)) {
+    return layers.map(layer => layer ?? undefined);
+  }
+
+  const styles = layers.map(layer => {
+    if (isComputedStyle(layer)) return Object.fromEntries(layer);
+    return typeof layer === 'string' && readText ? readText(layer) : layer;
+  });
+
+  return [resolveStyleEntries(presentLayers(styles))];
 }
 
 /** Serializes CSS objects while preserving the original priority of CSS text. */

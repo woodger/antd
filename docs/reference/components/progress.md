@@ -136,6 +136,9 @@ replaces it. Callbacks receive defaults for `type`, `percent`, `size`,
 `showInfo`, and `percentPosition`. Root styles apply in order: provider
 `styles.root`, provider `style`, local `styles.root`, and local
 `style`. Individual slot styles follow calculated sizes and colors.
+Direct and slot styles accept CSS text or CSS objects. In a CSS
+object, a property set to `null` clears that inline declaration,
+including generated line dimensions and SVG path properties.
 `prefixCls` changes the BEM classes. `undefined` and the empty string
 inherit `ConfigProvider.prefixCls` (`ant-progress` by default).
 `bind:nativeElement` returns the current root after mount and clears

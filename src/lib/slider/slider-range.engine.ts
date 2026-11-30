@@ -1,6 +1,7 @@
 // Solves restrictions for Slider pens. Disabled separates sections of the range, and the movement
 // takes into account the step, marks and minimum gap. Algorithms @rc-component/slider 1.1.1; MIT,
 // see vendor/LICENSE.rc-slider.
+import type { CSSStyle } from '../style/inline-style.types';
 import type { SliderRangeConfig, SliderMarks, SliderMarkContent } from './slider-range.types';
 import type { SliderDirection } from './slider.engine';
 
@@ -8,7 +9,7 @@ export interface SliderRangeOptions {
   min: number;
   max: number;
   step: number | null;
-  marks: readonly { value: number; label?: SliderMarkContent; style?: string; }[];
+  marks: readonly { value: number; label?: SliderMarkContent; style?: CSSStyle; }[];
   allowCross: boolean;
   pushable: false | number | null;
   disabled: boolean | readonly boolean[];
