@@ -23,6 +23,13 @@ on search input and is skipped on selection. A free value passes an empty
 object as the second onChange argument. Clearing the value list passes undefined.
 The Svelte API omits the React option.props wrapper.
 
+`AutoCompleteOption.style` accepts CSS text and CSS objects. The option
+style applies after `styles.popup.listItem`. A property set to `null`
+clears its inline declaration. The AutoComplete wrapper forwards
+`undefined` for an omitted `styles.popup.listItem`, replacing the
+shared Select provider style for that slot.
+[Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
+
 FilterOption defaults to false, matching rc-select combobox runtime. True
 matches value case-insensitively and preserves whitespace and Unicode forms.
 A matching group keeps all its children. Other groups filter their children.

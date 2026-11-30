@@ -34,7 +34,8 @@ export interface AutoCompleteOption {
   disabled?: boolean;
   title?: string;
   class?: string;
-  style?: string;
+  /** Inline CSS for the option. Authored properties take precedence over styles.popup.listItem. */
+  style?: SelectStyle;
 }
 export interface AutoCompleteGroup {
   label?: string | number | Snippet;

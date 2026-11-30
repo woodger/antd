@@ -53,8 +53,11 @@ Group metadata is separate from raw records. Option `title`,
 `className`, CSS object `style`, and allowed DOM, data, and ARIA
 attributes pass to the native button. Mapped fields stay out
 of the DOM. The physical group heading uses only `className`,
-`title`, and content. Native CSS strings and the `class` alias
-are retained.
+`title`, and content. `SelectOption.style` accepts CSS text and CSS
+objects. An option's own CSS properties take precedence over
+`styles.popup.listItem`. A property set to `null` clears its
+inline declaration. Use `class` as a native alias for `className`.
+[Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
 `onChange` runs when the sequence of values changes. `onSelect`
 runs on every selection, including repeated single selection.

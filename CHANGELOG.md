@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in the public Select and AutoComplete option types.
 - Accept CSS objects in Typography, its actions, and its text editor.
 - Accept CSS objects on TreeSelect data and declarative nodes.
 - Accept CSS objects in Tree and DirectoryTree styles, including per-node styles.

@@ -5703,6 +5703,18 @@
           "note": "Antd6.6.8/rc-select1.10.1/virtual-list1.5.1: измеряемый inner holder/filler, inherited virtual=true с local own undefined override, false width gate (numeric0 не отключает), listHeight256/zero без cap, listItemHeight=controlHeight/zero без окна и showScrollBar true/false/optional. Исходные keys/index, variable height и группы AC измеряются; public scrollTo(number=index либо key/index/align/offset/getSize/top/left), focus(FocusOptions)/blur, отдельные bindable nativeElement/inputElement, nullable Promise-last onActive и active соседний srlist. Parent model сохраняет offsets/cache между conditional Select DOM и memo коллекцию закрытого popup; AC сохраняет прежний retained DOM. Первичные72 raw Source cases/422actions и72 closed SSR не изменяются. Закрытый positional Source bug (DOM572/window500 после closed top500) не повторяется: Native применяет очередь к видимому holder; отдельные2 actual public Source owner counterparts/50actions сохраняют согласованное окно. Прежний Native текст empty сохраняется с2 actual public notFoundContent counterparts/14actions. Native controlled search/selected editor/connected blur и valid ARIA links сохраняются отдельными узкими baseline guards; полная Source parity этих границ не заявлена. Остальные Select data/render/semantic/config/motion API остаются отдельным объёмом. Отдельный lazy getSize cache сохраняет уже запрошенный префикс текущего render, а новые ключи читает по текущим измерениям; opt-in ограничен Select adapter и не меняет прежние Tree/Listy callbacks. Четыре independently repeated Source edge cases/14actions фиксируют empty-string option/value и группы с estimate16/32, включая полный порядок2/3 вызовов getSize. Восемь Source initialization counterexamples отдельно проверяют same-target/no-op, genuine600→572 и untrusted UIEvent: Native публикует реальные события и не публикует один внутренний restore нового holder. Первый Source frame до align сохраняется raw, full layout сравнивается после стабильного align. Два selected-hover counterparts используют явно завершённый public scrollIntoView перед настоящим mouse hover; обычные Source72/422 и исходный driver сохранены. Один actual Source controlled-query owner/18actions отключает onSearch только пока owner закрыт; query и все callbacks сравниваются целиком, helper меняет лишь доказанные старой Native сборкой editor value/caret. После disconnect/unmount сохранённые DOM refs не вызывают новые scroll callbacks."
         },
         {
+          "id": "css-object-option-styles",
+          "title": "CSS-объекты в стилях опций",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/browser/fixtures/ant-design-select-option-css-object-reference.json",
+            "tests/browser/style/select-option-css-object.spec.ts"
+          ],
+          "note": "AutoCompleteOption.style принимает CSS-текст и объекты. Обёртка передаёт undefined для опущенного styles.popup.listItem, как UMD. Два захвата UMD 6.6.8 подтверждают CSS и onSelect. После гидратации и обновления сохранены строки, фокус, выделение и клавиатурный выбор."
+        },
+        {
           "id": "raw-option-data",
           "title": "FieldNames, один уровень групп, raw callbacks и option attrs",
           "state": "supported",
@@ -13020,6 +13032,18 @@
             "tests/browser/select/select-virtual.spec.ts"
           ],
           "note": "ListHeight256 ограничивает внутренний holder; actual physical padding/border popup добавляются снаружи при border-box и content-box. ListHeight0 снимает cap по truthy gate Source. Восемь independently repeated public-CSS Source cases/32actions продолжают проверять геометрию и physical CSS, новая virtual-list feature проверяет измеряемые строки, live sizing и исходный scroll-event target. Прежний внешний height inset adapter заменён внутренним viewport."
+        },
+        {
+          "id": "css-object-option-styles",
+          "title": "CSS-объекты в стилях опций",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/types.ts",
+            "tests/browser/fixtures/ant-design-select-option-css-object-reference.json",
+            "tests/browser/style/select-option-css-object.spec.ts"
+          ],
+          "note": "SelectOption.style принимает CSS-текст и объекты. Проверены приоритет опции, очистка свойств и наследование styles.popup.listItem. Два захвата UMD 6.6.8 подтверждают CSS и onSelect. После гидратации и обновления сохранены строки, фокус, выделение и клавиатурный выбор."
         },
         {
           "id": "raw-option-data",
