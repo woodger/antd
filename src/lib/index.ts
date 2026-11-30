@@ -1244,6 +1244,7 @@ export type {
   CascaderPopupAlign,
   CascaderSlots,
   CascaderSemantic,
+  CascaderSemanticInfo,
   CascaderSemanticValue,
   CascaderStyleSlots,
   CascaderStyles,

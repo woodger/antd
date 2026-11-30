@@ -75,17 +75,21 @@ export type CascaderSlots<Value> = Partial<Record<
   popup?: Value | Partial<Record<'root' | 'list' | 'listItem', Value>>;
 };
 
+interface CascaderSemanticState {
+  disabled: boolean;
+  size: ComponentSize;
+  variant: 'outlined' | 'borderless' | 'filled' | 'underlined';
+  /** Resolved Form status. The local Cascader.status accepts error or warning. */
+  status?: FormValidateStatus;
+}
+
+/** ConfigProvider callbacks can serve Cascaders with different option and editor types. */
 export interface CascaderSemantic {
-  props: {
+  props: CascaderSemanticState & {
     multiple?: boolean;
     options?: readonly CascaderOptionData[];
     value?: CascaderValue<boolean, CascaderPathSegment>;
     open?: boolean;
-    disabled: boolean;
-    size: ComponentSize;
-    variant: 'outlined' | 'borderless' | 'filled' | 'underlined';
-    /** Resolved Form status. The local Cascader.status accepts error or warning. */
-    status?: FormValidateStatus;
     animation?: string;
     transitionName?: string;
     choiceTransitionName?: string;
@@ -96,16 +100,28 @@ export interface CascaderSemantic {
   };
 }
 
-export type CascaderSemanticValue<Value> = CascaderSlots<Value>
-  | ((info: CascaderSemantic) => CascaderSlots<Value> | undefined);
+/** Local callbacks use the authored props and the four resolved presentation props. */
+export interface CascaderSemanticInfo<
+  OptionType extends CascaderOptionData = CascaderOption,
+  Multiple extends boolean = false,
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
+> extends CascaderSemantic {
+  props: Omit<CascaderProps<OptionType, Multiple, ValueField, EditorElement>,
+    keyof CascaderSemanticState | 'nativeElement' | 'inputElement'>
+    & CascaderSemanticState & Record<string, unknown>;
+}
+
+export type CascaderSemanticValue<Value, Info extends CascaderSemantic = CascaderSemantic> =
+  CascaderSlots<Value> | ((info: Info) => CascaderSlots<Value> | undefined);
 
 /** Flat CSS slots and the independent popup root, list, and list-item styles. */
 export type CascaderStyleSlots = Omit<CascaderSlots<CSSStyle>, 'popup'> & {
   popup?: string | Partial<Record<'root' | 'list' | 'listItem', CSSStyle>>;
 };
 
-export type CascaderStyles = CascaderStyleSlots
-  | ((info: CascaderSemantic) => CascaderStyleSlots | undefined);
+export type CascaderStyles<Info extends CascaderSemantic = CascaderSemantic> = CascaderStyleSlots
+  | ((info: Info) => CascaderStyleSlots | undefined);
 
 /** Inherited Cascader styling. Panel inherits only expandIcon and loadingIcon. */
 export interface CascaderConfig {
@@ -255,8 +271,11 @@ export interface CascaderProps<
   size?: ComponentSize;
   status?: 'error' | 'warning';
   variant?: CascaderSemantic['props']['variant'];
-  classNames?: CascaderSemanticValue<string>;
-  styles?: CascaderStyles;
+  classNames?: CascaderSemanticValue<string,
+    NoInfer<CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>>>;
+  styles?: CascaderStyles<
+    NoInfer<CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>>
+  >;
   style?: CSSStyle;
   /** @defaultValue false */
   popupMatchSelectWidth?: boolean | number;

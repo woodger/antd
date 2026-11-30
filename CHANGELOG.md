@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Infer Cascader option, path, and editor types in semantic callbacks.
 - Open date and time pickers from their selectors and report native selector mouse events.
 - Support nullable panel dates and independent endpoint views in date and time pickers.
 - Support DatePicker and RangePicker editor key callbacks and their confirmation order.
@@ -112,6 +113,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve the authored presence of `multiple` in Cascader semantic callbacks.
 - Apply numeric page sizes from aliased Select option values.
 - Give authored picker panel, footer, and cell controls native pointer focus.
 - Preserve uncontrolled Tabs selection when the owner updates other props.

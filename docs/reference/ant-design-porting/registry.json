@@ -6527,13 +6527,29 @@
         },
         {
           "id": "advanced-api",
-          "title": "React diagnostics and generic semantic props",
+          "title": "Inherited selector controls and React development diagnostics",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "React development warnings and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, choiceTransitionName, value field inference, and the replacement editor have their own verified entries."
+          "note": "Remaining inherited types include components.root, suffix, allowClear.label, maxCount, maxLength, and showScrollBar from rc-select 1.10.1. Two Ant Design 6.6.8 UMD browser probes matched for suffix callback data and null fallback to suffixIcon, an authored clear label, unrestricted input with maxLength=2, and maxCount=1 blocking multiple-mode typing while still letting a user select another column option. The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+        },
+        {
+          "id": "semantic-input-types",
+          "title": "Typed local semantic callbacks with authored prop identity",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/reference/ant-design-cascader-semantic-reference.json",
+            "tests/browser/fixtures/CascaderSemanticFixtures.svelte",
+            "tests/browser/cascader/cascader-semantic.spec.ts",
+            "tests/package/cascader/cascader-semantic.ssr.test.ts",
+            "tests/package/cascader/cascader-semantic.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, published UMD and React 18.3.1. Two identical captures verify six browser and six DOM-free SSR frames across omitted and explicit multiple, mapped scalar and nested paths, and provider and Form overrides. The callbacks see original options, fields, search configuration, controlled or default paths, and open props. Only size, variant, disabled, and status are resolved. Native keeps its medium default when Source leaves size undefined. Local classNames and styles expose CascaderSemanticInfo with the option type, path shape, value field, and editor. The shared CascaderSemantic contract stays available for provider callbacks. The browser tests verify a stable focused editor during live changes."
         },
         {
           "id": "choice-transition-option",

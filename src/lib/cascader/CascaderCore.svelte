@@ -16,7 +16,7 @@
     CascaderPathSegment,
     CascaderProps,
     CascaderSearchConfig,
-    CascaderSemantic,
+    CascaderSemanticInfo,
     CascaderSlots,
     CascaderStyleSlots
   } from './cascader.types';
@@ -220,10 +220,10 @@
     ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let resolvedVariant = $derived(variantContext.variant);
-  let semantic = $derived({
+  type SemanticInfo = CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>;
+  let semantic: SemanticInfo = $derived({
     props: {
       ...semanticProps,
-      multiple,
       disabled: blocked,
       size: resolvedSize,
       variant: resolvedVariant,
@@ -232,7 +232,7 @@
   });
   /** Evaluates a class or style callback with the currently resolved field props. */
   function resolveSlots<Slots extends CascaderSlots<string> | CascaderStyleSlots>(
-    value: Slots | ((info: CascaderSemantic) => Slots | undefined) | undefined
+    value: Slots | ((info: SemanticInfo) => Slots | undefined) | undefined
   ) {
     return typeof value === 'function' ? value(semantic) : value;
   }

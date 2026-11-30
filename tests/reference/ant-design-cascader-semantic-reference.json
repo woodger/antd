@@ -1,0 +1,217 @@
+{
+  "reference": {
+    "antDesign": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+  },
+  "profiles": {
+    "default": {
+      "warnings": [],
+      "frames": [
+        {
+          "phase": 0,
+          "props": {
+            "authored": {
+              "options": "absent",
+              "fieldNames": "absent",
+              "showSearch": "absent",
+              "value": "absent",
+              "defaultValue": "absent",
+              "multiple": "absent",
+              "open": "absent",
+              "defaultOpen": "absent"
+            },
+            "value": null,
+            "defaultValue": null,
+            "multiple": null,
+            "open": null,
+            "defaultOpen": null,
+            "field": null,
+            "searchValue": null,
+            "region": null,
+            "presentation": {
+              "disabled": false,
+              "size": null,
+              "variant": "outlined",
+              "status": null
+            }
+          }
+        },
+        {
+          "phase": 1,
+          "props": {
+            "authored": {
+              "options": "absent",
+              "fieldNames": "absent",
+              "showSearch": "absent",
+              "value": "absent",
+              "defaultValue": "absent",
+              "multiple": "same",
+              "open": "absent",
+              "defaultOpen": "absent"
+            },
+            "value": null,
+            "defaultValue": null,
+            "multiple": null,
+            "open": null,
+            "defaultOpen": null,
+            "field": null,
+            "searchValue": null,
+            "region": null,
+            "presentation": {
+              "disabled": false,
+              "size": null,
+              "variant": "outlined",
+              "status": null
+            }
+          }
+        }
+      ]
+    },
+    "single": {
+      "warnings": [
+        "Warning: `value` in Cascader options should not be `null`."
+      ],
+      "frames": [
+        {
+          "phase": 0,
+          "props": {
+            "authored": {
+              "options": "same",
+              "fieldNames": "same",
+              "showSearch": "same",
+              "value": "same",
+              "defaultValue": "absent",
+              "multiple": "absent",
+              "open": "same",
+              "defaultOpen": "absent"
+            },
+            "value": [
+              null
+            ],
+            "defaultValue": null,
+            "multiple": null,
+            "open": false,
+            "defaultOpen": null,
+            "field": "code",
+            "searchValue": "",
+            "region": "east",
+            "presentation": {
+              "disabled": false,
+              "size": "large",
+              "variant": "filled",
+              "status": null
+            }
+          }
+        },
+        {
+          "phase": 1,
+          "props": {
+            "authored": {
+              "options": "same",
+              "fieldNames": "same",
+              "showSearch": "same",
+              "value": "same",
+              "defaultValue": "absent",
+              "multiple": "same",
+              "open": "same",
+              "defaultOpen": "absent"
+            },
+            "value": [
+              0
+            ],
+            "defaultValue": null,
+            "multiple": false,
+            "open": true,
+            "defaultOpen": null,
+            "field": "code",
+            "searchValue": "Zero",
+            "region": "south",
+            "presentation": {
+              "disabled": false,
+              "size": "small",
+              "variant": "borderless",
+              "status": "error"
+            }
+          }
+        }
+      ]
+    },
+    "multiple": {
+      "warnings": [],
+      "frames": [
+        {
+          "phase": 0,
+          "props": {
+            "authored": {
+              "options": "same",
+              "fieldNames": "same",
+              "showSearch": "absent",
+              "value": "absent",
+              "defaultValue": "same",
+              "multiple": "same",
+              "open": "absent",
+              "defaultOpen": "same"
+            },
+            "value": null,
+            "defaultValue": [
+              [
+                "west"
+              ]
+            ],
+            "multiple": true,
+            "open": null,
+            "defaultOpen": true,
+            "field": "slug",
+            "searchValue": null,
+            "region": "coastal",
+            "presentation": {
+              "disabled": true,
+              "size": "large",
+              "variant": "underlined",
+              "status": "warning"
+            }
+          }
+        },
+        {
+          "phase": 1,
+          "props": {
+            "authored": {
+              "options": "same",
+              "fieldNames": "same",
+              "showSearch": "absent",
+              "value": "same",
+              "defaultValue": "same",
+              "multiple": "same",
+              "open": "same",
+              "defaultOpen": "same"
+            },
+            "value": [
+              [
+                "south"
+              ]
+            ],
+            "defaultValue": [
+              [
+                "west"
+              ]
+            ],
+            "multiple": true,
+            "open": false,
+            "defaultOpen": true,
+            "field": "slug",
+            "searchValue": null,
+            "region": "hill",
+            "presentation": {
+              "disabled": false,
+              "size": "small",
+              "variant": "outlined",
+              "status": "error"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1301,6 +1301,11 @@
     "root": "cascader-style-fixture"
   },
   {
+    "id": "cascader-semantic",
+    "module": "./CascaderSemanticFixtures.svelte",
+    "root": "cascader-semantic-fixture"
+  },
+  {
     "id": "cascader-alignment",
     "module": "./CascaderAlignmentFixtures.svelte",
     "root": "cascader-alignment-fixture"

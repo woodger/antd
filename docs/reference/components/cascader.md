@@ -129,10 +129,18 @@ CSS text retains its declaration order.
 `ConfigProvider.cascader.clearIcon` and defaults to the standard Ant
 icon. An `allowClear` object is passed through without inheritance. Its
 missing or falsy `clearIcon` falls back to `×`. Semantic callbacks
-receive the original props, including raw `multiple`, and resolved
-`disabled`, `size`, `variant`, and `status`. Their `value` can include
-nullable path segments. Panel inherits disabled
-state, direction, and expand and loading icons. Cascader's root
+receive the original props and resolved `disabled`, `size`, `variant`,
+and `status`. Omitted props stay absent and an explicitly supplied
+`multiple` retains its value, including `undefined` and `false`.
+Local `classNames` and `styles` infer the option type, mapped value
+field, selection mode, and editor type from the Cascader props. Use
+`CascaderSemanticInfo` to type a reusable local callback.
+`ConfigProvider.cascader` callbacks keep the shared `CascaderSemantic`
+contract because a provider can serve several option types.
+[React observations](../../../tests/reference/ant-design-cascader-semantic-reference.json) ·
+[Package type checks](../../../tests/package/cascader/cascader-semantic.types.ts)
+
+Panel inherits disabled state, direction, and expand and loading icons. Cascader's root
 `class` and `style` and popup semantic configuration do not apply to
 Panel. Themes and compact mode use the library's current tokens, and
 the locale comes from the shared ConfigProvider.
@@ -246,7 +254,7 @@ the editor and shell through hydration.
 Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
 SSR avoids DOM access and `loadData` calls.
-React development warnings and fully generic semantic props remain open.
+React development diagnostics are tracked in the porting registry.
 
 A nonempty `prefixCls` sets the namespace for the Select control and
 Cascader columns or Panel. An empty value inherits independent shared
