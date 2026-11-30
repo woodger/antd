@@ -19117,7 +19117,10 @@
         "src/lib/collapse/collapse-events.engine.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-collapse-css-object-reference.json",
+        "tests/browser/collapse/collapse-css-object.spec.ts",
+        "tests/package/collapse/collapse-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -19152,9 +19155,12 @@
             "tests/package/collapse/collapse.ssr.test.ts",
             "tests/browser/collapse/collapse-source.spec.ts",
             "tests/browser/fixtures/ant-design-collapse-reference.json",
-            "tools/ant-design-css-recipes.json"
+            "tools/ant-design-css-recipes.json",
+            "tests/browser/fixtures/ant-design-collapse-css-object-reference.json",
+            "tests/browser/collapse/collapse-css-object.spec.ts",
+            "tests/package/collapse/collapse-css-object.ssr.test.ts"
           ],
-          "note": "Root/header/title/body/icon object/function slots с resolved size/bordered/placement; root context slots→context style→local slots→local style, item overrides last. Header относится к native button, body к содержимому. Root/item data/ARIA, item id/class/style и rootClassName; nativeElement/ref — DOM root, cleanup при unmount. Header/content/borderless padding/Bg, aliases/algorithm, zero, cssVar prefix/key, dark/compact и 49 CSS rules. 81 UMD-сценарий, live config/theme/prefix, focus/selection/refs и callback/lifecycle traces."
+          "note": "Root/header/title/body/icon object/function slots с resolved size/bordered/placement; root context slots→context style→local slots→local style, item overrides last. Header относится к native button, body к содержимому. Root/item data/ARIA, item id/class/style и rootClassName; nativeElement/ref — DOM root, cleanup при unmount. Header/content/borderless padding/Bg, aliases/algorithm, zero, cssVar prefix/key, dark/compact и 49 CSS rules. 81 UMD-сценарий, live config/theme/prefix, focus/selection/refs и callback/lifecycle traces. CSS-объекты в пяти слотах проверены по исходному порядку провайдера, Collapse и элемента. Редактор, выделение и фокус сохраняются при обновлении."
         },
         {
           "id": "native-boundaries",
@@ -19192,9 +19198,12 @@
             "tests/browser/fixtures/ant-design-structure-prefix-reference.json",
             "tests/browser/structure-prefix-metrics.ts",
             "tests/browser/config-provider/structure-prefix.spec.ts",
-            "tests/package/config-provider/structure-prefix.ssr.test.ts"
+            "tests/package/config-provider/structure-prefix.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-collapse-css-object-reference.json",
+            "tests/browser/collapse/collapse-css-object.spec.ts",
+            "tests/package/collapse/collapse-css-object.ssr.test.ts"
           ],
-          "note": "Общий и локальный prefixCls поддержаны отдельной feature; React development diagnostics ещё не перенесены. Прежние Native lifecycle, accessibility и Svelte contracts сохранены."
+          "note": "Общий и локальный prefixCls поддержаны отдельной feature; React development diagnostics ещё не перенесены. Прежние Native lifecycle, accessibility и Svelte contracts сохранены. Прямые стили и семантические слоты принимают CSS-текст и CSS-объекты."
         },
         {
           "id": "item-dom-api",
@@ -19204,9 +19213,12 @@
           "evidence": [
             "src/lib/collapse/collapse-events.engine.ts",
             "tests/package/collapse/collapse.ssr.test.ts",
-            "tests/browser/collapse/collapse-source.spec.ts"
+            "tests/browser/collapse/collapse-source.spec.ts",
+            "tests/browser/fixtures/ant-design-collapse-css-object-reference.json",
+            "tests/browser/collapse/collapse-css-object.spec.ts",
+            "tests/package/collapse/collapse-css-object.ssr.test.ts"
           ],
-          "note": "HeaderClass, HTML attributes, camelCase/capture aliases поверх native Svelte delegated events. Callback item.ref node/null, замена callback и стабильность при label update; SSR не вызывает refs. Native currentTarget и click/capture/bubble/stop/prevent/focus/key/mouse traces совпадают с изученными Source сценариями. React SyntheticEvent/input change normalization и RefObject не создаются; keyboard activation остаётся native button, refs используют post-DOM lifecycle Svelte."
+          "note": "HeaderClass, HTML attributes, camelCase/capture aliases поверх native Svelte delegated events. Callback item.ref node/null, замена callback и стабильность при label update; SSR не вызывает refs. Native currentTarget и click/capture/bubble/stop/prevent/focus/key/mouse traces совпадают с изученными Source сценариями. React SyntheticEvent/input change normalization и RefObject не создаются; keyboard activation остаётся native button, refs используют post-DOM lifecycle Svelte. Объекты style и styles элемента проверены при очистке и восстановлении деклараций, в SSR и в Chromium. expandIcon получает сериализованный CSS для прямого использования в Snippet."
         },
         {
           "id": "global-prefix-cls",

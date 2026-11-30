@@ -5,6 +5,8 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getCollapsePrefixCss } from './collapse-prefix.engine';
   import CollapseItemView from './CollapseItemView.svelte';
   import { provideCollapse } from './collapse-context';
@@ -82,14 +84,16 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: CollapseSemanticSlots = {};
-    const slots: CollapseSemanticSlots = {};
+    const slots: CollapseSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'header', 'title', 'body', 'icon'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
-        inheritedStyles?.[slot], slot === 'root' && config.collapse?.style,
-        localStyles?.[slot], slot === 'root' && style
-      ].filter(Boolean).join(';');
+      slots[slot] = mergeInlineStyleLayers(
+        inheritedStyles?.[slot],
+        slot === 'root' ? config.collapse?.style : undefined,
+        localStyles?.[slot],
+        slot === 'root' ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -230,14 +234,16 @@
     classNames: CollapseSemanticSlots,
     styles: CollapseSemanticSlots
   ): CollapseExpandIconInfo {
-    const { key, label, ref: _ref, ...panelProps } = item;
+    const { key, label, ref: _ref, style: itemStyle, ...panelProps } = item;
+    const wrapperStyle = itemStyle == null ? undefined : inlineStyleText(itemStyle);
 
     return {
-      ...panelProps, panelKey: key, header: label, isActive: open,
+      ...panelProps, ...('style' in item ? { style: wrapperStyle } : undefined),
+      panelKey: key, header: label, isActive: open,
       accordion: props.accordion, collapsible: item.collapsible ?? props.collapsible,
       prefixCls: prefix, destroyOnHidden: item.destroyOnHidden ?? rootDestroy,
       classNames: { ...semantics.classes, ...classNames },
-      styles: { ...semantics.styles, ...styles },
+      styles: { root: inlineStyleText(semantics.styles.root), ...styles },
       onItemClick: key => {
         if (getCollapseTrigger(item, collapsible) !== 'disabled') toggle(key, undefined, item);
       }
@@ -294,7 +300,7 @@
     !bordered && `${prefix}-borderless`, ghost && `${prefix}-ghost`,
     config.direction === 'rtl' && `${prefix}-rtl`, config.collapse?.class, className,
     rootClassName, semantics.classes.root, componentTheme.className
-  ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}>
   {#each items as item (item.key)}
     <CollapseItemView {item} />
   {:else}<div class="ant-collapse-empty">{config.locale.emptyText}</div>{/each}

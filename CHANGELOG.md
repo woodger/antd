@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Collapse, including provider slots and panel styles.
 - Accept CSS objects in Card, Meta, Grid, and Descriptions, including cell styles.
 - Accept CSS objects in Flex, Space, and Layout, including Compact, Addon, and Sider styles.
 - Accept CSS objects in Message and Notification styles, including provider and holder layers.

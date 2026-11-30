@@ -5,6 +5,7 @@
   import CollapsePanel from './CollapsePanel.svelte';
   import { useCollapse } from './collapse-context';
   import { useConfig } from '../config-provider/config-context';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getCollapseTrigger } from './collapse.engine';
   import { collapseItemAttributes } from './collapse-events.engine';
   import type { CollapseItem, CollapseSemanticSlots } from './collapse.types';
@@ -40,8 +41,7 @@
   let itemStyles = $derived.by(() => {
     const result: CollapseSemanticSlots = {};
     for (const slot of ['header', 'title', 'body', 'icon'] as const) {
-      result[slot] = [parent?.styles[slot], item.styles?.[slot]]
-        .filter(Boolean).join(';');
+      result[slot] = inlineStyleText(parent?.styles[slot], item.styles?.[slot]);
     }
     return result;
   });
@@ -136,7 +136,7 @@
 <div {...attributes} bind:this={nativeElement} id={item.id} data-collapse-key={item.key} data-ant-collapse-part="item" class={[
   `${prefix}-item`, open && `${prefix}-item-active`,
   mode === 'disabled' && `${prefix}-item-disabled`, item.class
-]} style={item.style}>
+]} style={item.style == null ? undefined : inlineStyleText(item.style)}>
   <div data-ant-collapse-part="header" class={[
     item.headerClass, `${prefix}-header`, mode === 'icon' && `${prefix}-collapsible-icon`
   ]}>

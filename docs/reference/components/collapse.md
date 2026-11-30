@@ -104,13 +104,18 @@ Semantic objects or functions support `root`, `header`, `title`,
 `bordered`, and `expandIconPlacement`. Root styles apply after
 component variables in this order: context slots, context `style`,
 local slots, local `style`. Item slots add classes and override
-styles. The header slot applies to the native button and the body
+styles. Direct and semantic styles accept CSS text or objects on
+the provider, Collapse, and each item. A property set to `null` or
+`''` clears an earlier declaration. The `expandIcon` Snippet receives
+the resolved styles as CSS text for direct use on Svelte elements.
+The header slot applies to the native button and the body
 slot to the inner content. `extra` remains outside the button.
 Item `id`, `class`, `style`, and data and ARIA attributes apply to
 the panel wrapper. `rootClassName` applies to the root.
 `bind:nativeElement` and `bind:ref` receive the `HTMLDivElement` after
 mount and clear on unmount. Configuration, theme, and prefix changes
 preserve panels and fields.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-collapse-css-object-reference.json) · [Browser test](../../../tests/browser/collapse/collapse-css-object.spec.ts)
 
 `theme.components.Collapse` applies all ten tokens:
 `headerPadding`, `headerPaddingSM`, `headerPaddingLG`, `headerBg`,

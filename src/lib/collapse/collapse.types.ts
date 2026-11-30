@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { CollapseItemEvents } from './collapse-events.engine';
 export type { CollapseItemEvents } from './collapse-events.engine';
 import type { ComponentSize } from '../types';
@@ -8,14 +9,14 @@ export type CollapseTrigger = 'header' | 'icon' | 'disabled';
 export type CollapseActiveKey = string | number | readonly (string | number)[];
 export type CollapseContent = string | number | boolean | null | Snippet
   | readonly (CollapseContent | undefined)[];
-export interface CollapseItemSemanticSlots {
-  header?: string;
-  title?: string;
-  body?: string;
-  icon?: string;
+export interface CollapseItemSemanticSlots<Value = string> {
+  header?: Value;
+  title?: Value;
+  body?: Value;
+  icon?: Value;
 }
-export interface CollapseSemanticSlots extends CollapseItemSemanticSlots {
-  root?: string;
+export interface CollapseSemanticSlots<Value = string> extends CollapseItemSemanticSlots<Value> {
+  root?: Value;
 }
 export interface CollapseSemanticInfo {
   props: CollapseProps & {
@@ -24,8 +25,8 @@ export interface CollapseSemanticInfo {
     expandIconPlacement: 'start' | 'end';
   };
 }
-export type CollapseSemantic = CollapseSemanticSlots
-  | ((info: CollapseSemanticInfo) => CollapseSemanticSlots | undefined);
+export type CollapseSemantic<Value = string> = CollapseSemanticSlots<Value>
+  | ((info: CollapseSemanticInfo) => CollapseSemanticSlots<Value> | undefined);
 
 /** Readonly item. The key defaults to the string index, and onChange always receives strings. */
 export interface CollapseItem extends Omit<
@@ -46,17 +47,23 @@ export interface CollapseItem extends Omit<
   /** The callback ref receives a node after mount and null on ref replacement or unmount. SSR does not invoke it. */
   ref?: (node: HTMLDivElement | null) => void;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Item slots extend shared classes and override shared styles. */
   classNames?: CollapseItemSemanticSlots;
-  styles?: CollapseItemSemanticSlots;
+  styles?: CollapseItemSemanticSlots<CSSStyle>;
   /** Invoked after updating the binding and calling the shared onChange. Disabled items do not invoke it. */
   onItemClick?: (key: string) => void;
   [attribute: `aria-${string}`]: unknown;
   [attribute: `data-${string}`]: unknown;
 }
 /** Panel data for expandIcon. A custom snippet does not rotate automatically. */
-export interface CollapseExpandIconInfo extends Omit<CollapseItem, 'key' | 'label' | 'ref'> {
+export interface CollapseExpandIconInfo extends Omit<
+  CollapseItem, 'key' | 'label' | 'ref' | 'style' | 'styles'
+> {
+  /** CSS text for the panel wrapper. */
+  style?: string;
+  /** Resolved slot styles as CSS text. */
+  styles?: CollapseItemSemanticSlots;
   panelKey: string;
   header?: CollapseContent;
   isActive: boolean;
@@ -101,13 +108,13 @@ export interface CollapseProps {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Local CSS prefix. Omission and an empty string inherit ConfigProvider. */
   prefixCls?: string;
   rootClassName?: string;
   /** The header slot targets the native button and the body slot targets its panel content. */
   classNames?: CollapseSemantic;
-  styles?: CollapseSemantic;
+  styles?: CollapseSemantic<CSSStyle>;
   /** bind:nativeElement and bind:ref receive an HTMLDivElement after mount and undefined on unmount. */
   nativeElement?: HTMLDivElement;
   ref?: HTMLDivElement;
