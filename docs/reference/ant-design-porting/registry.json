@@ -28153,6 +28153,21 @@
           "note": "Два независимых tracks, source success status precedence, railColor и size. PercentPosition inner/outer + start/center/end; внутренний текст вместо status icon и brightness по FastColor. Format получает optional success percent, возвращает string/number/passive Snippet; старый format.length<=1 без success вызывается с одним аргументом. Snippet использует numeric ARIA fallback или явный aria-valuetext. Label clipping для size=24 сохраняет исходный native contract и отдельно сверяется с fresh-build baseline 850ad08; source эталон остаётся неизменным."
         },
         {
+          "id": "structured-format",
+          "title": "Вложенное содержимое Progress.format",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/progress/progress.types.ts",
+            "src/lib/progress/Progress.svelte",
+            "tests/browser/fixtures/ant-design-progress-format-reference.json",
+            "tests/browser/progress/progress-format.spec.ts",
+            "tests/package/progress/progress-format.ssr.test.ts",
+            "docs/reference/components/progress.md"
+          ],
+          "note": "Форматтер поддерживает вложенные readonly-массивы с числом 0 и Snippet. Два захвата UMD для шести режимов проверяют текст, аргументы percent и success, обновление без замены владельца, пустой результат, showInfo и Tooltip миниатюрного круга. Для вложенного содержимого native aria-valuetext сохраняет числовой процент, а Tooltip получает доступное имя из отображённой подписи. SSR сохраняет ленивость микроиндикатора."
+        },
+        {
           "id": "line-steps",
           "title": "Line steps, размеры, цвета и rounding",
           "state": "supported",

@@ -1,6 +1,6 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type ProgressType = 'line' | 'circle' | 'dashboard';
 export type ProgressStatus = 'normal' | 'active' | 'exception' | 'success';
@@ -9,7 +9,7 @@ export type ProgressCircleSize = 'small' | 'medium' | number
 export type ProgressLineSize = ProgressCircleSize
   | { width?: number | string; height?: number; };
 export type ProgressSize = ProgressLineSize;
-export type ProgressContent = string | number | Snippet | null | boolean;
+export type ProgressContent = RenderEmptyContent;
 export type ProgressGradient = { direction?: string; }
   & (Record<string, string> | { from: string; to: string; });
 export interface ProgressSuccess {

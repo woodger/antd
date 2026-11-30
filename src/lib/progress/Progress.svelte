@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import ProgressCircle from './ProgressCircle.svelte';
   import { progressCircleIcons } from './progress-circle-icons';
   import { statusIcons } from '../icon/status-icons';
@@ -254,8 +255,10 @@
   ]} data-ant-progress-part="indicator" data-ant-progress-position={pureLine ? infoPosition : undefined}
     data-ant-progress-icon={Boolean(statusIcon) || undefined}
     style={inlineStyleText(semantics.styles.indicator)}
-    title={typeof text === 'function' ? undefined : valueText}
-    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}<span class="anticon" role="img" aria-label={statusIcon}><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" fill-rule={type === 'line' && resolvedStatus === 'exception' ? 'evenodd' : undefined} aria-hidden="true" focusable="false"><path d={type === 'line' ? statusIcons[resolvedStatus === 'success' ? 'check-circle-filled' : 'close-circle-filled'] : progressCircleIcons[resolvedStatus === 'success' ? 'success' : 'exception']} /></svg></span>{:else if typeof text === 'function'}{@render text()}{:else if typeof text !== 'boolean'}{text}{/if}</span>
+    title={typeof text === 'function' || Array.isArray(text) ? undefined : valueText}
+    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}<span class="anticon" role="img" aria-label={statusIcon}><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" fill-rule={type === 'line' && resolvedStatus === 'exception' ? 'evenodd' : undefined} aria-hidden="true" focusable="false"><path d={type === 'line' ? statusIcons[resolvedStatus === 'success' ? 'check-circle-filled' : 'close-circle-filled'] : progressCircleIcons[resolvedStatus === 'success' ? 'success' : 'exception']} /></svg></span>{:else if typeof text === 'function'}{@render text()}
+    {:else if Array.isArray(text)}<RenderContent value={text} />
+    {:else if typeof text !== 'boolean'}{text}{/if}</span>
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`progress-prefix:${prefix}`} />{/if}<div
