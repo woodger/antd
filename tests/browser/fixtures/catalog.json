@@ -2073,6 +2073,11 @@
     "root": "input-select-fixture"
   },
   {
+    "id": "input-value-spread",
+    "module": "./InputValueSpreadFixtures.svelte",
+    "root": "input-value-spread-fixture"
+  },
+  {
     "id": "table-column-hidden",
     "module": "./TableColumnHiddenFixtures.svelte",
     "root": "table-column-hidden-fixture"

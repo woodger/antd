@@ -7,6 +7,7 @@
   // editor.
   import { untrack } from 'svelte';
   import Input from './Input.svelte';
+  import { createInputValue } from './input-value.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useForm, useFormField } from '../form/form-context';
@@ -19,6 +20,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     action = 'click',
@@ -37,6 +39,7 @@
   }: InputPasswordProps = $props();
 
   const config = useConfig();
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let componentPrefix = $derived(config.getPrefixCls('input-password', customizePrefixCls));
   let inputPrefix = $derived(config.getPrefixCls('input', customizeInputPrefixCls));
   const runtimeStyles = useRuntimeStyles();
@@ -211,7 +214,7 @@
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-password-prefix:${inputPrefix}:${componentPrefix}`} />{/if}<Input
   {...attributes}
-  bind:value
+  bind:value={() => fieldValue.current, fieldValue.update}
   bind:inputElement
   bind:nativeElement
   bind:this={input}

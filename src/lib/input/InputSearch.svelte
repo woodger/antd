@@ -5,6 +5,7 @@
 <script lang="ts">
   // Adds a search button and event to Input. Search uses the field's current text.
   import Input from './Input.svelte';
+  import { createInputValue } from './input-value.svelte';
   import Button from '../button/Button.svelte';
   import SpaceCompact from '../space/SpaceCompact.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -21,6 +22,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     enterButton = false,
@@ -45,6 +47,7 @@
   }: InputSearchProps = $props();
 
   const config = useConfig();
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   const componentTheme = useComponentTheme('Input');
   let componentPrefix = $derived(config.getPrefixCls('input-search', customizePrefixCls));
   let inputPrefix = $derived(config.getPrefixCls('input', customizeInputPrefixCls));
@@ -272,7 +275,7 @@
 {#snippet fieldControl()}
   <Input
     {...inputAttributes}
-    bind:value
+    bind:value={() => fieldValue.current, fieldValue.update}
     bind:inputElement
     bind:nativeElement
     bind:this={input}

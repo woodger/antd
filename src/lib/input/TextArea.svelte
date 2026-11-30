@@ -18,6 +18,7 @@
     textAreaResizeStyle
   } from './textarea.engine';
   import { createTextAreaMeasure, textAreaChangeEvent } from './textarea.dom';
+  import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -26,6 +27,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     defaultValue,
     size,
     status,
@@ -90,6 +92,7 @@
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const initialDefault = untrack(() => defaultValue);
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let useDefault = $state(true);
   let focused = $state(false);
   let mouseDown = $state(false);
@@ -100,7 +103,7 @@
   let wrapper = $state<HTMLSpanElement>();
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
-  let text = $derived(String(value ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
   let explicitResetValue = $derived(attributes.defaultvalue);
   let resetValue = $derived(explicitResetValue === undefined ? text : explicitResetValue);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
@@ -278,7 +281,7 @@
     const notifyLegacy = legacy || event.type === 'compositionend' && raw !== next && next !== text;
     const selection = raw !== next ? [element.selectionStart, element.selectionEnd] : undefined;
     useDefault = false;
-    value = next;
+    fieldValue.update(next);
     if (notifyLegacy)
       onValueChange?.(next);
     onChange?.(textAreaChangeEvent(event, element, next));
@@ -303,7 +306,7 @@
       return;
     }
     useDefault = false;
-    value = '';
+    fieldValue.update('');
     focus();
     onValueChange?.('');
     onChange?.(textAreaChangeEvent(event, element, ''));

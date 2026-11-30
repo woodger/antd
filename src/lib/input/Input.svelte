@@ -17,6 +17,7 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from './input-count.engine';
   import { inputChangeEvent } from './input-event.dom';
+  import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -25,6 +26,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     defaultValue,
     size,
     htmlSize,
@@ -92,6 +94,7 @@
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const initialDefault = untrack(() => defaultValue);
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let useDefault = $state(true);
   let focused = $state(false);
   let composing = false;
@@ -101,7 +104,7 @@
   let numberResetValue = $state<string>();
   const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  let text = $derived(String(value ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
   let nativeType = $derived(type?.toLowerCase());
   let explicitResetValue = $derived(attributes.defaultvalue);
   let resetValue = $derived.by(() => {
@@ -276,7 +279,7 @@
       ? [element.selectionStart, element.selectionEnd]
       : undefined;
     useDefault = false;
-    value = next;
+    fieldValue.update(next);
 
     onValueChange?.(next);
     removePasswordAttribute();
@@ -300,7 +303,7 @@
     }
 
     useDefault = false;
-    value = '';
+    fieldValue.update('');
 
     focus();
     onValueChange?.('');

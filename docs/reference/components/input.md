@@ -17,6 +17,8 @@ the same components as the named imports `InputSearch`, `TextArea`,
 The string bind:value and defaultValue, onValueChange, native oninput, onchange,
 and onblur, attributes, and FormItem associations keep their contracts. External
 updates leave change callbacks untouched. DefaultValue is captured on creation.
+With an omitted value, the draft survives parent updates to props supplied
+through spreads. Function bindings follow the value accepted by their setter.
 Native name, required, maxlength, and readonly stay on the actual input. Class,
 style, and hidden apply to the outermost element. ReadOnly, maxLength, autoComplete,
 and autoFocus are additional camel-case aliases. Lowercase native attributes
