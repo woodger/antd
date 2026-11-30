@@ -53,9 +53,9 @@ export function locateJSONRanges(bytes, pointers) {
     }
     if (first === 123 || first === 91) {
       let depth = 1, position = start + 1;
-      while (depth) {
+      // Bound the scan and check closure once for large original packets.
+      while (depth && position < bytes.length) {
         const code = bytes[position];
-        assert(position < bytes.length);
         if (code === 34) {
           position = endString(position);
         }
@@ -67,6 +67,7 @@ export function locateJSONRanges(bytes, pointers) {
           position++;
         }
       }
+      assert.equal(depth, 0, 'Closed JSON object or array');
       return position;
     }
     let end = start;

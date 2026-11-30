@@ -14,6 +14,7 @@ import { readMaskHydrationSourceProfile, verifyMaskHydrationSourceIntegrity }
   from '../../browser/date-picker-mask-hydration-reference.mjs';
 import { readMaskHydrationPrefixSourceFact, verifyMaskHydrationPrefixSourceIntegrity }
   from '../../browser/date-picker-mask-hydration-prefix-reference.mjs';
+import { digest, locateJSONRanges } from '../../browser/date-picker-mask-hydration-prefix-json.mjs';
 
 it('retains all1618 whole original parts, four manifests, public callers and final Source metadata', () => {
   expect(verifyMaskSourceStoredParts()).toMatchObject({
@@ -296,6 +297,24 @@ it('retains independent React hydration caret, defaults, original nodes and quie
       }
     }
   }
+});
+
+it('checks the exact selected range and rejects truncation in a skipped value', () => {
+  const prefix = '{"ignored":[{"text":"} ]"}';
+  const selected = '{"value":0}';
+  const bytes = Buffer.from(prefix + '],"selected":' + selected + '}');
+  const selectedBytes = Buffer.from(selected);
+  const start = bytes.indexOf(selectedBytes);
+  const pointers = ['/selected'];
+
+  expect(locateJSONRanges(bytes, pointers)).toEqual({
+    '/selected': {
+      start, end: start + selectedBytes.length, bytes: selectedBytes.length,
+      sha256: digest(selectedBytes)
+    }
+  });
+  expect(() => locateJSONRanges(Buffer.from(prefix), pointers))
+    .toThrow('Closed JSON object or array');
 });
 
 it('binds the focused range hydration prefix to original bytes without editing its end field', () => {
