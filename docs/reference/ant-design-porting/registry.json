@@ -20347,11 +20347,20 @@
       "features": [
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Popover content, triggers, and portal lifecycle",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/components/popover.md",
+            "tests/package/popup/overlay-lifecycle.ssr.test.ts",
+            "tests/browser/popup/overlay-content.spec.ts",
+            "tests/browser/popup/overlay-lifecycle.spec.ts",
+            "tests/browser/popup/overlay-style.spec.ts",
+            "tests/browser/popup/overlay-config.spec.ts",
+            "tests/browser/tooltip/tooltip-unique-delegates.spec.ts",
+            "tests/browser/avatar/avatar-group-popover.spec.ts"
+          ],
+          "note": "Reviewed the current Ant Design 6.6.8 Popover declarations and its Tooltip delegation. V1 covers title and content, configured actions, alignment and portals, visibility callbacks, refs, theme and semantic slots, and explicit shared-panel participation. Svelte uses a native dialog surface and retains its trigger attributes and opaque snippets. Differences in cached content and shared presentation remain tracked in their own features."
         },
         {
           "id": "gap-1",
@@ -20359,7 +20368,7 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [],
-          "note": "12 placements, pointAtCenter/object overflow, align/builtinPlacements/onPopupAlign, refs, id/forceRender/zIndex, контейнеры, destroyOnHidden, semantic/config и actions перенесены отдельными features. Fresh cache поддержан для текущих props с отдельной opaque Snippet boundary; motion описан отдельной feature, оставшиеся delegated props требуют переноса. Общий подробный аудит v1 не завершён."
+          "note": "12 placements, pointAtCenter/object overflow, align/builtinPlacements/onPopupAlign, refs, id/forceRender/zIndex, контейнеры, destroyOnHidden, semantic/config и actions перенесены отдельными features. Fresh cache поддержан для текущих props с отдельной opaque Snippet boundary; Motion and delegated APIs have individual entries. The remaining cache and renderer boundaries are described in source-fresh-cache and unique-provider-opt-in."
         },
         {
           "id": "compact-isolation",
@@ -23277,11 +23286,21 @@
       "features": [
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Tooltip triggers, alignment, and shared panel lifecycle",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/components/tooltip.md",
+            "tests/package/tooltip/tooltip-unique.ssr.test.ts",
+            "tests/browser/tooltip/tooltip-align.spec.ts",
+            "tests/browser/tooltip/tooltip-actions.spec.ts",
+            "tests/browser/tooltip/tooltip-ref.spec.ts",
+            "tests/browser/tooltip/tooltip-unique.spec.ts",
+            "tests/browser/tooltip/tooltip-unique-hydration.spec.ts",
+            "tests/browser/popup/overlay-lifecycle.spec.ts",
+            "tests/browser/popup/overlay-style.spec.ts"
+          ],
+          "note": "Reviewed Tooltip, its UniqueProvider, @rc-component/tooltip 1.5.2 and @rc-component/trigger 3.10.1 against the pinned 6.6.8 source. V1 covers content, actions, controlled and default visibility, refs, alignment, portals, shared ownership, lifecycle props and semantic styles. Svelte keeps the native trigger wrapper, snippets and typed refs. Shared provider and opaque snippet differences are recorded in their feature entries. Use destroyOnHidden and semantic slots for the corresponding legacy options."
         },
         {
           "id": "gap-1",
@@ -23628,7 +23647,7 @@
             "tests/browser/popup/overlay-content.spec.ts",
             "src/lib/render-content.engine.ts"
           ],
-          "note": "Fresh=false фиксирует последний открытый payload: scalar/array content, container semantic class/style и legacy/color layers; true обновляет скрытый payload. Root/arrow styles остаются реактивными. Снимок вложенного массива отделён от Svelte proxy. 80 UMD-кадров закрепляют default/false/true, динамический fresh и destroyOnHidden; native eager initial content и скрытый shell сохраняются. Snippet selection кэшируется, но захваченные reactive значения и эффекты Svelte продолжают обновляться: полный React.memo opaque captures не воспроизводится. Fresh передаётся Typography и single/active range/pinned range Slider; браузер проверяет данные consumers, DOM/state retention и отложенную замену Snippet. Остальные delegated props остаются в области аудита. Скрытый id Tooltip также следует fresh cache; первый force mount получает текущий payload. Popover and Popconfirm reuse the same recursive array snapshot. A structured Tooltip case compares a closed replacement and reopening with the previously edited input retained."
+          "note": "Fresh=false фиксирует последний открытый payload: scalar/array content, container semantic class/style и legacy/color layers; true обновляет скрытый payload. Root/arrow styles остаются реактивными. Снимок вложенного массива отделён от Svelte proxy. 80 UMD-кадров закрепляют default/false/true, динамический fresh и destroyOnHidden; native eager initial content и скрытый shell сохраняются. Snippet selection кэшируется, но захваченные reactive значения и эффекты Svelte продолжают обновляться: полный React.memo opaque captures не воспроизводится. Fresh передаётся Typography и single/active range/pinned range Slider; браузер проверяет данные consumers, DOM/state retention и отложенную замену Snippet. The reviewed v1 scope is recorded in core-v1. Скрытый id Tooltip также следует fresh cache; первый force mount получает текущий payload. Popover and Popconfirm reuse the same recursive array snapshot. A structured Tooltip case compares a closed replacement and reopening with the previously edited input retained."
         },
         {
           "id": "imperative-ref",
@@ -26815,11 +26834,19 @@
       "features": [
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Popconfirm actions and dialog lifecycle",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/components/popconfirm.md",
+            "tests/package/popconfirm/popconfirm-action-links.ssr.test.ts",
+            "tests/browser/popconfirm/popconfirm.spec.ts",
+            "tests/browser/popconfirm/popconfirm-popup-click.spec.ts",
+            "tests/browser/popup/overlay-lifecycle.spec.ts",
+            "tests/browser/popup/overlay-style.spec.ts",
+            "tests/browser/tooltip/tooltip-unique-delegates.spec.ts"
+          ],
+          "note": "Reviewed the Ant Design 6.6.8 confirmation props, content and Popover delegation. V1 covers trigger and visibility, labels and action options, confirm, cancel and popup click ordering, Promise handling, refs, semantic styles and naming. Svelte keeps the existing pending-action guards and restores focus for the native dialog. The opaque snippet cache difference is documented separately."
         },
         {
           "id": "gap-1",
@@ -26850,7 +26877,7 @@
             "tests/package/popup/overlay-config.ssr.test.ts",
             "docs/reference/components/popconfirm.md"
           ],
-          "note": "Trigger и hover delays читаются из локальных props → ConfigProvider.popconfirm → click/0.1s. Поддержаны hover/focus/click/contextMenu и пустой массив; disabled и ожидающий Promise сохраняют native guards. Общие defaults, semantic slots и event traces описаны отдельной feature; полный подробный аудит Popconfirm остаётся открытым."
+          "note": "Trigger и hover delays читаются из локальных props → ConfigProvider.popconfirm → click/0.1s. Поддержаны hover/focus/click/contextMenu и пустой массив; disabled и ожидающий Promise сохраняют native guards. Общие defaults, semantic slots и event traces описаны отдельной feature; The reviewed v1 scope is recorded in core-v1."
         },
         {
           "id": "overlay-theme-tokens",
