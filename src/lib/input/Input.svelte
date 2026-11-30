@@ -19,7 +19,7 @@
   import { inputChangeEvent } from './input-event.dom';
   import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
-  import { inputStyleText } from './input-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputProps, InputContent } from './input.types';
@@ -190,10 +190,10 @@
   let rootStyleLayers = $derived([
     componentTheme.style, contextStyles?.root, config.input?.style, localStyles?.root, style
   ]);
-  let rootStyle = $derived(inputStyleText(...rootStyleLayers));
+  let rootStyle = $derived(inlineStyleText(...rootStyleLayers));
   let editorStyle = $derived(wrapped
-    ? inputStyleText(componentTheme.style, contextStyles?.input, localStyles?.input)
-    : inputStyleText(contextStyles?.input, localStyles?.input, ...rootStyleLayers));
+    ? inlineStyleText(componentTheme.style, contextStyles?.input, localStyles?.input)
+    : inlineStyleText(contextStyles?.input, localStyles?.input, ...rootStyleLayers));
   let variantClasses = $derived([
     `${componentPrefix}-${appearance}`,
     resolvedStatus && `${componentPrefix}-status-${resolvedStatus}`
@@ -496,7 +496,7 @@
             contextClasses?.prefix,
             localClasses?.prefix
           ]}
-        style={inputStyleText(contextStyles?.prefix, localStyles?.prefix)}
+        style={inlineStyleText(contextStyles?.prefix, localStyles?.prefix)}
       >{@render content(prefix)}</span>{/if}
       {@render control()}
       {#if suffix || counter.show || clear || feedback.hasFeedback}
@@ -506,7 +506,7 @@
               contextClasses?.suffix,
               localClasses?.suffix
             ]}
-          style={inputStyleText(contextStyles?.suffix, localStyles?.suffix)}>
+          style={inlineStyleText(contextStyles?.suffix, localStyles?.suffix)}>
           {#if clear}<button
             type="button"
             aria-label={config.locale.clearText}
@@ -517,7 +517,7 @@
                 contextClasses?.clear,
                 localClasses?.clear
               ]}
-            style={inputStyleText(contextStyles?.clear, localStyles?.clear)}
+            style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
             {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
@@ -528,7 +528,7 @@
                 contextClasses?.count,
                 localClasses?.count
               ]}
-            style={inputStyleText(contextStyles?.count, localStyles?.count)}>
+            style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
             {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
           </span>{/if}{@render content(suffix)}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>

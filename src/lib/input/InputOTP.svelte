@@ -15,7 +15,7 @@
   import { isOTPCompleteChange, patchOTPCells } from './input-otp.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getInputOTPPrefixCss } from './input-otp-prefix.engine';
-  import { inputStyleText, mergeInputStyles } from './input-style.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputOTPProps } from './input-otp.types';
@@ -140,11 +140,11 @@
     typeof config.otp?.styles === 'function' ? config.otp.styles(info) : config.otp?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(info) : styles);
-  let rootStyle = $derived(inputStyleText(
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style, contextStyles?.root, config.otp?.style, localStyles?.root, style
   ));
-  let cellStyle = $derived(mergeInputStyles(contextStyles?.input, localStyles?.input));
-  let separatorStyle = $derived(inputStyleText(contextStyles?.separator, localStyles?.separator));
+  let cellStyle = $derived(mergeInlineStyleLayers(contextStyles?.input, localStyles?.input));
+  let separatorStyle = $derived(inlineStyleText(contextStyles?.separator, localStyles?.separator));
 
   $effect(() => {
     if (external.value !== undefined) cells = (external.value || '').split('');

@@ -21,6 +21,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept the inherited `choiceTransitionName` in Cascader, Select, and
   AutoComplete, with the same semantic and DOM boundaries as rc-select.
 - Accept CSS objects in the Input family's `style`, `styles`, and provider styles.
+- Accept CSS objects in Button's direct and provider styles, including Search's
+  built-in search button.
 
 ### Fixed
 

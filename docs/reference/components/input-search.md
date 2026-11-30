@@ -55,8 +55,9 @@ of its own. The semantic root applies to Compact. The button slot has root, icon
 and content, and a string in button is shorthand for button.root.
 `style` and the style slots accept CSS text and CSS objects. An object-valued
 button slot uses Search's shallow merge for the matching provider slot.
-Button's own provider settings still use CSS text. A property cleared in
-Search's button slot can therefore remain visible from `ConfigProvider.button`.
+The built-in Button then applies its own provider styles. An explicit
+`null` or `undefined` in the resulting Search slot clears the corresponding
+property from `ConfigProvider.button`.
 
 Class, style, hidden, and data-* go to the Compact root. Id, name, ARIA, and
 constraints stay on Input. RootClassName applies to the inner Input. InputElement,

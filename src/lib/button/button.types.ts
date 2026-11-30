@@ -4,6 +4,7 @@ import type {
   MouseEventHandler
 } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
 export type ButtonType = 'default' | 'primary' | 'dashed' | 'text' | 'link';
 export type ButtonVariant = 'outlined' | 'dashed' | 'solid' | 'filled' | 'text' | 'link';
 export type ButtonColor =
@@ -26,7 +27,9 @@ export type ButtonColor =
 export type ButtonShape = 'default' | 'circle' | 'round' | 'square';
 /** Content can combine scalar values and Snippets in nested readonly arrays. */
 export type ButtonContent = RenderEmptyContent;
-export type ButtonSlots = Partial<Record<'root' | 'icon' | 'content', string>>;
+export type ButtonSlots<Value = string> = Partial<Record<'root' | 'icon' | 'content', Value>>;
+/** Authored Button CSS as text or camel-case properties. */
+export type ButtonStyle = CSSStyle;
 export type ButtonLoading = boolean | { delay?: number; icon?: ButtonContent; };
 /** Ant Design button with native attributes, visual variants, and loading. */
 export interface ButtonProps extends Omit<
@@ -64,12 +67,13 @@ export interface ButtonProps extends Omit<
   autoInsertSpace?: boolean;
   /** Semantic slots or a callback receiving styling parameters, with click handlers omitted. */
   classNames?: ButtonSlots | ((info: { props: ButtonSemanticProps; }) => ButtonSlots | undefined);
-  styles?: ButtonSlots | ((info: { props: ButtonSemanticProps; }) => ButtonSlots | undefined);
+  styles?: ButtonSlots<ButtonStyle>
+    | ((info: { props: ButtonSemanticProps; }) => ButtonSlots<ButtonStyle> | undefined);
   class?: string;
   rootClassName?: string;
   /** Local class prefix. Inherits ConfigProvider.prefixCls by default. */
   prefixCls?: string;
-  style?: HTMLButtonAttributes['style'];
+  style?: ButtonStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLButtonElement | HTMLAnchorElement;
   /** Internal FloatButton composition disables reapplying semantic styles. */
@@ -107,7 +111,7 @@ export interface ButtonConfig {
   shape?: ButtonShape;
   loadingIcon?: ButtonContent;
   class?: string;
-  style?: string;
+  style?: ButtonStyle;
   classNames?: ButtonProps['classNames'];
   styles?: ButtonProps['styles'];
 }

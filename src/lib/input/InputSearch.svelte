@@ -14,10 +14,10 @@
   import { useForm, useFormField } from '../form/form-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getInputSearchPrefixCss } from './input-search-prefix.engine';
-  import { inputStyleText, mergeInputStyles } from './input-style.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import type { ButtonSlots } from '../button/button.types';
+  import type { ButtonSlots, ButtonStyle } from '../button/button.types';
   import type { InputChangeEvent, InputContent, InputSemanticSlots, InputStyle } from './input.types';
   import type {
     InputSearchProps, InputSearchButtonContext, InputSearchSemanticSlots
@@ -129,11 +129,11 @@
   ])));
   let inputStyles = $derived<InputSemanticSlots<InputStyle>>(Object.fromEntries(slots.map(slot => [
     slot,
-    mergeInputStyles(contextStyles?.[slot], localStyles?.[slot])
+    mergeInlineStyleLayers(contextStyles?.[slot], localStyles?.[slot])
   ])));
   let buttonClasses = $derived(mergeButtonClasses(contextClasses?.button, localClasses?.button));
   let buttonStyles = $derived(mergeButtonStyles(contextStyles?.button, localStyles?.button));
-  let rootStyle = $derived(inputStyleText(
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style, contextStyles?.root, config.inputSearch?.style, localStyles?.root, style
   ));
   let buttonClass = $derived([
@@ -204,10 +204,10 @@
     ]));
   }
 
-  function mergeButtonStyles(context: ButtonStyles, local: ButtonStyles): ButtonSlots {
+  function mergeButtonStyles(context: ButtonStyles, local: ButtonStyles): ButtonSlots<ButtonStyle> {
     const inherited = typeof context === 'string' ? { root: context } : context;
     const own = typeof local === 'string' ? { root: local } : local;
-    const result: ButtonSlots = {};
+    const result: ButtonSlots<ButtonStyle> = {};
 
     for (const slot of ['root', 'icon', 'content'] as const) {
       const first = inherited?.[slot];
@@ -215,7 +215,7 @@
       // Search merges the button map shallowly. String slots keep the existing CSS text cascade.
       const replaces = own && Object.hasOwn(own, slot)
         && (typeof first === 'object' || typeof last === 'object');
-      result[slot] = replaces ? inputStyleText(last) : inputStyleText(first, last);
+      result[slot] = replaces ? last : mergeInlineStyleLayers(first, last);
     }
 
     return result;

@@ -1,11 +1,13 @@
-// Merges provider and local Input styles by property. Delegated inputs preserve
+// Merges provider and local semantic styles by property. Composed components preserve
 // explicit empty property values until the final DOM style is serialized.
-import { cssPropertyName, getInlineStyleDeclarations, serializeCssProperties } from '../style/inline-style.engine';
-import type { CSSProperties, CSSPropertyValue, CSSStyle } from '../style/inline-style.types';
+import {
+  cssPropertyName, getInlineStyleDeclarations, serializeCssProperties
+} from './inline-style.engine';
+import type { CSSProperties, CSSPropertyValue, CSSStyle } from './inline-style.types';
 
 type StyleLayer = string | CSSProperties;
 
-const styleLayers = Symbol('input-style-layers');
+const styleLayers = Symbol('inline-style-layers');
 type GroupedStyles = CSSProperties & { [styleLayers]: readonly StyleLayer[] };
 
 interface StyleDeclaration {
@@ -24,14 +26,14 @@ function objectKey(property: string): string {
   );
 }
 
-/** Restores the layers from a delegated Input, including CSS fallbacks and clears. */
+/** Restores forwarded layers, including CSS fallbacks and property clears. */
 function presentLayers(layers: readonly (CSSStyle | undefined)[]): readonly StyleLayer[] {
   const present: StyleLayer[] = [];
 
   for (const layer of layers) {
     if (layer == null || layer === '') continue;
     if (typeof layer === 'object' && styleLayers in layer) {
-      // The private symbol is assigned only by mergeInputStyles.
+      // The private symbol is assigned only by mergeInlineStyleLayers.
       present.push(...(layer as GroupedStyles)[styleLayers]);
     }
     else {
@@ -85,8 +87,10 @@ function mixedDeclarations(layers: readonly StyleLayer[]): StyleDeclaration[] {
   return declarations;
 }
 
-/** Retains authored properties when passing styles to an inner Input. */
-export function mergeInputStyles(...layers: readonly (CSSStyle | undefined)[]): string | CSSProperties {
+/** Retains authored properties when passing styles to a composed component. */
+export function mergeInlineStyleLayers(
+  ...layers: readonly (CSSStyle | undefined)[]
+): string | CSSProperties {
   const present = presentLayers(layers);
   if (present.every(layer => typeof layer === 'string')) return present.join(';');
   if (present.every(layer => typeof layer !== 'string')) return Object.assign({}, ...present);
@@ -96,7 +100,7 @@ export function mergeInputStyles(...layers: readonly (CSSStyle | undefined)[]): 
 }
 
 /** Produces the DOM style after applying the last authored value for each property. */
-export function inputStyleText(...layers: readonly (CSSStyle | undefined)[]): string {
+export function inlineStyleText(...layers: readonly (CSSStyle | undefined)[]): string {
   const present = presentLayers(layers);
   if (present.every(layer => typeof layer === 'string')) return present.join(';');
   if (present.every(layer => typeof layer !== 'string')) {

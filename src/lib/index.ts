@@ -426,6 +426,7 @@ export type {
   ButtonContent,
   ButtonLoading,
   ButtonSlots,
+  ButtonStyle,
   ButtonSemanticProps
 } from './button/button.types';
 export { default as Input } from './input/input.component';

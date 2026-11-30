@@ -13,7 +13,7 @@
   import { useForm, useFormField } from '../form/form-context';
   import { inputPasswordIcons } from './input-password-icons';
   import { getInputPasswordPrefixCss } from './input-password-prefix.engine';
-  import { mergeInputStyles } from './input-style.engine';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputPasswordProps } from './input-password.types';
@@ -110,9 +110,9 @@
   let mergedStyles = $derived<InputSemanticSlots<InputStyle>>({
     ...Object.fromEntries(slots.map(slot => [
       slot,
-      mergeInputStyles(contextStyles?.[slot], localStyles?.[slot])
+      mergeInlineStyleLayers(contextStyles?.[slot], localStyles?.[slot])
     ])),
-    root: mergeInputStyles(contextStyles?.root, config.inputPassword?.style, localStyles?.root, style)
+    root: mergeInlineStyleLayers(contextStyles?.root, config.inputPassword?.style, localStyles?.root, style)
   });
   let renderer = $derived(iconRender ?? config.inputPassword?.iconRender);
   let icon = $derived(renderer?.(visible));

@@ -3,6 +3,7 @@
 </script>
 
 <script lang="ts" generics="Href extends string | undefined = undefined">
+  // Shares semantic styles across native action and link roots, including loading content.
   import { onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -14,6 +15,7 @@
   import { buttonAppearance, buttonHasContent, buttonLoading, buttonText } from './button.engine';
   import { connectButtonText } from './button.dom';
   import { getButtonPrefixCss } from './button-prefix.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import ButtonLoadingIcon from './ButtonLoadingIcon.svelte';
   import ButtonLabel from './ButtonLabel.svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -148,9 +150,9 @@
   );
   let slots = $derived(typeof styles === 'function' ? styles(info) ?? {} : styles ?? {});
   let iconClassNames = $derived([contextClasses.icon, classes.icon]);
-  let iconStyle = $derived([contextStyles.icon, slots.icon].filter(Boolean).join(';'));
+  let iconStyle = $derived(inlineStyleText(contextStyles.icon, slots.icon));
   let contentClasses = $derived([contextClasses.content, classes.content]);
-  let contentStyle = $derived([contextStyles.content, slots.content].filter(Boolean).join(';'));
+  let contentStyle = $derived(inlineStyleText(contextStyles.content, slots.content));
   let rootClasses = $derived(
     [
       prefixCls,
@@ -182,9 +184,11 @@
       classes.root
     ]
   );
+  let authoredStyle = $derived(
+    inlineStyleText(contextStyles.root, config.button?.style, slots.root, style)
+  );
   let rootStyle = $derived(
-    [componentTheme.style, _themeStyle, contextStyles.root, config.button?.style, slots.root, style]
-      .filter(Boolean).join(';')
+    [componentTheme.style, _themeStyle, authoredStyle].filter(Boolean).join(';')
   );
   // The native branches share attributes. During hydration, a dynamic Svelte tag reinserts the
   // existing node and drops focus.

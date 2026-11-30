@@ -55,6 +55,12 @@ slots. An omitted button record inherits config. An explicit object, including
 {}, replaces it in full as in upstream. The internal _skipSemantic prop lets
 FloatButton skip the config's semantic slots and is reserved for library use.
 
+`style` and each style slot accept `ButtonStyle`, which covers CSS text and
+camel-case CSS objects. Objects merge by property. An explicit `null` or
+`undefined` clears an earlier authored declaration for that property. CSS
+text keeps its declaration order and `!important` priority. The icon slot
+also styles the built-in and custom loading indicators.
+
 Button size resolves from local size, then Compact, then ConfigProvider.
 Use SpaceCompact for compact groups. Native Tab order is preserved.
 

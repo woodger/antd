@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { MouseEventHandler } from 'svelte/elements';
+import type { HTMLButtonAttributes, MouseEventHandler } from 'svelte/elements';
 import type { ButtonProps, ButtonSlots, ButtonContent } from '../button/button.types';
 import type { BadgeProps } from '../badge/badge.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
@@ -23,6 +23,7 @@ export interface FloatButtonProps extends Omit<
   | 'block'
   | 'classNames'
   | 'styles'
+  | 'style'
   | 'onclick'
   | 'onClick'
   | 'autoInsertSpace'
@@ -44,6 +45,7 @@ export interface FloatButtonProps extends Omit<
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   classNames?: ButtonSlots | ((info: { props: FloatButtonProps; }) => ButtonSlots | undefined);
   styles?: ButtonSlots | ((info: { props: FloatButtonProps; }) => ButtonSlots | undefined);
+  style?: HTMLButtonAttributes['style'];
 }
 export type FloatButtonGroupSlots = Partial<
   Record<
