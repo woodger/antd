@@ -1,0 +1,330 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "1afc4002c86eda2ee32abd60b165871168aa9e9365075499721840d61a445b46"
+  },
+  "settings": {
+    "classes": {
+      "list": "probe-list",
+      "listContent": "probe-listContent",
+      "root": "probe-root",
+      "wrapper": "probe-wrapper",
+      "icon": "probe-icon",
+      "title": "probe-title"
+    },
+    "properties": {
+      "list": [
+        "opacity",
+        "--probe-list",
+        "--probe-keep-list"
+      ],
+      "listContent": [
+        "row-gap",
+        "--probe-listContent",
+        "--probe-keep-listContent"
+      ],
+      "root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-keep-root",
+        "--probe-provider-style",
+        "--probe-phase",
+        "margin-block-end",
+        "--probe-direct"
+      ],
+      "wrapper": [
+        "padding-inline-end",
+        "--probe-wrapper",
+        "--probe-keep-wrapper"
+      ],
+      "icon": [
+        "opacity",
+        "--probe-icon",
+        "--probe-keep-icon"
+      ],
+      "title": [
+        "margin-inline-end",
+        "--probe-title",
+        "--probe-keep-title"
+      ]
+    },
+    "provider": {
+      "style": {
+        "--probe-provider-style": "plain"
+      },
+      "styles": {
+        "list": {
+          "opacity": 0.95,
+          "--probe-list": "provider",
+          "--probe-keep-list": "provider"
+        },
+        "listContent": {
+          "rowGap": 4,
+          "--probe-listContent": "provider",
+          "--probe-keep-listContent": "provider"
+        },
+        "root": {
+          "outlineOffset": 6,
+          "--probe-root": "provider",
+          "--probe-keep-root": "provider"
+        },
+        "wrapper": {
+          "paddingInlineEnd": 8,
+          "--probe-wrapper": "provider",
+          "--probe-keep-wrapper": "provider"
+        },
+        "icon": {
+          "opacity": 0.89,
+          "--probe-icon": "provider",
+          "--probe-keep-icon": "provider"
+        },
+        "title": {
+          "marginInlineEnd": 12,
+          "--probe-title": "provider",
+          "--probe-keep-title": "provider"
+        }
+      }
+    },
+    "holder": {
+      "list": {
+        "--probe-list": "holder"
+      },
+      "listContent": {
+        "--probe-listContent": "holder"
+      },
+      "root": {
+        "--probe-root": "holder"
+      },
+      "wrapper": {
+        "--probe-wrapper": "holder"
+      },
+      "icon": {
+        "--probe-icon": "holder"
+      },
+      "title": {
+        "--probe-title": "holder"
+      }
+    },
+    "phases": [
+      {
+        "root": {
+          "outlineOffset": 0,
+          "--probe-root": "local"
+        },
+        "wrapper": {
+          "paddingInlineEnd": 0,
+          "--probe-wrapper": "local"
+        },
+        "icon": {
+          "opacity": 0,
+          "--probe-icon": "local"
+        },
+        "title": {
+          "marginInlineEnd": 0,
+          "--probe-title": "local"
+        }
+      },
+      {
+        "root": {
+          "outlineOffset": null,
+          "--probe-root": ""
+        },
+        "wrapper": {
+          "paddingInlineEnd": null,
+          "--probe-wrapper": ""
+        },
+        "icon": {
+          "opacity": null,
+          "--probe-icon": ""
+        },
+        "title": {
+          "marginInlineEnd": null,
+          "--probe-title": ""
+        }
+      },
+      {}
+    ],
+    "plain": [
+      {
+        "--probe-direct": "one",
+        "marginBlockEnd": 0
+      },
+      {
+        "--probe-direct": "",
+        "marginBlockEnd": null
+      },
+      {}
+    ]
+  },
+  "frames": [
+    {
+      "slots": {
+        "list": {
+          "opacity": "0.95",
+          "--probe-list": "holder",
+          "--probe-keep-list": "provider"
+        },
+        "listContent": {
+          "row-gap": "4px",
+          "--probe-listContent": "holder",
+          "--probe-keep-listContent": "provider"
+        },
+        "root": {
+          "outline-offset": "0px",
+          "--probe-root": "local",
+          "--probe-keep-root": "provider",
+          "--probe-provider-style": "plain",
+          "--probe-phase": "0",
+          "margin-block-end": "0px",
+          "--probe-direct": "one"
+        },
+        "wrapper": {
+          "padding-inline-end": "0px",
+          "--probe-wrapper": "local",
+          "--probe-keep-wrapper": "provider"
+        },
+        "icon": {
+          "opacity": "0",
+          "--probe-icon": "local",
+          "--probe-keep-icon": "provider"
+        },
+        "title": {
+          "margin-inline-end": "0px",
+          "--probe-title": "local",
+          "--probe-keep-title": "provider"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "slots": {
+        "list": {
+          "opacity": "0.95",
+          "--probe-list": "holder",
+          "--probe-keep-list": "provider"
+        },
+        "listContent": {
+          "row-gap": "4px",
+          "--probe-listContent": "holder",
+          "--probe-keep-listContent": "provider"
+        },
+        "root": {
+          "outline-offset": "",
+          "--probe-root": "",
+          "--probe-keep-root": "provider",
+          "--probe-provider-style": "plain",
+          "--probe-phase": "1",
+          "margin-block-end": "",
+          "--probe-direct": ""
+        },
+        "wrapper": {
+          "padding-inline-end": "",
+          "--probe-wrapper": "",
+          "--probe-keep-wrapper": "provider"
+        },
+        "icon": {
+          "opacity": "",
+          "--probe-icon": "",
+          "--probe-keep-icon": "provider"
+        },
+        "title": {
+          "margin-inline-end": "",
+          "--probe-title": "",
+          "--probe-keep-title": "provider"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "slots": {
+        "list": {
+          "opacity": "0.95",
+          "--probe-list": "holder",
+          "--probe-keep-list": "provider"
+        },
+        "listContent": {
+          "row-gap": "4px",
+          "--probe-listContent": "holder",
+          "--probe-keep-listContent": "provider"
+        },
+        "root": {
+          "outline-offset": "6px",
+          "--probe-root": "holder",
+          "--probe-keep-root": "provider",
+          "--probe-provider-style": "plain",
+          "--probe-phase": "2",
+          "margin-block-end": "",
+          "--probe-direct": ""
+        },
+        "wrapper": {
+          "padding-inline-end": "8px",
+          "--probe-wrapper": "holder",
+          "--probe-keep-wrapper": "provider"
+        },
+        "icon": {
+          "opacity": "0.89",
+          "--probe-icon": "holder",
+          "--probe-keep-icon": "provider"
+        },
+        "title": {
+          "margin-inline-end": "12px",
+          "--probe-title": "holder",
+          "--probe-keep-title": "provider"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    }
+  ]
+}

@@ -9,7 +9,8 @@
   import { inheritedComponentThemeStyle } from '../theme/theme-component-style.engine';
   import { notificationHolderKey, type NotificationNotice } from './notification.model.svelte.js';
   import { animateNotice, focusAfterNotice } from '../notice/notice.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type {
     NotificationContent, NotificationInstance, NotificationSemanticName, NotificationSemanticSlots
   } from './notification.types';
@@ -29,7 +30,7 @@
     notice: NotificationNotice;
     notification: NotificationInstance;
     prefixCls: string;
-    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots; };
+    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots<CSSStyle>; };
     providerClass?: string;
     providerCloseIcon?: NotificationContent;
     holderCloseIcon?: NotificationContent;
@@ -48,12 +49,13 @@
       designTheme.state.prefix
     )
     : undefined);
-  let rootStyle = $derived(serializeInlineStyleLayers([
+  let rootStyle = $derived(inlineStyleText(
     inheritedStyle,
-    stackRank === undefined ? undefined : [['--notification-index', String(stackRank)]],
-    slotStyle('root'),
+    stackRank === undefined ? undefined : `--notification-index:${stackRank}`,
+    appearance.styles.root,
+    notice.styles?.root,
     notice.style
-  ]));
+  ) || undefined);
   const identity = $props.id();
   const icons = {
     success: 'check-circle-filled',
@@ -98,7 +100,7 @@
   }
 
   function slotStyle(name: NotificationSemanticName) {
-    return serializeInlineStyleLayers([appearance.styles[name], notice.styles?.[name]]);
+    return inlineStyleText(appearance.styles[name], notice.styles?.[name]) || undefined;
   }
 
   function mounted() {

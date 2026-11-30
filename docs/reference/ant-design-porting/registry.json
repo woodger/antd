@@ -25738,6 +25738,9 @@
         "src/lib/message/message.model.svelte.ts",
         "src/lib/message/message-semantic.engine.ts",
         "tests/browser/fixtures/ant-design-message-api-reference.json",
+        "tests/browser/fixtures/ant-design-message-css-object-reference.json",
+        "tests/browser/notice/notice-css-object.spec.ts",
+        "tests/package/notice/notice-css-object.ssr.test.ts",
         "tests/browser/message/message-api.spec.ts",
         "tests/package/message/message-api.ssr.test.ts"
       ],
@@ -25770,10 +25773,13 @@
             "src/lib/message/MessageNotice.svelte",
             "src/lib/message/message-semantic.engine.ts",
             "tests/browser/fixtures/ant-design-message-api-reference.json",
+            "tests/browser/fixtures/ant-design-message-css-object-reference.json",
+            "tests/browser/notice/notice-css-object.spec.ts",
+            "tests/package/notice/notice-css-object.ssr.test.ts",
             "tests/browser/message/message-api.spec.ts",
             "tests/package/message/message-api.ssr.test.ts"
           ],
-          "note": "Слоты list, listContent, root, wrapper, icon, title. Объекты и функции с props, слои провайдера, настроек holder и записи, явный inline style, class, иконка и нативный onClick. Исходный UMD и Svelte проверены по видимым классам, CSS values, составу DOM и currentTarget."
+          "note": "Слоты list, listContent, root, wrapper, icon, title. Объекты и функции с props, слои провайдера, настроек holder и записи, явный inline style, class, иконка и нативный onClick. Исходный UMD и Svelte проверены по видимым классам, CSS values, составу DOM и currentTarget. CSS-объекты проверены на всех слотах в двух прогонах 6.6.8. Обновление по ключу сохраняет редактор, выделение и фокус. SSR и браузер проверяют стили поверхности, списка и записи."
         },
         {
           "id": "nested-notice-content",
@@ -26595,6 +26601,9 @@
         "src/lib/notification/NotificationList.svelte",
         "src/lib/notification/notification.model.svelte.ts",
         "tests/browser/fixtures/ant-design-notification-api-reference.json",
+        "tests/browser/fixtures/ant-design-notification-css-object-reference.json",
+        "tests/browser/notice/notice-css-object.spec.ts",
+        "tests/package/notice/notice-css-object.ssr.test.ts",
         "tests/browser/notification/notification-api.spec.ts",
         "tests/package/notification/notification-api.ssr.test.ts"
       ],
@@ -26694,10 +26703,13 @@
             "src/lib/notice/notice-container.model.svelte.ts",
             "src/lib/config-provider/ConfigProvider.svelte",
             "tests/browser/fixtures/ant-design-notification-api-reference.json",
+            "tests/browser/fixtures/ant-design-notification-css-object-reference.json",
+            "tests/browser/notice/notice-css-object.spec.ts",
+            "tests/package/notice/notice-css-object.ssr.test.ts",
             "tests/browser/notification/notification-api.spec.ts",
             "tests/package/notification/notification-api.ssr.test.ts"
           ],
-          "note": "Восемь профилей официального UMD 6.6.8 повторены дважды. Одиннадцать семантических слотов, callbacks props, приоритет ConfigProvider.notification, holder и записи, root props и native onClick. CloseIcon, aria-label и порядок closable.onClose/onClose. Portal и fallback без аргументов, смена контейнера без потери внешнего focus/selection, top/bottom=0, RTL, новые App defaults и onAllRemoved. Стек по умолчанию включён с порогом три, свёрнутая и раскрытая раскладки сверены по исходным координатам. Клавиатурный фокус раскрывает стек Svelte; hover-пауза ограничена placement. Нативный progress читает оставшееся время той же очереди, следует паузам, поддерживает progressBg и индивидуальный showProgress=false."
+          "note": "Восемь профилей официального UMD 6.6.8 повторены дважды. Одиннадцать семантических слотов, callbacks props, приоритет ConfigProvider.notification, holder и записи, root props и native onClick. CloseIcon, aria-label и порядок closable.onClose/onClose. Portal и fallback без аргументов, смена контейнера без потери внешнего focus/selection, top/bottom=0, RTL, новые App defaults и onAllRemoved. Стек по умолчанию включён с порогом три, свёрнутая и раскрытая раскладки сверены по исходным координатам. Клавиатурный фокус раскрывает стек Svelte; hover-пауза ограничена placement. Нативный progress читает оставшееся время той же очереди, следует паузам, поддерживает progressBg и индивидуальный showProgress=false. CSS-объекты проверены на всех слотах в двух прогонах 6.6.8. Обновление по ключу сохраняет редактор, выделение и фокус. SSR и браузер проверяют стили поверхности, списка и записи."
         },
         {
           "id": "source-notification-fifo-close",

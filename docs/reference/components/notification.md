@@ -182,9 +182,14 @@ final card finishes exiting and the queue is empty.
 `{ props }`. List props hold the holder settings. Card props hold the
 call configuration. `list` and `listContent` apply to a placement.
 `root`, `wrapper`, `icon`, `section`, `title`, `description`, `actions`,
-`close`, and `progress` apply to the card. Styles use inline CSS
-strings. Provider, holder, and card layers merge in that order.
-Explicit card `style` applies last.
+`close`, and `progress` apply to the card. `styles` slots and `style`
+accept CSS text or objects. Provider, holder, and card layers merge in
+that order. Explicit card `style` applies last. In a CSS object, `null`
+or an empty string clears a property supplied by an earlier layer.
+
+Updating the same notification key applies the new CSS layers and
+preserves the editor, selection, and focus in its content.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-notification-css-object-reference.json) · [Browser test](../../../tests/browser/notice/notice-css-object.spec.ts)
 
 ## Comparison with Ant Design 6.6.8
 

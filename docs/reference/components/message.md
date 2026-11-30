@@ -153,16 +153,22 @@ reduced-motion setting also apply.
 ## Semantic styling
 
 `classNames` and `styles` accept a slot object or a function receiving
-`{ props }`. Styles use inline CSS strings. `list` and `listContent`
-style the list. `root`, `wrapper`, `icon`, and `title` style an entry.
+`{ props }`. `styles` slots and `style` accept CSS text or objects.
+`list` and `listContent` style the list. `root`, `wrapper`, `icon`,
+and `title` style an entry.
 List options can be set in `ConfigProvider.message`, when creating
 the queue, or in `MessageHolder`. Entry styles can also be passed to
 `open` or a typed method.
 
 Classes accumulate. Styles apply from `ConfigProvider.message` through
 holder options to the entry. Explicit entry `style` applies last.
+In a CSS object, `null` or an empty string clears an earlier property.
 List callbacks use surface options. Entry callbacks receive fields
 from `createMessage` and the current entry.
+
+Updating the same message key applies the new CSS layers and preserves
+the editor, selection, and focus in its content.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-message-css-object-reference.json) · [Browser test](../../../tests/browser/notice/notice-css-object.spec.ts)
 
 ## Comparison with Ant Design 6.6.8
 

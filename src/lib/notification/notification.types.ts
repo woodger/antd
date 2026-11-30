@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 import type { createNotification } from './notification.model.svelte.js';
 
@@ -16,17 +17,19 @@ export type NotificationContent = Exclude<RenderEmptyContent, undefined>;
 
 export type NotificationSemanticName = 'list' | 'listContent' | 'root' | 'wrapper' | 'icon'
   | 'section' | 'title' | 'description' | 'actions' | 'close' | 'progress';
-export type NotificationSemanticSlots = Partial<Record<NotificationSemanticName, string>>;
+export type NotificationSemanticSlots<Value = string> =
+  Partial<Record<NotificationSemanticName, Value>>;
 export type NotificationSemanticProps = NotificationOptions & Partial<NotificationConfig>;
-export type NotificationSemantic = NotificationSemanticSlots
-  | ((info: { props: NotificationSemanticProps; }) => NotificationSemanticSlots | undefined);
+export type NotificationSemantic<Value = string> = NotificationSemanticSlots<Value>
+  | ((info: { props: NotificationSemanticProps; }) => NotificationSemanticSlots<Value> | undefined);
 
 /** Registration of slots. Obvious inline style records are used after semantics. */
 export interface NotificationAppearance {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: NotificationSemantic;
-  styles?: NotificationSemantic;
+  /** Inline CSS for each semantic slot, as text or a CSS object. */
+  styles?: NotificationSemantic<CSSStyle>;
 }
 
 /** Registration and standard closing button under ConfigProvider. */
@@ -105,7 +108,7 @@ export interface NotificationOptions {
   stack?: boolean | NotificationStackConfig;
   closeIcon?: NotificationContent;
   classNames?: NotificationSemantic;
-  styles?: NotificationSemantic;
+  styles?: NotificationSemantic<CSSStyle>;
   /** Is called after the removal of the last DOM-node of the queue. */
   onAllRemoved?: () => void;
 }
@@ -119,5 +122,5 @@ export interface NotificationHolderProps extends Omit<NotificationOptions,
   notification: NotificationInstance;
   id?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }

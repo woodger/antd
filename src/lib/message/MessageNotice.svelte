@@ -11,14 +11,15 @@
   import { messageHolderKey, type MessageNotice } from './message.model.svelte.js';
   import { animateMessageNotice } from './message.dom';
   import { createCssMotion } from '../motion/css-motion.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { MessageInstance, MessageSemanticSlots } from './message.types';
 
   let { notice, message, prefixCls, appearance, providerClass, transitionName, obscured, measure }: {
     notice: MessageNotice;
     message: MessageInstance;
     prefixCls: string;
-    appearance: { classes: MessageSemanticSlots; styles: MessageSemanticSlots; };
+    appearance: { classes: MessageSemanticSlots; styles: MessageSemanticSlots<CSSStyle>; };
     providerClass?: string;
     transitionName?: string;
     obscured: boolean;
@@ -31,9 +32,9 @@
   let inheritedStyle = $derived(designTheme.enabled && designTheme.state.prefix !== 'ant'
     ? inheritedComponentThemeStyle('Message', designTheme.state.token, designTheme.state.prefix)
     : undefined);
-  let rootStyle = $derived(serializeInlineStyleLayers([
+  let rootStyle = $derived(inlineStyleText(
     inheritedStyle, appearance.styles.root, notice.styles?.root, notice.style
-  ]));
+  ) || undefined);
   const icons = {
     success: 'check-circle-filled',
     info: 'info-circle-filled',
@@ -192,7 +193,7 @@
   {#if notice.content !== null}
     <div data-ant-message-title
       class={[`${prefixCls}-notice-title`, appearance.classes.title, notice.classNames?.title]}
-      style={serializeInlineStyleLayers([appearance.styles.title, notice.styles?.title])}
+      style={inlineStyleText(appearance.styles.title, notice.styles?.title) || undefined}
     ><RenderContent value={notice.content} /></div>
   {/if}
 {/snippet}
@@ -221,13 +222,13 @@
         notice.type && `${prefixCls}-${notice.type}`,
         appearance.classes.wrapper,
         notice.classNames?.wrapper
-      ]} style={serializeInlineStyleLayers([appearance.styles.wrapper, notice.styles?.wrapper])}>
+      ]} style={inlineStyleText(appearance.styles.wrapper, notice.styles?.wrapper) || undefined}>
         <span data-ant-message-icon class={[
           `${prefixCls}-notice-icon`,
           notice.type && `${prefixCls}-notice-icon-${notice.type}`,
           appearance.classes.icon,
           notice.classNames?.icon
-        ]} style={serializeInlineStyleLayers([appearance.styles.icon, notice.styles?.icon])}
+        ]} style={inlineStyleText(appearance.styles.icon, notice.styles?.icon) || undefined}
           aria-hidden="true"
         >{#if icon !== undefined}<RenderContent value={icon} />
           {:else if typeIcon}<Icon name={typeIcon} />{/if}</span>

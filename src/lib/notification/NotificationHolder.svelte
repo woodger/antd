@@ -13,7 +13,8 @@
   import { notificationHolderKey, notificationPlacements } from './notification.model.svelte.js';
   import { createNoticeContainer } from '../notice/notice-container.model.svelte';
   import { createNoticeClock } from '../notice/notice.dom';
-  import { resolveNoticeAppearance } from '../notice/notice-semantic.engine';
+  import { noticeSurfaceStyleLayers, resolveNoticeAppearance } from '../notice/notice-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type {
     NotificationHolderProps, NotificationSemanticName, NotificationSemanticProps
   } from './notification.types';
@@ -47,15 +48,14 @@
   let resolvedTop = $derived(resolveOffset(options.top));
   let resolvedBottom = $derived(resolveOffset(options.bottom));
   let placementStyle = $derived(serializeInlineStyleLayers([
-    appearance.styles.list,
+    inlineStyleText(appearance.styles.list),
     [
       ['--notification-top', options.top === undefined ? '' : `${resolvedTop}px`],
       ['--notification-bottom', options.bottom === undefined ? '' : `${resolvedBottom}px`]
     ]
   ]));
   let rootLayers = $derived<readonly InlineStyleLayer[]>([
-    componentTheme.style,
-    style,
+    ...noticeSurfaceStyleLayers(componentTheme.style, style),
     [
       ['--notification-top', `${resolvedTop}px`],
       ['--notification-bottom', `${resolvedBottom}px`]
