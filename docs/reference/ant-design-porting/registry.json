@@ -2470,9 +2470,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/space/space.test.ts",
-            "tests/browser/space/space.spec.ts"
+            "tests/browser/space/space.spec.ts",
+            "tests/browser/fixtures/ant-design-space-content-reference.json",
+            "tests/browser/space/space-content.spec.ts",
+            "tests/package/space/space-content.ssr.test.ts"
           ],
-          "note": "Items — Svelte-массив text/Snippet либо {key,children}; children Snippet представляет одну группу. React.Children boolean→null сохранён; пустой Snippet имеет скрытый wrapper. Separator=0 falsy, не создаёт span."
+          "note": "Space и Compact разворачивают вложенные массивы items/children до определения позиций. Явный {key,children} либо Snippet занимает одну позицию, в том числе при составном содержимом. Items имеет приоритет над children. React.Children boolean→null сохранён; пустой Snippet имеет скрытый wrapper. Separator=0 falsy, не создаёт span. Separator и Addon рендерят вложенный текст и snippets. Официальный UMD подтверждает порядок и пробелы слотов и Compact edge/size в LTR/RTL, обновление позиций сохраняет DOM и draft/caret/фокус по ключу."
         },
         {
           "id": "compact",

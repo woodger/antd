@@ -4,6 +4,7 @@
   import { getSpacePrefixCss } from './space-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { spaceEntries, spaceGap, spaceHasContent, spaceOrientation } from './space.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
@@ -150,7 +151,9 @@
 </script>
 
 {#snippet value(node: SpaceContent)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#if entries.length}
   {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`space-prefix:${componentPrefix}:${rootPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction} class={[

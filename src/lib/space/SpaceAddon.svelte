@@ -4,6 +4,7 @@
   import { getSpaceAddonPrefixCss } from './space-addon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useCompact } from './space-compact-context';
   import { compactClasses } from './space-compact.engine';
@@ -43,5 +44,6 @@
     status && `${componentPrefix}-status-${status}`,
     className
   ]} style={inlineStyleText(componentTheme.style, style) || undefined}>
-  {@render children?.()}
+  {#if typeof children === 'function'}{@render children()}
+  {:else if children !== undefined}<RenderContent value={children} />{/if}
 </div>

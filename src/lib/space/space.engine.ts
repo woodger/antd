@@ -6,6 +6,8 @@ import type {
   SpaceSize
 } from './space.types';
 
+type SpaceEntry = NonNullable<SpaceProps['items']>[number];
+
 export function spaceOrientation(
   orientation?: SpaceOrientation,
   vertical?: boolean
@@ -25,16 +27,42 @@ export function spaceHasContent(content: SpaceContent): boolean {
     && typeof content !== 'boolean'
     && content !== '';
 }
+/** Flattens authored positions before assigning keys to unkeyed entries. */
 export function spaceEntries(
   items: SpaceProps['items'],
   children?: SpaceProps['children']
 ): SpaceItem[] {
-  return (items ?? (children ? [children] : [])).map(
-    (item, index) => typeof item === 'object' && item !== null
-      ? { key: item.key === '' ? `index:${index}` : `key:${item.key}`, children: item.children }
-      : { key: `index:${index}`, children: item }
-  );
+  const entries: SpaceItem[] = [];
+  const content = items ?? (children == null ? [] : [children]);
+
+  /** A keyed descriptor remains one position even when its content has several parts. */
+  function append(group: readonly SpaceEntry[]) {
+    for (const item of group) {
+      if (isEntryGroup(item)) {
+        append(item);
+        continue;
+      }
+
+      const position = `index:${entries.length}`;
+      if (typeof item === 'object' && item !== null) {
+        const key = item.key === '' ? position : `key:${item.key}`;
+        entries.push({ key, children: item.children });
+      }
+      else {
+        entries.push({ key: position, children: item });
+      }
+    }
+  }
+
+  append(content);
+  return entries;
 }
+
+/** Narrows readonly item arrays as well as ordinary arrays. */
+function isEntryGroup(entry: SpaceEntry): entry is readonly SpaceEntry[] {
+  return Array.isArray(entry);
+}
+
 export function spaceGap(
   size: SpaceProps['size'] = 'small',
   prefix = 'ant-space'

@@ -1,15 +1,16 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 
 export type SpaceOrientation = 'horizontal' | 'vertical';
 export type SpaceSize = ComponentSize | 'medium' | number;
-export type SpaceContent = string | number | boolean | null | undefined | Snippet;
+export type SpaceContent = RenderEmptyContent;
 export interface SpaceItem {
   key: string | number;
+  /** Content of one keyed position, including structured content. */
   children?: SpaceContent;
 }
+type SpaceEntry = SpaceContent | SpaceItem | readonly SpaceEntry[];
 export type SpaceSlots<Value = string> = Partial<Record<'root' | 'item' | 'separator', Value>>;
 /** Size/orientation/align allowed; nodes and CSS save native Svelte contracts. */
 export interface SpaceSemanticInfo {
@@ -27,15 +28,15 @@ export interface SpaceConfig {
   classNames?: SpaceSemantic;
   styles?: SpaceSemantic<CSSStyle>;
 }
-/** Intervals, wrappers and separators between keyed items or one children snippet. */
+/** Spacing and separators between authored or keyed items. */
 export interface SpaceProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'class' | 'style'
 > {
   /** Local CSS prefix. Empty and undefined values inherit ConfigProvider.prefixCls. */
   prefixCls?: string;
-  items?: readonly (SpaceContent | SpaceItem)[];
-  children?: Snippet;
+  items?: readonly SpaceEntry[];
+  children?: SpaceContent;
   /** Local value → ConfigProvider.space.size → small. */
   size?: SpaceSize | readonly [SpaceSize, SpaceSize];
   orientation?: SpaceOrientation;

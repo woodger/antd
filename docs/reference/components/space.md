@@ -1,19 +1,21 @@
 # Space
 
-Space adds a div.ant-space-item around each entry. Flex renders children
-without wrappers. Pass items for multiple entries, as a readonly array of
-strings, numbers, snippets, or { key, children }. Key preserves DOM and state
-on reorder. A children snippet without items represents one group. Its
-contents stay opaque. An empty items array takes precedence and omits the root.
-A nonempty array of empty values keeps an empty root as upstream does.
+Space adds a div.ant-space-item around each renderable entry. `children` and
+`items` accept text, numbers, snippets, and nested arrays. Space flattens
+those arrays into sibling entries. `items` also accepts `{ key, children }`
+descriptors. Each descriptor keeps its content in one group, and its key
+preserves DOM and state on reorder. A single snippet remains one opaque group.
+`items` takes precedence over `children`. An empty list omits the root, while
+a list containing only nullish, boolean, or empty string values leaves an empty root.
+Flex renders children without item wrappers.
 
 Booleans, null, undefined, and empty strings omit item wrappers. Zero renders.
 React.Children normalizes booleans to null before rc-component/util.toArray.
 An empty snippet retains a wrapper hidden by CSS :empty and counts for separator
 placement, as a React child returning null does. Separator provides a span
-between renderable entries, excluding the last. A falsy separator, including
-0, omits that span. A separator snippet can contain meaningful content, so it
-receives no automatic aria-hidden.
+between renderable entries, excluding the last. The separator can contain
+text, numbers, snippets, and nested arrays. A falsy separator, including 0,
+omits the span. The separator receives no automatic aria-hidden.
 
 Orientation takes priority over explicit vertical and defaults to horizontal.
 Align accepts start, end, center, and baseline. Horizontal defaults to center,
@@ -70,12 +72,12 @@ selection, focus, and style precedence.
 
 ## SpaceCompact and SpaceAddon
 
-SpaceCompact corresponds to Space.Compact. It uses the same items and children
-snippet API and one div without item wrappers. Each item supplies its own context
-for first and last flags and size. Pass items for several controls. A single
-children snippet is one position, like a React component returning several
-nodes. Null, undefined, and booleans are removed. Empty string and 0 are
-retained, as in rc-component/util.toArray without keepEmpty.
+SpaceCompact corresponds to Space.Compact. It accepts the same `items` and
+`children` and uses one div without item wrappers. Each flattened entry
+supplies its own context for first and last flags and size. Null, undefined,
+and booleans are removed. Empty strings and 0 count as positions, as in
+rc-component/util.toArray without keepEmpty. Use keyed descriptors to retain
+editor state and focus when entries are inserted or reordered.
 
 Size accepts small, medium, and large. It defaults to explicit componentSize.
 Control size takes priority, then Compact size, then ConfigProvider.componentSize.
@@ -93,8 +95,8 @@ matching Compact.tsx 6.6.8. Context stays on popup triggers and resets inside
 Modal and Drawer and Tooltip, Popover, and Dropdown contents. Shared
 ConfigProvider and Form contexts are preserved.
 
-SpaceAddon corresponds to Space.Addon with a div and children snippet. Variant
-accepts outlined, filled, borderless, and underlined, defaulting to outlined.
+SpaceAddon corresponds to Space.Addon with a div around its authored content.
+Variant accepts outlined, filled, borderless, and underlined, defaulting to outlined.
 Status=error or warning changes border, background, and text. Disabled sets
 appearance only, without inheriting componentDisabled or disabling children.
 Size comes only from Compact context. Outside Compact, componentSize leaves
@@ -120,3 +122,8 @@ keyframes. InputSearch uses inner Compact with separate Input and button items.
 The registry tracks Compact support in other families. Space-prefix,
 space-compact-prefix, and space-addon-prefix reproduce 16, 4, and 29 rules as CSS
 modules with SHA-256 verification. Runtime substitutes namespaces and selectors.
+
+Nested content checks compare item and separator order with Ant Design 6.6.8.
+Inserting empty and numeric positions updates Compact edge flags in LTR and RTL
+while preserving the focused editor, its draft, and its selection.
+[Reference](../../../tests/browser/fixtures/ant-design-space-content-reference.json) · [Browser](../../../tests/browser/space/space-content.spec.ts) · [SSR](../../../tests/package/space/space-content.ssr.test.ts)
