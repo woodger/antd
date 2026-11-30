@@ -5,6 +5,11 @@ or `createForm()` to supply an explicit model.
 `FormItem` associates a field with its label and messages, and `FormList`
 handles arrays of fields.
 
+The v1 review covers the form model, fields, lists, validation, submission,
+and reset against Ant Design 6.6.8 and its form engine. Svelte retains its
+native form events, snippet adapters, typed bindings, and default vertical
+layout. [Porting coverage](./ant-design-porting/status.md)
+
 ## Contents
 
 - [Values and fields](#values-and-fields)

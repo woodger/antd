@@ -8541,11 +8541,23 @@
         },
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Form fields, model, validation, and submission",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/forms.md",
+            "tests/package/form/form-use-form.types.ts",
+            "tests/browser/form/form-host.spec.ts",
+            "tests/browser/form/form-initial-values.spec.ts",
+            "tests/browser/form/form-control-adapters.spec.ts",
+            "tests/browser/form/form-list.spec.ts",
+            "tests/browser/form/form-validation-options.spec.ts",
+            "tests/browser/form/form-watch.spec.ts",
+            "tests/browser/form/form-style.spec.ts",
+            "tests/browser/form/form-item-reset.spec.ts",
+            "tests/browser/grid/grid-style.spec.ts"
+          ],
+          "note": "Reviewed the Ant Design 6.6.8 Form family and @rc-component/form 1.8.6. The scope includes owned and supplied models, NamePath, field adapters, validation and metadata, lists, provider callbacks, semantic and column styles, focus, submission, and selective reset. The Svelte contract keeps explicit control and render snippets, typed refs, native reset events, vertical default layout, and focus on the first error by default. The deprecated FormItem.id alias is covered by htmlFor. Renderer and feedback comparisons remain tracked separately."
         },
         {
           "id": "gap-1",
@@ -8605,7 +8617,7 @@
             "tests/browser/fixtures/ant-design-form-validation-concurrency-observation.json",
             "tests/package/form/form-validation-options.ssr.test.ts"
           ],
-          "note": "NamePath, list operations, validation, field lifecycle and adapters, connected message motion, and Form root APIs are tracked in the individual features below. The overall API and renderer audit remains open."
+          "note": "The core v1 model, field and host contracts are reviewed. The React release uses element cloning for controls and JSX refs. Svelte uses control/render snippets, native form events and typed bindings. The per-feature evidence covers NamePath, list operations, validation, connected message motion and the host API. Feedback and renderer boundaries remain in feedback-icons and the individual field entries."
         },
         {
           "id": "change-events-and-provider",
