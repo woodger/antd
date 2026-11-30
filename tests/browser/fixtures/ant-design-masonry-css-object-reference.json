@@ -1,0 +1,241 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "6580d7b9a5ec9fc68098b53d3ab59f8bdded481cccb2a33e645d0705e8ccde6b"
+  },
+  "settings": {
+    "provider": {
+      "style": {
+        "width": 400,
+        "height": 280,
+        "outlineOffset": 6,
+        "--probe-root": "direct"
+      },
+      "styles": {
+        "root": {
+          "height": 310,
+          "outlineOffset": 9,
+          "--probe-root": "semantic",
+          "--probe-keep-root": "root"
+        },
+        "item": {
+          "width": 7,
+          "top": 900,
+          "insetInlineStart": "8px",
+          "position": "relative",
+          "outlineOffset": 8,
+          "--probe-item": "provider",
+          "--probe-keep-item": "cell"
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "height": 220,
+          "outlineOffset": 0,
+          "--probe-root": "local"
+        },
+        "item": {
+          "outlineOffset": 0,
+          "--probe-item": "local"
+        }
+      },
+      {
+        "style": {
+          "height": null,
+          "outlineOffset": null,
+          "--probe-root": ""
+        },
+        "item": {
+          "outlineOffset": null,
+          "--probe-item": ""
+        }
+      },
+      {
+        "style": {},
+        "item": {}
+      }
+    ],
+    "parts": {
+      "root": {
+        "selector": ".probe-masonry",
+        "properties": [
+          "width",
+          "height",
+          "outline-offset",
+          "--probe-root",
+          "--probe-keep-root",
+          "--probe-columns"
+        ]
+      },
+      "item": {
+        "selector": "#probe-editor-box",
+        "properties": [
+          "width",
+          "top",
+          "inset-inline-start",
+          "position",
+          "outline-offset",
+          "--probe-item",
+          "--probe-keep-item",
+          "--ant-masonry-item-width"
+        ]
+      }
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        "root": {
+          "width": "400px",
+          "height": "220px",
+          "outline-offset": "0px",
+          "--probe-root": "local",
+          "--probe-keep-root": "root",
+          "--probe-columns": "2"
+        },
+        "item": {
+          "width": "calc(var(--ant-masonry-item-width) - 10px)",
+          "top": "48px",
+          "inset-inline-start": "calc(var(--ant-masonry-item-width) * 0)",
+          "position": "absolute",
+          "outline-offset": "0px",
+          "--probe-item": "local",
+          "--probe-keep-item": "cell",
+          "--ant-masonry-item-width": "calc((100% + 10px) / 2)"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "slots": {
+        "root": {
+          "width": "400px",
+          "height": "",
+          "outline-offset": "",
+          "--probe-root": "",
+          "--probe-keep-root": "root",
+          "--probe-columns": "2"
+        },
+        "item": {
+          "width": "calc(var(--ant-masonry-item-width) - 10px)",
+          "top": "48px",
+          "inset-inline-start": "calc(var(--ant-masonry-item-width) * 0)",
+          "position": "absolute",
+          "outline-offset": "",
+          "--probe-item": "",
+          "--probe-keep-item": "cell",
+          "--ant-masonry-item-width": "calc((100% + 10px) / 2)"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "slots": {
+        "root": {
+          "width": "400px",
+          "height": "280px",
+          "outline-offset": "7px",
+          "--probe-root": "slot-local",
+          "--probe-keep-root": "root",
+          "--probe-columns": "2"
+        },
+        "item": {
+          "width": "calc(var(--ant-masonry-item-width) - 10px)",
+          "top": "48px",
+          "inset-inline-start": "calc(var(--ant-masonry-item-width) * 0)",
+          "position": "absolute",
+          "outline-offset": "8px",
+          "--probe-item": "provider",
+          "--probe-keep-item": "cell",
+          "--ant-masonry-item-width": "calc((100% + 10px) / 2)"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "slots": {
+        "root": {
+          "width": "400px",
+          "height": "280px",
+          "outline-offset": "7px",
+          "--probe-root": "slot-local",
+          "--probe-keep-root": "root",
+          "--probe-columns": "2"
+        },
+        "item": {
+          "width": "calc(var(--ant-masonry-item-width) - 10px)",
+          "top": "68px",
+          "inset-inline-start": "calc(var(--ant-masonry-item-width) * 1)",
+          "position": "absolute",
+          "outline-offset": "8px",
+          "--probe-item": "provider",
+          "--probe-keep-item": "cell",
+          "--ant-masonry-item-width": "calc((100% + 10px) / 2)"
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      }
+    }
+  ]
+}

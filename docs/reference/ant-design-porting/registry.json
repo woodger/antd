@@ -2112,7 +2112,10 @@
         "tests/browser/fixtures/ResponsiveControlsFixtures.svelte",
         "tests/browser/fixtures/ant-design-responsive-controls-reference.json",
         "tests/package/config-provider/responsive-controls.ssr.test.ts",
-        "docs/reference/components/masonry.md"
+        "docs/reference/components/masonry.md",
+        "tests/browser/fixtures/ant-design-masonry-css-object-reference.json",
+        "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
+        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -2159,9 +2162,12 @@
             "src/lib/masonry/masonry.ssr.test.ts",
             "tests/package/masonry/masonry.ssr.test.ts",
             "tests/browser/masonry/masonry.spec.ts",
-            "tools/ant-design-css-recipes.json"
+            "tools/ant-design-css-recipes.json",
+            "tests/browser/fixtures/ant-design-masonry-css-object-reference.json",
+            "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
+            "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.masonry class/style/classNames/styles с заменой nested object; callbacks получают resolved columns. Root style перекрывает height, geometry перекрывает item styles. Извлечены все 12 CSS rules, включая transitions; RTL использует логический inset без смены data order."
+          "note": "ConfigProvider.masonry class/style/classNames/styles с заменой nested object; callbacks получают resolved columns. Root style перекрывает height, geometry перекрывает item styles. Извлечены все 12 CSS rules, включая transitions; RTL использует логический inset без смены data order. CSS-объекты провайдера, корня и ячеек проверены по очистке высоты, порядку расчётной геометрии, повторному измерению и сохранению фокуса."
         },
         {
           "id": "source-theme-aliases",
@@ -2608,7 +2614,10 @@
         "docs/reference/components/splitter.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-splitter-css-object-reference.json",
+        "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
+        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -2629,9 +2638,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/splitter/splitter.dom.test.ts",
-            "tests/browser/splitter/splitter.spec.ts"
+            "tests/browser/splitter/splitter.spec.ts",
+            "tests/browser/fixtures/ant-design-splitter-css-object-reference.json",
+            "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
+            "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
           ],
-          "note": "Смещение от начала gesture, исходные последовательные clamps и поиск через coincident zero panels. Normal end сообщает текущие размеры, lazy end — proposal без onResize. Сохранены double-click guard, horizontal RTL и физическое ограничение lazy до смены знака. Separator не focusable и не имеет keyboard resize в эталоне."
+          "note": "Смещение от начала gesture, исходные последовательные clamps и поиск через coincident zero panels. Normal end сообщает текущие размеры, lazy end — proposal без onResize. Сохранены double-click guard, horizontal RTL и физическое ограничение lazy до смены знака. Separator не focusable и не имеет keyboard resize в эталоне. С CSS-объектами размер и последовательность resize/collapse совпадают с замерами 6.6.8 при перетаскивании и сворачивании."
         },
         {
           "id": "collapse",
@@ -2667,9 +2679,12 @@
           "evidence": [
             "tests/package/splitter/splitter.ssr.test.ts",
             "tests/browser/splitter/splitter.spec.ts",
-            "tools/ant-design-css-recipes.json"
+            "tools/ant-design-css-recipes.json",
+            "tests/browser/fixtures/ant-design-splitter-css-object-reference.json",
+            "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
+            "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.splitter class/style/classNames/styles, nested replacement и resolved orientation/vertical. Root plain style после semantic; panel geometry после item style. Dragger default/active classes; styles.dragger.active принимается, но source не применяет его. Все 59 CSS rules и SVG icons закреплённой версии; hover alias изолирован в bar."
+          "note": "ConfigProvider.splitter class/style/classNames/styles, nested replacement и resolved orientation/vertical. Root plain style после semantic; panel geometry после item style. Dragger default/active classes; styles.dragger.active принимается, но source не применяет его. Все 59 CSS rules и SVG icons закреплённой версии; hover alias изолирован в bar. CSS-объекты корня, панели и dragger проверены в исходном порядке и при строгой гидратации. Вложенный объект default заменяет одноимённое значение провайдера целиком; active задаёт класс, inline CSS использует default."
         },
         {
           "id": "react-panel-api",

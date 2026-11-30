@@ -1,10 +1,12 @@
 // Distributes Splitter sizes and limitations of adjacent panels. Pixels, lobes and values of ARIA
 // are calculated separately.
+import { inlineStyleText } from '../style/inline-style-layers.engine';
 import type {
   SplitterClassSlots,
   SplitterIconVisibility,
   SplitterPanelProps,
-  SplitterSize
+  SplitterSize,
+  SplitterStyleSlots
 } from './splitter.types';
 
 export interface SplitterPanel extends Omit<SplitterPanelProps, 'collapsible'> {
@@ -408,4 +410,25 @@ export function splitterPanelHidden(size: SplitterSize | undefined) {
 // Converts string className to the default slot for dragger.
 export function splitterDraggerClasses(value: SplitterClassSlots['dragger']) {
   return typeof value === 'string' ? { default: value } : value ?? {};
+}
+
+/** Source replaces nested style objects by slot. CSS text retains the existing cascade. */
+export function splitterDraggerStyles(
+  inherited: SplitterStyleSlots['dragger'],
+  local: SplitterStyleSlots['dragger']
+) {
+  const styles: NonNullable<SplitterStyleSlots['dragger']> = {};
+
+  for (const slot of ['default', 'active'] as const) {
+    const sharedStyle = inherited?.[slot];
+    const localStyle = local?.[slot];
+    if (typeof sharedStyle === 'object' || typeof localStyle === 'object') {
+      styles[slot] = local && slot in local ? localStyle : sharedStyle;
+    }
+    else {
+      styles[slot] = inlineStyleText(sharedStyle, localStyle);
+    }
+  }
+
+  return styles;
 }

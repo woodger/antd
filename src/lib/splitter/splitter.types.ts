@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type SplitterOrientation = 'horizontal' | 'vertical';
 export type SplitterSize = number | string;
@@ -27,7 +28,7 @@ export interface SplitterPanelProps {
   destroyOnHidden?: boolean;
   class?: string;
   /** Geometric flex-basis/flex-grow is set after style. */
-  style?: string;
+  style?: CSSStyle;
 }
 
 export interface SplitterClassSlots {
@@ -38,20 +39,20 @@ export interface SplitterClassSlots {
 }
 
 export interface SplitterStyleSlots {
-  root?: string;
-  panel?: string;
+  root?: CSSStyle;
+  panel?: CSSStyle;
   /** As in pinned SplitBar, default is applied; the active field is accepted but not used. */
-  dragger?: { default?: string; active?: string; };
+  dragger?: { default?: CSSStyle; active?: CSSStyle; };
 }
 
-/** Callback receives authorized orientation and vertical; CSS styles are transmitted by strings. */
+/** Semantic callbacks receive the resolved orientation and vertical flag. */
 export type SplitterSemantic<Value> = Value
   | ((info: { props: SplitterProps; }) => Value | undefined);
 
 /** Inherited root/panel/dragger styles; nested config is replaced entirely. */
 export interface SplitterConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SplitterSemantic<SplitterClassSlots>;
   styles?: SplitterSemantic<SplitterStyleSlots>;
 }
@@ -89,7 +90,7 @@ export interface SplitterProps {
   onCollapse?: (collapsed: boolean[], sizes: number[]) => void;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SplitterSemantic<SplitterClassSlots>;
   styles?: SplitterSemantic<SplitterStyleSlots>;
   /** bind:nativeElement replaces React SplitterRef and is purified at unmount. */

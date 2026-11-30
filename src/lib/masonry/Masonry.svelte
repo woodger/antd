@@ -6,6 +6,8 @@
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { getMasonryPrefixCss } from './masonry-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { serializeCssProperties } from '../style/inline-style.engine';
   import { getGridMediaQueries, gridGutters } from '../grid/grid.engine';
   import { captureMasonryFocus, createMasonryRuntime } from './masonry.dom';
   import {
@@ -93,31 +95,39 @@
     }
   });
 
-  const resolve = (value: MasonrySemantic<Data> | undefined) => typeof value === 'function'
+  const resolve = <Value,>(value: MasonrySemantic<Data, Value> | undefined) => typeof value === 'function'
     ? value(info) ?? {}
     : value ?? {};
   let contextClasses = $derived(resolve(config.masonry?.classNames));
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.masonry?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived([
-    componentTheme.style,
-    `height:${layout.height}px`,
-    contextStyles.root,
-    config.masonry?.style,
-    localStyles.root,
-    style
-  ].filter(Boolean).join(';'));
+  let rootStyle = $derived.by(() => {
+    const layers = [contextStyles.root, config.masonry?.style, localStyles.root, style];
+    const height = `${layout.height}px`;
+    const heightLayer = layers.some(layer => typeof layer === 'object' && layer !== null)
+      ? { height } : `height:${height}`;
+    return inlineStyleText(componentTheme.style, heightLayer, ...layers);
+  });
 
   function getItemStyle(entry: MasonryEntry<Data>) {
-    return [
-      contextStyles.item,
-      localStyles.item,
-      `${widthVariable}:calc((100% + ${horizontalGutter}px) / ${columnCount})`,
-      `inset-inline-start:calc(var(${widthVariable}) * ${entry.position?.column ?? 0})`,
-      `width:calc(var(${widthVariable}) - ${horizontalGutter}px)`,
-      'position:absolute'
-    ].filter(Boolean).join(';');
+    const layers = [contextStyles.item, localStyles.item];
+    const column = entry.position?.column ?? 0;
+    const geometry = {
+      [widthVariable]: `calc((100% + ${horizontalGutter}px) / ${columnCount})`,
+      insetInlineStart: `calc(var(${widthVariable}) * ${column})`,
+      width: `calc(var(${widthVariable}) - ${horizontalGutter}px)`,
+      top: entry.position?.top,
+      position: 'absolute'
+    };
+    if (layers.some(layer => typeof layer === 'object' && layer !== null)) {
+      return inlineStyleText(...layers, geometry);
+    }
+
+    // Text styles have always reserved top for the measured offset, including before measurement.
+    const { top, ...layout } = geometry;
+    const topStyle = top === undefined ? undefined : `top:${top}px`;
+    return inlineStyleText(...layers, { top: undefined }, serializeCssProperties(layout), topStyle);
   }
 
   function remove(key: string) {

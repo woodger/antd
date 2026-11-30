@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectSplitterDrag, type SplitterDragCallbacks } from './splitter.dom';
   import { splitterAriaNumber, type SplitterResizable } from './splitter.engine';
   import type { SplitterProps, SplitterStyleSlots } from './splitter.types';
@@ -124,7 +125,7 @@
       classDefault,
       active && classActive
     ]}
-    style={style?.default}
+    style={style?.default == null ? undefined : inlineStyleText(style.default)}
     role="separator"
     aria-disabled={!resizable.resizable}
     aria-orientation={vertical ? 'horizontal' : 'vertical'}

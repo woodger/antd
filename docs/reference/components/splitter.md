@@ -82,11 +82,16 @@ pinned upstream.
 
 ConfigProvider.splitter sets class, style, and semantic root, panel, and
 dragger. A nested config replaces the object. Root style follows semantic
-styles. Computed flex-basis and flex-grow on a panel follow its style.
+styles. Direct styles and semantic slots accept CSS text or CSS objects.
+Computed flex-basis and flex-grow replace matching keys in a panel CSS
+object, retaining their order relative to the other flex properties.
 Dragger classes accept a string or default and active. Styles.dragger applies
-only default as upstream does. Semantic callbacks receive resolved orientation
+only default as upstream does. A local CSS object replaces the corresponding
+dragger style slot, including when the object is empty. CSS text values cascade
+when both layers use text. Semantic callbacks receive resolved orientation
 and vertical. Collapsible.icon sets collapse icons. An empty object keeps
 defaults. Null or false icon values leave an empty custom wrapper.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-splitter-css-object-reference.json) · [Browser test](../../../tests/browser/splitter/splitter-masonry-css-object.spec.ts)
 
 The splitter and splitter-prefix recipes reproduce all 59 reference rules,
 including reduced motion, with SHA-256 verification. Splitter-prefix supplies

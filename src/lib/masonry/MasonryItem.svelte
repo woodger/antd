@@ -72,7 +72,6 @@
   bind:this={element}
   class={[`${prefixCls}-item`, className, renderedMotionClass]}
   {style}
-  style:top={entry.position?.top === undefined ? undefined : `${entry.position.top}px`}
 >
   {#if content !== undefined && content !== null}
     {#if typeof content === 'function'}{@render content()}{:else if typeof content !== 'boolean'}{content}{/if}

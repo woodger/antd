@@ -90,7 +90,11 @@ Masonry adds no keyboard navigation of its own.
 `styles`. An explicit nested configuration replaces the full parent record.
 Semantic callbacks receive the resolved columns. Root `style` follows the
 semantic root style and can override height. Cell geometry follows semantic
-item styles. Light and dark themes and CSS variables are inherited.
+item styles. Direct styles and semantic slots accept CSS text or CSS objects.
+In an object, `null` or `''` clears an earlier declaration, including root
+height. The measured position and width still supply the matching item keys.
+Light and dark themes and CSS variables are inherited.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-masonry-css-object-reference.json) · [Browser test](../../../tests/browser/splitter/splitter-masonry-css-object.spec.ts)
 `components.Masonry` supports alias overrides and algorithms. Upstream
 6.6.8 has no Masonry-specific component tokens. Font changes affect
 measured heights. With `fresh`, cells are measured again. Without it, the
