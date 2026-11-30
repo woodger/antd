@@ -1,6 +1,7 @@
 <script lang="ts" generics="Params extends Record<string, unknown> = Record<string, unknown>">
   import Dropdown from '../dropdown/Dropdown.svelte';
   import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { breadcrumbAttributes, breadcrumbDropdownMenu } from './breadcrumb.engine';
   import { focusPopover } from '../popover/popover.dom';
   import type { breadcrumbEntries } from './breadcrumb.engine';
@@ -76,7 +77,9 @@
 </style>
 
 {#snippet value(node: BreadcrumbContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#snippet arrow()}
   {#if dropdownIcon === undefined || dropdownIcon === null}<span class="breadcrumb-arrow" aria-hidden="true"><Icon name="down" /></span>

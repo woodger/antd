@@ -19,7 +19,8 @@ the last item just a title.
 
 Breadcrumb uses `nav`, `ol`, and `li` elements and accepts items shaped as
 `{ key?, title?, href?, path?, menu? }`. `title`, `separator`, and
-`dropdownIcon` accept strings, numbers, booleans, and Snippets. Keep a title
+`dropdownIcon` accept strings, numbers, booleans, null, Snippets, and nested
+read-only arrays. Keep a title
 Snippet passive. Use `itemRender` for custom interactive elements. With the
 default renderer, `title=0` renders as `"0"`, and `true` becomes `"true"`
 after the upstream string conversion. `null`, `undefined`, `false`, and the
@@ -31,8 +32,9 @@ Name the landmark with `aria-label` or `aria-labelledby`.
 appends the segment to preceding paths as `href="#/" + paths.join('/')`.
 Empty segments are preserved and URLs are left unencoded. `path` overrides
 `href` only on the item that supplies it. An item with just `href` adds no
-segment. `title` substitutes all `:key` matches, leaving the original text
-for a falsy parameter. This behavior comes from `getPath` and
+segment. A scalar `title` substitutes all `:key` matches, leaving the original text
+for a falsy parameter. An array or Snippet renders its authored content directly.
+This behavior comes from `getPath` and
 `getBreadcrumbName` in 6.6.8. The `items` array replaces the React children
 syntax for `Breadcrumb.Item` and `Breadcrumb.Separator`.
 
@@ -76,7 +78,8 @@ menu settings, including selected keys, `selectable`, `multiple`,
 submenus, groups, and dividers. Commands support the Menu row options,
 including `icon`, `extra`, `class`, and `onClick`.
 
-For top-level commands, `label` takes precedence over `title`. A truthy
+For top-level commands, `label` takes precedence over `title`. Both accept
+structured content. A truthy
 `path` is appended to the resolved parent href without adding a slash.
 A top-level `href` without a `path` keeps the command unlinked, as in
 upstream. Nested items use the Dropdown menu entry contract.
@@ -87,6 +90,7 @@ default. `dropdownIcon` resolves from the local prop, then
 Native links support Enter, Space, callbacks, typeahead, and disabled
 state. Selection, `preventDefault`, and popup behavior follow
 Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
+[Structured content tests](../../../tests/browser/breadcrumb/breadcrumb-content.spec.ts)
 [Dropdown menu](dropdown.md) ·
 [React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
 [Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)

@@ -3161,6 +3161,22 @@
       ],
       "features": [
         {
+          "id": "structured-breadcrumb-content",
+          "title": "Составные заголовки, разделители, иконки и команды Breadcrumb",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/breadcrumb/Breadcrumb.svelte",
+            "src/lib/breadcrumb/BreadcrumbEntry.svelte",
+            "src/lib/breadcrumb/breadcrumb.engine.ts",
+            "docs/reference/components/breadcrumb.md",
+            "tests/browser/fixtures/ant-design-breadcrumb-content-reference.json",
+            "tests/browser/breadcrumb/breadcrumb-content.spec.ts",
+            "tests/package/breadcrumb/breadcrumb-content.ssr.test.ts"
+          ],
+          "note": "RenderEmptyContent поддерживает вложенные массивы со Snippets, нули и пробелы в title, отдельных и общих разделителях, dropdownIcon и командах. В массиве заголовка сохраняется авторский текст. Параметры строкового заголовка и пути разрешаются по прежним правилам. Два UMD-профиля сверяют видимые слоты, относительный href в Dropdown, событие выбора и сохранение фокуса при обновлении. SSR проверяет содержимое без открытого меню."
+        },
+        {
           "id": "routes",
           "title": "Items/routes, path/href и подстановка params",
           "state": "supported",

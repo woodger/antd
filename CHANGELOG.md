@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Breadcrumb titles, separators, dropdown icons, and menu labels.
 - Accept authored Avatar.Group children in the visible group and overflow popup.
 - Render structured Tabs and Card slots, including panel content and overflow controls.
 - Render structured Statistic slots and formatter output.

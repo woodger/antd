@@ -9,7 +9,7 @@ import type {
 export function breadcrumbHasContent(value: BreadcrumbContent | undefined): boolean {
   return value !== undefined && value !== null && value !== false && value !== '';
 }
-// Preserves the heading snippet and substitutes parameters only in the string representation.
+// Preserves authored Snippets and arrays. Parameters apply to the scalar title.
 export function breadcrumbName(
   title: BreadcrumbContent | undefined,
   params: Record<string, unknown>
@@ -17,7 +17,7 @@ export function breadcrumbName(
   if (!breadcrumbHasContent(title)) {
     return null;
   }
-  if (typeof title === 'function') {
+  if (typeof title === 'function' || Array.isArray(title)) {
     return title;
   }
 
@@ -90,7 +90,7 @@ function breadcrumbDropdownEntry(
   return {
     ...command,
     key,
-    label: typeof text === 'function' ? text : String(text),
+    label: typeof text === 'function' || Array.isArray(text) ? text : String(text),
     href
   };
 }

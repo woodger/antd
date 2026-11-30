@@ -1,11 +1,12 @@
 import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type {
   DropdownClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownProps
 } from '../dropdown/dropdown.types';
 
-export type BreadcrumbContent = string | number | boolean | null | Snippet;
+export type BreadcrumbContent = RenderEmptyContent;
 export type BreadcrumbSlots<Value = string> = Partial<Record<'root' | 'item' | 'separator', Value>>;
 export type BreadcrumbSemantic<
   Params extends Record<string, unknown> = Record<string, unknown>,
