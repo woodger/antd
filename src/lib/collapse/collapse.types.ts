@@ -40,6 +40,7 @@ export interface CollapseItem extends Omit<
   collapsible?: CollapseTrigger;
   showArrow?: boolean;
   forceRender?: boolean;
+  /** Overrides the root setting. Removes content after the leave animation unless forced. */
   destroyOnHidden?: boolean;
   id?: string;
   /** Additional class on the outer header wrapper, matching rc-collapse. */
@@ -100,7 +101,7 @@ export interface CollapseProps {
   bordered?: boolean;
   /** @defaultValue false */
   ghost?: boolean;
-  /** Removes hidden content unless the item sets forceRender. */
+  /** Removes hidden content after the leave animation unless the item sets forceRender. */
   destroyOnHidden?: boolean;
   /** @defaultValue 3 */
   headingLevel?: 2 | 3 | 4 | 5 | 6;

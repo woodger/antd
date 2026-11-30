@@ -19820,13 +19820,16 @@
         {
           "id": "motion",
           "title": "Source height collapse motion",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "tests/reference/ant-design-collapse-height-reference.json",
+            "tests/package/collapse/collapse-height.ssr.test.ts",
+            "tests/browser/collapse/collapse-height.spec.ts",
             "tests/browser/collapse/collapse.spec.ts",
             "docs/reference/components/collapse.md"
           ],
-          "note": "Сохранено мгновенное native hidden/unmount; стрелка анимируется с reduced motion. React CSSMotion высоты, start/active/end styles и timeline остаются в полном объёме миграции."
+          "note": "Ant Design 6.6.8 uses height and opacity with enter/leave start and active measurements, the shared prefix and theme easing, and the height end or 500 ms deadline. The six pinned browser profiles and five DOM-free SSR cases cover retention, destruction, force render, custom prefixes and duration, disabled motion, and a rapid reopen. Native keeps the ARIA target, makes the outgoing panel inert and restores focus as soon as close is requested. FormData retains outgoing fields until destruction after motion. Initial SSR and strict hydration skip appear. Reduced motion, cancellation, and descendant or opacity event filtering are verified separately. ColorPicker retains its immediate panel behavior."
         },
         {
           "id": "shared-config",

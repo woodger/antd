@@ -1,0 +1,1151 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "viewport": {
+      "width": 920,
+      "height": 680
+    },
+    "browser": "158.0.8127.36",
+    "description": "Unmodified React render and CSS-in-JS. Phase styles use a 120 px body. Raw focus semantics and always-mounted Svelte ARIA shell are verified separately.",
+    "captureSha256": "2d227d59ee946be91630b428fd049d76d193a2ee4dd02a098542cc8b5d492c7b"
+  },
+  "samples": [
+    {
+      "profile": {
+        "name": "retain"
+      },
+      "initial": {
+        "present": false,
+        "shown": false,
+        "draft": null,
+        "form": [],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": []
+      },
+      "phases": [
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "leave-start",
+          "height": "121px",
+          "opacity": "",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "leave-active",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        }
+      ],
+      "afterClose": {
+        "present": true,
+        "shown": false,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": false,
+        "events": [
+          [
+            "panel"
+          ],
+          []
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [
+            "panel"
+          ],
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "name": "destroy",
+        "destroy": true,
+        "initial": true
+      },
+      "initial": {
+        "present": true,
+        "shown": true,
+        "draft": "Initial draft",
+        "form": [
+          [
+            "draft",
+            "Initial draft"
+          ]
+        ],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": true,
+        "events": []
+      },
+      "phases": [
+        {
+          "step": "leave-start",
+          "height": "121px",
+          "opacity": "",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            []
+          ]
+        },
+        {
+          "step": "leave-active",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            []
+          ]
+        },
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [],
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [],
+            [
+              "panel"
+            ]
+          ]
+        }
+      ],
+      "afterClose": {
+        "present": false,
+        "shown": false,
+        "draft": null,
+        "form": [],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": [
+          []
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Initial draft",
+        "form": [
+          [
+            "draft",
+            "Initial draft"
+          ]
+        ],
+        "sameDraft": false,
+        "samePanel": false,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "name": "force-render",
+        "destroy": true,
+        "force": true
+      },
+      "initial": {
+        "present": true,
+        "shown": false,
+        "draft": "Initial draft",
+        "form": [
+          [
+            "draft",
+            "Initial draft"
+          ]
+        ],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": []
+      },
+      "phases": [
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "leave-start",
+          "height": "121px",
+          "opacity": "",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "leave-active",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        }
+      ],
+      "afterClose": {
+        "present": true,
+        "shown": false,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": false,
+        "events": [
+          [
+            "panel"
+          ],
+          []
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [
+            "panel"
+          ],
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "name": "custom-prefix",
+        "prefix": "suite",
+        "local": "cards",
+        "duration": "0.08s"
+      },
+      "initial": {
+        "present": false,
+        "shown": false,
+        "draft": null,
+        "form": [],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": []
+      },
+      "phases": [
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "leave-start",
+          "height": "121px",
+          "opacity": "",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "leave-active",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.08s, 0.08s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        }
+      ],
+      "afterClose": {
+        "present": true,
+        "shown": false,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": false,
+        "events": [
+          [
+            "panel"
+          ],
+          []
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [
+            "panel"
+          ],
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "name": "disabled-theme",
+        "disabled": true,
+        "initial": true,
+        "destroy": true
+      },
+      "initial": {
+        "present": true,
+        "shown": true,
+        "draft": "Initial draft",
+        "form": [
+          [
+            "draft",
+            "Initial draft"
+          ]
+        ],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": true,
+        "events": []
+      },
+      "phases": [],
+      "afterClose": {
+        "present": false,
+        "shown": false,
+        "draft": null,
+        "form": [],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": [
+          []
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Initial draft",
+        "form": [
+          [
+            "draft",
+            "Initial draft"
+          ]
+        ],
+        "sameDraft": false,
+        "samePanel": false,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "name": "rapid-reopen",
+        "rapid": true,
+        "destroy": true
+      },
+      "initial": {
+        "present": false,
+        "shown": false,
+        "draft": null,
+        "form": [],
+        "sameDraft": null,
+        "samePanel": null,
+        "phase": "steady",
+        "expanded": false,
+        "events": []
+      },
+      "phases": [
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Initial draft",
+          "form": [
+            [
+              "draft",
+              "Initial draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "leave-start",
+          "height": "121px",
+          "opacity": "",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "leave-active",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": false,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            []
+          ]
+        },
+        {
+          "step": "enter-start",
+          "height": "0px",
+          "opacity": "0",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        },
+        {
+          "step": "enter-active",
+          "height": "120px",
+          "opacity": "1",
+          "transitionProperty": "height, opacity",
+          "transitionDuration": "0.2s, 0.2s",
+          "timing": "cubic-bezier(0.645, 0.045, 0.355, 1), cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "overflow": "hidden",
+          "shown": true,
+          "expanded": true,
+          "draft": "Kept draft",
+          "form": [
+            [
+              "draft",
+              "Kept draft"
+            ]
+          ],
+          "events": [
+            [
+              "panel"
+            ],
+            [],
+            [
+              "panel"
+            ]
+          ]
+        }
+      ],
+      "afterClose": {
+        "present": true,
+        "shown": true,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [
+            "panel"
+          ],
+          [],
+          [
+            "panel"
+          ]
+        ]
+      },
+      "afterReopen": {
+        "present": true,
+        "shown": true,
+        "draft": "Kept draft",
+        "form": [
+          [
+            "draft",
+            "Kept draft"
+          ]
+        ],
+        "sameDraft": true,
+        "samePanel": true,
+        "phase": "steady",
+        "expanded": true,
+        "events": [
+          [
+            "panel"
+          ],
+          [],
+          [
+            "panel"
+          ]
+        ]
+      }
+    }
+  ],
+  "ssr": [
+    {
+      "profile": {
+        "name": "retain"
+      },
+      "html": "<form id=\"probe-form\"><div class=\"ant-collapse ant-collapse-icon-placement-start css-dev-only-do-not-override-1y106cm css-var-R0\"><div id=\"probe-item\" class=\"ant-collapse-item\"><div class=\"ant-collapse-header\" role=\"button\" aria-expanded=\"false\" aria-disabled=\"false\" tabindex=\"0\"><div class=\"ant-collapse-expand-icon\"><span role=\"img\" aria-label=\"right\" aria-hidden=\"true\" class=\"anticon anticon-right ant-collapse-arrow\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z\"></path></svg></span></div><span class=\"ant-collapse-title\">Section</span></div></div></div><output id=\"probe-events\">[]</output></form>"
+    },
+    {
+      "profile": {
+        "name": "destroy",
+        "destroy": true,
+        "initial": true
+      },
+      "html": "<form id=\"probe-form\"><div class=\"ant-collapse ant-collapse-icon-placement-start css-dev-only-do-not-override-1y106cm css-var-R0\"><div id=\"probe-item\" class=\"ant-collapse-item ant-collapse-item-active\"><div class=\"ant-collapse-header\" role=\"button\" aria-expanded=\"true\" aria-disabled=\"false\" tabindex=\"0\"><div class=\"ant-collapse-expand-icon\"><span role=\"img\" aria-label=\"right\" aria-hidden=\"true\" class=\"anticon anticon-right ant-collapse-arrow\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" style=\"-ms-transform:rotate(90deg);transform:rotate(90deg)\" data-icon=\"right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z\"></path></svg></span></div><span class=\"ant-collapse-title\">Section</span></div><div class=\"ant-collapse-panel ant-collapse-panel-active\"><div class=\"ant-collapse-body\" style=\"padding:0\"><div style=\"height:120px\"><label>Panel draft<input id=\"probe-draft\" name=\"draft\" value=\"Initial draft\"/></label><span id=\"probe-descendant\">Panel content</span></div></div></div></div></div><output id=\"probe-events\">[]</output></form>"
+    },
+    {
+      "profile": {
+        "name": "force-render",
+        "destroy": true,
+        "force": true
+      },
+      "html": "<form id=\"probe-form\"><div class=\"ant-collapse ant-collapse-icon-placement-start css-dev-only-do-not-override-1y106cm css-var-R0\"><div id=\"probe-item\" class=\"ant-collapse-item\"><div class=\"ant-collapse-header\" role=\"button\" aria-expanded=\"false\" aria-disabled=\"false\" tabindex=\"0\"><div class=\"ant-collapse-expand-icon\"><span role=\"img\" aria-label=\"right\" aria-hidden=\"true\" class=\"anticon anticon-right ant-collapse-arrow\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z\"></path></svg></span></div><span class=\"ant-collapse-title\">Section</span></div><div class=\"ant-collapse-panel ant-collapse-panel-inactive\" style=\"display:none\"><div class=\"ant-collapse-body\" style=\"padding:0\"><div style=\"height:120px\"><label>Panel draft<input id=\"probe-draft\" name=\"draft\" value=\"Initial draft\"/></label><span id=\"probe-descendant\">Panel content</span></div></div></div></div></div><output id=\"probe-events\">[]</output></form>"
+    },
+    {
+      "profile": {
+        "name": "custom-prefix",
+        "prefix": "suite",
+        "local": "cards",
+        "duration": "0.08s"
+      },
+      "html": "<form id=\"probe-form\"><div class=\"cards cards-icon-placement-start css-dev-only-do-not-override-93w8ki css-var-R0\"><div id=\"probe-item\" class=\"cards-item\"><div class=\"cards-header\" role=\"button\" aria-expanded=\"false\" aria-disabled=\"false\" tabindex=\"0\"><div class=\"cards-expand-icon\"><span role=\"img\" aria-label=\"right\" aria-hidden=\"true\" class=\"anticon anticon-right cards-arrow\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z\"></path></svg></span></div><span class=\"cards-title\">Section</span></div></div></div><output id=\"probe-events\">[]</output></form>"
+    },
+    {
+      "profile": {
+        "name": "disabled-theme",
+        "disabled": true,
+        "initial": true,
+        "destroy": true
+      },
+      "html": "<form id=\"probe-form\"><div class=\"ant-collapse ant-collapse-icon-placement-start css-dev-only-do-not-override-1y106cm css-var-R0\"><div id=\"probe-item\" class=\"ant-collapse-item ant-collapse-item-active\"><div class=\"ant-collapse-header\" role=\"button\" aria-expanded=\"true\" aria-disabled=\"false\" tabindex=\"0\"><div class=\"ant-collapse-expand-icon\"><span role=\"img\" aria-label=\"right\" aria-hidden=\"true\" class=\"anticon anticon-right ant-collapse-arrow\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" style=\"-ms-transform:rotate(90deg);transform:rotate(90deg)\" data-icon=\"right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z\"></path></svg></span></div><span class=\"ant-collapse-title\">Section</span></div><div class=\"ant-collapse-panel ant-collapse-panel-active\"><div class=\"ant-collapse-body\" style=\"padding:0\"><div style=\"height:120px\"><label>Panel draft<input id=\"probe-draft\" name=\"draft\" value=\"Initial draft\"/></label><span id=\"probe-descendant\">Panel content</span></div></div></div></div></div><output id=\"probe-events\">[]</output></form>"
+    }
+  ]
+}

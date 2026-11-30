@@ -167,5 +167,6 @@
   <CollapsePanel id={itemId(item.key, 'panel')} labelledBy={itemId(item.key, 'header')}
     itemKey={item.key} {open} {region} children={item.children} forceRender={item.forceRender}
     destroyOnHidden={item.destroyOnHidden ?? rootDestroy} {prefix}
-    bodyClass={itemClasses.body} bodyStyle={itemStyles.body} />
+    bodyClass={itemClasses.body} bodyStyle={itemStyles.body}
+    motionConfig={parent?.motion} motionEnabled={parent?.motionEnabled} />
 </div>

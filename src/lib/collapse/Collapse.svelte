@@ -2,9 +2,11 @@
   // Manages panel expansion and keyboard focus by key. Keyboard navigation skips unavailable
   // headers.
   import { onDestroy, onMount, untrack } from 'svelte';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { on } from 'svelte/events';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { getCollapseHeightMotion } from '../motion/collapse-motion.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import { getCollapsePrefixCss } from './collapse-prefix.engine';
@@ -55,9 +57,11 @@
 
   const config = useConfig();
   const componentTheme = useComponentTheme('Collapse');
+  const tokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => getCollapseKeys(defaultActiveKey));
   let root = $state<HTMLDivElement>();
+  let reducedMotion = $state(false);
   let repairFocus = false;
   let repairKey: string | undefined;
   let retainedFocus: HTMLElement | undefined;
@@ -68,6 +72,7 @@
   let prefixCss = $derived(runtimeStyles && getCollapsePrefixCss(prefix));
   let placement = $derived(expandIconPlacement ?? 'start');
   let rootDestroy = $derived(destroyOnHidden ?? false);
+  let motion = $derived(getCollapseHeightMotion(`${config.getPrefixCls()}-motion-collapse`, false));
   let resolvedExpandIcon = $derived(expandIcon ?? config.collapse?.expandIcon);
   let attributes = $derived(Object.fromEntries(Object.entries(props).filter(([name]) =>
     name.startsWith('aria-') || name.startsWith('data-')
@@ -110,6 +115,8 @@
     get headingLevel() { return headingLevel; },
     get collapsible() { return props.collapsible; },
     get destroyOnHidden() { return rootDestroy; },
+    get motion() { return motion; },
+    get motionEnabled() { return tokens.token.motion && !reducedMotion; },
     get region() { return region; },
     get classes() { return semantics.classes; },
     get styles() { return semantics.styles; },
@@ -118,6 +125,22 @@
     itemId,
     toggle,
     iconInfo: expandIconInfo
+  });
+
+  $effect(() => {
+    const view = root?.ownerDocument.defaultView;
+    if (!view) {
+      return;
+    }
+
+    const preference = view.matchMedia('(prefers-reduced-motion: reduce)');
+    // One listener also settles panels already leaving when the preference changes.
+    function updateMotionPreference() {
+      reducedMotion = preference.matches;
+    }
+
+    updateMotionPreference();
+    return on(preference, 'change', updateMotionPreference);
   });
 
   $effect.pre(() => {
