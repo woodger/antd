@@ -233,6 +233,19 @@ export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOpt
   leaf: boolean;
 }
 
+/** Mirrors the source String(label) filter with Snippets treated as opaque React elements. */
+function cascaderLabelString(label: unknown): string {
+  if (typeof label === 'function') {
+    return '[object Object]';
+  }
+  if (Array.isArray(label)) {
+    const parts = label.map((part: unknown) => part == null ? '' : cascaderLabelString(part));
+    return parts.join(',');
+  }
+
+  return String(label);
+}
+
 // Builds search rows in option traversal order. With sort, applies the limit after sorting.
 export function searchCascader<OptionType extends CascaderOptionData>(
   search: string,
@@ -249,9 +262,7 @@ export function searchCascader<OptionType extends CascaderOptionData>(
   // The default filter matches labels case-insensitively.
   const filter = config.filter ?? ((text: string, path: OptionType[]) => path.some(
     option => {
-      const label = option[fields.label];
-      // A Snippet corresponds to an opaque ReactNode, without inspecting the render function's source.
-      const value = typeof label === 'function' ? '[object Object]' : String(label);
+      const value = cascaderLabelString(option[fields.label]);
       return value.toLowerCase().includes(text.toLowerCase());
     }
   ));

@@ -6389,6 +6389,23 @@
           "note": "Default any-label filter и limit=50; limit до обхода без sort и после сортировки с comparator. ChangeOnSelect/multiple включают parents, disabled наследуется. Поиск настраивается через текущий showSearch object; top-level aliases удалены. Исходный search lifecycle/autoClear, null notFoundContent suppresses popup без очистки query. Поиск при выбранном пути сохраняет высоту строки и видимый цвет текста; повторный ввод не меняет value. OptionRender получает raw option и originNode snippet вместо React search clone с rendered label."
         },
         {
+          "id": "structured-content",
+          "title": "Structured option labels, field slots, and column icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/cascader/cascader.engine.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/browser/fixtures/ant-design-cascader-content-reference.json",
+            "tests/browser/cascader/cascader-content.spec.ts",
+            "tests/package/cascader/cascader-content.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Два совпавших прогона официального UMD 6.6.8, locale en-US, single LTR, multiple RTL и Panel RTL. Строка поиска сопоставляется со String(label), при этом вложенный Snippet соответствует opaque element. Подсветка применяется только к scalar labels. Проверены точные сегменты и разделитель пути, 0, nested label/placeholder/prefix/suffix/clear/remove/rest и loading/expand, результаты поиска и empty, original option/label identity, numeric key, keyboard selection, порядок событий и прежний FormData. Выбранная подпись и placeholder сохраняют DOM при поиске. Native скрывает их с приоритетом над authored display и восстанавливает inline style после отмены. Strict hydration проверяет серверный editor и узел подписи в popup, focus и callback после выбора."
+        },
+        {
           "id": "lazy-paths",
           "title": "LoadData и завершение загрузки через options",
           "state": "supported",

@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -13,7 +13,7 @@ export type CascaderValue<
   Multiple extends boolean = false,
   Value extends CascaderPathSegment = CascaderRawValue
 > = Multiple extends true ? readonly CascaderPath<Value>[] : CascaderPath<Value>;
-export type CascaderContent = string | number | boolean | null | Snippet;
+export type CascaderContent = Exclude<RenderEmptyContent, undefined>;
 export type CascaderStrategy = 'SHOW_PARENT' | 'SHOW_CHILD';
 /** Popup alignment points, offsets, and overflow constraints. */
 export type CascaderPopupAlign = Omit<PopupSourceAlign, '_experimental'>;

@@ -61,6 +61,12 @@ the branch. By default, single mode displays the entire path joined
 by ` / `, and multiple mode displays the last label. `maxTagCount`,
 responsive tags, `maxTagTextLength`, `tagRender`, and
 `maxTagPlaceholder` change display while preserving selected paths.
+Option labels, placeholders, icons, empty content, and tag summaries accept
+nested arrays of text, numbers, and Snippets. A selected label stays mounted
+while search hides it, so an authored Snippet retains its DOM and local state.
+The Panel renders the same option labels and expandable and loading icons.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-cascader-content-reference.json)
+
 `maxTagTextLength` retains the original title and counts UTF-16 code
 units as rc-select does. It avoids leaving a dangling half of a valid
 surrogate pair when truncating. The shared reference records the
@@ -74,8 +80,10 @@ default limit is 50. `false` or a nonpositive number removes it.
 Without `sort`, the limit stops traversal. With `sort`, it applies
 after sorting. `changeOnSelect` and `multiple` include intermediate
 paths in the results. A disabled parent disables its descendants in
-the results. Label Snippets are opaque to the default filter, like
-ReactNode. Supply a custom `filter` to search Snippet contents.
+the results. The default filter searches text and array entries using the
+source's string conversion, with each Snippet treated as an opaque element.
+Only scalar labels receive the default visual highlight. Supply a custom
+`filter` to search text from an authored Snippet.
 
 Selection clears the local search without a separate `onSearch`.
 Multiple mode with `autoClearSearchValue=false` retains the query

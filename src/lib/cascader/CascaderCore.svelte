@@ -8,7 +8,6 @@
   import { tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import type {
-    CascaderContent,
     CascaderInternalPath,
     CascaderOmittedTag,
     CascaderOption,
@@ -65,6 +64,7 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import CascaderColumns from './CascaderColumns.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import Empty from '../empty/Empty.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -252,6 +252,8 @@
   let focused = $state(false);
   let active = $state.raw<CascaderPathSegment[]>([]);
   let searchKey = $derived(typeof active[0] === 'string' ? active[0] : null);
+  // Keep authored labels mounted and override their display only while the query hides them.
+  const hiddenDuringSearch = 'display:none!important';
   let loadingKeys = $state.raw<string[]>([]);
   let root = $state<HTMLDivElement>();
   let editor = $state<HTMLInputElement>();
@@ -821,14 +823,10 @@
   }
 </style>
 
-{#snippet content(value: CascaderContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value !== 'boolean'}{value ?? ''}{/if}
-{/snippet}
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
   {#if displayRender}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
-  {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}{@render content(label)}{/each}{/if}
+  {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
 {#snippet empty()}
   {#snippet nativeEmpty()}<Empty image="simple" />{/snippet}
@@ -921,7 +919,7 @@
       })}
     {:else}
       {#if prefix != null}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
-        style={css.prefix}>{@render content(prefix)}</span>{/if}
+        style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
         data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
         `${selectPrefix}-content`, display.length && `${selectPrefix}-content-has-value`,
@@ -968,7 +966,7 @@
                         removeTag(item.path);
                       }}>
                       {#if remove === undefined}<Icon name="close" />
-                      {:else}{@render content(remove)}{/if}
+                      {:else}<RenderContent value={remove} />{/if}
                     </button>
                   {/if}
                 {/if}
@@ -999,7 +997,7 @@
                         value: item.key, disabled: item.disabled
                       }))
                     )}
-                  {:else if maxTagPlaceholder !== undefined}{@render content(maxTagPlaceholder)}
+                  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
                   {:else}+ {omitted.length} ...{/if}
                 {/snippet}
                 {#if tagRender}
@@ -1011,14 +1009,17 @@
               </span>
             </div>
           {/if}
-        {:else if display[0] && !search}
-          <span class={['selected-label', classes.item]} style={css.item} title={display[0].text}>
+        {:else if display[0]}
+          <span class={['selected-label', classes.item]} title={display[0].text}
+            style={search ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
+            hidden={Boolean(search)}>
             {@render displayLabel(display[0])}
           </span>
         {/if}
-        {#if !display.length && !search}
+        {#if !display.length}
           <span class={[`placeholder ${selectPrefix}-placeholder`, classes.placeholder]}
-            style={css.placeholder}>{@render content(placeholder)}</span>
+            style={search ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
+            hidden={Boolean(search)}><RenderContent value={placeholder} /></span>
         {/if}
         <div class={['overflow-item', cascaderTheme.className && isMultiple
           && `${selectPrefix}-content-item ${selectPrefix}-content-item-suffix`]}>
@@ -1059,11 +1060,11 @@
           clear();
         }}>
         {#if clearIcon === undefined}<Icon name="close-circle-filled" />
-        {:else}{@render content(clearIcon)}{/if}
+        {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
       {#if suffix !== null && suffix !== false || feedback.hasFeedback}
         <span class={[`suffix ${selectPrefix}-suffix`, classes.suffix]} style={css.suffix} aria-hidden="true">
-          {#if suffix !== undefined}{@render content(suffix)}{:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+          {#if suffix !== undefined}<RenderContent value={suffix} />{:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     {/if}
