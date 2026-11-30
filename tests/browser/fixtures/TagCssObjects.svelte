@@ -51,7 +51,7 @@
     onChange={changeFavorite} onClick={() => events.push('checkable:click')}>
     Favorite
   </Tag.CheckableTag>
-  <Tag.CheckableTagGroup classNames={groupClassNames} {options} multiple={false} defaultValue="a"
+  <Tag.CheckableTagGroup classNames={groupClassNames} {options} defaultValue="a"
     styles={() => styles.group} style={styles.direct}
     onChange={value => events.push('group:' + value)} />
   <output id="probe-events">{JSON.stringify(events)}</output>

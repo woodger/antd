@@ -171,8 +171,9 @@ keys. Without options, the group is empty regardless of children.
   value={selected} onChange={next => { selected = next; }} />
 ```
 
-Without `multiple`, clicking a selected tag again returns `null`.
-In multiple mode, the callback receives an array. Adding keeps
+Omitting `multiple` infers the Svelte template callback value as `Value | null`.
+In single mode, clicking a selected tag again returns `null`. In multiple mode, the callback
+receives `Value[]`. Adding keeps
 existing value order, and removing keeps the remaining values,
 including values outside `options`. The owner controls `value` and
 can reject the callback to keep `checked`. Without `value`, state is

@@ -71,18 +71,20 @@ interface CheckableTagGroupBaseProps<Value extends CheckableTagValue> extends Ar
 }
 
 /** Choices through CheckableTag: value is managed by the owner, defaultValue - only the initial. */
-export type CheckableTagGroupProps<Value extends CheckableTagValue = CheckableTagValue> =
-  CheckableTagGroupBaseProps<Value> & ({
-    multiple?: false;
-    value?: Value | null;
-    defaultValue?: Value | null;
-    onChange?: (value: Value | null) => void;
-  } | {
-    multiple: true;
-    value?: Value[];
-    defaultValue?: Value[];
-    onChange?: (value: Value[]) => void;
-  });
+export type CheckableTagGroupProps<
+  Value extends CheckableTagValue = CheckableTagValue,
+  Multiple extends boolean = boolean
+> = CheckableTagGroupBaseProps<Value> & { multiple?: Multiple; } & (Multiple extends true ? {
+  multiple: true;
+  value?: Value[];
+  defaultValue?: Value[];
+  onChange?: (value: Value[]) => void;
+} : {
+  multiple?: false;
+  value?: Value | null;
+  defaultValue?: Value | null;
+  onChange?: (value: Value | null) => void;
+});
 
 export interface TagSlots<SlotValue = string> {
   root?: SlotValue;

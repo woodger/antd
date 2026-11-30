@@ -23168,6 +23168,17 @@
           "note": "Перенесены native href/target, HTMLAttributes и bind:nativeElement, source props/context/fallback приоритеты closeIcon/closable, scalar/Snippet/blank glyphs и ARIA-only поля. Closable.disabled/afterClose у Tag игнорируются, как upstream; Tag.disabled управляет native control. Keyboard keydown/repeat/cancellation и предотвращение навигации при закрытии сверены с 55 UMD-случаями и семью обратимыми обновлениями. Hover/active/keyboard focus проверяются для root и descendant ссылок, включая disabled. Четыре link rules и scoped общий reset из 14 rules извлекаются из закреплённого архива. Явные a/span branches сохраняют SSR DOM/focus; постоянные browser hydration cases используют свежий SSR output. Сохранены прежние native removal/ref cleanup, описанная closeLabel/description граница, focus recovery, inert Snippet и guard уже отменённого close click; отличия React DOM описаны в native-boundaries."
         },
         {
+          "id": "checkable-group-type-inference",
+          "title": "Вывод типа onChange в шаблонах Svelte",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/package/tag/CheckableTagGroupTypes.svelte",
+            "tests/browser/style/tag-css-object.spec.ts"
+          ],
+          "note": "Прямой и составной экспорты выводят Value | null при опущенном multiple и Value[] при multiple=true. Проверка деклараций подтверждает оба режима и передачу общей формы CheckableTagGroupProps через spread. Прежний implicit any воспроизведён на f4f00410."
+        },
+        {
           "id": "source-checkable-group",
           "title": "CheckableTagGroup: выбор, options и semantic styles",
           "state": "supported",
