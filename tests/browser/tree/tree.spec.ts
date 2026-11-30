@@ -172,6 +172,8 @@ test(
 
     await expect(tree(page)).toHaveAttribute('aria-disabled', 'true');
 
+    // Tree ignores a second expansion request while the previous branch is moving.
+    await expect(tree(page).locator('.ant-tree-treenode-motion')).toHaveCount(0);
     await pointerClick(
       page,
       row(page, 'Root').getByRole('button', { name: 'Свернуть', exact: true })
