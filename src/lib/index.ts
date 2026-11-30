@@ -285,6 +285,7 @@ export type {
   DatePickerAllowClear,
   DatePickerFocusEvent,
   DatePickerFocusHandler,
+  DatePickerKeyboardEvent,
   DatePickerPicker,
   DatePickerPreset,
   DatePickerCellRenderInfo,

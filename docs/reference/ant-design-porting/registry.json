@@ -8086,6 +8086,22 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent captures agree across 12 profiles and 103 frames, plus three DOM-free SSR cases. The callbacks report actual focus and blur on editors and panel descendants, including intra-panel moves, custom textarea, mask, datetime lock, and replaced callbacks. Info is empty in DatePicker and identifies the current endpoint in RangePicker. Disabling the focused panel button restores focus before reporting the original blur. Native HTML input callbacks run before the composite callbacks. The Native multiple editor remains focusable and reports its actual events. An initially open Native range with disabled start uses the enabled end; the raw React panel initially reports start."
         },
         {
+          "id": "editor-key-down",
+          "title": "Editor onKeyDown and keyboard confirmation order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-keyboard-reference.json",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "tests/package/picker/picker-keyboard.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",

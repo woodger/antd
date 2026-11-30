@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support DatePicker and RangePicker editor key callbacks and their confirmation order.
 - Report editor and popup focus through DatePicker and RangePicker callbacks.
 - Animate Collapse panels with the pinned height and opacity transitions.
 - Allow Tabs to start and return to an empty set with `items` omitted.

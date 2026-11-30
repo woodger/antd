@@ -103,6 +103,7 @@
     onPanelChange,
     onFocus,
     onBlur,
+    onKeyDown,
     renderExtraFooter,
     cellRender,
     components,
@@ -1153,6 +1154,7 @@
         onkeydown?.(event);
       }
       if (event.defaultPrevented || event.isComposing || blocked) {
+        onKeyDown?.(event);
         return false;
       }
       void keyboardAction(event, maskKey);
@@ -1164,86 +1166,133 @@
     event: PickerEditorEvent<KeyboardEvent>,
     maskKey?: PickerMaskSharedKey
   ) {
-    if (time) {
-      if (event.key === 'Tab') {
-        timeInteraction.trigger(0, 'keyboard-submit-weak');
-      }
-      else if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        timeInteraction.trigger(0, 'esc');
-        requestOpen(false);
-      }
-      else if (event.key === 'Enter') {
-        event.preventDefault();
-        const closed = !visible;
-        if (maskKey ? maskKey.enterValid : parsePicker(text, actualLocale.locale, formats))
-          timeInteraction.trigger(0, 'keyboard-submit');
-        if (closed) requestOpen(true);
-      }
-      else if (event.key === 'ArrowDown' && !maskKey) {
-        event.preventDefault();
-        requestOpen(true);
-        await tick();
-        focusTimePanel();
-      }
+    if (event.key === 'Enter') {
+      confirmEditorOnEnter(event, maskKey);
       return;
     }
     if (event.key === 'Escape') {
-      if (visible || retainedDateSelection) {
-        event.preventDefault();
-        event.stopPropagation();
-        dateSelectionInteraction.trigger(0, 'esc');
+      cancelEditorOnEscape(event);
+      return;
+    }
+    if (event.key === 'Tab') {
+      confirmEditorOnTab();
+      onKeyDown?.(event);
+      return;
+    }
+
+    onKeyDown?.(event);
+    if (event.defaultPrevented || event.key !== 'ArrowDown' || maskKey) {
+      return;
+    }
+    if (time || picker === 'date' || providedMode !== undefined) {
+      event.preventDefault();
+      requestOpen(true);
+      await tick();
+      if (time) {
+        focusTimePanel();
+      }
+      else {
+        const date = dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale);
+        focusPickerPanel(popup, mode, date);
+      }
+    }
+  }
+
+  /** Confirms usable text before the callback. Only the fallback open is cancellable here. */
+  function confirmEditorOnEnter(
+    event: PickerEditorEvent<KeyboardEvent>,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const opened = visible;
+    if (time) {
+      const parsed = maskKey ? maskKey.enterValid : parsePicker(text, actualLocale.locale, formats);
+      if (parsed) {
+        timeInteraction.trigger(0, 'keyboard-submit');
+      }
+    }
+    else if (retainedDateSelection) {
+      const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
+      if (maskKey ? maskKey.enterValid : parsed) {
+        dateSelectionInteraction.trigger(0, 'keyboard-submit');
+      }
+    }
+    else if (opened || dirty && text !== '') {
+      submitCalendarEditor(maskKey);
+    }
+    else if (parsePicker(text, actualLocale.locale, formats)) {
+      dateSelectionInteraction.reset();
+    }
+
+    onKeyDown?.(event);
+    const openPanel = !opened && !event.defaultPrevented;
+    // The picker owns Enter even when the editor is a textarea or belongs to a form.
+    event.preventDefault();
+    if (openPanel) {
+      requestOpen(true);
+    }
+  }
+
+  /** Selector rollback precedes the callback, and the close request follows it. */
+  function cancelEditorOnEscape(event: PickerEditorEvent<KeyboardEvent>) {
+    const closePanel = Boolean(time || visible || retainedDateSelection);
+    if (time) {
+      timeInteraction.trigger(0, 'esc');
+    }
+    else if (closePanel) {
+      dateSelectionInteraction.trigger(0, 'esc');
+    }
+    else {
+      dateSelectionInteraction.reset();
+    }
+
+    onKeyDown?.(event);
+    if (closePanel) {
+      event.preventDefault();
+      event.stopPropagation();
+      requestOpen(false);
+    }
+  }
+
+  /** Tab first confirms the current selection, then lets the browser move focus. */
+  function confirmEditorOnTab() {
+    if (time) {
+      timeInteraction.trigger(0, 'keyboard-submit-weak');
+    }
+    else if (retainedDateSelection) {
+      dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
+    }
+    else if (dirty && draft) {
+      if (invalid || !text && confirm) {
+        // A rejected edit keeps the accepted value. Native blur still owns text cleanup.
+        dateSelectionInteraction.reset();
         requestOpen(false);
       }
       else {
-        dateSelectionInteraction.reset();
+        submitCalendarEditor();
       }
     }
-    else if (event.key === 'Tab') {
-      if (retainedDateSelection) {
-        dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
-      }
-      else if (draft) dateSelectionInteraction.reset();
+    else if (draft) {
+      // An untouched editor leaves the open panel in the native tab order.
+      dateSelectionInteraction.reset();
     }
-    else if (event.key === 'Enter' && retainedDateSelection) {
-      event.preventDefault();
-      const closed = !visible;
-      const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
-      if (maskKey ? maskKey.enterValid : parsed) dateSelectionInteraction.trigger(0, 'keyboard-submit');
-      if (closed) requestOpen(true);
+  }
+
+  /** A rejected typed candidate must never submit an older valid internal draft. */
+  function submitCalendarEditor(maskKey?: PickerMaskSharedKey) {
+    if (maskKey && !maskKey.enterValid) {
+      return;
     }
-    else if (event.key === 'Enter') {
-      event.preventDefault();
-      if (!visible) {
-        if (parsePicker(text, actualLocale.locale, formats)) dateSelectionInteraction.reset();
-        requestOpen(true);
-      }
-      else {
-        if (maskKey && !maskKey.enterValid) {
-          return;
-        }
-        if ((picker === 'date' || picker === 'quarter' || picker === 'week') && dirty
-          && draftSource === 'input' && text !== '' && !quarterInputValue) {
-          return;
-        }
-        if (picker === 'date' && dirty && draftSource === 'input' && text !== '' && invalid) {
-          return;
-        }
-        const next = text ? draft : null;
-        if (!text || valid(next)) {
-          commit(next);
-          requestOpen(false);
-        }
+    const typed = dirty && draftSource === 'input' && text !== '';
+    if (typed && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
+      if (!quarterInputValue || picker === 'date' && invalid) {
+        return;
       }
     }
-    else if (event.key === 'ArrowDown' && (picker === 'date' || providedMode !== undefined)
-      && !maskKey) {
-      event.preventDefault();
-      if (!visible)
-        requestOpen(true);
-      await tick();
-      focusPickerPanel(popup, mode, dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale));
+
+    const next = text ? draft : null;
+    if (!text || valid(next)) {
+      commit(next);
+      requestOpen(false);
     }
   }
   function editorInput(event: PickerEditorEvent<Event>) {
@@ -1490,7 +1539,9 @@
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
     onkeydown?.(event);
-    if (event.defaultPrevented || event.isComposing || blocked) {
+    const skipPickerUpdate = event.defaultPrevented || event.isComposing || blocked;
+    onKeyDown?.(event);
+    if (skipPickerUpdate || event.defaultPrevented) {
       return;
     }
     if (time && event.key === 'Escape' && visible) {

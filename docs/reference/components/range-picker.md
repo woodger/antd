@@ -74,6 +74,13 @@ reference reports `start` until the end editor receives focus. Native
 `onfocus` and `onblur` apply to the input and run first when both forms are
 supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 
+`onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
+a valid endpoint and move focus to the next one. That focus transfer can open a
+closed range even when the handler cancels the key's browser default. When the
+owner holds `open={false}`, cancellation removes the key's opening request and
+preserves the separate request from a confirmed focus transfer.
+[Editor keyboard callbacks](date-picker.md#editor-keyboard-callbacks)
+
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput
 bindings still expose HTMLInputElement. Connect a custom textarea through

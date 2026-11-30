@@ -36,6 +36,7 @@
         cellRender: rootTimeProps.cellRender,
         onFocus: rootTimeProps.onFocus,
         onBlur: rootTimeProps.onBlur,
+        onKeyDown: rootTimeProps.onKeyDown,
         onChange: rootTimeProps.onChange,
         onCalendarChange: rootTimeProps.onCalendarChange
       };
@@ -76,7 +77,7 @@
   function timeOptions(props: DatePickerProps<DateType>): TimePickerRuntimeProps<DateType> {
     const {
       picker, mode, classNames, styles, showTime, onChange, onCalendarChange,
-      onFocus, onBlur, cellRender, onclick,
+      onFocus, onBlur, onKeyDown, cellRender, onclick,
       ...options
     } = props;
 

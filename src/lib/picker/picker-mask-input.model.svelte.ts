@@ -162,8 +162,8 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
     const mask = getSpec(format);
     const before: PickerMaskState = { text, index, cache };
     const enterValid = event.key === 'Enter' && options.validateText(before.text);
-    // The core owns its one public native key callback and Tab/Escape/Enter paths.
-    // Returning false preserves its existing cancellation/composition/blocked gate.
+    // The core handles confirmation and public callbacks before the mask changes.
+    // A native cancellation, composition, or disabled editor stops the mask here.
     if (shared(event, { mask: true, text: before.text, enterValid }) === false) {
       return true;
     }

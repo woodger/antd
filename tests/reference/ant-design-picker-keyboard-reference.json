@@ -1,0 +1,3275 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "viewport": {
+      "width": 1050,
+      "height": 800
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.36",
+    "description": "Unmodified picker editors receive real keys before or after submit, close, and mask edits. The callback log records the deprecated argument count without calling it. The held-closed cases record confirmation while the owner keeps the popup closed.",
+    "captureSha256": "01573e74fc90adc87ae98cd3adc2f677978878036dc107ada016270f6cce8d29"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "closed-enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "closed-enter-cancel",
+        "prevent": "Enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-enter-cancel",
+        "prevent": "Enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-enter-invalid"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "invalid"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "invalid"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "invalid"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "invalid",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-escape"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-escape-cancel",
+        "prevent": "Escape"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-tab"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-tab-cancel",
+        "prevent": "Tab"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-locked-open",
+        "open": true,
+        "prevent": "Escape"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-mask",
+        "mask": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "2025-06-19",
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowRight"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowRight",
+              "probe-start",
+              "input",
+              false,
+              "2025-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-07-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "2025-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "2025-07-19",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-mask-cancel",
+        "mask": true,
+        "prevent": "ArrowUp"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "2025-06-19",
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowRight"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowRight",
+              "probe-start",
+              "input",
+              false,
+              "2025-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-07-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "2025-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "2025-07-19",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-mask-pointer",
+        "mask": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "mousedown",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "mouseup",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2025-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "2025-06-19",
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-textarea",
+        "textarea": true,
+        "prevent": "x"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "x"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "x",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "handler",
+            "replace"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-06-19",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-textarea-enter",
+        "textarea": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20\n"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-enter",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-enter-cancel",
+        "range": true,
+        "prevent": "Enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-textarea",
+        "range": true,
+        "textarea": true,
+        "prevent": "x"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "x"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "x",
+              "probe-end",
+              "textarea",
+              false,
+              "2024-06-22",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "handler",
+            "replace"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "F2"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-end",
+              "textarea",
+              false,
+              "2024-06-22",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-mask",
+        "range": true,
+        "mask": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "ArrowUp"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2025-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-22",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2025-06-22"
+              ],
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "ArrowRight"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2025-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowRight",
+              "probe-end",
+              "input",
+              false,
+              "2025-06-22",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "ArrowUp"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2025-07-22"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-end",
+              "input",
+              false,
+              "2025-06-22",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2025-07-22"
+              ],
+              "end"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-escape",
+        "range": true,
+        "prevent": "Escape"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2024-06-22"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-datetime",
+        "range": true,
+        "showTime": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19 15:26:37",
+            "2024-06-22 17:28:39"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19 15:26:37",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20 18:14:15"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-22 17:28:39"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20 18:14:15",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-22 17:28:39"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-22 17:28:39",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27 19:15:16"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-27 19:15:16"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-27 19:15:16"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-27 19:15:16"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27 19:15:16",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-tab-unchanged"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-tab-invalid"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "invalid"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "invalid"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "invalid"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "invalid",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "datetime-tab",
+        "showTime": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19 15:26:37"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19 15:26:37"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20 18:14:15"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20 18:14:15",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "2024-06-20 18:14:15"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20 18:14:15"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20 18:14:15",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-closed-enter",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-closed-enter-cancel",
+        "range": true,
+        "prevent": "Enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-time",
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "15:26:37"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "15:26:37"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "18:14:15"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "18:14:15"
+          ],
+          "events": [
+            [
+              "calendar",
+              "18:14:15",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "18:14:15"
+          ],
+          "events": [
+            [
+              "change",
+              "18:14:15"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "18:14:15",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "closed-date-confirm",
+        "open": false
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "closed-date-tab",
+        "open": false,
+        "prevent": "Tab"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "closed-range-confirm",
+        "range": true,
+        "open": false
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "closed-range-confirm-cancel",
+        "range": true,
+        "open": false,
+        "prevent": "Enter"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "profile": {
+        "id": "multiple-editor",
+        "multiple": true,
+        "observation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19,2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19,2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19,2024-06-22"
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "native-arrow",
+        "observation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowDown"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowDown",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "native-composing",
+        "observation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "input-composing",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              true
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ssr": [
+    {
+      "id": "closed-enter",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Select date\" value=\"2024-06-19\"/><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "date-mask-pointer",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Select date\" value=\"2024-06-19\"/><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "range-enter",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-range ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input ant-picker-input-start\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Start date\" date-range=\"start\" value=\"2024-06-19\"/></div><div class=\"ant-picker-range-separator\"><span aria-hidden=\"true\" class=\"ant-picker-separator\"><span role=\"img\" aria-label=\"swap-right\" class=\"anticon anticon-swap-right\"><svg viewBox=\"0 0 1024 1024\" focusable=\"false\" data-icon=\"swap-right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M873.1 596.2l-164-208A32 32 0 00684 376h-64.8c-6.7 0-10.4 7.7-6.3 13l144.3 183H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h695.9c26.8 0 41.7-30.8 25.2-51.8z\"></path></svg></span></span></div><div class=\"ant-picker-input ant-picker-input-end\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-end\" placeholder=\"End date\" date-range=\"end\" value=\"2024-06-22\"/></div><div class=\"ant-picker-active-bar\" style=\"position:absolute;width:0\"></div><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "closed-date-confirm",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Select date\" value=\"2024-06-19\"/><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "closed-date-tab",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Select date\" value=\"2024-06-19\"/><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "closed-range-confirm",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-range ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input ant-picker-input-start\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Start date\" date-range=\"start\" value=\"2024-06-19\"/></div><div class=\"ant-picker-range-separator\"><span aria-hidden=\"true\" class=\"ant-picker-separator\"><span role=\"img\" aria-label=\"swap-right\" class=\"anticon anticon-swap-right\"><svg viewBox=\"0 0 1024 1024\" focusable=\"false\" data-icon=\"swap-right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M873.1 596.2l-164-208A32 32 0 00684 376h-64.8c-6.7 0-10.4 7.7-6.3 13l144.3 183H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h695.9c26.8 0 41.7-30.8 25.2-51.8z\"></path></svg></span></span></div><div class=\"ant-picker-input ant-picker-input-end\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-end\" placeholder=\"End date\" date-range=\"end\" value=\"2024-06-22\"/></div><div class=\"ant-picker-active-bar\" style=\"position:absolute;width:0\"></div><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    },
+    {
+      "id": "closed-range-confirm-cancel",
+      "html": "<main><form id=\"probe-form\"><div class=\"ant-picker ant-picker-range ant-picker-outlined probe-owner css-dev-only-do-not-override-1y106cm css-var-R0 ant-picker-css-var\"><div class=\"ant-picker-input ant-picker-input-start\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-start\" placeholder=\"Start date\" date-range=\"start\" value=\"2024-06-19\"/></div><div class=\"ant-picker-range-separator\"><span aria-hidden=\"true\" class=\"ant-picker-separator\"><span role=\"img\" aria-label=\"swap-right\" class=\"anticon anticon-swap-right\"><svg viewBox=\"0 0 1024 1024\" focusable=\"false\" data-icon=\"swap-right\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M873.1 596.2l-164-208A32 32 0 00684 376h-64.8c-6.7 0-10.4 7.7-6.3 13l144.3 183H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h695.9c26.8 0 41.7-30.8 25.2-51.8z\"></path></svg></span></span></div><div class=\"ant-picker-input ant-picker-input-end\"><input aria-invalid=\"false\" autoComplete=\"off\" name=\"chosen\" size=\"12\" id=\"probe-end\" placeholder=\"End date\" date-range=\"end\" value=\"2024-06-22\"/></div><div class=\"ant-picker-active-bar\" style=\"position:absolute;width:0\"></div><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" aria-hidden=\"true\" class=\"anticon anticon-calendar\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg></span></span><button type=\"button\" aria-label=\"Clear\" class=\"ant-picker-clear\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg fill-rule=\"evenodd\" viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg></span></button></div><button type=\"button\" id=\"probe-outside\">Outside</button></form><button type=\"button\" id=\"probe-replace\">Replace callback</button><output id=\"probe-events\" data-version=\"0\">[]</output></main>"
+    }
+  ]
+}

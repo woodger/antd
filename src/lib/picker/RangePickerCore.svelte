@@ -106,6 +106,7 @@
     onPanelChange,
     onFocus,
     onBlur,
+    onKeyDown,
     onfocus,
     onblur,
     onkeydown,
@@ -991,6 +992,16 @@
     next?: DateType | null,
     flush?: RangeInteractionSubmit
   ) {
+    applyRangeAction(index, source, next, flush);
+    focusNextRangeField();
+  }
+  /** Updates the range before a consumer or a focus transition can observe it. */
+  function applyRangeAction(
+    index: number,
+    source: RangeInteractionSource,
+    next?: DateType | null,
+    flush?: RangeInteractionSubmit
+  ) {
     const previous = interaction.activeIndex;
     interaction.trigger(index, source, next, flush);
     revision++;
@@ -999,20 +1010,36 @@
       setMode(terminalMode, interaction.activeIndex);
       if (time) syncPanel(interaction.activeIndex, 'reset', true);
     }
+  }
+  /** A confirmed endpoint can request focus even after the key's default action is cancelled. */
+  function focusNextRangeField(focusWhileClosed = false) {
     const target = interaction.currentIndex;
-    if (!time && target !== null && interaction.forceFocus) {
-      requestOpen(true);
-      void tick().then(() => {
-        if (rootElement?.isConnected && interaction.currentIndex === target
-          && visible && inputs()[target]?.isConnected) {
-          inputs()[target]?.focus();
-        }
-      });
+    if (time || target === null || !interaction.forceFocus) {
+      return;
     }
+
+    requestOpen(true);
+    void tick().then(() => {
+      const root = rootElement;
+      if (!root?.isConnected || interaction.currentIndex !== target) {
+        return;
+      }
+
+      const canFocus = visible || focusWhileClosed && open === false
+        && root.contains(getPopupActiveElement(root));
+      const editor = inputs()[target];
+      if (canFocus && editor?.isConnected) {
+        editor.focus();
+      }
+    });
   }
   function focusField(index: number, suppressOpen = false) {
     focused = true;
-    send(index, 'field-switch');
+    applyRangeAction(index, 'field-switch');
+    // Receiving focus at the requested field must not request that focus again.
+    if (!suppressOpen || interaction.currentIndex !== index) {
+      focusNextRangeField();
+    }
     if (!time && !suppressOpen) requestOpen(true);
     const accepted = interaction.currentIndex;
     if (accepted !== null && accepted !== index) {
@@ -1451,6 +1478,7 @@
         onkeydown?.(event);
       }
       if (event.defaultPrevented || event.isComposing || blocked[index]) {
+        onKeyDown?.(event);
         return false;
       }
       void keyboardAction(event, index, maskKey);
@@ -1487,31 +1515,61 @@
       return;
     }
     if (event.key === 'Escape') {
+      send(index, 'esc');
+      onKeyDown?.(event);
       event.preventDefault();
       event.stopPropagation();
-      send(index, 'esc');
       requestOpen(false);
+      return;
     }
-    else if (event.key === 'Enter') {
-      event.preventDefault();
-      if (!visible) {
-        focusField(index);
-        requestOpen(true);
-      }
-      else if ((!maskKey || maskKey.enterValid) && !inputInvalid(index))
-        send(index, 'keyboard-submit');
+    if (event.key === 'Enter') {
+      confirmRangeOnEnter(event, index, maskKey);
+      return;
     }
-    else if (event.key === 'Tab') {
-      if (!inputInvalid(index))
+    if (event.key === 'Tab') {
+      if (!inputInvalid(index)) {
         send(index, 'keyboard-submit-weak');
+      }
+      onKeyDown?.(event);
+      return;
     }
-    else if (event.key === 'ArrowDown' && (picker === 'date' || providedMode !== undefined)
-      && !maskKey) {
+
+    onKeyDown?.(event);
+    if (!event.defaultPrevented && event.key === 'ArrowDown' && !maskKey
+      && (picker === 'date' || providedMode !== undefined)) {
       event.preventDefault();
       requestOpen(true);
       await tick();
       focusPickerPanel(popup, mode, dates.formatKey(view, 'YYYY-MM-DD', lang.locale));
     }
+  }
+  /** Submits before reporting Enter. Forward focus is independent of the fallback open. */
+  function confirmRangeOnEnter(
+    event: PickerEditorEvent<KeyboardEvent>,
+    index: number,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const opened = visible;
+    const heldClosed = !opened && open === false;
+    if (!opened) {
+      focused = true;
+      applyRangeAction(index, 'field-switch');
+    }
+    if ((!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
+      const validText = opened || maskKey?.enterValid
+        || parseFieldInput(event.currentTarget.value, calendar[index]);
+      if (validText) {
+        applyRangeAction(index, 'keyboard-submit');
+      }
+    }
+
+    onKeyDown?.(event);
+    const openPanel = !opened && !event.defaultPrevented;
+    event.preventDefault();
+    if (openPanel) {
+      requestOpen(true);
+    }
+    focusNextRangeField(heldClosed);
   }
   function clear(event?: MouseEvent) {
     if (time) event?.stopPropagation();

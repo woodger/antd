@@ -8,7 +8,9 @@ import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { PickerLocale } from './picker-locale.types';
 import type { RangePickerProps } from './range-picker.types';
 import type { TimePickerColumnType } from './time-picker.types';
-import type { DatePickerComponents, DatePickerPanelNavigation } from './picker-components.types';
+import type {
+  DatePickerComponents, DatePickerEditorElement, DatePickerPanelNavigation
+} from './picker-components.types';
 export type DatePickerLocale = {
   lang: Partial<PickerLocale>;
   timePickerLocale?: { placeholder?: string; rangePlaceholder?: [string, string]; };
@@ -97,6 +99,10 @@ export type DatePickerFocusEvent = FocusEvent & { currentTarget: EventTarget & H
 /** Single and multiple pickers pass empty info. RangePicker supplies the boundary. */
 export type DatePickerFocusHandler<Info = Record<string, never>> =
   (event: DatePickerFocusEvent, info: Info) => void;
+/** A native keyboard event from the picker input or replacement textarea. */
+export type DatePickerKeyboardEvent = KeyboardEvent & {
+  currentTarget: EventTarget & DatePickerEditorElement;
+};
 
 /** Shared DatePicker and RangePicker semantics. A nested provider replaces the object. */
 export interface DatePickerConfig {
@@ -178,6 +184,8 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   onFocus?: DatePickerFocusHandler;
   /** Reports editor and panel blur, including moves within the picker. */
   onBlur?: DatePickerFocusHandler;
+  /** Reports a native keyboard event from the editor. */
+  onKeyDown?: (event: DatePickerKeyboardEvent) => void;
   /** Date shortcut with a string or Snippet label. */
   presets?: readonly DatePickerPreset<DateType>[];
   /** Temporarily displays a date on hover without changing the selected value. @defaultValue 'hover' */

@@ -1,0 +1,151 @@
+import type { Page } from '@playwright/test';
+import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
+import { expect, test } from '../test';
+
+test.use({
+  viewport: reference.reference.viewport,
+  locale: reference.reference.locale,
+  timezoneId: reference.reference.timeZone
+});
+
+type Capture = typeof reference.samples[number];
+type Frame = Capture['frames'][number];
+const today = new Date('2024-06-19T16:00:00Z');
+
+/** Opens an actual package fixture with the fixed calendar date used in the capture. */
+async function open(page: Page, profile: string, native = false) {
+  await page.clock.setFixedTime(today);
+  const query = new URLSearchParams({ profile });
+  if (native) {
+    query.set('native', '1');
+  }
+  await page.goto('/picker-keyboard.html?' + query);
+  await expect(page.locator('#probe-start')).toBeAttached();
+}
+
+/** Runs the recorded actions with real editor focus and keyboard propagation. */
+async function act(page: Page, [kind, field, value]: string[]) {
+  const editor = page.locator('#probe-' + field);
+  switch (kind) {
+    case 'click': await editor.click(); break;
+    case 'focus': await editor.focus(); break;
+    case 'fill': await editor.fill(value); break;
+    case 'key': await page.keyboard.press(value); break;
+    case 'handler': await page.locator('#probe-replace').dispatchEvent('click'); break;
+    case 'mousedown':
+    case 'mouseup': await editor.dispatchEvent(kind, { bubbles: true }); break;
+    case 'initial': break;
+    default: throw new Error('Unexpected picker keyboard action: ' + kind);
+  }
+}
+
+/** Observes the focused element, public callbacks, and actual panel and editor state. */
+function readFrame(page: Page) {
+  return page.evaluate(() => {
+    const active = document.activeElement;
+    const panel = document.getElementById('probe-panel');
+    const focused = panel?.contains(active) ? 'panel' : active?.id || active?.localName;
+    const editors = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      '#probe-start, #probe-end'
+    );
+    const output = document.getElementById('probe-events')?.textContent;
+
+    return {
+      focused,
+      open: Boolean(panel?.getClientRects().length),
+      values: Array.from(editors, editor => editor.value),
+      events: JSON.parse(output ?? '[]')
+    };
+  });
+}
+
+/** Adapts the reference to the one-argument API and the Native Enter default. */
+function expectedFrame(id: string, frame: Frame) {
+  const { step, events, ...state } = frame;
+  const callbacks: unknown[][] = events.filter(event => event[0] !== 'submit').map(event => {
+    if (event[0] !== 'key') {
+      return event;
+    }
+    const [name, key, field, nodeName, prevented, text, version, _args, composing] = event;
+    return [name, key, field, nodeName, prevented, text, version, 1, composing];
+  });
+  if (id === 'date-textarea-enter' && step[0] === 'key') {
+    // Native Enter confirms the value without a newline or reopening the popup.
+    expect(callbacks.pop()).toEqual(['open', true]);
+    return { ...state, open: false, values: state.values.map(x => x.replace(/\n$/, '')), callbacks };
+  }
+  if (id === 'date-tab-unchanged' && step[0] === 'key') {
+    // Native keeps the panel available while focus moves within a pristine picker.
+    expect(callbacks.shift()).toEqual(['open', false]);
+    return { ...state, open: true, callbacks };
+  }
+  return { ...state, callbacks };
+}
+
+for (const { profile, frames } of reference.samples) {
+  test(`Picker keyboard callbacks follow React for ${profile.id}`, async ({ page }) => {
+    await open(page, profile.id);
+    const editor = page.locator('#probe-start');
+    const original = await editor.elementHandle();
+    const events: unknown[][] = [];
+
+    for (const frame of frames) {
+      await test.step(frame.step.join(' '), async () => {
+        await act(page, frame.step);
+        const { callbacks, ...state } = expectedFrame(profile.id, frame);
+        events.push(...callbacks);
+
+        await expect.poll(() => readFrame(page)).toEqual({ ...state, events });
+      });
+    }
+
+    expect(await editor.evaluate((node, previous) => node === previous, original)).toBe(true);
+  });
+}
+
+test('The native onkeydown gate can cancel mask editing before the composite callback', async ({ page }) => {
+  await open(page, 'date-mask-cancel', true);
+  await page.locator('#probe-start').focus();
+  await page.keyboard.press('ArrowUp');
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', values: ['2024-06-19'], open: false,
+    events: [
+      ['native', 'ArrowUp', 'probe-start', 'input', false, '2024-06-19', 0, 1, false],
+      ['key', 'ArrowUp', 'probe-start', 'input', true, '2024-06-19', 0, 1, false]
+    ]
+  });
+});
+
+test('The Native ArrowDown and multiple editor actions report before opening', async ({ page }) => {
+  for (const [profile, key, value, focus] of [
+    ['native-arrow', 'ArrowDown', '2024-06-19', 'panel'],
+    ['multiple-editor', 'Enter', '2024-06-19,2024-06-22', 'probe-start']
+  ]) {
+    await open(page, profile);
+    await page.locator('#probe-start').focus();
+    await page.keyboard.press(key);
+
+    await expect.poll(() => readFrame(page)).toEqual({
+      focused: focus, values: [value], open: true,
+      events: [
+        ['key', key, 'probe-start', 'input', false, value, 0, 1, false],
+        ['open', true]
+      ]
+    });
+  }
+});
+
+test('The composite callback reports IME keys without opening or submitting', async ({ page }) => {
+  await open(page, 'native-composing');
+  const editor = page.locator('#probe-start');
+  await editor.focus();
+  await editor.dispatchEvent('keydown', {
+    key: 'Enter', bubbles: true, cancelable: true, isComposing: true
+  });
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', values: ['2024-06-19'], open: false,
+    events: [['key', 'Enter', 'probe-start', 'input', false, '2024-06-19', 0, 1, true]]
+  });
+});

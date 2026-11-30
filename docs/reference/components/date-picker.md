@@ -41,6 +41,25 @@ composite callbacks when both are supplied. A replacement textarea receives
 the composite callbacks. RangePicker includes the endpoint in `info.range`.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-focus-reference.json)
 
+## Editor keyboard callbacks
+
+`onKeyDown(event)` receives one native `DatePickerKeyboardEvent` from the
+editor, including a replacement textarea. `currentTarget` is the editor
+element. In a single-value editor, Enter or Tab confirms an accepted draft
+before `onKeyDown`. Tab from an untouched editor keeps the panel available in
+the tab order as focus moves inside the picker. In an open picker, Escape resets
+the draft, calls `onKeyDown`, and then requests closure. The editor can confirm
+typed text while `open={false}` holds the panel closed.
+
+`event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
+closed single picker and moving to the native panel with ArrowDown. The
+mask applies its edits after the callback. To cancel picker handling from
+the native input, call `event.preventDefault()` in the earlier `onkeydown`
+handler. The picker consumes Enter's browser default in forms and textareas.
+Composing keys report the event and skip picker actions. The focusable editor
+in multiple mode reports the key before handling its picker action.
+[Browser and SSR reference](../../../tests/reference/ant-design-picker-keyboard-reference.json)
+
 ## Custom date type
 
 `DatePicker.generatePicker(adapter)` creates a picker family for a
