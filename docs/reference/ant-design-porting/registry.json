@@ -17501,9 +17501,10 @@
             "tests/browser/fixtures/avatar-source-presets.ts",
             "tests/browser/fixtures/ant-design-avatar-source-reference.json",
             "tests/browser/avatar/avatar-source.spec.ts",
-            "tests/package/avatar/avatar-source.ssr.test.ts"
+            "tests/package/avatar/avatar-source.ssr.test.ts",
+            "src/lib/dialog/dialog-container.model.svelte.ts"
           ],
-          "note": "Готовый Snippet передаётся без wrapper и имеет приоритет над icon/children даже при пустом содержимом. Атрибуты, ошибки и интерактивность принадлежат Snippet; Avatar.srcSet/draggable/crossOrigin/onError внутрь не передаются. Состояние сохраняется при размере/теме/атрибутах и пересоздаётся при смене вида src. Перенесено исходное Image display:block; preview работает отдельно и внутри AvatarGroup overflow, родительский Popover остаётся видимым, Escape закрывает viewer раньше родителя с возвратом фокуса. Именованный Snippet имеет role=group, неназванный сохраняет собственную доступность, явный aria-hidden делает корень inert. Прежние строковые изображения, пассивные icon/children и ошибки не изменены. 14 UMD-эталонов покрывают DOM/CSS/SSR, ошибки, caller state и preview lifecycle; дополнительные browser checks защищают keyboard, nonmodal preview и unmount."
+          "note": "Готовый Snippet передаётся без wrapper и имеет приоритет над icon/children даже при пустом содержимом. Атрибуты, ошибки и интерактивность принадлежат Snippet; Avatar.srcSet/draggable/crossOrigin/onError внутрь не передаются. Состояние сохраняется при размере/теме/атрибутах и пересоздаётся при смене вида src. Перенесено исходное Image display:block; preview работает отдельно и внутри AvatarGroup overflow, родительский Popover остаётся видимым, Escape закрывает viewer раньше родителя с возвратом фокуса. Именованный Snippet имеет role=group, неназванный сохраняет собственную доступность, явный aria-hidden делает корень inert. Прежние строковые изображения, пассивные icon/children и ошибки не изменены. 14 UMD-эталонов покрывают DOM/CSS/SSR, ошибки, caller state и preview lifecycle; дополнительные browser checks защищают keyboard, nonmodal preview и unmount. На c6aa4693 пять сценариев предпросмотра в AvatarGroup закрывали родительский Popover. Image сохраняет ближайший открытый popover как default host; Escape сначала закрывает viewer, pointer close удерживает Popup, focus возвращается на Image."
         },
         {
           "id": "advanced-api",
@@ -19930,9 +19931,10 @@
             "tests/browser/image/image-container.spec.ts",
             "tests/package/image/image-container.ssr.test.ts",
             "docs/reference/components/image.md",
-            "docs/reference/components/image-preview-group.md"
+            "docs/reference/components/image-preview-group.md",
+            "tests/browser/avatar/avatar-source.spec.ts"
           ],
-          "note": "Twelve Ant Design 6.6.8 measurements cover the body default, provider and local precedence, zero-argument getters while closed, selector/element/callback/false, missing and same-update targets, and group preview=false. A new destination recreates the panel and reports afterOpenChange(true) while keeping transforms, current, and the original opener. The same destination keeps the panel and focus. SSR defers getters and panel rendering. Svelte retains the closed native panel and uses its nearest host dialog by default when nested. Group preview=false skips the provider and keeps the existing fullscreen panel. Detached targets and ShadowRoot use the shared connection, theme and scroll-lock lifecycle."
+          "note": "Twelve Ant Design 6.6.8 measurements cover the body default, provider and local precedence, zero-argument getters while closed, selector/element/callback/false, missing and same-update targets, and group preview=false. A new destination recreates the panel and reports afterOpenChange(true) while keeping transforms, current, and the original opener. The same destination keeps the panel and focus. SSR defers getters and panel rendering. Svelte retains the closed native panel and uses its nearest host dialog by default when nested. Group preview=false skips the provider and keeps the existing fullscreen panel. Detached targets and ShadowRoot use the shared connection, theme and scroll-lock lifecycle. When no container is supplied, an open native popover can host its nested preview. Existing React frames and both focusTrap modes verify parent visibility, Escape and pointer dismissal, and opener focus."
         },
         {
           "id": "preview-action-icons",

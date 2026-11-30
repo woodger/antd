@@ -87,7 +87,9 @@ preview.zIndex apply to the viewer.
 such as a `ShadowRoot`, a getter, or `false`. `false` keeps the viewer inline.
 A local setting takes priority over `ConfigProvider.getPopupContainer`. The
 selected getter receives no arguments and runs in the browser, including while
-the preview is closed. The default is the nearest host dialog or `document.body`.
+the preview is closed. The default is the nearest host dialog or open popover,
+with `document.body` as the fallback. In an open popover, the inner preview
+handles Escape first and restores focus to its image trigger when it closes.
 A missing selector uses `document.body`. The viewer appears once it is connected
 to the document, including when the owner inserts a detached target or fragment.
 For a nested preview with `focusTrap: false`, use a target within its host dialog
