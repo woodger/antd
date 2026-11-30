@@ -8,7 +8,9 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTabsPrefixCss } from './tabs-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { tabsSemantics } from './tabs-semantic.engine';
+  import { tabsBarStyleLayers, tabsBarStyleText, tabsSemantics } from './tabs-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getTabsAnimation } from './tabs-motion.engine';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTabsClickEvent } from './tabs.dom';
@@ -178,7 +180,7 @@
     transitionName: `${rootPrefixCls}-slide-up`,
     ...more
   });
-  let bar = $derived<TabsTabBarProps>({
+  let authoredBar = $derived<TabsTabBarProps<CSSStyle>>({
     id: rootId,
     activeKey: selectedKey,
     animated: animation,
@@ -210,6 +212,7 @@
     },
     styles: { ...slots, popup: slots.popup.root }
   });
+  let bar = $derived(tabsBarStyleText(authoredBar));
 
   $effect.pre(() => {
     const panels = body;
@@ -313,7 +316,7 @@
 {#snippet defaultAdd()}<TabsEditIcon name="plus" />{/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet defaultTabBar(props: TabsTabBarProps)}
-  <TabsNav bar={props} context={navContext} />
+  <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} dir={config.direction}
@@ -334,20 +337,20 @@
     className,
     rootClassName,
     classes.root
-  ]} style={[componentTheme.style, slots.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, slots.root) || undefined}>
   {#if renderTabBar}{@render renderTabBar(bar, defaultTabBar)}
-  {:else}{@render defaultTabBar(bar)}{/if}
+  {:else}<TabsNav bar={authoredBar} context={navContext} />{/if}
   <div class={`${prefixCls}-body-holder`}><div bind:this={body} class={[
     `${prefixCls}-body`,
     `${prefixCls}-body-${placement}`,
     animation.tabPane && `${prefixCls}-body-animated`,
     classes.body
-  ]} style={slots.body}>
+  ]} style={inlineStyleText(slots.body) || undefined}>
     {#each items as item (item.key)}
       <TabsPanel {prefixCls} id={itemId(item.key, 'panel')} labelledBy={itemId(item.key, 'tab')} itemKey={item.key} active={selectedKey === item.key} children={item.children} forceRender={item.forceRender}
         destroyOnHidden={item.destroyOnHidden ?? rootDestroy}
         class={[classes.content, item.className].filter(Boolean).join(' ') || undefined}
-        style={[slots.content, item.style].filter(Boolean).join(';') || undefined}
+        style={inlineStyleText(slots.content, item.style) || undefined}
         motion={animation.tabPaneMotion} motionEnabled={designTokens.token.motion} />
     {:else}<div data-ant-tabs-part="empty" class={`${prefixCls}-empty`}>{config.locale.emptyText}</div>{/each}
   </div></div>

@@ -13,6 +13,8 @@
   import { createTabsMoreAlignment } from './tabs-more-alignment.dom';
   import { getTabsClickEvent } from './tabs.dom';
   import { createTabsPaneMotion, type TabsPaneMotionState } from './tabs-motion.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { useToken } from '../theme/theme-context.svelte';
   import { getTabsMoreNavigationKey, isTabsMobileDevice } from './tabs-overflow.engine';
   import { getTabsNavigationKey, isTabsItemRemovable } from './tabs.engine';
@@ -68,7 +70,7 @@
     removeClassName?: string;
     removeStyle?: string;
     popupClassName?: string;
-    popupStyle?: string;
+    popupStyle?: CSSStyle;
     getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
     tabBarGutter?: number;
     themeClassName?: string;
@@ -148,8 +150,11 @@
     ? more.getPopupContainer : getPopupContainer);
   let customContainer = $derived(containerGetter !== undefined);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
-  let overlayStyle = $derived(more && Object.hasOwn(more, 'overlayStyle')
-    ? more.overlayStyle : popupStyle);
+  let overlayStyle = $derived.by(() => {
+    const style = more && Object.hasOwn(more, 'overlayStyle') ? more.overlayStyle : popupStyle;
+
+    return inlineStyleText(style) || undefined;
+  });
   let ownOverlayClass = $derived(Boolean(more && Object.hasOwn(more, 'overlayClassName')));
   let popupDirection = $derived(ownOverlayClass || rtl === undefined
     ? config.direction : rtl ? 'rtl' : 'ltr');

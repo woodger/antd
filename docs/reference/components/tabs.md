@@ -34,9 +34,9 @@ no interactive elements. `aria-label` or `aria-labelledby` names the
 tab list. `id`, `class`, and `style` apply to the root.
 
 `items[].className` and `items[].style` apply to the corresponding
-tabpanel. Classes are appended after `classNames.content`. CSS
-strings apply in order: `styles.content`, `item.style`, and motion
-style. Each panel has its own overrides. For example,
+tabpanel. Classes are appended after `classNames.content`.
+Panel CSS applies in the order `styles.content`, `item.style`,
+then motion style. Each panel has its own overrides. For example,
 `{ key: 'profile', label: 'Profile', children: profile, className: 'profile-panel', style: 'padding-inline:12px' }`.
 Live style updates preserve DOM, local state, drafts, selection,
 and focus.
@@ -160,8 +160,9 @@ and item destruction precedence are retained.
 `classNames` and `styles` accept an object or pure function
 `({ props }) => slots`. Slots are `root`, `item`, `remove`,
 `indicator`, `body`, `content`, `header`, and `popup.root`.
-A `popup` string is shorthand for `popup.root`. Styles use CSS
-strings. `remove` applies to remove buttons in headers and More.
+A `popup` string is shorthand for `popup.root`. Plain and semantic
+styles accept CSS text or CSS objects. `remove` applies to remove
+buttons in headers and More.
 Callbacks receive upstream size semantics: `undefined` without
 a size on the component or provider, physical `tabPlacement`
 before mobile fallback, and items with normalized
@@ -172,10 +173,15 @@ and `bind:activeKey` stays live.
 add, remove, and more icons, and `indicator`. Omission inherits
 the record. An explicit object in a nested provider replaces
 it in full, as in Ant Design. Provider and component classes
-accumulate. Root CSS applies in order: provider `styles.root`,
+accumulate. Root CSS applies in the order provider `styles.root`,
 provider `style`, local `styles.root`, and local `style`.
 `tabBarStyle` follows `styles.header`. Semantic indicator
-styles follow calculated line geometry.
+styles follow calculated line geometry. An empty CSS object
+property clears the earlier declaration, including a calculated
+indicator width or tab gap. A local CSS object at `styles.popup.root`
+replaces the provider's entire root slot. CSS text retains its
+existing cascade.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-tabs-css-object-reference.json)
 
 ```svelte
 <ConfigProvider tabs={{
@@ -235,8 +241,8 @@ before all headers except the first and before Add when the
 list is nonempty. Zero removes the default gap. Fractions and
 negative values are kept. Horizontal uses `margin-inline-start`
 with RTL, while vertical uses `margin-top`. Moving to the top
-on mobile changes the gap axis. `tabBarStyle` accepts a CSS
-string for the entire header including extra content. Root
+on mobile changes the gap axis. `tabBarStyle` accepts CSS text or
+a CSS object for the entire header including extra content. Root
 `style` applies separately. For example,
 `<Tabs {items} centered tabBarGutter={12} tabBarStyle="margin-bottom:8px" />`.
 
@@ -346,7 +352,7 @@ An empty decorative button retains the native name
 `ellipsis`. More accepts `placement`, `mouseEnterDelay`,
 `mouseLeaveDelay`, `autoFocus`, `minOverlayWidthMatchTrigger`,
 `overlayClassName`, `overlayStyle`, `onOverlayClick`, and
-`getPopupContainer`. CSS styles are strings. Root
+`getPopupContainer`. The overlay style accepts CSS text or a CSS object. Root
 `getPopupContainer` is supported, with the More override
 taking precedence, including explicit `undefined`. The
 portal retains theme and the popup's own CSS variables.
@@ -471,7 +477,9 @@ without content, unless `autoDestroy=true`.
 
 `renderTabBar` receives resolved navigation props and a
 Snippet for the default bar. It can wrap the bar, override
-its props, or build a custom header.
+its props, or build a custom header. The resolved `style` and
+`styles` props use CSS text. Passing their values back to the default
+bar retains the authored CSS object layers for unchanged slots.
 
 ```svelte
 <script lang="ts">

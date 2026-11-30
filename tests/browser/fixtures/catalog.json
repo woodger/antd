@@ -1598,6 +1598,11 @@
     "root": "tabs-semantic-fixture"
   },
   {
+    "id": "tabs-css-object",
+    "module": "./TabsCssObjectFixtures.svelte",
+    "root": "tabs-css-object-fixture"
+  },
+  {
     "id": "tabs-motion",
     "module": "./TabsMotionFixtures.svelte",
     "root": "tabs-motion-fixture"

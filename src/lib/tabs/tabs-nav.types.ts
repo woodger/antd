@@ -24,7 +24,7 @@ export interface TabsEditableConfig {
   removeIcon?: TabsContent;
 }
 
-type TabsBarSlots = Omit<TabsSlots, 'popup'> & { popup?: string; };
+export type TabsBarSlots<Value = string> = Omit<TabsSlots<Value>, 'popup'> & { popup?: Value; };
 
 /** Header node attributes; the native tab button stays inside. */
 export type TabsTabAttributes = HTMLAttributes<HTMLElement>;
@@ -32,7 +32,7 @@ export type TabsTabAttributes = HTMLAttributes<HTMLElement>;
 export type TabsTabNode = Snippet<[attributes?: TabsTabAttributes]>;
 
 /** Allowed settings TabNavList; popup is already flat, as in the original rc-tabs. */
-export interface TabsTabBarProps {
+export interface TabsTabBarProps<Style = string> {
   id: string;
   activeKey: string | undefined;
   animated: TabsAnimatedConfig;
@@ -51,15 +51,15 @@ export interface TabsTabBarProps {
   className?: string;
   /** Callback-ref of the standard panel; null when replacing ref/unmount, is not called at SSR. */
   ref?: (element: HTMLDivElement | null) => void;
-  style?: string;
+  style?: Style;
   /** Permitted container context; override undefined of the standard panel shuts it off. */
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   popupClassName?: string;
   indicator?: TabsIndicator;
   /** Permitted semantic slots; popup is a flat line. */
   classNames?: TabsBarSlots;
-  /** CSS lines; body/content changes do not change Tabs panels here. */
-  styles?: TabsBarSlots;
+  /** Resolved CSS text in renderTabBar. The body and content slots belong to Tabs. */
+  styles?: TabsBarSlots<Style>;
   /** Analogue renderWrapper/cloneElement: original attributes are available for merge and attachments. */
   children?: Snippet<[node: TabsTabNode, item: TabsItem, attributes: TabsTabAttributes]>;
 }

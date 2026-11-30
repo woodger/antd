@@ -4,6 +4,7 @@ import type { ComponentSize } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
 import type { TabsRenderTabBar } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type TabsType = 'line' | 'card' | 'editable-card';
 export type TabsPlacement = 'top' | 'bottom' | 'start' | 'end';
@@ -83,7 +84,7 @@ export interface TabsMoreProps {
   /** Like more in rc-tabs, replaces the internal pointer or dismiss callback. Supply visible for controlled operation. */
   onVisibleChange?: (visible: boolean) => void;
   overlayClassName?: string;
-  overlayStyle?: string;
+  overlayStyle?: CSSStyle;
   /** Overrides the root or provider function, including with an own undefined value. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   autoFocus?: boolean;
@@ -98,8 +99,8 @@ export interface TabsItem {
   icon?: Snippet;
   /** Detailed panel class after classNames.content; does not change tab title. */
   className?: string;
-  /** CSS-bar panel after styles.content and before motion styles. */
-  style?: string;
+  /** Panel styles after styles.content and before motion styles. */
+  style?: CSSStyle;
   disabled?: boolean;
   /** In editable-card prohibits deletion; disabled also hides the button. */
   closable?: boolean;
@@ -118,16 +119,16 @@ export interface TabsLocale {
   dropdownAriaLabel?: string;
 }
 
-/** Class names or CSS lines; popup string reduces record popup.root. */
-export interface TabsSlots {
-  root?: string;
-  item?: string;
-  remove?: string;
-  indicator?: string;
-  body?: string;
-  content?: string;
-  header?: string;
-  popup?: string | { root?: string; };
+/** Semantic slots with a string shorthand for popup.root. */
+export interface TabsSlots<Value = string> {
+  root?: Value;
+  item?: Value;
+  remove?: Value;
+  indicator?: Value;
+  body?: Value;
+  content?: Value;
+  header?: Value;
+  popup?: string | { root?: Value; };
 }
 
 /** Props with source size (undefined without explicit size), physical placement and normalized items. */
@@ -137,14 +138,15 @@ export type TabsSemanticProps = Omit<TabsProps, 'items' | 'size' | 'tabPlacement
   tabPlacement?: TabsPosition;
 };
 
-export type TabsSemantic = TabsSlots | ((info: { props: TabsSemanticProps; }) => TabsSlots);
+export type TabsSemantic<Value = string> = TabsSlots<Value>
+  | ((info: { props: TabsSemanticProps; }) => TabsSlots<Value>);
 
 /** Settings ConfigProvider.tabs; nested provider replaces the entire record. */
 export interface TabsConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TabsSemantic;
-  styles?: TabsSemantic;
+  styles?: TabsSemantic<CSSStyle>;
   indicator?: TabsIndicator;
   addIcon?: TabsContent;
   removeIcon?: TabsContent;
@@ -200,8 +202,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   centered?: boolean;
   /** Space in px before every header except the first and before the add button. */
   tabBarGutter?: number;
-  /** CSS-string for the header panel; style still refers to the root of Tabs. */
-  tabBarStyle?: string;
+  /** Header styles. The style prop applies to the Tabs root. */
+  tabBarStyle?: CSSStyle;
   /** In the absence, ConfigProvider.componentSize is used. */
   size?: ComponentSize | 'medium';
   /** @defaultValue false */
@@ -214,11 +216,11 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   'aria-labelledby'?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Provider and local classes accumulate; callback receives the allowed props. */
   classNames?: TabsSemantic;
-  /** CSS-lines; root style overlaps styles.root, tabBarStyle overlaps styles.header. */
-  styles?: TabsSemantic;
+  /** Root style follows styles.root. TabBarStyle follows styles.header. */
+  styles?: TabsSemantic<CSSStyle>;
   /** bind:nativeElement provides root HTMLDivElement after mount; SSR refs are not filled. */
   nativeElement?: HTMLDivElement;
 }
