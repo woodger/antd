@@ -163,7 +163,7 @@ export interface TooltipProps {
   styles?: TooltipSemantic<CSSStyle>;
 }
 
-/** Parameters Tooltip Slider pens; formatter=null disables the contents of the hint. */
+/** Tooltip options for Slider handles. A null formatter disables the tooltip. */
 export interface SliderTooltipConfig {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
@@ -195,6 +195,8 @@ export interface SliderTooltipConfig {
   color?: TooltipColor;
   /** Local prefix Tooltip; otherwise ConfigProvider. Applied to all single/range hints. */
   prefixCls?: string;
+  /** Adds a class to the popup surface alongside the Slider's tooltip class. */
+  rootClassName?: TooltipProps['rootClassName'];
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
@@ -206,7 +208,8 @@ export interface SliderTooltipConfig {
   arrow?: TooltipArrow;
   /** Matches Tooltip. Boolean defaults retain native viewport behavior. */
   autoAdjustOverflow?: boolean | AdjustOverflow;
-  formatter?: ((value: number) => string | null) | null;
+  /** Receives the handle value and returns the same content as a Tooltip title. */
+  formatter?: ((value: number) => TooltipContent) | null;
   /** Has priority over ConfigProvider; Slider does not have root getPopupContainer. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   /** Used when neither tooltip.getPopupContainer nor ConfigProvider supplies a getter. */

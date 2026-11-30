@@ -13689,7 +13689,22 @@
             "tests/browser/slider/slider-range.spec.ts",
             "tests/browser/tooltip/tooltip-unique.spec.ts"
           ],
-          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, text formatter, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Полные SliderTooltipProps, исходный mouseup focus-open lifecycle и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
+          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Типизированные formatter и rootClassName проверены в formatted-tooltip-content. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Полные SliderTooltipProps, исходный mouseup focus-open lifecycle и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
+        },
+        {
+          "id": "formatted-tooltip-content",
+          "title": "Результат formatter как TooltipContent и классы панели Slider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/slider/SliderTooltip.svelte",
+            "tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json",
+            "tests/browser/slider/slider-formatted-tooltip.spec.ts",
+            "tests/package/slider/slider-formatted-tooltip.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 сверяют значение 0, вложенные массивы, узел со значением, пустой true, formatter=null и rootClassName вместе с классом владельца. Покрыты single, активный диапазон и обе закреплённые подсказки, фокус, шаг клавиатуры и порядок onChange/onChangeComplete. В UMD null result оставляет переданную открытую панель пустой. Native сохраняет действующее скрытие панели и aria-describedby в этом случае. SSR проверяет Snippet, оба значения диапазона и публичные типы."
         },
         {
           "id": "source-point-alignment",

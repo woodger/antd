@@ -182,14 +182,15 @@
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipText = $derived(
+  let tooltipContent = $derived(
     tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
       ? ''
       : tooltip?.formatter === null
         ? ''
         : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
   );
-  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false ? '' : tooltipText);
+  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false
+    ? '' : tooltipContent);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed
@@ -697,7 +698,7 @@
       {/each}
     </div>
   {/if}
-  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipText}
+  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipContent}
     open={tooltipOpen}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput

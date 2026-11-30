@@ -128,6 +128,8 @@ reset retains the current number.
 Tooltip displays the number on hover, focus, and drag by
 default, following the visible thumb.
 `tooltip={{ formatter: (value) => value + '%' }}` sets the format.
+The formatter can return any [Tooltip title](./tooltip.md), including
+numeric zero, a Snippet, and nested arrays.
 `tooltip={false}`, `tooltip={{ open: false }}`, `formatter=null`,
 or a `null` formatter result hides the tooltip and description.
 `open: true` keeps it visible on an enabled Slider.
@@ -140,6 +142,8 @@ tooltip while preserving focus and value. The next interaction
 can reopen it. Disabled hides the tooltip. Text supplements
 the input's `aria-describedby` and preserves FormItem help or
 error. Tooltip display does not call numeric callbacks.
+[React measurements](../../../tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-formatted-tooltip.spec.ts)
 
 `tooltip.alignPoint` uses the pointer-entry position for single
 and pinned range tooltips. The point stays fixed as the pointer
@@ -286,7 +290,7 @@ value. An explicit nested record replaces the parent settings,
 and `undefined` inherits them. Root style follows theme variables
 and retains priority on theme updates.
 
-The current `SliderTooltipConfig` retains 12 placements, a text
+The current `SliderTooltipConfig` retains 12 placements, a
 formatter, native popover, and input description. The container
 resolves from `tooltip.getPopupContainer`, then
 `ConfigProvider.getPopupContainer`, then
@@ -309,7 +313,8 @@ and callbacks.
 All tooltips get the original `classNames.root`
 `${prefix}-tooltip` with the resolved prefix, including active
 and pinned range tooltips. Custom `tooltip.prefixCls` is
-independent. With the default Tooltip prefix, the original
+independent. `tooltip.rootClassName` adds a class to the popup
+alongside the Slider's tooltip class. With the default Tooltip prefix, the original
 container min-width reset applies. Native disabled behavior
 hides tooltips even at `open=true`, while upstream retains the
 forced-open tooltip. RTL comparisons account for the inherited

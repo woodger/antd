@@ -6,7 +6,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getTooltipActions, getTooltipDelay, hasTooltipContent } from '../tooltip/tooltip.engine';
-  import type { SliderTooltipConfig, TooltipPlacement } from '../tooltip/tooltip.types';
+  import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
 
   let {
@@ -26,8 +26,8 @@
     anchor?: HTMLDivElement;
     trigger?: HTMLInputElement;
     ownerClassName: string;
-    title: string;
-    requestTitle?: string;
+    title: TooltipContent;
+    requestTitle?: TooltipContent;
     open: boolean;
     placement: TooltipPlacement;
     listenToInput?: boolean;
