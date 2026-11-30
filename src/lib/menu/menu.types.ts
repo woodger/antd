@@ -149,7 +149,7 @@ export interface MenuExpandIconInfo extends MenuSubMenu {
   isOpen: boolean;
   disabled: boolean;
 }
-export type MenuExpandIcon = Snippet<[MenuExpandIconInfo]> | false | null;
+export type MenuExpandIcon = Snippet<[MenuExpandIconInfo]> | Exclude<MenuContent, Snippet>;
 
 export interface MenuClickInfo {
   key: string;
@@ -222,7 +222,7 @@ export interface MenuProps extends Omit<
    * local styles.root, and local style in order. Nested styles replace the corresponding slot.
    */
   styles?: MenuSemantic<MenuStyles>;
-  /** Submenu expand icon. undefined inherits ConfigProvider.menu. */
+  /** Submenu expand content. undefined inherits ConfigProvider.menu in an ordinary Menu. */
   expandIcon?: MenuExpandIcon;
   /** Decorates pop-up changes, including a list of overflows. */
   popupRender?: MenuPopupRender;

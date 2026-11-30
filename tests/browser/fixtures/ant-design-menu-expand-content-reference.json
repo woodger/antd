@@ -1,0 +1,779 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1050,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "b19d6e49896cacd2fdc94188095c1e656c0a54084d21f804994b81bf04432a4c"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "provider",
+        "provider": "array",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Inner First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Sibling First 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Inner Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Sibling Second 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "local",
+        "provider": "array",
+        "local": "array",
+        "direction": "rtl"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling First 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling Second 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "provider-renderer",
+        "provider": "renderer",
+        "local": "array",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer provider open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Inner provider open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Sibling provider closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer provider open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Inner provider open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            },
+            {
+              "text": "Sibling provider closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "provider",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "local-renderer",
+        "provider": "renderer",
+        "local": "renderer",
+        "direction": "rtl"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer local open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner local open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling local closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer local open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner local open",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling local closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "branch",
+        "local": "renderer",
+        "branch": "array",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "branch",
+              "flat": true
+            },
+            {
+              "text": "Inner First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "branch",
+              "flat": true
+            },
+            {
+              "text": "Sibling local closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "branch",
+              "flat": true
+            },
+            {
+              "text": "Inner Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "branch",
+              "flat": true
+            },
+            {
+              "text": "Sibling local closed",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "hidden-branch",
+        "local": "array",
+        "branch": "false",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling First 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling Second 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "null-branch",
+        "local": "array",
+        "branch": "null",
+        "direction": "rtl"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner First 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling First 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Inner Second 0",
+              "expanded": "true",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            },
+            {
+              "text": "Sibling Second 0",
+              "expanded": "false",
+              "fallback": false,
+              "owner": "local",
+              "flat": true
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "fallback",
+        "local": "zero",
+        "branch": "true",
+        "child": "empty-string",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": true,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-array",
+        "local": "empty-array",
+        "direction": "rtl"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    },
+    {
+      "profile": {
+        "id": "hidden-provider",
+        "provider": "false",
+        "local": "array",
+        "direction": "ltr"
+      },
+      "frames": [
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        },
+        {
+          "icons": [
+            {
+              "text": "Outer",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Inner",
+              "expanded": "true",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            },
+            {
+              "text": "Sibling",
+              "expanded": "false",
+              "fallback": false,
+              "owner": null,
+              "flat": null
+            }
+          ],
+          "focus": true,
+          "same": true
+        }
+      ],
+      "after": {
+        "events": [
+          [
+            "inner"
+          ]
+        ],
+        "expanded": "false",
+        "focus": true
+      }
+    }
+  ],
+  "dropdownCases": [
+    {
+      "configured": false,
+      "title": "Branch",
+      "text": "icon",
+      "content": "BranchLocal icon 0"
+    },
+    {
+      "configured": true,
+      "title": "Branch",
+      "text": "Provider closed",
+      "content": "BranchProvider closed"
+    }
+  ]
+}

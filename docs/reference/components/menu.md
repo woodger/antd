@@ -112,10 +112,21 @@ effect on the popup. Use `styles.popup.root` for the surface.
 </ConfigProvider>
 ```
 
-`expandIcon` accepts a Snippet with branch data, `eventKey`, and
-`isOpen`. The branch setting takes precedence, followed by Menu
-and provider settings. `false` or `null` hides the icon. In horizontal
-mode, the first-level title has no expand icon.
+`expandIcon` accepts text, numbers, nested arrays, and a Snippet with
+branch data, `eventKey`, and `isOpen`. A branch override is inherited
+by its descendants. `false` hides the icon throughout that branch.
+An explicit `null` hides the current branch's icon and leaves descendants
+on their inherited setting. This preserves the native behavior of `null`.
+The original Ant Design delegates branch nulls to an inherited icon.
+
+For Menu and provider settings, a local Snippet, `false`, or `null`
+takes precedence. If the local prop holds direct content, a provider
+Snippet, `false`, or `null` takes precedence as upstream does. With no
+local prop, ordinary menus use the provider and Dropdown uses its own
+arrow. Zero, the empty string, and `true` use the default arrow. An
+empty array suppresses the arrow. In horizontal mode, the first-level
+title has no expand icon.
+[Expand icon measurements](../../../tests/browser/fixtures/ant-design-menu-expand-content-reference.json)
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-config-reference.json)
 
 ## Selection and keyboard navigation

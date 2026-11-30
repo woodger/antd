@@ -3860,6 +3860,23 @@
           "note": "Непосредственные icon arrays остаются без обёртки в Menu с порядком текста и разметки из UMD, существующий Snippet сохраняет оформляемый itemIcon slot. У Dropdown команда сохраняет декоративную границу значка и поиск по подписи. Extra=0/[]/true создаёт slot, пустая строка/false/null его пропускают. Trailing itemIcon сохраняет наследование, title и overflowedIndicator принимают массивы. Сверены LTR/RTL, ArrowDown/Enter, оригинальные значения itemData, numeric key, фокус и идентичность DOM. Пакетный SSR подтверждает вывод массивов; фокус проверяется в строгой hydration."
         },
         {
+          "id": "expand-icon-content",
+          "title": "Direct expand icon content and inheritance through nested submenus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "src/lib/menu/MenuSubMenu.svelte",
+            "src/lib/menu/menu.engine.ts",
+            "src/lib/menu/menu.types.ts",
+            "tests/browser/fixtures/ant-design-menu-expand-content-reference.json",
+            "tests/browser/menu/menu-expand-content.spec.ts",
+            "tests/package/menu/menu-expand-content.ssr.test.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Официальный UMD 6.6.8 проверяет приоритет форм renderer/false/null перед прямым содержимым, вложенные branch overrides, пустой массив, false и стандартную стрелку для 0/true/пустой строки. Direct content рендерится без обёртки в Menu, прежний Snippet сохраняет slot. Native explicit branch null скрывает свой значок и сохраняет наследование у потомков; Source null наследует также на текущей ветке. Dropdown сохраняет свою стрелку без menu.expandIcon и декоративное имя при явном содержимом. В LTR/RTL проверены обновление, focus, Enter и onOpenChange, пакетный SSR проверяет вложенные ветки."
+        },
+        {
           "id": "modes-popup",
           "title": "Horizontal/vertical/inline, openKeys, hover/click подменю и Sider collapse",
           "state": "supported",

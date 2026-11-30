@@ -51,9 +51,10 @@
   let overflowRest = $derived(entry.overflow === true);
   let popupPath = $derived(entry.path.map(context.id).join(' '));
   let item = $derived(menuSubMenu(entry));
-  // Rows inherit the branch icon, including their copies in the More popup.
+  // Descendants inherit the branch overrides, including their copies in the More popup.
   const itemContext: MenuContext = Object.create(context, {
-    itemIcon: { get: () => item.itemIcon ?? context.itemIcon }
+    itemIcon: { get: () => item.itemIcon ?? context.itemIcon },
+    expandIcon: { get: () => item.expandIcon ?? context.expandIcon }
   });
   provideMenu(itemContext);
 
@@ -609,16 +610,19 @@
     {/if}{#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
       <span class={`${context.prefixCls}-inline-collapsed-noicon`}>{item.label.charAt(0)}</span>
     {:else}<span data-ant-dropdown-title={dropdown ? true : undefined}
-      class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}
-    {#if hasArrow}
+      class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}{#if hasArrow}
       {#if typeof expandIcon === 'function'}<span class={`${context.prefixCls}-submenu-expand-icon`}
         aria-hidden="true">{@render expandIcon(iconInfo)}</span>
-      {:else if expandIcon === undefined && dropdown}<span class={[
-        `${context.prefixCls}-submenu-expand-icon`, `${context.prefixCls}-submenu-arrow`,
-        `${context.prefixCls}-submenu-arrow-icon`, 'dropdown-arrow'
-      ]} aria-hidden="true"><Icon name={rtl ? 'left' : 'right'} /></span>
-      {:else if expandIcon === undefined}<i class={`${context.prefixCls}-submenu-arrow`}
-        aria-hidden="true"></i>{/if}
+      {:else if expandIcon && typeof expandIcon !== 'boolean'}
+        {#if dropdown}<span aria-hidden="true"><RenderContent value={expandIcon} /></span>
+        {:else}<RenderContent value={expandIcon} />{/if}
+      {:else if expandIcon !== false && expandIcon !== null}
+        {#if dropdown}<span class={[
+          `${context.prefixCls}-submenu-expand-icon`, `${context.prefixCls}-submenu-arrow`,
+          `${context.prefixCls}-submenu-arrow-icon`, 'dropdown-arrow'
+        ]} aria-hidden="true"><Icon name={rtl ? 'left' : 'right'} /></span>
+        {:else}<i class={`${context.prefixCls}-submenu-arrow`} aria-hidden="true"></i>{/if}
+      {/if}
     {/if}
   </button>
   {#if !inactive && !overflowHidden}
