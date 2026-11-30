@@ -138,10 +138,15 @@ separately from the public example using inherited font. The existing
 native typography, active colors, and wireframe style are preserved.
 [Public itemRender comparison with fontFamily:inherit](../../../tests/browser/fixtures/ant-design-pagination-prefix-reference.json)
 
-CSS generation for `selectPrefixCls`, React-specific components, and
-development warnings remain pending. `selectPrefixCls` is available
-in the custom size changer info. The default Select keeps its own
-classes. Regular disabled behavior, native button navigation, focus
+The built-in size changer takes its CSS prefix from
+`showSizeChanger.prefixCls` or `ConfigProvider.prefixCls`.
+Ant Design 6.6.8 passes the separate `selectPrefixCls` to rc-pagination,
+where it has no effect on the built-in Select or its stylesheet.
+Svelte includes the field in the custom size changer Snippet's info.
+[Size changer prefix reference](../../../tests/browser/fixtures/ant-design-pagination-select-prefix-reference.json)
+
+React-specific components and development warnings remain pending.
+Regular disabled behavior, native button navigation, focus
 restoration when next becomes disabled, and SSR without DOM, media
 queries, or timers are preserved.
 

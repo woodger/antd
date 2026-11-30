@@ -4158,7 +4158,21 @@
           "evidence": [
             "docs/reference/components/pagination.md"
           ],
-          "note": "Расширенные ещё не перенесённые Select props, генерация CSS selectPrefixCls и React-specific components/dev warnings не перенесены. SelectPrefixCls передаётся custom renderer info, штатный Select сохраняет ant-select. Native nav, snippets/handlers, bind API, число/option normalization и мобильный size changer являются сохранёнными Svelte adaptations; v1-ready не означает полный React API."
+          "note": "Расширенные ещё не перенесённые Select props и React-specific components/dev warnings остаются открытыми. Native nav, snippets/handlers, bind API, число/option normalization и мобильный size changer являются сохранёнными Svelte adaptations; v1-ready не означает полный React API."
+        },
+        {
+          "id": "size-changer-prefix",
+          "title": "Select namespace for the built-in size changer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "tests/browser/fixtures/PaginationSelectPrefixFixtures.svelte",
+            "tests/browser/fixtures/ant-design-pagination-select-prefix-reference.json",
+            "tests/browser/pagination/pagination-select-prefix.spec.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Два совпадающих замера Ant Design 6.6.8 проверяют default, selectPrefixCls обёртки, ConfigProvider.prefixCls и showSizeChanger.prefixCls. rc-pagination 1.4.0 передаёт selectPrefixCls в Options, который не читает поле. CSS и DOM встроенного размера следуют обычному Select. Svelte передаёт selectPrefixCls в info собственного Snippet."
         },
         {
           "id": "source-theme-tokens",

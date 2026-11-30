@@ -1296,6 +1296,11 @@
     "root": "pagination-size-changer-fixture"
   },
   {
+    "id": "pagination-select-prefix",
+    "module": "./PaginationSelectPrefixFixtures.svelte",
+    "root": "pagination-select-prefix-fixture"
+  },
+  {
     "id": "list-links",
     "module": "./ListLinksFixtures.svelte",
     "root": "list-links-fixture"
