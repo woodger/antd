@@ -14,6 +14,7 @@
   import { getBadgePrefixCss } from './badge-prefix.engine';
   import { ruRU } from '../types';
   import type { BadgeContext, BadgeCountContext, BadgeProps, BadgeSemantic } from './badge.types';
+  import RenderContent from '../RenderContent.svelte';
   import BadgeNumber from './BadgeNumber.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
 
@@ -122,7 +123,7 @@
     ]), 'color'
   ) : undefined);
   let strings = $derived({ ...ruRU.badge, ...config.locale.badge });
-  let customCount = $derived(typeof count === 'function' ? count : undefined);
+  let customCount = $derived(typeof count === 'function' || Array.isArray(count) ? count : undefined);
   let current = $derived({
     custom: customCount,
     value: badgeState.displayValue,
@@ -143,7 +144,7 @@
   let sourceCount = $derived(typeof count === 'string' || typeof count === 'boolean'
     || Boolean(customCount || config.badge || classNames || styles || rootClassName)
     || color !== undefined && !isPreset || sourceOffset
-    || typeof text === 'number' || typeof text === 'boolean' || text === null
+    || typeof text === 'number' || typeof text === 'boolean' || text === null || Array.isArray(text)
     || prefixCls !== undefined || scrollNumberPrefixCls !== undefined);
   let descriptionId = $derived(
     badgeState.visible && (!badgeState.customCount || badgeState.statusStandalone)
@@ -274,7 +275,9 @@
         localClasses.indicator,
         status && `${prefix}-status-${status}`,
         isPreset && `${prefix}-color-${color}`
-      ]} aria-hidden="true" data-ant-badge-visual style={untrack(() => indicatorStyle)} {@attach connectIndicatorStyle}></span>{:else if displayed.custom}{@render displayed.custom(countContext)}{:else}<sup data-ant-badge-native-indicator={nativeIndicator ? '' : undefined} data-ant-badge-visual bind:this={indicator} data-show={wanted} class={[
+      ]} aria-hidden="true" data-ant-badge-visual style={untrack(() => indicatorStyle)} {@attach connectIndicatorStyle}></span>{:else if typeof displayed.custom === 'function'}{@render displayed.custom(countContext)}
+    {:else if displayed.custom}<RenderContent value={displayed.custom} />
+    {:else}<sup data-ant-badge-native-indicator={nativeIndicator ? '' : undefined} data-ant-badge-visual bind:this={indicator} data-show={wanted} class={[
           nativeIndicator && 'ant-badge-indicator',
           numberPrefix,
           contextClasses.indicator,
@@ -286,5 +289,7 @@
           isPreset && `${prefix}-color-${color}`,
           motionClass
         ]} aria-hidden="true" title={indicatorTitle} style={untrack(() => indicatorStyle)} {@attach connectIndicatorStyle}>{#if !displayed.dot}<BadgeNumber count={displayed.value} prefixCls={numberPrefix} />{/if}</sup>{/if}{#if !sourceCount}{' '}{/if}{#if descriptionId}<span id={descriptionId} class="ant-badge-description" data-ant-badge-description>{description}</span>{/if}
-  {/if}{#if !sourceCount}{' '}{/if}{#if badgeState.showText}<span class={`${prefix}-status-text`} data-ant-badge-status-text style={statusTextColor ? `color:${statusTextColor}` : undefined}>{#if typeof text === 'function'}{@render text()}{:else}{text}{/if}</span>{/if}
+  {/if}{#if !sourceCount}{' '}{/if}{#if badgeState.showText}<span class={`${prefix}-status-text`} data-ant-badge-status-text style={statusTextColor ? `color:${statusTextColor}` : undefined}>{#if typeof text === 'function'}{@render text()}
+  {:else if Array.isArray(text)}<RenderContent value={text} />
+  {:else}{text}{/if}</span>{/if}
 </span>

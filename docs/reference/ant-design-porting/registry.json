@@ -18442,6 +18442,22 @@
           "note": "Строки сохраняют написание и source numeric comparison/точный zero, полный title/description. Boolean/null следуют ScrollNumber presence; integer strings используют SingleNumber slots для точной геометрии. Готовый count получает class/style через BadgeCountContext вместо React.cloneElement; вызывающий Snippet явно применяет их к своему root с приоритетом своих attrs. Дополнительной обёртки нет; custom count сохраняет собственные controls/доступность и не заменяется точкой при dot. Offset/RTL, темы, own style/title priority, caller state/focus, cleanup и SSR закреплены 46 UMD-эталонами. Прокрутка и zoom перенесены отдельными возможностями."
         },
         {
+          "id": "structured-count-text",
+          "title": "Вложенное содержимое Badge count и text",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/badge/badge.engine.ts",
+            "src/lib/badge/badge.types.ts",
+            "src/lib/badge/Badge.svelte",
+            "tests/browser/fixtures/ant-design-badge-content-reference.json",
+            "tests/browser/badge/badge-content.spec.ts",
+            "tests/package/badge/badge-content.ssr.test.ts",
+            "docs/reference/components/badge.md"
+          ],
+          "note": "Два захвата UMD сверяют прямой рендер nested readonly count без ScrollNumber, число в массиве, пустой массив, dot, overflow и отдельную статусную подпись. SSR проверяет оба контракта. Обновление, скрытие и восстановление count сохраняют владельца и фокус. BadgeContext.count для массива равен undefined. Доступность определяется содержимым массива."
+        },
+        {
           "id": "ribbon",
           "title": "Badge.Ribbon: content, colors, placement, semantics, config и ref",
           "state": "supported",
@@ -18506,7 +18522,7 @@
             "tests/browser/badge/badge.spec.ts",
             "tests/browser/badge/badge-count.spec.ts"
           ],
-          "note": "Сохранены конечный numeric count, нормализация overflow/offset, числовой BadgeContext.count, root class/style, доступные описания и прежний standalone/non-status text layout числового режима без нового API. Эти соглашения отличаются от React. Строки/Snippet не расширяют тип существующего BadgeContext.count. Непрозрачный Snippet не клонируется автоматически: caller получает root attrs и должен применить их сам. ReactNode arrays/portals не анализируются. ConfigProvider.badge, semantic props, rootClassName и custom CSS colors, новые scalar text/строковый offset включают source layout. Local style остаётся на корне и в custom count context; обычный indicator настраивается через styles.indicator."
+          "note": "Сохранены конечный numeric count, нормализация overflow/offset, числовой BadgeContext.count, root class/style, доступные описания и прежний standalone/non-status text layout числового режима без нового API. Эти соглашения отличаются от React. Строки/Snippet не расширяют тип существующего BadgeContext.count. Непрозрачный Snippet не клонируется автоматически: caller получает root attrs и должен применить их сам. Массивы count и text рендерятся согласно structured-count-text. React portals остаются отдельной границей. ConfigProvider.badge, semantic props, rootClassName и custom CSS colors, новые scalar text/строковый offset включают source layout. Local style остаётся на корне и в custom count context; обычный indicator настраивается через styles.indicator."
         },
         {
           "id": "advanced-api",

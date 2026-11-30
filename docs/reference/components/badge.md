@@ -17,8 +17,8 @@
 ```
 
 Badge accepts `count` and an optional children Snippet. `count`
-can be a number, string, boolean, `null`, or Snippet. Without
-children, the indicator stays in flow. Defaults are
+can be a number, string, boolean, `null`, Snippet, or nested read-only array.
+Without children, the indicator stays in flow. Defaults are
 `overflowCount=99`, `showZero=false`, `dot=false`, and `size=medium`.
 Size is independent of `componentSize`. A value over the limit
 displays as `99+` by default. Finite negative and fractional
@@ -91,8 +91,11 @@ positioning requires these attributes. `style` contains offset,
 root style takes precedence. As upstream, dot leaves custom
 count content intact.
 
-An empty Snippet still counts as supplied and prevents status
-fallback. The Snippet owns its accessibility and interactivity.
+An array count renders its nodes directly beside the children.
+For example, `count={[0]}` shows 0 and `count={[125]}` shows 125.
+`dot` keeps this content. An empty Snippet or array still counts as
+supplied and prevents status fallback. Custom content owns its accessibility
+and interactivity.
 Badge leaves the controls accessible and adds no generic
 “Updates available” description. Offset and theme changes retain
 the Snippet's DOM, state, and focus. Hiding count retains content
@@ -117,11 +120,12 @@ Statuses are `success`, `processing`, `default`, `error`, and
 gradients are supported. A custom color sets the background
 on a regular indicator and both background and color on a
 standalone status dot. Preset color takes precedence over
-status. `text` accepts a string, number, boolean, `null`, or
-Snippet. A number is independent of `count` and
+status. `text` accepts a string, number, boolean, `null`, Snippet,
+or a nested read-only array. A number is independent of `count` and
 `BadgeContext.count`. `true` counts as present without rendering a
 label. `false` and `null` are empty. `text=0` displays only with
 `showZero`. Badge sizes are `small` and `medium`.
+[Structured count and status tests](../../../tests/browser/badge/badge-content.spec.ts)
 
 `offset` is a readonly `[x, y]` pair of numbers or strings.
 `y` sets `margin-top`. Positive `x` shifts outward from the
@@ -150,8 +154,8 @@ readers. A nearby hidden text node provides the full value,
 including for `99+` and dot. The children Snippet receives
 `BadgeContext` with a normalized numeric `count` and
 `descriptionId`, which the owner can use to describe a button,
-link, or other control. String and Snippet counts give
-`count=undefined`. A Snippet count receives no automatic
+link, or other control. String, Snippet, and array counts give
+`count=undefined`. Snippet and array counts receive no automatic
 `descriptionId`. Hiding the indicator clears `descriptionId`
 to `undefined`. Children stay in the DOM as count changes,
 retaining focus, state, and native events. Badge adds no Tab

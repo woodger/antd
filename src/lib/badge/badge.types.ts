@@ -2,12 +2,13 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { TagPresetColor } from '../tag/tag.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type BadgeStatus = 'success' | 'processing' | 'default' | 'error' | 'warning';
 export type BadgeColor = TagPresetColor | (string & {});
 /** Regular or small count. */
 export type BadgeSize = 'medium' | 'small';
-export type BadgeText = string | number | boolean | null | Snippet;
+export type BadgeText = RenderEmptyContent;
 export type BadgeOffset = readonly [number | string, number | string];
 /** Attributes for the upstream custom count. The Snippet applies them to its own root. */
 export interface BadgeCountContext {
@@ -16,7 +17,7 @@ export interface BadgeCountContext {
   style: string | undefined;
 }
 
-export type BadgeCount = number | string | boolean | null | Snippet<[BadgeCountContext]>;
+export type BadgeCount = Exclude<RenderEmptyContent, Snippet> | Snippet<[BadgeCountContext]>;
 
 export interface BadgeContext {
   /** Existing numeric contract. Strings and Snippets are not converted to numbers. */
