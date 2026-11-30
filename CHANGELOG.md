@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Menu semantic slots, item styles, and submenu popup styles.
 - Accept CSS objects in Mentions' public style types.
 - Accept CSS objects in TreeSelect's control and popup styles.
 - Accept CSS objects in date and time picker styles, including ranges.

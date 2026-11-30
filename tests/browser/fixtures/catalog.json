@@ -1693,6 +1693,11 @@
     "root": "menu-config-fixture"
   },
   {
+    "id": "menu-css-object",
+    "module": "./MenuCssObjectFixtures.svelte",
+    "root": "menu-css-object-fixture"
+  },
+  {
     "id": "menu-config-vertical",
     "module": "./MenuConfigFixtures.svelte",
     "root": "menu-config-fixture",

@@ -14,6 +14,7 @@
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
     getInlineStyleDeclarations, serializeInlineStyleLayers, type InlineStyleLayer
   } from '../style/inline-style.engine';
@@ -85,10 +86,8 @@
       : inherited.map(({ property, value, priority }) =>
         [property, value, priority === 'important' ? 'important' : ''] as const);
   });
-  const popupBaseLayers = $derived([dropdownStyle, context.componentTheme.style, layer.style]);
-  let popupLayers = $derived([
-    ...popupBaseLayers, item.popupStyle, context.semantics.styles.popup
-  ]);
+  const popupBaseLayers = $derived([dropdownStyle, context.componentTheme.style]);
+  let popupLayers = $derived([...popupBaseLayers, ...popupDeclarations()]);
   let popupStyle = $derived(serializeInlineStyleLayers(popupLayers));
   let popupProperties = $derived(new Set(Array.from(
     getInlineStyleDeclarations([popupStyle]),
@@ -184,9 +183,7 @@
     && (!inlineCopy || client && containerUsed));
   const transitionStyle = $derived(popupMotion.state.phase ? popupMotion.state.style
     : popupRequested || popupVisited ? getMenuMotionStyle(motion.eventProps?.style) : undefined);
-  const paintLayers = $derived([
-    ...popupBaseLayers, transitionStyle, item.popupStyle, context.semantics.styles.popup
-  ]);
+  const paintLayers = $derived([...popupBaseLayers, ...popupDeclarations(transitionStyle)]);
   const portalMotion = $derived.by((): InlineStyleLayer => {
     const { phase, step } = popupMotion.state;
     if (!phase || step !== 'active' || customMotion) {
@@ -245,6 +242,20 @@
     node: HTMLDivElement;
     project: (styles: InlineStyleLayer) => void;
   } | undefined;
+
+  /** Keeps the string cascade and applies object property clears before positioning the popup. */
+  function popupDeclarations(motionStyle?: string): InlineStyleLayer[] {
+    const zIndex = layer.style;
+    const branchStyle = item.popupStyle;
+    const semanticStyle = context.semantics.styles.popup;
+    if ((branchStyle != null && typeof branchStyle !== 'string')
+      || (semanticStyle != null && typeof semanticStyle !== 'string')) {
+      return [inlineStyleText(zIndex, motionStyle, branchStyle, semanticStyle)];
+    }
+
+    return [zIndex, motionStyle, branchStyle ?? undefined, semanticStyle ?? undefined];
+  }
+
   function connectPopupStyle(node: HTMLDivElement) {
     const update = connectInlineStyle(node, true);
     let projection: InlineStyleLayer;
@@ -549,7 +560,8 @@
   data-menu-overflow-rest={overflowRest || undefined}
   data-menu-overflow-hidden={overflowHidden || undefined}
   inert={overflowHidden || undefined} aria-hidden={overflowHidden || undefined}
-  style={item.style} onmouseenter={branchEnter} onmouseleave={branchLeave}>
+  style={inlineStyleText(item.style) || undefined}
+  onmouseenter={branchEnter} onmouseleave={branchLeave}>
   <button data-ant-menu-submenu-title type="button" disabled={blocked} bind:this={title}
     {@attach node => inactive || overflowHidden || context.locked
       ? undefined : context.register(entry.key, node)}

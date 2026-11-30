@@ -81,12 +81,17 @@ following slots.
 - `popup.root` styles the submenu popup surface. For classes,
   `classNames={{ popup: 'navigation-popup' }}` is also accepted.
 
-Provider and instance classes combine. Root styles apply in order:
+Provider and instance classes combine. `style`, `popupStyle`, and
+the semantic styles accept CSS text or CSS objects. Flat slot objects
+merge by property. Root styles apply in this order.
 `provider.styles.root`, `provider.style`, `styles.root`, and `style`.
 Local `item.style` overrides the semantic item style. Local
-`subMenu.*` and `popup.root` strings replace the matching provider
-slot in full. Surface `styles.popup.root` applies after the branch's
-`popupStyle`.
+`subMenu.*` and `popup.root` replace the matching provider slot
+in full. Surface `styles.popup.root` applies after the branch's
+`popupStyle`. In a CSS object, an empty property value clears an
+earlier declaration. A flat CSS object at `styles.popup` has no
+effect on the popup. Use `styles.popup.root` for the surface.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-menu-css-object-reference.json)
 
 ```svelte
 <script lang="ts">
@@ -253,6 +258,9 @@ tooltip. React 6.6.8 sends two, via `pointerleave` and `mouseleave`.
 A popup submenu adds 50 to its inherited layer. `popupStyle` and
 `styles.popup.root` can set a custom `z-index`.
 [Nested popup layers](../theme-context.md#layering-nested-panels)
+
+After clearing an authored `maxWidth`, the Svelte popup restores its
+viewport width limit. Ant Design 6.6.8 clears the inline declaration.
 
 `builtinPlacements` on Menu replaces built-in positions by name.
 First-level horizontal submenus and overflow use `bottomLeft`.

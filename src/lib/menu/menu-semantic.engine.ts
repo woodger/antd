@@ -1,10 +1,12 @@
-// Collects semantic slots Menu. General styles are supplemented by declarations, and the local
-// style of the nested slot replaces the style of the provider completely.
+// Resolves Menu styles and classes. Rows and popup surfaces combine their semantic
+// styles with branch or item declarations before serialization.
 import { mergeComponentSemantics } from '../style/semantic-style.engine';
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { MenuClassNames, MenuConfig, MenuProps, MenuSemantic, MenuStyles } from './menu.types';
 
-const subMenuSlots = ['item', 'itemTitle', 'list', 'itemIcon', 'itemContent'] as const;
-const rootSlots = ['root', ...subMenuSlots] as const;
+const contentSlots = ['itemTitle', 'list', 'itemIcon', 'itemContent'] as const;
+const subMenuSlots = ['item', ...contentSlots] as const;
+const rootSlots = ['root', ...contentSlots] as const;
 
 /** Callback with props current Menu and preserves missing slot. */
 function resolve<T extends MenuClassNames | MenuStyles>(
@@ -42,13 +44,21 @@ export function menuSemantics(config: MenuConfig | undefined, props: MenuProps) 
     slot, joinClasses(inheritedSubMenu?.[slot], localSubMenu?.[slot])
   ]));
   const popup = joinClasses(popupClass(inheritedClasses?.popup), popupClass(localClasses?.popup));
+  const itemClass = joinClasses(inheritedClasses?.item, localClasses?.item);
+  // The row combines the raw slot with its own style, including explicit property clears.
+  const itemStyle = mergeInlineStyleLayers(inheritedStyles?.item, localStyles?.item) || undefined;
+  const popupStyle: NonNullable<MenuStyles['popup']> = {
+    ...inheritedStyles?.popup,
+    ...localStyles?.popup
+  };
 
   return {
-    classes: { ...root.classes, subMenu, popup },
+    classes: { ...root.classes, item: itemClass, subMenu, popup },
     styles: {
       ...root.styles,
+      item: itemStyle,
       subMenu: { ...inheritedStyles?.subMenu, ...localStyles?.subMenu },
-      popup: { ...inheritedStyles?.popup, ...localStyles?.popup }.root
+      popup: popupStyle.root
     }
   };
 }

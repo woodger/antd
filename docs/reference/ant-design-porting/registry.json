@@ -3858,9 +3858,12 @@
             "tests/browser/menu-config-metrics.ts",
             "tests/browser/menu/menu-config.spec.ts",
             "tests/package/menu/menu-config.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-menu-css-object-reference.json",
+            "tests/browser/menu/menu-css-object.spec.ts",
+            "tests/package/menu/menu-css-object.ssr.test.ts",
             "docs/reference/components/menu.md"
           ],
-          "note": "Шесть сценариев закреплённого Ant Design 6.6.8, два одинаковых прогона неизменённого UMD. Проверены callback props, базовые, вложенные и popup slots, классы корня на поверхности popup, семантика групп, наследование и сброс record через {}, CSS приоритеты, popupClassName/popupStyle и приоритет значка ветки. Локальные вложенные стили заменяют slot целиком; простые CSS-строки накапливаются. Сохраняются native button заголовка и отдельное наследование цвета/шрифта списка. Snippet получает данные ветки, eventKey, isSubMenu, isOpen и disabled. Обновление стилей и явных координат проверяется на том же открытом DOM и клавиатурном фокусе. Overflow служебные свойства, остальной trigger API и интеграция Dropdown остаются отдельными этапами."
+          "note": "Шесть сценариев закреплённого Ant Design 6.6.8, два одинаковых прогона неизменённого UMD. Проверены callback props, базовые, вложенные и popup slots, классы корня на поверхности popup, семантика групп, наследование и сброс record через {}, CSS приоритеты, popupClassName/popupStyle и приоритет значка ветки. Локальные вложенные стили заменяют slot целиком; простые CSS-строки накапливаются. Сохраняются native button заголовка и отдельное наследование цвета/шрифта списка. Snippet получает данные ветки, eventKey, isSubMenu, isOpen и disabled. Обновление стилей и явных координат проверяется на том же открытом DOM и клавиатурном фокусе. Overflow служебные свойства, остальной trigger API и интеграция Dropdown остаются отдельными этапами. Two matching CSS object captures cover root, item, group, divider, nested, and popup styles. They record property clears, whole-slot replacement, zero z-index, focus, selection, and retained popup nodes. The flat styles.popup object has no effect in the pinned release. After an authored maxWidth is cleared, Svelte reapplies its existing viewport limit, checked separately from the raw React styles."
         },
         {
           "id": "item-icon",

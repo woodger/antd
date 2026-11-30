@@ -4,6 +4,7 @@
   import { menuItem, type MenuEntry } from './menu.engine';
   import { useMenu } from './menu-context';
   import { getDropdownCommandAttributes, isDropdownMenuKey } from '../dropdown/dropdown.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import MenuItemTooltip from './MenuItemTooltip.svelte';
   import RenderContent from '../RenderContent.svelte';
 
@@ -43,12 +44,14 @@
     classes.item,
     item.class
   ]);
-  const rowStyle = $derived([
-    context.mode === 'inline'
-      && `padding-${context.direction === 'rtl' ? 'right' : 'left'}:${entry.level * context.inlineIndent}px`,
-    styles.item,
-    item.style
-  ].filter(Boolean).join(';'));
+  const indent = $derived.by(() => {
+    if (context.mode !== 'inline') return;
+
+    const side = context.direction === 'rtl' ? 'right' : 'left';
+    const width = entry.level * context.inlineIndent;
+    return `padding-${side}:${width}px`;
+  });
+  const rowStyle = $derived(inlineStyleText(indent, styles.item, item.style));
   const rowAttributes = $derived({
     ...dataAttributes,
     id,
@@ -212,11 +215,11 @@
 {#snippet rowContents()}
   <!-- Upstream places the icon and label consecutively. The native theme keeps the space between them. -->
   {#if item.icon}<span class={[`${context.prefixCls}-item-icon`, classes.itemIcon]}
-    style={styles.itemIcon} aria-hidden={dropdown ? true : undefined}>{@render item.icon()}</span>{#if !dropdown && !context.componentTheme.className}{' '}{/if}{/if}<span data-ant-dropdown-title={dropdown ? true : undefined} class={[
+    style={inlineStyleText(styles.itemIcon) || undefined} aria-hidden={dropdown ? true : undefined}>{@render item.icon()}</span>{#if !dropdown && !context.componentTheme.className}{' '}{/if}{/if}<span data-ant-dropdown-title={dropdown ? true : undefined} class={[
       `${context.prefixCls}-title-content`,
       item.extra !== undefined && `${context.prefixCls}-title-content-with-extra`,
       classes.itemContent
-    ]} style={styles.itemContent}>
+    ]} style={inlineStyleText(styles.itemContent) || undefined}>
     {#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
       <span class={`${context.prefixCls}-inline-collapsed-noicon`}>{item.label.charAt(0)}</span>
     {:else if item.extra !== undefined}
