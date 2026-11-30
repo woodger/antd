@@ -21765,11 +21765,23 @@
         },
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Table data, controls, layout, and semantic styling",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена. Раскрытие настраивается через expandable.expandedRowKeys/defaultExpandedRowKeys/onExpand/onExpandedRowsChange; deprecated root adapters удалены."
+          "evidence": [
+            "docs/reference/components/table.md",
+            "tests/browser/table/table.spec.ts",
+            "tests/browser/table/table-tree.spec.ts",
+            "tests/browser/table/table-selection.spec.ts",
+            "tests/browser/table/table-filter-state.spec.ts",
+            "tests/browser/table/table-sorter.spec.ts",
+            "tests/browser/table/table-column-layout-hydration.spec.ts",
+            "tests/browser/table/table-pagination.spec.ts",
+            "tests/browser/table/table-style.spec.ts",
+            "tests/package/table/table-semantic.types.ts",
+            "tests/package/table/table-semantic.ssr.test.ts"
+          ],
+          "note": "Reviewed Ant Design 6.6.8 Table and @rc-component/table 1.11.1. V1 covers column declarations, sorting and filtering, selection, tree and expanded rows, pagination, fixed and virtual layouts, summaries, custom parts, imperative scrolling, and semantic styling. Svelte keeps the consolidated TableChange event, typed snippets, native row and cell attributes, and separate nativeElement binding. Row and cell callback styles use CSS text. Expanded state uses expandable. Component theme details remain tracked separately."
         },
         {
           "id": "gap-1",
