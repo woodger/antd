@@ -35,7 +35,9 @@ after the change. A handled arrow calls preventDefault. Keyboard=false disables
 arrows. Enter on a character still selects the full value and prevents a duplicate
 native click. Focus and blur callbacks follow bubbling focus changes.
 
-Character accepts a string, number, or Snippet<[RateCharacterInfo]>. The snippet
+Character accepts text, numbers, nested read-only arrays, or a
+Snippet<[RateCharacterInfo]>. A boolean or null renders an empty character.
+Undefined uses the default star. The indexed snippet
 receives index and count, temporary displayed value, allowHalf, disabled, focused,
 prefixCls, and onHover(event, index) and onClick(event, index) from upstream.
 It renders in both star layers. CharacterRender is Snippet<[Snippet, RateCharacterInfo]>
@@ -43,6 +45,7 @@ with the original star snippet. It overrides automatic Tooltip composition like
 the Ant wrapper's rest override. Tooltips accepts strings or supported local
 TooltipProps without children. Tooltip uses the existing display:contents wrapper
 and preserves star spacing.
+[Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
 
 A nonempty prefixCls sets local Rate classes. Empty and undefined inherit
 ConfigProvider.prefixCls. States, star layers, and RateCharacterInfo.prefixCls

@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 
 export interface RateCharacterInfo {
@@ -43,7 +43,7 @@ export interface RateProps extends Omit<
   keyboard?: boolean;
   disabled?: boolean;
   size?: ComponentSize | 'medium';
-  character?: string | number | Snippet<[RateCharacterInfo]>;
+  character?: Exclude<RenderEmptyContent, Snippet> | Snippet<[RateCharacterInfo]>;
   /** Snippet receives the original character snippet and the context of the current star. */
   characterRender?: Snippet<[Snippet, RateCharacterInfo]>;
   tooltips?: readonly (string | Omit<TooltipProps, 'children'>)[];

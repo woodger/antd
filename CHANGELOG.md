@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Rate characters in both star layers.
 - Render structured preset labels in date and time pickers.
 - Render structured Slider mark labels in single and range mode.
 - Accept Snippets and structured content from Slider tooltip formatters.

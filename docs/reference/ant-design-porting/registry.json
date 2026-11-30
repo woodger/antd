@@ -11947,6 +11947,21 @@
           "note": "Все 21 CSS-правило Rate, >div заменён на >button; outline и reduced motion дополнены. Tooltips string/local TooltipProps используют существующий Tooltip с сохранёнными отступами; characterRender заменяет tooltip composition, как rest override Ant. ConfigProvider.rate class/style и inherited size/disabled; style владельца выше context."
         },
         {
+          "id": "structured-characters",
+          "title": "Вложенное содержимое Rate.character",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/rate.types.ts",
+            "src/lib/rate/Rate.svelte",
+            "tests/browser/fixtures/ant-design-rate-character-reference.json",
+            "tests/browser/rate/rate-character.spec.ts",
+            "tests/package/rate/rate-character.ssr.test.ts",
+            "docs/reference/components/rate.md"
+          ],
+          "note": "Вложенные readonly-массивы передают текст, число 0 и Snippet в оба слоя символа. Boolean/null оставляют слои пустыми, undefined возвращает исходную звезду. Два независимых захвата UMD в LTR/RTL сверяют реактивное обновление, фокус, выбор половин и стрелку. SSR проверяет оба слоя и radio-разметку."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Шесть компонентных токенов со строковым transform и source focus width",
           "state": "supported",
