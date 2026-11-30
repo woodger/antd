@@ -36,6 +36,9 @@ defaultOpen. ShowText can be a snippet receiving Color. Children replaces the
 trigger. PanelRender receives the original panel snippet and
 `extra.components.Picker/Presets` for custom composition. ConfigProvider.colorPicker
 sets class, style, semantic slots, and arrow. Local style takes precedence.
+Direct and semantic styles accept CSS text or CSS objects. An object
+property set to `null` clears its inline declaration. This includes the
+generated swatch background in `styles.content`.
 English and Russian, the locale.ColorPicker alias, inherited size, Compact,
 themes, and RTL are supported. Inner color tracks are always LTR.
 
@@ -51,7 +54,9 @@ the value through callbacks without adding a hidden FormData field.
 
 `ConfigProvider.popover` supplies the palette's root, container, content, and
 arrow classes and styles. Root styles apply in order from Popover's
-`styles.root` and `style` to ColorPicker's `styles.popup.root`. The local
+`styles.root` and `style` to ColorPicker's `styles.popup.root`. A local
+CSS object in `styles.popup.root` replaces the inherited ColorPicker
+popup root record. CSS text layers retain their declaration order. The local
 `styles.popupOverlayInner` sets the final container styles. Svelte combines
 CSS declarations and reads `popupOverlayInner` from a local styles object or
 the resolved result of a local styles callback. Tooltip settings stay scoped

@@ -3,20 +3,21 @@ import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { AggregationColor } from '../color/color';
 import type { ColorMode, ColorFormat, ColorValue } from './color-picker.engine';
 import type { ComponentSize } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type ColorPickerContent = string | number | null | undefined | Snippet;
 export type ColorPickerPlacement = 'top' | 'bottom' | 'left' | 'right'
   | 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
   | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';
-export interface ColorPickerSlots {
-  root?: string;
-  body?: string;
-  content?: string;
-  description?: string;
-  popup?: { root?: string; };
+export interface ColorPickerSlots<SlotValue = string> {
+  root?: SlotValue;
+  body?: SlotValue;
+  content?: SlotValue;
+  description?: SlotValue;
+  popup?: { root?: SlotValue; };
 }
-export interface ColorPickerStyles extends ColorPickerSlots {
-  popupOverlayInner?: string;
+export interface ColorPickerStyles extends ColorPickerSlots<CSSStyle> {
+  popupOverlayInner?: CSSStyle;
 }
 export type ColorPickerSemantic<T> = T | ((info: { props: ColorPickerProps; }) => T);
 
@@ -74,7 +75,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   onFormatChange?: (format?: ColorFormat) => void;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The local owner overrides ConfigProvider.prefixCls. Nested controls inherit the shared prefix. */
   prefixCls?: string;
   classNames?: ColorPickerSemantic<ColorPickerSlots>;
@@ -84,7 +85,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
 /** Inherited styles and arrow. Local semantic slots take precedence. */
 export interface ColorPickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   arrow?: ColorPickerProps['arrow'];
   classNames?: ColorPickerProps['classNames'];
   styles?: ColorPickerProps['styles'];

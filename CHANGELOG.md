@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in ColorPicker trigger and palette styles.
 - Accept CSS objects in InputNumber styles, including the editor, affixes, and controls.
 - Accept CSS objects in Rate and Segmented styles, including Segmented items, labels, and icons.
 - Accept CSS objects in Progress and Slider styles, including SVG paths, marks, and dots.

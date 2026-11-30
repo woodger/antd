@@ -6926,6 +6926,9 @@
         "src/lib/color-picker/color-picker.engine.test.ts",
         "tests/package/color-picker/color-picker.ssr.test.ts",
         "tests/browser/color-picker/color-picker.spec.ts",
+        "tests/browser/style/color-picker-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-color-picker-css-object-reference.json",
+        "tests/package/style/color-picker-css-object.ssr.test.ts",
         "tests/browser/fixtures/ColorPickerFixtures.svelte",
         "src/lib/vendor/color-picker.css",
         "docs/reference/components/color-picker.md",
@@ -7084,6 +7087,18 @@
             "tests/package/color-picker/color-picker-motion.ssr.test.ts"
           ],
           "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют фазы Popover zoom-big, масштаб и длительность, общий и локальный prefix, контейнер, отмену leave, destroyOnHidden и motion=false. Новый payload после destroy начинает appear, удержанный — enter. Native делает leave inert, возвращает фокус, сохраняет скрытую SSR-оболочку и поддерживает reduced motion."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты триггера и палитры ColorPicker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/color-picker-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-color-picker-css-object-reference.json",
+            "tests/package/style/color-picker-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для style, ConfigProvider.colorPicker, слотов триггера, popup.root и popupOverlayInner. Локальный объект popup.root заменяет вложенную запись ColorPicker как в React, сохраняя слой Popover. Два совпадающих захвата UMD проверяют нули, удаление свойств, восстановление фона образца, удержание открытой палитры, введённого hex-фрагмента, фокуса, выделения и событий."
         },
         {
           "id": "popover-configuration",

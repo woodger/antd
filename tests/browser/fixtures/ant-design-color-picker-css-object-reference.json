@@ -1,0 +1,450 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "7661b334f0f918bcd419f5bd73d6b20f90d50cee150a30583107e9d52cc789a7"
+  },
+  "settings": {
+    "props": {
+      "defaultValue": "#2468a1",
+      "format": "hex",
+      "showText": true,
+      "presets": [
+        {
+          "label": "Saved colors",
+          "colors": [
+            "#2869ab",
+            "#39784b"
+          ],
+          "defaultOpen": true
+        }
+      ]
+    },
+    "colorPicker": {
+      "style": {
+        "outlineOffset": 5,
+        "--probe-provider": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 4,
+          "--probe-root": "yes"
+        },
+        "body": {
+          "borderRadius": 4,
+          "opacity": 0.8
+        },
+        "content": {
+          "outlineOffset": 4,
+          "opacity": 0.8
+        },
+        "description": {
+          "fontWeight": 500,
+          "letterSpacing": 2
+        },
+        "popup": {
+          "root": {
+            "outlineOffset": 4,
+            "opacity": 0.9
+          }
+        }
+      }
+    },
+    "popover": {
+      "style": {
+        "outlineOffset": 6,
+        "--probe-popover": "yes"
+      },
+      "styles": {
+        "root": {
+          "letterSpacing": 2
+        },
+        "container": {
+          "paddingInlineStart": 5,
+          "opacity": 0.8
+        }
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "--probe-owner": "local"
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 3
+          },
+          "body": {
+            "borderRadius": 0
+          },
+          "content": {
+            "outlineOffset": 0,
+            "opacity": 0.6,
+            "background": "#6582b0"
+          },
+          "description": {
+            "fontWeight": 600,
+            "letterSpacing": 0
+          },
+          "popup": {
+            "root": {
+              "outlineOffset": 0,
+              "letterSpacing": 0
+            }
+          },
+          "popupOverlayInner": {
+            "paddingInlineStart": 0,
+            "opacity": 0.6
+          }
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "--probe-owner": ""
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 3
+          },
+          "body": {
+            "borderRadius": null,
+            "opacity": ""
+          },
+          "content": {
+            "outlineOffset": null,
+            "opacity": "",
+            "background": null
+          },
+          "description": {
+            "fontWeight": null,
+            "letterSpacing": null
+          },
+          "popup": {
+            "root": {
+              "outlineOffset": null,
+              "letterSpacing": null,
+              "opacity": ""
+            }
+          },
+          "popupOverlayInner": {
+            "paddingInlineStart": null,
+            "opacity": ""
+          }
+        }
+      },
+      {
+        "direct": {},
+        "slots": {}
+      }
+    ],
+    "parts": {
+      ".probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-provider",
+        "--probe-owner"
+      ],
+      ".probe-body": [
+        "border-radius",
+        "opacity"
+      ],
+      ".probe-content": [
+        "outline-offset",
+        "opacity",
+        "background"
+      ],
+      ".probe-description": [
+        "font-weight",
+        "letter-spacing"
+      ],
+      ".probe-popup": [
+        "outline-offset",
+        "opacity",
+        "letter-spacing",
+        "--probe-popover"
+      ],
+      ".probe-popup .probe-container": [
+        "padding-inline-start",
+        "opacity"
+      ],
+      ".probe-popup .ant-color-picker-hex-input input": []
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        ".probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-provider": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        ".probe-body": [
+          {
+            "own": {
+              "border-radius": "0px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-content": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "opacity": "0.6",
+              "background": "rgb(101, 130, 176)"
+            },
+            "same": true
+          }
+        ],
+        ".probe-description": [
+          {
+            "own": {
+              "font-weight": "600",
+              "letter-spacing": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "opacity": "",
+              "letter-spacing": "0px",
+              "--probe-popover": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .probe-container": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "opacity": "0.6"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .ant-color-picker-hex-input input": [
+          {
+            "own": {},
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "value": "2",
+        "selected": [
+          0,
+          1
+        ],
+        "focused": true,
+        "open": true,
+        "color": "#2468A1",
+        "events": [
+          "open:true"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-body": [
+          {
+            "own": {
+              "border-radius": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-content": [
+          {
+            "own": {
+              "outline-offset": "",
+              "opacity": "",
+              "background": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-description": [
+          {
+            "own": {
+              "font-weight": "",
+              "letter-spacing": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup": [
+          {
+            "own": {
+              "outline-offset": "",
+              "opacity": "",
+              "letter-spacing": "",
+              "--probe-popover": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .probe-container": [
+          {
+            "own": {
+              "padding-inline-start": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .ant-color-picker-hex-input input": [
+          {
+            "own": {},
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "value": "2",
+        "selected": [
+          0,
+          1
+        ],
+        "focused": true,
+        "open": true,
+        "color": "#2468A1",
+        "events": [
+          "open:true"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-root": [
+          {
+            "own": {
+              "outline-offset": "5px",
+              "--probe-root": "yes",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-body": [
+          {
+            "own": {
+              "border-radius": "4px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-content": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "opacity": "0.8",
+              "background": "rgb(36, 104, 161)"
+            },
+            "same": true
+          }
+        ],
+        ".probe-description": [
+          {
+            "own": {
+              "font-weight": "500",
+              "letter-spacing": "2px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "opacity": "0.9",
+              "letter-spacing": "2px",
+              "--probe-popover": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .probe-container": [
+          {
+            "own": {
+              "padding-inline-start": "5px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-popup .ant-color-picker-hex-input input": [
+          {
+            "own": {},
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "value": "2",
+        "selected": [
+          0,
+          1
+        ],
+        "focused": true,
+        "open": true,
+        "color": "#2468A1",
+        "events": [
+          "open:true"
+        ]
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
-  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { getTooltipArrow, getTooltipDelay, getTooltipPlacementConfig } from '../tooltip/tooltip.engine';
   import type { PopoverSemanticProps } from '../popover/popover.types';
@@ -112,17 +112,24 @@
     ? config.colorPicker.classNames({ props: mergedProps }) : config.colorPicker?.classNames);
   let localClasses = $derived(typeof props.classNames === 'function'
     ? props.classNames({ props: mergedProps }) : props.classNames);
-  let classes = $derived(mergeSlots(contextClasses, localClasses));
+  let classes = $derived(mergeClassSlots(contextClasses, localClasses));
   let contextStyles = $derived(typeof config.colorPicker?.styles === 'function'
     ? config.colorPicker.styles({ props: mergedProps }) : config.colorPicker?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles({ props: mergedProps }) : props.styles);
-  let styles = $derived(mergeSlots(contextStyles, { root: config.colorPicker?.style },
-    localStyles, { root: props.style }, ';'));
+  let styles = $derived({
+    root: mergeInlineStyleLayers(
+      contextStyles?.root, config.colorPicker?.style, localStyles?.root, props.style
+    ),
+    body: inlineStyleText(contextStyles?.body, localStyles?.body) || undefined,
+    content: mergeInlineStyleLayers(contextStyles?.content, localStyles?.content),
+    description: inlineStyleText(contextStyles?.description, localStyles?.description) || undefined,
+    popupRoot: resolvePopupRootStyle(contextStyles?.popup, localStyles?.popup)
+  });
   const popupClasses = $derived({
     root: [prefixCls, props.rootClassName, classes.popup?.root].filter(Boolean).join(' ')
   });
-  const popupStyles = $derived({ root: styles.popup?.root, container: localStyles?.popupOverlayInner });
+  const popupStyles = $derived({ root: styles.popupRoot, container: localStyles?.popupOverlayInner });
   const popoverProps = $derived<PopoverSemanticProps>({
     children: props.children ?? triggerContent,
     content: paletteContent,
@@ -159,27 +166,31 @@
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
 
-  function mergeSlots(
-    a?: ColorPickerSlots,
-    b?: ColorPickerSlots,
-    c?: ColorPickerSlots,
-    d?: ColorPickerSlots,
-    separator = ' '
-  ): ColorPickerStyles {
-    const result: ColorPickerStyles = {};
-    for (const slots of [a, b, c, d]) {
-      for (const [name, value] of Object.entries(slots ?? {})) {
-        if (name === 'popup') {
-          const root = [result.popup?.root, value?.root].filter(Boolean).join(separator);
-          result.popup = { root };
-        }
-        else {
-          const key = name as Exclude<keyof ColorPickerStyles, 'popup'>;
-          result[key] = [result[key], value].filter(Boolean).join(separator);
-        }
-      }
+  function mergeClassSlots(context?: ColorPickerSlots, local?: ColorPickerSlots) {
+    const classes: ColorPickerSlots = {};
+    for (const slot of ['root', 'body', 'content', 'description'] as const) {
+      classes[slot] = [context?.[slot], local?.[slot]].filter(Boolean).join(' ') || undefined;
     }
-    return result;
+
+    const popupRoot = [context?.popup?.root, local?.popup?.root].filter(Boolean).join(' ');
+    if (popupRoot) classes.popup = { root: popupRoot };
+    return classes;
+  }
+
+  function resolvePopupRootStyle(
+    context: ColorPickerStyles['popup'],
+    local: ColorPickerStyles['popup']
+  ) {
+    const inheritedStyle = context?.root;
+    const style = local?.root;
+    const objectStyle = typeof (style === undefined ? inheritedStyle : style) === 'object';
+
+    // React replaces the nested root record. Existing CSS text stays composable by declaration.
+    if (objectStyle && local && Object.hasOwn(local, 'root')) {
+      return style;
+    }
+
+    return mergeInlineStyleLayers(inheritedStyle, style);
   }
 
   $effect.pre(() => {
@@ -416,15 +427,18 @@
         field?.status && `${prefixCls}-status-${field.status}`,
         compactClasses(prefixCls, config.direction, compact), config.colorPicker?.class,
         props.rootClassName, props.class, classes.root]}
-      style={[componentTheme.style, styles.root].filter(Boolean).join(';') || undefined}>
+      style={inlineStyleText(componentTheme.style, styles.root) || undefined}>
       {#if color.cleared}
         <span class={[`${prefixCls}-clear`, 'color-picker-trigger-clear', classes.body]}
           style={styles.body} aria-hidden="true"></span>
       {:else}
         <span class={[`${prefixCls}-color-block`, classes.body]} style={styles.body}>
           <span class={[`${prefixCls}-color-block-inner`, classes.content]}
-            style={`display:block;`
-              + `background:${color.toCssString()};${styles.content ?? ''}`}></span>
+            style={inlineStyleText(
+              'display:block',
+              `background:${color.toCssString()}`,
+              styles.content
+            )}></span>
         </span>
       {/if}
       {#if props.showText}
