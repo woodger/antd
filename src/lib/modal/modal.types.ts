@@ -3,6 +3,7 @@ import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
 import type { GridResponsive } from '../grid/grid.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer, Locale, RenderEmptyContent } from '../types';
 
 /** Content may contain scalars and Snippets in nested readonly arrays. */
@@ -19,27 +20,30 @@ export type ModalLocale = Required<Pick<Locale, 'okText' | 'cancelText' | 'justO
 
 export type ModalSemanticName =
   'root' | 'wrapper' | 'mask' | 'container' | 'close' | 'header' | 'title' | 'body' | 'footer';
-export type ModalSemanticSlots = Partial<Record<ModalSemanticName, string>>;
+export type ModalSemanticSlots<Value = string> = Partial<Record<ModalSemanticName, Value>>;
 
 /** Map of classes or CSS-declarations and version with current props. */
-export type ModalSemantic = ModalSemanticSlots
-  | ((info: { props: ModalProps; }) => ModalSemanticSlots | undefined);
+export type ModalSemantic<Value = string> = ModalSemanticSlots<Value>
+  | ((info: { props: ModalProps; }) => ModalSemanticSlots<Value> | undefined);
+
+export type ModalPartAttributes<Node extends HTMLElement> =
+  Omit<HTMLAttributes<Node>, 'children' | 'style'> & { style?: CSSStyle };
 
 /** Attributes of the native shell. The state of modalities and lifecycle belongs to Modal. */
-export type ModalWrapProps = Omit<HTMLAttributes<HTMLDialogElement>,
-  'children' | 'inert' | 'aria-hidden' | 'aria-modal' | 'oncancel' | 'onclose'>;
-export type ModalPartProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>;
+export type ModalWrapProps = Omit<ModalPartAttributes<HTMLDialogElement>,
+  'inert' | 'aria-hidden' | 'aria-modal' | 'oncancel' | 'onclose'>;
+export type ModalPartProps = ModalPartAttributes<HTMLDivElement>;
 
 /** Registration and expansion DOM of the usual Modal and confirmations. */
 export interface ModalSurfaceProps {
   rootClassName?: string;
-  rootStyle?: string;
+  rootStyle?: CSSStyle;
   wrapClassName?: string;
-  /** Inline CSS panels inside the native shell. */
-  style?: string;
+  /** Inline CSS for the panel inside the native shell. */
+  style?: CSSStyle;
   classNames?: ModalSemantic;
-  /** CSS-declarations of each slot are given by the line. */
-  styles?: ModalSemantic;
+  /** Inline CSS for each semantic slot, as text or a CSS object. */
+  styles?: ModalSemantic<CSSStyle>;
   wrapProps?: ModalWrapProps;
   bodyProps?: ModalPartProps;
   maskProps?: ModalPartProps;
@@ -89,9 +93,9 @@ export interface ModalConfig {
   errorIcon?: ModalContent;
   warningIcon?: ModalContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: ModalSemantic;
-  styles?: ModalSemantic;
+  styles?: ModalSemantic<CSSStyle>;
 }
 
 /** Native dialog with bindable visibility and customizable content. */

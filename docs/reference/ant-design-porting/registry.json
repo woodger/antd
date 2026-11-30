@@ -26039,6 +26039,8 @@
         "tests/package/modal/modal-actions.ssr.test.ts",
         "src/lib/modal/modal-semantic.engine.ts",
         "tests/browser/fixtures/ant-design-modal-semantics-reference.json",
+        "tests/browser/fixtures/ant-design-modal-css-object-reference.json",
+        "tests/browser/modal/modal-css-object.spec.ts",
         "tests/browser/modal/modal-semantics.spec.ts",
         "tests/browser/modal/modal-semantics-hydration.spec.ts",
         "tests/package/modal/modal-semantics.ssr.test.ts",
@@ -26348,11 +26350,13 @@
             "src/lib/modal/modal.types.ts",
             "src/lib/modal/modal-confirm.types.ts",
             "tests/browser/fixtures/ant-design-modal-semantics-reference.json",
+            "tests/browser/fixtures/ant-design-modal-css-object-reference.json",
+            "tests/browser/modal/modal-css-object.spec.ts",
             "tests/browser/modal/modal-semantics.spec.ts",
             "tests/browser/modal/modal-semantics-hydration.spec.ts",
             "tests/package/modal/modal-semantics.ssr.test.ts"
           ],
-          "note": "10 профилей в двух прогонах UMD 6.6.8 и два замера физического клика по фону. Семантические classNames/styles объединяют слои провайдера и экземпляра, поддерживают функции и update. wrapProps, maskProps и bodyProps задают нативные атрибуты с приоритетом class/style. В Svelte root и wrapper оформляют HTMLDialogElement, а ConfigProvider.modal.class/style и style экземпляра оформляют внутреннюю панель. Прямой rootStyle применяется до styles.root. panelRef смотрит на элемент диалога и очищается с панелью. modalRender получает snippet штатного контейнера. Слот body подтверждения оформляет видимое содержимое. Svelte сохраняет один заголовок, React выводит скрытые header/title в оболочке. Проверены SSR, hydration, фокус, удаление и повторное открытие, кнопки при физической маске и клики по фону."
+          "note": "10 профилей в двух прогонах UMD 6.6.8 и два замера физического клика по фону. Семантические classNames/styles объединяют слои провайдера и экземпляра, поддерживают функции и update. wrapProps, maskProps и bodyProps задают нативные атрибуты с приоритетом class/style. В Svelte root и wrapper оформляют HTMLDialogElement, а ConfigProvider.modal.class/style и style экземпляра оформляют внутреннюю панель. Прямой rootStyle применяется до styles.root. panelRef смотрит на элемент диалога и очищается с панелью. modalRender получает snippet штатного контейнера. Слот body подтверждения оформляет видимое содержимое. CSS-объекты проверены при открытии и двух обновлениях обычного Modal, контекстного и статического подтверждения с сохранением текста, выделения и фокуса. Svelte сохраняет один заголовок, React выводит скрытые header/title в оболочке. Проверены SSR, hydration, фокус, удаление и повторное открытие, кнопки при физической маске и клики по фону."
         },
         {
           "id": "extended-modal-api",

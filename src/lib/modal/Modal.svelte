@@ -16,6 +16,7 @@
   import { getModalLayout } from './modal-layout.engine';
   import { resolveModalPart, resolveModalSemantics, type ModalSemanticBody }
     from './modal-semantic.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useWatermarkPanel } from '../watermark/watermark-context';
@@ -144,15 +145,24 @@
       zIndex: layer.zIndex
     }, provider);
   });
-  const wrapper = $derived(resolveModalPart<HTMLDialogElement>(
-    wrapProps, [wrapClassName, classes.wrapper], serializeInlineStyleLayers([layer.style, styles.wrapper])
-  ));
-  const dialogStyle = $derived(serializeInlineStyleLayers([
-    componentTheme.style, rootStyle, styles.root, wrapper.style, layout.variables
-  ]));
+  const wrapper = $derived.by(() => {
+    const wrapperStyle = mergeInlineStyleLayers(layer.style, styles.wrapper);
+    return resolveModalPart<HTMLDialogElement>(
+      wrapProps, [wrapClassName, classes.wrapper], wrapperStyle || undefined
+    );
+  });
+  const dialogStyle = $derived.by(() => {
+    const layoutStyle = serializeInlineStyleLayers([layout.variables]);
+    return inlineStyleText(
+      componentTheme.style, rootStyle, styles.root, wrapper.style, layoutStyle
+    ) || undefined;
+  });
   const dialogLabel = $derived(ariaLabel ?? wrapper.attributes['aria-label']);
   const dialogLabelledBy = $derived(ariaLabelledBy ?? wrapper.attributes['aria-labelledby']);
-  const semanticBody = $derived({ className: classes.body, style: styles.body });
+  const semanticBody = $derived({
+    className: classes.body,
+    style: inlineStyleText(styles.body) || undefined
+  });
   const body = $derived(resolveModalPart<HTMLDivElement>(
     bodyProps, [`${componentPrefix}-body`, !_renderSemanticContent && classes.body],
     _renderSemanticContent ? undefined : styles.body
@@ -251,26 +261,26 @@
     mousePosition
   });
   const cssMask = $derived(namedMotion || Boolean(maskMotion.phase));
-  const customMask = $derived(Boolean(classes.mask || styles.mask || maskProps));
+  const customMask = $derived(Boolean(classes.mask || inlineStyleText(styles.mask) || maskProps));
   const elementBackdrop = $derived((cssMask || customMask)
     && (open || presented || maskLeaving));
   const backdropVisible = $derived(cssMask && elementBackdrop
     ? (open && interaction.mask.enabled) || maskLeaving
     : interaction.mask.enabled);
-  const semanticMaskStyle = $derived(serializeInlineStyleLayers([
+  const semanticMaskStyle = $derived(mergeInlineStyleLayers(
     customMask ? layer.style : undefined, styles.mask
-  ]));
+  ) || undefined);
   const maskPart = $derived(resolveModalPart<HTMLDivElement>(
     maskProps, [elementBackdrop && `${componentPrefix}-mask`, classes.mask], semanticMaskStyle
   ));
-  const maskStyle = $derived(serializeInlineStyleLayers([
+  const maskStyle = $derived(inlineStyleText(
     maskMotion.style, backdropVisible ? maskPart.style : undefined
-  ]));
-  const panelStyle = $derived(serializeInlineStyleLayers([
+  ) || undefined);
+  const panelStyle = $derived(inlineStyleText(
     panelMotion.style, config.modal?.style, contentStyle,
     transformOrigin ? `transform-origin:${transformOrigin}` : undefined,
     layout.height === undefined ? undefined : 'height:100%'
-  ]));
+  ) || undefined);
   const stockZoom = $derived(transitionName === undefined || transitionName === `${rootPrefix}-zoom`);
   const stockFade = $derived(maskTransitionName === undefined || maskTransitionName === `${rootPrefix}-fade`);
   const zoomFrame = $derived(stockZoom ? stockFrame(panelMotion) : undefined);
@@ -841,11 +851,13 @@
 
 {#snippet modalContent()}
   <div data-ant-modal-container
-    class={[`${componentPrefix}-container`, classes.container]} style={styles.container}
+    class={[`${componentPrefix}-container`, classes.container]}
+    style={inlineStyleText(styles.container) || undefined}
     {@attach modalRender ? undefined : watermarkPanel}>
     {#if sections.close}
       <button type="button" data-ant-modal-close
-        class={[`${componentPrefix}-close`, classes.close]} style={styles.close}
+        class={[`${componentPrefix}-close`, classes.close]}
+        style={inlineStyleText(styles.close) || undefined}
         aria-label={config.locale.closeText} {...sections.close.attributes}
         disabled={confirmLoading || sections.close.disabled} onclick={cancel}>
         {#if sections.close.icon !== null}
@@ -861,12 +873,13 @@
     {/if}
     {#if hasTitle}
       <div data-ant-modal-header class={[`${componentPrefix}-header`, classes.header]}
-        style={styles.header}>
+        style={inlineStyleText(styles.header) || undefined}>
         <h2 id={titleId} data-ant-modal-title class={[`${componentPrefix}-title`, classes.title]}
-          style={styles.title}><RenderContent value={sections.title} /></h2>
+          style={inlineStyleText(styles.title) || undefined}><RenderContent value={sections.title} /></h2>
       </div>
     {/if}
-    <div {...body.attributes} data-ant-modal-body class={body.classes} style={body.style}>
+    <div {...body.attributes} data-ant-modal-body class={body.classes}
+      style={inlineStyleText(body.style) || undefined}>
       {#if loading}
         <Skeleton active title={false} paragraph={{ rows: 4 }}
           rootClassName={`${componentPrefix}-body-skeleton`} />
@@ -878,7 +891,7 @@
     </div>
     {#if sections.footer !== null && !loading}
       <div data-ant-modal-footer class={[`${componentPrefix}-footer`, classes.footer]}
-        style={styles.footer}>
+        style={inlineStyleText(styles.footer) || undefined}>
         <ModalFooterScope>
           {#if sections.footer === undefined}
             {@render defaultFooter()}

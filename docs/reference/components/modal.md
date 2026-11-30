@@ -306,9 +306,11 @@ Pass a map or a function receiving `{ props }` and returning
 a map. It receives current Modal settings, including width,
 mask state, focus options, and `zIndex`. Provider and instance
 classes accumulate. Instance CSS declarations follow provider
-declarations. `ConfigProvider.modal.class` styles the inner
-panel, and instance `style` supplements
-`ConfigProvider.modal.style`.
+declarations. `styles` slots, `style`, and `rootStyle` accept
+CSS text or objects. In a CSS object, `null` or an empty string
+clears a property supplied by an earlier layer.
+`ConfigProvider.modal.class` styles the inner panel, and
+instance `style` supplements `ConfigProvider.modal.style`.
 
 `root` and `wrapper` style the shared native `<dialog>`, which
 also receives `class`, `rootClassName`, and `wrapClassName`.
@@ -319,7 +321,8 @@ the native wrapper.
 
 `wrapProps`, `maskProps`, and `bodyProps` take native attributes
 and handlers for their elements. Explicit `class` and `style`
-in these props replace the corresponding slot's styles.
+in these props replace the corresponding slot's styles. Their
+`style` also accepts CSS objects.
 Modal retains control of `open`, modality, and lifecycle.
 `wrapProps.onclick` and `wrapProps.onmousedown` delegate backdrop
 dismissal handling to the owner. Customizing the mask slot
@@ -337,6 +340,11 @@ container. A confirmation retains one title. `header` and
 `title` style the ordinary Modal title.
 [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-modal-semantics-reference.json) · [Chromium](../../../tests/browser/modal/modal-semantics.spec.ts)
 · [SSR and types](../../../tests/package/modal/modal-semantics.ssr.test.ts) · [Hydration](../../../tests/browser/modal/modal-semantics-hydration.spec.ts)
+
+The CSS object comparison covers ordinary Modal, contextual
+confirmations, and static confirmations. Updating their style
+layers preserves editor identity, value, selection, and focus.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-modal-css-object-reference.json) · [Browser test](../../../tests/browser/modal/modal-css-object.spec.ts)
 
 ## Contextual Modal confirmations
 
