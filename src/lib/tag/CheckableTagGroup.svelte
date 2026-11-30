@@ -4,6 +4,8 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { connectTagStyle } from './tag-style.dom';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -35,19 +37,20 @@
   )));
 
   // As upstream, Tag config is typed for Tag, but group callbacks receive the group's raw props.
-  const resolve = (value: CheckableTagGroupSemantic<Value> | undefined) =>
+  const resolve = <SlotValue>(value: CheckableTagGroupSemantic<Value, SlotValue> | undefined) =>
     (typeof value === 'function' ? value({ props }) : value) ?? {};
   let contextClasses = $derived(resolve(
     config.tag?.classNames as CheckableTagGroupSemantic<Value> | undefined
   ));
   let localClasses = $derived(resolve(props.classNames));
   let contextStyles = $derived(resolve(
-    config.tag?.styles as CheckableTagGroupSemantic<Value> | undefined
+    config.tag?.styles as CheckableTagGroupSemantic<Value, CSSStyle> | undefined
   ));
   let localStyles = $derived(resolve(props.styles));
-  let rootStyle = $derived([
+  let rootLayers = $derived([
     componentTheme.style, contextStyles.root, config.tag?.style, localStyles.root, props.style
-  ].filter(Boolean).join(';') || undefined);
+  ]);
+  let rootStyle = $derived(inlineStyleText(...rootLayers) || undefined);
 
   $effect.pre(() => {
     const next = props.value;
@@ -57,9 +60,7 @@
 
   function rootStyles(node: HTMLDivElement) {
     const update = connectTagStyle(node);
-    $effect(() => update([
-      componentTheme.style, contextStyles.root, config.tag?.style, localStyles.root, props.style
-    ]));
+    $effect(() => update(rootLayers));
   }
 
   function handleChange(checked: boolean, option: CheckableTagOption<Value>) {
@@ -102,7 +103,7 @@
       class={[
         `${groupPrefix}-item`, contextClasses.item, localClasses.item, option.className
       ].filter(Boolean).join(' ')}
-      style={[contextStyles.item, localStyles.item, option.style].filter(Boolean).join(';')}
+      style={mergeInlineStyleLayers(contextStyles.item, localStyles.item, option.style)}
       checked={props.multiple
         ? ((selected as Value[]) || []).includes(option.value) : selected === option.value}
       disabled={props.disabled}

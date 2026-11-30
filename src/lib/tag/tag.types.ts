@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type TagPresetColor =
   'blue'
@@ -36,17 +37,19 @@ export interface CheckableTagOption<Value extends CheckableTagValue = CheckableT
   value: Value;
   label: string | number | boolean | Snippet | null | undefined;
   className?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
-export interface CheckableTagGroupSlots {
-  root?: string;
-  item?: string;
+export interface CheckableTagGroupSlots<SlotValue = string> {
+  root?: SlotValue;
+  item?: SlotValue;
 }
 
-export type CheckableTagGroupSemantic<Value extends CheckableTagValue = CheckableTagValue> =
-  CheckableTagGroupSlots
-  | ((info: { props: CheckableTagGroupProps<Value>; }) => CheckableTagGroupSlots);
+export type CheckableTagGroupSemantic<
+  Value extends CheckableTagValue = CheckableTagValue,
+  SlotValue = string
+> = CheckableTagGroupSlots<SlotValue>
+  | ((info: { props: CheckableTagGroupProps<Value>; }) => CheckableTagGroupSlots<SlotValue>);
 
 interface CheckableTagGroupBaseProps<Value extends CheckableTagValue> extends AriaAttributes {
   /** Local prefix, otherwise ConfigProvider. Daughters CheckableTag receive prefix independently. */
@@ -59,9 +62,9 @@ interface CheckableTagGroupBaseProps<Value extends CheckableTagValue> extends Ar
   role?: HTMLAttributes<HTMLDivElement>['role'];
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: CheckableTagGroupSemantic<Value>;
-  styles?: CheckableTagGroupSemantic<Value>;
+  styles?: CheckableTagGroupSemantic<Value, CSSStyle>;
   /** Bindable div; is available after mount and cleared at unmount. */
   nativeElement?: HTMLDivElement;
   [key: `data-${string}`]: unknown;
@@ -81,18 +84,19 @@ export type CheckableTagGroupProps<Value extends CheckableTagValue = CheckableTa
     onChange?: (value: Value[]) => void;
   });
 
-export interface TagSlots {
-  root?: string;
+export interface TagSlots<SlotValue = string> {
+  root?: SlotValue;
   /** Decorative wrapper-border icon Snippet. */
-  icon?: string;
+  icon?: SlotValue;
   /** Applied in the presence of icon, as the original content slot. */
-  content?: string;
+  content?: SlotValue;
   /** Native closure button with previous geometry and focus behavior. */
-  close?: string;
+  close?: SlotValue;
 }
 
-/** Callback receives props with allowed, color and disabled; CSS is specified lines. */
-export type TagSemantic = TagSlots | ((info: { props: TagProps; }) => TagSlots | undefined);
+/** Callback receives resolved color, variant and disabled props. */
+export type TagSemantic<SlotValue = string> = TagSlots<SlotValue>
+  | ((info: { props: TagProps; }) => TagSlots<SlotValue> | undefined);
 
 /**
  * Inherited record; an explicit object, including {}, replaces the parent record. CheckableTag uses
@@ -101,10 +105,10 @@ export type TagSemantic = TagSlots | ((info: { props: TagProps; }) => TagSlots |
  */
 export interface TagConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: TagVariant;
   classNames?: TagSemantic;
-  styles?: TagSemantic;
+  styles?: TagSemantic<CSSStyle>;
   closable?: TagClosable;
   closeIcon?: TagCloseIcon;
 }
@@ -122,7 +126,7 @@ export interface TagProps extends Omit<
   variant?: TagVariant;
   rootClassName?: string;
   classNames?: TagSemantic;
-  styles?: TagSemantic;
+  styles?: TagSemantic<CSSStyle>;
   icon?: Snippet;
   /** Absence inherits the context; false/null hide the control if the closable is not specified. */
   closeIcon?: TagCloseIcon;
@@ -146,7 +150,7 @@ export interface TagProps extends Omit<
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Controlled filter tag. onChange receives the new checked value. */
@@ -173,5 +177,5 @@ export interface CheckableTagProps extends Omit<
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }

@@ -22932,6 +22932,9 @@
         "src/lib/theme/theme-component-style.engine.ts",
         "src/lib/config-provider/ConfigProvider.svelte",
         "tests/browser/tag/tag-style.spec.ts",
+        "tests/browser/style/tag-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-tag-css-object-reference.json",
+        "tests/package/style/tag-css-object.ssr.test.ts",
         "tests/browser/tag-style-metrics.ts",
         "tests/browser/fixtures/TagStyleCase.svelte",
         "tests/browser/fixtures/TagStyleFixtures.svelte",
@@ -23057,6 +23060,18 @@
             "tests/package/tag/checkable-tag-api.ssr.test.ts"
           ],
           "note": "OnChange перед onClick, onKeyDown до Space, отмена/repeat и callback после синхронного unmount сверены с 12 сценариями официальной сборки. Lowercase aliases имеют приоритет; HTMLAttributes и bind:nativeElement относятся к прежней native toggle-кнопке. Controlled checked, Enter, aria-pressed, disabled, focus recovery и guard уже отменённого click сохранены. Локальный prefixCls описан отдельно; context class/style описаны в source-styling. Аудит согласованного v1 описан в core-v1; отличия DOM указаны отдельно."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Tag и проверяемых тегов",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/tag-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-tag-css-object-reference.json",
+            "tests/package/style/tag-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для Tag, CheckableTag, CheckableTagGroup и стилей опций. Два совпадающих захвата UMD проверяют очистку вычисленных цветов и свойств контекста, приоритет слотов и опций, фокус, состояние и порядок событий. Проверены отмена закрытия с клавиатуры, отсутствие content-слота без icon и сохранение узлов при гидратации."
         },
         {
           "id": "source-styling",

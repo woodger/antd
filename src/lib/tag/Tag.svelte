@@ -8,6 +8,8 @@
   import { getTagClose } from './tag-close.engine';
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { connectTagStyle } from './tag-style.dom';
+  import { inlineStyleText, resolveInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { useWave } from '../wave/wave.svelte';
   import { connectWaveLink } from '../wave/wave.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
@@ -71,27 +73,24 @@
     variant: color.variant,
     disabled: blocked
   } });
-  const resolve = (value: TagSemantic | undefined) =>
+  const resolve = <SlotValue>(value: TagSemantic<SlotValue> | undefined) =>
     (typeof value === 'function' ? value(info) : value) ?? {};
   let contextClasses = $derived(resolve(config.tag?.classNames));
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.tag?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived([
+  let rootLayers = $derived([
     componentTheme.style,
-    !blocked && color.style.map(([name, value]) => `${name}:${value}`).join(';'),
+    blocked ? undefined : color.style,
     contextStyles.root,
     config.tag?.style,
     localStyles.root,
     style
-  ].filter(Boolean).join(';') || undefined);
-  let iconStyle = $derived([contextStyles.icon, localStyles.icon].filter(Boolean).join(';') || undefined);
-  let contentStyle = $derived(
-    [contextStyles.content, localStyles.content].filter(Boolean).join(';') || undefined
-  );
-  let closeStyle = $derived(
-    [contextStyles.close, localStyles.close].filter(Boolean).join(';') || undefined
-  );
+  ]);
+  let rootStyle = $derived(serializeInlineStyleLayers(resolveInlineStyleLayers(rootLayers)));
+  let iconStyle = $derived(inlineStyleText(contextStyles.icon, localStyles.icon) || undefined);
+  let contentStyle = $derived(inlineStyleText(contextStyles.content, localStyles.content) || undefined);
+  let closeStyle = $derived(inlineStyleText(contextStyles.close, localStyles.close) || undefined);
   let contentId = $derived(`ant-tag-content-${generatedId}`);
   let rootAttributes = $derived({
     ...attributes,
@@ -128,14 +127,7 @@
 
   function rootStyles(node: HTMLElement) {
     const update = connectTagStyle(node);
-    $effect(() => update([
-      componentTheme.style,
-      blocked ? undefined : color.style,
-      contextStyles.root,
-      config.tag?.style,
-      localStyles.root,
-      style
-    ]));
+    $effect(() => update(rootLayers));
   }
 
   function iconStyles(node: HTMLSpanElement) {

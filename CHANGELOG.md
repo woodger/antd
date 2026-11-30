@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Tag and its checkable members, including group option styles.
 - Accept CSS objects in Calendar root, header, panel, and cell styles.
 - Accept CSS objects in QRCode root and status cover styles.
 - Accept CSS objects in ColorPicker trigger and palette styles.
