@@ -4,6 +4,7 @@
   import { connectInputNumberStep } from './input-number.dom';
   import type { InputNumberContent } from './input-number.types';
   import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
 
   let {
     prefixCls,
@@ -56,8 +57,7 @@
   onclick={event => {
     if (event.detail === 0) onStep();
   }}>
-  {#if typeof content === 'function'}{@render content()}
-  {:else if content}{content}
+  {#if content}<RenderContent value={content} />
   {:else}
     <span class={['action-icon', !spinner && action === 'up' && 'up-icon']}>
       <Icon name={spinner ? action === 'up' ? 'plus' : 'minus' : 'down'} />

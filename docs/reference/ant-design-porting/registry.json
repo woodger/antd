@@ -11093,6 +11093,22 @@
           "note": "Outlined/filled/borderless/underlined, prefix/suffix/snippets, controls icons, ConfigProvider.inputNumber и все шесть semantic slots. Сохраняются действующие темы/RTL; полный source token engine отмечен отдельно."
         },
         {
+          "id": "structured-affixes",
+          "title": "Structured InputNumber affixes and step icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/input-number.types.ts",
+            "src/lib/input-number/InputNumberControl.svelte",
+            "src/lib/input-number/InputNumberAction.svelte",
+            "tests/browser/fixtures/ant-design-input-number-content-reference.json",
+            "tests/browser/input-number/input-number-content.spec.ts",
+            "tests/package/input-number/input-number-content.ssr.test.ts",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "Два совпавших прогона официального UMD 6.6.8 проверяют вложенные массивы в prefix/suffix и controls.upIcon/downIcon, слот 0 и пустой affix, fallback falsy icons и пустой icon array. В обычном LTR и spinner RTL сверены текст и порядок слотов, DOM и focus при изменении имени, readonly, onChange/onStep для мыши и клавиатуры, точный offset stringMode и FormData. Native сохраняет кнопки и собственную сериализацию формы. Package SSR проверяет оба значка и affixes с сериализованным значением."
+        },
+        {
           "id": "css-object-styles",
           "title": "CSS-объекты стилей InputNumber",
           "state": "supported",

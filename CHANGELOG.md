@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured InputNumber affixes and step icons.
 - Render structured Cascader labels, tag summaries, and icons across the field and panel.
 - Support typed multiple selection in the standalone TimePicker.
 - Render structured Descriptions titles, extras, labels, and values.

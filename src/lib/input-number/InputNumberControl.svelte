@@ -16,6 +16,7 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { formatInputNumber, normalizeInputNumber } from './input-number.engine';
   import {
     commitInputNumberValue,
@@ -584,9 +585,8 @@
   }}>
   {#if mode === 'spinner' && controls}{@render action('down')}{/if}
   {#if props.prefix !== undefined}
-    <div class={[`${prefixCls}-prefix`, classes.prefix]} style={styles.prefix}>
-      {#if typeof props.prefix === 'function'}{@render props.prefix()}{:else}{props.prefix}{/if}
-    </div>
+    <div class={[`${prefixCls}-prefix`, classes.prefix]} style={styles.prefix}><RenderContent
+      value={props.prefix} /></div>
   {/if}
   <!-- svelte-ignore a11y_autofocus (Public autoFocus and HTML autofocus honor the consumer's choice.) -->
   <input {...attributes} {...numericAria} bind:this={inputElement} id={controlId} type={props.type ?? 'text'}
@@ -616,8 +616,9 @@
       if (alive) props.oncompositionend?.(event);
     }} />
   {#if props.suffix !== undefined || feedback.hasFeedback}
-    <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]} style={styles.suffix}>
-      {#if typeof props.suffix === 'function'}{@render props.suffix()}{:else}{props.suffix}{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+    <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]}
+      style={styles.suffix}><RenderContent value={props.suffix} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon
+      descriptor={feedback.icon} />{/if}
     </div>
   {/if}
   {#if mode === 'spinner' && controls}{@render action('up')}

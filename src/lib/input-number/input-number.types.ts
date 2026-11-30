@@ -1,11 +1,10 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { InputVariant } from '../input/input.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type InputNumberValue = number | string;
-export type InputNumberContent = string | number | null | undefined | Snippet;
+export type InputNumberContent = RenderEmptyContent;
 export interface InputNumberFocusOptions extends FocusOptions {
   cursor?: 'start' | 'end' | 'all';
 }

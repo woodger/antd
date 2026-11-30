@@ -122,7 +122,12 @@ updates.
 
 Variants are `outlined`, `filled`, `borderless`, and `underlined`.
 InputNumber supports `mode="spinner"`, `prefix`, `suffix`, and
-custom control icons. Content accepts strings, numbers, and Snippets.
+custom icons in `controls.upIcon` and `controls.downIcon`. These slots
+accept nested arrays of text, numbers, and Snippets. An affix displays
+zero as text. An icon set to `0`, `false`, or an empty string uses the
+standard icon. An empty array keeps the action without a visible icon.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
+
 `rootClassName` and `nativeElement` apply to the control. Use
 SpaceCompact or SpaceAddon for surrounding composition.
 `ConfigProvider.inputNumber` supplies `variant`, `class`, `style`,
