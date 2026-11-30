@@ -8119,6 +8119,23 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two identical captures cover 14 profiles with 87 browser frames, 11 observations, and 22 DOM-free SSR cases. A scalar defaultPickerValue or pickerValue applies to the start; a pair addresses both dates. An uncontrolled end can navigate with a controlled start. Date ranges apply an explicit end default and honor header navigation. A reset keeps both selected dates in view when they fit in two panels, otherwise it displays the end in the second panel. Callback proposals contain both current dates and the active endpoint. Native keeps editor focus on header clicks and resets the local panel on reopening. In React, passing null as either panel option throws TypeError during mount and SSR, and releasing a controlled panel date while open throws while reading the hour. Native uses its local view on release and treats null as omitted. Package checks include the generated family and an opaque date adapter."
         },
         {
+          "id": "selector-mouse-events",
+          "title": "Mouse callbacks and click delegation on picker selectors",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-selector-reference.json",
+            "tests/browser/picker/picker-selector.spec.ts",
+            "tests/package/picker/picker-selector.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown and retains editor focus during the popup mouse press in the captured panelRender profiles. The raw ledger preserves these React differences."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
@@ -15020,6 +15037,22 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared panel-date-ownership capture includes TimePicker and TimeRangePicker. With a scalar option, the start's default or controlled date retains its full time and the end can use its own date. The pair of dates in onPickerValueChange keeps both time values and the active endpoint. Both time exports render and navigate when null is supplied for either view option. The captured React build throws TypeError in those browser and SSR cases."
+        },
+        {
+          "id": "selector-mouse-events",
+          "title": "Mouse callbacks on TimePicker and TimeRangePicker selectors",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-selector-reference.json",
+            "tests/browser/picker/picker-selector.spec.ts",
+            "tests/package/picker/picker-selector.ssr.test.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared selector capture covers TimePicker and TimeRangePicker. Clicking an adornment opens the panel while preserving the active endpoint. The direct clock exports keep their native onclick alias, which takes priority over onClick. DatePicker with picker=time uses the DatePicker selector and HTML input callbacks. Package declarations and DOM-free rendering are covered by the shared SSR suite."
         },
         {
           "id": "advanced-api",

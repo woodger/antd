@@ -67,6 +67,22 @@ Composing keys report the event and skip picker actions. The focusable editor
 in multiple mode reports the key before handling its picker action.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-keyboard-reference.json)
 
+## Selector mouse callbacks
+
+A click on the selector, including its prefix, suffix, or padding, opens the
+panel. The picker focuses the editor if focus was outside the selector.
+`onClick(event)` runs after the open request. With `open={false}`, the panel
+stays closed and `onOpenChange` receives one request per click.
+
+`onMouseDown`, `onMouseEnter`, and `onMouseLeave` receive native mouse events
+with the selector as `currentTarget`. A mouse press on an adornment preserves
+the editor focus. `onclick` is the native HTML input callback and runs before
+the selector's `onClick`. These rules apply to `picker="time"` on DatePicker.
+Panel content owns its own clicks, including when mounted inside the selector.
+Clearing stops the click at the clear button and reports `onClear` after any
+value and close events.
+[Browser and SSR reference](../../../tests/reference/ant-design-picker-selector-reference.json)
+
 ## Custom date type
 
 `DatePicker.generatePicker(adapter)` creates a picker family for a

@@ -23,6 +23,12 @@ interface PickerPopupMotionOptions {
   readonly enabled: boolean;
 }
 
+/** Separates panel events from selector events when the panel is mounted inside it. */
+export function pickerSelectorEventPath(event: MouseEvent, popup?: HTMLElement) {
+  const path = event.composedPath();
+  return popup && path.includes(popup) ? undefined : path;
+}
+
 /** The wrapper's spread lets an own undefined override the default slide-up name. */
 export function pickerPopupMotionName(props: Pick<DatePickerProps, 'transitionName'>, root: string) {
   return Object.hasOwn(props, 'transitionName') ? props.transitionName ?? '' : `${root}-slide-up`;

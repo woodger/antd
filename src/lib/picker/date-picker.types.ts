@@ -1,6 +1,6 @@
 import type { Dayjs } from 'dayjs';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
-import type { HTMLInputAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import type { InputContent } from '../input/input.types';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -186,6 +186,14 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   onBlur?: DatePickerFocusHandler;
   /** Reports a native keyboard event from the editor. */
   onKeyDown?: (event: DatePickerKeyboardEvent) => void;
+  /** Reports a selector click after focus and the open request. */
+  onClick?: HTMLAttributes<HTMLDivElement>['onclick'];
+  /** Reports a selector mouse press. Adornments preserve the current focus. */
+  onMouseDown?: HTMLAttributes<HTMLDivElement>['onmousedown'];
+  /** Reports when the pointer enters the selector. */
+  onMouseEnter?: HTMLAttributes<HTMLDivElement>['onmouseenter'];
+  /** Reports when the pointer leaves the selector. */
+  onMouseLeave?: HTMLAttributes<HTMLDivElement>['onmouseleave'];
   /** Date shortcut with a string or Snippet label. */
   presets?: readonly DatePickerPreset<DateType>[];
   /** Temporarily displays a date on hover without changing the selected value. @defaultValue 'hover' */

@@ -39,7 +39,8 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    preservePickerPanelFocus, restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
+    pickerSelectorEventPath, preservePickerPanelFocus, restoreDisabledPickerPanelFocus,
+    retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -107,6 +108,11 @@
     onFocus,
     onBlur,
     onKeyDown,
+    onClick,
+    onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
+    onclick,
     onfocus,
     onblur,
     onkeydown,
@@ -1387,10 +1393,10 @@
       inputChange(index, event.currentTarget.value);
     }
   }
-  function editorClick(index: number) {
-    if (!time) {
-      focusField(index);
-      requestOpen(true);
+  /** Keeps the native input callback on the editor, before the click reaches the selector. */
+  function editorClick(event: PickerEditorEvent<MouseEvent>) {
+    if (isPickerInputEvent(event)) {
+      onclick?.call(event.currentTarget, event);
     }
   }
   function editorFocus(index: number, event: PickerEditorEvent<FocusEvent>) {
@@ -1445,7 +1451,7 @@
       'data-range': time || components?.input ? range : undefined,
       ...maskEvents[index],
       oninput: event => editorInput(index, event),
-      onclick: () => editorClick(index),
+      onclick: editorClick,
       onfocus: event => editorFocus(index, event),
       onblur: event => editorBlur(index, event),
       onkeydown: event => keyboard(event, index)
@@ -1570,14 +1576,14 @@
     }
     focusNextRangeField(heldClosed);
   }
-  function clear(event?: MouseEvent) {
-    if (time) event?.stopPropagation();
+  /** Clearing the selection cannot reopen the panel through the selector. */
+  function clear(event: MouseEvent) {
+    event.stopPropagation();
     interaction.reset();
     revision++;
     commit(null);
-    if (!time) onClear?.();
     requestOpen(false);
-    if (time) onClear?.();
+    onClear?.();
   }
   function presetValue(next: RangePickerValue<DateType>) {
     resetQuarterInput();
@@ -1661,14 +1667,37 @@
         disabledDate: next => !!time.disabledDate?.(next, { type: 'time', from: from() })
       });
   }
-  function handleTimeRootClick(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
-    if (!time || blocked.every(Boolean)) {
+  /** Keeps the focused endpoint or starts from the first enabled field. */
+  function handleRootClick(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (!pickerSelectorEventPath(event, popup)) {
       return;
     }
-    if (!rootElement?.contains(event.currentTarget.ownerDocument.activeElement))
-      inputs()[blocked.findIndex(value => !value)]?.focus();
-    requestOpen(true);
-    (time.onclick ?? time.onClick)?.(event);
+    const firstEnabled = blocked.findIndex(disabled => !disabled);
+    if (firstEnabled !== -1) {
+      const root = event.currentTarget;
+      if (!root.contains(getPopupActiveElement(root))) {
+        inputs()[firstEnabled]?.focus();
+      }
+      requestOpen(true);
+    }
+
+    if (time) {
+      if (firstEnabled !== -1) (time.onclick ?? time.onClick)?.(event);
+    }
+    else {
+      onClick?.(event);
+    }
+  }
+  /** The separator and adornments keep the endpoint focused during the mouse press. */
+  function handleRootMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    const path = pickerSelectorEventPath(event, popup);
+    if (!path) {
+      return;
+    }
+    if (!inputs().some(editor => editor && path.includes(editor))) {
+      event.preventDefault();
+    }
+    onMouseDown?.(event);
   }
   /** In the popup, the event belongs to the current range endpoint. */
   function panelFocusIn(event: DatePickerFocusEvent) {
@@ -1981,7 +2010,10 @@
   style={rootStyle}
   dir={config.direction}
   onfocusout={blurWithin}
-  onclick={time ? handleTimeRootClick : undefined}
+  onclick={handleRootClick}
+  onmousedown={handleRootMouseDown}
+  onmouseenter={onMouseEnter}
+  onmouseleave={onMouseLeave}
   class={[
       `${prefix} ${prefix}-range ant-picker-css-var`,
       componentTheme.className,
@@ -2053,7 +2085,6 @@
       type="button"
       data-picker-clear class={`${prefix}-clear`}
       aria-label={lang.clear}
-      onpointerdown={event => event.preventDefault()}
       onclick={clear}
     >{#if typeof clearContent === 'function'}{@render clearContent()}
     {:else if clearContent === null

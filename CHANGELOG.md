@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Open date and time pickers from their selectors and report native selector mouse events.
 - Support nullable panel dates and independent endpoint views in date and time pickers.
 - Support DatePicker and RangePicker editor key callbacks and their confirmation order.
 - Report editor and popup focus through DatePicker and RangePicker callbacks.

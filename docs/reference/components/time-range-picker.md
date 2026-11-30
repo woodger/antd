@@ -79,6 +79,11 @@ Keyboard and native popover follow the agreed Svelte adaptation. Unmount
 clears deferred focus, geometry animation frames, scroll timers, and observers.
 [Types](../../../src/lib/picker/time-range-picker.types.ts)
 
+The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave`.
+Clicking the separator or an icon keeps the focused endpoint and opens the
+panel. `onclick` takes precedence over `onClick` and runs after the open request.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
+
 `components.input` provides editors for both endpoints. `components.button`
 renders OK for the active endpoint. StartInput and endInput retain
 HTMLInputElement types. [Editor and button context](date-picker.md#editor-and-confirmation-button)

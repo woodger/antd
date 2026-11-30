@@ -78,6 +78,12 @@ bind:this exposes focus({ cursor, preventScroll }) and blur(). Native name,
 id, required, and FormItem work without a hidden ISO input. FormData contains
 the display string and the form model keeps Dayjs directly. [Types](../../../src/lib/picker/time-picker.types.ts)
 
+The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave` as native
+events. The click callback follows focus and the open request. The `onclick`
+alias on TimePicker takes precedence over `onClick` and receives the selector
+as `currentTarget`.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
+
 `components.input` replaces the time editor. `components.button` gets the OK
 label and normal confirmation attributes. [Editor and button context](date-picker.md#editor-and-confirmation-button)
 

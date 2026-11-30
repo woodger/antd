@@ -90,6 +90,12 @@ owner holds `open={false}`, cancellation removes the key's opening request and
 preserves the separate request from a confirmed focus transfer.
 [Editor keyboard callbacks](date-picker.md#editor-keyboard-callbacks)
 
+Clicking the selector, including its separator or suffix, keeps the focused
+endpoint. From outside, the picker focuses the first enabled editor and
+requests opening once before `onClick`. Clear keeps the current focus and
+reports `onClear` after the value and close events.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
+
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput
 bindings still expose HTMLInputElement. Connect a custom textarea through

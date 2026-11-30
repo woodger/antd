@@ -1,0 +1,3921 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "viewport": {
+      "width": 1180,
+      "height": 960
+    },
+    "time": "2024-06-19T16:00:00Z",
+    "locale": "en-US",
+    "timezone": "UTC",
+    "browser": "158.0.8127.36",
+    "captureSha256": "b35e084744296d73de9d7c68489cb8150f630f46afb4d6d68f6c3f2240062145"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "date-prefix-open",
+        "kind": "date"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "move",
+            "prefix"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "down",
+            "prefix"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "up"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-input-suffix",
+        "kind": "date"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "shell"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-stock-suffix",
+        "kind": "date",
+        "stockSuffix": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "stock-suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-controlled-closed",
+        "kind": "date",
+        "open": false
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "replace"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "shell"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              1
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-prevented-click",
+        "kind": "date",
+        "preventClick": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-masked-textarea",
+        "kind": "date",
+        "textarea": true,
+        "mask": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "program",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              false,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-prefix-button",
+        "kind": "date",
+        "prefixButton": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix-button"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix-button",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix-button",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "prefix-action"
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix-button",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "prefix-button",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "prefix-button"
+          ],
+          "focus": "prefix-button",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "Enter"
+          ],
+          "focus": "prefix-button",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "prefix-action"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix-button",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-clear-open",
+        "kind": "date",
+        "allowClear": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "clear"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              null
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-clear-closed",
+        "kind": "date",
+        "allowClear": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "clear"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "enter",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              null
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "clear"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-touch-clear",
+        "kind": "date",
+        "allowClear": true,
+        "touch": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "tap",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "tap",
+            "clear"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              null
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-disabled",
+        "kind": "date",
+        "disabled": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "shell"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-multiple-trigger",
+        "kind": "date",
+        "multiple": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "outside",
+          "open": true,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "outside",
+          "open": true,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-multiple-clear",
+        "kind": "date",
+        "multiple": true,
+        "allowClear": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "outside",
+          "open": true,
+          "values": [
+            "2024-06-15,2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "clear"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              []
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "leave",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-popup-boundary",
+        "kind": "date",
+        "panel": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel"
+          ],
+          "focus": "panel",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "focus",
+              "panel",
+              null
+            ],
+            [
+              "panel-action"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "blur",
+              "panel",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-popup-in-root",
+        "kind": "date",
+        "panel": true,
+        "portalInRoot": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel"
+          ],
+          "focus": "panel",
+          "open": true,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "leave",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "focus",
+              "panel",
+              null
+            ],
+            [
+              "panel-action"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15"
+          ],
+          "events": [
+            [
+              "blur",
+              "panel",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-keep-end",
+        "kind": "range"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "leave",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "shell"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              "start"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-disabled-start",
+        "kind": "range",
+        "disabled": [
+          true,
+          false
+        ]
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "leave",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-rtl",
+        "kind": "range",
+        "rtl": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              "start"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              "start"
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "leave",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-controlled-closed",
+        "kind": "range",
+        "open": false
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "end",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "end",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "end",
+              "end"
+            ],
+            [
+              "focus",
+              "start",
+              "start"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "replace"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              1
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-clear-open",
+        "kind": "range",
+        "allowClear": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "clear"
+          ],
+          "focus": "end",
+          "open": false,
+          "values": [
+            "",
+            ""
+          ],
+          "events": [
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "end",
+          "open": false,
+          "values": [
+            "",
+            ""
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-clear-closed",
+        "kind": "range",
+        "allowClear": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "clear"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "",
+            ""
+          ],
+          "events": [
+            [
+              "enter",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "clear"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-touch-clear",
+        "kind": "range",
+        "allowClear": true,
+        "touch": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "tap",
+            "end"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "tap",
+            "clear"
+          ],
+          "focus": "end",
+          "open": false,
+          "values": [
+            "",
+            ""
+          ],
+          "events": [
+            [
+              "down",
+              "clear",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "calendar",
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-disabled",
+        "kind": "range",
+        "disabled": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "shell"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "enter",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "shell",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "shell",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "events": [
+            [
+              "leave",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-clock-trigger",
+        "kind": "date",
+        "clockMode": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-trigger",
+        "kind": "time"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "prefix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "enter",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "prefix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              null
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "prefix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "down",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "start",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "start",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-trigger",
+        "kind": "time-range"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": [
+            [
+              "enter",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "end",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "suffix"
+          ],
+          "focus": "end",
+          "open": true,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": [
+            [
+              "down",
+              "suffix",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "click",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "outside",
+          "open": false,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": [
+            [
+              "leave",
+              "suffix",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "blur",
+              "end",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "separator"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": [
+            [
+              "enter",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ],
+            [
+              "down",
+              "separator",
+              true,
+              true,
+              true,
+              0,
+              0
+            ],
+            [
+              "focus",
+              "start",
+              "start"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": [
+            "move",
+            "outside"
+          ],
+          "focus": "start",
+          "open": true,
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "events": [
+            [
+              "leave",
+              "separator",
+              true,
+              false,
+              true,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ssr": [
+    {
+      "id": "date-prefix-open",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-input-suffix",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-stock-suffix",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-controlled-closed",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-prevented-click",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-masked-textarea",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-prefix-button",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-clear-open",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-clear-closed",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-touch-clear",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-disabled",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-multiple-trigger",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-multiple-clear",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-popup-boundary",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "date-popup-in-root",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "range-keep-end",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-disabled-start",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-rtl",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-controlled-closed",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-clear-open",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-clear-closed",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-touch-clear",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "range-disabled",
+      "editors": 2,
+      "events": []
+    },
+    {
+      "id": "date-clock-trigger",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "time-trigger",
+      "editors": 1,
+      "events": []
+    },
+    {
+      "id": "time-range-trigger",
+      "editors": 2,
+      "events": []
+    }
+  ]
+}

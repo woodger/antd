@@ -33,7 +33,8 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    preservePickerPanelFocus, restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
+    pickerSelectorEventPath, preservePickerPanelFocus, restoreDisabledPickerPanelFocus,
+    retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -104,6 +105,10 @@
     onFocus,
     onBlur,
     onKeyDown,
+    onClick,
+    onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
     renderExtraFooter,
     cellRender,
     components,
@@ -118,6 +123,7 @@
     disabled,
     id,
     name,
+    onclick,
     onkeydown,
     onblur,
     onfocus,
@@ -1300,9 +1306,10 @@
       inputChange(event.currentTarget.value);
     }
   }
-  function editorClick() {
-    if (!time) {
-      requestOpen(true);
+  /** Keeps the native input callback on the editor, before the click reaches the selector. */
+  function editorClick(event: PickerEditorEvent<MouseEvent>) {
+    if (isPickerInputEvent(event)) {
+      onclick?.call(event.currentTarget, event);
     }
   }
   function editorFocus(event: PickerEditorEvent<FocusEvent>) {
@@ -1510,13 +1517,57 @@
     if (changed) onChange?.(next, formatPicker(next, actualLocale.locale, formats));
     return true;
   }
-  function handleRootClick(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement; }) {
-    if ((!time && !multipleOptions) || blocked) {
+  /** A completed selector click opens the panel without moving focus within the field. */
+  function handleRootClick(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (!pickerSelectorEventPath(event, popup)) {
       return;
     }
-    if (!rootElement?.contains(event.currentTarget.ownerDocument.activeElement)) input?.focus();
-    requestOpen(true);
-    if (time) (time.onclick ?? time.onClick)?.(event);
+    if (!blocked) {
+      const root = event.currentTarget;
+      if (!root.contains(getPopupActiveElement(root))) {
+        input?.focus();
+      }
+      requestOpen(true);
+    }
+
+    if (time && !rootTimeProps) {
+      if (!blocked) (time.onclick ?? time.onClick)?.(event);
+    }
+    else {
+      onClick?.(event);
+    }
+  }
+  /** Pressing an adornment keeps the editor focused until the click is complete. */
+  function handleRootMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    const path = pickerSelectorEventPath(event, popup);
+    if (!path) {
+      return;
+    }
+    if (!input || !path.includes(input)) {
+      event.preventDefault();
+    }
+    onMouseDown?.(event);
+  }
+  /** The clear button owns the click and reports after restoring focus. */
+  function clearSelection(event: MouseEvent) {
+    event.stopPropagation();
+    if (time) {
+      timeInteraction.reset();
+    }
+    if (multipleOptions) {
+      multiplePicker.clear();
+    }
+    else {
+      if (!time && hoverValue) {
+        hoverValue = null;
+        retainedDateSelection = undefined;
+      }
+      commit(null);
+    }
+
+    requestOpen(false);
+    input?.focus();
+    onClear?.();
   }
   /** Moves focus into the custom panel or to its first available time cell. */
   function focusTimePanel() {
@@ -1872,38 +1923,7 @@
       type="button"
       data-picker-clear class={`${prefix}-clear`}
       aria-label={actualLocale.clear}
-      onpointerdown={event => event.preventDefault()}
-      onclick={event => {
-        if (multipleOptions) {
-          event.stopPropagation();
-          if (time) {
-            timeInteraction.reset();
-          }
-          multiplePicker.clear();
-          requestOpen(false);
-          input?.focus();
-          onClear?.();
-          return;
-        }
-        if (!time && hoverValue) {
-          hoverValue = null;
-          retainedDateSelection = undefined;
-          commit(null);
-          requestOpen(false);
-          input?.focus();
-          onClear?.();
-          return;
-        }
-        if (time) {
-          event.stopPropagation();
-          timeInteraction.reset();
-        }
-        commit(null);
-        if (!time) onClear?.();
-        requestOpen(false);
-        input?.focus();
-        if (time) onClear?.();
-      }}
+      onclick={clearSelection}
     >{#if typeof clearContent === 'function'}{@render clearContent()}
     {:else if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
@@ -1924,7 +1944,10 @@
   bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'} style={rootStyle}
   dir={config.direction} onfocusout={blurWithin}
-  onclick={time || multipleOptions ? handleRootClick : undefined}
+  onclick={handleRootClick}
+  onmousedown={handleRootMouseDown}
+  onmouseenter={onMouseEnter}
+  onmouseleave={onMouseLeave}
   class={[
       `${prefix} ant-picker-css-var`,
       componentTheme.className,
@@ -1989,6 +2012,7 @@
       autocomplete="off"
       disabled={blocked}
       readonly
+      {onclick}
       onkeydown={multipleKeyboard}
       onfocus={event => {
         focused = true;
