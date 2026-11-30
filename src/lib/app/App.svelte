@@ -10,6 +10,7 @@
   import { provideApp, useAppOptions } from './app-context';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { AppComponentProps, AppOptions, AppRootProps } from './app.types';
 
   let {
@@ -53,7 +54,7 @@
   let rootProps = $derived({
     ...rest,
     dir: config.direction,
-    style: [componentTheme.style, config.app?.style, style].filter(Boolean).join(';')
+    style: inlineStyleText(componentTheme.style, config.app?.style, style)
   });
   let Root = $derived(typeof component === 'function' ? component : undefined);
   // The optional ref stays out of the DOM spread. The rest type loses its link to Props once App

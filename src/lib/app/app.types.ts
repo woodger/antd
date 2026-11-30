@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { MessageInstance, MessageOptions } from '../message/message.types';
 import type { NotificationInstance, NotificationOptions } from '../notification/notification.types';
 import type { ModalInstance } from '../modal/modal-confirm.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export interface AppMessageConfig extends MessageOptions {
   /** Local MessageHolder prefix. Otherwise inherits ConfigProvider. */
@@ -27,7 +28,7 @@ export interface AppOptions {
 /** Shared class and style for the App wrapper. An explicit record replaces the parent's record in full. */
 export interface AppConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 export interface AppInstance {
@@ -58,7 +59,7 @@ export interface AppProps<Props extends object = {}> extends AppOptions, Omit<
   prefixCls?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Supports binding. It is undefined with component=false and after unmount. */
   nativeElement?: HTMLElement;
 }

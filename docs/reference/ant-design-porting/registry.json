@@ -28310,7 +28310,10 @@
         "src/lib/watermark/watermark.ssr.test.ts",
         "tests/package/watermark/watermark.ssr.test.ts",
         "tests/browser/watermark/watermark.spec.ts",
-        "integration:watermark"
+        "integration:watermark",
+        "tests/browser/fixtures/ant-design-watermark-css-object-reference.json",
+        "tests/browser/app/app-watermark-css-object.spec.ts",
+        "tests/package/app/app-watermark-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -28334,9 +28337,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/watermark/watermark.engine.test.ts",
-            "tests/browser/watermark/watermark.spec.ts"
+            "tests/browser/watermark/watermark.spec.ts",
+            "tests/browser/fixtures/ant-design-watermark-css-object-reference.json",
+            "tests/browser/app/app-watermark-css-object.spec.ts",
+            "tests/package/app/app-watermark-css-object.ssr.test.ts"
           ],
-          "note": "Положительный offset сужает слой, отрицательный смещает background; координаты физические в RTL. Observer subtree/childList/style/class, hidden отдельно не наблюдается. Leading RAF throttle без trailing, повторное использование mark node и PNG. OnRemove только при восстановлении удалённого/перемещённого mark; root фиксирует лишь ожидаемые position/overflow."
+          "note": "Положительный offset сужает слой, отрицательный смещает background; координаты физические в RTL. Observer subtree/childList/style/class, hidden отдельно не наблюдается. Leading RAF throttle без trailing, повторное использование mark node и PNG. OnRemove только при восстановлении удалённого/перемещённого mark; root фиксирует лишь ожидаемые position/overflow. CSS-объекты обёртки поддерживают очистку свойства и порядок overflow/overflowX. Два замера 6.6.8 сравнивают обновление и свежее монтирование: React при удалении overflow очищает неизменный overflowX провайдера. Svelte применяет полный каскад, как при свежем монтировании. PNG-слой, редактор и фокус сохраняются."
         },
         {
           "id": "context",
@@ -28632,7 +28638,10 @@
         "tests/browser/fixtures/ant-design-notification-prefix-reference.json",
         "tests/browser/notification-prefix-metrics.ts",
         "tests/browser/notification/notification-prefix.spec.ts",
-        "tests/package/notification/notification-prefix.ssr.test.ts"
+        "tests/package/notification/notification-prefix.ssr.test.ts",
+        "tests/browser/fixtures/ant-design-app-css-object-reference.json",
+        "tests/browser/app/app-watermark-css-object.spec.ts",
+        "tests/package/app/app-watermark-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -28673,9 +28682,12 @@
             "tests/browser/fixtures/ant-design-app-reference.json",
             "tests/browser/app/app.spec.ts",
             "tests/package/app/app.ssr.test.ts",
-            "docs/reference/components/app.md"
+            "docs/reference/components/app.md",
+            "tests/browser/fixtures/ant-design-app-css-object-reference.json",
+            "tests/browser/app/app-watermark-css-object.spec.ts",
+            "tests/package/app/app-watermark-css-object.ssr.test.ts"
           ],
-          "note": "Default div, HTML tag/component=false, attrs/class/rootClassName/style, bind:nativeElement, local prefixCls и RTL class. App default typography и component aliases color/font/lineHeight используют общий theme engine. ConfigProvider.app наследует record class/style целиком; локальный style имеет приоритет. Все девять raw UMD roots, включая ConfigProvider.prefixCls, проверяются. Local prefix имеет приоритет; empty/undefined наследуют provider. Смена HTML-тега/fragment пересоздаёт children и holders, сохраняя работоспособные API после reconnect; native refs очищаются."
+          "note": "Default div, HTML tag/component=false, attrs/class/rootClassName/style, bind:nativeElement, local prefixCls и RTL class. App default typography и component aliases color/font/lineHeight используют общий theme engine. ConfigProvider.app наследует record class/style целиком; локальный style имеет приоритет. Все девять raw UMD roots, включая ConfigProvider.prefixCls, проверяются. Local prefix имеет приоритет; empty/undefined наследуют provider. Смена HTML-тега/fragment пересоздаёт children и holders, сохраняя работоспособные API после reconnect; native refs очищаются. CSS-объекты style и ConfigProvider.app.style проверены на пользовательском корне. Корень получает CSS-текст, ref, редактор и активное сообщение сохраняются при обновлении."
         },
         {
           "id": "nested-notice-config",
