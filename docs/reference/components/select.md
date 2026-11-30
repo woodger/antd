@@ -770,7 +770,11 @@ values, and priorities are checked, and order stays strict for
 ordinary computed properties, author inline declarations, and DOM
 attributes. Both raw variants are kept. Existing native light
 scheme, private token aliases, and the exclusion of deprecated seed
-variables are accounted for separately. [CSSOM specification](https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle)
+variables are accounted for separately. The native popup stylesheet
+registers three scale properties. The editor must have their computed
+initial value of `1`. The browser check also verifies the exact
+`data-ant-select-popup-motion` marker in the settled popup's attribute
+order. [CSSOM specification](https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle)
 · [Deprecated seed variable exclusion](../design-tokens.md)
 
 Separate minified client and SSR builds of the public package
