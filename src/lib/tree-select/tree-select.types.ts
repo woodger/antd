@@ -76,7 +76,8 @@ interface TreeSelectBasicNode<Data extends object = TreeSelectNode> {
   switcherIcon?: TreeSelectNodeIcon<Data>;
   class?: string;
   className?: string;
-  style?: string;
+  /** Styles the node row before styles.popup.item is applied. */
+  style?: CSSStyle;
   [property: string]: unknown;
 }
 export interface TreeSelectNode extends TreeSelectBasicNode {

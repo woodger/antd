@@ -15993,6 +15993,19 @@
           "note": "Object/function classNames и CSS-текст или CSS-объекты styles покрывают control slots, clear из rc-select и popup.root/item/itemTitle/itemSwitcher. Callbacks получают исходные generic props и разрешённые size/disabled/status/variant. Root classes и styles переходят на панель, local style остаётся у поля. Popup slots объединяют классы и заменяют styles на уровне отдельного слота. Числовая ширина и popup z-index имеют исходный приоритет. CSS min/max ограничивают измеренную ширину поля, live updates сохраняют DOM/фокус/черновик. ConfigProvider.treeSelect наследует или заменяет запись целиком. Raw provider-plain-fields фиксирует поля типа className/style без применения к TreeSelect в 6.6.8, оформление задают semantic slots. SwitcherIcon использует local ?? provider, поддерживает literal/array/snippet, false и 0. TreeLine.showLeafIcon и loading priority сверены на данных с fieldNames. 24 browser и 24 DOM-free SSR UMD cases. Two further React captures check property merging and clearing, the separate field and popup root styles, replacement of popup slots, and popup z-index priority. The native input and popup retain their identities across both frames."
         },
         {
+          "id": "node-css-object-styles",
+          "title": "CSS-объекты узлов TreeSelect и слияние с popup.item",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-tree-select-node-css-reference.json",
+            "tests/browser/style/tree-select-node-css.spec.ts",
+            "tests/package/style/tree-select-node-css.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Два захвата UMD 6.6.8 сверяют style узлов из treeData и объявлений TreeNode, смену слотов панели и очистку свойств строки. TreeSelect передаёт исходные стили на границу с Tree. CSS-объекты и строки сериализуются после слияния. Изоляция ConfigProvider.tree, DOM панели, выделение текста, фокус поиска и onChange подтверждены в браузере."
+        },
+        {
           "id": "node-declarations",
           "title": "Декларативные TreeNode, иконки и свойства строк",
           "state": "supported",

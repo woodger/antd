@@ -38,7 +38,8 @@ intact without the deprecated React wrapper.
 It is also exported as `TreeSelectTreeNode`, with props type
 `TreeSelectTreeNodeProps`. `TreeSelectNode` describes a data record.
 `treeData` takes precedence over declarations, including an empty
-array. Simple mode applies to `treeData`.
+array. Simple mode applies to `treeData`. Both forms of node
+accept CSS text or a CSS object in `style`.
 
 ```svelte
 <TreeSelect defaultValue={0} treeDefaultExpandAll treeIcon>
@@ -324,7 +325,9 @@ tag count. `tagRender` supplies its own markup.
 A string `classNames.popup` sets `popup.root`. `rootClassName`
 and `classNames.root` apply to field and panel. `popup.item`,
 `popup.itemTitle`, and `popup.itemSwitcher` style the tree node,
-its title, and its switcher. The panel receives `styles.root`,
+its title, and its switcher. `styles.popup.item` applies after the
+node's own `style`. A property set to `null` clears that node's
+inline declaration. The panel receives `styles.root`,
 then `styles.popup.root`. Direct `style` applies to the field
 alone and takes precedence over its semantic root style. Panel
 `z-index` comes from `styles.popup.root` or the owner's context.
@@ -343,6 +346,7 @@ the matching provider slot. Use provider `classNames` and
 `styles` for styling. The record accepts `class` and `style` for
 Ant Design 6.6.8 type compatibility.
 [Measured CSS objects](../../../tests/browser/tree-select/tree-select-style.spec.ts)
+· [Node style measurements](../../../tests/browser/fixtures/ant-design-tree-select-node-css-reference.json)
 
 `placeholder` accepts text, a number, array, or Snippet. A text
 placeholder is also available via the native field attribute.

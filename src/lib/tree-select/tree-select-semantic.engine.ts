@@ -1,5 +1,6 @@
 // Resolves the control and popup slots. The popup inherits the semantic root style and
-// derives its own z-index.
+// derives its own z-index. Tree-owned popup slots retain property clears until
+// Tree combines them with the authored node styles.
 import { getInlineStyleDeclarations, serializeInlineStyleLayers } from '../style/inline-style.engine';
 import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -17,8 +18,8 @@ type ResolvedClassNames = Omit<TreeSelectClassNames, 'popup'> & {
   popup: Exclude<TreeSelectClassNames['popup'], string | undefined>;
 };
 
-type ResolvedStyles = TreeSelectStyles<string> & {
-  popup: NonNullable<TreeSelectStyles<string>['popup']>;
+type ResolvedStyles = Omit<TreeSelectStyles<string>, 'popup'> & {
+  popup: NonNullable<TreeSelectStyles['popup']>;
 };
 
 /** Normalizes the class shorthand without splitting CSS class values. */
@@ -65,9 +66,7 @@ function mergeTreeSelectStyles(
   });
   const styles: ResolvedStyles = {
     ...Object.fromEntries(control),
-    popup: Object.fromEntries(popupSlots.map(slot => [
-      slot, inlineStyleText(popup[slot]) || undefined
-    ]))
+    popup
   };
 
   const popupRootStyle = inlineStyleText(popupInheritedStyle(root), popup.root) || undefined;

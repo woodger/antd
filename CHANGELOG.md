@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects on TreeSelect data and declarative nodes.
 - Accept CSS objects in Tree and DirectoryTree styles, including per-node styles.
 - Accept CSS objects in Transfer and its standalone list and action styles.
 - Accept CSS objects in FloatButton, Group, and BackTop styles.
