@@ -5,6 +5,7 @@
   import { getLayoutSectionPrefixCss } from './layout-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { LayoutSectionProps } from './layout.types';
   let {
     tag,
@@ -37,6 +38,6 @@
   data-ant-layout-prefix={needsSectionScope ? part : undefined}
   data-ant-layout-standalone={!layout ? '' : undefined}
   class={['ant-layout-css-var', componentPrefix, componentTheme.className, className, rootClassName]}
-  style={[!layout && componentTheme.style, style].filter(Boolean).join(';')}>
+  style={inlineStyleText(layout ? undefined : componentTheme.style, style)}>
   {@render children?.()}
 </svelte:element>

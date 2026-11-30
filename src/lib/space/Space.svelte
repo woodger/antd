@@ -6,6 +6,9 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { spaceEntries, spaceGap, spaceHasContent, spaceOrientation } from './space.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { serializeCssProperties } from '../style/inline-style.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { SpaceContent, SpaceProps, SpaceSlots } from './space.types';
 
   let {
@@ -75,22 +78,36 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: SpaceSlots = {};
-    const slots: SpaceSlots = {};
+    const slots: SpaceSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'item', 'separator'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
       const layers = [
-        inheritedStyles?.[slot], slot === 'root' && config.space?.style,
-        localStyles?.[slot], slot === 'root' && style
+        inheritedStyles?.[slot],
+        slot === 'root' ? config.space?.style : undefined,
+        localStyles?.[slot],
+        slot === 'root' ? style : undefined
       ];
-      if (layers.some(value => typeof value === 'string'))
-        slots[slot] = layers.filter(Boolean).join(';');
+      const value = mergeInlineStyleLayers(...layers);
+      slots[slot] = value || (layers.includes('') ? '' : undefined);
     }
 
     return { classes, styles: slots };
   });
   let classes = $derived(semantics.classes);
   let slots = $derived(semantics.styles);
+  let rootStyle = $derived.by(() => {
+    const layoutStyle = { ...(wrap ? { flexWrap: 'wrap' } : undefined), ...gap.style };
+    const root = slots.root;
+    // Keep numeric gaps in object order when root styles include both gap and its longhands.
+    const layoutLayer = typeof root === 'object' && root !== null
+      ? layoutStyle : serializeCssProperties(layoutStyle);
+    return inlineStyleText(componentTheme.style, layoutLayer, root);
+  });
+  let itemStyle = $derived(slots.item == null ? undefined : inlineStyleText(slots.item));
+  let separatorStyle = $derived(
+    slots.separator == null ? undefined : inlineStyleText(slots.separator)
+  );
   let retainedFocus: HTMLElement | undefined;
   $effect.pre(() => {
     const host = nativeElement;
@@ -149,15 +166,11 @@
       classes.root
     ]} data-ant-space-prefix={hasCustomPrefix ? componentPrefix : undefined}
     data-ant-space-global={hasCustomPrefix ? rootPrefix : undefined}
-    style={[componentTheme.style, wrap && 'flex-wrap:wrap', gap.style, slots.root].filter(
-        Boolean
-      ).join(
-        ';'
-      )}>
+    style={rootStyle}>
     {#each entries as item, index (item.key)}
       {#if spaceHasContent(item.children)}
-        <div class={[`${componentPrefix}-item`, classes.item]} style={slots.item}>{@render value(item.children)}</div>
-        {#if index < latest && actualSeparator}<span class={[`${componentPrefix}-item-separator`, classes.separator]} style={slots.separator}>{@render value(actualSeparator)}</span>{/if}
+        <div class={[`${componentPrefix}-item`, classes.item]} style={itemStyle}>{@render value(item.children)}</div>
+        {#if index < latest && actualSeparator}<span class={[`${componentPrefix}-item-separator`, classes.separator]} style={separatorStyle}>{@render value(actualSeparator)}</span>{/if}
       {/if}
     {/each}
   </div>

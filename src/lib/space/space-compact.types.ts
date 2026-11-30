@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 import type { SpaceOrientation, SpaceProps } from './space.types';
 
@@ -20,7 +21,7 @@ export interface SpaceCompactProps extends Omit<
   block?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -37,7 +38,7 @@ export interface SpaceAddonProps extends Omit<
   disabled?: boolean;
   status?: 'error' | 'warning';
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

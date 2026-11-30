@@ -37,7 +37,11 @@ and styles for root, item, and separator. An explicit nested record replaces
 the parent in full. Undefined inherits, and {} clears. Semantic callbacks
 receive resolved size, orientation, and align and may return undefined.
 Style order is gap and wrap, provider styles.root, provider style, local
-styles.root, then local style. Compact and Addon have separate settings.
+styles.root, then local style. Each slot and direct style accepts CSS text
+or an object. A property set to `null` or `''` clears an earlier value.
+Gap shorthand and longhands in CSS objects use Ant Design's property order.
+Compact and Addon each accept CSS text or an object in their own `style`.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-space-css-object-reference.json) · [Browser test](../../../tests/browser/layout/layout-css-object.spec.ts)
 
 ```svelte
 <script lang="ts">

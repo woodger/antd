@@ -1313,7 +1313,10 @@
         "tests/package/flex/flex-source.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-flex-css-object-reference.json",
+        "tests/browser/layout/layout-css-object.spec.ts",
+        "tests/package/layout/layout-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -1335,9 +1338,12 @@
           "evidence": [
             "src/lib/flex/flex.ssr.test.ts",
             "tools/ant-design-css-recipes.json",
-            "tests/browser/flex/flex.spec.ts"
+            "tests/browser/flex/flex.spec.ts",
+            "tests/browser/fixtures/ant-design-flex-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Small/medium/large; числовые интервалы в px; нулевые значения сохраняются. Числовой/CSS gap и flex имеют приоритет над style; preset gap задаёт класс, который уступает inline style."
+          "note": "Small/medium/large; числовые интервалы в px; нулевые значения сохраняются. Числовой/CSS gap и flex имеют приоритет над style; preset gap задаёт класс, который уступает inline style. CSS-объекты провайдера и экземпляра применяются с исходным порядком shorthand и longhand. Замеры охватывают числовой и preset gap, flex, сброс свойств, Svelte-корень, ref и фокус."
         },
         {
           "id": "native-root",
@@ -1402,9 +1408,12 @@
             "tests/browser/flex-source-metrics.ts",
             "tests/browser/flex/flex-source.spec.ts",
             "tests/package/flex/FlexSourceTypes.svelte",
-            "tests/package/flex/flex-source.ssr.test.ts"
+            "tests/package/flex/flex-source.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-flex-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Локальный BEM prefix меняет все 32 исходных root rules, включая empty/RTL/wrap/align/justify/preset gaps; variables и shared marker сохраняются, selectors ограничены собственным data root. Undefined и пустой prefix наследуют provider (по умолчанию ant-flex). ConfigProvider.flex поддерживает vertical/class/style; undefined наследует record, явный объект, включая {}, заменяет его целиком. Приоритет направления: orientation → local vertical → provider vertical. Provider style идёт перед local style, затем flex/custom gap; preset gap уступает inline style. SSR CSS, scope isolation и живое снятие prefix проверены. 33 официальных UMD-сценариев сверяют классы, атрибуты, computed styles и direct-child geometry, custom roots, nested replacement, нулевые/CSS gaps, aliases/algorithms, RTL и narrow wrap. Общий ConfigProvider prefix поддержан отдельной feature."
+          "note": "Локальный BEM prefix меняет все 32 исходных root rules, включая empty/RTL/wrap/align/justify/preset gaps; variables и shared marker сохраняются, selectors ограничены собственным data root. Undefined и пустой prefix наследуют provider (по умолчанию ant-flex). ConfigProvider.flex поддерживает vertical/class/style; undefined наследует record, явный объект, включая {}, заменяет его целиком. Приоритет направления: orientation → local vertical → provider vertical. Provider style идёт перед local style, затем flex/custom gap; preset gap уступает inline style. SSR CSS, scope isolation и живое снятие prefix проверены. 33 официальных UMD-сценариев сверяют классы, атрибуты, computed styles и direct-child geometry, custom roots, nested replacement, нулевые/CSS gaps, aliases/algorithms, RTL и narrow wrap. Общий ConfigProvider prefix поддержан отдельной feature. style принимает CSS-текст и CSS-объекты."
         },
         {
           "id": "component-aliases",
@@ -1819,7 +1828,10 @@
         "tests/package/config-provider/config-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-layout-css-object-reference.json",
+        "tests/browser/layout/layout-css-object.spec.ts",
+        "tests/package/layout/layout-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -1878,9 +1890,12 @@
           "evidence": [
             "src/lib/layout/layout.ssr.test.ts",
             "tools/ant-design-css-recipes.json",
-            "tests/browser/layout/layout.spec.ts"
+            "tests/browser/layout/layout.spec.ts",
+            "tests/browser/fixtures/ant-design-layout-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Строковые semantic styles root/body; locale.layout задаёт доступные имена trigger. Default sider theme=dark независим от общего режима."
+          "note": "Semantic styles root/body; locale.layout задаёт доступные имена trigger. Default sider theme=dark независим от общего режима. CSS-объекты в слотах Sider и zeroWidthTriggerStyle проверены по порядку рассчитанных размеров, очистке, SSR и строгой гидратации."
         },
         {
           "id": "source-theme-tokens",
@@ -1934,9 +1949,12 @@
             "tests/browser/fixtures/LayoutConfigFixtures.svelte",
             "tests/browser/fixtures/layout-config-cases.ts",
             "tests/browser/fixtures/ant-design-layout-config-reference.json",
-            "tests/package/layout/layout-config.ssr.test.ts"
+            "tests/package/layout/layout-config.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-layout-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "LayoutConfig экспортирован; ConfigProvider.layout class/style применяются только к контейнеру Layout, не к Header/Content/Footer/Sider. Context/local/rootClassName классы накапливаются, root style идёт после config style и component variables. Undefined наследует record, собственный объект включая {} заменяет его целиком. Двадцать два unmodified UMD cases и четыре transitions фиксируют LTR/RTL, классы, partial style priority, nested inherit/empty/replacement, sections и hasSider. Source body inherited color явно согласован с Native base context. Raw standalone Header/Footer без Layout variables и standalone RTL Source сохранены в reference; native themed/RTL поведение явно проверяется через documented corrections. Root identity и sibling scopes сохраняются; native lifecycle защищает drafts/selection/focus, Sider DOM/collapse и отсутствие лишних callbacks. Component tokens/aliases/algorithms не меняются; локальные prefixCls всех Layout частей поддерживаются отдельной feature; общий ConfigProvider.prefixCls ещё не перенесён. Без новых dependencies, CSS и script/config changes."
+          "note": "LayoutConfig экспортирован; ConfigProvider.layout class/style применяются только к контейнеру Layout, не к Header/Content/Footer/Sider. Context/local/rootClassName классы накапливаются, root style идёт после config style и component variables. Undefined наследует record, собственный объект включая {} заменяет его целиком. Двадцать два unmodified UMD cases и четыре transitions фиксируют LTR/RTL, классы, partial style priority, nested inherit/empty/replacement, sections и hasSider. Source body inherited color явно согласован с Native base context. Raw standalone Header/Footer без Layout variables и standalone RTL Source сохранены в reference; native themed/RTL поведение явно проверяется через documented corrections. Root identity и sibling scopes сохраняются; native lifecycle защищает drafts/selection/focus, Sider DOM/collapse и отсутствие лишних callbacks. Component tokens/aliases/algorithms не меняются; локальные prefixCls всех Layout частей поддерживаются отдельной feature; общий ConfigProvider.prefixCls ещё не перенесён. Без новых dependencies, CSS и script/config changes. CSS-объекты провайдера и Layout объединяются по свойствам. Header, Content и Footer принимают свои CSS-объекты."
         },
         {
           "id": "prefix-cls",
@@ -2339,7 +2357,10 @@
         "docs/reference/theme-context.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-space-css-object-reference.json",
+        "tests/browser/layout/layout-css-object.spec.ts",
+        "tests/package/layout/layout-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -2363,9 +2384,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/space/space.test.ts",
-            "tests/browser/space/space.spec.ts"
+            "tests/browser/space/space.spec.ts",
+            "tests/browser/fixtures/ant-design-space-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Local size → ConfigProvider.space.size → small независимо от componentSize; styles/root style перекрывают числовой gap, horizontal align=center. Без typography reset; compact spacing следует общей size map."
+          "note": "Local size → ConfigProvider.space.size → small независимо от componentSize; styles/root style перекрывают числовой gap, horizontal align=center. Без typography reset; compact spacing следует общей size map. CSS-объекты в style и слотах сверены с React по порядку gap и его longhand, очистке, восстановлению значений провайдера и фокусу."
         },
         {
           "id": "content",
@@ -2386,9 +2410,12 @@
           "evidence": [
             "src/lib/space/space-compact.engine.test.ts",
             "tests/package/space/space-compact.ssr.test.ts",
-            "tests/browser/space/space-compact.spec.ts"
+            "tests/browser/space/space-compact.spec.ts",
+            "tests/browser/fixtures/ant-design-space-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Items/Snippet, размеры и крайние элементы, вложенность, block/vertical/RTL. Подключены существующие Button/Input/InputNumber/Select; Popup content изолирован. Внешний container Select сохранён."
+          "note": "Items/Snippet, размеры и крайние элементы, вложенность, block/vertical/RTL. Подключены существующие Button/Input/InputNumber/Select; Popup content изолирован. Внешний container Select сохранён. style принимает CSS-объекты и сохраняет нативный контейнер."
         },
         {
           "id": "addon",
@@ -2397,9 +2424,12 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/space/space-compact.ssr.test.ts",
-            "tests/browser/space/space-compact.spec.ts"
+            "tests/browser/space/space-compact.spec.ts",
+            "tests/browser/fixtures/ant-design-space-css-object-reference.json",
+            "tests/browser/layout/layout-css-object.spec.ts",
+            "tests/package/layout/layout-css-object.ssr.test.ts"
           ],
-          "note": "Outlined/filled/borderless/underlined, error/warning, explicit disabled appearance и compact size; disabled не отключает children и не наследуется автоматически."
+          "note": "Outlined/filled/borderless/underlined, error/warning, explicit disabled appearance и compact size; disabled не отключает children и не наследуется автоматически. CSS-объекты в style сериализуются на корне Addon."
         },
         {
           "id": "source-theme-aliases",

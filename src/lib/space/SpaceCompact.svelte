@@ -8,6 +8,7 @@
   import { spaceOrientation } from './space.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import SpaceCompactItem from './SpaceCompactItem.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { SpaceCompactProps } from './space-compact.types';
 
   let {
@@ -81,7 +82,8 @@
       config.direction === 'rtl' && `${componentPrefix}-rtl`,
       className,
       rootClassName
-    ]} data-ant-space-compact-prefix={hasCustomPrefix ? componentPrefix : undefined} {style}>
+    ]} data-ant-space-compact-prefix={hasCustomPrefix ? componentPrefix : undefined}
+    style={style == null ? undefined : inlineStyleText(style)}>
     {#each entries as item, index (item.key)}
       <SpaceCompactItem children={item.children} size={actualSize} orientation={actualOrientation} first={index === 0 && (!parent || parent.first)} last={index === entries.length - 1 && (!parent || parent.last)} />
     {/each}

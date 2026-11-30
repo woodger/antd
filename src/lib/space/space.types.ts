@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 
 export type SpaceOrientation = 'horizontal' | 'vertical';
@@ -9,22 +10,22 @@ export interface SpaceItem {
   key: string | number;
   children?: SpaceContent;
 }
-export type SpaceSlots = Partial<Record<'root' | 'item' | 'separator', string>>;
+export type SpaceSlots<Value = string> = Partial<Record<'root' | 'item' | 'separator', Value>>;
 /** Size/orientation/align allowed; nodes and CSS save native Svelte contracts. */
 export interface SpaceSemanticInfo {
   props: SpaceProps;
 }
-export type SpaceSemantic = SpaceSlots
-  | ((info: SpaceSemanticInfo) => SpaceSlots | undefined);
+export type SpaceSemantic<Value = string> = SpaceSlots<Value>
+  | ((info: SpaceSemanticInfo) => SpaceSlots<Value> | undefined);
 /** Inherited Space settings; clear record completely replaces the parent space. */
 export interface SpaceConfig {
   /** Used when local size is absent; componentSize is not involved. */
   size?: SpaceSize | readonly [SpaceSize, SpaceSize];
   class?: string;
   /** Between context styles.root and local styles.root/style. */
-  style?: string;
+  style?: CSSStyle;
   classNames?: SpaceSemantic;
-  styles?: SpaceSemantic;
+  styles?: SpaceSemantic<CSSStyle>;
 }
 /** Intervals, wrappers and separators between keyed items or one children snippet. */
 export interface SpaceProps extends Omit<
@@ -43,10 +44,10 @@ export interface SpaceProps extends Omit<
   separator?: SpaceContent;
   wrap?: boolean;
   classNames?: SpaceSemantic;
-  styles?: SpaceSemantic;
+  styles?: SpaceSemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

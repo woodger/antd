@@ -4,6 +4,7 @@
   import { getSpaceAddonPrefixCss } from './space-addon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useCompact } from './space-compact-context';
   import { compactClasses } from './space-compact.engine';
   import type { SpaceAddonProps } from './space-compact.types';
@@ -41,6 +42,6 @@
     disabled && `${componentPrefix}-disabled`,
     status && `${componentPrefix}-status-${status}`,
     className
-  ]} style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, style) || undefined}>
   {@render children?.()}
 </div>

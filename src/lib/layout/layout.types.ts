@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GridBreakpoint } from '../grid/grid.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 /** Native Layout section with additional HTML attributes. */
 export interface LayoutSectionProps extends Omit<
@@ -12,7 +13,7 @@ export interface LayoutSectionProps extends Omit<
   children?: Snippet;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLElement;
 }
@@ -24,7 +25,7 @@ export interface LayoutProps extends LayoutSectionProps {
 export type LayoutConfig = Pick<LayoutProps, 'class' | 'style'>;
 
 export type LayoutCollapseType = 'clickTrigger' | 'responsive';
-export type LayoutSiderSemanticSlots = Partial<Record<'root' | 'body', string>>;
+export type LayoutSiderSemanticSlots<Value = string> = Partial<Record<'root' | 'body', Value>>;
 /** Side section Layout with collapse, chopping breakpoint and trigger. */
 export interface LayoutSiderProps extends LayoutSectionProps {
   /** Maintenances bind:collapsed. */
@@ -43,7 +44,7 @@ export interface LayoutSiderProps extends LayoutSectionProps {
   /** @defaultValue 'dark' */
   theme?: 'light' | 'dark';
   trigger?: Snippet | string | number | null | false;
-  zeroWidthTriggerStyle?: string;
+  zeroWidthTriggerStyle?: CSSStyle;
   expandLabel?: string;
   collapseLabel?: string;
   onCollapse?: (collapsed: boolean, type: LayoutCollapseType) => void;
@@ -52,6 +53,6 @@ export interface LayoutSiderProps extends LayoutSectionProps {
   LayoutSiderSemanticSlots
   | ((info: { props: LayoutSiderProps; }) => LayoutSiderSemanticSlots);
   styles?:
-  LayoutSiderSemanticSlots
-  | ((info: { props: LayoutSiderProps; }) => LayoutSiderSemanticSlots);
+  LayoutSiderSemanticSlots<CSSStyle>
+  | ((info: { props: LayoutSiderProps; }) => LayoutSiderSemanticSlots<CSSStyle>);
 }

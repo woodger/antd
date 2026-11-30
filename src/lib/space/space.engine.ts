@@ -40,19 +40,21 @@ export function spaceGap(
   prefix = 'ant-space'
 ): {
   classes: string[];
-  style: string;
+  style: { columnGap?: number; rowGap?: number; };
 } {
   const [horizontal, vertical] = Array.isArray(size) ? size : [size, size];
   const classes: string[] = [];
-  const styles: string[] = [];
+  const style: { columnGap?: number; rowGap?: number; } = {};
   function axis(value: SpaceSize, direction: 'row' | 'col') {
     if (['small', 'medium', 'large'].includes(String(value))) {
       classes.push(`${prefix}-gap-${direction}-${value}`);
     }
-    else if (typeof value === 'number' && value && !Number.isNaN(value))
-      styles.push(`${direction === 'col' ? 'column' : 'row'}-gap:${value}px`);
+    else if (typeof value === 'number' && value && !Number.isNaN(value)) {
+      const property = direction === 'col' ? 'columnGap' : 'rowGap';
+      style[property] = value;
+    }
   }
   axis(horizontal, 'col');
   axis(vertical, 'row');
-  return { classes, style: styles.join(';') };
+  return { classes, style };
 }
