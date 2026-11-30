@@ -4285,9 +4285,12 @@
             "src/lib/pagination/pagination.ssr.test.ts",
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
-            "tests/browser/checkbox/checkbox-pagination.spec.ts"
+            "tests/browser/checkbox/checkbox-pagination.spec.ts",
+            "tests/browser/fixtures/ant-design-pagination-content-reference.json",
+            "tests/browser/pagination/pagination-content.spec.ts",
+            "tests/package/pagination/pagination-content.ssr.test.ts"
           ],
-          "note": "Исходные Enter/blur/Up/Down, invalid text restore, digit-only quick input, blur guard при переходе к paging controls, clear и custom go label. Draft сохраняется при внешних total/pageSize updates без изменения current. Quick jumper сохраняется в simple/readOnly mode; кнопка подтверждает simple value перед quick value, скрыта для одной страницы. Вложенный React li заменён на валидный span с тем же классом, подтверждение — native button. Empty simple counter1/0. Native input value attributes синхронизированы для form reset."
+          "note": "Исходные Enter/blur/Up/Down, invalid text restore, digit-only quick input, blur guard при переходе к paging controls, clear и custom go label. Вложенный goButton сохраняет узлы, draft, selection и focus при обновлении текста; blur сохраняет draft до подтверждения в normal и simple. Draft сохраняется при внешних total/pageSize updates без изменения current. Quick jumper сохраняется в simple/readOnly mode; кнопка подтверждает simple value перед quick value, скрыта для одной страницы. Вложенный React li заменён на валидный span с тем же классом, подтверждение — native button. Empty simple counter1/0. Native input value attributes синхронизированы для form reset."
         },
         {
           "id": "size-changer",
@@ -4324,11 +4327,14 @@
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
             "tests/browser/checkbox/checkbox-pagination.spec.ts",
+            "tests/browser/fixtures/ant-design-pagination-content-reference.json",
+            "tests/browser/pagination/pagination-content.spec.ts",
+            "tests/package/pagination/pagination-content.ssr.test.ts",
             "tests/browser/fixtures/ant-design-table-style-reference.json",
             "tests/browser/table/table-style.spec.ts",
             "tests/package/table/table-style.ssr.test.ts"
           ],
-          "note": "OriginalElement snippet содержит готовый native button; info заменяет cloneElement и LI click. Root semantic соответствует nav, прежний class остаётся на ul; item охватывает страницы, prev/next и simple counter, исключая jumps. Context/local style priority, raw semantic props с явным resolved size, source locale aliases и сохранённый camelCase словарь. 115 CSS rules с двумя media scopes, source jump/ellipsis SVG и существующая MIT-лицензия. CSS objects and CSS text apply to direct style and root/item slots. The pinned comparison covers provider and local precedence, zero and clear values, and independent pagination state. A Table pager receives its authored slot layers before its own direct style."
+          "note": "OriginalElement snippet содержит готовый native button; info заменяет cloneElement и LI click. Prev/next/jump icons принимают вложенные массивы с текстом, 0 и snippets. Source UMD подтверждает порядок текста и реактивное обновление в normal LTR и simple RTL; SSR проверяет авторскую разметку. Root semantic соответствует nav, прежний class остаётся на ul; item охватывает страницы, prev/next и simple counter, исключая jumps. Context/local style priority, raw semantic props с явным resolved size, source locale aliases и сохранённый camelCase словарь. 115 CSS rules с двумя media scopes, source jump/ellipsis SVG и существующая MIT-лицензия. CSS objects and CSS text apply to direct style and root/item slots. The pinned comparison covers provider and local precedence, zero and clear values, and independent pagination state. A Table pager receives its authored slot layers before its own direct style."
         },
         {
           "id": "layout-lifecycle",

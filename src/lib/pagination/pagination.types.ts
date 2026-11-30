@@ -1,10 +1,10 @@
 import type { Snippet } from 'svelte';
-import type { ComponentSize, PaginationLocale, SelectOption } from '../types';
+import type { ComponentSize, PaginationLocale, RenderEmptyContent, SelectOption } from '../types';
 import type { SelectProps } from '../select/select.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type PaginationItemType = 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next';
-export type PaginationContent = string | number | boolean | null | Snippet;
+export type PaginationContent = Exclude<RenderEmptyContent, undefined>;
 
 export interface PaginationItemInfo {
   disabled: boolean;

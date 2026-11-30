@@ -55,8 +55,8 @@ as the displayed current page is unchanged. Selecting a size resets
 the draft to the displayed page. `showQuickJumper=true` adds a numeric
 input. Enter and blur outside the paging controls navigate to the
 entered page. `{ goButton: true }` adds confirmation and disables
-navigation on blur. `goButton` also accepts text or a Snippet. The quick
-jumper is available in simple mode. Its button commits the simple
+navigation on blur. `goButton` also accepts text, snippets, and nested arrays.
+The quick jumper is available in simple mode. Its button commits the simple
 input first and then the quick-jump value. Blurring the simple input
 retains its usual commit behavior. The quick jumper and its button
 are hidden for a single page. The nested React `li` in the jumper is
@@ -86,9 +86,15 @@ defaults and checks threshold order. [Browser tests](../../../tests/browser/conf
 native button. `info` holds `disabled`, `active`, `label`, `title`, and
 `onClick` for a custom native control. This replaces ReactNode and
 `cloneElement` or list item click handling. `prevIcon`, `nextIcon`,
-`jumpPrevIcon`, and `jumpNextIcon` accept text or a decorative Snippet.
+`jumpPrevIcon`, and `jumpNextIcon` accept text, decorative snippets, and nested
+arrays. Numbers inside arrays render as text, including zero.
 The default jump and ellipsis icons come from `@ant-design/icons-svg`
 4.6.0 under the existing license. [MIT license](../../../src/lib/vendor/LICENSE.ant-design-icons)
+
+The structured content checks cover icon text order and quick-jump updates in
+normal and simple modes. Updating the caption preserves the input, draft,
+selection, and focus until confirmation.
+[React measurements](../../../tests/browser/fixtures/ant-design-pagination-content-reference.json) · [Browser](../../../tests/browser/pagination/pagination-content.spec.ts)
 
 `showSizeChanger` accepts a boolean or supported Select props. Its
 custom `onChange` runs when the selected size changes and receives

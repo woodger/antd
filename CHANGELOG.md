@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Pagination navigation icons and quick-jump labels.
 - Render structured ColorPicker preset labels in their collapsible headings.
 - Render structured Checkbox, Radio, and Switch labels, including group options.
 - Flatten authored Space and Space.Compact child lists and render structured separators and addons.

@@ -25,6 +25,7 @@
     PaginationSizeChangerProps
   } from './pagination.types';
   import PaginationControl from './PaginationControl.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import Select from '../select/Select.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getPaginationPrefixCss } from './pagination-prefix.engine';
@@ -398,6 +399,7 @@
 
 {#snippet content(node: PaginationContent | undefined)}
   {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
 
