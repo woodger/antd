@@ -5,6 +5,8 @@
   import { getTypographyPrefixCss } from './typography-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { TypographySlots } from './typography.types';
 
   let {
@@ -28,8 +30,8 @@
     class?: string;
     rootClassName?: string;
     classNames?: TypographySlots;
-    styles?: TypographySlots;
-    style?: string;
+    styles?: TypographySlots<CSSStyle>;
+    style?: CSSStyle;
     children?: Snippet;
     nativeElement?: HTMLElement;
     attributes?: Record<string, unknown>;
@@ -41,6 +43,7 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-typography');
   let prefixCss = $derived(runtimeStyles && getTypographyPrefixCss(prefixCls));
+  let rootStyle = $derived(inlineStyleText(componentTheme.style, styles.root, style));
 </script>
 
 {#snippet content()}{@render children?.()}{/snippet}
@@ -50,7 +53,7 @@
     class={[prefixCls, componentTheme.className,
       direction === 'rtl' && `${prefixCls}-rtl`, className, rootClassName,
       'ant-typography-css-var', config.theme.compact && 'ant-typography-compact', classNames.root]}
-    style={[componentTheme.style, styles.root, style].filter(Boolean).join(';')}
+    style={rootStyle}
     style:-webkit-line-clamp={clamp ?? null}>
     {@render content()}
   </svelte:element>
@@ -60,7 +63,7 @@
   class={[prefixCls, componentTheme.className,
     direction === 'rtl' && `${prefixCls}-rtl`, className, rootClassName,
     'ant-typography-css-var', config.theme.compact && 'ant-typography-compact', classNames.root]}
-  style={[componentTheme.style, styles.root, style].filter(Boolean).join(';')}>
+  style={rootStyle}>
     {@render content()}
   </svelte:element>
 {/if}

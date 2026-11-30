@@ -1,0 +1,648 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "observationsCaptures": 2,
+    "captureSha256": "3966f6565f6b4bee2518eeb13fe0c5c02053e76e9837628d66f05a9e787da9fb"
+  },
+  "settings": {
+    "profiles": [
+      "article",
+      "text",
+      "title",
+      "link",
+      "actions",
+      "clamp",
+      "edit"
+    ],
+    "provider": {
+      "style": {
+        "outlineOffset": 7,
+        "--probe-owner": "provider"
+      },
+      "slots": {
+        "root": {
+          "outlineOffset": 4,
+          "--probe-root": "provider"
+        },
+        "actions": {
+          "marginInlineStart": 7,
+          "--probe-actions": "provider"
+        },
+        "action": {
+          "opacity": 0.8,
+          "--probe-action": "provider"
+        },
+        "textarea": {
+          "outlineOffset": 6,
+          "color": "rgb(20, 22, 60)"
+        }
+      },
+      "textArea": {
+        "outlineOffset": 10,
+        "--probe-input": "provider"
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "--probe-owner": "local",
+          "WebkitLineClamp": 9
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 5
+          },
+          "actions": {
+            "marginInlineStart": 0
+          },
+          "action": {
+            "opacity": 0
+          },
+          "textarea": {
+            "outlineOffset": 0,
+            "--probe-input": "local"
+          }
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "--probe-owner": "",
+          "WebkitLineClamp": null
+        },
+        "slots": {
+          "root": {
+            "--probe-root": ""
+          },
+          "actions": {
+            "marginInlineStart": null,
+            "--probe-actions": ""
+          },
+          "action": {
+            "opacity": null,
+            "--probe-action": ""
+          },
+          "textarea": {
+            "outlineOffset": null,
+            "color": null,
+            "--probe-input": ""
+          }
+        }
+      },
+      {
+        "direct": {},
+        "slots": {}
+      }
+    ],
+    "content": "A long paragraph that has enough words to exercise native CSS line clamping. The line count is set by ellipsis.rows. This text remains the editable source.",
+    "parts": {
+      ".probe-actions .probe-operations": [
+        "margin-inline-start",
+        "--probe-actions"
+      ],
+      ".probe-actions .probe-action": [
+        "opacity",
+        "--probe-action"
+      ],
+      ".probe-edit textarea": [
+        "outline-offset",
+        "color",
+        "--probe-input"
+      ],
+      ".probe-article": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-text": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-title": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-link": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-actions": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-clamp": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ],
+      ".probe-edit": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "-webkit-line-clamp"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        ".probe-actions .probe-operations": [
+          {
+            "own": {
+              "margin-inline-start": "0px",
+              "--probe-actions": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions .probe-action": [
+          {
+            "own": {
+              "opacity": "0",
+              "--probe-action": "provider"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0",
+              "--probe-action": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit textarea": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "color": "rgb(20, 22, 60)",
+              "--probe-input": "local"
+            },
+            "same": true
+          }
+        ],
+        ".probe-article": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": "9"
+            },
+            "same": true
+          }
+        ],
+        ".probe-text": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-title": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-link": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-clamp": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": "2"
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-owner": "local",
+              "-webkit-line-clamp": "9"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "draft": "Edited draft",
+        "selection": [
+          1,
+          4
+        ],
+        "events": []
+      }
+    },
+    {
+      "slots": {
+        ".probe-actions .probe-operations": [
+          {
+            "own": {
+              "margin-inline-start": "",
+              "--probe-actions": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions .probe-action": [
+          {
+            "own": {
+              "opacity": "",
+              "--probe-action": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "--probe-action": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit textarea": [
+          {
+            "own": {
+              "outline-offset": "",
+              "color": "",
+              "--probe-input": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-article": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-text": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-title": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-link": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-clamp": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": "2"
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-owner": "",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "draft": "Edited draft",
+        "selection": [
+          1,
+          4
+        ],
+        "events": []
+      }
+    },
+    {
+      "slots": {
+        ".probe-actions .probe-operations": [
+          {
+            "own": {
+              "margin-inline-start": "7px",
+              "--probe-actions": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions .probe-action": [
+          {
+            "own": {
+              "opacity": "0.8",
+              "--probe-action": "provider"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "--probe-action": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit textarea": [
+          {
+            "own": {
+              "outline-offset": "6px",
+              "color": "rgb(20, 22, 60)",
+              "--probe-input": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-article": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-text": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-title": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-link": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-clamp": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": "2"
+            },
+            "same": true
+          }
+        ],
+        ".probe-edit": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-owner": "provider",
+              "-webkit-line-clamp": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "draft": "Edited draft",
+        "selection": [
+          1,
+          4
+        ],
+        "events": []
+      }
+    }
+  ],
+  "afterCancel": [
+    "cancel"
+  ],
+  "staleActions": [
+    {
+      "group": [
+        {
+          "own": {
+            "margin-inline-start": "0px",
+            "--probe-actions": "provider"
+          },
+          "same": true
+        }
+      ],
+      "buttons": [
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        },
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        }
+      ]
+    },
+    {
+      "group": [
+        {
+          "own": {
+            "margin-inline-start": "0px",
+            "--probe-actions": "provider"
+          },
+          "same": true
+        }
+      ],
+      "buttons": [
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        },
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        }
+      ]
+    },
+    {
+      "group": [
+        {
+          "own": {
+            "margin-inline-start": "0px",
+            "--probe-actions": "provider"
+          },
+          "same": true
+        }
+      ],
+      "buttons": [
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        },
+        {
+          "own": {
+            "opacity": "0",
+            "--probe-action": "provider"
+          },
+          "same": true
+        }
+      ]
+    }
+  ]
+}

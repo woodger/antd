@@ -846,6 +846,19 @@
           "note": "Class/style и slot callbacks; локальный style имеет приоритет. Callback получает resolved prefixCls/direction и фактический component. Locale.typography и исходный Text alias; локальный direction, heading tokens compact, dark/RTL и доступный focus."
         },
         {
+          "id": "css-object-styles",
+          "title": "CSS-объекты Typography, панели действий и редактора",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-typography-css-object-reference.json",
+            "tests/browser/style/typography-css-object.spec.ts",
+            "tests/package/style/typography-css-object.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "CSS-строки и объекты поддержаны на Typography и Text/Title/Paragraph/Link, включая четыре слота и прямые стили. React UMD сверяет порядок, очистку TextArea defaults, расчётный line-clamp, черновик, выделение, фокус и Escape. Raw наблюдение показывает старый CSS кнопок после styles-only update из-за Ellipsis memo. Массив children с тем же текстом обновляет CSS на исходных React узлах. Svelte обновляет слоты при изменении стилей."
+        },
+        {
           "id": "ssr-lifecycle",
           "title": "SSR без DOM, очистка ресурсов и доступные native controls",
           "state": "supported",

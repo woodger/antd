@@ -112,6 +112,13 @@ Theme changes preserve the DOM, editor draft, selection, focus, and any
 pending async copy. Without the upstream theme, the previous CSS defaults
 apply.
 
+Direct `style` and the `root`, `actions`, `action`, and `textarea`
+slots accept CSS text and objects. A property set to `null` clears its
+inline declaration, including styles from `ConfigProvider.textArea`.
+Local `style` follows the semantic root styles, and multiline ellipsis
+sets the line clamp on the content view.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-typography-css-object-reference.json)
+
 Tooltip uses the shared native popover inside the root in place of a
 React portal to the body. It supports the 12 shared placements,
 `getPopupContainer`, `getTooltipContainer`, color, local popup
@@ -124,13 +131,18 @@ panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and
 scroll containers. [Tooltip contract](tooltip.md#shared-tooltip-for-multiple-triggers)
 
-Upstream Ellipsis memoization overlooks prefix changes. Inside a nested
-provider, copy and edit buttons can retain old classes and lose their
+Upstream Ellipsis memoization overlooks prefix and semantic style changes.
+Inside a nested provider, copy and edit buttons can retain old classes and lose their
 styles. The prefix reference records raw live measurements and a fresh
 mount with the same public props. The Svelte implementation updates
 action classes with the root. The prefix fixture is
 `?fixture=typography-prefix`. [Prefix reference](../../../tests/browser/fixtures/ant-design-typography-prefix-reference.json) ·
 [Browser tests](../../../tests/browser/typography/typography-prefix.spec.ts) · [SSR tests](../../../tests/package/typography/typography-prefix.ssr.test.ts)
+
+The CSS object reference records the stale action styles after a style
+update. Supplying a new children array with the same text refreshes the
+styles on the original React nodes. Svelte applies slot updates to the
+action group and buttons directly.
 
 Action width is checked against a DOM and CSS snapshot of Ant Design
 6.6.8 in an isolated ShadowRoot. This uses the current browser's fonts
