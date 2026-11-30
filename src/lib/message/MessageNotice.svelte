@@ -4,6 +4,7 @@
   import { onDestroy, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import type { Attachment } from 'svelte/attachments';
+  import RenderContent from '../RenderContent.svelte';
   import Icon from '../icon/Icon.svelte';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import { inheritedComponentThemeStyle } from '../theme/theme-component-style.engine';
@@ -192,7 +193,7 @@
     <div data-ant-message-title
       class={[`${prefixCls}-notice-title`, appearance.classes.title, notice.classNames?.title]}
       style={serializeInlineStyleLayers([appearance.styles.title, notice.styles?.title])}
-    >{#if typeof notice.content === 'function'}{@render notice.content()}{:else if typeof notice.content !== 'boolean'}{notice.content}{/if}</div>
+    ><RenderContent value={notice.content} /></div>
   {/if}
 {/snippet}
 
@@ -228,7 +229,8 @@
           notice.classNames?.icon
         ]} style={serializeInlineStyleLayers([appearance.styles.icon, notice.styles?.icon])}
           aria-hidden="true"
-        >{#if typeof icon === 'function'}{@render icon()}{:else if icon !== undefined}{icon}{:else if typeIcon}<Icon name={typeIcon} />{/if}</span>
+        >{#if icon !== undefined}<RenderContent value={icon} />
+          {:else if typeIcon}<Icon name={typeIcon} />{/if}</span>
         {@render title()}
       </div>
     {:else}

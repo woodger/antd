@@ -29,18 +29,20 @@ independent queues. Each instance supports one mounted MessageHolder.
 ```
 
 `open` accepts `MessageConfig` with required `content`. `info`,
-`success`, `warning`, `error`, and `loading` accept a scalar value, a
-passive Snippet, or an object with `content`. Numbers, including 0, render
-as text. Booleans and `null` yield empty content. After the first
-argument, pass `duration` and `onClose` or just `onClose`. Positional
-arguments override object fields.
+`success`, `warning`, `error`, and `loading` accept content directly
+or an options object with `content`. Content accepts scalars, passive
+Snippets, and nested readonly arrays of these values. Numbers, including
+0, render as text. Booleans and `null` yield empty content. After the
+first argument, pass `duration` and `onClose` or just `onClose`.
+Positional arguments override object fields.
 
 A typed method sets its own `type`. `open` defaults to `info`.
-`type: null` gives a neutral message. `icon` accepts a decorative
-Snippet or scalar. Without a custom icon, the type uses its standard
+`type: null` gives a neutral message. `icon` accepts the same
+content as a decorative slot. An explicit array retains the slot
+even when empty. Without a custom icon, the type uses its standard
 icon, which spins for `loading`. `onClick` receives a native event
 with the message root in `currentTarget`. Use passive elements in
-content and icon Snippets.
+content and icon Snippets. [React 6.6.8 arrays](../../../tests/browser/fixtures/ant-design-notice-arrays-reference.json)
 
 `duration` is in seconds and defaults to 3. Zero disables automatic
 removal. `createMessage` captures default `duration`,
@@ -56,7 +58,8 @@ on hover.
 Keys are strings or numbers. Zero and the empty string are valid.
 Reusing an active key updates content in place, restarts the
 duration, and replaces `onClose`. All handles for that active message
-wait for the same completion. An exiting key can reopen as a
+wait for the same completion. Direct edits to reactive array entries
+update the existing message and keep its current deadline. An exiting key can reopen as a
 separate message, which the old handle cannot close. `destroy(key)`
 closes a key. `destroy()` closes the instance's entire queue. Other
 instances are independent.

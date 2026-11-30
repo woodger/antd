@@ -15,6 +15,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   and Popconfirm actions, including custom loading indicators.
 - Render direct FloatButton tooltip arrays as Tooltip content.
 - Support nested content and direct footers in Modal and its confirmations.
+- Render nested content arrays in Message, Notification, and their App APIs.
 
 ### Fixed
 

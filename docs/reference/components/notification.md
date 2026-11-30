@@ -28,8 +28,10 @@ independent queues.
 `open`, `success`, `info`, `warning`, and `error` accept a
 `NotificationConfig` object and return `void`. `open` without `type`
 shows a card without a status icon. Typed methods set their own
-`type`. `title` and `description` accept text, numbers, or Snippets.
-Zero renders as a number. An empty string removes that area.
+`type`. `title`, `description`, `actions`, `icon`, and `closeIcon`
+accept scalars, Snippets, and nested readonly arrays. Zero renders
+as a number. An empty title or description string removes that area.
+An explicit array retains its slot even when empty.
 `icon` and `closeIcon` are decorative. Actions can go in `actions` or
 `description`. `class` and `style` apply to the card. `props` adds
 root `div` attributes, including `data-*` and ARIA. Direct
@@ -37,6 +39,7 @@ root `div` attributes, including `data-*` and ARIA. Direct
 By default, the name comes from `title` and the accessible description
 from `description`. `onClick` receives a native event with the card as
 `currentTarget`. The close button stops it from bubbling.
+[React 6.6.8 arrays](../../../tests/browser/fixtures/ant-design-notice-arrays-reference.json)
 
 `duration` is in seconds and defaults to 4.5. Zero and `false`
 disable automatic removal. Negative and non-finite values use the
@@ -56,8 +59,10 @@ Per-card `showProgress: false` overrides the queue setting.
 Keys are strings or numbers, including 0 and the empty string.
 Reusing an active key updates content in place, restarts duration,
 and replaces `onClose`. Within a placement, unchanged Snippets and
-their controls retain their instances. Changing placement moves the
-card to another group and recreates the Snippets. Reopening an
+their controls retain their instances. An array Snippet stays mounted
+when its position is unchanged. Direct edits to reactive array entries
+keep the existing deadline. Changing placement moves the card to another
+group and recreates the Snippets. Reopening an
 exiting key creates a separate card. A late finish from the old
 animation leaves the new card intact. `destroy(key)` closes the key.
 `destroy()` closes the full instance queue. `maxCount` limits the

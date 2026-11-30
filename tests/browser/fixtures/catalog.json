@@ -645,6 +645,11 @@
     "root": "message-fixture"
   },
   {
+    "id": "notice-arrays",
+    "module": "./NoticeArrayFixtures.svelte",
+    "root": "notice-arrays-fixture"
+  },
+  {
     "id": "message-prefix",
     "module": "./MessagePrefixFixtures.svelte",
     "root": "message-prefix-fixture"

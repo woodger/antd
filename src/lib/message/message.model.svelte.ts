@@ -53,7 +53,8 @@ export function createMessage(initial: MessageOptions = {}) {
       duration?: number | (() => void),
       onClose?: () => void
     ) => {
-      const config = content !== null && typeof content === 'object' ? content : { content };
+      const config = content !== null && typeof content === 'object' && 'content' in content
+        ? content : { content };
       return open({
         ...config,
         type,

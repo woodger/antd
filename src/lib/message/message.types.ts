@@ -1,10 +1,11 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { RenderEmptyContent } from '../types';
 import type { createMessage } from './message.model.svelte.js';
 
 export type MessageType = 'info' | 'success' | 'warning' | 'error' | 'loading';
 export type MessageKey = string | number;
-export type MessageContent = string | number | boolean | null | Snippet;
+/** Text, Snippets, and other leaves can be combined in nested readonly arrays. */
+export type MessageContent = Exclude<RenderEmptyContent, undefined>;
 
 export type MessageSemanticName = 'list' | 'listContent' | 'root' | 'wrapper' | 'icon' | 'title';
 export type MessageSemanticSlots = Partial<Record<MessageSemanticName, string>>;

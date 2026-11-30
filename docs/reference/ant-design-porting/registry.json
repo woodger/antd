@@ -25456,6 +25456,22 @@
           "note": "Слоты list, listContent, root, wrapper, icon, title. Объекты и функции с props, слои провайдера, настроек holder и записи, явный inline style, class, иконка и нативный onClick. Исходный UMD и Svelte проверены по видимым классам, CSS values, составу DOM и currentTarget."
         },
         {
+          "id": "nested-notice-content",
+          "title": "Nested content and icons in Message methods and App",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/message/MessageNotice.svelte",
+            "src/lib/message/message.model.svelte.ts",
+            "docs/reference/components/message.md",
+            "tests/browser/fixtures/ant-design-notice-arrays-reference.json",
+            "tests/browser/notice/notice-arrays.spec.ts",
+            "tests/browser/notice/notice-arrays-hydration.spec.ts",
+            "tests/package/notice/notice-arrays.ssr.test.ts"
+          ],
+          "note": "Два прогона UMD 6.6.8 подтверждают прямой массив в типизированном методе, объект с content, число 0, пустой слот иконки, активное обновление по ключу и App. Svelte сохраняет пассивную роль и приоритет позиционных аргументов. Реактивный массив обновляет существующий DOM без перезапуска таймера, SSR и гидратация сохраняют авторские узлы при переносе."
+        },
+        {
           "id": "contextual-placement",
           "title": "Контейнер, stack и CSS-переходы Message",
           "state": "supported",
@@ -26326,6 +26342,21 @@
             "docs/reference/components/notification.md"
           ],
           "note": "В закреплённом UMD явный width:undefined даёт close22px в x1330, но elementFromPoint его центра попадает на html из-за clipping списка. Native relative layout сохраняется, реальный click закрывает уведомление. При zero-metrics source actions имеет ширину73.4688px вне карточки0px; native max-width100% и min24/padding0 close сохранены. В общей матрице эквивалентные root/actions max-width100%, min24 close и text min0/anywhere guards задаются Source через public semantic styles; unadapted/source zero geometry записана отдельно для разбора. Никакой имитации недоступного Source click не добавлено."
+        },
+        {
+          "id": "nested-notice-content",
+          "title": "Nested title, description, actions and icons in Notification and App",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/notification/NotificationNotice.svelte",
+            "docs/reference/components/notification.md",
+            "tests/browser/fixtures/ant-design-notice-arrays-reference.json",
+            "tests/browser/notice/notice-arrays.spec.ts",
+            "tests/browser/notice/notice-arrays-hydration.spec.ts",
+            "tests/package/notice/notice-arrays.ssr.test.ts"
+          ],
+          "note": "UMD 6.6.8 сверяет порядок вложенных значений, 0 и пустые массивы, локальную и унаследованные иконки закрытия, очередь callbacks и App. Обновление ключа сохраняет DOM и фокус вложенного действия. Реактивное изменение сохраняет текущий таймер, а SSR и гидратация удерживают ARIA имя, описание и исходные узлы."
         },
         {
           "id": "extended-notification-api",

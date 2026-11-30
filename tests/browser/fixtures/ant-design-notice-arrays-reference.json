@@ -1,0 +1,792 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "rcNotification": {
+      "version": "2.1.1",
+      "sha256": "1518d910620d72d29d91564d0c26757a4892a288f7cc1b3115a8ee0c81157c11"
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "name": "message-open",
+      "family": "message",
+      "variant": "open",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Message 1 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-typed",
+      "family": "message",
+      "variant": "typed",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Message 1 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "",
+            "glyph": true,
+            "marks": []
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-typed-options",
+      "family": "message",
+      "variant": "typed-options",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Message 1 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-zero",
+      "family": "message",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "description": null,
+          "icon": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-empty",
+      "family": "message",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "description": null,
+          "icon": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-update",
+      "family": "message",
+      "variant": "update",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Message 1 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        },
+        {
+          "frame": "updated",
+          "root": true,
+          "title": {
+            "text": "Message 2 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "Icon 2 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": null,
+          "actions": null,
+          "retained": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "message-app",
+      "family": "message",
+      "variant": "app",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Message 1 Message",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Message"
+              ]
+            ]
+          },
+          "description": null,
+          "icon": {
+            "text": "",
+            "glyph": true,
+            "marks": []
+          },
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-mixed",
+      "family": "notification",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Close"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-zero",
+      "family": "notification",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "description": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "icon": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "close": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "actions": {
+            "text": "0",
+            "glyph": false,
+            "marks": []
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-empty",
+      "family": "notification",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "description": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "icon": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "close": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "actions": {
+            "text": "",
+            "glyph": false,
+            "marks": []
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-provider",
+      "family": "notification",
+      "variant": "provider",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "ProviderClose 1 ProviderClose",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "ProviderClose"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-holder",
+      "family": "notification",
+      "variant": "holder",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "HolderClose 1 HolderClose",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "HolderClose"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-closable",
+      "family": "notification",
+      "variant": "closable",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Close"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        },
+        {
+          "frame": "closed",
+          "root": false,
+          "title": null,
+          "description": null,
+          "icon": null,
+          "close": null,
+          "actions": null,
+          "retained": null,
+          "events": [
+            "button",
+            "close"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notification-update",
+      "family": "notification",
+      "variant": "update",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Close"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        },
+        {
+          "frame": "updated",
+          "root": true,
+          "title": {
+            "text": "Title 2 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 2 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 2 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "Close 2 Close",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Close"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 2 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "notification-app",
+      "family": "notification",
+      "variant": "app",
+      "frames": [
+        {
+          "frame": "initial",
+          "root": true,
+          "title": {
+            "text": "Title 1 Title",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Title"
+              ]
+            ]
+          },
+          "description": {
+            "text": "Description 1 Description",
+            "glyph": false,
+            "marks": [
+              [
+                "strong",
+                "Description"
+              ]
+            ]
+          },
+          "icon": {
+            "text": "Icon 1 Icon",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Icon"
+              ]
+            ]
+          },
+          "close": {
+            "text": "Close 1 Close",
+            "glyph": false,
+            "marks": [
+              [
+                "i",
+                "Close"
+              ]
+            ]
+          },
+          "actions": {
+            "text": "Action 1 Action",
+            "glyph": false,
+            "marks": [
+              [
+                "button",
+                "Action"
+              ]
+            ]
+          },
+          "retained": null,
+          "events": []
+        }
+      ]
+    }
+  ]
+}

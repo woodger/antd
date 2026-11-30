@@ -1,5 +1,5 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { RenderEmptyContent } from '../types';
 import type { createNotification } from './notification.model.svelte.js';
 
 export type NotificationType = 'success' | 'info' | 'warning' | 'error';
@@ -11,7 +11,8 @@ export type NotificationPlacement =
   | 'bottomLeft'
   | 'bottomRight';
 export type NotificationKey = string | number;
-export type NotificationContent = string | number | boolean | null | Snippet;
+/** Text, Snippets, and other leaves can be combined in nested readonly arrays. */
+export type NotificationContent = Exclude<RenderEmptyContent, undefined>;
 
 export type NotificationSemanticName = 'list' | 'listContent' | 'root' | 'wrapper' | 'icon'
   | 'section' | 'title' | 'description' | 'actions' | 'close' | 'progress';
