@@ -6,7 +6,8 @@ export function normalizeSegmentedOptions<Value extends SegmentedValue>(
   return options.map(option => typeof option === 'object' ? {
     ...option,
     title: option.title
-      ?? (!option.icon && (typeof option.label === 'string' || typeof option.label === 'number')
+      ?? (!option.icon && (typeof option.label === 'string' || typeof option.label === 'number'
+        || typeof option.label === 'boolean')
         ? String(option.label)
         : undefined)
   } : { value: option, label: String(option), title: String(option) });

@@ -1,0 +1,1084 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1000,
+      "height": 780
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "d69d40411ad5d8f8f54bfecdc088c0db16f38863ba5e33a18f2578f977356b09"
+  },
+  "settings": {
+    "profiles": [
+      "horizontal",
+      "vertical-rtl"
+    ],
+    "choice": "rich",
+    "next": "both",
+    "titles": [
+      "Draft ",
+      "Final "
+    ],
+    "emphasis": [
+      "brief",
+      "report"
+    ],
+    "icons": [
+      "A",
+      "B"
+    ]
+  },
+  "cases": [
+    {
+      "profile": "horizontal",
+      "frames": [
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Draft brief 0",
+              "title": null,
+              "authoredLabel": "brief",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "A0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "A0",
+                "authored": "A",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": []
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": []
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": true,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": [
+            "rich"
+          ]
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": true,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": [
+            "rich",
+            "both"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "vertical-rtl",
+      "frames": [
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Draft brief 0",
+              "title": null,
+              "authoredLabel": "brief",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "A0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "A0",
+                "authored": "A",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": []
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": []
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": true,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": [
+            "rich"
+          ]
+        },
+        {
+          "body": [
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "Final report 0",
+              "title": null,
+              "authoredLabel": "report",
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": true,
+              "disabled": false,
+              "text": "B0Open 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": "Open 0",
+              "icon": {
+                "text": "B0",
+                "authored": "B",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": true,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "I0",
+              "title": "Icon choice",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": {
+                "text": "I0",
+                "authored": "I",
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "0",
+              "title": "0",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "Empty glyph",
+              "authoredLabel": null,
+              "labelSpan": "",
+              "icon": {
+                "text": "",
+                "authored": null,
+                "css": [
+                  "rgb(38, 82, 135)",
+                  "2px"
+                ],
+                "className": true
+              },
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": false,
+              "text": "",
+              "title": "false",
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            },
+            {
+              "value": "on",
+              "checked": false,
+              "disabled": true,
+              "text": "Unavailable 0",
+              "title": null,
+              "authoredLabel": null,
+              "labelSpan": null,
+              "icon": null,
+              "focused": false,
+              "same": true
+            }
+          ],
+          "selection": "on",
+          "events": [
+            "rich",
+            "both"
+          ]
+        }
+      ]
+    }
+  ]
+}

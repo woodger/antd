@@ -1,15 +1,14 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 
 export type SegmentedValue = string | number;
 export interface SegmentedOption<Value extends SegmentedValue = SegmentedValue> {
   value: Value;
   /** Next to the icon, an empty string doesn't create a text span; the numerical 0 is displayed. */
-  label?: string | number | Snippet;
-  icon?: Snippet;
+  label?: RenderEmptyContent;
+  icon?: RenderEmptyContent;
   title?: string;
   'aria-label'?: string;
   disabled?: boolean;

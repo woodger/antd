@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Segmented option labels and icons.
 - Render structured Progress formatter output in indicators and small-circle tooltips.
 - Render structured Rate characters in both star layers.
 - Render structured preset labels in date and time pickers.

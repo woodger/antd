@@ -21829,6 +21829,21 @@
           "note": "Class/style и classNames/styles root/item/label/icon, object/function callbacks и undefined return. Context/local classes объединяются; root styles следуют context slots→context style→local slots→local style. Вложенный undefined наследует record, {} и собственный record заменяют его целиком; siblings изолированы. Callbacks сохраняют local size и исходные defaults shape. Live config сохраняет value, DOM/radio/focus/ref и не вызывает onChange. Лишний whitespace между icon и label удалён по исходной геометрии; SSR не создаёт DOM/refs/animation/timers."
         },
         {
+          "id": "structured-option-content",
+          "title": "Вложенные подписи и иконки Segmented",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/segmented/segmented.types.ts",
+            "src/lib/segmented/Segmented.svelte",
+            "tests/browser/fixtures/ant-design-segmented-content-reference.json",
+            "tests/browser/segmented/segmented-content.spec.ts",
+            "tests/package/segmented/segmented-content.ssr.test.ts",
+            "docs/reference/components/segmented.md"
+          ],
+          "note": "Подписи и иконки рендерят вложенные readonly-массивы и Snippets. Два захвата UMD сверяют отдельные spans, число 0, boolean, title и стили иконки. Обновление содержимого сохраняет radio DOM, а выбор мышью и клавишами передаёт значение и удерживает native focus и FormData в горизонтальном режиме и вертикальном RTL. SSR проверяет поддерево и доступное имя опции с одной иконкой."
+        },
+        {
           "id": "css-object-styles",
           "title": "CSS-объекты стилей Segmented",
           "state": "supported",
