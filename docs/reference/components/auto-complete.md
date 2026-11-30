@@ -52,6 +52,10 @@ defaults to false. [Select list behavior](select.md#select)
 visited panel and the editor keeps its text and caret through the
 leave phase. [Popup motion](select.md#popup-motion)
 
+`choiceTransitionName` follows Select's inherited option. Semantic
+callbacks receive the supplied value. The editor consumes the setting
+before forwarding DOM attributes. [Select motion reference](select.md#popup-motion)
+
 GetPopupContainer receives the Select root, including with a custom input
 or textarea. A local function overrides ConfigProvider.getPopupContainer.
 Undefined inherits it. The getter runs in the browser after opening.

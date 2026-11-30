@@ -2448,6 +2448,11 @@
     "root": "select-popup-motion-fixture"
   },
   {
+    "id": "choice-transition",
+    "module": "./ChoiceTransitionFixtures.svelte",
+    "root": "choice-transition-fixture"
+  },
+  {
     "id": "select-alignment",
     "module": "./SelectAlignmentFixtures.svelte",
     "root": "select-alignment-fixture"

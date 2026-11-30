@@ -534,6 +534,11 @@ takes precedence and uses `${selectPrefix}-dropdown-${animation}`.
 Custom names use consumer CSS. Set `theme.token.motion` to
 `false` to prepare and position the panel without an active effect.
 
+The inherited `choiceTransitionName` is available to semantic callbacks.
+rc-select 1.10.1 consumes the setting before passing attributes to the
+DOM. Changes to choices use the current immediate rendering.
+[React and browser checks](../../../tests/browser/select/choice-transition.spec.ts)
+
 The first opening uses `appear` and later openings use `enter`.
 Closing updates `aria-expanded` and disables pointer interaction
 as `leave` begins. Reopening during leave keeps the panel.

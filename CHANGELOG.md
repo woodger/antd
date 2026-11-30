@@ -18,6 +18,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render nested content arrays in Message, Notification, and their App APIs.
 - Infer Cascader and Panel path types from the option value field, including
   nullable values.
+- Accept the inherited `choiceTransitionName` in Cascader, Select, and
+  AutoComplete, with the same semantic and DOM boundaries as rc-select.
 
 ### Fixed
 

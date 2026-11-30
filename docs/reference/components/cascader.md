@@ -177,6 +177,11 @@ An empty `transitionName` disables that default. Custom names use consumer CSS.
 The bundled slide and move styles are shared with TreeSelect. A custom local
 prefix names the popup and an inherited prefix names the default motion.
 
+The inherited `choiceTransitionName` is available to semantic callbacks.
+The Select control consumes it before forwarding DOM attributes. Changes
+to choices use the current immediate rendering.
+[React and browser checks](../../../tests/browser/select/choice-transition.spec.ts)
+
 The popup runs appear, enter, and leave phases. Closing updates `aria-expanded`
 and disables pointer interaction immediately. The panel stays visible through
 leave and then becomes hidden. Reopening during leave keeps the same panel
@@ -198,8 +203,7 @@ the editor and shell through hydration.
 
 Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
-SSR avoids DOM access and `loadData` calls. The inherited `choiceTransitionName`
-prop is pending. rc-select 1.10.1 drops it from the attributes before rendering.
+SSR avoids DOM access and `loadData` calls.
 React-specific components, refs and warnings, and fully generic semantic props
 remain open.
 

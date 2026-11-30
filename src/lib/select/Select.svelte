@@ -124,6 +124,7 @@
     defaultOpen,
     animation,
     transitionName,
+    choiceTransitionName: _choiceTransitionName,
     placement,
     popupAlign,
     builtinPlacements,

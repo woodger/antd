@@ -256,6 +256,8 @@ export interface SelectProps<
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */
   transitionName?: string;
+  /** Inherited option consumed by rc-select 1.10.1 without starting choice motion. */
+  choiceTransitionName?: string;
   /** Physical popup corner. Defaults to bottomLeft or bottomRight in RTL. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
   /** Shallow overrides for the alignment entry selected by placement. */

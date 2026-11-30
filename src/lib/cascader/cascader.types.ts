@@ -86,6 +86,7 @@ export interface CascaderSemantic {
     status?: FormValidateStatus;
     animation?: string;
     transitionName?: string;
+    choiceTransitionName?: string;
     popupAlign?: CascaderPopupAlign;
     builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
     /** The remaining source props pass through as provided. Narrow their types before use. */
@@ -251,6 +252,8 @@ export interface CascaderProps<
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */
   transitionName?: string;
+  /** Inherited option consumed by rc-select 1.10.1 without starting choice motion. */
+  choiceTransitionName?: string;
   /**
    * The local getter overrides ConfigProvider. Custom children provide their own DOM trigger.
    * CascaderPanel uses no popup container.

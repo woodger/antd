@@ -5324,6 +5324,19 @@
           "note": "The shared Select frame handles appear, enter and leave. Repeated Ant Design 6.6.8 UMD captures cover the default name, animation precedence with a local prefix, an empty transition name, and suppressed opening without suggestions. Escape preserves query, caret and focus. The visited panel retains its node. Initially open SSR emits a closed editor that retains its identity through strict hydration."
         },
         {
+          "id": "choice-transition-option",
+          "title": "Inherited choiceTransitionName in the Select control",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ChoiceTransitionFixtures.svelte",
+            "tests/browser/fixtures/ant-design-choice-transition-reference.json",
+            "tests/browser/select/choice-transition.spec.ts",
+            "tests/package/select/choice-transition.ssr.test.ts"
+          ],
+          "note": "The Ant Design 6.6.8 declarations inherit the current rc-select 1.10.1 option. SelectInput consumes it before forwarding trigger attributes. Two equal UMD captures cover raw semantic props, live renaming, controlled tag or editor updates, retained focus and DOM, and absence of choice classes or motion. Typed Svelte templates and SSR preserve the same property boundary."
+        },
+        {
           "id": "source-select-theme",
           "title": "Общий Select token scope, options/groups и custom Input composition",
           "state": "supported",
@@ -6127,13 +6140,26 @@
         },
         {
           "id": "advanced-api",
-          "title": "Inherited choice motion prop, React-specific API and generic semantic props",
+          "title": "React-specific APIs and generic semantic props",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "The inherited choiceTransitionName field is pending. rc-select 1.10.1 omits it from the Attributes passed through SelectInput. React components and ref shapes, development warnings, and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, and value field inference have their own verified entries."
+          "note": "React components and ref shapes, development warnings, and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, choiceTransitionName, and value field inference have their own verified entries."
+        },
+        {
+          "id": "choice-transition-option",
+          "title": "Inherited choiceTransitionName in the Select control",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ChoiceTransitionFixtures.svelte",
+            "tests/browser/fixtures/ant-design-choice-transition-reference.json",
+            "tests/browser/select/choice-transition.spec.ts",
+            "tests/package/select/choice-transition.ssr.test.ts"
+          ],
+          "note": "The Ant Design 6.6.8 declarations inherit the current rc-select 1.10.1 option. SelectInput consumes it before forwarding trigger attributes. Two equal UMD captures cover raw semantic props, live renaming, controlled tag or editor updates, retained focus and DOM, and absence of choice classes or motion. Typed Svelte templates and SSR preserve the same property boundary."
         },
         {
           "id": "option-value-field",
@@ -12336,6 +12362,19 @@
             "docs/reference/components/select.md"
           ],
           "note": "Two matching Ant Design 6.6.8 UMD runs cover nine Select and AutoComplete profiles and 135 action results. The CSS name, phase order, opacity, scale, transform transition time, live rename, interrupted leave and descendant end events are measured. Leaving is noninteractive and ends with disposal for an ordinary Select. A visited custom popup retains the draft, selection, and node. The React capture retains every visited list. Strict hydration preserves the existing editor and starts a client appear phase."
+        },
+        {
+          "id": "choice-transition-option",
+          "title": "Inherited choiceTransitionName in the Select control",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ChoiceTransitionFixtures.svelte",
+            "tests/browser/fixtures/ant-design-choice-transition-reference.json",
+            "tests/browser/select/choice-transition.spec.ts",
+            "tests/package/select/choice-transition.ssr.test.ts"
+          ],
+          "note": "The Ant Design 6.6.8 declarations inherit the current rc-select 1.10.1 option. SelectInput consumes it before forwarding trigger attributes. Two equal UMD captures cover raw semantic props, live renaming, controlled tag or editor updates, retained focus and DOM, and absence of choice classes or motion. Typed Svelte templates and SSR preserve the same property boundary."
         },
         {
           "id": "native-whitespace-tag",
