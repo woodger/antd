@@ -1,7 +1,8 @@
 // Resolves the Image surface layers from a provider and its owner. Popup styles replace each
 // supplied slot and placeholder styles replace the progress record as in the pinned React merge.
 import { resolveDialogMask } from '../dialog/dialog-interaction.engine';
-import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 import type {
   ImageConfig, ImagePreviewConfig, ImageSemantic, ImageSemanticProps, ImageSlots
@@ -25,7 +26,10 @@ export function resolveImagePreviewAppearance(
 export type ResolvedImagePreviewAppearance = ReturnType<typeof resolveImagePreviewAppearance>;
 
 /** Evaluates a semantic resolver with the component's render-time public props. */
-function resolveSlots<Props>(value: ImageSemantic<Props> | undefined, props: Props): ImageSlots {
+function resolveSlots<Props, SlotValue>(
+  value: ImageSemantic<Props, SlotValue> | undefined,
+  props: Props
+): ImageSlots<SlotValue> {
   return (typeof value === 'function' ? value({ props }) : value) ?? {};
 }
 
@@ -57,7 +61,7 @@ export function resolveImageSemantics<
 >(
   provider: ImageConfig | undefined,
   classNames: ImageSemantic<Props> | undefined,
-  styles: ImageSemantic<Props> | undefined,
+  styles: ImageSemantic<Props, CSSStyle> | undefined,
   props: Props
 ) {
   const providerClasses = resolveSlots(provider?.classNames, props);
@@ -77,16 +81,14 @@ export function resolveImageSemantics<
       )
     },
     styles: {
-      root: serializeInlineStyleLayers([providerStyles.root, localStyles.root]),
-      image: serializeInlineStyleLayers([
-        providerStyles.image, provider?.style, localStyles.image, style
-      ]),
-      cover: serializeInlineStyleLayers([providerStyles.cover, localStyles.cover]),
+      root: mergeInlineStyleLayers(providerStyles.root, localStyles.root),
+      image: mergeInlineStyleLayers(providerStyles.image, provider?.style, localStyles.image, style),
+      cover: inlineStyleText(providerStyles.cover, localStyles.cover) || undefined,
       popup: { ...providerStyles.popup, ...localStyles.popup },
       progress: { ...providerStyles.placeholder, ...localStyles.placeholder }.progress,
-      progressRoot: serializeInlineStyleLayers([
+      progressRoot: mergeInlineStyleLayers(
         providerStyles.root, provider?.style, localStyles.root, style
-      ])
+      )
     }
   };
 }

@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   ImageElementData, ImagePreviewConfig, ImagePreviewIcons, ImageSemantic
 } from './image.types';
@@ -26,7 +27,7 @@ export interface ImagePreviewGroupProps {
   /** @defaultValue true */
   preview?: boolean | ImagePreviewGroupConfig;
   classNames?: ImageSemantic<ImagePreviewGroupSemanticProps>;
-  styles?: ImageSemantic<ImagePreviewGroupSemanticProps>;
+  styles?: ImageSemantic<ImagePreviewGroupSemanticProps, CSSStyle>;
   fallback?: string;
   children?: Snippet;
 }

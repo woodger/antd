@@ -6,7 +6,7 @@
     ImageProps, ImagePreviewConfig, ImageElementData, ImageSemanticProps
   } from './image.types';
   import { useConfig } from '../config-provider/config-context';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getImagePrefixCss } from './image-prefix.engine';
   import type { ImagePoint } from './image-preview.engine';
   import { resolveImagePreviewAppearance, resolveImageSemantics } from './image-semantic.engine';
@@ -91,11 +91,11 @@
   let canPreview = $derived(
     !progress && Boolean(preview) && !(typeof placeholder === 'function' && !src)
   );
-  let rootStyle = $derived(serializeInlineStyleLayers([
+  let rootLayers = $derived([
     componentTheme.style,
     width === undefined ? undefined : `width:${dimension(width)}`,
     height === undefined ? undefined : `height:${dimension(height)}`
-  ]));
+  ]);
   let previewSource = $derived(config.src ?? src ?? undefined);
   const previewAlt = $derived(Object.hasOwn(config, 'alt') ? config.alt : alt ?? undefined);
   let previewOrigin = $state.raw<ImagePoint>();
@@ -220,7 +220,7 @@
     config={typeof progress === 'object' ? progress : undefined}
     class={[componentTheme.className, rootClassName, className, context.image?.class]
       .filter(Boolean).join(' ')}
-    style={serializeInlineStyleLayers([rootStyle, semantics.styles.progressRoot])}
+    style={mergeInlineStyleLayers(...rootLayers, semantics.styles.progressRoot)}
     classNames={semantics.classes.progress} styles={semantics.styles.progress} />
 {:else}
   <svelte:element this={canPreview ? 'button' : 'div'} data-ant-image-prefix={componentPrefix}
@@ -233,7 +233,7 @@
       semantics.classes.root,
       status === 'error' && `${componentPrefix}-error`
     ]}
-    style={serializeInlineStyleLayers([rootStyle, semantics.styles.root]) ?? ''}
+    style={inlineStyleText(...rootLayers, semantics.styles.root)}
     tabindex={canPreview ? tabindex ?? 0 : tabindex} aria-label={canPreview
       ? attributes['aria-label'] ?? alt ?? context.locale.image?.preview ?? 'Image preview'
       : attributes['aria-label']}
@@ -249,9 +249,10 @@
             context.image?.class,
             semantics.classes.image
           ]}
-          style={serializeInlineStyleLayers([
-            height === undefined ? undefined : `height:${dimension(height)}`, semantics.styles.image
-          ]) ?? ''}
+          style={inlineStyleText(
+            height === undefined ? undefined : `height:${dimension(height)}`,
+            semantics.styles.image
+          )}
           onload={event => {
             if (event.currentTarget !== imageElement || !event.currentTarget.isConnected) return;
             if (!(status === 'error' && resolvedFallback))

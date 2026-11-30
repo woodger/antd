@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLImgAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 
@@ -121,27 +122,27 @@ export interface ImageProgressConfig {
 export type PlaceholderType = boolean | Snippet | { progress?: boolean | ImageProgressConfig; };
 
 type ImageProgressSlot = 'root' | 'content' | 'rail' | 'indicator';
-type ImageProgressSlots = Partial<Record<ImageProgressSlot, string>>;
-export type ImageProgressClassNames = ImageProgressSlots;
-export type ImageProgressStyles = ImageProgressSlots;
+type ImageProgressSlots<SlotValue> = Partial<Record<ImageProgressSlot, SlotValue>>;
+export type ImageProgressClassNames = ImageProgressSlots<string>;
+export type ImageProgressStyles = ImageProgressSlots<CSSStyle>;
 
 /** Class names or inline CSS for the nodes owned by the preview. */
-export interface ImagePopupSlots {
-  root?: string;
-  mask?: string;
-  body?: string;
-  footer?: string;
-  actions?: string;
-  close?: string;
+export interface ImagePopupSlots<SlotValue = string> {
+  root?: SlotValue;
+  mask?: SlotValue;
+  body?: SlotValue;
+  footer?: SlotValue;
+  actions?: SlotValue;
+  close?: SlotValue;
 }
 
 /** Semantic fields for the thumbnail, its loading surface, and the preview. */
-export interface ImageSlots {
-  root?: string;
-  image?: string;
-  cover?: string;
-  placeholder?: { progress?: ImageProgressSlots; };
-  popup?: ImagePopupSlots;
+export interface ImageSlots<SlotValue = string> {
+  root?: SlotValue;
+  image?: SlotValue;
+  cover?: SlotValue;
+  placeholder?: { progress?: ImageProgressSlots<SlotValue>; };
+  popup?: ImagePopupSlots<SlotValue>;
 }
 
 /** Image resolvers receive the effective preview with resolved mask visibility and artwork. */
@@ -152,16 +153,16 @@ export type ImageSemanticProps = Omit<ImageProps, 'preview' | 'nativeElement' | 
   }) | null;
 };
 
-export type ImageSemantic<Props = ImageSemanticProps> = ImageSlots
-  | ((info: { props: Props; }) => ImageSlots | undefined);
+export type ImageSemantic<Props = ImageSemanticProps, SlotValue = string> = ImageSlots<SlotValue>
+  | ((info: { props: Props; }) => ImageSlots<SlotValue> | undefined);
 
 /** ConfigProvider.image. An explicit record replaces the inherited settings. */
 export interface ImageConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   fallback?: string;
   classNames?: ImageSemantic<ImageSemanticProps | ImagePreviewGroupSemanticProps>;
-  styles?: ImageSemantic<ImageSemanticProps | ImagePreviewGroupSemanticProps>;
+  styles?: ImageSemantic<ImageSemanticProps | ImagePreviewGroupSemanticProps, CSSStyle>;
   preview?: Pick<ImagePreviewConfig, 'mask' | 'closeIcon'>;
 }
 
@@ -193,9 +194,9 @@ export interface ImageProps extends Omit<
   rootClassName?: string;
   classNames?: ImageSemantic;
   /** Semantic CSS. The ordinary thumbnail applies the separate `style` prop to its img. */
-  styles?: ImageSemantic;
+  styles?: ImageSemantic<ImageSemanticProps, CSSStyle>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   onError?: (event: Event) => void;
   onLoad?: (event: Event) => void;
   onClick?: (event: MouseEvent) => void;
