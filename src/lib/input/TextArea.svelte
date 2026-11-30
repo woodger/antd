@@ -106,6 +106,7 @@
   let removeMouseUp: (() => void) | undefined;
   let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
   let explicitResetValue = $derived(attributes.defaultvalue);
+  // The native default must populate the editor before its first live value assignment.
   let resetValue = $derived(explicitResetValue === undefined ? text : explicitResetValue);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
@@ -342,7 +343,7 @@
 
 {#snippet control()}
   <textarea {...attributes} bind:this={nativeElement} id={id ?? field?.id} name={name ?? field?.name}
-    value={text} defaultValue={resetValue}
+    defaultValue={resetValue} value={text}
     data-ant-input-node data-ant-input-prefix={hasCustomPrefix ? componentPrefix : undefined}
     data-ant-input-mouse-active={mouseDown || undefined}
     required={attributes.required ?? field?.required} disabled={blocked} readonly={read} maxlength={maximum} hidden={wrapped ? undefined : hidden}

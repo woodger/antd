@@ -7,6 +7,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { expect, test } from '../test';
 import boundaries from '../fixtures/ant-design-input-style-boundaries-reference.json' with { type: 'json' };
 import reference from '../fixtures/ant-design-input-style-reference.json' with { type: 'json' };
+import caret from '../fixtures/ant-design-textarea-initial-caret-reference.json' with { type: 'json' };
 
 /** Measures the authored declarations and tracks which physical nodes survive a style change. */
 function readFields({ profile, properties, remember }: {
@@ -55,6 +56,29 @@ function readFields({ profile, properties, remember }: {
 }
 
 test.use({ viewport: reference.reference.viewport });
+
+for (const profile of ['textarea', 'textarea-affixed'] as const) {
+  test(`TextArea keeps the initial caret when tabbing into ${profile}`, async ({ page }) => {
+    await page.goto(`/?fixture=input-style&profile=${profile}`);
+    const editor = page.getByLabel('Editor', { exact: true });
+    const selector = page.getByLabel('Style phase', { exact: true });
+    const readEditor = () => editor.evaluate((node: HTMLTextAreaElement) => ({
+      value: node.value,
+      focused: node === node.ownerDocument.activeElement,
+      selection: [node.selectionStart, node.selectionEnd]
+    }));
+    const expected = caret.react[profile];
+    await expect.poll(readEditor).toEqual(expected.initial);
+
+    await selector.focus();
+    await page.keyboard.press('Tab');
+
+    await expect.poll(readEditor).toEqual(expected.afterTab);
+    await page.keyboard.insertText(caret.settings.textInsertedAfterTab);
+
+    await expect.poll(readEditor).toEqual(expected.edited);
+  });
+}
 
 for (const { profile, snapshots } of reference.cases) {
   test(`Input CSS objects match Ant Design for ${profile}`, async ({ page }) => {
@@ -153,7 +177,7 @@ test('Input CSS objects hydrate with their declarations and preserve the field',
     const entry = new URL('../fixtures/input-style-hydration.server.ts', import.meta.url);
     const { renderInputStyle } = await server.ssrLoadModule(fileURLToPath(entry));
 
-    for (const profile of ['input', 'textarea-affixed', 'search']) {
+    for (const profile of ['input', 'textarea', 'textarea-affixed', 'search'] as const) {
       const sample = reference.cases.find(entry => entry.profile === profile);
       if (!sample) throw new Error('Missing CSS object reference');
       const { head, body } = renderInputStyle(profile);
@@ -176,6 +200,9 @@ test('Input CSS objects hydrate with their declarations and preserve the field',
       expect(hydrated.sameNodes).toBe(true);
       expect(hydrated.editor.value).toBe(ssr.editor.value);
       expect(hydrated.declarations).toEqual(ssr.declarations);
+      if (profile === 'textarea' || profile === 'textarea-affixed') {
+        expect(hydrated.editor).toEqual(caret.react[profile].initial);
+      }
 
       const editor = page.getByLabel('Editor', { exact: true });
       await editor.fill('kept draft');

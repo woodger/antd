@@ -16,6 +16,12 @@ change callbacks idle. Ant Design `Form.resetFields()` uses the form model's
 initial value.
 [React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
 
+When the first displayed value also supplies the native reset value, the caret
+starts at the beginning. Tabbing into either the plain field or its affix wrapper
+and typing inserts text before the preset value. Hydration keeps this initial
+position and the same textarea element.
+[Pinned caret comparison](../../../tests/browser/fixtures/ant-design-textarea-initial-caret-reference.json)
+
 OnValueChange receives a string on each input before native oninput. Onchange
 is the native change event at commit. Onselect, onbeforeinput, composition,
 and keyboard events reach the textarea. OnPressEnter precedes onkeydown except

@@ -28,6 +28,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the initial TextArea caret at the start when the field has a default value.
 - Apply the inherited FormItem status to OTP cells when its status is empty.
 - Retain local Input, TextArea, Input.Password, and Input.Search drafts across
   updates to props supplied through spreads.

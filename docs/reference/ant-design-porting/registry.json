@@ -10251,6 +10251,20 @@
           "note": "Два идентичных замера UMD Ant Design 6.6.8 с React 18.3.1 в 10 сценариях. Для Input, Input.Search и TextArea нативный reset сохраняет текущий текст, фокус и синхронный FormData без change/clear callbacks. TextArea проверяется с переводами строк и одним input event на редактирование. Сфокусированный type=number удерживает последний default до blur, скрытый Input.Password сохраняет очистку value-атрибута и сброс DOM в пустое значение. Явный Svelte defaultvalue имеет прежний приоритет для Input, number и TextArea. Проверены управляемые и неуправляемые значения, form.reset(), reset button и SSR → hydration с исходным DOM редактора. Поиск Transfer использует общую логику Input. Ant Design Form.resetFields работает через собственную модель."
         },
         {
+          "id": "textarea-initial-caret",
+          "title": "Initial TextArea cursor on keyboard entry",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/TextArea.svelte",
+            "tests/browser/fixtures/ant-design-textarea-initial-caret-reference.json",
+            "tests/browser/input/input-style.spec.ts",
+            "tests/browser/input/input-native-reset.spec.ts",
+            "docs/reference/components/text-area.md"
+          ],
+          "note": "Два совпавших замера Ant Design 6.6.8 и сборки Svelte на 694af83d. В React Tab и ввод X на исходном first дают Xfirst для простого и обёрнутого TextArea. Svelte раньше оставлял каретку в конце и давал firstX. Установка defaultValue перед value приводит начальное выделение и ввод в соответствие с источником. Проверены клиентский запуск и гидратация, размер поля, сценарии нативного сброса и существующий явный defaultvalue. В контрольных сценариях обычный Input выделяет весь текст по Tab в обоих движках."
+        },
+        {
           "id": "input-password",
           "title": "Input.Password: visibility, keyboard/focus, config и value attribute cleanup",
           "state": "supported",
