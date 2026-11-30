@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 /** Colors keep their original order. Percentages 0–100 map to the beam's visible 70%. */
 export type BorderBeamGradient = { color: string; percent: number; }[];
@@ -9,7 +10,7 @@ export type BorderBeamColor = string | BorderBeamGradient;
  */
 export interface BorderBeamConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Decorative CSS beams inside a container, with no extra wrapper. */
@@ -39,6 +40,6 @@ export interface BorderBeamProps {
   /** Size of the moving pseudo-element. Numbers are in px and the default is 100px. */
   size?: number | string;
   class?: string;
-  /** Style for the decorative layers. Component settings supply their CSS variables after style. */
-  style?: string;
+  /** CSS text or object for the layers. Explicit beam settings retain their variable priority. */
+  style?: CSSStyle;
 }

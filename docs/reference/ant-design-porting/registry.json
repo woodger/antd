@@ -29263,9 +29263,13 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
-            "tests/browser/border-beam/border-beam.spec.ts"
+            "tests/browser/border-beam/border-beam.spec.ts",
+            "src/lib/border-beam/border-beam.engine.ts",
+            "tests/browser/fixtures/ant-design-border-beam-css-object-reference.json",
+            "tests/browser/style/border-beam-css-object.spec.ts",
+            "docs/reference/components/border-beam.md"
           ],
-          "note": "ConfigProvider.borderBeam class/style с заменой nested config целиком; локальный style и параметры имеют приоритет. Слои aria-hidden/pointer-events:none не меняют focus и native формы. Primary/light/dark работают через CSS variables."
+          "note": "ConfigProvider.borderBeam class/style с заменой nested config целиком; локальный style и параметры имеют приоритет. Поддерживаются CSS-текст и объекты. Два одинаковых прогона UMD сверяют стили двух слоёв, очистку свойств через null, возврат значений провайдера, размеры, inset и задержки. Изменение CSS-объекта на месте сохраняет DOM, фокус, draft и выделение. Слои aria-hidden/pointer-events:none не меняют native формы. Primary/light/dark работают через CSS variables."
         },
         {
           "id": "react-ref",
