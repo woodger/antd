@@ -27,6 +27,7 @@
   let {
     items: sourceItems,
     activeKey = $bindable<string | undefined>(),
+    activeKey: providedActiveKey,
     defaultActiveKey,
     onChange,
     onTabClick,
@@ -89,7 +90,8 @@
   let active = true;
   let rootId = $derived(id ?? `ant-tabs-${generatedId}`);
   let items = $derived(normalizeTabsItems(sourceItems));
-  let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? initialDefault));
+  let uncontrolledKey = $state<string>();
+  let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? uncontrolledKey ?? initialDefault));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
   let placement = $derived(getTabsPlacement(
@@ -215,6 +217,10 @@
   let bar = $derived(tabsBarStyleText(authoredBar));
 
   $effect.pre(() => {
+    if (providedActiveKey !== undefined) uncontrolledKey = undefined;
+  });
+
+  $effect.pre(() => {
     const panels = body;
     const key = selectedKey;
     const current = items;
@@ -297,6 +303,8 @@
     }
 
     activeKey = key;
+    // A prop spread may replace the local assignment. A bound owner supplies its own result.
+    if (providedActiveKey === undefined && activeKey === key) uncontrolledKey = key;
     onChange?.(key);
   }
 </script>

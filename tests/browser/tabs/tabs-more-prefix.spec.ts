@@ -182,6 +182,23 @@ for (const { profile, frames } of reference.cases) {
   });
 }
 
+test('Tabs keeps an uncontrolled choice when the owner updates other props', async ({ page }) => {
+  await page.goto('/tabs-more-prefix.html');
+  await page.getByRole('button', { name: 'More tabs', exact: true }).click();
+  await page.getByRole('option', { name: 'Beta overflow tab', exact: true }).click();
+  const selected = page.getByRole('tab', { name: 'Beta overflow tab', selected: true });
+  const panel = page.getByRole('tabpanel', { name: 'Beta overflow tab' });
+  await expect(selected).toBeVisible();
+  const panelNode = await panel.elementHandle();
+
+  await page.locator('#to-owner').dispatchEvent('click');
+
+  await expect(selected).toBeVisible();
+  await expect(panel).toHaveText('Panel for beta');
+  expect(await panel.evaluate((node, before) => node === before, panelNode)).toBe(true);
+  await expect(page.locator('#probe-events')).toHaveText(JSON.stringify([['tab', 'beta'], ['change', 'beta']]));
+});
+
 test('Tabs hydrates the custom More shell and keeps it through a prefix update', async ({ page }) => {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-more-prefix-'));
   const configFile = new URL('../vite.config.ts', import.meta.url);

@@ -105,6 +105,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve uncontrolled Tabs selection when the owner updates other props.
 - Match single Slider tooltip and handle styling to the rendered thumb's hover area.
 - Keep the trigger's FormItem and Compact styling out of Tooltip, Popover, and Popconfirm content.
 - Infer the CheckableTagGroup onChange value in Svelte templates when multiple is omitted.
