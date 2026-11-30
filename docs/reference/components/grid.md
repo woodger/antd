@@ -22,9 +22,11 @@ margin-inline and Col half the gap as padding-inline. The vertical gap uses
 row-gap. A nested Row creates an independent context. Wrap=false adds nowrap.
 Col with flex also gets min-width:0. Numeric flex gives n n auto, auto gives
 1 1 auto, and a value with px, em, rem, or % gives 0 0 size. Other strings pass
-through as CSS shorthand. Row.style overrides computed margin and gap.
-Col.style overrides padding and flex. Responsive flex variables follow style
-as in upstream.
+through as CSS shorthand. Row.style and Col.style accept CSS text and
+camel-case CSS objects. Row.style overrides computed margin and gap.
+Col.style overrides padding and base flex. An explicit null or undefined
+property in a CSS object clears the generated declaration. Responsive flex
+variables apply after the authored style. [Pinned comparison](../../../tests/browser/grid/grid-style.spec.ts)
 
 Align accepts top, middle, bottom, or stretch, and justify accepts start, end,
 center, space-around, space-between, or space-evenly. Both support responsive

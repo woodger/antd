@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type GridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl';
 export type GridScreenMap = Partial<Record<GridBreakpoint, boolean>>;
@@ -29,7 +30,8 @@ export interface RowProps extends Omit<
   justify?: RowJustify | GridResponsive<RowJustify>;
   wrap?: boolean;
   class?: string;
-  style?: string;
+  /** Overrides the generated margins and row gap. */
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -58,7 +60,8 @@ export interface ColProps extends Omit<
   xxl?: number | string | ColSize;
   xxxl?: number | string | ColSize;
   class?: string;
-  style?: string;
+  /** Overrides padding and base flex. Responsive flex variables follow authored style. */
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

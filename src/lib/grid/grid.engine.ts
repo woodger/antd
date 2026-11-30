@@ -3,6 +3,9 @@
 import type { ColProps, GridGap, GridGutter, GridResponsive, GridScreenMap } from './grid.types';
 import type { AliasToken } from '../theme/theme-token.types';
 import type { GridBreakpoint } from './grid.types';
+import { inlineStyleText } from '../style/inline-style-layers.engine';
+import { serializeCssProperties } from '../style/inline-style.engine';
+import type { CSSProperties, CSSStyle } from '../style/inline-style.types';
 
 export const gridBreakpoints = ['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs'] as const;
 export const gridMediaQueries = {
@@ -102,11 +105,11 @@ export function gridColClasses(
   rootPrefix = 'ant'
 ): {
   classes: string[];
-  variables: string;
+  variables: Record<`--${string}`, string>;
   attributes: Record<string, string>;
 } {
   const classes: string[] = [];
-  const variables: string[] = [];
+  const variables: Record<`--${string}`, string> = {};
   const attributes: Record<string, string> = {};
   const namespace = rootPrefix.replace(/\./g, '');
   if (props.span !== undefined) {
@@ -131,11 +134,28 @@ export function gridColClasses(
         classes.push(`${prefix}-${breakpoint}-${key}-${options[key]}`);
     if (options.flex || options.flex === 0) {
       classes.push(`${prefix}-${breakpoint}-flex`);
-      variables.push(`--${namespace}-col-${breakpoint}-flex:${parseGridFlex(options.flex)}`);
+      const property = `--${namespace}-col-${breakpoint}-flex` as const;
+      variables[property] = parseGridFlex(options.flex);
     }
     if (classes.length !== previous) attributes[`data-ant-col-${breakpoint}`] = '';
   }
-  return { classes, variables: variables.join(';'), attributes };
+  return { classes, variables, attributes };
+}
+
+/** Keeps object spread priority and preserves declaration order in authored CSS text. */
+export function gridInlineStyle(
+  theme: string | undefined,
+  layout: CSSProperties,
+  style: CSSStyle | undefined,
+  responsive?: CSSProperties
+): string {
+  if (style && typeof style === 'object') {
+    return inlineStyleText(theme, layout, style, responsive);
+  }
+
+  const layoutText = serializeCssProperties(layout);
+  const responsiveText = responsive && serializeCssProperties(responsive);
+  return inlineStyleText(theme, layoutText, style, responsiveText);
 }
 
 // Divides the gutter in half and chooses a sign for the Row and Col indentations.

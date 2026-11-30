@@ -780,6 +780,11 @@
     "root": "grid-fixture"
   },
   {
+    "id": "grid-style",
+    "module": "./GridStyleFixtures.svelte",
+    "root": "grid-style-fixture"
+  },
+  {
     "id": "layout-theme",
     "module": "./LayoutThemeFixtures.svelte",
     "root": "layout-theme-fixture"

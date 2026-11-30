@@ -1265,9 +1265,10 @@ independently of local settings on the outer form.
 
 Form.labelCol, wrapperCol, and the matching field props accept Col settings
 including span, offset, order, push, pull, flex, responsive sizes, class,
-and string style. A FormItem object replaces the form setting in full.
+and style as CSS text or a CSS object. A FormItem object replaces the form setting in full.
 An empty object clears it. Nested FormItem can set its own columns and does
 not inherit column settings from the parent field.
+[Pinned column style comparison](../../tests/browser/grid/grid-style.spec.ts)
 
 FormItem.label is optional. Undefined, false, and an empty string omit the
 label. A whitespace-only string retains the container. Null also omits the

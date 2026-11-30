@@ -11,7 +11,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { provideFormPrefix, useFormPrefix } from './form-prefix-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { copyFormValue, formNamePath, sameFormValue, type NamePath } from './form-store.engine';
   import { acceptsFormItemUpdate, type FormStoreUpdate } from './form-update.engine';
@@ -246,6 +246,7 @@
   let resolvedWrapperCol = $derived(resolveFormWrapperCol({
     label, labelCol, wrapperCol, formLabelCol: form?.labelCol, formWrapperCol: form?.wrapperCol
   }));
+  const wrapperStyle = $derived(mergeInlineStyleLayers(gridDisplayStyle, resolvedWrapperCol?.style));
   let computedColon = $derived(colon === true || form?.colon !== false && colon !== false);
   let haveColon = $derived(resolvedLayout !== 'vertical' && computedColon);
   let hasLabel = $derived(label !== undefined && label !== null && label !== false && label !== '');
@@ -710,8 +711,7 @@
         </Col>
       {/if}
       <NoFormItemColumns>
-        <Col {...prefixAttributes} {...resolvedWrapperCol}
-          style={[gridDisplayStyle, resolvedWrapperCol?.style].filter(Boolean).join(';') || undefined}
+        <Col {...prefixAttributes} {...resolvedWrapperCol} style={wrapperStyle}
           class={[`${componentPrefix}-item-control`, resolvedWrapperCol?.class].filter(Boolean).join(' ')}>
           <div {...prefixAttributes} class={`${componentPrefix}-item-control-input`}>
             <div {...prefixAttributes} bind:this={content}

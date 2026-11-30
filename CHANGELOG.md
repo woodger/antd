@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects on Row and Col, including the Form label and control columns.
 - Accept CSS objects in Form and FormItem styles, including provider slots.
 - Support the FormItem onReset callback with the source field reset order.
 - Render nested content arrays in Popover, Popconfirm, and AvatarGroup's

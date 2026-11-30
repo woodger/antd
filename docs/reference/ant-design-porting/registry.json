@@ -1560,6 +1560,22 @@
           "note": "Числовой/CSS gutter, логические отступы, wrap=false, flex=0 и span=0; style сохраняет upstream-приоритет."
         },
         {
+          "id": "inline-css-objects",
+          "title": "Row and Col CSS objects with layout and responsive priority",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/grid.md",
+            "src/lib/grid/grid.types.ts",
+            "src/lib/grid/Row.svelte",
+            "src/lib/grid/Col.svelte",
+            "tests/browser/fixtures/ant-design-grid-style-reference.json",
+            "tests/browser/grid/grid-style.spec.ts",
+            "tests/package/grid/grid-style.ssr.test.ts"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 agree on the generated gutter, base flex and responsive variable priority. Authored objects can clear layout properties or set zero values. Removing an object restores the generated declarations. Existing CSS text keeps its declaration order and priority. Form's inherited and local columns share the same style contract. The browser checks the editor DOM, focus and selection across updates. Package SSR checks the same initial declarations."
+        },
+        {
           "id": "responsive",
           "title": "Xs/sm/md/lg/xl/xxl/xxxl, responsive gutter/align/justify/flex",
           "state": "supported",
@@ -9274,9 +9290,12 @@
             "tests/browser/form-columns-metrics.ts",
             "tests/browser/fixtures/FormColumnsFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-columns-reference.json",
-            "tests/package/form/form-columns.ssr.test.ts"
+            "tests/package/form/form-columns.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-grid-style-reference.json",
+            "tests/browser/grid/grid-style.spec.ts",
+            "tests/package/grid/grid-style.ssr.test.ts"
           ],
-          "note": "Form и FormItem принимают labelCol/wrapperCol по существующим ColProps: span/offset/order/push/pull/flex, responsive размеры, native class и строковый style. Локальный Item object заменяет соответствующий Form object целиком; {} сбрасывает его. Разметка использует Row/Col; control subtree сбрасывает только колонки FormContext, сохраняя getters модели, labels/validation/variant и прочие defaults. Вложенный Item может задать собственные колонки, вложенный Form использует свои props/defaults. 42 UMD-состояния сверяют классы, computed display/flex/max-width/margins/order/padding, относительные boxes и RTL: три layouts, styles/flex, offsets, span=0, nested Item/Form и границы 576/768/992px. Private CSS-var/hash markers исключены, display:none не имеет координат; значения видимой геометрии сохранены без допусков. Реактивные настройки сохраняют DOM, model values/errors/warnings/touched, focus/selection, FormData и label click. SSR использует те же scopes и Col classes без DOM API. Необязательная текстовая label/null и автоматический wrapper offset описаны отдельной feature label-presence; rich content описан в rich-labels. Default vertical и прежние native contracts сохранены, FormConfig не получает отсутствующие в upstream global col props."
+          "note": "Form и FormItem принимают labelCol/wrapperCol по существующим ColProps: span/offset/order/push/pull/flex, responsive размеры, native class и style как CSS text или CSS object. Локальный Item object заменяет соответствующий Form object целиком; {} сбрасывает его. Разметка использует Row/Col; control subtree сбрасывает только колонки FormContext, сохраняя getters модели, labels/validation/variant и прочие defaults. Вложенный Item может задать собственные колонки, вложенный Form использует свои props/defaults. 42 UMD-состояния сверяют классы, computed display/flex/max-width/margins/order/padding, относительные boxes и RTL: три layouts, styles/flex, offsets, span=0, nested Item/Form и границы 576/768/992px. Private CSS-var/hash markers исключены, display:none не имеет координат; значения видимой геометрии сохранены без допусков. Реактивные настройки сохраняют DOM, model values/errors/warnings/touched, focus/selection, FormData и label click. SSR использует те же scopes и Col classes без DOM API. Необязательная текстовая label/null и автоматический wrapper offset описаны отдельной feature label-presence; rich content описан в rich-labels. Default vertical и прежние native contracts сохранены, FormConfig не получает отсутствующие в upstream global col props."
         },
         {
           "id": "label-presence",
