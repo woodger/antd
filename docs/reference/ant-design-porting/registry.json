@@ -22082,9 +22082,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/statistic/statistic.ssr.test.ts",
-            "tests/browser/statistic/statistic.spec.ts"
+            "tests/browser/statistic/statistic.spec.ts",
+            "tests/browser/fixtures/ant-design-statistic-content-reference.json",
+            "tests/browser/statistic/statistic-content.spec.ts",
+            "tests/package/statistic/statistic-content.ssr.test.ts"
           ],
-          "note": "ReactNode заменён string/number/Snippet; valueRender — Snippet<[Snippet]>; Semantic styles — CSS-строки; deprecated valueStyle удалён. Пустой Snippet считается присутствующим содержимым."
+          "note": "RenderEmptyContent поддерживает скаляры, Snippets и вложенные readonly arrays в title/prefix/suffix и результате formatter. Пустой массив, true и Snippet создают слот; nullish/false/пустая строка пропускают заголовок и единицы. Три UMD-профиля сверяют порядок, пробелы, ноль, разметку valueRender, семантические стили, фокус при loading и слоты Timer. Пакетный SSR проверяет содержимое и ленивый formatter. По контракту Svelte valueRender получает Snippet; Timer оставляет собственный формат времени."
         },
         {
           "id": "loading",

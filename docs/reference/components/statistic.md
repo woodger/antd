@@ -11,17 +11,21 @@ rounding. Negative precision removes it. Long numeric strings stay strings.
 An empty string becomes 0 and .5 becomes 0.5. Unsupported forms such as
 "1e6", "-", and "1." render as text. JavaScript scientific notation also stays
 as supplied. Formatter(value) receives the original value and replaces built-in
-formatting with a string, number, or snippet.
+formatting with a string, number, Snippet, or nested read-only array. A nullish
+or boolean result leaves the value span empty.
 
-Title, prefix, and suffix accept a string, number, snippet, null, or false.
-Zero displays. Empty scalars omit their node. A snippet counts as present
-even with empty output. ValueRender is Snippet<[Snippet]>. It receives a
+`title`, `prefix`, and `suffix` accept strings, numbers, booleans, null, Snippets,
+and nested read-only arrays. Zero displays. A nullish value, false, or an empty
+string omits its node. A Snippet, true, and an empty array keep their slot even
+with empty output. These slots also work in `Statistic.Timer`. ValueRender is
+Snippet<[Snippet]>. It receives a
 snippet for the value span, which you can wrap. ClassNames and styles support
 root, header, title, content, value, prefix, and suffix and a ({ props })
 callback with resolved value, loading, and separators. Styles accept CSS objects
 and CSS text. An empty or null property clears the inherited property.
 Style overrides styles.root, and styles.content styles the value.
 Bind:nativeElement exposes HTMLDivElement.
+[Structured slot and formatter tests](../../../tests/browser/statistic/statistic-content.spec.ts)
 
 ConfigProvider.statistic sets shared class, style, classNames, and styles for
 Statistic and StatisticTimer. Config and local classes accumulate. Root

@@ -1,4 +1,5 @@
 <script lang="ts">
+  // Owns the semantic slots and number formatting. Loading replaces the value and keeps its title.
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { componentThemeVariables } from '../theme/theme-component-style.engine';
@@ -9,6 +10,7 @@
   import { getStatisticPrefixCss } from './statistic-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Skeleton from '../skeleton/Skeleton.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import type {
     StatisticContent, StatisticProps, StatisticSemanticInfo, StatisticSemanticSlots
   } from './statistic.types';
@@ -90,7 +92,9 @@
 </style>
 
 {#snippet content(node: StatisticContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== false}{node}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
 
 {#snippet valueNode()}
