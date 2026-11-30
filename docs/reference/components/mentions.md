@@ -252,6 +252,8 @@ measuring popup or timers. [Theme reference](../../../tests/browser/mentions/men
 `classNames` and `styles` accept a map of `root`, `textarea`, `popup`,
 and `suffix` slots or a function of `{ props }` with resolved
 `disabled` and `status`. Provider and instance classes accumulate.
+`style` and `styles` accept CSS text and CSS objects. CSS
+objects merge by property and keep explicit zero values.
 Root style order is `ConfigProvider.mentions.styles.root`, then
 `ConfigProvider.mentions.style`, then instance `styles.root` and
 `style`. `rootClassName` styles the root and the list. The `popup` slot

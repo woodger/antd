@@ -11250,7 +11250,7 @@
             "tests/browser/fixtures/ant-design-mentions-semantics-reference.json",
             "tests/package/mentions/mentions-semantics.ssr.test.ts"
           ],
-          "note": "Слоты принимают карты и callbacks, классы объединяются, стили получают исходные приоритеты. Локальный false выключает наследуемый allowClear, пустой объект провайдера заменяет родительский record. Live стили сохраняют редактор, выделение и popup в portal с z-index=0, включая обновление измерения каретки. В Ant Design 6.6.8 / RcMentions 1.12.0 при allowClear BaseInput не получает корневой style, а suffix получает классы без styles.suffix. Svelte применяет оба объявленных стиля."
+          "note": "Слоты принимают карты и callbacks, классы объединяются, стили получают исходные приоритеты. Локальный false выключает наследуемый allowClear, пустой объект провайдера заменяет родительский record. Live стили сохраняют редактор, выделение и popup в portal с z-index=0, включая обновление измерения каретки. В Ant Design 6.6.8 / RcMentions 1.12.0 при allowClear BaseInput не получает корневой style, а suffix получает классы без styles.suffix. Svelte применяет оба объявленных стиля. The public types accept CSS text and CSS objects in direct and semantic styles. The live reference runs in both formats, including the provider update, zero z-index, caret metrics, and selection."
         },
         {
           "id": "render-empty",

@@ -87,6 +87,7 @@ export type {
   MentionsSemantic,
   MentionsSemanticProps,
   MentionsSlots,
+  MentionsStyle,
   MentionsOption,
   MentionsConfig,
   MentionsEntity,

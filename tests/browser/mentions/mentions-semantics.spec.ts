@@ -71,17 +71,26 @@ function expectedPoint(point: Point, affix: boolean) {
 }
 
 /** Installs one profile from the fresh public assembly. */
-async function openFixture(page: Page, profile: string) {
-  await page.goto(`/select-components-hydration.html?mentions-semantics=${profile}`);
+async function openFixture(page: Page, profile: string, cssObjects = false) {
+  const query = new URLSearchParams({ 'mentions-semantics': profile });
+  if (cssObjects) query.set('css-objects', '');
+
+  await page.goto(`/select-components-hydration.html?${query}`);
   await page.addScriptTag({ type: 'module', url: '/mentions-semantics.client.ts' });
   const editor = page.getByRole('combobox', { name: 'Mention' });
   await expect(editor).toBeVisible();
   return editor;
 }
 
-for (const scenario of reference.cases) {
-  test(`Mentions renders provider and instance slots for ${scenario.profile}`, async ({ page }) => {
-    const editor = await openFixture(page, scenario.profile);
+const styleCases = reference.cases.flatMap(scenario => {
+  const cssText = { scenario, cssObjects: false };
+  return scenario.profile === 'live' ? [cssText, { scenario, cssObjects: true }] : [cssText];
+});
+
+for (const { scenario, cssObjects } of styleCases) {
+  const format = cssObjects ? 'CSS objects' : 'CSS text';
+  test(`Mentions renders ${scenario.profile} semantic slots using ${format}`, async ({ page }) => {
+    const editor = await openFixture(page, scenario.profile, cssObjects);
     const popup = page.locator('#portal .compose-dropdown');
     await editor.pressSequentially('@a');
     await expect(popup).toBeVisible();
