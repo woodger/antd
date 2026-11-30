@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getQRCodePrefixCss } from './qrcode-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -80,7 +81,8 @@
     margin
   ));
   let splitAttributes = $derived(qrCodeAttributes(attributes));
-  let dimensions = $derived(qrCodeDimensions(style));
+  let directStyleText = $derived(inlineStyleText(style));
+  let dimensions = $derived(qrCodeDimensions(directStyleText));
   let drawingStyle = $derived([
     dimensions.width && `width:${dimensions.width}`,
     dimensions.height && `height:${dimensions.height}`
@@ -116,13 +118,13 @@
       nativeElement
     }
   });
-  const resolve = (setting?: QRCodeSemantic) =>
+  const resolve = <Value>(setting?: QRCodeSemantic<Value>) =>
     typeof setting === 'function' ? setting(info) : setting;
   let contextClasses = $derived(resolve(config.qrcode?.classNames));
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.qrcode?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived([
+  let rootStyle = $derived(inlineStyleText(
     inheritedText,
     componentTheme.style,
     `background-color:${bgColor}`,
@@ -132,7 +134,7 @@
     style,
     `width:${dimensions.width ?? `${size}px`}`,
     `height:${dimensions.height ?? `${size}px`}`
-  ].filter(Boolean).join(';'));
+  ));
   let drawing = $derived({
     ...info.props,
     modules,
@@ -199,7 +201,7 @@
   >
     {#if status !== 'active'}<div
       class={[`${componentPrefix}-cover`, contextClasses?.cover, localClasses?.cover]}
-      style={[contextStyles?.cover, localStyles?.cover].filter(Boolean).join(';') || undefined}
+      style={inlineStyleText(contextStyles?.cover, localStyles?.cover) || undefined}
     >
       {#if statusRender}{@render statusRender(statusInfo)}
       {:else if status === 'expired'}

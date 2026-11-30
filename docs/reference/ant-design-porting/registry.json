@@ -21208,6 +21208,9 @@
         "src/lib/qr-code/qrcode.ssr.test.ts",
         "tests/package/qr-code/qrcode.ssr.test.ts",
         "tests/browser/qr-code/qrcode.spec.ts",
+        "tests/browser/style/qr-code-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-qr-code-css-object-reference.json",
+        "tests/package/style/qr-code-css-object.ssr.test.ts",
         "tools/ant-design-css-recipes.json",
         "src/lib/qr-code/qrcode.types.ts",
         "src/lib/theme/theme-component-style.engine.ts",
@@ -21294,7 +21297,19 @@
             "tests/browser/qr-code/qrcode.spec.ts",
             "tools/ant-design-css-recipes.json"
           ],
-          "note": "ConfigProvider.qrcode class/style/classNames/styles и whole-object nested replacement; callbacks получают resolved defaults source. Root plain dimensions после semantic geometry, на drawing только plain width/height. Source text-token default color, light/dark cover opacity, borderless transparent border и inherited RTL. Все 11 vendor rules воспроизводятся рецептом; CSS styles и snippets заменяют React objects/nodes."
+          "note": "ConfigProvider.qrcode class/style/classNames/styles и whole-object nested replacement; callbacks получают resolved defaults source. Root plain dimensions после semantic geometry, на drawing только plain width/height. Source text-token default color, light/dark cover opacity, borderless transparent border и inherited RTL. Все 11 vendor rules воспроизводятся рецептом; status snippet задаёт содержимое cover."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты корня и cover QRCode",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/qr-code-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-qr-code-css-object-reference.json",
+            "tests/package/style/qr-code-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты для style, ConfigProvider.qrcode и root/cover. Два захвата UMD проверяют приоритет, очистку и восстановление размера, прямые размеры SVG/canvas, сохранение узлов, отрисовку, фокус и событие refresh после Enter. SSR проверяет нулевую ширину и восстановление размера при null."
         },
         {
           "id": "source-theme-tokens",

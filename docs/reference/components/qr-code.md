@@ -30,7 +30,8 @@ MarginSize is measured in modules, rounds down, and is clamped to at least 0.
 The default 0 preserves Ant Design behavior. Size sets bitmap size and fallback
 root width and height. Only ordinary style width and height also reach the
 drawing. Semantic root dimensions stay on the root. CSS stretching leaves
-bitmap resolution intact.
+bitmap resolution intact. A null direct width or height uses `size` on
+the root and clears that inline dimension on the drawing.
 
 Icon takes a URL. IconSize accepts a square size or width and height, defaulting
 to 40×40. Zero preserves rc-qrcode's fallback to 10% of size. The icon is centered,
@@ -59,7 +60,9 @@ image leaves the old canvas alone.
 ConfigProvider.qrcode sets class, style, classNames, and styles for root and
 cover. A nested config replaces the object in full. Semantic callbacks receive
 resolved type, size, status, bordered, errorLevel, and bgColor. Root style follows
-semantic styles. Size or ordinary width and height are applied last. Color
+semantic styles. Direct and semantic styles accept CSS text or CSS objects.
+A property set to `null` clears its inline declaration before dimensions
+are applied. Size or ordinary width and height are applied last. Color
 defaults to the global colorText theme token. Component QRCode.colorText and
 style.color leave modules unaffected. Explicit color takes precedence. Undefined
 global colorText uses the upstream #000000 fallback. Native light and dark

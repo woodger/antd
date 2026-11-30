@@ -1,0 +1,371 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "1fc8e5f9c977b4c98291c575f4dc23890c093d6e6282e47a202ee9e722a85ee0"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "name": "svg",
+        "type": "svg",
+        "status": "expired",
+        "size": 144
+      },
+      {
+        "name": "canvas",
+        "type": "canvas",
+        "status": "scanned",
+        "size": 128
+      }
+    ],
+    "value": "Parity test",
+    "provider": {
+      "style": {
+        "outlineOffset": 5,
+        "--probe-provider": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 4,
+          "width": 244,
+          "height": 252,
+          "--probe-root": "yes"
+        },
+        "cover": {
+          "opacity": 0.9,
+          "paddingInlineStart": 3
+        }
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "width": 184,
+          "height": 166,
+          "outlineOffset": 0,
+          "--probe-owner": "local"
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 2,
+            "width": 220
+          },
+          "cover": {
+            "opacity": 0.8,
+            "paddingInlineStart": 0
+          }
+        }
+      },
+      {
+        "direct": {
+          "width": null,
+          "height": null,
+          "outlineOffset": null,
+          "--probe-owner": ""
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 2,
+            "width": 220
+          },
+          "cover": {
+            "opacity": "",
+            "paddingInlineStart": null
+          }
+        }
+      },
+      {
+        "direct": {
+          "width": "75%"
+        },
+        "slots": {}
+      }
+    ],
+    "parts": {
+      "#probe-svg .probe-root": [
+        "width",
+        "height",
+        "outline-offset",
+        "--probe-owner",
+        "--probe-provider",
+        "--probe-root"
+      ],
+      "#probe-svg .probe-root > svg": [
+        "width",
+        "height"
+      ],
+      "#probe-svg .probe-root .probe-cover": [
+        "padding-inline-start",
+        "opacity"
+      ],
+      "#probe-canvas .probe-root": [
+        "width",
+        "height",
+        "outline-offset",
+        "--probe-owner",
+        "--probe-provider",
+        "--probe-root"
+      ],
+      "#probe-canvas .probe-root > canvas": [
+        "width",
+        "height"
+      ],
+      "#probe-canvas .probe-root .probe-cover": [
+        "padding-inline-start",
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        "#probe-svg .probe-root": [
+          {
+            "own": {
+              "width": "184px",
+              "height": "166px",
+              "outline-offset": "0px",
+              "--probe-owner": "local",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root > svg": [
+          {
+            "own": {
+              "width": "184px",
+              "height": "166px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root": [
+          {
+            "own": {
+              "width": "184px",
+              "height": "166px",
+              "outline-offset": "0px",
+              "--probe-owner": "local",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root > canvas": [
+          {
+            "own": {
+              "width": "184px",
+              "height": "166px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "canvasDrawn": true,
+        "hasPaths": true,
+        "events": [
+          "svg:refresh"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-svg .probe-root": [
+          {
+            "own": {
+              "width": "144px",
+              "height": "144px",
+              "outline-offset": "",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root > svg": [
+          {
+            "own": {
+              "width": "",
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root": [
+          {
+            "own": {
+              "width": "128px",
+              "height": "128px",
+              "outline-offset": "",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root > canvas": [
+          {
+            "own": {
+              "width": "",
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "canvasDrawn": true,
+        "hasPaths": true,
+        "events": [
+          "svg:refresh"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-svg .probe-root": [
+          {
+            "own": {
+              "width": "75%",
+              "height": "144px",
+              "outline-offset": "5px",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root > svg": [
+          {
+            "own": {
+              "width": "75%",
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-svg .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "3px",
+              "opacity": "0.9"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root": [
+          {
+            "own": {
+              "width": "75%",
+              "height": "128px",
+              "outline-offset": "5px",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "--probe-root": "yes"
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root > canvas": [
+          {
+            "own": {
+              "width": "75%",
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-canvas .probe-root .probe-cover": [
+          {
+            "own": {
+              "padding-inline-start": "3px",
+              "opacity": "0.9"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "canvasDrawn": true,
+        "hasPaths": true,
+        "events": [
+          "svg:refresh"
+        ]
+      }
+    }
+  ]
+}
