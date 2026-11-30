@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Steps and Timeline styles, including item and icon layers.
 - Accept CSS objects in Anchor's public style types.
 - Accept CSS objects in Breadcrumb's public style types.
 - Accept CSS objects in Dropdown semantic styles and provider defaults.

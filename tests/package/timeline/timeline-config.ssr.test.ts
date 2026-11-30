@@ -47,4 +47,27 @@ describe('Timeline component config public package', () => {
     expect(body).toContain('ctx-state-start-vertical-false-2-root');
     expect(body).toContain('local-state-start-vertical-false-root');
   });
+
+  it('keeps CSS object property clears and titleSpan across the Steps boundary', () => {
+    const sample: TimelineConfigSample = {
+      id: 'css-object-clears',
+      direction: 'ltr',
+      titleSpan: 36,
+      context: {
+        style: { borderTopWidth: 5, color: '#123456' },
+        styles: { root: { '--ant-timeline-head-span': 12, paddingTop: 6 } }
+      },
+      local: {
+        style: { borderTopWidth: null, paddingTop: 0 },
+        styles: { root: { color: null } }
+      }
+    };
+    const { body } = render(TimelineConfigFixtures, { props: { sample } });
+
+    expect(body).toContain('padding-top:0');
+    expect(body).toContain('--ant-timeline-head-span:36');
+    expect(body).not.toContain('border-top-width:5px');
+    expect(body).not.toContain('color:#123456');
+    expect(body).not.toContain('[object Object]');
+  });
 });

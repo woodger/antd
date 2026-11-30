@@ -5,6 +5,7 @@
   import { setStepsIcon } from './steps-icon-context';
   import { useWave } from '../wave/wave.svelte';
   import { stepsDataHasContent } from './steps-data.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { encodeDomIdKey } from '../dom-id';
   import type { StepsDataContent } from './steps-data.engine';
   import type { StepItemViewProps } from './steps-expanded.types';
@@ -33,15 +34,9 @@
     waveColorSource
   }: StepItemViewProps = $props();
   const wave = useWave('Steps', () => blocked || !!waveDisabled, () => waveColorSource);
-  const style = (root:
-    string
-    | undefined, local:
-      string
-      | undefined) => [root, local].filter(Boolean).join(
-        ';'
-      );
   let localClasses = $derived(item.classNames ?? {});
   let localStyles = $derived(item.styles ?? {});
+  const itemStyle = $derived(inlineStyleText(slots.item, localStyles.root, item.style));
   let iconItem = $derived.by(() => {
     const { originalKey: _originalKey, ...data } = item;
     return { ...data, key: sourceKey, status };
@@ -55,7 +50,7 @@
       return ['ant-wave-target', classes.itemIcon, localClasses.icon].filter(Boolean).join(' ');
     },
     get style() {
-      return style(slots.itemIcon, localStyles.icon);
+      return mergeInlineStyleLayers(slots.itemIcon, localStyles.icon);
     },
     get decorative() {
       return !progress;
@@ -131,16 +126,16 @@
   </StepIcon>
 {/snippet}
 {#snippet title()}
-  {#if stepsDataHasContent(item.title)}<svelte:element this={composed ? 'div' : 'span'} data-ant-step-part="title" class={[`${prefixCls}-item-title`, classes.itemTitle, localClasses.title]} style={style(slots.itemTitle, localStyles.title)}>{@render value(item.title)}</svelte:element>{/if}
+  {#if stepsDataHasContent(item.title)}<svelte:element this={composed ? 'div' : 'span'} data-ant-step-part="title" class={[`${prefixCls}-item-title`, classes.itemTitle, localClasses.title]} style={inlineStyleText(slots.itemTitle, localStyles.title)}>{@render value(item.title)}</svelte:element>{/if}
   {#if stepsDataHasContent(item.subTitle)}<svelte:element this={composed ? 'div' : 'span'} data-ant-step-part="subtitle" class={[
       `${prefixCls}-item-subtitle`,
       classes.itemSubtitle,
       localClasses.subtitle
-    ]} style={style(slots.itemSubtitle, localStyles.subtitle)} title={typeof item.subTitle === 'string' ? item.subTitle : undefined}>{@render value(item.subTitle)}</svelte:element>{/if}
+    ]} style={inlineStyleText(slots.itemSubtitle, localStyles.subtitle)} title={typeof item.subTitle === 'string' ? item.subTitle : undefined}>{@render value(item.subTitle)}</svelte:element>{/if}
 {/snippet}
 {#snippet tooltipContent()}{@render value(item.content)}{/snippet}
 {#snippet wrapper()}
-  <div data-ant-step-part="wrapper" class={[`${prefixCls}-item-wrapper`, classes.itemWrapper, localClasses.wrapper]} style={style(slots.itemWrapper, localStyles.wrapper)}>
+  <div data-ant-step-part="wrapper" class={[`${prefixCls}-item-wrapper`, classes.itemWrapper, localClasses.wrapper]} style={inlineStyleText(slots.itemWrapper, localStyles.wrapper)}>
     {#if iconRender}{@render iconRender(
         originalIcon,
         { index, active, item: iconItem, components: { Icon: StepIcon } }
@@ -150,12 +145,12 @@
         `${prefixCls}-item-section`,
         classes.itemSection,
         localClasses.section
-      ]} style={style(slots.itemSection, localStyles.section)}>
+      ]} style={inlineStyleText(slots.itemSection, localStyles.section)}>
       <div data-ant-step-part="header" class={[
           `${prefixCls}-item-header`,
           classes.itemHeader,
           localClasses.header
-        ]} style={style(slots.itemHeader, localStyles.header)}>
+        ]} style={inlineStyleText(slots.itemHeader, localStyles.header)}>
         {#if onChoose}<button type="button" data-ant-step-part="trigger" class={`${prefixCls}-item-trigger`} data-steps-key={item.key} disabled={blocked} aria-current={active ? 'step' : undefined} aria-describedby={[statusId, item.content
             ? contentId
             : undefined].filter(Boolean).join(
@@ -166,14 +161,14 @@
             `${prefixCls}-item-rail-${nextStatus}`,
             classes.itemRail,
             localClasses.rail
-          ]} style={style(slots.itemRail, localStyles.rail)} aria-hidden="true"></span>{/if}
+          ]} style={inlineStyleText(slots.itemRail, localStyles.rail)} aria-hidden="true"></span>{/if}
       </div>
       {#if statusText}<span data-ant-step-part="status" class={`${prefixCls}-item-status`} id={statusId}>{statusText}</span>{/if}
       {#if item.content || stepsDataHasContent(item.content) && typeof item.content !== 'string'}<div data-ant-step-part="content" class={[
           `${prefixCls}-item-content`,
           classes.itemContent,
           localClasses.content
-        ]} id={composed ? undefined : contentId} style={style(slots.itemContent, localStyles.content)}>{@render value(item.content)}</div>{/if}
+        ]} id={composed ? undefined : contentId} style={inlineStyleText(slots.itemContent, localStyles.content)}>{@render value(item.content)}</div>{/if}
     </div>
   </div>
 {/snippet}
@@ -193,7 +188,8 @@
     classes.item,
     localClasses.root
   ]}
-  style={[slots.item, localStyles.root, item.style].filter(Boolean).join(';')} aria-current={!composed && !onChoose && active ? 'step' : undefined} data-steps-key={item.key}>
+  style={itemStyle} aria-current={!composed && !onChoose && active ? 'step' : undefined}
+  data-steps-key={item.key}>
   {#if inline && item.content}<Tooltip title={tooltipContent}>{@render wrapper()}</Tooltip>{:else}{@render wrapper()}{/if}
   {#if panel}<svg aria-hidden="true" class={`${prefixCls}-panel-arrow`} viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 0 0 L 100 50 L 0 100" /></svg>{/if}
 </li>

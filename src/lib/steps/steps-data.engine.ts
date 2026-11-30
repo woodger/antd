@@ -1,8 +1,9 @@
 import type { StepsStatus } from './steps.types';
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type StepsDataContent = string | number | boolean | null | undefined | Snippet;
-export type StepsSemanticSlots = Partial<
+export type StepsSemanticSlots<Value = string> = Partial<
   Record<
     'root'
     | 'item'
@@ -14,13 +15,13 @@ export type StepsSemanticSlots = Partial<
     | 'itemSubtitle'
     | 'itemContent'
     | 'itemRail',
-    string
+    Value
   >
 >;
-export type StepsItemSlots = Partial<
+export type StepsItemSlots<Value = string> = Partial<
   Record<
     'root' | 'wrapper' | 'icon' | 'section' | 'header' | 'title' | 'subtitle' | 'content' | 'rail',
-    string
+    Value
   >
 >;
 export interface StepsDataItem {
@@ -33,9 +34,9 @@ export interface StepsDataItem {
   disabled?: boolean;
   onClick?: (event: MouseEvent) => void;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: StepsItemSlots;
-  styles?: StepsItemSlots;
+  styles?: StepsItemSlots<CSSStyle>;
 }
 export interface NormalizedStepsDataItem extends Omit<StepsDataItem, 'key'> {
   key: string;

@@ -1,4 +1,5 @@
 import type { StepsDataItem } from '../steps/steps-data.engine';
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { TimelineContent, TimelineItem, TimelineMode } from './timeline.types';
 export function timelineMode(mode?: TimelineMode): 'start' | 'end' | 'alternate' {
   return mode === 'alternate' || mode === 'end' ? mode : 'start';
@@ -28,6 +29,8 @@ export function timelineItems(
         : mode);
     const preset = color && ['blue', 'red', 'green', 'gray'].includes(color);
     const actualIcon = icon ?? undefined;
+    const dotStyle = color && !preset ? `--ant-cmp-steps-item-icon-dot-color:${color}` : undefined;
+
     return {
       ...rest,
       title: title ?? undefined,
@@ -43,11 +46,7 @@ export function timelineItems(
       ).join(
         ' '
       ),
-      style: [color && !preset && `--ant-cmp-steps-item-icon-dot-color:${color}`, style].filter(
-        Boolean
-      ).join(
-        ';'
-      )
+      style: mergeInlineStyleLayers(dotStyle, style)
     };
   });
   return reverse ? result.reverse() : result;

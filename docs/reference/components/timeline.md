@@ -42,8 +42,10 @@ item, itemWrapper, itemIcon, itemSection, itemHeader, itemTitle, itemContent,
 and itemRail. They accept an object or a function of { props } with transformed
 items. Local item.classNames and styles use root, wrapper, icon, section, header,
 title, content, and rail. Local styles override shared styles, with item.style
-last. Root style overrides styles.root before titleSpan applies. Tail, dot,
-and spacing use theme tokens, including dark and compact modes and RTL.
+last. Plain and semantic styles accept CSS text and CSS objects. An empty
+CSS object property clears the corresponding earlier declaration, including
+the custom icon color. Root style overrides styles.root before titleSpan applies.
+Tail, dot, and spacing use theme tokens, including dark and compact modes and RTL.
 
 ConfigProvider.timeline sets shared class, style, classNames, and styles. Provider
 and local classes accumulate. Root style order is config.styles.root, config.style,

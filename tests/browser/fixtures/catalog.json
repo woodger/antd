@@ -2508,6 +2508,11 @@
     "root": "steps-config-fixture"
   },
   {
+    "id": "steps-css-object",
+    "module": "./StepsCssObjectFixtures.svelte",
+    "root": "steps-css-object-fixture"
+  },
+  {
     "id": "steps-prefix",
     "module": "./StepsPrefixFixtures.svelte",
     "root": "steps-prefix-fixture"
