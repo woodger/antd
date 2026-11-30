@@ -91,7 +91,7 @@ export interface TimePickerProps<
     | 'onPanelChange' | 'onPickerValueChange' | 'disabledDate' | 'onChange'
     | 'prefix' | 'onclick' | 'mode' | 'multiple' | 'cellRender' | 'picker' | 'renderExtraFooter'
 >, Omit<DatePickerTimeConfig<DateType>, 'format'> {
-  /** Independent TimePicker selects one value. */
+  /** Use TimePickerMultipleProps for an array of times. */
   multiple?: false;
   /** By default true, as at rc-picker for picker=time. */
   needConfirm?: boolean;
@@ -127,7 +127,7 @@ export interface TimePickerProps<
   onPickerValueChange?(value: DateType, info: { source: 'reset' | 'panel'; mode: Mode; }): void;
 }
 
-/** Time set for DatePicker.TimePicker and factory Picker.TimePicker. */
+/** Time set for TimePicker, DatePicker.TimePicker, and the factory Picker.TimePicker. */
 export interface TimePickerMultipleProps<DateType extends object = Dayjs> extends Omit<
   TimePickerProps<DatePickerMode, DateType>,
   'multiple' | 'value' | 'defaultValue' | 'onChange' | 'onCalendarChange' | 'onOk'

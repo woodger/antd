@@ -14845,6 +14845,22 @@
           "note": "TimePicker и TimeRangePicker используют общий рендерер подписей. Эталон UMD сверяет число 0, вложенный Snippet, реактивную замену текста, ленивость и onChange с полным временем либо парой. SSR проверяет открытые панели обоих типов."
         },
         {
+          "id": "standalone-multiple-selection",
+          "title": "Typed multiple selection in the standalone TimePicker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/time-picker.component.ts",
+            "src/lib/picker/time-picker.types.ts",
+            "src/lib/picker/time-picker-semantic.engine.ts",
+            "tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json",
+            "tests/browser/picker/standalone-multiple-time.spec.ts",
+            "tests/package/picker/standalone-multiple-time.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Официальный UMD 6.6.8 передаёт multiple в общий пикер, хотя props самостоятельной React-обёртки описывают одиночное значение. Svelte поддерживает TimePickerMultipleProps и специализацию TimePicker<true> с прежним scalar ComponentProps по умолчанию. Два прогона сверяют uncontrolled и controlled RTL, order, точность даты, черновые теги, onOk/onChange/onOpenChange, удаление, очистку и оба слоя CSS с size/variant. Native сохраняет именованное поле FormData и пустой массив onCalendarChange при очистке; raw UMD в uncontrolled case отдаёт [null,null] и не присваивает multiple input имя. Package SSR проверяет теги, форму, открытую панель и обе группы стилей."
+        },
+        {
           "id": "advanced-api",
           "title": "Full trigger and locale API and diagnostics",
           "state": "missing",
@@ -14853,7 +14869,7 @@
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Самостоятельный TimePicker принимает одно значение. DatePicker.TimePicker и фабричный Picker.TimePicker поддерживают multiple, как зафиксировано в DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger API и отдельные различия retained popup lifecycle остаются следующими этапами. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
+          "note": "Standalone multiple и общий выбор в DatePicker.TimePicker и фабричном Picker.TimePicker покрыты features standalone-multiple-selection и DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger API и отдельные различия retained popup lifecycle остаются следующими этапами. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
         },
         {
           "id": "confirmation-button",
