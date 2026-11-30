@@ -38,6 +38,7 @@
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
   import type { TooltipSemanticProps } from './tooltip.types';
+  import PopupContentContext from '../popup/PopupContentContext.svelte';
 
   let props: TooltipPopupProps = $props();
   let {
@@ -453,5 +454,7 @@
   <span data-ant-tooltip-container="" class={rendered.classes}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}
-    tabindex="-1">{#if renderContent}<RenderContent value={rendered.title} />{/if}</span>
+    tabindex="-1">{#if renderContent}<PopupContentContext>
+      <RenderContent value={rendered.title} />
+    </PopupContentContext>{/if}</span>
 </span>{/if}

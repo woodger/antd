@@ -28,6 +28,11 @@ empty section, as in upstream `isReactRenderable`.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-overlay-content-reference.json) ·
 [Browser tests](../../../tests/browser/popup/overlay-content.spec.ts)
 
+Fields rendered in `title` or `content` use their own field associations
+and validation styles. The trigger keeps its enclosing `FormItem` and
+`Space.Compact` settings. The popup keeps the owner's Form defaults in
+both the standalone and shared modes. [Popup context](./tooltip.md)
+
 `children` is a Snippet with one main DOM
 element, such as Button or a native button. It acts as the
 anchor and receives `aria-haspopup=dialog`, `aria-controls`, and

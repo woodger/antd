@@ -277,6 +277,6 @@
     tabindex={tooltip ? -1 : undefined}
     class={view.containerClasses}
     {@attach attachContainer}><TooltipUniqueContent
-    context={owner?.context} content={view.content} clearCompact={!tooltip} />
+    context={owner?.context} content={view.content} />
   </svelte:element>{/if}{/key}
 </div>

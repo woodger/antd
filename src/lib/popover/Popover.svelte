@@ -1,7 +1,7 @@
 <script lang="ts">
   // Manages the Popover trigger and content. Focus, hover, and dismissal use the current open
   // state.
-  import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import PopupContentContext from '../popup/PopupContentContext.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
@@ -879,7 +879,7 @@
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>
-{#if !grouped}<NoCompactStyle>
+{#if !grouped}<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
 <div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}
@@ -908,4 +908,4 @@
     {#if renderContent}{@render popupSections(rendered)}{/if}
   </div>
 </div>
-</NoCompactStyle>{/if}
+</PopupContentContext>{/if}

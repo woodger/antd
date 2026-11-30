@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the trigger's FormItem and Compact styling out of Tooltip, Popover, and Popconfirm content.
 - Infer the CheckableTagGroup onChange value in Svelte templates when multiple is omitted.
 - Keep an AvatarGroup popover open while its nested Image preview opens and closes.
 - Keep the initial TextArea caret at the start when the field has a default value.

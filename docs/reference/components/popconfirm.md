@@ -35,6 +35,10 @@ Promise and pending state. If the group moved the panel to another
 trigger, completing the previous action updates its owner. The current
 card retains its state. [Popover](./popover.md)
 
+Fields rendered in the confirmation body use the same popup context.
+They retain the owner's Form defaults and use their own field metadata.
+[Popup context](./tooltip.md)
+
 ```svelte
 <script lang="ts">
   import { Button, Popconfirm } from '@woodger/antd';

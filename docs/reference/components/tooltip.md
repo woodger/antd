@@ -24,6 +24,13 @@ advance whether it is empty. An empty string, whitespace,
 the description link, which differs from upstream whitespace and
 controlled empty titles. Numeric zero renders. Text is escaped.
 
+The trigger keeps its `FormItem` and `Space.Compact` context. Fields
+inside the popup use their own native associations and validation
+styles. They inherit the owner's Form size and variant. This also
+applies to the shared panel when its provider is outside the Form.
+[React measurements](../../../tests/browser/fixtures/ant-design-popup-form-context-reference.json) ·
+[Hydration tests](../../../tests/browser/popup/popup-form-context.spec.ts)
+
 `children` is a Snippet with one main DOM element such as Button,
 Input, or a native button. It acts as the anchor and receives
 `aria-describedby`. The wrapper preserves child handlers and adds

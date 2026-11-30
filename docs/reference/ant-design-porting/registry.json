@@ -20748,6 +20748,20 @@
           "note": "Без Compact сохраняется существующее поведение; общий подробный аудит семейства ещё не завершён."
         },
         {
+          "id": "form-style-isolation",
+          "title": "Собственные поля и стили FormItem в содержимом Popover",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/PopupContentContext.svelte",
+            "src/lib/popover/Popover.svelte",
+            "tests/browser/fixtures/ant-design-popup-form-context-reference.json",
+            "tests/browser/popup/popup-form-context.spec.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Обычная и общая панели сбрасывают оформление FormItem, Compact и нативные привязки поля триггера в title/content. Два совпавших прогона UMD 6.6.8 сверяют статус, feedback, размер, вариант и атрибуты поля до и после изменения FormItem. Native дополнительно проверяет строгую гидратацию, DOM, текущий текст, выделение, фокус и раздельные поля в FormData."
+        },
+        {
           "id": "theme-scope-isolation",
           "title": "Сброс parent component aliases на корне панели",
           "state": "supported",
@@ -24036,6 +24050,21 @@
             "tests/package/popup/overlay-lifecycle.ssr.test.ts"
           ],
           "note": "Локальный trigger=[] исключает show/hide по hover, focus, click и contextMenu также без ConfigProvider.tooltip/popover/popconfirm. Программные open/defaultOpen сохраняются, неподдержанные события не вызывают onOpenChange; уход указателя и blur на anchor или popup не закрывают панель. Кнопки/события содержимого работают, browser contextmenu не подавляется. Исправлен выбор native/source trigger ветки у Tooltip/Popover/Typography, Popconfirm и AvatarGroup получают общий contract. Прежние native defaults, geometry, ID/ARIA, Escape и outside dismissal сохранены. 10 последовательностей официального UMD / 130 кадров включают controlled/default open и focused unmount; AvatarGroup overflow дополнительно получает tabIndex=0 в исходном harness для проверки focus-событий. Существующие Svelte snippets и native focus adapters сохранены; общий аудит семейств продолжается."
+        },
+        {
+          "id": "form-style-isolation",
+          "title": "Собственные поля и стили FormItem в содержимом Tooltip",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/PopupContentContext.svelte",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/TooltipUniqueContent.svelte",
+            "tests/browser/fixtures/ant-design-popup-form-context-reference.json",
+            "tests/browser/popup/popup-form-context.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 сверяют изоляцию FormItem status, feedback и Compact у обычной и общей панели. Native также сбрасывает неявные id/name/required/ARIA чужого поля, сохраняя текущий текст, выделение, фокус и SSR DOM. Отдельный исходный замер размещает Tooltip.UniqueProvider выше Form: в Source содержимое получает size и variant провайдера, Native сохраняет контекст владельца."
         },
         {
           "id": "content-nodes",
@@ -27862,6 +27891,21 @@
             "tests/package/tooltip/tooltip-unique.ssr.test.ts"
           ],
           "note": "Параметр передаётся наружному Popover. В UMD 6.6.8 подтверждения делят поверхность и фон без стрелки, получают onOpenChange и используют общий portal. Native сохраняет имя и описание диалога, aria-busy, припаркованный фокус и контроллер Promise по владельцу. Поздний результат после смены карточки обновляет прежнее подтверждение, а текущий диалог остаётся открыт."
+        },
+        {
+          "id": "form-style-isolation",
+          "title": "Собственные поля и стили FormItem в содержимом Popconfirm",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/PopupContentContext.svelte",
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "tests/browser/fixtures/ant-design-popup-form-context-reference.json",
+            "tests/browser/popup/popup-form-context.spec.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Описание и вложенные controls получают границу контекста Popover. Два совпавших замера UMD 6.6.8 сверяют неподвижное поле и его draft при смене status и Compact у триггера, включая общую панель. Проверены строгая гидратация, сохранённые Form defaults, фокус, выделение и отсутствие дублирующего поля FormData."
         },
         {
           "id": "popup-click",
