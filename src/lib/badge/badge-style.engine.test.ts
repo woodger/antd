@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { getBadgeStyleValue, serializeBadgeStyleLayers } from './badge-style.engine';
+import {
+  getBadgeStyleValue, resolveBadgeStyleLayers, serializeBadgeStyleLayers
+} from './badge-style.engine';
 
 describe('Badge semantic CSS values', () => {
   it('uses the last declaration across semantic layers', () => {
@@ -56,5 +58,20 @@ describe('Badge semantic CSS values', () => {
       [['margin-top', '2em'], ['inset-inline-end', '-10px']], undefined, 'color:red'
     ])).toBe('margin-top:2em;inset-inline-end:-10px;color:red');
     expect(serializeBadgeStyleLayers([[['margin-top', '']]])).toBeUndefined();
+  });
+
+  it('clears inherited declarations while retaining offset values as individual values', () => {
+    const layers = resolveBadgeStyleLayers([
+      [['margin-top', '1px;color:red'], ['inset-inline-end', '-9px']],
+      'outline-offset:5px !important;color:var(--text)',
+      { outlineOffset: null, insetInlineEnd: '', borderRadius: 6, opacity: 0.5 }
+    ]);
+
+    expect(getBadgeStyleValue(layers, 'outline-offset')).toBeUndefined();
+    expect(getBadgeStyleValue(layers, 'inset-inline-end')).toBeUndefined();
+    expect(getBadgeStyleValue(layers, 'margin-top')).toBe('1px;color:red');
+    expect(getBadgeStyleValue(layers, 'color')).toBe('var(--text)');
+    expect(getBadgeStyleValue(layers, 'border-radius')).toBe('6px');
+    expect(getBadgeStyleValue(layers, 'opacity')).toBe('0.5');
   });
 });

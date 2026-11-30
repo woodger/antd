@@ -7,7 +7,8 @@
   import { createBadgeZoom, type BadgeZoomState } from './badge-zoom.dom';
   import { connectBadgeStyle } from './badge-style.dom';
   import {
-    getBadgeStyleValue, serializeBadgeStyleLayers, type BadgeStyleLayer
+    badgeStyleText, getBadgeStyleValue, resolveBadgeStyleLayers, serializeBadgeStyleLayers,
+    type BadgeStyleInput
   } from './badge-style.engine';
   import { getBadgeState, normalizeBadgeOffset } from './badge.engine';
   import { getBadgePrefixCss } from './badge-prefix.engine';
@@ -66,14 +67,14 @@
   );
   let position = $derived(normalizeBadgeOffset(offset));
   let sourceOffset = $derived(offset?.some(value => typeof value === 'string') ?? false);
-  let offsetLayer = $derived<BadgeStyleLayer>(position
+  let offsetLayer = $derived<BadgeStyleInput>(position
     ? [
       ['margin-top', typeof position[1] === 'number' ? `${position[1]}px` : position[1]],
       ['inset-inline-end', `${-position[0]}px`]
     ]
     : undefined);
   let info = $derived({ props: { ...props, overflowCount, size, dot, showZero } });
-  const resolve = (value: BadgeSemantic | undefined) =>
+  const resolve = <Value>(value: BadgeSemantic<Value> | undefined) =>
     (typeof value === 'function' ? value(info) : value) ?? {};
   let contextClasses = $derived(resolve(config.badge?.classNames));
   let localClasses = $derived(resolve(classNames));
@@ -87,27 +88,39 @@
     localStyles.root,
     style
   ]);
-  let rootStyle = $derived(serializeBadgeStyleLayers(rootLayers));
+  let rootDeclarations = $derived(resolveBadgeStyleLayers(rootLayers));
+  let rootStyle = $derived(serializeBadgeStyleLayers(rootDeclarations));
   let indicatorLayers = $derived([
     badgeState.statusStandalone ? undefined : offsetLayer,
     contextStyles.indicator,
     badgeState.statusStandalone ? undefined : config.badge?.style,
     localStyles.indicator
   ]);
+  let indicatorDeclarations = $derived(resolveBadgeStyleLayers(indicatorLayers));
+  let offsetDeclarations = $derived(badgeState.statusStandalone
+    ? rootDeclarations : indicatorDeclarations);
+  let nativeOffsetTop = $derived(!sourceOffset && position
+    && getBadgeStyleValue(offsetDeclarations, 'margin-top') !== undefined
+    ? `${position[1]}px` : undefined);
+  let nativeOffsetInline = $derived(!sourceOffset && position
+    && getBadgeStyleValue(offsetDeclarations, 'inset-inline-end') !== undefined
+    ? `${-position[0]}px` : undefined);
   let isPreset = $derived(presetColors.some(preset => preset === color));
   let colorOverrides = $derived<readonly (readonly [string, string])[]>(color && !isPreset
     ? badgeState.statusStandalone ? [['color', color], ['background', color]]
       : [['background', color]] : []);
   let border = $derived(!badgeState.statusStandalone
-    ? getBadgeStyleValue(indicatorLayers, 'border-color') : undefined);
+    ? getBadgeStyleValue(indicatorDeclarations, 'border-color') : undefined);
   let indicatorStyle = $derived(serializeBadgeStyleLayers([
-    ...indicatorLayers,
+    ...indicatorDeclarations,
     ...colorOverrides.map(([property, value]) => `${property}:${value}`),
     border && `box-shadow:0 0 0 1px ${border} inset`
   ]));
-  let statusTextColor = $derived(badgeState.statusStandalone ? getBadgeStyleValue([
-    contextStyles.root, config.badge?.style, localStyles.root
-  ], 'color') : undefined);
+  let statusTextColor = $derived(badgeState.statusStandalone ? getBadgeStyleValue(
+    resolveBadgeStyleLayers([
+      contextStyles.root, config.badge?.style, localStyles.root
+    ]), 'color'
+  ) : undefined);
   let strings = $derived({ ...ruRU.badge, ...config.locale.badge });
   let customCount = $derived(typeof count === 'function' ? count : undefined);
   let current = $derived({
@@ -139,7 +152,7 @@
   let context = $derived<BadgeContext>({ count: badgeState.count, descriptionId });
   let countContext = $derived<BadgeCountContext>({
     class: [`${numberPrefix}-custom-component`, motionClass].filter(Boolean).join(' '),
-    style: serializeBadgeStyleLayers([
+    style: badgeStyleText([
       offsetLayer,
       config.badge?.style,
       style
@@ -252,7 +265,8 @@
     config.badge?.class,
     contextClasses.root,
     localClasses.root
-  ]} style={untrack(() => rootStyle)} style:--ant-badge-offset-top={!sourceOffset && position ? `${position[1]}px` : undefined} style:--ant-badge-offset-inline={!sourceOffset && position ? `${-position[0]}px` : undefined} {@attach connectRootStyle} {@attach connectZoom}>
+  ]} style={untrack(() => rootStyle)} style:--ant-badge-offset-top={nativeOffsetTop}
+  style:--ant-badge-offset-inline={nativeOffsetInline} {@attach connectRootStyle} {@attach connectZoom}>
   {#if children}{@render children(context)}{/if}{#if !sourceCount}{' '}{/if}{#if badgeState.statusStandalone || renderCounter}
     {#if badgeState.statusStandalone}<span class={[
         `${prefix}-status-dot`,

@@ -168,8 +168,10 @@ indicator, or to the root for standalone status, as upstream.
 `classNames` and `styles`. `class` and `rootClassName` apply to the
 root. `classNames` and `styles` accept an object or function of
 `{ props }` with resolved `size`, `overflowCount`, `dot`, and
-`showZero`. Slots are `root` and `indicator`. Context and local
-classes combine. Regular indicator style order is offset,
+`showZero`. Slots are `root` and `indicator`. CSS objects and CSS text
+are accepted for direct and semantic styles. An empty or null property
+clears the inherited declaration, including a generated offset.
+Context and local classes combine. Regular indicator style order is offset,
 context indicator, context `style`, local indicator, and
 custom color. `border-color` creates an inset ScrollNumber
 shadow overriding `box-shadow`. For standalone status, context

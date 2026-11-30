@@ -74,6 +74,12 @@ context `class` and `style`, and semantic root relate to the decorative
 skeleton and are absent when `loading=false`. This preserves the native
 contract and avoids duplicated padding.
 
+Main and primitive styles accept CSS objects and CSS text. An empty or null
+property clears the corresponding inherited declaration. The main Skeleton
+keeps its direct style on the persistent host and its semantic styles on the
+placeholder. On each primitive, the content style follows semantic styles and
+any numeric dimensions.
+
 A local `prefixCls` changes the skeleton's BEM classes. Otherwise it
 inherits ConfigProvider's prefix (`ant-skeleton` by default). Theme
 variables retain their namespace. Nested avatar, title, and paragraph

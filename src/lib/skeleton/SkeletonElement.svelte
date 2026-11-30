@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSkeletonPrefixCss } from './skeleton-prefix.engine';
@@ -42,7 +43,12 @@
     ? `width:${mergedSize}px;`
       + `height:${mergedSize}px;`
       + `line-height:${mergedSize}px` : undefined);
-  let contentStyle = $derived([numericSize, styles?.content, style].filter(Boolean).join(';'));
+  let usesContentDiv = $derived(kind === 'node' || kind === 'image');
+  let contentStyle = $derived(inlineStyleText(
+    usesContentDiv ? undefined : numericSize,
+    styles?.content,
+    style
+  ) || undefined);
 </script>
 
 <style>
@@ -57,12 +63,11 @@
     active && `${prefix}-active`,
     (kind === 'button' || kind === 'input') && block && `${prefix}-block`,
     componentTheme.className, classNames?.root, className, rootClassName
-  ]} style={[componentTheme.style, styles?.root].filter(Boolean).join(';') || undefined}
+  ]} style={inlineStyleText(componentTheme.style, styles?.root) || undefined}
   data-ant-skeleton-element={kind} data-ant-skeleton-active={active || undefined}
   data-ant-skeleton-prefix={hasCustomPrefix ? prefix : undefined}>
-  {#if kind === 'node' || kind === 'image'}
-    <div class={[classNames?.content, contentClass]} data-ant-skeleton-content
-      style={[styles?.content, style].filter(Boolean).join(';') || undefined}>
+  {#if usesContentDiv}
+    <div class={[classNames?.content, contentClass]} data-ant-skeleton-content style={contentStyle}>
       {#if kind === 'image'}
         <svg viewBox="0 0 1098 1024" xmlns="http://www.w3.org/2000/svg"
           class={`${prefix}-image-svg`} aria-hidden="true" focusable="false">
@@ -78,6 +83,6 @@
       mergedSize === 'small' && `${contentClass}-sm`,
       shape && shape !== 'default' && `${contentClass}-${shape}`,
       classNames?.content
-    ]} style={contentStyle || undefined} data-ant-skeleton-content></span>
+    ]} style={contentStyle} data-ant-skeleton-content></span>
   {/if}
 </div>

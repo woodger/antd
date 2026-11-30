@@ -17374,7 +17374,10 @@
         "tests/package/popover/popover-lifecycle.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-avatar-css-object-reference.json",
+        "tests/browser/style/inline-css-object.spec.ts",
+        "tests/package/style/inline-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -17536,9 +17539,12 @@
             "tests/browser/avatar-api-metrics.ts",
             "tests/package/avatar/avatar-api.ssr.test.ts",
             "docs/reference/components/avatar.md",
-            "docs/reference/components/avatar-group.md"
+            "docs/reference/components/avatar-group.md",
+            "tests/browser/fixtures/ant-design-avatar-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.avatar class/style наследуются при отсутствии и заменяются явным record; context style перекрывает computed size, local style остаётся последним. Group игнорирует этот config на собственном div, дочерние/counter/hidden Avatar читают его. Перенесены rootClassName, native HTML attrs/events, onClick/onclick priority и span/div bind:nativeElement с cleanup. Local dir/role имеют приоритет; Source click payload, в том числе при componentDisabled, сверяется с 31 UMD-случаем. Обновления сохраняют DOM/ref/focus, состояние src Snippet и ошибки строки src. Key/label/text остаются metadata items; binding ref отдельного элемента не создаётся через items. Прежние пассивные a11y/text-fit/image contracts сохранены; Enter/Space не синтезируют click."
+          "note": "ConfigProvider.avatar class/style наследуются при отсутствии и заменяются явным record; context style перекрывает computed size, local style остаётся последним. Group игнорирует этот config на собственном div, дочерние/counter/hidden Avatar читают его. Перенесены rootClassName, native HTML attrs/events, onClick/onclick priority и span/div bind:nativeElement с cleanup. Local dir/role имеют приоритет; Source click payload, в том числе при componentDisabled, сверяется с 31 UMD-случаем. Обновления сохраняют DOM/ref/focus, состояние src Snippet и ошибки строки src. Key/label/text остаются metadata items; binding ref отдельного элемента не создаётся через items. Прежние пассивные a11y/text-fit/image contracts сохранены; Enter/Space не синтезируют click. CSS objects и CSS text сохраняют приоритет размеров, ConfigProvider.avatar и local style. Три кадра React UMD 6.6.8 подтверждают width=0, очистку свойств, возврат к провайдеру и сохранение image DOM."
         },
         {
           "id": "source-prefix",
@@ -17587,9 +17593,12 @@
             "tests/browser/avatar/avatar-group-max.spec.ts",
             "tests/package/avatar/avatar-group-max.ssr.test.ts",
             "docs/reference/components/avatar.md",
-            "docs/reference/components/avatar-group.md"
+            "docs/reference/components/avatar-group.md",
+            "tests/browser/fixtures/ant-design-avatar-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "Текущий max.count/style/popover без deprecated aliases. 15 свежих UMD-профилей описывают limits, counter style, placement/trigger и обратимые обновления. Native items/deduplication, нормализация count, hover/click defaults, доступная кнопка и список сохранены. Живое обновление max сохраняет popup/hidden Avatar DOM и фокус; удаление overflow восстанавливает соседний control. Source Avatar span не получает настоящий focus: raw результат записан отдельно, focusin отправляется для проверки handler; native overflow остаётся keyboard-focusable button. Полный текущий Svelte max.popover поддержан отдельной feature."
+          "note": "Текущий max.count/style/popover без deprecated aliases. 15 свежих UMD-профилей описывают limits, counter style, placement/trigger и обратимые обновления. Native items/deduplication, нормализация count, hover/click defaults, доступная кнопка и список сохранены. Живое обновление max сохраняет popup/hidden Avatar DOM и фокус; удаление overflow восстанавливает соседний control. Source Avatar span не получает настоящий focus: raw результат записан отдельно, focusin отправляется для проверки handler; native overflow остаётся keyboard-focusable button. Полный текущий Svelte max.popover поддержан отдельной feature. CSS objects применяются к группе, видимым и скрытым Avatar и max.style. Замеры показывают сохранение открытого Popover, дочерних узлов, внешнего фокуса и черновика."
         },
         {
           "id": "group-popover-config",
@@ -18072,7 +18081,10 @@
         "tests/package/badge/badge-prefix-motion.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/fixtures/ant-design-badge-css-object-reference.json",
+        "tests/browser/style/inline-css-object.spec.ts",
+        "tests/package/style/inline-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -18179,9 +18191,12 @@
             "tests/browser/fixtures/ant-design-badge-ribbon-reference.json",
             "tests/browser/badge/badge-ribbon.spec.ts",
             "tests/package/badge/badge-ribbon.ssr.test.ts",
-            "src/lib/badge/badge-ribbon.dom.ts"
+            "src/lib/badge/badge-ribbon.dom.ts",
+            "tests/browser/fixtures/ant-design-badge-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "Отдельный BadgeRibbon сохраняет source wrapper/indicator/content/corner, default end и логические start/end в RTL. Все 13 preset colors, CSS colors и независимый цвет corner; class/style относятся к indicator, rootClassName и semantic root — к wrapper. Object/function classNames/styles и ConfigProvider.ribbon объединяются с исходным приоритетом; text/children принимают scalar или Snippet, nativeElement заменяет RibbonRef. CSS properties обновляются по source diff, включая взаимодействие shorthand/longhand при смене color и удалении стилей. Используются Badge component aliases/algorithm и исходные CSS declarations. Изменение props/theme сохраняет DOM, caller state, focus/selection; ref очищается при unmount. Эталоны официального UMD покрывают SSR, геометрию, темы, классы, стиль и lifecycle. Глобальная генерация CSS для произвольного ConfigProvider.prefixCls остаётся вне текущего движка; локальный prefixCls сохраняет исходные DOM-классы."
+          "note": "Отдельный BadgeRibbon сохраняет source wrapper/indicator/content/corner, default end и логические start/end в RTL. Все 13 preset colors, CSS colors и независимый цвет corner; class/style относятся к indicator, rootClassName и semantic root — к wrapper. Object/function classNames/styles и ConfigProvider.ribbon объединяются с исходным приоритетом; text/children принимают scalar или Snippet, nativeElement заменяет RibbonRef. CSS properties обновляются по source diff, включая взаимодействие shorthand/longhand при смене color и удалении стилей. Используются Badge component aliases/algorithm и исходные CSS declarations. Изменение props/theme сохраняет DOM, caller state, focus/selection; ref очищается при unmount. Эталоны официального UMD покрывают SSR, геометрию, темы, классы, стиль и lifecycle. Глобальная генерация CSS для произвольного ConfigProvider.prefixCls остаётся вне текущего движка; локальный prefixCls сохраняет исходные DOM-классы. CSS objects поддержаны во всех слоях, включая отдельные background индикатора и corner color. Повторная сверка с React UMD 6.6.8 подтверждает очистку свойств, восстановление цвета и сохранение DOM, focus и selection."
         },
         {
           "id": "display-theme-tokens",
@@ -18319,9 +18334,12 @@
             "tests/browser/fixtures/BadgeApiFixtures.svelte",
             "tests/browser/fixtures/ant-design-badge-api-reference.json",
             "tests/browser/badge/badge-api.spec.ts",
-            "tests/package/badge/badge-api.ssr.test.ts"
+            "tests/package/badge/badge-api.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-badge-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.badge наследуется и заменяется вложенным config. Class/rootClassName и context/local semantic root classes объединяются; root/indicator object/function styles и classNames получают props с разрешёнными defaults. Обычный indicator объединяет offset, context indicator, context legacy style и local indicator; custom color задаёт background, border-color создаёт исходный inset shadow. В standalone status context style относится к root, root color передаётся status text; custom color задаёт background/color точки. У custom count semantic indicator игнорируется, legacy context style/offset передаются через BadgeCountContext. CSS property diff сохраняет shorthand/longhand и реактивное удаление цветов/стилей. Bind:nativeElement заменяет React ref, очищается при unmount; span attrs/events передаются корню, onclick приоритетнее onClick. Native local style/root/count/a11y contracts сохранены и описаны отдельно. 49 UMD-эталонов включают computed styles/geometry/SSR, ConfigProvider inheritance, callbacks, custom count, preset/CSS colors, RTL и обратимые обновления."
+          "note": "ConfigProvider.badge наследуется и заменяется вложенным config. Class/rootClassName и context/local semantic root classes объединяются; root/indicator object/function styles и classNames получают props с разрешёнными defaults. Обычный indicator объединяет offset, context indicator, context legacy style и local indicator; custom color задаёт background, border-color создаёт исходный inset shadow. В standalone status context style относится к root, root color передаётся status text; custom color задаёт background/color точки. У custom count semantic indicator игнорируется, legacy context style/offset передаются через BadgeCountContext. CSS property diff сохраняет shorthand/longhand и реактивное удаление цветов/стилей. Bind:nativeElement заменяет React ref, очищается при unmount; span attrs/events передаются корню, onclick приоритетнее onClick. Native local style/root/count/a11y contracts сохранены и описаны отдельно. 49 UMD-эталонов включают computed styles/geometry/SSR, ConfigProvider inheritance, callbacks, custom count, preset/CSS colors, RTL и обратимые обновления. CSS objects поддержаны в style и обоих slots. Три кадра React UMD 6.6.8 покрывают числовой offset, border-color/box-shadow, цвет status text, стиль Snippet и очистку отдельных свойств. Согласованный Svelte style сохраняет нативный root, Snippet получает CSS text."
         },
         {
           "id": "scalar-text-offset-size",
@@ -28032,7 +28050,10 @@
         "tests/browser/skeleton/skeleton.spec.ts",
         "tests/browser/skeleton/skeleton-element.spec.ts",
         "tests/package/skeleton/skeleton-element.ssr.test.ts",
-        "tests/browser/fixtures/ant-design-skeleton-element-reference.json"
+        "tests/browser/fixtures/ant-design-skeleton-element-reference.json",
+        "tests/browser/fixtures/ant-design-skeleton-css-object-reference.json",
+        "tests/browser/style/inline-css-object.spec.ts",
+        "tests/package/style/inline-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -28056,9 +28077,12 @@
             "src/lib/skeleton/SkeletonElement.svelte",
             "src/lib/skeleton/skeleton.component.ts",
             "tests/browser/skeleton/skeleton-element.spec.ts",
-            "tests/package/skeleton/skeleton-element.ssr.test.ts"
+            "tests/package/skeleton/skeleton-element.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-skeleton-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "Skeleton.Avatar/Button/Input/Image/Node и одинаковые named Svelte exports. Исходные Element/Node div/span/SVG, size context с локальным приоритетом и 0, текущий medium, shapes/block, active и object root/content semantic styles. Style относится к content и идёт после styles.content; styles.root отдельный. Node поддерживает исходный internalClassName, принимает Svelte snippet и сохраняет его native/local state при theme/prefix changes. Primitives не создают controls/live status и поддерживают native reduced motion."
+          "note": "Skeleton.Avatar/Button/Input/Image/Node и одинаковые named Svelte exports. Исходные Element/Node div/span/SVG, size context с локальным приоритетом и 0, текущий medium, shapes/block, active и object root/content semantic styles. Style относится к content и идёт после styles.content; styles.root отдельный. Node поддерживает исходный internalClassName, принимает Svelte snippet и сохраняет его native/local state при theme/prefix changes. Primitives не создают controls/live status и поддерживают native reduced motion. CSS objects применяются к root/content всех пяти primitives. Три кадра React UMD 6.6.8 проверяют очистку поверх числового размера и сохранение Snippet DOM, draft, focus и selection."
         },
         {
           "id": "component-theme-prefix",
@@ -28083,9 +28107,12 @@
             "src/lib/skeleton/skeleton.types.ts",
             "tests/package/skeleton/skeleton-main.ssr.test.ts",
             "tests/browser/skeleton/skeleton-main.spec.ts",
-            "tests/browser/fixtures/ant-design-skeleton-main-reference.json"
+            "tests/browser/fixtures/ant-design-skeleton-main-reference.json",
+            "tests/browser/fixtures/ant-design-skeleton-css-object-reference.json",
+            "tests/browser/style/inline-css-object.spec.ts",
+            "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.skeleton class/style и object/function semantic root/header/section/avatar/title/paragraph; defaults avatar/title/paragraph при исходных optional active/loading, context→local merge и nested replacement. Local prefix, rootClassName, bind:nativeElement/ref относятся к декоративному каркасу; refs очищаются при loading/unmount. Вложенные class/prefix перекрывают defaults, их style заменяется semantic style как в source. Legacy local class/style остаются на native host, без дублирования padding. 34 UMD-сценария сверяют классы и объявленные slot effects; title/div, flex/responsive guards и normalization остаются native boundaries. Primitives изолированы от основного component record."
+          "note": "ConfigProvider.skeleton class/style и object/function semantic root/header/section/avatar/title/paragraph; defaults avatar/title/paragraph при исходных optional active/loading, context→local merge и nested replacement. Local prefix, rootClassName, bind:nativeElement/ref относятся к декоративному каркасу; refs очищаются при loading/unmount. Вложенные class/prefix перекрывают defaults, их style заменяется semantic style как в source. Legacy local class/style остаются на native host, без дублирования padding. 34 UMD-сценария сверяют классы и объявленные slot effects; title/div, flex/responsive guards и normalization остаются native boundaries. Primitives изолированы от основного component record. CSS objects применяются к стабильному Svelte host через style и к декоративной рамке через provider и semantic slots. Три кадра React UMD 6.6.8 проверяют приоритет размеров, очистку свойств и замену nested style семантическими значениями."
         },
         {
           "id": "native-boundaries",

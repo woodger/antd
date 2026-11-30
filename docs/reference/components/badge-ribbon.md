@@ -25,7 +25,8 @@ their DOM, state, and focus. Ribbon adds no Tab stops, live region, or autofocus
 
 Class and style apply to the ribbon indicator, and rootClassName applies to the
 wrapper. ClassNames and styles accept root, content, and indicator slots or a
-`({ props }) => slots` callback with resolved placement. Styles are CSS strings.
+`({ props }) => slots` callback with resolved placement. Styles accept CSS
+objects and CSS text. An empty or null property clears the inherited declaration.
 ConfigProvider.ribbon inherits class, style, classNames, and styles. A local
 configuration object on a nested provider replaces the parent.
 

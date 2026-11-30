@@ -56,6 +56,10 @@ independent of this configuration. Its visible avatars, count, and
 hidden avatars read the shared record. Theme and RTL inherit, and
 native compact mode retains its own Avatar sizes.
 
+Avatar, AvatarGroup, and `max.style` accept CSS objects and CSS text.
+An empty or null property clears the corresponding inherited declaration.
+The overflow counter applies `max.style` after its inherited Avatar style.
+
 `size` also accepts a numeric breakpoint map
 `{ xs, sm, md, lg, xl, xxl, xxxl }`, for example
 `<Avatar size={{ xs: 24, md: 40, xxl: 100 }}>AB</Avatar>`. The largest

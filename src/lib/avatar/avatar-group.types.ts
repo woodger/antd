@@ -1,5 +1,6 @@
 import type { AvatarProps, AvatarShape, AvatarSize } from './avatar.types';
 import type { PopoverProps } from '../popover/popover.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type AvatarGroupKey = string | number;
 export interface AvatarGroupItem extends Omit<AvatarProps, 'nativeElement'> {
@@ -9,7 +10,8 @@ export interface AvatarGroupItem extends Omit<AvatarProps, 'nativeElement'> {
 }
 export interface AvatarGroupMax {
   count?: number;
-  style?: string;
+  /** Applied to the +N Avatar after the inherited Avatar style. */
+  style?: CSSStyle;
   /**
    * Svelte Popover settings. children remains the +N button. content replaces the list and title
    * replaces the heading. destroyOnHidden defaults to true. open is controlled with onOpenChange.
@@ -31,7 +33,7 @@ export interface AvatarGroupProps {
   'aria-describedby'?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Bindable div. Avatar config's own class and style do not apply to the group root. */
   nativeElement?: HTMLDivElement;
 }

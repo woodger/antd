@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { getGridMediaQueries, gridBreakpoints, gridResponsiveValue } from '../grid/grid.engine';
@@ -68,31 +69,23 @@
       return breakpoint.connect(view, untrack(() => getGridMediaQueries(theme.token)));
     }
   });
-  let rootStyle = $derived(
-    [
-      componentTheme.style && `${componentTheme.style};`,
-      typeof resolvedSize === 'number'
-        ? `width: ${resolvedSize}px;`
-          + ` height: ${resolvedSize}px;`
-          + ` font-size: ${icon
-            ? resolvedSize / 2
-            : 18}px;`
-        : '',
-      responsiveSize
-        ? `width: ${responsiveSize}px;`
-          + ` height: ${responsiveSize}px;`
-          + ` font-size: ${icon || children
-            ? responsiveSize / 2 : 18}px;`
-        : '',
-      config.avatar?.style && `${config.avatar.style};`,
-      style
-    ].filter(
-      Boolean
-    ).join(
-      ' '
-    )
-    || undefined
-  );
+  let numericStyle = $derived(typeof resolvedSize === 'number'
+    ? `width: ${resolvedSize}px;`
+      + ` height: ${resolvedSize}px;`
+      + ` font-size: ${icon ? resolvedSize / 2 : 18}px`
+    : undefined);
+  let responsiveStyle = $derived(responsiveSize
+    ? `width: ${responsiveSize}px;`
+      + ` height: ${responsiveSize}px;`
+      + ` font-size: ${icon || children ? responsiveSize / 2 : 18}px`
+    : undefined);
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    numericStyle,
+    responsiveStyle,
+    config.avatar?.style,
+    style
+  ) || undefined);
   let resolvedGap = $derived(normalizeAvatarGap(gap));
   let named = $derived(Boolean(ariaLabel || ariaLabelledby || alt));
   let hidden = $derived(ariaHidden || !imageSnippet && !named);

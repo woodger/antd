@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GridResponsive } from '../grid/grid.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type AvatarShape = 'circle' | 'square';
 /** The map uses the largest matching breakpoint. With no match, CSS defaults apply. */
@@ -9,7 +10,7 @@ export type AvatarSize = 'small' | 'medium' | 'large' | number | GridResponsive<
 /** Shared Avatar class and style. An explicit record replaces the parent's record in full. */
 export interface AvatarConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Avatar with image, icon, and text precedence and a fallback on image load failure. */
@@ -48,6 +49,6 @@ export interface AvatarProps extends Omit<
   'aria-hidden'?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   [key: `data-${string}`]: unknown;
 }

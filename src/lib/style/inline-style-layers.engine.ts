@@ -1,7 +1,8 @@
 // Merges provider and local semantic styles by property. Composed components preserve
 // explicit empty property values until the final DOM style is serialized.
 import {
-  cssPropertyName, getInlineStyleDeclarations, serializeCssProperties
+  cssPropertyName, cssPropertyValueText, getInlineStyleDeclarations,
+  serializeCssProperties, serializeInlineStyleLayers, type InlineStyleLayer
 } from './inline-style.engine';
 import type { CSSProperties, CSSPropertyValue, CSSStyle } from './inline-style.types';
 
@@ -15,7 +16,10 @@ interface StyleDeclaration {
   key: string;
   value: CSSPropertyValue;
   fromText: boolean;
+  priority?: '' | 'important';
 }
+
+type InlineStyleEntries = Exclude<InlineStyleLayer, string | undefined>;
 
 /** Converts a parsed declaration to the same key used by a CSS object. */
 function objectKey(property: string): string {
@@ -55,8 +59,9 @@ function mixedDeclarations(layers: readonly StyleLayer[]): StyleDeclaration[] {
         declarations.push({
           property,
           key: objectKey(property),
-          value: priority === 'important' ? `${value} !important` : value,
-          fromText: true
+          value,
+          fromText: true,
+          priority: priority === 'important' ? priority : ''
         });
         objectEntries.delete(property);
       }
@@ -95,8 +100,32 @@ export function mergeInlineStyleLayers(
   if (present.every(layer => typeof layer === 'string')) return present.join(';');
   if (present.every(layer => typeof layer !== 'string')) return Object.assign({}, ...present);
 
-  const properties = Object.fromEntries(mixedDeclarations(present).map(({ key, value }) => [key, value]));
+  const properties = Object.fromEntries(mixedDeclarations(present).map(
+    ({ key, value, priority }) => [key, priority && typeof value === 'string'
+      ? `${value} !${priority}` : value]
+  ));
   return Object.defineProperty(properties, styleLayers, { value: present });
+}
+
+/** Keeps property values separate for consumers that update the native style declaration. */
+export function inlineStyleEntries(
+  ...layers: readonly (CSSStyle | undefined)[]
+): InlineStyleEntries {
+  return resolveStyleEntries(presentLayers(layers));
+}
+
+/** Serializes CSS objects while preserving the original priority of CSS text. */
+function resolveStyleEntries(layers: readonly StyleLayer[]): InlineStyleEntries {
+  const entries: (readonly [string, string, ('' | 'important')?])[] = [];
+
+  for (const { property, key, value, fromText, priority } of mixedDeclarations(layers)) {
+    if (value == null || value === '') continue;
+
+    const text = fromText ? String(value) : cssPropertyValueText(key, value);
+    if (text !== undefined) entries.push([property, text, priority]);
+  }
+
+  return entries;
 }
 
 /** Produces the DOM style after applying the last authored value for each property. */
@@ -108,13 +137,5 @@ export function inlineStyleText(...layers: readonly (CSSStyle | undefined)[]): s
     return serializeCssProperties(properties) ?? '';
   }
 
-  const text: string[] = [];
-  for (const { property, key, value, fromText } of mixedDeclarations(present)) {
-    if (value == null || value === '') continue;
-
-    const declaration = fromText ? `${property}:${value}` : serializeCssProperties({ [key]: value });
-    if (declaration) text.push(declaration);
-  }
-
-  return text.join(';');
+  return serializeInlineStyleLayers([resolveStyleEntries(present)]) ?? '';
 }

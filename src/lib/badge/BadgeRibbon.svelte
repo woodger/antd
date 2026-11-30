@@ -7,6 +7,7 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { presetColors } from '../theme/theme-token.types';
   import { connectBadgeRibbonStyle } from './badge-ribbon.dom';
+  import { badgeStyleText, type BadgeStyleInput } from './badge-style.engine';
   import { getBadgeRibbonPrefixCss } from './badge-ribbon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { BadgeRibbonProps, BadgeRibbonSemantic } from './badge-ribbon.types';
@@ -35,52 +36,50 @@
   let prefixCss = $derived(runtimeStyles && getBadgeRibbonPrefixCss(config.getPrefixCls()));
   let isPreset = $derived(presetColors.some(preset => preset === color));
   let info = $derived({ props: { ...props, placement } });
-  const resolve = (value: BadgeRibbonSemantic | undefined) =>
+  const resolve = <Value>(value: BadgeRibbonSemantic<Value> | undefined) =>
     (typeof value === 'function' ? value(info) : value) ?? {};
   let contextClasses = $derived(resolve(config.ribbon?.classNames));
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.ribbon?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived([
+  let rootLayers = $derived([
     componentTheme.style,
     contextStyles.root,
     localStyles.root
-  ].filter(Boolean).join(';') || undefined);
-  let indicatorStyle = $derived([
-    color && !isPreset && `background:${color}`,
+  ]);
+  let indicatorLayers = $derived<BadgeStyleInput[]>([
+    color && !isPreset ? [['background', color]] : undefined,
     contextStyles.indicator,
     config.ribbon?.style,
     localStyles.indicator,
     style
-  ].filter(Boolean).join(';') || undefined);
-  let contentStyle = $derived([
+  ]);
+  let contentLayers = $derived([
     contextStyles.content,
     localStyles.content
-  ].filter(Boolean).join(';') || undefined);
+  ]);
+  let rootStyle = $derived(badgeStyleText(rootLayers));
+  let indicatorStyle = $derived(badgeStyleText(indicatorLayers));
+  let contentStyle = $derived(badgeStyleText(contentLayers));
 
   function rootStyles(node: HTMLDivElement) {
     const update = connectBadgeRibbonStyle(node);
-    $effect(() => update([componentTheme.style, contextStyles.root, localStyles.root]));
+    $effect(() => update(rootLayers));
   }
 
   function indicatorStyles(node: HTMLDivElement) {
     const update = connectBadgeRibbonStyle(node);
-    $effect(() => update([
-      contextStyles.indicator,
-      config.ribbon?.style,
-      localStyles.indicator,
-      style
-    ], color && !isPreset ? { property: 'background', value: color } : undefined));
+    $effect(() => update(indicatorLayers));
   }
 
   function contentStyles(node: HTMLSpanElement) {
     const update = connectBadgeRibbonStyle(node);
-    $effect(() => update([contextStyles.content, localStyles.content]));
+    $effect(() => update(contentLayers));
   }
 
   function cornerStyles(node: HTMLDivElement) {
     const update = connectBadgeRibbonStyle(node);
-    $effect(() => update([], color && !isPreset ? { property: 'color', value: color } : undefined));
+    $effect(() => update(color && !isPreset ? [[['color', color]]] : []));
   }
 </script>
 

@@ -1,0 +1,574 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "8733dd8a261f910ed0d99c1a59930d1951cd35d9cbfcf048e112eeac86507089"
+  },
+  "settings": {
+    "badge": {
+      "style": {
+        "color": "#123456",
+        "paddingInlineStart": 2,
+        "borderColor": "#546789",
+        "--probe-badge": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 2,
+          "color": "#654321",
+          "--probe-root": "yes"
+        },
+        "indicator": {
+          "outlineOffset": 5,
+          "opacity": 0.6,
+          "borderRadius": 8
+        }
+      }
+    },
+    "ribbon": {
+      "style": {
+        "opacity": 0.8,
+        "outlineOffset": 5,
+        "--probe-ribbon": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 2,
+          "--probe-root": "yes"
+        },
+        "indicator": {
+          "outlineOffset": 4,
+          "--probe-ribbon-slot": "yes"
+        },
+        "content": {
+          "color": "#243546",
+          "fontWeight": 500
+        }
+      }
+    },
+    "colors": {
+      "badge": "#345678",
+      "ribbon": "#bb1234"
+    },
+    "phases": [
+      {
+        "badgeRoot": {
+          "outlineOffset": 0,
+          "opacity": 1
+        },
+        "indicator": {
+          "marginTop": 0,
+          "insetInlineEnd": 0,
+          "borderColor": "#228833",
+          "--probe-active": "live"
+        },
+        "statusRoot": {
+          "outlineOffset": 0,
+          "color": "#225577"
+        },
+        "custom": {
+          "outlineOffset": 0,
+          "paddingInlineStart": 0,
+          "--probe-badge": "custom"
+        },
+        "ribbon": {
+          "opacity": 0.7,
+          "outlineOffset": 0,
+          "background": "#456789"
+        },
+        "ribbonSlots": {
+          "root": {
+            "outlineOffset": 0
+          },
+          "indicator": {
+            "outlineOffset": 2
+          },
+          "content": {
+            "color": "#786543",
+            "fontWeight": 600
+          }
+        }
+      },
+      {
+        "badgeRoot": {
+          "outlineOffset": null,
+          "opacity": null,
+          "--probe-root": ""
+        },
+        "indicator": {
+          "marginTop": null,
+          "insetInlineEnd": null,
+          "borderColor": null,
+          "outlineOffset": null,
+          "--probe-active": ""
+        },
+        "statusRoot": {
+          "outlineOffset": null,
+          "color": null
+        },
+        "custom": {
+          "outlineOffset": null,
+          "paddingInlineStart": null,
+          "color": null,
+          "--probe-badge": ""
+        },
+        "ribbon": {
+          "opacity": null,
+          "outlineOffset": null,
+          "background": null,
+          "--probe-ribbon": ""
+        },
+        "ribbonSlots": {
+          "root": {
+            "outlineOffset": null
+          },
+          "indicator": {
+            "--probe-ribbon-slot": ""
+          },
+          "content": {
+            "color": null,
+            "fontWeight": null
+          }
+        }
+      },
+      {
+        "badgeRoot": {},
+        "indicator": {},
+        "statusRoot": {},
+        "custom": {},
+        "ribbon": {},
+        "ribbonSlots": {}
+      }
+    ],
+    "parts": {
+      "badge": [
+        "outline-offset",
+        "opacity",
+        "padding-inline-start",
+        "color",
+        "--probe-root"
+      ],
+      "badge-indicator": [
+        "outline-offset",
+        "margin-top",
+        "inset-inline-end",
+        "box-shadow",
+        "border-color",
+        "background-color",
+        "opacity",
+        "padding-inline-start",
+        "--probe-badge",
+        "--probe-active"
+      ],
+      "status": [
+        "outline-offset",
+        "color",
+        "padding-inline-start",
+        "--probe-root"
+      ],
+      "status-indicator": [
+        "outline-offset"
+      ],
+      "status-text": [
+        "color"
+      ],
+      "custom": [
+        "margin-top",
+        "inset-inline-end",
+        "outline-offset",
+        "color",
+        "padding-inline-start",
+        "--probe-badge"
+      ],
+      "ribbon-root": [
+        "outline-offset",
+        "--probe-root"
+      ],
+      "ribbon-indicator": [
+        "outline-offset",
+        "background-color",
+        "opacity",
+        "--probe-ribbon",
+        "--probe-ribbon-slot"
+      ],
+      "ribbon-content": [
+        "color",
+        "font-weight"
+      ],
+      "corner": [
+        "color"
+      ]
+    },
+    "computed": {
+      "badge-indicator": [
+        "margin-top",
+        "inset-inline-end"
+      ]
+    },
+    "snapshots": [
+      [
+        "ribbon",
+        ".probe-ribbon-content",
+        "text"
+      ],
+      [
+        "custom",
+        ".probe-custom",
+        "text"
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "parts": {
+        "badge": {
+          "style": {
+            "outline-offset": "0px",
+            "opacity": "1",
+            "padding-inline-start": "",
+            "color": "rgb(101, 67, 33)",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "badge-indicator": {
+          "style": {
+            "outline-offset": "5px",
+            "margin-top": "0px",
+            "inset-inline-end": "0px",
+            "box-shadow": "rgb(34, 136, 51) 0px 0px 0px 1px inset",
+            "border-color": "rgb(34, 136, 51)",
+            "background-color": "rgb(52, 86, 120)",
+            "opacity": "0.6",
+            "padding-inline-start": "2px",
+            "--probe-badge": "yes",
+            "--probe-active": "live"
+          },
+          "same": true,
+          "computed": {
+            "margin-top": "0px",
+            "inset-inline-end": "0px"
+          }
+        },
+        "status": {
+          "style": {
+            "outline-offset": "0px",
+            "color": "rgb(34, 85, 119)",
+            "padding-inline-start": "2px",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "status-indicator": {
+          "style": {
+            "outline-offset": "5px"
+          },
+          "same": true
+        },
+        "status-text": {
+          "style": {
+            "color": "rgb(34, 85, 119)"
+          },
+          "same": true
+        },
+        "custom": {
+          "style": {
+            "margin-top": "2em",
+            "inset-inline-end": "-10px",
+            "outline-offset": "0px",
+            "color": "rgb(18, 52, 86)",
+            "padding-inline-start": "0px",
+            "--probe-badge": "custom"
+          },
+          "same": true
+        },
+        "ribbon-root": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "ribbon-indicator": {
+          "style": {
+            "outline-offset": "0px",
+            "background-color": "rgb(69, 103, 137)",
+            "opacity": "0.7",
+            "--probe-ribbon": "yes",
+            "--probe-ribbon-slot": "yes"
+          },
+          "same": true
+        },
+        "ribbon-content": {
+          "style": {
+            "color": "rgb(120, 101, 67)",
+            "font-weight": "600"
+          },
+          "same": true
+        },
+        "corner": {
+          "style": {
+            "color": "rgb(187, 18, 52)"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "ribbon": "Ribbon",
+        "custom": "Custom badge"
+      }
+    },
+    {
+      "parts": {
+        "badge": {
+          "style": {
+            "outline-offset": "",
+            "opacity": "",
+            "padding-inline-start": "",
+            "color": "rgb(101, 67, 33)",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "badge-indicator": {
+          "style": {
+            "outline-offset": "",
+            "margin-top": "",
+            "inset-inline-end": "",
+            "box-shadow": "",
+            "border-color": "",
+            "background-color": "rgb(52, 86, 120)",
+            "opacity": "0.6",
+            "padding-inline-start": "2px",
+            "--probe-badge": "yes",
+            "--probe-active": ""
+          },
+          "same": true,
+          "computed": {
+            "margin-top": "0px",
+            "inset-inline-end": "0px"
+          }
+        },
+        "status": {
+          "style": {
+            "outline-offset": "",
+            "color": "",
+            "padding-inline-start": "2px",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "status-indicator": {
+          "style": {
+            "outline-offset": "5px"
+          },
+          "same": true
+        },
+        "status-text": {
+          "style": {
+            "color": ""
+          },
+          "same": true
+        },
+        "custom": {
+          "style": {
+            "margin-top": "2em",
+            "inset-inline-end": "-10px",
+            "outline-offset": "",
+            "color": "",
+            "padding-inline-start": "",
+            "--probe-badge": ""
+          },
+          "same": true
+        },
+        "ribbon-root": {
+          "style": {
+            "outline-offset": "",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "ribbon-indicator": {
+          "style": {
+            "outline-offset": "",
+            "background-color": "",
+            "opacity": "",
+            "--probe-ribbon": "",
+            "--probe-ribbon-slot": ""
+          },
+          "same": true
+        },
+        "ribbon-content": {
+          "style": {
+            "color": "",
+            "font-weight": ""
+          },
+          "same": true
+        },
+        "corner": {
+          "style": {
+            "color": "rgb(187, 18, 52)"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "ribbon": "Ribbon",
+        "custom": "Custom badge"
+      }
+    },
+    {
+      "parts": {
+        "badge": {
+          "style": {
+            "outline-offset": "2px",
+            "opacity": "",
+            "padding-inline-start": "",
+            "color": "rgb(101, 67, 33)",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "badge-indicator": {
+          "style": {
+            "outline-offset": "5px",
+            "margin-top": "5px",
+            "inset-inline-end": "-8px",
+            "box-shadow": "rgb(84, 103, 137) 0px 0px 0px 1px inset",
+            "border-color": "rgb(84, 103, 137)",
+            "background-color": "rgb(52, 86, 120)",
+            "opacity": "0.6",
+            "padding-inline-start": "2px",
+            "--probe-badge": "yes",
+            "--probe-active": ""
+          },
+          "same": true,
+          "computed": {
+            "margin-top": "5px",
+            "inset-inline-end": "-8px"
+          }
+        },
+        "status": {
+          "style": {
+            "outline-offset": "2px",
+            "color": "rgb(18, 52, 86)",
+            "padding-inline-start": "2px",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "status-indicator": {
+          "style": {
+            "outline-offset": "5px"
+          },
+          "same": true
+        },
+        "status-text": {
+          "style": {
+            "color": "rgb(18, 52, 86)"
+          },
+          "same": true
+        },
+        "custom": {
+          "style": {
+            "margin-top": "2em",
+            "inset-inline-end": "-10px",
+            "outline-offset": "",
+            "color": "rgb(18, 52, 86)",
+            "padding-inline-start": "2px",
+            "--probe-badge": "yes"
+          },
+          "same": true
+        },
+        "ribbon-root": {
+          "style": {
+            "outline-offset": "2px",
+            "--probe-root": "yes"
+          },
+          "same": true
+        },
+        "ribbon-indicator": {
+          "style": {
+            "outline-offset": "5px",
+            "background-color": "rgb(187, 18, 52)",
+            "opacity": "0.8",
+            "--probe-ribbon": "yes",
+            "--probe-ribbon-slot": "yes"
+          },
+          "same": true
+        },
+        "ribbon-content": {
+          "style": {
+            "color": "rgb(36, 53, 70)",
+            "font-weight": "500"
+          },
+          "same": true
+        },
+        "corner": {
+          "style": {
+            "color": "rgb(187, 18, 52)"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "ribbon": "Ribbon",
+        "custom": "Custom badge"
+      }
+    }
+  ]
+}

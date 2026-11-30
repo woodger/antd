@@ -4,6 +4,7 @@
   import { getAvatarGroupItems } from './avatar-group.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { getAvatarPrefixCss } from './avatar-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -28,7 +29,7 @@
   }: AvatarGroupProps = $props();
   const config = useConfig();
   const componentTheme = useComponentTheme('Avatar');
-  let rootStyle = $derived([componentTheme.style, style].filter(Boolean).join(';') || undefined);
+  let rootStyle = $derived(inlineStyleText(componentTheme.style, style) || undefined);
   let host = $derived(nativeElement);
   let prefix = $derived(config.getPrefixCls('avatar', prefixCls));
   const runtimeStyles = useRuntimeStyles();

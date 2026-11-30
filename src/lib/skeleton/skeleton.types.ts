@@ -1,22 +1,23 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type SkeletonWidth = number | string;
 export type SkeletonElementSize = 'small' | 'medium' | 'large';
 export type SkeletonAvatarSize = SkeletonElementSize | number;
-export interface SkeletonElementSlots {
-  root?: string;
-  content?: string;
+export interface SkeletonElementSlots<Value = string> {
+  root?: Value;
+  content?: Value;
 }
 export interface SkeletonElementProps {
   /** Local CSS prefix. Omission and an empty string inherit ConfigProvider. */
   prefixCls?: string;
   class?: string;
   rootClassName?: string;
-  /** As an upstream, style relates to content; styles.root to an external div. */
-  style?: string;
+  /** Applies to the content after its semantic styles and numeric dimensions. */
+  style?: CSSStyle;
   active?: boolean;
   classNames?: SkeletonElementSlots;
-  styles?: SkeletonElementSlots;
+  styles?: SkeletonElementSlots<CSSStyle>;
 }
 /** Independent placeholder avatar and avatar settings of the main Skeleton. */
 export interface SkeletonAvatarProps extends SkeletonElementProps {
@@ -42,7 +43,7 @@ export interface SkeletonPartProps {
   prefixCls?: string;
   class?: string;
   /** The main Skeleton replaces the nested style with the appropriate semantic style. */
-  style?: string;
+  style?: CSSStyle;
 }
 /** Geometry line title in Skeleton. */
 export interface SkeletonTitleProps extends SkeletonPartProps {
@@ -77,21 +78,21 @@ export interface SkeletonProps {
   /** Existing native host; new semantic root and rootClassName belong to the frame. */
   class?: string;
   /** Existing native host; styles.root refers to the decorative frame. */
-  style?: string;
+  style?: CSSStyle;
   /** Local CSS prefix of the frame; the absence and empty line inherits ConfigProvider. */
   prefixCls?: string;
   rootClassName?: string;
   classNames?: SkeletonSemanticSlots
     | ((info: SkeletonSemanticInfo) => SkeletonSemanticSlots | undefined);
-  styles?: SkeletonSemanticSlots
-    | ((info: SkeletonSemanticInfo) => SkeletonSemanticSlots | undefined);
+  styles?: SkeletonSemanticSlots<CSSStyle>
+    | ((info: SkeletonSemanticInfo) => SkeletonSemanticSlots<CSSStyle> | undefined);
   /** Placeholder div after mount; undefined, when loading=false or the component is removed. */
   nativeElement?: HTMLDivElement;
   ref?: SkeletonRef;
 }
 
-export type SkeletonSemanticSlots = Partial<Record<
-  'root' | 'header' | 'section' | 'avatar' | 'title' | 'paragraph', string
+export type SkeletonSemanticSlots<Value = string> = Partial<Record<
+  'root' | 'header' | 'section' | 'avatar' | 'title' | 'paragraph', Value
 >>;
 export interface SkeletonSemanticInfo {
   props: SkeletonProps & {
