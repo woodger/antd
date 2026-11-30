@@ -1,13 +1,29 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tabs-render-reference.json' with { type: 'json' };
+import indicatorReference from '../fixtures/ant-design-tab-indicator-width-reference.json'
+  with { type: 'json' };
 import type { Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=tabs-render');
 });
 
-async function capture(page: Page) {
-  return page.locator('#tabs-render-main').evaluate(root => {
+type Sample = (typeof reference.cases)[number];
+type Snapshot = Sample['initial'] | Sample['after'];
+type IndicatorFrame = (typeof indicatorReference.cases)[number]['frames'][number];
+
+/** Uses the measured difference from the active tab for font-dependent indicator widths. */
+function expectedSnapshot(snapshot: Snapshot, frame: IndicatorFrame | undefined) {
+  if (!frame || !snapshot.ink) {
+    return snapshot;
+  }
+
+  const { width: _width, ...ink } = snapshot.ink;
+  return { ...snapshot, ink: { ...ink, widthDelta: frame.indicator - frame.active } };
+}
+
+async function capture(page: Page, measureWidthDelta = false) {
+  return page.locator('#tabs-render-main').evaluate((root, measureWidthDelta) => {
     const classes = (value: string) =>
       value.split(/\s+/).filter(name => /^(?:u-|p-|o-)/.test(name));
     const cssObject = (value: string | null | undefined) => {
@@ -22,6 +38,15 @@ async function capture(page: Page) {
     const nav = root.querySelector<HTMLElement>('.ant-tabs-nav');
     const css = nav && getComputedStyle(nav);
     const ink = root.querySelector<HTMLElement>('.ant-tabs-ink-bar');
+    const activeTab = measureWidthDelta ? root.querySelector('.ant-tabs-tab-active') : null;
+    const cellStyle = document.createElement('span').style;
+    if (activeTab) {
+      cellStyle.width = `${activeTab.getBoundingClientRect().width}px`;
+    }
+    const inkWidth = measureWidthDelta ? {
+      widthDelta: ink?.style.width && cellStyle.width
+        ? Number.parseFloat(ink.style.width) - Number.parseFloat(cellStyle.width) : null
+    } : ink?.style.width ? { width: ink.style.width } : {};
     const trace = document.querySelector('[aria-label="Render Tabs trace"]')!.textContent!;
 
     return {
@@ -79,7 +104,7 @@ async function capture(page: Page) {
       ink: ink ? {
         animated: ink.classList.contains('ant-tabs-ink-bar-animated'),
         height: getComputedStyle(ink).height,
-        ...(ink.style.width ? { width: ink.style.width } : {})
+        ...inkWidth
       } : null,
       bodyAnimated: root.querySelector('.ant-tabs-body')!.classList
         .contains('ant-tabs-body-animated'),
@@ -93,15 +118,19 @@ async function capture(page: Page) {
         })),
       trace: JSON.parse(trace) as string[]
     };
-  });
+  }, measureWidthDelta);
 }
 
 for (const sample of reference.cases) {
   test(`custom tab bar matches the official source for ${sample.name}`, async ({ page }) => {
+    const geometry = indicatorReference.cases.find(entry => entry.name === sample.name);
+    const initialWidth = geometry?.frames[0];
+    const afterWidth = geometry?.frames[1];
     await page.getByLabel('Tabs render reference', { exact: true }).selectOption(sample.name);
     await page.mouse.move(1100, 500);
 
-    await expect.poll(() => capture(page)).toEqual(sample.initial);
+    await expect.poll(() => capture(page, initialWidth !== undefined))
+      .toEqual(expectedSnapshot(sample.initial, initialWidth));
     if ('popup' in sample) {
       await page.locator('#tabs-render-main .ant-tabs-nav-more').click();
       const popup = page.locator('.ant-tabs-dropdown:visible');
@@ -123,7 +152,8 @@ for (const sample of reference.cases) {
 
     await page.mouse.move(1100, 500);
 
-    await expect.poll(() => capture(page)).toEqual(sample.after);
+    await expect.poll(() => capture(page, afterWidth !== undefined))
+      .toEqual(expectedSnapshot(sample.after, afterWidth));
   });
 }
 

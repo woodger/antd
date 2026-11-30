@@ -603,6 +603,9 @@ RTL, and an empty editable set. It also checks SSR, native
 keyboard and cancellation, attachments, and bar updates
 that preserve DOM, state, drafts, selection, focus, and
 open More.
+For text removal controls, the action reference measures width in whole CSS
+pixels. The automatic indicator's CSS width follows the measured active tab
+when that width depends on the glyphs. [Indicator width observations](../../../tests/browser/fixtures/ant-design-tab-indicator-width-reference.json)
 
 Panel destruction retains native v1 precedence. Remaining
 low-level Dropdown and Trigger options for More need a

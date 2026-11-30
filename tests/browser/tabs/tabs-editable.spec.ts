@@ -32,13 +32,20 @@ for (const sample of reference.cases) {
       await expect(control).toHaveCount(expected ? 1 : 0);
       if (!expected) continue;
 
-      expect(await control.evaluate(element => ({
-        label: element.getAttribute('aria-label'),
-        text: element.textContent,
-        tabIndex: (element as HTMLButtonElement).tabIndex,
-        box: { width: getComputedStyle(element).width, height: getComputedStyle(element).height },
-        paths: [...element.querySelectorAll('path')].map(path => path.getAttribute('d'))
-      }))).toEqual(expected);
+      // Text removal widths were recorded in whole CSS pixels. SVG heights retain fractions.
+      const textWidth = name === 'remove' && Boolean(expected.text) && expected.paths.length === 0;
+      const observed = await control.evaluate((element: HTMLButtonElement, textWidth) => {
+        const { width, height } = getComputedStyle(element);
+        return {
+          label: element.getAttribute('aria-label'),
+          text: element.textContent,
+          tabIndex: element.tabIndex,
+          box: { width: textWidth ? `${element.offsetWidth}px` : width, height },
+          paths: [...element.querySelectorAll('path')].map(path => path.getAttribute('d'))
+        };
+      }, textWidth);
+
+      expect(observed).toEqual(expected);
     }
     await expect(root.locator('button button')).toHaveCount(0);
   });
