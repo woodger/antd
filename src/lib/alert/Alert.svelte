@@ -3,6 +3,8 @@
   import Icon from '../icon/Icon.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getAlertPrefixCss } from './alert-prefix.engine';
   import { resolveAlertClose } from './alert.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -74,14 +76,17 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: AlertSemanticSlots = {};
-    const slots: AlertSemanticSlots = {};
+    const slots: AlertSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'icon', 'section', 'title', 'description', 'actions', 'close'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
-        inheritedStyles?.[slot], slot === 'root' && config.alert?.style,
-        localStyles?.[slot], slot === 'root' && style
-      ].filter(Boolean).join(';');
+      const root = slot === 'root';
+      slots[slot] = mergeInlineStyleLayers(
+        inheritedStyles?.[slot],
+        root ? config.alert?.style : undefined,
+        localStyles?.[slot],
+        root ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -193,28 +198,28 @@
       banner && `${prefix}-banner`, config.direction === 'rtl' && `${prefix}-rtl`,
       phase === 'closing' && `${prefix}-closing`, config.alert?.class, className,
       rootClassName, semantics.classes.root, componentTheme.className
-    ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}
+    ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}
     onclick={onClick} onmouseenter={onMouseEnter} onmouseleave={onMouseLeave}>
     {#if hasIcon}<span class={[`${prefix}-icon`, semantics.classes.icon]}
-      data-ant-alert-part="icon" style={semantics.styles.icon || undefined} aria-hidden="true">
+      data-ant-alert-part="icon" style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true">
       {#if resolvedIcon !== undefined && resolvedIcon !== null}<RenderContent value={resolvedIcon} />
       {:else}<Icon name={statusIcon[resolvedType]} />{/if}
     </span>{/if}
     <div class={[`${prefix}-section`, semantics.classes.section]} data-ant-alert-part="section"
-      style={semantics.styles.section || undefined}>
+      style={inlineStyleText(semantics.styles.section) || undefined}>
       {#if isRenderable(title)}<div class={[`${prefix}-title`, semantics.classes.title]}
-        data-ant-alert-part="title" style={semantics.styles.title || undefined}>
+        data-ant-alert-part="title" style={inlineStyleText(semantics.styles.title) || undefined}>
         <RenderContent value={title} /></div>{/if}
       {#if isRenderable(description)}<div class={[`${prefix}-description`, semantics.classes.description]}
-        data-ant-alert-part="description" style={semantics.styles.description || undefined}>
+        data-ant-alert-part="description" style={inlineStyleText(semantics.styles.description) || undefined}>
         <RenderContent value={description} /></div>{/if}
     </div>
     {#if isRenderable(action)}<div class={[`${prefix}-actions`, semantics.classes.actions]}
-      data-ant-alert-part="actions" style={semantics.styles.actions || undefined}>
+      data-ant-alert-part="actions" style={inlineStyleText(semantics.styles.actions) || undefined}>
       <RenderContent value={action} /></div>{/if}
     {#if closeConfig.enabled}<button type="button" {...closeConfig.attributes}
       class={[`${prefix}-close-icon`, semantics.classes.close]} data-ant-alert-part="close"
-      style={semantics.styles.close || undefined}
+      style={inlineStyleText(semantics.styles.close) || undefined}
       disabled={phase === 'closing' || closeConfig.disabled}
       aria-label={closeConfig.attributes['aria-label'] ?? config.locale.closeText}
       onclick={handleClose}><span

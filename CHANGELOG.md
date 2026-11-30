@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Alert, Divider, Statistic, and StatisticTimer styles.
 - Accept CSS objects in Empty, Result, and Spin, including provider and semantic styles.
 - Accept CSS objects in Tour mask, step, panel, and button styles.
 - Accept CSS objects in App and Watermark wrapper styles.

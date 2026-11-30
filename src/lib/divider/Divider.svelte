@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getDividerPrefixCss } from './divider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -83,11 +84,18 @@
     const local = typeof styles === 'function' ? styles(semanticInfo) : styles;
 
     return {
-      root: [inherited?.root, config.divider?.style, local?.root].filter(Boolean).join(';'),
-      rail: [inherited?.rail, local?.rail].filter(Boolean).join(';'),
-      content: [inherited?.content, local?.content].filter(Boolean).join(';')
+      root: mergeInlineStyleLayers(inherited?.root, config.divider?.style, local?.root),
+      rail: mergeInlineStyleLayers(inherited?.rail, local?.rail),
+      content: mergeInlineStyleLayers(inherited?.content, local?.content)
     };
   });
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    semanticStyles.root,
+    hasChildren ? undefined : semanticStyles.rail,
+    style
+  ));
+  let railStyle = $derived(inlineStyleText(semanticStyles.rail));
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`divider-prefix:${prefix}`} />{/if}<div
@@ -115,16 +123,12 @@
       rootClassName,
       classes.root
     ]}
-  style={[componentTheme.style, semanticStyles.root, !hasChildren
-      && semanticStyles.rail, style].filter(
-        Boolean
-      ).join(
-        ';'
-      )}
+  style={rootStyle}
 >
   {#if hasChildren && direction !== 'vertical'}
-    <div class={[`${prefix}-rail ${prefix}-rail-start`, classes.rail]} style={semanticStyles.rail}></div>
-    <span class={[`${prefix}-inner-text`, classes.content]} style={semanticStyles.content}>{#if typeof children === 'function'}{@render children()}{:else}{children}{/if}</span>
-    <div class={[`${prefix}-rail ${prefix}-rail-end`, classes.rail]} style={semanticStyles.rail}></div>
+    <div class={[`${prefix}-rail ${prefix}-rail-start`, classes.rail]} style={railStyle}></div>
+    <span class={[`${prefix}-inner-text`, classes.content]}
+      style={inlineStyleText(semanticStyles.content)}>{#if typeof children === 'function'}{@render children()}{:else}{children}{/if}</span>
+    <div class={[`${prefix}-rail ${prefix}-rail-end`, classes.rail]} style={railStyle}></div>
   {/if}
 </div>

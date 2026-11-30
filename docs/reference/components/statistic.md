@@ -18,7 +18,8 @@ Zero displays. Empty scalars omit their node. A snippet counts as present
 even with empty output. ValueRender is Snippet<[Snippet]>. It receives a
 snippet for the value span, which you can wrap. ClassNames and styles support
 root, header, title, content, value, prefix, and suffix and a ({ props })
-callback with resolved value, loading, and separators. Styles are CSS strings.
+callback with resolved value, loading, and separators. Styles accept CSS objects
+and CSS text. An empty or null property clears the inherited property.
 Style overrides styles.root, and styles.content styles the value.
 Bind:nativeElement exposes HTMLDivElement.
 

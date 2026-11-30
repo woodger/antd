@@ -1142,7 +1142,10 @@
         "tests/package/divider/DividerConfigTypes.svelte",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/style/content-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+        "tests/package/style/content-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -1199,9 +1202,12 @@
             "tests/browser/divider-config-metrics.ts",
             "tests/browser/divider/divider-config.spec.ts",
             "tests/package/divider/divider-config.ssr.test.ts",
-            "tests/package/divider/DividerConfigTypes.svelte"
+            "tests/package/divider/DividerConfigTypes.svelte",
+            "tests/browser/style/content-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+            "tests/package/style/content-css-object.ssr.test.ts"
           ],
-          "note": "Локальный BEM prefix меняет корень, варианты и rail/content; пустая строка наследует provider (по умолчанию ant-divider). CSS template из 27 закреплённых правил сохраняет variables/shared marker и ограничивает defaults своим владельцем, в том числе при совпадении prefix с marker. ConfigProvider.divider поддерживает class/style и object/function semantic slots: provider slots/style → local slots/style; без подписи rail styles применяются к корню перед local style. Undefined наследует record, явный объект заменяет его целиком. Callbacks получают прежние нормализованные props и могут вернуть undefined. 26 официальных UMD-сценариев сверяют публичные классы и computed styles, context replacement, callbacks, RTL, token/algorithm scopes, CSS-variable prefix и aliases. SSR CSS, live prefix/config updates, nativeElement/DOM/focus/draft, соседние scopes, inline whitespace и cleanup проверяются отдельно. Native ARIA, opaque snippets и нормализация defaults сохранены; private hash/marker classes исключены из сравнения. Общий prefix ConfigProvider поддержан отдельно; React development warnings не перенесены."
+          "note": "Локальный BEM prefix меняет корень, варианты и rail/content; пустая строка наследует provider (по умолчанию ant-divider). CSS template из 27 закреплённых правил сохраняет variables/shared marker и ограничивает defaults своим владельцем, в том числе при совпадении prefix с marker. ConfigProvider.divider поддерживает class/style и object/function semantic slots: provider slots/style → local slots/style; без подписи rail styles применяются к корню перед local style. Undefined наследует record, явный объект заменяет его целиком. Callbacks получают прежние нормализованные props и могут вернуть undefined. 26 официальных UMD-сценариев сверяют публичные классы и computed styles, context replacement, callbacks, RTL, token/algorithm scopes, CSS-variable prefix и aliases. SSR CSS, live prefix/config updates, nativeElement/DOM/focus/draft, соседние scopes, inline whitespace и cleanup проверяются отдельно. Native ARIA, opaque snippets и нормализация defaults сохранены; private hash/marker classes исключены из сравнения. Общий prefix ConfigProvider поддержан отдельно; React development warnings не перенесены. Шесть кадров React UMD 6.6.8 подтверждают CSS objects для root/content, обеих rail с подписью и общего root/rail без подписи."
         },
         {
           "id": "component-theme-tokens",
@@ -21590,7 +21596,10 @@
         "tests/package/statistic/statistic-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/style/content-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+        "tests/package/style/content-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -21708,9 +21717,12 @@
             "tests/browser/fixtures/StatisticConfigFixtures.svelte",
             "tests/browser/fixtures/statistic-config-cases.ts",
             "tests/browser/fixtures/ant-design-statistic-config-reference.json",
-            "tests/package/statistic/statistic-config.ssr.test.ts"
+            "tests/package/statistic/statistic-config.ssr.test.ts",
+            "tests/browser/style/content-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+            "tests/package/style/content-css-object.ssr.test.ts"
           ],
-          "note": "StatisticConfig публично экспортирован; ConfigProvider.statistic принимает class/style/classNames/styles для Statistic и обоих Timer modes через существующий Statistic host. Undefined наследует record, {} или другой собственный объект заменяет его целиком. Root classes накапливают context class, local class/rootClassName и semantic root; все семь slots root/header/title/content/value/prefix/suffix объединяют context/local callbacks. Порядок CSS root: config.styles.root, config.style, local styles.root, local style; local slots приоритетнее context. Callbacks получают прежние native semanticInfo props с value/loading/decimalSeparator/groupSeparator defaults; formatter, precision, content/snippets, themes, refs и Timer lifecycle не меняются. Двадцать шесть unmodified UMD cases в LTR/RTL и четыре transitions фиксируют классы/CSS, defaults callbacks, loading/Timer, nested inherit/empty/replacement, sibling isolation, обновление config/value и стабильность root. Raw Source RTL root=ltr сохранён, Native сохраняет прежний dir=rtl как feature source-theme-boundaries; value остаётся LTR. SSR публикует config/type, объединяет классы без DOM и часов; новые npm dependencies/скрипты/CSS не добавлены."
+          "note": "StatisticConfig публично экспортирован; ConfigProvider.statistic принимает class/style/classNames/styles для Statistic и обоих Timer modes через существующий Statistic host. Undefined наследует record, {} или другой собственный объект заменяет его целиком. Root classes накапливают context class, local class/rootClassName и semantic root; все семь slots root/header/title/content/value/prefix/suffix объединяют context/local callbacks. Порядок CSS root: config.styles.root, config.style, local styles.root, local style; local slots приоритетнее context. Callbacks получают прежние native semanticInfo props с value/loading/decimalSeparator/groupSeparator defaults; formatter, precision, content/snippets, themes, refs и Timer lifecycle не меняются. Двадцать шесть unmodified UMD cases в LTR/RTL и четыре transitions фиксируют классы/CSS, defaults callbacks, loading/Timer, nested inherit/empty/replacement, sibling isolation, обновление config/value и стабильность root. Raw Source RTL root=ltr сохранён, Native сохраняет прежний dir=rtl как feature source-theme-boundaries; value остаётся LTR. SSR публикует config/type, объединяет классы без DOM и часов; новые npm dependencies/скрипты/CSS не добавлены. Шесть кадров React UMD 6.6.8 подтверждают CSS objects во всех частях Statistic и StatisticTimer, стабильное форматирование и сохранение внешнего фокуса."
         },
         {
           "id": "prefix-cls",
@@ -25144,7 +25156,10 @@
         "tests/browser/alert/alert-boundary-hydration.spec.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/style/content-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+        "tests/package/style/content-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -25179,9 +25194,12 @@
             "src/lib/alert/Alert.svelte",
             "src/lib/config-provider/ConfigProvider.svelte",
             "tests/browser/alert/alert-source.spec.ts",
-            "tests/package/alert/alert.ssr.test.ts"
+            "tests/package/alert/alert.ssr.test.ts",
+            "tests/browser/style/content-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-content-css-object-reference.json",
+            "tests/package/style/content-css-object.ssr.test.ts"
           ],
-          "note": "Variant/closable с closeIcon, четыре icons, class/style и object/function root/icon/section/title/description/actions/close. Callback props разрешают prefix/type/variant/showIcon/boolean closable; root style order: context slots→context style→local slots→local style. Record replacement, local prefix/rootClassName, раздельные root/close data/ARIA и root mouse callbacks. Ref хранит root snapshot после mount, nativeElement отражает DOM; unmount очищает оба. Live config/theme/prefix сохраняет nodes, draft, focus и selection."
+          "note": "Variant/closable с closeIcon, четыре icons, class/style и object/function root/icon/section/title/description/actions/close. Callback props разрешают prefix/type/variant/showIcon/boolean closable; root style order: context slots→context style→local slots→local style. Record replacement, local prefix/rootClassName, раздельные root/close data/ARIA и root mouse callbacks. Ref хранит root snapshot после mount, nativeElement отражает DOM; unmount очищает оба. Live config/theme/prefix сохраняет nodes, draft, focus и selection. Три кадра React UMD 6.6.8 подтверждают CSS objects для корня и всех частей. Изменения стилей сохраняют узлы, draft, focus и selection."
         },
         {
           "id": "theme-tokens",

@@ -1,10 +1,11 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type StatisticValue = string | number;
 export type StatisticContent = string | number | Snippet | null | false;
-export type StatisticSemanticSlots = Partial<
-  Record<'root' | 'header' | 'title' | 'content' | 'value' | 'prefix' | 'suffix', string>
+export type StatisticSemanticSlots<SlotValue = string> = Partial<
+  Record<'root' | 'header' | 'title' | 'content' | 'value' | 'prefix' | 'suffix', SlotValue>
 >;
 export interface StatisticSemanticInfo {
   props: StatisticProps & {
@@ -38,9 +39,10 @@ export interface StatisticProps extends Omit<
   valueRender?: Snippet<[Snippet]>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: StatisticSemanticSlots | ((info: StatisticSemanticInfo) => StatisticSemanticSlots);
-  styles?: StatisticSemanticSlots | ((info: StatisticSemanticInfo) => StatisticSemanticSlots);
+  styles?: StatisticSemanticSlots<CSSStyle>
+    | ((info: StatisticSemanticInfo) => StatisticSemanticSlots<CSSStyle>);
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

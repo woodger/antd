@@ -27,9 +27,10 @@ horizontally. Themes, compact mode, RTL, and componentDisabled leave Divider vis
 Class, style, and native attributes and events pass to the root. Bind:nativeElement
 exposes the HTMLDivElement after mount. RootClassName adds a root class. ClassNames
 and styles accept objects with root, rail, and content slots or a `({ props })`
-callback with normalized orientation, titlePlacement, and size. Styles are CSS
-strings like other Svelte component styles. Root style takes precedence over
-styles.root. Without a label, styles.rail also applies to the root.
+callback with normalized orientation, titlePlacement, and size. Styles accept CSS
+objects and CSS text. An empty or null property clears the inherited property.
+Root style takes precedence over styles.root. Without a label, styles.rail
+also applies to the root.
 
 SSR and Chromium checks for `?fixture=divider` cover aliases, zero, snippets,
 variants, sizes, semantic slots, placement geometry, themes, RTL, and narrow

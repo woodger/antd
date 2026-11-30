@@ -1,10 +1,11 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
 export type DividerTitlePlacement = 'start' | 'end' | 'center' | 'left' | 'right';
 export type DividerSize = 'small' | 'medium' | 'large';
-export type DividerSemanticSlots = Partial<Record<'root' | 'rail' | 'content', string>>;
+export type DividerSemanticSlots<Value = string> = Partial<Record<'root' | 'rail' | 'content', Value>>;
 export interface DividerSemanticInfo {
   props: DividerProps & {
     orientation: DividerOrientation;
@@ -33,11 +34,11 @@ export interface DividerProps extends Omit<
   plain?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: DividerSemanticSlots
     | ((info: DividerSemanticInfo) => DividerSemanticSlots | undefined);
-  styles?: DividerSemanticSlots
-    | ((info: DividerSemanticInfo) => DividerSemanticSlots | undefined);
+  styles?: DividerSemanticSlots<CSSStyle>
+    | ((info: DividerSemanticInfo) => DividerSemanticSlots<CSSStyle> | undefined);
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

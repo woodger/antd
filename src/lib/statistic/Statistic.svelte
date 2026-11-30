@@ -4,7 +4,8 @@
   import { componentThemeVariables } from '../theme/theme-component-style.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { formatStatisticValue } from './statistic.engine';
-  import { mergeComponentSemantics } from '../style/semantic-style.engine';
+  import { mergeComponentSemanticLayers } from '../style/semantic-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getStatisticPrefixCss } from './statistic-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Skeleton from '../skeleton/Skeleton.svelte';
@@ -66,7 +67,7 @@
       styles
     }
   });
-  let semantic = $derived(mergeComponentSemantics<
+  let semantic = $derived(mergeComponentSemanticLayers<
     keyof StatisticSemanticSlots, StatisticSemanticInfo['props']
   >(
     config.statistic,
@@ -93,7 +94,8 @@
 {/snippet}
 
 {#snippet valueNode()}
-  <span class={[`${componentPrefix}-content-value`, classes.value]} style={slotStyles.value}>
+  <span class={[`${componentPrefix}-content-value`, classes.value]}
+    style={inlineStyleText(slotStyles.value) || undefined}>
     {#if typeof formatter === 'function'}{@render content(formatted)}
     {:else if 'text' in parts}{parts.text}
     {:else}<span class={`${componentPrefix}-content-value-int`}>{parts.integer}</span>{#if parts.decimal}<span class={`${componentPrefix}-content-value-decimal`}>{parts.decimal}</span>{/if}{/if}
@@ -112,14 +114,19 @@
       rootClassName,
       classes.root
     ]}
-  style={[componentTheme.style, slotStyles.root].filter(Boolean).join(';')}>
-  {#if hasContent(title)}<div class={[`${componentPrefix}-header`, classes.header]} style={slotStyles.header}><div class={[`${componentPrefix}-title`, classes.title]} style={slotStyles.title}>{@render content(title)}</div></div>{/if}
+  style={inlineStyleText(componentTheme.style, slotStyles.root)}>
+  {#if hasContent(title)}<div class={[`${componentPrefix}-header`, classes.header]}
+    style={inlineStyleText(slotStyles.header) || undefined}><div
+    class={[`${componentPrefix}-title`, classes.title]}
+    style={inlineStyleText(slotStyles.title) || undefined}>{@render content(title)}</div></div>{/if}
   {#if loading}<Skeleton paragraph={false} active class={`${componentPrefix}-skeleton`} style={skeletonStyle} />
   {:else}
-    <div class={[`${componentPrefix}-content`, classes.content]} style={slotStyles.content ?? ''}>
-      {#if hasContent(prefix)}<span class={[`${componentPrefix}-content-prefix`, classes.prefix]} style={slotStyles.prefix}>{@render content(prefix)}</span>{/if}
+    <div class={[`${componentPrefix}-content`, classes.content]} style={inlineStyleText(slotStyles.content)}>
+      {#if hasContent(prefix)}<span class={[`${componentPrefix}-content-prefix`, classes.prefix]}
+        style={inlineStyleText(slotStyles.prefix) || undefined}>{@render content(prefix)}</span>{/if}
       {#if valueRender}{@render valueRender(valueNode)}{:else}{@render valueNode()}{/if}
-      {#if hasContent(suffix)}<span class={[`${componentPrefix}-content-suffix`, classes.suffix]} style={slotStyles.suffix}>{@render content(suffix)}</span>{/if}
+      {#if hasContent(suffix)}<span class={[`${componentPrefix}-content-suffix`, classes.suffix]}
+        style={inlineStyleText(slotStyles.suffix) || undefined}>{@render content(suffix)}</span>{/if}
     </div>
   {/if}
 </div>
