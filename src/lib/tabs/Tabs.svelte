@@ -67,8 +67,11 @@
   let getPopupContainer = $derived(rest.getPopupContainer);
   let popupContainer = $derived(Object.hasOwn(rest, 'getPopupContainer')
     ? getPopupContainer : config.getPopupContainer);
+  const navigationDirection = $derived(Object.hasOwn(rest, 'direction')
+    ? rest.direction ?? 'ltr' : config.direction);
+  const rtl = $derived(navigationDirection === 'rtl');
   let attributes = $derived.by(() => {
-    const { getPopupContainer: _container, ...attributes } = rest;
+    const { getPopupContainer: _container, direction: _direction, ...attributes } = rest;
     return attributes;
   });
   const componentTheme = useComponentTheme('Tabs');
@@ -94,6 +97,7 @@
   let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? uncontrolledKey ?? initialDefault));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
+  // Ant Design maps logical placement before applying the local rc-tabs direction.
   let placement = $derived(getTabsPlacement(
     tabPlacement ?? 'top',
     config.direction,
@@ -187,7 +191,7 @@
     activeKey: selectedKey,
     animated: animation,
     tabPosition: placement,
-    rtl: config.direction === 'rtl',
+    rtl,
     mobile: mobileDevice,
     editable: editable ? {
       onEdit: (action, info) => onEdit?.(action === 'add' ? info.event : info.key!, action),
@@ -327,8 +331,8 @@
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} dir={config.direction}
-  data-ant-tabs-root
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
+  dir={navigationDirection} data-ant-tabs-root
   data-ant-tabs-prefix={hasCustomPrefix ? prefixCls : undefined}
   data-ant-tabs-global={hasCustomPrefix ? rootPrefixCls : undefined} class={[
     prefixCls,
@@ -340,7 +344,7 @@
     editable && `${prefixCls}-editable ${prefixCls}-editable-card`,
     centered && `${prefixCls}-centered`,
     (resolvedSize === 'small' || resolvedSize === 'large') && `${prefixCls}-${resolvedSize}`,
-    config.direction === 'rtl' && `${prefixCls}-rtl`,
+    rtl && `${prefixCls}-rtl`,
     config.tabs?.class,
     className,
     rootClassName,

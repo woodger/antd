@@ -161,6 +161,8 @@ export interface TabsConfig {
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'> {
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */
   prefixCls?: string;
+  /** Navigation direction. Omitted inherits the provider; an explicit undefined uses LTR. */
+  direction?: 'ltr' | 'rtl';
   items: readonly TabsItem[];
   /** Maintenances bind:activeKey. */
   activeKey?: string | undefined;

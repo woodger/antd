@@ -5120,8 +5120,7 @@
           "evidence": [
             "src/lib/card/card.test.ts",
             "tests/browser/card/card.spec.ts",
-            "tests/browser/tabs/tabs.spec.ts",
-            "tests/browser/tabs/tabs-more-prefix.spec.ts"
+            "tests/browser/tabs/tabs.spec.ts"
           ],
           "note": "Слоты остаются вне tablist; truthiness extras соответствует @rc-component/tabs 1.13.0. Числовой label=0 сохраняется как согласованный Svelte contract."
         },
@@ -5175,6 +5174,22 @@
             "tests/browser/fixtures/TabsLayoutFixtures.svelte"
           ],
           "note": "Medium даёт исходный средний размер без small/large класса и локально перекрывает ConfigProvider.componentSize. TabPlacement top/bottom/start/end учитывает RTL и согласованный native mobile fallback до 575px. При смене props сохраняются keyed panes, drafts, selection и focus; callbacks и native manual keyboard не меняются. Deprecated tabPosition удалён."
+        },
+        {
+          "id": "local-direction",
+          "title": "Local direction and provider-relative placement",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/Tabs.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "tests/browser/fixtures/ant-design-tabs-direction-reference.json",
+            "tests/reference/ant-design-tabs-direction-ssr-reference.json",
+            "tests/browser/tabs/tabs-direction.spec.ts",
+            "tests/package/tabs/tabs-direction.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Ant Design 6.6.8 passes provider direction to rc-tabs before spreading the caller's field. Omitted inherits. Explicit undefined gives LTR navigation. The Ant Design wrapper maps start and end from the provider first. Two equal React captures verify the physical header side, raw semantic and resolved bar props, live More RTL/draft/focus/caret, horizontal arrow focus and choice callbacks, and Card inheritance. The native root consumes direction and applies dir. SSR preserves the class and renderTabBar values, and strict hydration retains the root and keyboard behavior."
         },
         {
           "id": "indicator",
@@ -19330,7 +19345,9 @@
           "evidence": [
             "src/lib/card/card.test.ts",
             "tests/browser/card/card.spec.ts",
-            "tests/browser/tabs/tabs.spec.ts"
+            "tests/browser/tabs/tabs.spec.ts",
+            "tests/browser/tabs/tabs-more-prefix.spec.ts",
+            "tests/browser/tabs/tabs-direction.spec.ts"
           ],
           "note": "Локальные Tabs сохраняют согласованную ручную клавиатурную модель. Размер large/small, defaultActiveTabKey > tabProps.defaultActiveKey, label; левый/правый native extra."
         },

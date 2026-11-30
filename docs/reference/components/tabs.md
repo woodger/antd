@@ -213,6 +213,18 @@ returns the node directly. `aria-label` and `aria-labelledby`
 retain their role naming the tablist. Configuration and semantic
 style updates preserve DOM, drafts, and focus.
 
+`direction` controls navigation, RTL classes, and the More menu. The
+provider supplies an omitted value. An explicit `undefined` selects
+LTR. Logical `tabPlacement="start"` and `"end"` use the provider's
+direction to choose the physical side. `renderTabBar` receives the
+effective navigation `rtl` and physical `tabPosition`. Semantic
+callbacks receive the original `direction` field, including its
+presence when explicitly undefined. `Card.tabProps.direction` follows
+the same rules.
+[React browser capture](../../../tests/browser/fixtures/ant-design-tabs-direction-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-tabs-direction-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/tabs/tabs-direction.spec.ts)
+
 `indicator={{ size: 12.5, align: 'center' }}` sets indicator length
 and alignment. Size accepts a pure function such as
 `(origin) => origin - 20`. `origin` is the entire horizontal
