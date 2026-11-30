@@ -9069,6 +9069,21 @@
           "note": "Опциональный readonly список NamePath: values восстанавливаются по пути, metadata выбирается точно; родитель не очищает metadata потомков сам по себе. Empty selection — no-op; [] как один путь восстанавливает store без выбора всех именованных bindings; неизвестный путь получает own undefined. Literal/numeric/string имена различаются, дубликаты не повторяют reset. Выбранный FormItem пересоздаёт children, полный reset также очищает локальное состояние обычных controls. Reset List пересоздаёт строки с сохранением key manager; Form defaults выше live root List initialValue, nested defaults не подставляются адресным reset; конфликт нескольких List defaults не выбирает произвольный. Соседние DOM/локальные черновики/фокус/выделение и standalone rules сохраняются. Строгая защита snapshot исключает поздние ошибки; disjoint validation остаётся текущей при отсутствии изменений store. Сверены 22 состояния неизменённого UMD после двух кадров и отдельный конфликт List. Подтверждённый stale input после reset родителя/typed alias сохранён в observations: source store уже новый, видимое значение старое; Svelte показывает актуальное. SSR не создаёт браузерных ресурсов. Прежний native focus/selection связанного контрола восстанавливается после remount внутри живого владельца, если фокус не переведён пользователем; InputNumber same-value draft reset сохраняет существующий контракт. Content extra теперь пересоздаётся по reset key выбранного поля вместе с label/tooltip/control; постоянный extra container/id и соседи сохраняются. Локальный state counters сверён по пяти снимкам неизменённого UMD: initial, incremented, selected, repeated и all. Прежний extra сохранял локальный state вместо source reset; поправлен только lifecycle content extra. Браузерные тесты проверяют удаление старого selected extra DOM и сохранение соседнего control/slot DOM, value, focus и selection; источник и package SSR приложены."
         },
         {
+          "id": "form-item-on-reset",
+          "title": "FormItem reset callbacks and mount order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/form.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-form-item-reset-reference.json",
+            "tests/browser/form/form-item-reset.spec.ts",
+            "tests/package/form/form-item-reset.ssr.test.ts"
+          ],
+          "note": "Сверены Ant Design 6.6.8 и @rc-component/form 1.8.6. Reset сначала восстанавливает значения, затем очищает metadata каждого выбранного поля перед его onReset. Callback вызывается до замены DOM и в порядке монтажа. Полный reset и путь [] включают наблюдателей без имени. Layout-only Item не участвует. Нативное событие вызывает callbacks полей до Form.onreset. Два совпавших замера покрывают точные пути, дубликаты, вложенный store, пустой и полный reset, новые callbacks и порядок до и после remount дочерних полей. SSR сохраняет исходные поля и не выполняет callbacks."
+        },
+        {
           "id": "dom-methods",
           "title": "GetFieldInstance, focusField, and scrollToField",
           "state": "supported",

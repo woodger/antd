@@ -713,6 +713,14 @@ That reset also clears touched state and errors for the name field.
 keeps the touched state and errors of nested fields. Repeating a path in the
 list resets it once.
 
+`FormItem.onReset` runs without arguments before the selected content remounts.
+The model restores values first, then clears metadata and calls each field in
+mount order. A callback sees its own cleared metadata and the previous metadata
+for fields later in that order. A full reset or `[[]]` also selects nameless
+render items and items with dependencies. Layout-only items stay mounted. A
+native form reset runs the field callbacks before `Form.onreset`.
+[Pinned reset comparison](../../tests/browser/form/form-item-reset.spec.ts)
+
 Reset remounts a selected FormItem's content and local state. A full reset
 remounts all fields. Neighboring fields retain DOM, drafts, focus, and
 selection. The associated HTML control regains focus after remount if it

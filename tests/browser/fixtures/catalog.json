@@ -2323,6 +2323,11 @@
     "root": "form-style-fixture"
   },
   {
+    "id": "form-item-reset",
+    "module": "./FormItemResetFixtures.svelte",
+    "root": "form-item-reset-fixture"
+  },
+  {
     "id": "form-required-mark",
     "module": "./FormRequiredMarkFixtures.svelte",
     "root": "form-required-mark-fixture"

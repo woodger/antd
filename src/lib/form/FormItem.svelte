@@ -14,9 +14,7 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { copyFormValue, formNamePath, sameFormValue, type NamePath } from './form-store.engine';
-  import {
-    acceptsFormItemUpdate, resetsFormItem, type FormStoreUpdate
-  } from './form-update.engine';
+  import { acceptsFormItemUpdate, type FormStoreUpdate } from './form-update.engine';
   import type { FormRule, FormValues } from './validation.engine';
   import { useFormList } from './form-list-context';
   import { captureFormControlResetFocus, captureFormResetFocus } from './form-reset.dom';
@@ -108,6 +106,8 @@
     /** Visual status override for the metadata. '' disables automatic status and preserves errors and ARIA. */
     validateStatus?: FormValidateStatus;
     hasFeedback?: boolean | { icons?: FormFeedbackIcons; };
+    /** Runs after the selected field's metadata is cleared and before its content remounts. */
+    onReset?: () => void;
     htmlFor?: string;
     /**
      * A native element, bind:this, or an object exposing focus or nativeElement for a custom
@@ -180,6 +180,7 @@
     validateStatus,
     hasFeedback,
     htmlFor,
+    onReset,
     controlRef,
     rootClassName,
     style,
@@ -340,6 +341,7 @@
   let hasExternalMeta = false;
   const observesUpdates = $derived(hasName
     ? Boolean(shouldUpdate) : Boolean(render && (shouldUpdate || dependencies)));
+  const observesReset = $derived(!hasName && Boolean(render || dependencies));
   const renderSnapshot = $derived.by<FormItemRenderContext>(() => {
     void updateVersion;
     void render;
@@ -428,6 +430,12 @@
     }
   });
 
+  $effect(() => {
+    if (form && observesReset) {
+      return getFormHooks(form.model)?.registerResetObserver(resetControl);
+    }
+  });
+
   $effect.pre(() => {
     const active = noStyle && hasName && help !== false;
     untrack(() => {
@@ -511,12 +519,7 @@
         return [...host.querySelectorAll<HTMLElement>('[id]')].find((node) => node.id === id)
           ?? host.ownerDocument.getElementById(id) ?? undefined;
       },
-      onReset() {
-        const restoreFocus = hasLayout ? captureFormResetFocus(content, id)
-          : captureFormControlResetFocus(getControlElement);
-        resetKey = {};
-        if (restoreFocus) void tick().then(restoreFocus);
-      }
+      onReset: resetControl
     };
 
     return form?.registerField?.(registration);
@@ -534,16 +537,30 @@
     get warningMessages() { return warningMessages; }
   };
 
+  /** Remounts the selected content after the owner's callback can redirect focus. */
+  function resetControl() {
+    if (!hasName) hasExternalMeta = false;
+    onReset?.();
+
+    let restoreFocus: (() => void) | undefined;
+    if (hasName) {
+      restoreFocus = hasLayout ? captureFormResetFocus(content, id)
+        : captureFormControlResetFocus(getControlElement);
+    }
+    else {
+      restoreFocus = captureFormControlResetFocus(() => content);
+    }
+
+    resetKey = {};
+    if (restoreFocus) void tick().then(restoreFocus);
+  }
+
   function updateRenderContent(
     previous: Readonly<FormValues>,
     current: Readonly<FormValues>,
     update: FormStoreUpdate
   ) {
     const name = hasName ? path : undefined;
-    const reset = !hasName && resetsFormItem(update, []);
-    if (reset) {
-      hasExternalMeta = false;
-    }
 
     // The source publishes new touched metadata on the first changed external store.
     const metaChanged = !hasName && !hasExternalMeta && update.type === 'valueUpdate'
@@ -560,11 +577,6 @@
     }
 
     updateVersion = {};
-    if (reset) {
-      const restoreFocus = captureFormControlResetFocus(() => content);
-      resetKey = {};
-      if (restoreFocus) void tick().then(restoreFocus);
-    }
   }
 
   function dispatchControlEvent(event: string, args: readonly unknown[]) {
