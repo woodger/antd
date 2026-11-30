@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 import type {
   AdjustOverflow,
@@ -25,15 +26,15 @@ export interface PopoverRef {
   forceAlign: () => void;
 }
 
-export interface PopoverSlots extends TooltipSlots {
-  title?: string;
-  content?: string;
+export interface PopoverSlots<Value = string> extends TooltipSlots<Value> {
+  title?: Value;
+  content?: Value;
 }
 
-/** Callback receives props with permitted placement, trigger and delays; CSS – lines. */
-export type PopoverSemantic = PopoverSlots | ((info: {
+/** The callback receives props with resolved placement, triggers and delays. */
+export type PopoverSemantic<Value = string> = PopoverSlots<Value> | ((info: {
   props: PopoverSemanticProps;
-}) => PopoverSlots);
+}) => PopoverSlots<Value>);
 
 export interface PopoverSemanticProps extends PopoverProps {
   /** The owner's input prop; the internal uncontrolled open does not replace it. */
@@ -47,9 +48,10 @@ export interface PopoverSemanticProps extends PopoverProps {
 /** Own settings Popover; defaults Tooltip do not apply. */
 export interface PopoverConfig {
   class?: string;
-  style?: string;
+  /** CSS text or a CSS object on the popup root. */
+  style?: CSSStyle;
   classNames?: PopoverSemantic;
-  styles?: PopoverSemantic;
+  styles?: PopoverSemantic<CSSStyle>;
   arrow?: TooltipArrow;
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
   mouseEnterDelay?: number;
@@ -131,5 +133,5 @@ export interface PopoverProps {
   style?: string;
   rootClassName?: string;
   classNames?: PopoverSemantic;
-  styles?: PopoverSemantic;
+  styles?: PopoverSemantic<CSSStyle>;
 }

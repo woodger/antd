@@ -13,6 +13,7 @@
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { getTooltipArrow, getTooltipDelay, getTooltipPlacementConfig } from '../tooltip/tooltip.engine';
   import type { PopoverSemanticProps } from '../popover/popover.types';
@@ -144,7 +145,7 @@
     popoverTheme.style,
     componentTheme.style,
     layer.style,
-    popupSlots.styles.root
+    inlineStyleText(popupSlots.styles.root) || undefined
   ]);
   const initialPopupStyle = untrack(popupStyle.initialStyle);
   const owned = new Set([
@@ -491,14 +492,14 @@
     onpointerenter={cancelHover} onpointerleave={() => hover(false)}>
     {#if arrow.show}
       <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
-        style={[arrowStyle, popupSlots.styles.arrow].filter(Boolean).join(';') || undefined}
+        style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}
         aria-hidden="true"></div>
     {/if}
     <div class={[`${popoverPrefix}-container`, 'color-picker-surface', popupSlots.classNames.container]}
-      style={popupSlots.styles.container}>
+      style={inlineStyleText(popupSlots.styles.container) || undefined}>
       {#if rendered}
         <div class={[`${popoverPrefix}-content`, popupSlots.classNames.content]}
-          style={popupSlots.styles.content}>{@render paletteContent()}</div>
+          style={inlineStyleText(popupSlots.styles.content) || undefined}>{@render paletteContent()}</div>
       {/if}
     </div>
   </div>

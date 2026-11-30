@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
 import type { RenderEmptyContent } from '../types';
 
@@ -37,16 +38,16 @@ export interface AdjustOverflow {
   adjustY?: 0 | 1;
 }
 
-export interface TooltipSlots {
-  root?: string;
-  container?: string;
-  arrow?: string;
+export interface TooltipSlots<Value = string> {
+  root?: Value;
+  container?: Value;
+  arrow?: Value;
 }
 
-/** CSS is given by strings; callback receives props with allowed trigger, delays and placements. */
-export type TooltipSemantic = TooltipSlots | ((info: {
+/** The callback receives props with resolved triggers, delays and placements. */
+export type TooltipSemantic<Value = string> = TooltipSlots<Value> | ((info: {
   props: TooltipSemanticProps;
-}) => TooltipSlots);
+}) => TooltipSlots<Value>);
 
 export interface TooltipSemanticProps extends Omit<TooltipProps, 'children' | 'getPopupContainer'> {
   /** The owner's input prop; the internal uncontrolled open does not replace it. */
@@ -64,9 +65,10 @@ export interface TooltipSemanticProps extends Omit<TooltipProps, 'children' | 'g
 /** Popup settings; nested provider replaces the object entirely, undefined inherits the parent. */
 export interface TooltipConfig {
   class?: string;
-  style?: string;
+  /** CSS text or a CSS object on the popup root. */
+  style?: CSSStyle;
   classNames?: TooltipSemantic;
-  styles?: TooltipSemantic;
+  styles?: TooltipSemantic<CSSStyle>;
   arrow?: TooltipArrow;
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
   mouseEnterDelay?: number;
@@ -158,7 +160,7 @@ export interface TooltipProps {
   /** Applied to popup; class/style save native wrapper contract. */
   rootClassName?: string;
   classNames?: TooltipSemantic;
-  styles?: TooltipSemantic;
+  styles?: TooltipSemantic<CSSStyle>;
 }
 
 /** Parameters Tooltip Slider pens; formatter=null disables the contents of the hint. */

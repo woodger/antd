@@ -1818,6 +1818,11 @@
     "root": "overlay-config-fixture"
   },
   {
+    "id": "overlay-style",
+    "module": "./OverlayStyleFixtures.svelte",
+    "root": "overlay-style-fixture"
+  },
+  {
     "id": "overlay-color",
     "module": "./OverlayColorFixtures.svelte",
     "root": "overlay-color-fixture"

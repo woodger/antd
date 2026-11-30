@@ -11,6 +11,7 @@
   import { createPopconfirmAction } from './popconfirm.model.svelte.js';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
   import prefixTemplate from '../vendor/popconfirm-prefix.css.js';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -123,12 +124,17 @@
   let destroy = $derived(destroyOnHidden ?? false);
   let force = $derived(props.forceRender ?? false);
   let refresh = $derived(props.fresh ?? false);
+  const contentStyles = $derived({
+    icon: inlineStyleText(semantics.styles.icon) || undefined,
+    title: inlineStyleText(semantics.styles.title) || undefined,
+    content: inlineStyleText(semantics.styles.content) || undefined
+  });
   let payload = $derived({
     title,
     description,
     icon,
     prefix,
-    semantics,
+    semantics: { classNames: semantics.classNames, styles: contentStyles },
     showCancel,
     okText,
     cancelText,

@@ -174,6 +174,9 @@ pending, the card gets `aria-busy`. Focus from disabling buttons
 stays on its content. `class` and `style` apply to the trigger
 wrapper, as in Popover. Closed card content remains mounted. The
 error state resets on a new open.
+Popup `styles` and provider `style` accept CSS text and CSS objects,
+including the confirmation title, description, and icon slots.
+[Semantic slots](tooltip.md#configprovider-and-semantic-slots)
 
 Popconfirm supports click opening and all 12 Tooltip placements,
 as well as hover, focus, context menu, and independent action props.

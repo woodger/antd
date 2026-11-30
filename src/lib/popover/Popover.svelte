@@ -10,6 +10,7 @@
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
@@ -140,11 +141,12 @@
     popupThemeStyle,
     layer.style,
     colorInfo.arrowStyle,
-    semantics.styles.root
+    inlineStyleText(semantics.styles.root) || undefined
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
-    semantics.styles.container, colorInfo.overlayStyle
+    inlineStyleText(semantics.styles.container) || undefined,
+    colorInfo.overlayStyle
   ]);
   const initialStyle = untrack(() => rootStyle);
   const popupStyle = createOverlayStyle(() => rootLayers);
@@ -236,8 +238,8 @@
     containerClasses: [`${prefix}-container`, semantics.classNames.container],
     titleClasses: [`${prefix}-title`, semantics.classNames.title],
     contentClasses: [`${prefix}-content`, semantics.classNames.content],
-    titleStyle: semantics.styles.title,
-    contentStyle: semantics.styles.content,
+    titleStyle: inlineStyleText(semantics.styles.title) || undefined,
+    contentStyle: inlineStyleText(semantics.styles.content) || undefined,
     customColor: colorInfo.overlayStyle.length > 0
   });
   let cached = $state.raw(untrack(capturePayload));
@@ -898,7 +900,7 @@
     onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
-    style={[arrowPositionStyle, semantics.styles.arrow].filter(Boolean).join(';') || undefined}
+    style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}
     aria-hidden="true"></div>{/if}
   <div data-ant-popover-container="" class={rendered.containerClasses}
     data-ant-overlay-color={rendered.customColor || undefined}

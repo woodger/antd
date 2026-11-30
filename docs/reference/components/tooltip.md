@@ -464,8 +464,9 @@ even if it was opened by click or focus. Events omitted from
 Provider `class` and `style` apply to the popup. Existing local
 `class` and `style` apply to the trigger wrapper.
 `rootClassName` adds a popup class. `classNames` and `styles`
-accept slot records or `({ props })` callbacks. Styles are
-CSS strings. Tooltip supports `root`, `container`, and
+accept slot records or `({ props })` callbacks. Provider `style`
+and each style slot accept CSS text or a camel-case CSS object.
+Tooltip supports `root`, `container`, and
 `arrow`. Popover adds `title` and `content`, and Popconfirm
 adds `icon`. Popconfirm title and content style the confirmation
 heading and description. Callbacks see resolved trigger and
@@ -477,7 +478,10 @@ uncontrolled visibility changes. Callbacks also run during
 SSR before DOM is available.
 
 Classes accumulate. CSS applies as context `styles`, context
-`style` on the root, then local `styles`. The `color` layer
+`style` on the root, then local `styles`. Objects merge by
+property. An explicit null or undefined property clears an
+earlier authored declaration. CSS text preserves its fallback
+and priority order. The `color` layer
 follows semantic container styles. The popup class comes
 from `rootClassName` and `classNames.root`. Root styles have
 precedence over calculated coordinates as in rc-trigger.
@@ -487,6 +491,7 @@ overflow, and Typography ellipsis Tooltip. Without
 configuration, Typography retains the upstream hover
 trigger. It mounts its Tooltip lazily after DOM measurement
 and skips semantic callbacks during SSR.
+[Pinned style comparison](../../../tests/browser/popup/overlay-style.spec.ts)
 
 The `fresh` cache for Snippets and [custom portal geometry](#clipped-and-transformed-portals)
 are described above.

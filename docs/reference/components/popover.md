@@ -120,6 +120,8 @@ ConfigProvider themes, compact mode, RTL, and
 `aria-labelledby`, `aria-describedby`, and `aria-busy` can link
 the surface to its containing component. `aria-label` takes
 precedence for naming.
+Popup `styles` and provider `style` accept CSS text and CSS objects.
+[Semantic slots](tooltip.md#configprovider-and-semantic-slots)
 
 `align`, `builtinPlacements`, and `onPopupAlign` follow Tooltip.
 `align` overrides the selected entry, the map is replaced in

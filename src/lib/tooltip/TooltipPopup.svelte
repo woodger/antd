@@ -19,6 +19,7 @@
   import prefixTemplate from '../vendor/tooltip-prefix.css.js';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { connectInlineStyle } from '../style/inline-style.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex, type ZIndexLayer } from '../popup/z-index-context.svelte';
@@ -191,12 +192,14 @@
     componentTheme.style,
     layer.style,
     colorInfo.arrowStyle,
-    semantics.styles.root
+    inlineStyleText(semantics.styles.root) || undefined
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
-    semantics.styles.container, colorInfo.overlayStyle
+    inlineStyleText(semantics.styles.container) || undefined,
+    colorInfo.overlayStyle
   ]);
+  const arrowStyle = $derived(inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined);
   let refresh = $derived(fresh ?? semanticProps?.fresh ?? false);
   let payload = $derived({
     id: resolvedId,
@@ -446,9 +449,7 @@
     }} onpointerleave={() => onHoverChange?.(false)}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
-    style={arrowPositionStyle
-      ? `${arrowPositionStyle};${semantics.styles.arrow ?? ''}` : semantics.styles.arrow}
-    aria-hidden="true"></span>{/if}
+    style={arrowStyle} aria-hidden="true"></span>{/if}
   <span data-ant-tooltip-container="" class={rendered.classes}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}
