@@ -28839,7 +28839,7 @@
       "name": "ConfigProvider",
       "category": "other",
       "scope": "target",
-      "scopeReason": "Аудит ConfigProvider продолжается; source theme context/useToken и глобальные CSS variables подключены, применение всех component tokens к стилям переносится отдельно. Native темы и component config сохраняются.",
+      "scopeReason": "Shared inheritance, theme state, portals, and static call context. Individual style consumers and namespace boundaries are tracked separately.",
       "upstreamPath": "components/config-provider",
       "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [
@@ -29272,11 +29272,22 @@
         },
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Inherited configuration, themes, and static roots",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/config-provider.md",
+            "docs/reference/theme-context.md",
+            "tests/browser/config-provider/config-use-config.spec.ts",
+            "tests/browser/config-provider/config-variants.spec.ts",
+            "tests/browser/config-provider/config-prefix.spec.ts",
+            "tests/browser/config-provider/config-provider-csp.spec.ts",
+            "tests/browser/theme/theme-context.spec.ts",
+            "tests/browser/theme/theme-zero-runtime.spec.ts",
+            "tests/browser/modal/modal-static-theme.spec.ts",
+            "tests/package/config-provider/config-use-config.ssr.test.ts"
+          ],
+          "note": "Reviewed all 96 declared props in Ant Design 6.6.8. The Svelte provider shares 92 names. Current button and popup width settings replace the two deprecated aliases. The list option belongs to deprecated List and warning controls React development diagnostics. Svelte supplies class and style for its provider DOM. V1 covers nested settings, configured sizes and disabled state, locale and direction, variants, themes and tokens, native targets and portals, CSP, and static Modal roots. The per-feature entries retain the remaining component token, namespace, and delegated consumer boundaries."
         },
         {
           "id": "gap-1",
