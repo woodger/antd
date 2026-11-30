@@ -18536,6 +18536,9 @@
         "tests/package/calendar/calendar.ssr.test.ts",
         "tests/browser/calendar/calendar.spec.ts",
         "tests/browser/calendar/calendar-header.spec.ts",
+        "tests/browser/style/calendar-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-calendar-css-object-reference.json",
+        "tests/package/style/calendar-css-object.ssr.test.ts",
         "tests/browser/fixtures/CalendarFixtures.svelte",
         "tests/browser/fixtures/calendar-date-adapter.ts",
         "tools/ant-design-css-recipes.json",
@@ -18632,6 +18635,18 @@
             "tests/browser/calendar/calendar-header.spec.ts"
           ],
           "note": "123 исходных CSS rules, full/mini и mobile header. Все шесть semantic slots, functions и root style priority, component config replacement. Calendar locale отдельна от DatePicker; props.locale deep merge. Default ruRU сохраняет библиотечный контракт. Grid/roving focus и Enter/Space/Home/End/arrows — явная Svelte accessibility adaptation к pointer-only standalone PickerPanel. Локальная геометрия CalendarHeader учитывает внешние div Select: desktop widths 80/70px без source theme, source min-width с intrinsic readonly text, nowrap mode switch. Select выводит служебный стиль вплотную к корню. На мобильной ширине год и месяц остаются в одном ряду блока CalendarHeader, переключатель режима ниже. Восемь профилей официального UMD 6.6.8 при 320/390px повторены дважды. Браузерные тесты проверяют реальные границы controls при 300/360px и viewport 1280/390/320, обе панели, en/ru, compact/RTL и клавиатуру без CSS сайта."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Calendar",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/calendar-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-calendar-css-object-reference.json",
+            "tests/package/style/calendar-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для style, ConfigProvider.calendar и шести семантических слотов. Два совпадающих захвата UMD проверяют приоритет, нули и очистку свойств в панелях дат и месяцев. Колонка недель сохраняет свою разметку, headerRender и fullCellRender владеют своим содержимым. При обновлении стилей сохраняются узлы, выбор, порядок событий и выделение в соседнем поле."
         },
         {
           "id": "theme-prefix-diagnostics",

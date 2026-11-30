@@ -5,6 +5,7 @@
   import CalendarHeader from './CalendarHeader.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getCalendarPrefixCss } from './calendar-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -100,12 +101,26 @@
       nativeElement
     }
   });
-  const resolve = (value: CalendarSemantic<DateType> | undefined) =>
+  const resolve = <SlotValue>(value: CalendarSemantic<DateType, SlotValue> | undefined) =>
     typeof value === 'function' ? value(info) : value;
   let contextClasses = $derived(resolve(config.calendar?.classNames) ?? {});
   let localClasses = $derived(resolve(classNames) ?? {});
   let contextStyles = $derived(resolve(config.calendar?.styles) ?? {});
   let localStyles = $derived(resolve(styles) ?? {});
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    contextStyles.root,
+    config.calendar?.style,
+    localStyles.root,
+    style
+  ) || undefined);
+  let headerStyle = $derived(inlineStyleText(contextStyles.header, localStyles.header) || undefined);
+  let bodyStyle = $derived(inlineStyleText(contextStyles.body, localStyles.body) || undefined);
+  let contentStyle = $derived(inlineStyleText(contextStyles.content, localStyles.content) || undefined);
+  let itemStyle = $derived(inlineStyleText(contextStyles.item, localStyles.item) || undefined);
+  let itemContentStyle = $derived(
+    inlineStyleText(contextStyles.itemContent, localStyles.itemContent) || undefined
+  );
   let today = $derived.by(() => {
     // As in a React render, now updates with props, locale, and internal selection.
     void info;
@@ -210,16 +225,6 @@
 
   function slotClass(slot: keyof CalendarSlots) {
     return [contextClasses[slot], localClasses[slot]].filter(Boolean).join(' ');
-  }
-
-  function slotStyle(slot: keyof CalendarSlots) {
-    return [
-      slot === 'root' && componentTheme.style,
-      contextStyles[slot],
-      slot === 'root' && config.calendar?.style,
-      localStyles[slot],
-      slot === 'root' && style
-    ].filter(Boolean).join(';') || undefined;
   }
 
   function select(next: DateType, source: CalendarSelectInfo['source']) {
@@ -339,7 +344,7 @@
     slotClass('root'),
     'ant-picker-calendar-css-var'
   ]}
-  style={slotStyle('root')}
+  style={rootStyle}
 >
   {#if headerRender}
     {@render headerRender({
@@ -358,7 +363,7 @@
       {generateConfig}
       locale={mergedLocale.lang}
       class={slotClass('header')}
-      style={slotStyle('header')}
+      style={headerStyle}
       onChange={select}
       onModeChange={changeMode}
     />
@@ -369,11 +374,11 @@
         `${prefix}-${panelType}-panel`,
         showWeek && panelType === 'date' && `${prefix}-date-panel-show-week`
       ]}>
-        <div class={[`${prefix}-body`, slotClass('body')]} style={slotStyle('body')}>
+        <div class={[`${prefix}-body`, slotClass('body')]} style={bodyStyle}>
           <table
             role="grid"
             class={[`${prefix}-content`, slotClass('content')]}
-            style={slotStyle('content')}
+            style={contentStyle}
             aria-label={generateConfig.locale.format(filledLocale.locale, pickerValue,
               panelType === 'date' ? filledLocale.fieldMonthFormat! : filledLocale.yearFormat!)}
           >
@@ -404,7 +409,7 @@
                         cell.inView && `${prefix}-cell-in-view`,
                         !cell.week && panelType === 'date' && cell.isToday && `${prefix}-cell-today`
                       ]}
-                      style={cell.week ? undefined : slotStyle('item')}
+                      style={cell.week ? undefined : itemStyle}
                       onclick={() => chooseCell(cell)}
                       onfocus={() => { focusIndex = cell.index; }}
                       onkeydown={event => handleKeydown(event, cell)}
@@ -424,7 +429,8 @@
                             <div class={`${calendarPrefix}-date-value`}>{panelType === 'date'
                               ? String(generateConfig.getDate(cell.date)).padStart(2, '0')
                               : months[generateConfig.getMonth(cell.date)]}</div>
-                            <div class={[`${calendarPrefix}-date-content`, slotClass('itemContent')]} style={slotStyle('itemContent')}>
+                            <div class={[`${calendarPrefix}-date-content`, slotClass('itemContent')]}
+                              style={itemContentStyle}>
                               {#if cellRender}{@render cellRender(cell.date, renderInfo)}
                               {/if}
                             </div>
