@@ -65,8 +65,7 @@ nativeElement, and bind:this methods expose the inner Input. String bind:value,
 defaultValue, FormItem, RTL, Compact, themes, and SSR keep the Input contracts.
 The `?fixture=input-search` fixture checks search, IME, callbacks, custom buttons,
 semantic and configuration precedence, and geometry. The component token engine
-and variant inheritance preserve the agreed value and ref conventions. A family-wide
-audit is still pending.
+and variant inheritance preserve the agreed value and ref conventions.
 
 PrefixCls sets Search root and button classes, and inputPrefixCls sets independent
 Input classes. Empty and undefined values inherit ConfigProvider. Button and the

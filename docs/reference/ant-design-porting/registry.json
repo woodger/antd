@@ -10135,11 +10135,24 @@
         },
         {
           "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "title": "Native editing and the current Input family API",
+          "state": "supported",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Публичная реализация есть; детализация возможностей в реестре ещё не завершена."
+          "evidence": [
+            "docs/reference/components/input.md",
+            "tests/package/input/input-compound.test.ts",
+            "tests/package/public-component-types.types.ts",
+            "tests/browser/input/input-features.spec.ts",
+            "tests/browser/input/input-native-reset.spec.ts",
+            "tests/browser/input/input-style.spec.ts",
+            "tests/browser/input/input-prefix.spec.ts",
+            "tests/browser/input/textarea-features.spec.ts",
+            "tests/browser/input/input-password.spec.ts",
+            "tests/browser/input/input-search.spec.ts",
+            "tests/browser/input/input-otp.spec.ts",
+            "tests/browser/form/form-status.spec.ts"
+          ],
+          "note": "Сверены публичные props и конфигурации пяти полей Ant Design 6.6.8 и @rc-component/input 1.3.1. V1 охватывает нативное редактирование и сброс, Form и Compact, управление фокусом, clear/count/IME, resize, видимость пароля, поиск и OTP. Текущие semantic styles, темы, RTL и локальные префиксы проверены отдельно. Границы Svelte API включают строковый bind:value, нативные события и bindings, Svelte snippets и локальную семантику пустого статуса. Устаревшие Group, addonBefore, addonAfter и bordered исключены."
         },
         {
           "id": "compact-context",
@@ -10150,7 +10163,7 @@
             "tests/package/space/space-compact.ssr.test.ts",
             "tests/browser/space/space-compact.spec.ts"
           ],
-          "note": "Без Compact сохраняется существующее поведение; общий подробный аудит семейства ещё не завершён."
+          "note": "Проверены размер, классы Compact и композиция с соседними полями."
         },
         {
           "id": "textarea-native",
@@ -10174,11 +10187,11 @@
             "tests/package/input/textarea.ssr.test.ts",
             "tests/browser/input/textarea-features.spec.ts"
           ],
-          "note": "AutoSize/row limits, счётчик с UTF-16 length по умолчанию и custom strategy, soft count.max и opt-in exceedFormatter с IME/selection; native clear button/callbacks, explicit/component variants, semantic slots и textArea config. Сохранены bind:value/string, onValueChange/oninput и nativeElement=textarea; rootElement представляет wrapper. Общий аудит Input остаётся unreviewed."
+          "note": "AutoSize/row limits, счётчик с UTF-16 length по умолчанию и custom strategy, soft count.max и opt-in exceedFormatter с IME/selection. Поддержаны native clear button/callbacks, explicit/component variants, semantic slots и textArea config. Сохранены bind:value/string, onValueChange/oninput и nativeElement=textarea. RootElement представляет внешний элемент."
         },
         {
           "id": "input-extended",
-          "title": "Input prefix/suffix/addons, clear/count, variants, semantic slots и input config",
+          "title": "Input prefix/suffix, clear/count, variants, semantic slots и input config",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -10187,7 +10200,7 @@
             "tests/package/input/input-config.ssr.test.ts",
             "tests/browser/input/input-features.spec.ts"
           ],
-          "note": "Перенесено из woodger/ant-design@cf3e20c по @rc-component/input 1.3.1: count/clear/event proxy, compositionend/Enter, input/root refs, password attribute cleanup. Прежний string bind:value/native handlers сохраняются. Полный аудит семейства остаётся unreviewed."
+          "note": "Перенос основан на woodger/ant-design@cf3e20c и @rc-component/input 1.3.1. Поддержаны count/clear/event proxy, compositionend/Enter, input/root refs и password attribute cleanup. Прежние string bind:value и native handlers сохраняются."
         },
         {
           "id": "input-css-objects",
@@ -10276,7 +10289,7 @@
             "tests/package/input/input-password.ssr.test.ts",
             "tests/browser/input/input-password.spec.ts"
           ],
-          "note": "Отдельный InputPassword сохраняет API Input, controlled/local visibility, click/mouseover и Enter/Space без repeat, disabled/tabIndex, suffix/iconRender, inputPassword config/semantic slots и locale.global.show/hide. Native button заменяет React span role=button, bind:this и именованные DOM bindings заменяют InputRef. Local/shared prefixCls и независимый inputPrefixCls, component tokens и variant inheritance подключены; согласованные value/ref conventions сохраняются; семейство в целом unreviewed. В hover сохранён всплывающий mouseover: смена SVG под указателем может вызвать дополнительные переключения, как в React 6.6.8."
+          "note": "Отдельный InputPassword сохраняет API Input, controlled/local visibility, click/mouseover и Enter/Space без repeat, disabled/tabIndex, suffix/iconRender, inputPassword config/semantic slots и locale.global.show/hide. Native button заменяет React span role=button, bind:this и именованные DOM bindings заменяют InputRef. Подключены local/shared prefixCls, независимый inputPrefixCls, component tokens и variant inheritance. Всплывающий mouseover при смене SVG под указателем может вызвать дополнительные переключения, как в Ant Design 6.6.8."
         },
         {
           "id": "input-search",
@@ -10290,7 +10303,7 @@
             "tests/package/input/input-search.ssr.test.ts",
             "tests/browser/input/input-search.spec.ts"
           ],
-          "note": "InputSearch сохраняет Input API, порядок onSearch(clear) перед onChange, Enter/IME/loading, focus, source Compact composition, inputSearch semantic/config и различие Input/button variant fallback. Вместо cloneElement enterButton принимает snippet с getButtonProps/getNativeProps, сохраняющими собственные callbacks/disabled/loading. Default icon button именуется через locale.searchText. Data/class/style/hidden принадлежат Compact; native refs делегируются Input. Общие ограничения Input сохраняются, семейство остаётся unreviewed."
+          "note": "InputSearch сохраняет Input API, порядок onSearch(clear) перед onChange, Enter/IME/loading, focus, Compact composition, inputSearch semantic/config и различие Input/button variant fallback. EnterButton принимает snippet с getButtonProps/getNativeProps, сохраняющими собственные callbacks/disabled/loading. Default icon button именуется через locale.searchText. Data/class/style/hidden принадлежат Compact. Native refs делегируются Input."
         },
         {
           "id": "input-otp",
@@ -10336,7 +10349,7 @@
             "tests/package/input/input-otp.ssr.test.ts",
             "src/lib/vendor/otp.css"
           ],
-          "note": "Актуальные подкомпоненты экспортируются отдельно: TextArea, InputPassword, InputSearch и InputOTP. Deprecated InputGroup удалён; для композиции служит SpaceCompact. Покрытие описано отдельными features; общий аудит Input остаётся unreviewed."
+          "note": "Актуальные TextArea, InputPassword, InputSearch и InputOTP доступны как отдельные экспорты и свойства Input. Для композиции служит SpaceCompact."
         },
         {
           "id": "input-remaining",

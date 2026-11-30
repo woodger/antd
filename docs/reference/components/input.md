@@ -123,8 +123,12 @@ official UMD at `?fixture=input-prefix`. [Browser](../../../tests/browser/input/
 
 Input.Password, Input.Search, and Input.OTP are available as InputPassword,
 InputSearch, and InputOTP. Local and shared prefixCls and component tokens apply
-to all five exports. Deprecated internal classes and structures are outside the
-port. The agreed contract uses a string bind:value, native DOM events, and
-named Svelte bindings. React controlled rejection, broad value types,
-SyntheticEvent, and ref objects remain upstream-specific. The family-wide Input
-audit is still pending.
+to all five exports. SpaceCompact and the variant prop cover the deprecated
+Group, addon, and bordered patterns.
+
+The v1 audit spans native editing and reset, Form and Compact, focus,
+clear/count and IME, resizing, password visibility, search, and OTP. The
+reviewed Svelte contract uses a string bind:value where available, native DOM
+events, and named bindings. The registry records remaining React-specific
+value, event, and ref conventions.
+[Porting coverage](../ant-design-porting/status.md)

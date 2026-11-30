@@ -118,5 +118,4 @@ events and forms, themes, and RTL.
 The agreed API keeps string bind:value and named Svelte bindings. React controlled
 rejection, broad value types, and the upstream resizableTextArea ref shape remain
 outside this contract. Local and shared prefixCls and the Input component token
-engine apply as for regular Input. The audit of the full Input family, including
-the remaining subcomponents, is still pending.
+engine apply as for regular Input.
