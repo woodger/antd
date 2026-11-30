@@ -1,6 +1,7 @@
 <script lang="ts">
   // The first two actions move items. In one-way mode every action after the first is custom content.
   import TransferAction from './TransferAction.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { TransferOperationProps } from './transfer.types';
 
   let {
@@ -19,7 +20,7 @@
   let extraActions = $derived(actions.slice(oneWay ? 1 : 2));
 </script>
 
-<div class={className} {style}>
+<div class={className} style={style == null ? undefined : inlineStyleText(style)}>
   <TransferAction
     action={actions[0]}
     direction="right"

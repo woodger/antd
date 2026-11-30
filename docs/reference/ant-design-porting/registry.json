@@ -14971,7 +14971,19 @@
             "tests/browser/transfer/transfer-compound.spec.ts",
             "docs/reference/components/transfer.md"
           ],
-          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. Styles use CSS strings and custom content uses snippets. The existing TransferListProps footer contract is preserved."
+          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. List and Operation accept CSS text and objects. Body and footer snippets receive resolved CSS text."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты Transfer, направленных слотов, List и Operation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-transfer-css-object-reference.json",
+            "tests/browser/style/transfer-css-object.spec.ts",
+            "tests/package/style/transfer-css-object.ssr.test.ts"
+          ],
+          "note": "Два захвата UMD 6.6.8 сверяют все семантические слоты, замену отдельных source/target слотов, очистку свойств и восстановление стилей провайдера. Сохранены CSS-строки и метаданные snippets. Проверены гидратация, фокус, RTL, черновик поиска, выбор и порядок callbacks при переносе."
         },
         {
           "id": "advanced-api",

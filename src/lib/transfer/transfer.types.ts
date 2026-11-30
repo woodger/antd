@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { InputChangeEvent } from '../input/input.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 
 export type TransferKey = string | number | bigint;
@@ -56,9 +57,9 @@ export type TransferSemanticValue<Value> = TransferSlots<Value>
 /** Settings are inherited entirely; local semantic slots overlaps context. */
 export interface TransferConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TransferSemanticValue<string>;
-  styles?: TransferSemanticValue<string>;
+  styles?: TransferSemanticValue<CSSStyle>;
   selectionsIcon?: TransferContent;
 }
 
@@ -125,7 +126,7 @@ export type TransferAction = TransferContent<[TransferActionInfo]> | {
 /** Actions between lists. The active flags enable moves in their respective directions. */
 export interface TransferOperationProps {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   actions: readonly TransferAction[];
   moveToLeft?: (event: MouseEvent) => void;
   moveToRight?: (event: MouseEvent) => void;
@@ -182,16 +183,23 @@ export interface TransferListProps<RecordType extends object = TransferItem>
   handleClear: () => void;
 }
 
+/** The section keeps authored styles until it resolves DOM and snippet values. */
+export type TransferSectionInput<RecordType extends object> =
+  Omit<TransferListProps<RecordType>, 'style' | 'styles'> & {
+    style?: CSSStyle;
+    styles: TransferSectionSlots<CSSStyle>;
+  };
+
 /** Standalone list props. Footer and body snippets receive the resolved disabled state. */
 export interface TransferListComponentProps<
   RecordType extends { key: TransferKey; } = TransferItem & { key: TransferKey; }
-> extends Omit<TransferListProps<RecordType>, 'disabled'> {
+> extends Omit<TransferSectionInput<RecordType>, 'disabled'> {
   disabled?: boolean;
 }
 
 /** Two lists; targetKeys is always set by the owner, selectedKeys can be left local. */
 export interface TransferProps<RecordType extends object = TransferItem> extends Omit<
-  HTMLAttributes<HTMLDivElement>, 'children' | 'onchange' | 'onscroll' | 'class'
+  HTMLAttributes<HTMLDivElement>, 'children' | 'onchange' | 'onscroll' | 'class' | 'style'
 > {
   dataSource?: readonly RecordType[];
   /** Controlled value. The component offers changes only through onChange. */
@@ -228,7 +236,8 @@ export interface TransferProps<RecordType extends object = TransferItem> extends
   status?: TransferStatus;
   selectionsIcon?: TransferContent;
   classNames?: TransferSemanticValue<string>;
-  styles?: TransferSemanticValue<string>;
+  styles?: TransferSemanticValue<CSSStyle>;
+  style?: CSSStyle;
   /** Local namespace Transfer; an empty line inherits ConfigProvider. */
   prefixCls?: string;
   rootClassName?: string;

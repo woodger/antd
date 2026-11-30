@@ -594,6 +594,7 @@ test(
     await expect(root(page)).toHaveCSS('padding', '4px');
     await expect(root(page)).toHaveCSS('color', 'rgb(0, 128, 0)');
     await expect(source(page)).toHaveCSS('width', '215px');
+    await expect(source(page)).toHaveCSS('outline-offset', '2px');
     await expect(target(page)).toHaveCSS('width', '214px');
     await expect(rows(page).first()).toHaveClass(
       /context-item.*local-item.*context-source.*local-source/

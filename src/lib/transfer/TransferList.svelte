@@ -1,7 +1,7 @@
 <script lang="ts" generics="RecordType extends { key: TransferKey } = TransferItem & { key: TransferKey }">
   import TransferSection from './TransferSection.svelte';
   import type {
-    TransferItem, TransferKey, TransferListComponentProps, TransferListProps
+    TransferItem, TransferKey, TransferListComponentProps, TransferSectionInput
   } from './transfer.types';
 
   let {
@@ -10,8 +10,9 @@
     titleText = '',
     ...props
   }: TransferListComponentProps<RecordType> = $props();
-  let section: TransferListProps<RecordType> = $derived({ ...props, dataSource, titleText, disabled });
-  let style = $derived([section.style, section.styles.section].filter(Boolean).join(';') || undefined);
+  let section: TransferSectionInput<RecordType> = $derived({
+    ...props, dataSource, titleText, disabled
+  });
 </script>
 
-<TransferSection {section} {style} children={section.renderList} footer={section.footer} />
+<TransferSection {section} children={section.renderList} footer={section.footer} />

@@ -14,17 +14,19 @@
   import { provideFormField, useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import {
     transferData, transferDisabled, transferKey, transferMove, transferSelectAll,
     transferSelection, transferSelectRange
   } from './transfer.engine';
+  import { resolveTransferSectionStyles, transferSectionKeys } from './transfer-style.engine';
   import { transferRuRU } from './transfer.locale';
   import TransferSection from './TransferSection.svelte';
   import TransferOperation from './TransferOperation.svelte';
   import Empty from '../empty/Empty.svelte';
   import DefaultRenderEmpty from '../empty/DefaultRenderEmpty.svelte';
   import type {
-    TransferDirection, TransferItem, TransferKey, TransferListProps, TransferProps,
+    TransferDirection, TransferItem, TransferKey, TransferSectionInput, TransferProps,
     TransferSemanticValue, TransferSlots, TransferSectionSlots
   } from './transfer.types';
 
@@ -77,10 +79,16 @@
     root: join([contextClasses.root, localClasses.root], ' '),
     actions: join([contextClasses.actions, localClasses.actions], ' ')
   });
-  let rootStyle = $derived(join([componentTheme.style, contextStyles.root, config.transfer?.style,
-    localStyles.root, props.style], ';'));
-  let actionsStyle = $derived(join([contextStyles.actions,
-    localStyles.actions], ';'));
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    contextStyles.root,
+    config.transfer?.style,
+    localStyles.root,
+    props.style
+  ) || undefined);
+  let actionsStyle = $derived(
+    mergeInlineStyleLayers(contextStyles.actions, localStyles.actions) || undefined
+  );
   let contextEmpty = $derived(config.renderEmpty?.('Transfer'));
   let locale = $derived({ ...transferRuRU, ...config.locale.transfer,
     notFoundContent: contextEmpty || defaultEmpty, ...props.locale });
@@ -118,23 +126,24 @@
     return parts.filter(Boolean).join(separator) || undefined;
   }
 
-  function resolveSlots(value: TransferSemanticValue<string> | undefined): TransferSlots<string> {
+  function resolveSlots<Value>(
+    value: TransferSemanticValue<Value> | undefined
+  ): TransferSlots<Value> {
     return (typeof value === 'function' ? value(semanticInfo) : value) ?? {};
   }
 
-  function sectionSlots(side: 'source' | 'target', styles: boolean): TransferSectionSlots<string> {
-    const context = styles ? contextStyles : contextClasses;
-    const local = styles ? localStyles : localClasses;
-    const keys = ['section', 'header', 'title', 'body', 'list', 'item',
-      'itemIcon', 'itemContent', 'footer'] as const;
+  function sectionClasses(side: 'source' | 'target'): TransferSectionSlots<string> {
+    const contextSide = contextClasses[side];
+    const localSide = localClasses[side];
 
-    return Object.fromEntries(keys.map(key => [key, join([
-      context[key], local[key], context[side]?.[key], local[side]?.[key]
-    ], styles ? ';' : ' ')]));
+    return Object.fromEntries(transferSectionKeys.map(key => [key, join([
+      contextClasses[key], localClasses[key], contextSide?.[key], localSide?.[key]
+    ], ' ')]));
   }
 
-  function listProps(direction: TransferDirection): TransferListProps<RecordType> {
+  function listProps(direction: TransferDirection): TransferSectionInput<RecordType> {
     const left = direction === 'left';
+    const side = left ? 'source' : 'target';
 
     return {
       ...locale,
@@ -152,8 +161,8 @@
       selectAllLabel: props.selectAllLabels?.[left ? 0 : 1],
       pagination: !props.children && props.pagination,
       selectionsIcon: icon,
-      classNames: sectionSlots(left ? 'source' : 'target', false),
-      styles: sectionSlots(left ? 'source' : 'target', true),
+      classNames: sectionClasses(side),
+      styles: resolveTransferSectionStyles(contextStyles, localStyles, side),
       footer: props.footer,
       renderList: props.children,
       onItemSelect: (key, check, event, items) => select(direction, key, check, event, items),
@@ -260,8 +269,7 @@
     feedback.hasFeedback && `${prefix}-has-feedback`,
     status && `${prefix}-status-${status}`, config.transfer?.class, props.class,
     props.rootClassName, classes.root]} style={rootStyle}>
-  <TransferSection section={source} children={props.children} footer={props.footer}
-    style={source.styles.section} />
+  <TransferSection section={source} children={props.children} footer={props.footer} />
   <TransferOperation
     class={join([`${prefix}-actions`, classes.actions], ' ')}
     style={actionsStyle}
@@ -274,8 +282,7 @@
     moveToRight={() => move('right')}
     moveToLeft={() => move('left')}
   />
-  <TransferSection section={target} children={props.children} footer={props.footer}
-    style={target.styles.section} />
+  <TransferSection section={target} children={props.children} footer={props.footer} />
 </div>
 
 {#snippet defaultEmpty()}

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Transfer and its standalone list and action styles.
 - Accept CSS objects in FloatButton, Group, and BackTop styles.
 - Accept CSS objects in Image, its progress placeholder, and PreviewGroup styles.
 - Accept CSS objects in Carousel styles and the original slides in responsive unslick mode.

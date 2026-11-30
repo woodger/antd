@@ -4,8 +4,11 @@
   import type { DropdownItem } from '../dropdown/dropdown.types';
   import type { InputChangeEvent } from '../input/input.types';
   import type {
-    TransferListProps, TransferListBodyProps, TransferSearchOption, TransferContent
+    TransferListProps, TransferListBodyProps, TransferSearchOption, TransferContent,
+    TransferSectionInput
   } from './transfer.types';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { transferSectionStyleText } from './transfer-style.engine';
   import { transferDisabled, transferKey, transferRender } from './transfer.engine';
   import { getPaginationState } from '../pagination/pagination.engine';
   import TransferCheckbox from './TransferCheckbox.svelte';
@@ -16,12 +19,21 @@
   import RenderContent from '../RenderContent.svelte';
   import type { RenderEmptyContent } from '../types';
 
-  let { section, children, footer, style }: {
-    section: TransferListProps<RecordType>;
+  let { section, children, footer }: {
+    section: TransferSectionInput<RecordType>;
     children?: Snippet<[TransferListBodyProps<RecordType>]>;
     footer?: Snippet<[TransferListProps<RecordType>, { direction: 'left' | 'right'; }]>;
-    style?: string;
   } = $props();
+  let sectionStyle = $derived(inlineStyleText(section.style, section.styles.section) || undefined);
+  let styles = $derived(transferSectionStyleText(section.styles));
+  let snippetSection: TransferListProps<RecordType> = $derived.by(() => {
+    const { style, styles: _styles, ...props } = section;
+    const styleProp = Object.hasOwn(section, 'style') ? {
+      style: style == null ? undefined : inlineStyleText(style)
+    } : undefined;
+
+    return { ...props, ...styleProp, styles };
+  });
   let search = $state(untrack(() => typeof section.showSearch === 'object'
     ? section.showSearch.defaultValue || '' : ''));
   let page = $state(1);
@@ -45,7 +57,7 @@
   let currentKeys = $derived(children ? [] : visibleRows
     .filter(row => !transferDisabled(row.item)).map(row => transferKey(row.item)));
   let customProps: TransferListBodyProps<RecordType> = $derived.by(() => {
-    const { checkedKeys, handleClear, handleFilter, ...props } = section;
+    const { checkedKeys, handleClear, handleFilter, ...props } = snippetSection;
     return {
       ...props,
       filteredItems: filtered,
@@ -172,9 +184,9 @@
 
 <div class={[`${section.prefixCls}-section`, section.classNames.section,
     section.pagination && `${section.prefixCls}-section-with-pagination`,
-    footer && `${section.prefixCls}-section-with-footer`]} {style}>
+    footer && `${section.prefixCls}-section-with-footer`]} style={sectionStyle}>
   <div class={[`${section.prefixCls}-list-header`, section.classNames.header]}
-    style={section.styles.header}>
+    style={styles.header}>
     {#if section.showSelectAll !== false}
       {#if !section.showRemove && !section.pagination}
         <TransferCheckbox class={`${section.prefixCls}-list-checkbox`} checked={all}
@@ -197,10 +209,10 @@
           ? section.itemsUnit : section.itemUnit}{/if}
     </span>
     <span class={[`${section.prefixCls}-list-header-title`, section.classNames.title]}
-      style={section.styles.title}>{@render text(section.titleText)}</span>
+      style={styles.title}>{@render text(section.titleText)}</span>
   </div>
   <div class={[`${section.prefixCls}-list-body`, section.classNames.body]}
-    style={section.styles.body}>
+    style={styles.body}>
     {#if section.showSearch}
       <div class={`${section.prefixCls}-list-body-search-wrapper`}>
         <TransferSearch
@@ -225,14 +237,14 @@
     {:else}
       <ul class={[`${section.prefixCls}-list-content`, section.classNames.list,
           section.showRemove && `${section.prefixCls}-list-content-show-remove`]}
-        style={section.styles.list} onscroll={section.onScroll}>
+        style={styles.list} onscroll={section.onScroll}>
         {#each visibleRows as row (transferKey(row.item))}
           {@const key = transferKey(row.item)}
           {@const blocked = section.disabled || transferDisabled(row.item)}
           <li class={[`${section.prefixCls}-list-content-item`, section.classNames.item,
               blocked && `${section.prefixCls}-list-content-item-disabled`,
               checked.has(key) && !blocked && `${section.prefixCls}-list-content-item-checked`]}
-            style={section.styles.item} title={row.renderedText}>
+            style={styles.item} title={row.renderedText}>
             {#if section.showRemove}
               {@render itemContent(row)}
               <button type="button" class={`${section.prefixCls}-list-content-item-remove remove-button`}
@@ -269,13 +281,13 @@
   </div>
   {#if footer}
     <div class={[`${section.prefixCls}-list-footer`, section.classNames.footer]}
-      style={section.styles.footer}>{@render footer(section, { direction: section.direction })}</div>
+      style={styles.footer}>{@render footer(snippetSection, { direction: section.direction })}</div>
   {/if}
 </div>
 
 {#snippet itemContent(row: (typeof rows)[number])}
   <span class={[`${section.prefixCls}-list-content-item-text`, section.classNames.itemContent]}
-    style={section.styles.itemContent}>
+    style={styles.itemContent}>
     {#if typeof row.renderedEl === 'function'}{@render row.renderedEl(row.item)}
     {:else if typeof row.renderedEl !== 'boolean'}{row.renderedEl}{/if}
   </span>

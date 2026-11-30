@@ -116,12 +116,17 @@ string use the default count.
 `ConfigProvider.transfer` sets `class`, `style`, semantic
 `classNames` and `styles`, and `selectionsIcon`. Source and target slots
 supplement the common slots. Side-specific styles take precedence over
-common styles. Local layers take precedence over the corresponding
-context layers. Root `style` overrides `styles.root`. `styles.section`
-and `styles.actions` style the lists and actions. Locale, themes,
+common styles. Direct and semantic styles accept CSS strings and objects.
+Local styles override the corresponding provider layers. A local
+directional object replaces the provider object for that slot, and
+common declarations still apply. CSS text participates in the existing
+cascade. A CSS property set to `null` clears its inline declaration.
+Root `style` overrides `styles.root`. `styles.section` and
+`styles.actions` style the lists and actions. Locale, themes,
 compact mode, RTL, and status are supported. The upstream
 `InputStatus` values `success` and `validating` retain their classes
 without separate styles. An empty status inherits from FormItem.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-transfer-css-object-reference.json)
 
 Only `aria-*` and `data-*` attributes pass to the root.
 `nativeElement` binds to the `div`. Internal checkboxes and search
@@ -198,7 +203,8 @@ component.
   `onItemSelectAll`, and use `handleFilter` and `handleClear` to observe its
   local search. `renderList` and `footer` are Svelte snippets. The footer still
   receives `TransferListProps<RecordType>` with a resolved boolean `disabled`.
-  `styles.section` takes precedence over `style`. The list uses the supplied
+  Both snippets receive resolved style values as CSS text. `styles.section`
+  takes precedence over `style`. The list uses the supplied
   `prefixCls` and semantic slots. Full Transfer layout styles are scoped to
   the Transfer root, so a custom layout supplies its own container styles.
 - `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
