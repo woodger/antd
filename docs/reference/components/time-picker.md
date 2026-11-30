@@ -19,7 +19,9 @@ Without value or open, use defaultValue and defaultOpen. An empty value stays
 empty. The panel starts at the current day with zero time. DefaultOpenValue
 sets the panel and the OK candidate and leaves input and onCalendarChange
 untouched until selection. DefaultPickerValue sets panel time on open.
-PickerValue is independent of value.
+`pickerValue` is independent of `value`. Passing `null` as `pickerValue` or
+`defaultPickerValue` uses the same panel date as omitting that option.
+[Panel date rules](date-picker.md)
 
 Format defaults to HH:mm:ss. Use12Hours selects hh:mm:ss A. Format accepts a
 string, an array of formats, or a display callback. A callback makes the input

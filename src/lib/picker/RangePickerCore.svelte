@@ -569,9 +569,7 @@
     const opening = !previous.opened;
     const switched = previous.index !== index;
     untrack(() => {
-      const defaults = Array.isArray(defaultPickerValue)
-        ? defaultPickerValue : [defaultPickerValue, defaultPickerValue];
-      if (defaults[index]) {
+      if (endpointPanelDate(defaultPickerValue, index)) {
         if (opening || switched) syncPanel(index, 'reset', false);
       }
       else if (opening || switched || current !== previous.calendar
@@ -676,11 +674,18 @@
       formatPicker(pair[1], lang.locale, formats)
     ];
   }
+  /** A scalar panel option belongs to the start endpoint. */
+  function endpointPanelDate(
+    option: RangePickerProps<DateType>['pickerValue'], index: number
+  ): DateType | undefined {
+    if (Array.isArray(option)) {
+      return option[index] ?? undefined;
+    }
+    return index === 0 ? option ?? undefined : undefined;
+  }
+
   function initialPanel(index: number): DateType {
-    const defaults = Array.isArray(defaultPickerValue)
-      ? defaultPickerValue
-      : [defaultPickerValue, defaultPickerValue];
-    return defaults[index]
+    return endpointPanelDate(defaultPickerValue, index)
       ?? (value === undefined
         ? initial
         : value)?.[index]
@@ -690,9 +695,21 @@
       ?? (time ? dates.startOf(adapter.getNow(), 'day') : adapter.getNow());
   }
   function panelValues(): [DateType, DateType] {
-    return pickerValue
-      ? Array.isArray(pickerValue) ? pickerValue : [pickerValue, pickerValue]
-      : panels;
+    return [
+      endpointPanelDate(pickerValue, 0) ?? panels[0],
+      endpointPanelDate(pickerValue, 1) ?? panels[1]
+    ];
+  }
+
+  /** Saves an uncontrolled endpoint without copying the owner's other panel date into it. */
+  function storePanelDate(index: number, date: DateType) {
+    if (endpointPanelDate(pickerValue, index) !== undefined) {
+      return;
+    }
+
+    const next: [DateType, DateType] = [...panels];
+    next[index] = date;
+    panels = next;
   }
   function from() {
     return rangeFrom(calendar, interaction.triggeredFields, active);
@@ -847,10 +864,7 @@
       if (target) setTimePanel(index, target, source);
       return;
     }
-    const defaults = Array.isArray(defaultPickerValue)
-      ? defaultPickerValue
-      : [defaultPickerValue, defaultPickerValue];
-    const defaultPanel = defaults[index];
+    const defaultPanel = endpointPanelDate(defaultPickerValue, index);
     if (providedMode && !target && defaultPanel) {
       setDatePanel(index, defaultPanel, source);
       return;
@@ -864,30 +878,16 @@
       ?? (preserve
         ? panelValues()[index ^ 1]
         : calendar[index] ?? calendar[index ^ 1] ?? now);
-    if (picker !== 'date' && multiplePanels && index === 1 && !preserve
-      && calendar[0] && calendar[1]) {
-      next = samePickerPanel(calendar[0], calendar[1], picker)
-        || samePickerPanel(offsetPickerPanel(calendar[0], picker, 1), calendar[1], picker)
-        ? calendar[0] : offsetPickerPanel(calendar[1], picker, -1);
-    }
-    if (picker === 'date' && (providedMode ? multiplePanels : !showTime)
-      && index === 1
-      && !preserve
-      && calendar[0]
-      && calendar[1]
-      && !dates.samePeriod(calendar[1],
-        calendar[0],
-        'month'
-      )
-      && !dates.samePeriod(calendar[1],
-        fields.addMonth(calendar[0], 1),
-        'month'
-      )) {
-      next = fields.addMonth(calendar[1], -1);
+    const dual = picker === 'date' && !providedMode ? !showTime : multiplePanels;
+    const deriveEndView = source === 'reset' && index === 1 && !preserve && !defaultPanel;
+    const [start, end] = calendar;
+    if (dual && deriveEndView && start && end) {
+      const secondView = offsetPickerPanel(start, picker, 1);
+      const fits = samePickerPanel(start, end, picker) || samePickerPanel(secondView, end, picker);
+      next = fits ? start : offsetPickerPanel(end, picker, -1);
     }
     if (minDate && dates.isBefore(next, minDate))
       next = minDate;
-    const dual = picker === 'date' && !providedMode ? !showTime : multiplePanels;
     if (maxDate && dates.isAfter(dual ? offsetPickerPanel(next, picker, 1) : next, maxDate))
       next = dual ? offsetPickerPanel(maxDate, picker, -1) : maxDate;
     setDatePanel(index, next, source);
@@ -978,7 +978,7 @@
     const previous = event?.previous ?? panelValues();
     const pair: [DateType, DateType] = [...previous];
     pair[index] = next;
-    if (!pickerValue) panels = pair;
+    storePanelDate(index, next);
     if (pair.some((date, part) =>
       !samePickerPanelValue(previous[part], date, Boolean(showTime), picker, lang.locale))) {
       onPickerValueChange?.(pair, {
@@ -1339,8 +1339,7 @@
     if (!text || next && !invalid(next, index, reference, picker, picker === 'date')) {
       send(index, 'input', next);
       if (next && picker === 'date') {
-        const defaultPanel = Array.isArray(defaultPickerValue)
-          ? defaultPickerValue[index] : defaultPickerValue;
+        const defaultPanel = endpointPanelDate(defaultPickerValue, index);
         if (!defaultPanel) syncPanel(index, 'reset', false, next);
       }
     }
@@ -1597,7 +1596,7 @@
     const changed = !dates.sameTime(pair[index], next);
     const copy: [DateType, DateType] = [...pair];
     copy[index] = next;
-    if (!pickerValue) panels = copy;
+    storePanelDate(index, next);
     if (changed) {
       time?.onPickerValueChange?.(copy, {
         range: index === 1 ? 'end' : 'start', source, mode: event?.modes ?? panelModes()
@@ -1605,14 +1604,13 @@
     }
   }
   function syncTimePanel(index: number, resetDefault: boolean) {
-    const defaults = Array.isArray(defaultPickerValue)
-      ? defaultPickerValue : [defaultPickerValue, defaultPickerValue];
+    const defaultPanel = endpointPanelDate(defaultPickerValue, index);
     let next: DateType | null | undefined;
-    if (defaults[index]) {
+    if (defaultPanel) {
       if (!resetDefault) {
         return;
       }
-      next = defaults[index];
+      next = defaultPanel;
     }
     else if (focused && timePanelWasOpen && previousTimeActive !== index) {
       next = panelValues()[index ^ 1];
@@ -1623,7 +1621,7 @@
     if (!next) {
       return;
     }
-    if (!defaults[index]) {
+    if (!defaultPanel) {
       if (minDate && dates.isBefore(next, minDate)) next = minDate;
       if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
     }

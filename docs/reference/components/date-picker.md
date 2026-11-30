@@ -26,6 +26,13 @@ navigation screen. `bind:nativeElement` points to the root `div`.
 `bind:this` supplies `focus({preventScroll,cursor:'start'|'end'|'all'})`
 and `blur()`.
 
+`defaultValue={null}` starts with an empty selection. `defaultPickerValue={null}`
+uses the same starting date as an omitted default. Set `pickerValue={null}`
+or omit it to let the panel use its local date. The open editor stays mounted
+when the owner releases control. The pinned React build throws on these null
+panel options and on releasing `pickerValue` while the panel is open.
+[React measurements](../../../tests/reference/ant-design-picker-panel-value-reference.json)
+
 ## Focus callbacks
 
 `onFocus(event, info)` and `onBlur(event, info)` report focus changes

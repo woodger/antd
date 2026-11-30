@@ -8102,6 +8102,23 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
         },
         {
+          "id": "panel-date-ownership",
+          "title": "Panel defaults and controlled dates for each endpoint",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-panel-value-reference.json",
+            "tests/browser/picker/picker-panel-value.spec.ts",
+            "tests/package/picker/picker-panel-value.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two identical captures cover 14 profiles with 87 browser frames, 11 observations, and 22 DOM-free SSR cases. A scalar defaultPickerValue or pickerValue applies to the start; a pair addresses both dates. An uncontrolled end can navigate with a controlled start. Date ranges apply an explicit end default and honor header navigation. A reset keeps both selected dates in view when they fit in two panels, otherwise it displays the end in the second panel. Callback proposals contain both current dates and the active endpoint. Native keeps editor focus on header clicks and resets the local panel on reopening. In React, passing null as either panel option throws TypeError during mount and SSR, and releasing a controlled panel date while open throws while reading the hour. Native uses its local view on release and treats null as omitted. Package checks include the generated family and an opaque date adapter."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
@@ -14987,6 +15004,22 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Официальный UMD 6.6.8 передаёт multiple в общий пикер, хотя props самостоятельной React-обёртки описывают одиночное значение. Svelte поддерживает TimePickerMultipleProps и специализацию TimePicker<true> с прежним scalar ComponentProps по умолчанию. Два прогона сверяют uncontrolled и controlled RTL, order, точность даты, черновые теги, onOk/onChange/onOpenChange, удаление, очистку и оба слоя CSS с size/variant. Native сохраняет именованное поле FormData и пустой массив onCalendarChange при очистке; raw UMD в uncontrolled case отдаёт [null,null] и не присваивает multiple input имя. Package SSR проверяет теги, форму, открытую панель и обе группы стилей."
+        },
+        {
+          "id": "panel-date-ownership",
+          "title": "Panel defaults and controlled dates for clock endpoints",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-panel-value-reference.json",
+            "tests/browser/picker/picker-panel-value.spec.ts",
+            "tests/package/picker/picker-panel-value.ssr.test.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared panel-date-ownership capture includes TimePicker and TimeRangePicker. With a scalar option, the start's default or controlled date retains its full time and the end can use its own date. The pair of dates in onPickerValueChange keeps both time values and the active endpoint. Both time exports render and navigate when null is supplied for either view option. The captured React build throws TypeError in those browser and SSR cases."
         },
         {
           "id": "advanced-api",

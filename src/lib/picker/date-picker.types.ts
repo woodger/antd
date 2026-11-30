@@ -129,7 +129,7 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   /** Controlled date or null. The component leaves application UTC serialization to the owner. */
   value?: DateType | null;
   /** Initial local date when value is omitted. */
-  defaultValue?: DateType;
+  defaultValue?: DateType | null;
   /** The local picker owner overrides ConfigProvider.prefixCls for both the field and panel. */
   prefixCls?: string;
   /** Time columns for picker=date. The week, month, year, and quarter modes ignore this option. @defaultValue false */
@@ -138,10 +138,10 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   showWeek?: boolean;
   /** The first format determines display. Additional string formats are accepted for parsing. A type=mask object enables numeric sections. */
   format?: DatePickerFormat<DateType> | DatePickerFormat<DateType>[] | DatePickerFormatConfig;
-  /** Initial panel date, reapplied whenever the popup opens. */
-  defaultPickerValue?: DateType;
-  /** Controlled panel date, independent of the selected value. */
-  pickerValue?: DateType;
+  /** Initial panel date, reapplied whenever the popup opens. Null uses the normal fallback. */
+  defaultPickerValue?: DateType | null;
+  /** Controlled panel date, independent of the selected value. Null uses the local panel date. */
+  pickerValue?: DateType | null;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;

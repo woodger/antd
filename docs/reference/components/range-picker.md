@@ -35,8 +35,17 @@ Date uses two adjacent calendars. ShowTime shows the calendar and time for the
 active endpoint. Moving to the next field, Tab, Enter, OK, Escape, and outside
 dismissal follow separate upstream transitions. NeedConfirm defaults to enabled
 for datetime. Unconfirmed changes are discarded. Controlled value and open
-can decline proposed changes. DefaultPickerValue and pickerValue accept a
-panel date or pair, and onPickerValueChange reports range, source, and mode.
+can decline proposed changes.
+
+`defaultPickerValue` and `pickerValue` take a single date for the start or a
+pair for both endpoints. With a controlled start, the end can still navigate
+independently. Opening the end uses its default when provided. Otherwise,
+adjacent calendars retain both dates in view when they fit and put a distant
+end in the second calendar. `null` is equivalent to omitting the option.
+`onPickerValueChange` reports both panel dates and the affected endpoint in
+`range`, along with `source` and `mode`. The panel resets its local date when
+reopened, and header buttons keep focus in the editor.
+[React measurements](../../../tests/reference/ant-design-picker-panel-value-reference.json)
 
 `mode` accepts a `[start, end]` pair for the two endpoint panels.
 `onPanelChange(dates, modes)` proposes a mode for the active endpoint and keeps

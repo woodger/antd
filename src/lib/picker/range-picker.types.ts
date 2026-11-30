@@ -93,8 +93,9 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   defaultOpenValue?: DateType | [DateType, DateType];
   disabledDate?: (date: DateType, info: { type: DatePickerCalendarMode; from?: DateType; }) => boolean;
   disabledTime?: RangePickerTimeConfig<DateType>['disabledTime'];
-  /** Initial panel dates; used when opened without a controlled pickerValue. */
+  /** Initial panel dates. A single date sets the default for the start endpoint. */
   defaultPickerValue?: [DateType, DateType] | DateType | null;
+  /** A single date controls the start endpoint. Null uses local dates for both views. */
   pickerValue?: [DateType, DateType] | DateType | null;
   onChange?: (value: RangePickerValue<DateType> | null, dateStrings: [string, string] | null) => void;
   onCalendarChange?: (

@@ -849,7 +849,7 @@
     event?: { previous: DateType; mode: DatePickerMode }
   ) {
     const previous = event?.previous ?? panel;
-    if (pickerValue === undefined) internalPanel = next;
+    if (pickerValue == null) internalPanel = next;
     if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale))
       onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
   }
@@ -871,7 +871,7 @@
     const target = minDate && dates.isBefore(dates.endOf(next, 'month'), minDate)
       ? minDate
       : maxDate && dates.isAfter(dates.startOf(next, 'month'), maxDate) ? maxDate : next;
-    if (pickerValue === undefined)
+    if (pickerValue == null)
       internalPanel = target;
     onPickerValueChange?.(target, { source: 'panel', mode });
     onPanelChange?.(target, mode);
@@ -1427,7 +1427,7 @@
     event = { previous: panel, mode }
   ) {
     const { previous } = event;
-    if (pickerValue === undefined) internalPanel = next;
+    if (pickerValue == null) internalPanel = next;
     if (!dates.sameTime(previous, next)) {
       time?.onPickerValueChange?.(next, { source, mode: event.mode });
     }

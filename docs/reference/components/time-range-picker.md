@@ -24,6 +24,11 @@ result after both endpoints finish. Order=true sorts before emitting, and
 a disabled endpoint disables sorting. Comparison follows Dayjs and rc-picker,
 including the calendar date.
 
+`defaultPickerValue` and `pickerValue` accept a time for the start or a pair
+for both endpoints. If only the start is controlled, the end keeps its own
+panel date and can navigate independently. `null` uses the same panel date
+as omitting the option. [Range panel dates](range-picker.md)
+
 NeedConfirm defaults to true. OK confirms the active endpoint and moves focus
 to the next one. OnOk runs before the transition and onChange. Enter, Tab, and
 double click confirm without onOk. An unconfirmed endpoint keeps focus when
