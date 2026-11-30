@@ -132,8 +132,11 @@ receives the original `defaultValue` normalized to the current
 bounds and step in the next task without callbacks. A canceled
 reset retains the current number.
 
-Tooltip displays the number on hover, focus, and drag by
-default, following the visible thumb.
+Tooltip follows the visible thumb and opens on thumb hover,
+focus, and drag. In single mode the hover boundary uses the
+thumb's themed hit area. It expands while hovered and follows
+owner updates even when the pointer stays in place.
+`alignPoint` uses the point where the pointer enters that area.
 `tooltip={{ formatter: (value) => value + '%' }}` sets the format.
 The formatter can return any [Tooltip title](./tooltip.md), including
 numeric zero, a Snippet, and nested arrays.

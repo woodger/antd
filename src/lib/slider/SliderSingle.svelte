@@ -120,7 +120,7 @@
   let control = $state<HTMLInputElement>();
   let handle = $state<HTMLDivElement>();
   let dragging = $state(false);
-  let tooltipHovered = $state(false);
+  let handleHovered = $state(false);
   let tooltipFocused = $state(false);
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
@@ -180,7 +180,6 @@
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));
   let configuredTooltipOpen = $derived(tooltip === false ? false : tooltip?.open);
-  const hasTooltipRequests = $derived(tooltip !== false && Boolean(tooltip?.onOpenChange));
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
@@ -198,7 +197,7 @@
     && !tooltipState.dismissed
     && configuredTooltipOpen !== false
     && (configuredTooltipOpen === true
-      || tooltipHovered
+      || handleHovered
       || tooltipFocused
       || popupHovered
       || dragging)
@@ -376,34 +375,9 @@
       cancelInteraction(true);
   }
 
-  function handlePointerenter(
-    event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
-  ) {
-    if (!hasTooltipRequests && event.pointerType !== 'touch') beginTooltipHover();
-    onpointerenter?.(event);
-  }
-
-  function handlePointerleave(
-    event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
-  ) {
-    if (!hasTooltipRequests) tooltipHovered = false;
-    onpointerleave?.(event);
-  }
-
-  function beginTooltipHover() {
-    tooltipHovered = true;
-    tooltipState = { ...tooltipState, dismissed: false };
-  }
-
-  function handleMouseEnter(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
-    // Tooltip runs the pointer and compatibility mouse requests before Slider accepts hover.
-    if (hasTooltipRequests) beginTooltipHover();
-    onmouseenter?.(event);
-  }
-
-  function handleMouseLeave(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
-    if (hasTooltipRequests) tooltipHovered = false;
-    onmouseleave?.(event);
+  function setHandleHover(hovered: boolean) {
+    handleHovered = hovered;
+    if (hovered) tooltipState = { ...tooltipState, dismissed: false };
   }
 
   function handleKeydown(
@@ -571,13 +545,15 @@
     outline: 6px solid var(--ant-slider-handle-active-outline-color);
     box-shadow: 0 0 0 var(--ant-slider-handle-line-width-hover) var(--ant-slider-handle-active-color);
   }
-  /* Upstream focuses the handle div. The native adapter focuses the input. */
+  /* The native input covers the track. Forward handle hover and native focus to the visible div. */
+  [data-ant-slider-single]:has(.slider-input:hover) [data-ant-slider-handle-hover]::before,
   [data-ant-slider-single].ant-slider-css-var:has(.slider-input:focus) [data-ant-slider-part="handle"]::before {
     inset-inline-start: calc(((var(--ant-slider-handle-size-hover) - var(--ant-slider-handle-size)) / 2 + var(--ant-slider-handle-line-width-hover)) * -1);
     inset-block-start: calc(((var(--ant-slider-handle-size-hover) - var(--ant-slider-handle-size)) / 2 + var(--ant-slider-handle-line-width-hover)) * -1);
     width: calc(var(--ant-slider-handle-size-hover) + var(--ant-slider-handle-line-width-hover) * 2);
     height: calc(var(--ant-slider-handle-size-hover) + var(--ant-slider-handle-line-width-hover) * 2);
   }
+  [data-ant-slider-single]:has(.slider-input:hover) [data-ant-slider-handle-hover]::after,
   [data-ant-slider-single].ant-slider-css-var:has(.slider-input:focus) [data-ant-slider-part="handle"]::after {
     width: var(--ant-slider-handle-size-hover);
     height: var(--ant-slider-handle-size-hover);
@@ -632,7 +608,8 @@
   {/if}
   <div bind:this={handle} class={[`${prefix}-handle`, `${prefix}-handle-1`,
       resolvedDisabled && `${prefix}-handle-disabled`, classes.handle]}
-    data-ant-slider-part="handle" aria-hidden="true"
+    data-ant-slider-part="handle" data-ant-slider-handle-hover={handleHovered && !resolvedDisabled
+      || undefined} aria-hidden="true"
     style={inlineStyleText(orientation === 'horizontal' ? `left:${position}%` : `top:${position}%`,
       styles.handle)}></div>
   <!-- svelte-ignore a11y_role_supports_aria_props_implicit (AriaRequired preserves the upstream Slider prop. Native required is passed separately.) -->
@@ -673,10 +650,10 @@
     oninput={handleInput}
     onchange={handleChange}
     onpointerdown={handlePointerdown}
-    onpointerenter={handlePointerenter}
-    onpointerleave={handlePointerleave}
-    onmouseenter={handleMouseEnter}
-    onmouseleave={handleMouseLeave}
+    {onpointerenter}
+    {onpointerleave}
+    {onmouseenter}
+    {onmouseleave}
     onlostpointercapture={handleLostCapture}
     onkeydown={handleKeydown}
     onkeyup={handleKeyup}
@@ -704,6 +681,7 @@
     open={tooltipOpen}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput
+    onAnchorHoverChange={setHandleHover}
     onDismiss={() => {
       tooltipState = { ...tooltipState, dismissed: true };
     }} onHoverChange={next => { popupHovered = next; }} />

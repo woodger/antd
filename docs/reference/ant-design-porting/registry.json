@@ -781,6 +781,23 @@
           "note": "Article/span/h1–h5/div/a; порядок strong/u/del/code/mark/kbd/i, secure blank link, Text без rows/expandable, boolean ellipsis Link. Disabled — оформление, действия остаются интерактивными. Actions start/end и nativeElement bindings. Геометрия actions сравнивается с независимым DOM/CSS-снимком официального UMD в ShadowRoot, со шрифтами текущего Chromium/Headless Shell и прежней точностью."
         },
         {
+          "id": "scalar-handle-hover",
+          "title": "Область наведения на бегунок одиночного Slider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/slider-handle.dom.ts",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderTooltip.svelte",
+            "tests/browser/fixtures/ant-design-slider-handle-hover-reference.json",
+            "tests/browser/slider/slider-handle-hover.spec.ts",
+            "tests/browser/slider/slider-point.spec.ts",
+            "tests/browser/slider/slider-tooltip.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Два прогона UMD сверяют границы CSS зоны, увеличение бегунка, тень, подсказку и alignPoint. Покрыты обычный горизонтальный Slider, вертикальный RTL с локальным prefix и темой, callbacks, disabled и выключенный formatter. Дорожка сохраняет обычный hover стиль. Смена значения владельцем обновляет hover под неподвижным указателем. Native disabled скрывает подсказку. Точка касания доступна последующему фокусу, а совместимые pointer и mouse события сохраняют порядок запросов."
+        },
+        {
           "id": "source-point-alignment",
           "title": "Pointer positioning and dismissal through alignPoint",
           "state": "supported",
@@ -13798,7 +13815,7 @@
             "tests/package/slider/slider-theme.ssr.test.ts",
             "docs/reference/theme-context.md"
           ],
-          "note": "Все 18 исходных defaults, component aliases/algorithms, нули/undefined, CSS-variable prefix и key/hash scope в single/range и обеих ориентациях. RailSize меняет толщину rail/track. Фокус native input оформляет handle по source handleSizeHover/lineWidth/outline; прежние native-only цвета, hit targets и value/form/keyboard contracts сохранены. Theme variables идут перед semantic/local styles. Scoped declarations и computed styles четырёх вариантов в покое, при rail hover, focus и disabled сверяются с официальным UMD для 14 тем. Обновления, inheritance/reset, соседние scopes, снятие темы и unmount сохраняют DOM/focus/значения и не вызывают числовых callbacks. Source pointer hover самого handle в scalar native adapter и полный scalar API остаются отдельным этапом."
+          "note": "Все 18 исходных defaults, component aliases/algorithms, нули/undefined, CSS-variable prefix и key/hash scope в single/range и обеих ориентациях. RailSize меняет толщину rail/track. Фокус native input оформляет handle по source handleSizeHover/lineWidth/outline; прежние native-only цвета, hit targets и value/form/keyboard contracts сохранены. Theme variables идут перед semantic/local styles. Scoped declarations и computed styles четырёх вариантов в покое, при rail hover, focus и disabled сверяются с официальным UMD для 14 тем. Обновления, inheritance/reset, соседние scopes, снятие темы и unmount сохраняют DOM/focus/значения и не вызывают числовых callbacks. Scalar pointer hover проверяется в scalar-handle-hover. Полный scalar API остаётся отдельным этапом."
         },
         {
           "id": "scalar-marks-semantics",
@@ -13822,7 +13839,7 @@
             "tests/package/slider/SliderScalarTypes.svelte",
             "docs/reference/components/slider.md"
           ],
-          "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Полный scalar onBeforeChange/source completion lifecycle, pointer hover handle и diagnostics остаются в работе. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
+          "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Source completion lifecycle и React diagnostics остаются открыты. Scalar hover описан в scalar-handle-hover. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
         },
         {
           "id": "structured-mark-content",
@@ -13874,7 +13891,7 @@
             "tests/package/slider/SliderScalarTypes.svelte",
             "docs/reference/components/slider.md"
           ],
-          "note": "Marks/dots/null-step alignment, semantic config/styles, ARIA/disabled arrays, orientation и onChange alias перенесены в scalar. Source completion lifecycle, pointer hover самого handle, React diagnostics ещё требуют переноса. Прежние native точный grid без marks, bind/form/input events и cancellation/completion policy сохранены; v1-ready не означает полный React API. Локальный prefixCls в обоих режимах и Tooltip owner classes описаны отдельным feature."
+          "note": "Marks/dots/null-step alignment, semantic config/styles, ARIA/disabled arrays, orientation и onChange alias перенесены в scalar. Source completion lifecycle и React diagnostics ещё требуют переноса. Hover бегунка проверяется в scalar-handle-hover. Прежние native точный grid без marks, bind/form/input events и cancellation/completion policy сохранены; v1-ready не означает полный React API. Локальный prefixCls в обоих режимах и Tooltip owner classes описаны отдельным feature."
         },
         {
           "id": "popup-container",
@@ -14105,7 +14122,7 @@
             "tests/browser/slider/slider-prefix.spec.ts",
             "tests/package/slider/slider-prefix.ssr.test.ts"
           ],
-          "note": "Scalar/range root, tracks, marks/dots и handles используют локальный BEM prefix; undefined и пустая строка наследуют ConfigProvider (по умолчанию ant-slider). CSS data module из 54 правил закреплённого npm CSS сохраняет namespace variables и shared marker. Root defaults ограничены private data selector, включая prefix, совпадающий с marker; native alias bridge не меняет соседние controls. Private native CSS не зависит от public prefix. Подсказки всех трёх режимов получают исходный classNames.root `${resolvedPrefix}-tooltip`; tooltip.prefixCls независим, semantic callbacks видят owner class. SSR CSS, component aliases/algorithms, custom CSS variable prefix, zero/undefined, hash, RTL/vertical, native palettes и base/focus styles сверяются с 37 UMD-сценариями. Colors нормализуются к RGBA8; frame dir совпадает с существующим wrapper Svelte ConfigProvider. Prefix updates сохраняют DOM/ref/focus/value/FormData и callbacks, поддержаны portals и reduced motion. Native forced-open Tooltip при disabled остаётся скрытым как сохранённый contract; Source-снимки явно фиксируют это отличие. Полный scalar lifecycle, pointer hover самого single handle, delegated Tooltip props ещё требуют переноса; общий ConfigProvider prefix поддержан отдельно."
+          "note": "Scalar/range root, tracks, marks/dots и handles используют локальный BEM prefix; undefined и пустая строка наследуют ConfigProvider (по умолчанию ant-slider). CSS data module из 54 правил закреплённого npm CSS сохраняет namespace variables и shared marker. Root defaults ограничены private data selector, включая prefix, совпадающий с marker; native alias bridge не меняет соседние controls. Private native CSS не зависит от public prefix. Подсказки всех трёх режимов получают исходный classNames.root `${resolvedPrefix}-tooltip`; tooltip.prefixCls независим, semantic callbacks видят owner class. SSR CSS, component aliases/algorithms, custom CSS variable prefix, zero/undefined, hash, RTL/vertical, native palettes и base/focus styles сверяются с 37 UMD-сценариями. Colors нормализуются к RGBA8; frame dir совпадает с существующим wrapper Svelte ConfigProvider. Prefix updates сохраняют DOM/ref/focus/value/FormData и callbacks, поддержаны portals и reduced motion. Native forced-open Tooltip при disabled остаётся скрытым как сохранённый contract; Source-снимки явно фиксируют это отличие. Полный scalar lifecycle и delegated Tooltip props ещё требуют переноса; общий ConfigProvider prefix поддержан отдельно."
         },
         {
           "id": "global-prefix-cls",
@@ -30370,7 +30387,7 @@
             "docs/reference/config-provider.md",
             "docs/reference/themes.md"
           ],
-          "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Полный scalar onBeforeChange/source completion lifecycle, pointer hover handle и diagnostics остаются в работе. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
+          "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Source completion lifecycle и React diagnostics остаются открыты. Scalar hover описан в scalar-handle-hover. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
         },
         {
           "id": "slider-theme-tokens",
@@ -30393,7 +30410,7 @@
             "tests/package/slider/slider-theme.ssr.test.ts",
             "docs/reference/theme-context.md"
           ],
-          "note": "Все 18 исходных defaults, component aliases/algorithms, нули/undefined, CSS-variable prefix и key/hash scope в single/range и обеих ориентациях. RailSize меняет толщину rail/track. Фокус native input оформляет handle по source handleSizeHover/lineWidth/outline; прежние native-only цвета, hit targets и value/form/keyboard contracts сохранены. Theme variables идут перед semantic/local styles. Scoped declarations и computed styles четырёх вариантов в покое, при rail hover, focus и disabled сверяются с официальным UMD для 14 тем. Обновления, inheritance/reset, соседние scopes, снятие темы и unmount сохраняют DOM/focus/значения и не вызывают числовых callbacks. Source pointer hover самого handle в scalar native adapter и полный scalar API остаются отдельным этапом."
+          "note": "Все 18 исходных defaults, component aliases/algorithms, нули/undefined, CSS-variable prefix и key/hash scope в single/range и обеих ориентациях. RailSize меняет толщину rail/track. Фокус native input оформляет handle по source handleSizeHover/lineWidth/outline; прежние native-only цвета, hit targets и value/form/keyboard contracts сохранены. Theme variables идут перед semantic/local styles. Scoped declarations и computed styles четырёх вариантов в покое, при rail hover, focus и disabled сверяются с официальным UMD для 14 тем. Обновления, inheritance/reset, соседние scopes, снятие темы и unmount сохраняют DOM/focus/значения и не вызывают числовых callbacks. Scalar pointer hover проверяется в scalar-handle-hover. Полный scalar API остаётся отдельным этапом."
         },
         {
           "id": "tabs-config",
