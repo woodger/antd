@@ -1,0 +1,1207 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "matrix": [
+    {
+      "profile": {
+        "id": "default",
+        "variant": "default",
+        "label": "boolean",
+        "mode": "readonly"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Builtin",
+          "info": null,
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Clear",
+          "text": "Provider clear"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "null",
+        "variant": "null",
+        "label": "null"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Builtin",
+          "info": null,
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Clear",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "false",
+        "variant": "false",
+        "label": "empty"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": null,
+        "clear": {
+          "label": "",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "zero",
+        "variant": "zero",
+        "label": "omitted"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": null,
+        "clear": {
+          "label": "Clear",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "empty",
+        "variant": "empty",
+        "label": "authored"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": null,
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "array",
+        "variant": "array",
+        "label": "authored",
+        "phase": "loaded"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Map0Pin",
+          "info": null,
+          "part": "Pin",
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": true
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "render-null",
+        "variant": "render-null",
+        "label": "authored"
+      },
+      "dom": {
+        "arrow": false,
+        "suffix": null,
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "render-undefined",
+        "variant": "render-undefined",
+        "label": "off"
+      },
+      "dom": {
+        "arrow": false,
+        "suffix": null,
+        "clear": null,
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "render-true",
+        "variant": "render-true",
+        "label": "authored"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "",
+          "info": null,
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "producer-readonly",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "readonly",
+        "phase": "idle"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "initial-open",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "initial-open"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            true,
+            false,
+            true,
+            null,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": true
+      },
+      "ssr": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "feedback-override",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "feedback"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": {
+          "label": "Erase location",
+          "text": "Erase"
+        },
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "feedback-fallback",
+        "variant": "null",
+        "label": "off",
+        "mode": "feedback"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "BuiltinInvalid",
+          "info": null,
+          "part": null,
+          "feedback": true,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": null,
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "disabled",
+        "variant": "producer",
+        "label": "authored",
+        "phase": "disabled"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": null,
+        "editor": "INPUT",
+        "open": false
+      }
+    },
+    {
+      "profile": {
+        "id": "declared-root",
+        "variant": "producer",
+        "label": "off",
+        "mode": "root-inert"
+      },
+      "dom": {
+        "arrow": true,
+        "suffix": {
+          "tag": "DIV",
+          "text": "Status",
+          "info": [
+            "",
+            false,
+            false,
+            false,
+            null,
+            true
+          ],
+          "part": null,
+          "feedback": false,
+          "styleAndClass": true,
+          "loadingClass": false
+        },
+        "clear": null,
+        "editor": "INPUT",
+        "open": false
+      }
+    }
+  ],
+  "live": [
+    {
+      "profile": {
+        "id": "single-keyboard",
+        "variant": "producer",
+        "label": "authored"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "query",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "loading",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus-clear",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "clear",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "keyboard-clear",
+          "open": true,
+          "info": [
+            "",
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              null,
+              null
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-pointer",
+        "variant": "producer",
+        "label": "authored"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "query",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "pointer-down",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "pointer-up",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              null,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "search-only",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "search-only"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "query",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "pointer-down",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "pointer-up",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "multiple",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "multiple"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "query",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "pointer-down",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "pointer-up",
+          "open": true,
+          "info": [
+            "",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": null,
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              [],
+              0
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "controlled",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "controlled"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "Be",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "Be",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "reject-query",
+          "open": false,
+          "info": [
+            "Be",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Al"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "loading",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fallback",
+          "open": true,
+          "info": null,
+          "label": "",
+          "suffix": "Builtin",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "custom-input",
+        "variant": "producer",
+        "label": "authored",
+        "mode": "custom-input"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "open": false,
+          "info": [
+            "",
+            false,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "query",
+          "open": true,
+          "info": [
+            "Be",
+            true,
+            true,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "editor",
+          "input": "Be",
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "open": false,
+          "info": [
+            "",
+            false,
+            false,
+            true,
+            null,
+            true
+          ],
+          "label": "Erase location",
+          "suffix": "Status",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "interactive",
+        "variant": "interactive",
+        "label": "off"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": null,
+          "label": null,
+          "suffix": "Use suggested path",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "activate-suffix",
+          "open": true,
+          "info": null,
+          "label": null,
+          "suffix": "Use suggested path",
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "suffix-click"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "transient",
+        "variant": "transient",
+        "label": "off",
+        "mode": "readonly"
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "open": false,
+          "info": null,
+          "label": null,
+          "suffix": "Use suggested path",
+          "focus": "outside",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "suffix-down",
+          "open": true,
+          "info": null,
+          "label": null,
+          "suffix": null,
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "suffix-up",
+          "open": true,
+          "info": null,
+          "label": null,
+          "suffix": null,
+          "focus": "editor",
+          "input": "",
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    }
+  ]
+}

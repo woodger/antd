@@ -125,11 +125,26 @@ slot's inherited object. Omitted slots still inherit their styles.
 CSS text retains its declaration order.
 [Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
 
-`allowClear=true` inherits
-`ConfigProvider.cascader.clearIcon` and defaults to the standard Ant
-icon. An `allowClear` object is passed through without inheritance. Its
-missing or falsy `clearIcon` falls back to `×`. Semantic callbacks
-receive the original props and resolved `disabled`, `size`, `variant`,
+`suffix` accepts content or a pure function receiving `searchValue`,
+`open`, `focused`, `showSearch`, and `loading`. The function can return
+a Svelte Snippet. A nullish prop restores the existing icon and Form
+feedback. A nullish return value removes the authored suffix. The
+function receives `open: false` on the server and the effective open
+state after mount. A pointer press on the authored suffix uses selector
+opening rules and keeps focus on the editor.
+
+`allowClear=true` inherits `ConfigProvider.cascader.clearIcon` and
+defaults to the standard Ant icon. The object form supplies its own
+`clearIcon`, with `×` as the fallback for a missing or falsy icon.
+`allowClear.label` names the clear button. `null` and `undefined` use
+the locale's clear label, while an explicit empty string is retained.
+Activating the button calls `onClear`, publishes the cleared value,
+resets the search, and closes the popup in single mode. The editor
+receives focus again.
+[React measurements](../../../tests/reference/ant-design-cascader-affix-reference.json) ·
+[Browser checks](../../../tests/browser/cascader/cascader-affixes.spec.ts)
+
+Semantic callbacks receive the original props and resolved `disabled`, `size`, `variant`,
 and `status`. Omitted props stay absent and an explicitly supplied
 `multiple` retains its value, including `undefined` and `false`.
 Local `classNames` and `styles` infer the option type, mapped value
@@ -171,6 +186,9 @@ label and original labels and options for each hidden path. A custom
 replacing React's `cloneElement`. `inputElement` is absent when it is
 used.
 
+The inherited `components.root` option is accepted. The trigger is the
+standard field or the element supplied through `children`, following the
+pinned Cascader wrapper.
 `components.input` replaces the editor inside the standard control. It
 accepts an HTML tag, a descriptor with its own props and ref, or a
 Snippet receiving `SelectInputContext`. Apply the context's attributes

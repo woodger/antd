@@ -82,20 +82,33 @@ function iconDefinition<Info>(
   return typeof value === 'function' ? { producer: true, value } : { producer: false, value };
 }
 
+/** Resolves the authored suffix without substituting fallback icons for its return value. */
+export function resolveSelectSuffixOverride(
+  suffix: NonNullable<SelectRenderNode<SelectSuffixInfo>>,
+  info: SelectSuffixInfo
+): SelectSuffixResolution {
+  const content = typeof suffix === 'function' ? suffix({
+    searchValue: info.searchValue,
+    open: info.open,
+    focused: info.focused,
+    showSearch: info.showSearch,
+    loading: info.loading
+  }) : suffix;
+  return {
+    content,
+    appendFeedback: false,
+    hasSuffix: content !== null && content !== undefined,
+    visible: Boolean(content)
+  };
+}
+
 export function resolveSelectSuffix(
   input: SelectSuffixInput,
   defaults: SelectSuffixDefaults
 ): SelectSuffixResolution {
   const raw = input.suffix;
   if (raw !== null && raw !== undefined) {
-    const render = raw;
-    const info = input.info;
-    const content = typeof render === 'function' ? render({
-      searchValue: info.searchValue, open: info.open, focused: info.focused,
-      showSearch: info.showSearch, loading: info.loading
-    }) : render;
-    return { content, appendFeedback: false, hasSuffix: content !== null && content !== undefined,
-      visible: Boolean(content) };
+    return resolveSelectSuffixOverride(raw, input.info);
   }
 
   const local = input.suffixIcon;

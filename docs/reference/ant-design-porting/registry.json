@@ -6533,7 +6533,23 @@
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "Remaining inherited types include components.root, suffix, allowClear.label, maxCount, maxLength, and showScrollBar from rc-select 1.10.1. Two Ant Design 6.6.8 UMD browser probes matched for suffix callback data and null fallback to suffixIcon, an authored clear label, unrestricted input with maxLength=2, and maxCount=1 blocking multiple-mode typing while still letting a user select another column option. The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+          "note": "Remaining inherited types include maxCount, maxLength, and showScrollBar from rc-select 1.10.1. Two matching Ant Design 6.6.8 UMD probes confirm that maxLength=2 leaves the query unrestricted and all showScrollBar values preserve native column scrolling. The maxCount branch guards multiple-mode search once the displayed selection count reaches the cap. A key can still open the list, column clicks can exceed the cap, and clearing a full selection retains its query when autoClearSearchValue=false. Single-mode search ignores maxCount. The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+        },
+        {
+          "id": "selector-affixes",
+          "title": "Authored suffix state, accessible clear labels, and inherited root priority",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/reference/ant-design-cascader-affix-reference.json",
+            "tests/browser/fixtures/CascaderAffixFixtures.svelte",
+            "tests/browser/cascader/cascader-affixes.spec.ts",
+            "tests/package/cascader/cascader-affixes.ssr.test.ts",
+            "tests/package/cascader/cascader-affixes.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with React 18.3.1 and bundled rc-select 1.10.1. Two matching captures cover 15 browser and 15 DOM-free SSR profiles and 35 live frames. Authored suffix receives searchValue, open, focused, showSearch, and loading with its own undefined field. Nullish prop restores fallback. A nullish result removes the suffix and arrow class. False, zero, and empty strings keep the arrow class while the affix is absent. Truthy output accepts arrays and snippets and takes precedence over the Form feedback icon. The authored DOM can handle clicks and applies its semantic CSS slot. The pointer press opens once even when its content disappears. Cascader supplies getRawInputElement to rc-select, so declared components.root leaves the standard editor in place and children supplies the custom trigger. Source defaults the button label to Clear, while Svelte keeps its localized fallback and its native single-clear activation order. The raw Source pointer closes on mousedown and the keyboard leaves the popup open. With a query and no selected path, Source removes the clear button on pointerdown and loses onClear. Native delivers the activation before removing the button and closes single mode after clear. The existing Svelte fallback uses a decorative span. Strict hydration preserves the editor, clear button, authored affix, and focus."
         },
         {
           "id": "semantic-input-types",

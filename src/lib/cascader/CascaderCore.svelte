@@ -54,6 +54,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
   import {
@@ -113,9 +114,10 @@
     onClear,
     placeholder,
     prefix,
+    suffix,
     suffixIcon,
     removeIcon,
-    loading = false,
+    loading,
     size,
     status,
     variant,
@@ -265,12 +267,14 @@
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let shown = $state(false);
   let focused = $state(false);
+  let suffixMounted = $state(false);
   let active = $state.raw<CascaderPathSegment[]>([]);
   let searchKey = $derived(typeof active[0] === 'string' ? active[0] : null);
   // Keep authored labels mounted and override their display only while the query hides them.
   const hiddenDuringSearch = 'display:none!important';
   let loadingKeys = $state.raw<string[]>([]);
   let root = $state<HTMLDivElement>();
+  let authoredSuffixElement = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement>();
   let registration = $state.raw<{ value: SelectInputRegistration<EditorElement> }>();
   let inputSlot = $derived(!panel && !children ? components?.input : undefined);
@@ -350,11 +354,24 @@
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
   let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
+  let clearLabel = $derived(
+    (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
+  );
   let remove = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
-  let suffix = $derived(suffixIcon === undefined
+  let fallbackSuffix = $derived(suffixIcon === undefined
     ? loading ? loadingNode
       : visible && canSearch ? searchConfig.searchIcon ?? context?.searchIcon : context?.suffixIcon
     : suffixIcon);
+  let fallbackHasSuffix = $derived(
+    fallbackSuffix !== null && fallbackSuffix !== false || feedback.hasFeedback
+  );
+  let authoredSuffix = $derived(suffix != null ? resolveSelectSuffixOverride(suffix, {
+    searchValue: search,
+    open: suffixMounted && visible,
+    focused,
+    showSearch: canSearch,
+    loading
+  }) : undefined);
   let hasClear = $derived(Boolean(allowClear) && !blocked && Boolean(display.length || search));
   let rootAttributes = $derived(panel || children ? attributes : Object.fromEntries(
     Object.entries(attributes).filter(([key]) => !key.startsWith('aria-')
@@ -364,6 +381,9 @@
   let previousVisible: boolean | undefined;
   let previousRawOpen: boolean | undefined;
   let previousFirst: CascaderInternalPath | undefined;
+
+  // The producer sees the closed server state before the initially open popup mounts.
+  $effect(() => { suffixMounted = true; });
 
   $effect(() => {
     nativeElement = root;
@@ -769,6 +789,49 @@
   function removeTag(path: CascaderInternalPath) {
     choose(path);
   }
+  type ControlMouseEvent = MouseEvent & { currentTarget: HTMLDivElement; };
+  let pressedSuffix = false;
+
+  /** Opens on the suffix press so a renderer may replace its own DOM before click. */
+  function controlMouseDown(event: ControlMouseEvent) {
+    pressedSuffix = false;
+    onmousedown?.(event);
+    const target = event.target;
+    if (event.defaultPrevented || blocked || children || !(target instanceof Element)) {
+      return;
+    }
+
+    if (authoredSuffixElement?.contains(target)) {
+      const before = visible;
+      const keepOpen = before && !isMultiple && canSearch;
+      pressedSuffix = true;
+      event.preventDefault();
+      focus();
+      if (!keepOpen && !disposed) requestOpen(!before);
+      return;
+    }
+
+    if (!target.closest('button,input') && !(inputSlot && editor?.contains(target))) {
+      event.preventDefault();
+      focus();
+    }
+  }
+
+  /** Skips the click toggle after a suffix press, including when the suffix has disappeared. */
+  function controlClick(event: ControlMouseEvent) {
+    const fromSuffix = pressedSuffix && event.detail > 0;
+    pressedSuffix = false;
+    onclick?.(event);
+    const target = event.target;
+    if (event.defaultPrevented || blocked || children || fromSuffix || !(target instanceof Element)
+      || target.closest('button') || authoredSuffixElement?.contains(target)) {
+      return;
+    }
+
+    const keepOpen = visible && (!isMultiple && canSearch || isMultiple && target === editor);
+    if (!keepOpen) requestOpen(!visible);
+  }
+
   function blurWithin(event: FocusEvent) {
     const element = root;
     if (!element) {
@@ -975,6 +1038,10 @@
     color:var(--ant-color-text-quaternary);
     pointer-events:none;
   }
+  .authored-suffix {
+    display:block;
+    pointer-events:auto;
+  }
   [data-ant-path-choice-source-theme] .clear {
     margin-inline-end:0;
     display:inline-block;
@@ -1073,7 +1140,7 @@
       cascaderTheme.className,
       cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       !children && `${selectPrefix} ant-select-css-var`,
-      !children && (suffix !== null && suffix !== false || feedback.hasFeedback) && `${selectPrefix}-show-arrow`,
+      (authoredSuffix?.hasSuffix ?? fallbackHasSuffix) && !children && `${selectPrefix}-show-arrow`,
       !children && feedback.hasFeedback && `${selectPrefix}-has-feedback`,
       !children && feedback.isFormItemInput && `${selectPrefix}-in-form-item`,
       !children && canSearch && `${selectPrefix}-show-search`,
@@ -1093,23 +1160,7 @@
       context?.class, className, rootClassName, classes.root
     ]} style={inlineStyleText(componentStyle, css.root)}
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
-    onmousedown={event => {
-      onmousedown?.(event);
-      if (event.defaultPrevented || blocked || children) return;
-      if (event.target instanceof Element && !event.target.closest('button,input')
-        && !(inputSlot && editor?.contains(event.target))) {
-        event.preventDefault();
-        focus();
-      }
-    }} onclick={event => {
-      onclick?.(event);
-      if (event.defaultPrevented || blocked || children) return;
-      if (event.target instanceof Element && !event.target.closest('button')) {
-        const keepOpen = visible && (!isMultiple && canSearch
-          || isMultiple && event.target === editor);
-        if (!keepOpen) requestOpen(!visible);
-      }
-    }} onfocusin={event => {
+    onmousedown={controlMouseDown} onclick={controlClick} onfocusin={event => {
       onfocusin?.(event);
       if (!blocked) focused = true;
     }} onfocusout={event => {
@@ -1249,8 +1300,14 @@
             }} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
         </div>
       </div>
+      {#if authoredSuffix?.visible}
+        <div bind:this={authoredSuffixElement} class={['suffix', 'authored-suffix', `${selectPrefix}-suffix`,
+          loading && `${selectPrefix}-suffix-loading`, classes.suffix]} style={css.suffix}>
+          <RenderContent value={authoredSuffix.content} />
+        </div>
+      {/if}
       {#if hasClear}<button type="button" class={`clear ${selectPrefix}-clear`}
-        aria-label={config.locale.clearText} onmousedown={event => event.preventDefault()}
+        aria-label={clearLabel} onmousedown={event => event.preventDefault()}
         onclick={event => {
           event.stopPropagation();
           clear();
@@ -1258,9 +1315,11 @@
         {#if clearIcon === undefined}<Icon name="close-circle-filled" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
-      {#if suffix !== null && suffix !== false || feedback.hasFeedback}
-        <span class={[`suffix ${selectPrefix}-suffix`, classes.suffix]} style={css.suffix} aria-hidden="true">
-          {#if suffix !== undefined}<RenderContent value={suffix} />{:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+      {#if !authoredSuffix && fallbackHasSuffix}
+        <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
+          style={css.suffix} aria-hidden="true">
+          {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
+          {:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     {/if}

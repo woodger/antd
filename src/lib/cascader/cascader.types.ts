@@ -4,7 +4,8 @@ import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { SelectInputComponent } from '../select/select-components.types';
+import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
+import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -260,11 +261,13 @@ export interface CascaderProps<
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Object form bypasses ConfigProvider.cascader.clearIcon. A falsy or missing icon uses the rc-select × fallback. @defaultValue true */
-  allowClear?: boolean | { clearIcon?: CascaderContent; };
+  /** Object form sets the accessible label and uses × when its clear icon is falsy. @defaultValue true */
+  allowClear?: boolean | SelectAllowClear;
   onClear?: () => void;
   placeholder?: CascaderContent;
   prefix?: CascaderContent;
+  /** Content or a producer with selector state. A nullish prop uses the existing suffix icon. */
+  suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
   removeIcon?: CascaderContent;
   loading?: boolean;
@@ -302,8 +305,12 @@ export interface CascaderProps<
   maxTagPlaceholder?: CascaderContent | Snippet<[CascaderOmittedTag<OptionType>[]]>;
   /** Svelte equivalent of React children. The native trigger receives handlers and ARIA attributes through the snippet. */
   children?: Snippet<[CascaderTriggerInfo]>;
-  /** Replaces the editor inside the standard control. Custom children replace the entire control. */
-  components?: { input?: SelectInputComponent<EditorElement>; };
+  components?: {
+    /** Inherited rc-select option. Cascader uses children as its custom trigger. */
+    root?: SelectRootComponent;
+    /** Replaces the editor inside the standard control. */
+    input?: SelectInputComponent<EditorElement>;
+  };
   autoFocus?: boolean;
   showAction?: ('focus' | 'click')[];
   onInputKeyDown?: (event: KeyboardEvent) => void;
