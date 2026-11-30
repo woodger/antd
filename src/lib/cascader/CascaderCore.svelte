@@ -16,7 +16,9 @@
     CascaderPathSegment,
     CascaderProps,
     CascaderSearchConfig,
-    CascaderSemanticValue
+    CascaderSemantic,
+    CascaderSlots,
+    CascaderStyleSlots
   } from './cascader.types';
   import {
     cascaderChecks,
@@ -31,6 +33,7 @@
     cascaderRawValues,
     cascaderCheckedPaths,
     mergeCascaderSlots,
+    mergeCascaderStyles,
     navigateCascader,
     searchCascader,
     toggleCascader,
@@ -59,6 +62,7 @@
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import CascaderColumns from './CascaderColumns.svelte';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
@@ -211,16 +215,21 @@
       status: resolvedStatus
     }
   });
-  function resolveSlots(value: CascaderSemanticValue<string> | undefined) {
+  /** Evaluates a class or style callback with the currently resolved field props. */
+  function resolveSlots<Slots extends CascaderSlots<string> | CascaderStyleSlots>(
+    value: Slots | ((info: CascaderSemantic) => Slots | undefined) | undefined
+  ) {
     return typeof value === 'function' ? value(semantic) : value;
   }
   let classes = $derived(mergeCascaderSlots([
     !panel ? resolveSlots(context?.classNames) : undefined, resolveSlots(classNames)
   ], ' '));
-  let css = $derived(mergeCascaderSlots([
+  let css = $derived(mergeCascaderStyles(
     !panel ? resolveSlots(context?.styles) : undefined,
-    { root: !panel ? context?.style : undefined }, resolveSlots(styles)
-  ], ';'));
+    !panel ? context?.style : undefined,
+    resolveSlots(styles),
+    style
+  ));
   let searchConfig: CascaderSearchConfig<OptionType> = $derived(
     { ...(typeof showSearch === 'object' ? showSearch : {}) }
   );
@@ -845,7 +854,7 @@
     class={[`${cascaderPrefix}-panel ant-cascader-css-var`, !options.length && `${cascaderPrefix}-panel-empty`,
       cascaderTheme.className, cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       className, rootClassName]}
-    style={[componentStyle, style].filter(Boolean).join(';') || undefined}>
+    style={inlineStyleText(componentStyle, style) || undefined}>
     {@render menus()}
   </div>
 {:else}
@@ -881,7 +890,7 @@
       rtl && `${selectPrefix}-rtl`,
       compactClasses(selectPrefix, resolvedDirection, compact),
       context?.class, className, rootClassName, classes.root
-    ]} style={[componentStyle, css.root, style].filter(Boolean).join(';')}
+    ]} style={inlineStyleText(componentStyle, css.root)}
     onmousedown={event => {
       onmousedown?.(event);
       if (event.defaultPrevented || blocked || children) return;

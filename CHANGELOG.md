@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Cascader's control and popup styles.
 - Accept CSS objects from Table row and cell attribute callbacks.
 - Accept CSS objects in Table and Pagination styles, including Table's pager slots.
 - Accept CSS objects in Tooltip, Popover, and Popconfirm semantic styles and provider defaults.

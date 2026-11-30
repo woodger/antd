@@ -108,8 +108,16 @@ description, required state, and status. `bind:nativeElement`,
 
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
-Root `style` follows `styles.root`, and popup, list, and list item use
-their own semantic slots. `allowClear=true` inherits
+The field accepts CSS text and CSS objects in `style` and `styles`.
+Control slots merge CSS objects by property. Local root `style` takes
+precedence over `styles.root`. An empty property value in an object
+clears the inherited declaration, and zero remains a value. A local
+CSS object for `styles.popup.root`, `list`, or `listItem` replaces that
+slot's inherited object. Omitted slots still inherit their styles.
+CSS text retains its declaration order.
+[Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
+
+`allowClear=true` inherits
 `ConfigProvider.cascader.clearIcon` and defaults to the standard Ant
 icon. An `allowClear` object is passed through without inheritance. Its
 missing or falsy `clearIcon` falls back to `×`. Semantic callbacks

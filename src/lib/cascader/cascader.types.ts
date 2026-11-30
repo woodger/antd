@@ -3,6 +3,7 @@ import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -97,13 +98,21 @@ export interface CascaderSemantic {
 export type CascaderSemanticValue<Value> = CascaderSlots<Value>
   | ((info: CascaderSemantic) => CascaderSlots<Value> | undefined);
 
+/** Flat CSS slots and the independent popup root, list, and list-item styles. */
+export type CascaderStyleSlots = Omit<CascaderSlots<CSSStyle>, 'popup'> & {
+  popup?: string | Partial<Record<'root' | 'list' | 'listItem', CSSStyle>>;
+};
+
+export type CascaderStyles = CascaderStyleSlots
+  | ((info: CascaderSemantic) => CascaderStyleSlots | undefined);
+
 /** Inherited Cascader styling. Panel inherits only expandIcon and loadingIcon. */
 export interface CascaderConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: CascaderSemantic['props']['variant'];
   classNames?: CascaderSemanticValue<string>;
-  styles?: CascaderSemanticValue<string>;
+  styles?: CascaderStyles;
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
   clearIcon?: CascaderContent;
@@ -224,7 +233,7 @@ export interface CascaderProps<
   ValueField extends string = string
 > extends Omit<
   CascaderPanelProps<OptionType, Multiple, ValueField>,
-  'onkeydown' | 'onkeyup' | 'onfocus' | 'onblur'
+  'onkeydown' | 'onkeyup' | 'onfocus' | 'onblur' | 'style'
 > {
   /** @defaultValue false */
   showSearch?: boolean | CascaderSearchConfig<OptionType>;
@@ -245,7 +254,8 @@ export interface CascaderProps<
   status?: 'error' | 'warning';
   variant?: CascaderSemantic['props']['variant'];
   classNames?: CascaderSemanticValue<string>;
-  styles?: CascaderSemanticValue<string>;
+  styles?: CascaderStyles;
+  style?: CSSStyle;
   /** @defaultValue false */
   popupMatchSelectWidth?: boolean | number;
   /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */

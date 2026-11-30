@@ -1271,6 +1271,11 @@
     "root": "cascader-fixture"
   },
   {
+    "id": "cascader-style",
+    "module": "./CascaderStyleFixtures.svelte",
+    "root": "cascader-style-fixture"
+  },
+  {
     "id": "cascader-alignment",
     "module": "./CascaderAlignmentFixtures.svelte",
     "root": "cascader-alignment-fixture"

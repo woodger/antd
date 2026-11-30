@@ -6188,9 +6188,12 @@
             "tests/browser/cascader/cascader.spec.ts",
             "tests/browser/select/select-overflow-owner.spec.ts",
             "tests/browser/fixtures/CascaderOverflowOwnerFixtures.svelte",
-            "tests/browser/fixtures/ant-design-select-owned-overflow-reference.json"
+            "tests/browser/fixtures/ant-design-select-owned-overflow-reference.json",
+            "tests/browser/fixtures/ant-design-cascader-style-reference.json",
+            "tests/browser/cascader/cascader-style.spec.ts",
+            "tests/package/cascader/cascader-style.ssr.test.ts"
           ],
-          "note": "108 исходных CSS rules с at-rules; Select base CSS используется без изменения Select API. Raw semantic props с resolved disabled/size/variant/status, root style priority, semantic popup/list/listItem, icons, sizes/variants, common locale, themes/compact и popup widths. Deprecated root clearIcon/showArrow, dropdown aliases и column styles удалены. Responsive/maxTagCount/truncate, display/option/tag/popup snippets. Panel наследует только disabled/direction и expand/loading icons, без root/popup semantic config. Общий overflow observer выбирает только собственные tags/rest/input через scoped selectors; input внутри custom summary не заменяет editor при измерениях. Отдельный raw UMD случай и native сценарии Select/Cascader защищают вложенные controls."
+          "note": "108 исходных CSS rules с at-rules; Select base CSS используется без изменения Select API. Raw semantic props с resolved disabled/size/variant/status, root style priority, semantic popup/list/listItem, icons, sizes/variants, common locale, themes/compact и popup widths. Deprecated root clearIcon/showArrow, dropdown aliases и column styles удалены. Responsive/maxTagCount/truncate, display/option/tag/popup snippets. Panel наследует только disabled/direction и expand/loading icons, без root/popup semantic config. Общий overflow observer выбирает только собственные tags/rest/input через scoped selectors; input внутри custom summary не заменяет editor при измерениях. Отдельный raw UMD случай и native сценарии Select/Cascader защищают вложенные controls. Two matching React captures verify property merges for control CSS objects, direct root priority, explicit property clears, and independent replacement of each popup slot. Svelte retains CSS text, the input identity, and focus. Package SSR renders object styles on the control and selected tag."
         },
         {
           "id": "advanced-api",

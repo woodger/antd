@@ -1241,6 +1241,8 @@ export type {
   CascaderSlots,
   CascaderSemantic,
   CascaderSemanticValue,
+  CascaderStyleSlots,
+  CascaderStyles,
   CascaderConfig
 } from './cascader/cascader.types';
 export { default as Transfer } from './transfer/transfer.component';

@@ -9,8 +9,11 @@ import type {
   CascaderPathSegment,
   CascaderSearchConfig,
   CascaderSlots,
-  CascaderStrategy
+  CascaderStrategy,
+  CascaderStyleSlots
 } from './cascader.types';
+import { inlineStyleText } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import { buildTreeEntities, conductTreeCheck } from '../tree/tree.engine';
 import type { TreeDataNode } from '../tree/tree.types';
 
@@ -415,5 +418,44 @@ export function mergeCascaderSlots(
       list: join(values.map(value => popup(value)?.list)),
       listItem: join(values.map(value => popup(value)?.listItem))
     }
+  };
+}
+
+/** Merges flat CSS properties and preserves the source's independent popup slot replacement. */
+export function mergeCascaderStyles(
+  context: CascaderStyleSlots | undefined,
+  contextRoot: CSSStyle | undefined,
+  local: CascaderStyleSlots | undefined,
+  localRoot: CSSStyle | undefined
+) {
+  const parts = [
+    'prefix', 'suffix', 'input', 'placeholder', 'content', 'item', 'itemContent', 'itemRemove'
+  ] as const;
+  const styles: Partial<Record<typeof parts[number], string>> = {};
+  for (const part of parts) {
+    styles[part] = inlineStyleText(context?.[part], local?.[part]) || undefined;
+  }
+
+  const inheritedPopup = typeof context?.popup === 'string'
+    ? { root: context.popup } : context?.popup;
+  const localPopup = typeof local?.popup === 'string' ? { root: local.popup } : local?.popup;
+
+  /** Retains CSS text cascades and applies the source replacement for object slots. */
+  function popupStyle(part: 'root' | 'list' | 'listItem') {
+    const inherited = inheritedPopup?.[part];
+    const authored = localPopup?.[part];
+    const clearsObject = authored === undefined && typeof inherited === 'object'
+      && localPopup && Object.hasOwn(localPopup, part);
+    if (typeof authored === 'object' || clearsObject) {
+      return inlineStyleText(authored) || undefined;
+    }
+
+    return inlineStyleText(inherited, authored) || undefined;
+  }
+
+  return {
+    ...styles,
+    root: inlineStyleText(context?.root, contextRoot, local?.root, localRoot) || undefined,
+    popup: { root: popupStyle('root'), list: popupStyle('list'), listItem: popupStyle('listItem') }
   };
 }
