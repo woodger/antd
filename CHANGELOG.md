@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Listy and its provider, including row and group header styles.
 - Accept CSS objects in Tree motion callbacks and event styles.
 - Accept CSS objects on Mentions options and retain them in selection callbacks.
 - Accept CSS objects in the public Select and AutoComplete option types.

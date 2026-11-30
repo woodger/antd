@@ -1,13 +1,15 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type ListyKey = string | number | bigint;
 export type ScrollAlign = 'top' | 'bottom' | 'auto';
 export type ListyScrollAlign = ScrollAlign;
 export type ListySemanticName = 'root' | 'item' | 'groupHeader';
-export type ListyClassNames = Partial<Record<ListySemanticName, string>>;
-/** Semantic styles values are recorded as CSS declaration strings. */
-export type ListyStyles = Partial<Record<ListySemanticName, string>>;
+type ListySlots<Value> = Partial<Record<ListySemanticName, Value>>;
+export type ListyClassNames = ListySlots<string>;
+/** A slot accepts CSS text or an object with optional property clears. */
+export type ListyStyles = ListySlots<CSSStyle>;
 
 /** RAW props prior to defaults and ConfigProvider; generic callbacks remain unknown. */
 export interface ListySemanticProps {
@@ -18,13 +20,13 @@ export interface ListySemanticProps {
   prefixCls?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   [name: string]: unknown;
 }
 
-export type ListySemantic = ListyClassNames | ((info: {
+export type ListySemantic<Value = string> = ListySlots<Value> | ((info: {
   props: ListySemanticProps;
-}) => ListyClassNames);
+}) => ListySlots<Value>);
 
 /** Groups gather all over items, keeping the order of the first appearance of the key. */
 export interface ListyGroup<T, K extends ListyKey = ListyKey> {
@@ -56,9 +58,9 @@ export interface ListyRef {
 /** Listy settings; local class/styles complement and overlap inherited. */
 export interface ListyConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: ListySemantic;
-  styles?: ListySemantic;
+  styles?: ListySemantic<CSSStyle>;
 }
 
 /** List of Ant Design with grouping, sticky headers and measured virtual lines. */
@@ -78,12 +80,12 @@ export interface ListyProps<T = unknown, K extends ListyKey = ListyKey> {
   onScroll?: HTMLAttributes<HTMLDivElement>['onscroll'];
   onscroll?: HTMLAttributes<HTMLDivElement>['onscroll'];
   classNames?: ListySemantic;
-  styles?: ListySemantic;
+  styles?: ListySemantic<CSSStyle>;
   /** Local CSS prefix; empty/undefined inherited ConfigProvider. */
   prefixCls?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Maintains bind:ref; the object contains only scrollTo. */
   ref?: ListyRef;
   /** Root div; supports bind:nativeElement and is cleaned at unmount. */

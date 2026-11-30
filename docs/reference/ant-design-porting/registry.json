@@ -20459,9 +20459,13 @@
           "evidence": [
             "src/lib/listy/listy.engine.test.ts",
             "tests/package/listy/listy.ssr.test.ts",
-            "tests/browser/listy/listy.spec.ts"
+            "tests/browser/listy/listy.spec.ts",
+            "tests/browser/fixtures/ant-design-listy-css-object-reference.json",
+            "tests/browser/style/listy-css-object.spec.ts",
+            "tests/package/listy/listy-css-object.ssr.test.ts",
+            "docs/reference/components/listy.md"
           ],
-          "note": "ConfigProvider.listy class/style и semantic root/item/groupHeader; raw callback props, local style priority. Local virtual ?? config.virtual ?? false; config.virtual пока используется только Listy. Forced virtual relative root, native bindings cleanup, SSR без DOM/timers/observers/clone; native links/controls/focus, dark/compact/RTL/reduced motion. Пустая коллекция не добавляет Empty. Portal clone адаптирован к Svelte root child."
+          "note": "ConfigProvider.listy class/style и semantic root/item/groupHeader; CSS-объекты и текст, raw callback props и приоритет локальных слоёв. Два одинаковых прогона UMD сверяют очистку свойств через null, возврат значений провайдера, приоритет maxHeight и overflowAnchor в raw root, position виртуального корня и top закреплённого заголовка. Сохраняются DOM, фокус, draft и выделение. Local virtual ?? config.virtual ?? false. Native bindings cleanup, SSR без DOM/timers/observers/clone; native links/controls/focus, dark/compact/RTL/reduced motion. Пустая коллекция не добавляет Empty. Portal clone адаптирован к Svelte root child."
         },
         {
           "id": "advanced-theme",

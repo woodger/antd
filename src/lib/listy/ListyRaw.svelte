@@ -1,4 +1,5 @@
 <script lang="ts" generics="T, K extends ListyKey">
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { listyRows } from './listy.engine';
   import { scrollRawListy } from './listy.dom';
   import type { ListyKey, ListyViewProps } from './listy.types';
@@ -22,6 +23,10 @@
   }: ListyViewProps<T, K> = $props();
 
   let rows = $derived(listyRows(items, rowKey, group));
+  let viewportStyle = $derived(height === undefined ? undefined
+    : `max-height:${height}px;` + 'overflow-y:auto');
+  let rootStyle = $derived(inlineStyleText(viewportStyle, 'overflow-anchor:none', styles.root));
+  let itemStyle = $derived(inlineStyleText(styles.item) || undefined);
 
   $effect(() => {
     if (!nativeElement) {
@@ -44,20 +49,13 @@
 </script>
 
 {#snippet renderItem(row: import('./listy.engine').ListyItem<T>)}
-  <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={styles.item}
+  <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={itemStyle}
     data-key={row.taggedKey}>{@render itemRender(row.item, row.index)}</div>
 {/snippet}
 
 <div {...attributes} bind:this={nativeElement} dir={direction}
   class={[prefixCls, direction === 'rtl' && `${prefixCls}-rtl`, classNames.root]}
-  style={[
-    height !== undefined && (
-      `max-height:${height}px;`
-      + `overflow-y:auto`
-    ),
-    'overflow-anchor:none',
-    styles.root
-  ].filter(Boolean).join(';')} onscroll={onScroll}>
+  style={rootStyle} onscroll={onScroll}>
   {#if group}
     {#each rows as row (row.renderKey)}
       {#if row.type === 'group'}
