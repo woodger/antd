@@ -26,6 +26,21 @@ navigation screen. `bind:nativeElement` points to the root `div`.
 `bind:this` supplies `focus({preventScroll,cursor:'start'|'end'|'all'})`
 and `blur()`.
 
+## Focus callbacks
+
+`onFocus(event, info)` and `onBlur(event, info)` report focus changes
+on the editor and within the popup panel, including moves between its
+controls. They receive a native `FocusEvent` with the editor or panel
+container as `currentTarget` and an empty `info` object. This applies to
+`picker="time"` and the accessible editor in multiple mode. If a focused
+control is disabled while the panel is open, focus moves to the panel
+container before the original blur is reported.
+
+The native `onfocus` and `onblur` hooks run on the HTML input before the
+composite callbacks when both are supplied. A replacement textarea receives
+the composite callbacks. RangePicker includes the endpoint in `info.range`.
+[Browser and SSR reference](../../../tests/reference/ant-design-picker-focus-reference.json)
+
 ## Custom date type
 
 `DatePicker.generatePicker(adapter)` creates a picker family for a
@@ -351,9 +366,9 @@ Svelte Snippet lifecycle. [Render hook tests](../../../tests/browser/picker/date
 Preset and transition captures contain 19 profiles, 181 actions,
 200 states, 42 closes, and both closed SSR serializations of
 each profile. The complete raw parts are retained without
-transformation. Native `HTMLInput` focus and blur handlers and
-the third `onCalendarChange` argument `{source}` are preserved.
-React composite focus callbacks have a different contract.
+transformation. These comparisons use the native `HTMLInput` focus and
+blur handlers and the third `onCalendarChange` argument `{source}`. The
+composite focus callbacks are checked in the [focus tests](../../../tests/browser/picker/picker-focus.spec.ts).
 The removable native popup and Snippet lifecycle adapt the
 retained React popup. Browser tests record these boundaries
 separately. In 13 transition profiles, the initial unfocused

@@ -6,7 +6,7 @@ import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
 import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
 import { pickerPopupAnchorWidth, pickerPopupViewportWidth } from './picker-popup-portal.dom';
-import type { DatePickerMode, DatePickerProps } from './date-picker.types';
+import type { DatePickerFocusEvent, DatePickerMode, DatePickerProps } from './date-picker.types';
 import type { DatePickerPanel } from './picker-components.types';
 
 interface PickerPopupContainerOptions {
@@ -48,6 +48,17 @@ export function focusPickerPanel(popup: HTMLElement | undefined, mode: DatePicke
 
   control?.focus();
   return control !== null;
+}
+
+/** Keeps focus inside the popup when its focused control becomes disabled. */
+export function restoreDisabledPickerPanelFocus(event: DatePickerFocusEvent) {
+  const { currentTarget, target } = event;
+  if (!(target instanceof Element) || !target.hasAttribute('disabled')) {
+    return false;
+  }
+
+  currentTarget.focus({ preventScroll: true });
+  return true;
 }
 
 interface PickerPanelFocusOptions {

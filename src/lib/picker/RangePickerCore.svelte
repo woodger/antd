@@ -4,7 +4,9 @@
   import { onMount, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type { RangePickerMode, RangePickerProps, RangePickerValue } from './range-picker.types';
-  import type { DatePickerCalendarMode, DatePickerMode, DatePickerTimeConfig } from './date-picker.types';
+  import type {
+    DatePickerCalendarMode, DatePickerFocusEvent, DatePickerMode, DatePickerTimeConfig
+  } from './date-picker.types';
   import {
     createRangeInteraction,
     type RangeInteractionSource,
@@ -37,7 +39,7 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    preservePickerPanelFocus, retainPickerReplacementFocus
+    preservePickerPanelFocus, restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -102,6 +104,8 @@
     onPickerValueChange,
     onOpenChange,
     onPanelChange,
+    onFocus,
+    onBlur,
     onfocus,
     onblur,
     onkeydown,
@@ -1037,8 +1041,11 @@
     if (time) {
       (time.onblur ?? time.onBlur)?.(event, { range: index === 1 ? 'end' : 'start' });
     }
-    else if (isPickerInputEvent(event)) {
-      onblur?.(event);
+    else {
+      if (isPickerInputEvent(event)) {
+        onblur?.(event);
+      }
+      onBlur?.(event, { range: index === 1 ? 'end' : 'start' });
     }
     blurWithin(event);
   }
@@ -1366,8 +1373,11 @@
     if (time) {
       (time.onfocus ?? time.onFocus)?.(event, { range: index === 0 ? 'start' : 'end' });
     }
-    else if (isPickerInputEvent(event)) {
-      onfocus?.(event);
+    else {
+      if (isPickerInputEvent(event)) {
+        onfocus?.(event);
+      }
+      onFocus?.(event, { range: index === 0 ? 'start' : 'end' });
     }
   }
   function editorBlur(index: number, event: PickerEditorEvent<FocusEvent>) {
@@ -1604,26 +1614,35 @@
     requestOpen(true);
     (time.onclick ?? time.onClick)?.(event);
   }
-  function handleTimePanelFocus(event: FocusEvent) {
-    if (!time) {
-      return;
-    }
+  /** In the popup, the event belongs to the current range endpoint. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
     focused = true;
-    requestOpen(true);
-    (time.onfocus ?? time.onFocus)?.(event, { range: active === 1 ? 'end' : 'start' });
-  }
-  function handleTimePanelBlur(event: FocusEvent & { currentTarget: HTMLDivElement; }) {
-    if (!time) {
-      return;
-    }
-    if (event.target instanceof Element && event.target.hasAttribute('disabled')) {
-      event.currentTarget.focus({ preventScroll: true });
+    if (time) {
+      requestOpen(true);
+      (time.onfocus ?? time.onFocus)?.(event, { range: active === 1 ? 'end' : 'start' });
     }
     else {
-      blurWithin(event);
+      onFocus?.(event, { range: active === 1 ? 'end' : 'start' });
     }
-    (time.onblur ?? time.onBlur)?.(event, { range: active === 1 ? 'end' : 'start' });
   }
+
+  /** Snapshot the active endpoint before restoring focus can dispatch another callback. */
+  function panelFocusOut(event: DatePickerFocusEvent) {
+    if (time) {
+      if (!restoreDisabledPickerPanelFocus(event)) {
+        blurWithin(event);
+      }
+      (time.onblur ?? time.onBlur)?.(event, { range: active === 1 ? 'end' : 'start' });
+      return;
+    }
+
+    const range = active === 1 ? 'end' : 'start';
+    if (visible) {
+      restoreDisabledPickerPanelFocus(event);
+    }
+    onBlur?.(event, { range });
+  }
+
   function handleTimeHover(next: DateType | null) {
     if (previewValue !== 'hover') {
       return;
@@ -2032,8 +2051,8 @@
             semantic?.styles.popup.container
           ].filter(Boolean).join(';')}
           tabindex="-1"
-          onfocusin={time ? handleTimePanelFocus : undefined}
-          onfocusout={time ? handleTimePanelBlur : undefined}
+          onfocusin={panelFocusIn}
+          onfocusout={panelFocusOut}
         >
           {#if time}
             {#if time.panelRender}{@render time.panelRender(timePanelLayout)}

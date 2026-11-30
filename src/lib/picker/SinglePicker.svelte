@@ -4,8 +4,8 @@
   import { tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {
-    DatePickerCalendarMode, DatePickerProps, DatePickerMode, DatePickerMultipleProps,
-    DatePickerPicker, DatePickerPreset
+    DatePickerCalendarMode, DatePickerFocusEvent, DatePickerProps, DatePickerMode,
+    DatePickerMultipleProps, DatePickerPicker, DatePickerPreset
   } from './date-picker.types';
   import { createMultiplePicker, emptyPickerDates } from './date-picker-multiple.model.svelte';
   import { normalizePickerFieldFormat } from './picker-mask.engine';
@@ -33,7 +33,7 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    preservePickerPanelFocus, retainPickerReplacementFocus
+    preservePickerPanelFocus, restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -101,6 +101,8 @@
     onPickerValueChange,
     onOpenChange,
     onPanelChange,
+    onFocus,
+    onBlur,
     renderExtraFooter,
     cellRender,
     components,
@@ -1266,13 +1268,29 @@
     if (isPickerInputEvent(event)) {
       onfocus?.(event);
     }
+    onFocus?.(event, {});
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
     if (isPickerInputEvent(event)) {
       onblur?.(event);
     }
+    onBlur?.(event, {});
     blurWithin(event);
+  }
+
+  /** Panel descendants use the container as currentTarget, including a custom panel. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
+    focused = true;
+    onFocus?.(event, {});
+  }
+
+  /** Report the actual blur even if focus transfers to another element in the picker. */
+  function panelFocusOut(event: DatePickerFocusEvent) {
+    if (visible) {
+      restoreDisabledPickerPanelFocus(event);
+    }
+    onBlur?.(event, {});
   }
 
   /** Standard and custom editors share the same events. */
@@ -1924,9 +1942,11 @@
       onfocus={event => {
         focused = true;
         onfocus?.(event);
+        onFocus?.(event, {});
       }}
       onblur={event => {
         onblur?.(event);
+        onBlur?.(event, {});
         blurWithin(event);
       }}
     />
@@ -1962,6 +1982,9 @@
             (panelReplacement || mode !== 'time') && `${prefix}-${replacementMode}-panel-container`,
             semantic?.classes.popup.container]}
           style={semantic?.styles.popup.container}
+          tabindex="-1"
+          onfocusin={rootTimeProps ? panelFocusIn : undefined}
+          onfocusout={rootTimeProps ? panelFocusOut : undefined}
         >
           {#if time.panelRender}{@render time.panelRender(timePanelLayout)}
           {:else}{@render timePanelLayout()}{/if}
@@ -1971,7 +1994,8 @@
         class={[`${prefix}-panel-container`,
           panelReplacement && `${prefix}-${replacementMode}-panel-container`,
           dateSemantic?.classes.popup.container]}
-        style={dateSemantic?.styles.popup.container} tabindex="-1">
+        style={dateSemantic?.styles.popup.container} tabindex="-1"
+        onfocusin={panelFocusIn} onfocusout={panelFocusOut}>
         {#if panelRender}{@render panelRender(datePanelLayout)}
         {:else}{@render datePanelLayout()}{/if}
       </div>

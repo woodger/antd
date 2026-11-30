@@ -67,8 +67,12 @@ objects, copies the tuple in a snapshot, and restores the original dates
 on reset. A string id applies to the first field, and id={{ start, end }}
 sets both. Bind:nativeElement, startInput, and endInput expose DOM.
 Bind:this provides focus({ index:0|1, preventScroll, cursor }) and blur().
-Native onfocus and onblur apply to the input. The rest of the upstream semantic
-event API remains outside the port.
+`onFocus(event, { range })` and `onBlur(event, { range })` report the
+editor's endpoint or the panel's active endpoint. Opening with a disabled
+start selects the enabled end in Svelte. In that initial panel, the React
+reference reports `start` until the end editor receives focus. Native
+`onfocus` and `onblur` apply to the input and run first when both forms are
+supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput

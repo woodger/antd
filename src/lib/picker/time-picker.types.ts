@@ -90,6 +90,7 @@ export interface TimePickerProps<
   'showTime' | 'allowClear' | 'status' | 'onCalendarChange' | 'classNames' | 'styles'
     | 'onPanelChange' | 'onPickerValueChange' | 'disabledDate' | 'onChange'
     | 'prefix' | 'onclick' | 'mode' | 'multiple' | 'cellRender' | 'picker' | 'renderExtraFooter'
+    | 'onFocus' | 'onBlur'
 >, Omit<DatePickerTimeConfig<DateType>, 'format'> {
   /** Use TimePickerMultipleProps for an array of times. */
   multiple?: false;

@@ -34,6 +34,8 @@
         showNow: rootTimeProps.showNow,
         mode: rootTimeProps.mode,
         cellRender: rootTimeProps.cellRender,
+        onFocus: rootTimeProps.onFocus,
+        onBlur: rootTimeProps.onBlur,
         onChange: rootTimeProps.onChange,
         onCalendarChange: rootTimeProps.onCalendarChange
       };
@@ -73,7 +75,8 @@
   /** Clock settings come from props and showTime. DatePicker owns the slots and events. */
   function timeOptions(props: DatePickerProps<DateType>): TimePickerRuntimeProps<DateType> {
     const {
-      picker, mode, classNames, styles, showTime, onChange, onCalendarChange, cellRender, onclick,
+      picker, mode, classNames, styles, showTime, onChange, onCalendarChange,
+      onFocus, onBlur, cellRender, onclick,
       ...options
     } = props;
 

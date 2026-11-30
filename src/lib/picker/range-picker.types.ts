@@ -8,6 +8,7 @@ import type {
   DatePickerTimeConfig,
   DatePickerDisabledTime,
   DatePickerCalendarMode,
+  DatePickerFocusHandler,
   DatePickerMode,
   DatePickerPicker,
   DatePickerSemantic
@@ -65,6 +66,8 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   | 'defaultPickerValue'
   | 'onPickerValueChange'
   | 'onPanelChange'
+  | 'onFocus'
+  | 'onBlur'
   | 'presets'
   | 'classNames'
   | 'styles'
@@ -106,6 +109,10 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
     info: RangePickerInfo & { source: 'reset' | 'panel'; mode: RangePickerMode; }
   ) => void;
   onPanelChange?: (value: RangePickerValue<DateType>, modes: RangePickerMode) => void;
+  /** Reports focus with the editor's boundary or the panel's active boundary. */
+  onFocus?: DatePickerFocusHandler<RangePickerInfo>;
+  /** Reports blur with the editor's boundary or the panel's active boundary. */
+  onBlur?: DatePickerFocusHandler<RangePickerInfo>;
   separator?: string | Snippet;
   classNames?: DatePickerSemantic<RangePickerProps<DateType>>;
   styles?: DatePickerSemantic<RangePickerProps<DateType>, CSSStyle>;

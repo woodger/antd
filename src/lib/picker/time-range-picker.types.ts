@@ -34,7 +34,8 @@ export interface TimeRangePickerProps<
   RangePickerProps<DateType>,
   'showTime' | 'allowClear' | 'status' | 'disabledDate' | 'disabledTime'
     | 'onPickerValueChange' | 'onPanelChange' | 'prefix' | 'onclick'
-    | 'onfocus' | 'onblur' | 'multiple' | 'placeholder' | 'renderExtraFooter' | 'classNames' | 'styles'
+    | 'onfocus' | 'onblur' | 'onFocus' | 'onBlur'
+    | 'multiple' | 'placeholder' | 'renderExtraFooter' | 'classNames' | 'styles'
     | 'cellRender' | 'picker' | 'mode'
 > {
   placeholder?: string | [string, string];

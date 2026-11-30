@@ -283,6 +283,8 @@ export type {
   DatePickerPopupSlots,
   DatePickerPopupAlign,
   DatePickerAllowClear,
+  DatePickerFocusEvent,
+  DatePickerFocusHandler,
   DatePickerPicker,
   DatePickerPreset,
   DatePickerCellRenderInfo,

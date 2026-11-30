@@ -92,6 +92,12 @@ export type DatePickerSemantic<Props extends object = DatePickerProps, Value = s
 
 export type DatePickerAllowClear = boolean | { clearIcon?: InputContent; };
 
+/** Focus in the picker editor or within its popup panel. */
+export type DatePickerFocusEvent = FocusEvent & { currentTarget: EventTarget & HTMLElement; };
+/** Single and multiple pickers pass empty info. RangePicker supplies the boundary. */
+export type DatePickerFocusHandler<Info = Record<string, never>> =
+  (event: DatePickerFocusEvent, info: Info) => void;
+
 /** Shared DatePicker and RangePicker semantics. A nested provider replaces the object. */
 export interface DatePickerConfig {
   class?: string;
@@ -168,6 +174,10 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   ) => void;
   onOpenChange?: (open: boolean) => void;
   onPanelChange?: (value: DateType, mode: DatePickerMode) => void;
+  /** Reports editor and panel focus, including moves within the picker. */
+  onFocus?: DatePickerFocusHandler;
+  /** Reports editor and panel blur, including moves within the picker. */
+  onBlur?: DatePickerFocusHandler;
   /** Date shortcut with a string or Snippet label. */
   presets?: readonly DatePickerPreset<DateType>[];
   /** Temporarily displays a date on hover without changing the selected value. @defaultValue 'hover' */
