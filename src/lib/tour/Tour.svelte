@@ -109,7 +109,12 @@
   let maskPointerEvents = $derived(highlight && !props.disabledInteraction ? 'none' : 'auto');
   let maskInlineStyle = $derived(inlineStyleText(
     componentTheme.style,
-    `position:${maskPosition};left:0;right:0;top:0;bottom:0;z-index:${zIndex};`
+    `position:${maskPosition};`
+      + 'left:0;'
+      + 'right:0;'
+      + 'top:0;'
+      + 'bottom:0;'
+      + `z-index:${zIndex};`
       + `pointer-events:${maskPointerEvents}`,
     maskStyle,
     semantics.styles.mask
