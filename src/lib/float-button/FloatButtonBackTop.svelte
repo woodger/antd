@@ -6,6 +6,7 @@
   import { useFloatButton } from './float-button-context';
   import { createBackTopRuntime } from './float-button-back-top.dom';
   import { createFloatButtonMotion } from './float-button-motion.dom';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { FloatButtonBackTopProps } from './float-button.types';
   let {
     target,
@@ -29,6 +30,10 @@
   let visible = $state(untrack(() => visibilityHeight === 0));
   let present = $state(untrack(() => visibilityHeight === 0));
   let progress = $state(0);
+  let buttonStyle = $derived(mergeInlineStyleLayers(
+    showProgress ? `--${variablePrefix}-float-btn-progress:${progress}turn` : undefined,
+    style
+  ));
   let runtime = $state.raw<ReturnType<typeof createBackTopRuntime>>();
   let motion = $state.raw<ReturnType<typeof createFloatButtonMotion>>();
   let motionState: boolean | undefined;
@@ -79,12 +84,7 @@
     class={[className, showProgress
         && `${prefixCls}-progress`].filter(Boolean).join(
           ' '
-        )} style={[showProgress
-            && `--${variablePrefix}-float-btn-progress:${progress}turn`, style].filter(
-              Boolean
-            ).join(
-              ';'
-            )}
+        )} style={buttonStyle}
     onclick={event => {
         runtime?.scrollToTop(duration);
         (onclick ?? onClick)?.(event);

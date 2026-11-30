@@ -382,7 +382,10 @@
         "tests/package/float-button/float-button-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "tests/browser/style/float-button-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-float-button-css-object-reference.json",
+        "tests/package/style/float-button-css-object.ssr.test.ts"
       ],
       "features": [
         {
@@ -412,6 +415,18 @@
             "tests/package/popup/overlay-container.ssr.test.ts"
           ],
           "note": "Сохранены renderable zero, shape/type, native forms/disabled, приоритет стилей. Snippet заменяет ReactNode; используются существующие Svelte Button/Badge/Tooltip контракты. Deprecated description удалён, включая унаследованный API Group/BackTop; сохранён content. Параметры tooltip пересылают оба getter. Два профиля подтверждают приоритет и получение нативной кнопки."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты FloatButton, Group и BackTop",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/float-button-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-float-button-css-object-reference.json",
+            "tests/package/style/float-button-css-object.ssr.test.ts"
+          ],
+          "note": "Два захвата UMD сверяют приоритеты CSS в обоих типах списка Group, слоты дочерней кнопки и триггера, а также замену, очистку и восстановление расчётного прогресса BackTop. При обновлении сохраняются открытая группа, фокус, узлы и порядок событий."
         },
         {
           "id": "nested-action-content",

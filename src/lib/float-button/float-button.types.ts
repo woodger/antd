@@ -1,8 +1,9 @@
 import type { Snippet } from 'svelte';
-import type { HTMLButtonAttributes, MouseEventHandler } from 'svelte/elements';
+import type { MouseEventHandler } from 'svelte/elements';
 import type { ButtonProps, ButtonSlots, ButtonContent } from '../button/button.types';
 import type { BadgeProps } from '../badge/badge.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
+import type { CSSStyle } from '../style/inline-style.types';
 export type FloatButtonContent = ButtonContent;
 export type FloatButtonShape = 'circle' | 'square';
 export type FloatButtonType = 'default' | 'primary';
@@ -44,10 +45,11 @@ export interface FloatButtonProps extends Omit<
   onclick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | null;
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   classNames?: ButtonSlots | ((info: { props: FloatButtonProps; }) => ButtonSlots | undefined);
-  styles?: ButtonSlots | ((info: { props: FloatButtonProps; }) => ButtonSlots | undefined);
-  style?: HTMLButtonAttributes['style'];
+  styles?: ButtonSlots<CSSStyle>
+    | ((info: { props: FloatButtonProps; }) => ButtonSlots<CSSStyle> | undefined);
+  style?: CSSStyle;
 }
-export type FloatButtonGroupSlots = Partial<
+export type FloatButtonGroupSlots<Value = string> = Partial<
   Record<
     'root'
     | 'list'
@@ -57,7 +59,7 @@ export type FloatButtonGroupSlots = Partial<
     | 'trigger'
     | 'triggerIcon'
     | 'triggerContent',
-    string
+    Value
   >
 >;
 /** Floating action group with shared settings and controlled expansion. */
@@ -77,9 +79,8 @@ export interface FloatButtonGroupProps extends Omit<
   classNames?:
   FloatButtonGroupSlots
   | ((info: { props: FloatButtonGroupProps; }) => FloatButtonGroupSlots | undefined);
-  styles?:
-  FloatButtonGroupSlots
-  | ((info: { props: FloatButtonGroupProps; }) => FloatButtonGroupSlots | undefined);
+  styles?: FloatButtonGroupSlots<CSSStyle>
+    | ((info: { props: FloatButtonGroupProps; }) => FloatButtonGroupSlots<CSSStyle> | undefined);
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -98,7 +99,7 @@ export interface FloatButtonBackTopProps extends Omit<FloatButtonProps, 'target'
 export interface FloatButtonConfig {
   backTopIcon?: FloatButtonContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: FloatButtonProps['classNames'];
   styles?: FloatButtonProps['styles'];
 }
@@ -106,7 +107,7 @@ export interface FloatButtonConfig {
 export interface FloatButtonGroupConfig {
   closeIcon?: FloatButtonContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: FloatButtonGroupProps['classNames'];
   styles?: FloatButtonGroupProps['styles'];
 }

@@ -15,6 +15,7 @@
   import { floatButtonPlacement } from './float-button.engine';
   import { createFloatButtonMotion } from './float-button-motion.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { FloatButtonContext } from './float-button-context';
   import type { FloatButtonGroupProps } from './float-button.types';
   let {
@@ -113,9 +114,9 @@
         content: [contextClasses.itemContent, classes.itemContent].filter(Boolean).join(' ')
       },
       styles: {
-        root: [contextStyles.item, slots.item].filter(Boolean).join(';'),
-        icon: [contextStyles.itemIcon, slots.itemIcon].filter(Boolean).join(';'),
-        content: [contextStyles.itemContent, slots.itemContent].filter(Boolean).join(';')
+        root: mergeInlineStyleLayers(contextStyles.item, slots.item),
+        icon: mergeInlineStyleLayers(contextStyles.itemIcon, slots.itemIcon),
+        content: mergeInlineStyleLayers(contextStyles.itemContent, slots.itemContent)
       }
     }
   );
@@ -132,12 +133,22 @@
         )
       },
       styles: {
-        root: [contextStyles.trigger, slots.trigger].filter(Boolean).join(';'),
-        icon: [contextStyles.triggerIcon, slots.triggerIcon].filter(Boolean).join(';'),
-        content: [contextStyles.triggerContent, slots.triggerContent].filter(Boolean).join(';')
+        root: mergeInlineStyleLayers(contextStyles.trigger, slots.trigger),
+        icon: mergeInlineStyleLayers(contextStyles.triggerIcon, slots.triggerIcon),
+        content: mergeInlineStyleLayers(contextStyles.triggerContent, slots.triggerContent)
       }
     }
   );
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    layer.style,
+    contextStyles.root,
+    config.floatButtonGroup?.style,
+    slots.root,
+    style
+  ));
+  let listStyle = $derived(mergeInlineStyleLayers(contextStyles.list, slots.list));
+
   function request(next: boolean) {
     if (blocked || opened === next) {
       return;
@@ -247,19 +258,7 @@
       className,
       rootClassName
     ]}
-  style={[
-      componentTheme.style,
-      layer.style,
-      contextStyles.root,
-      config.floatButtonGroup?.style,
-      slots.root,
-      style
-    ]
-      .filter(
-        Boolean
-      ).join(
-        ';'
-      )}
+  style={rootStyle}
   onmouseenter={() => {
       if (trigger === 'hover')
         request(true);
@@ -276,7 +275,7 @@
             Boolean
           ).join(
             ' '
-          )} style={[contextStyles.list, slots.list].filter(Boolean).join(';')}>{@render content()}</Flex>
+          )} style={listStyle}>{@render content()}</Flex>
       {:else}<SpaceCompact bind:nativeElement={compactList} data-ant-float-list data-ant-float-vertical={vertical || undefined} data-ant-float-opaque={items === undefined || undefined} {vertical} items={items} class={[`${prefixCls}-group-list`, contextClasses
           .list, classes
             .list]
@@ -284,7 +283,7 @@
             Boolean
           ).join(
             ' '
-          )} style={[contextStyles.list, slots.list].filter(Boolean).join(';')}>{@render children?.()}</SpaceCompact>{/if}
+          )} style={listStyle}>{@render children?.()}</SpaceCompact>{/if}
     {/if}
   </FloatButtonSlot>
   {#if menu}

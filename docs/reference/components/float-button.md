@@ -17,6 +17,8 @@ Badge accepts Badge props except status, text, title, and children. The runtime
 also excludes those props. Semantic classNames and styles for root, icon, and
 content accept an object or a { props } callback that may return undefined.
 Group context merges before local slots, and the button's style is last.
+Direct and semantic styles accept CSS text or CSS objects. A property set to
+`null` clears its inline declaration.
 
 FloatButtonGroup accepts a children snippet or items=[{ key, children: Snippet }].
 Items create separate Compact slots and take priority over children. An opaque
@@ -46,12 +48,15 @@ children's disabled state alone. Clicking outside closes the menu. Clicking an
 item keeps it open. `closeIcon` accepts Button content. The icon and the
 root, list, item, itemIcon, itemContent, trigger, triggerIcon, and
 triggerContent slots are available locally and through ConfigProvider.floatButtonGroup.
+Group applies provider styles before local styles on the wrapper, list, items,
+and trigger. Within each wrapper layer, `style` follows `styles.root`.
 
 FloatButtonBackTop accepts target={() => window | document | element | null},
 visibilityHeight (400), duration (450ms), and showProgress. SSR displays it only
 with visibilityHeight=0 and defers target until the browser. After mount, scroll
 updates visibility and progress, and resize updates progress alone. Click starts
 a cubic scroll to 0 before the user callback. Reduced motion makes it instant.
+The local style can override or clear the generated CSS scroll progress variable.
 Unmount cancels its animation frames and listeners. Bind:nativeElement is
 available on FloatButton and FloatButtonBackTop and exposes the group div on Group.
 
@@ -80,7 +85,9 @@ reproduces 42 rules. The global fade uses WAAPI with upstream durations and
 reduced motion. FloatButtonBackTop changes only opacity with linear easing and
 preserves local transform during entry and exit. The browser checks compare
 intermediate frames with the official UMD. Wave is inherited through the
-shared Button, including BackTop and the group trigger. [Browser](../../../tests/browser/float-button/float-button-motion.spec.ts)
+shared Button, including BackTop and the group trigger.
+[Motion test](../../../tests/browser/float-button/float-button-motion.spec.ts) ·
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-float-button-css-object-reference.json)
 
 ```svelte
 <FloatButton tooltip="Help" aria-label="Help" onclick={showHelp} />
