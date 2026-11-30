@@ -112,6 +112,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Apply numeric page sizes from aliased Select option values.
 - Give authored picker panel, footer, and cell controls native pointer focus.
 - Preserve uncontrolled Tabs selection when the owner updates other props.
 - Match single Slider tooltip and handle styling to the rendered thumb's hover area.

@@ -97,10 +97,12 @@ selection, and focus until confirmation.
 [React measurements](../../../tests/browser/fixtures/ant-design-pagination-content-reference.json) · [Browser](../../../tests/browser/pagination/pagination-content.spec.ts)
 
 `showSizeChanger` accepts a boolean or supported Select props. Its
-custom `onChange` runs when the selected size changes and receives
+custom `onChange` runs when the selected option key changes and receives
 the selected option's fields, including grouped options and aliases
-from `fieldNames`. The mapped size field holds a number. The option
-can use different keys for `value` and `label`. Pagination calls
+from `fieldNames`. A mapped size such as `{ size: '20', caption: 'Twenty' }`
+sets the numeric page size to `20`. The callbacks receive numeric sizes and
+the option record retains its original fields. Clearing or choosing an
+unusable string key leaves the page and size in place. Pagination calls
 `onShowSizeChange` first, then
 its main `onChange`, then the Select callbacks. The Svelte
 `onValueChange` also reports a repeated selection and runs before the
@@ -109,10 +111,13 @@ Select props. `components.sizeChanger` receives a Snippet with `value`,
 `disabled`, `class`, `options`, and `onChange`. Some advanced React
 Select props are still pending in Svelte Select.
 [React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
+[Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic
 `classNames` and `styles`, `showSizeChanger`, and
-`totalBoundaryShowSizeChanger`. Local settings take precedence.
+`totalBoundaryShowSizeChanger`. An omitted `showSizeChanger` inherits the
+provider setting. Local `true` enables the default Select, `false` hides it,
+and an object supplies a local Select configuration.
 Semantic callbacks receive the original props and explicit resolved
 size. Omitted original props stay omitted. The semantic root is the
 native `nav`, and the existing `class` stays on the `ul`. Root

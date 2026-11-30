@@ -141,13 +141,38 @@
   let selectConfig: PaginationSizeChangerProps = $derived(
     typeof showChanger === 'object' ? showChanger : {}
   );
-  let notifySelectSizeChange = $derived.by(() => {
-    // Select snapshots this handler before updating the bound size and calling onValueChange.
+  let selectNotifications = $derived.by(() => {
+    // Select snapshots onChange before updating the bound size and calling onValueChange.
     const props = selectConfig;
-    return (value: number | undefined, option: PaginationSizeChangerOption | undefined) => {
-      if (value !== undefined) {
-        props.onChange?.(value, option);
+    const { onSelect, onActive } = props;
+
+    /** Gives the owner a numeric size with the original Select option data. */
+    function reportSizeChange(
+      value: number | string | undefined, option?: PaginationSizeChangerOption
+    ) {
+      const size = readSizeOption(value);
+      if (size !== undefined) {
+        props.onChange?.(size, option);
       }
+    }
+
+    /** Selection is reported separately from the size change, including repeated selection. */
+    function reportSelection(value: number | string, option: PaginationSizeChangerOption) {
+      const size = readSizeOption(value);
+      if (size !== undefined) {
+        onSelect?.(size, option);
+      }
+    }
+
+    /** An active option that carries no usable size has no numeric counterpart. */
+    function reportActive(value: number | string | null) {
+      onActive?.(readSizeOption(value) ?? null);
+    }
+
+    return {
+      onChange: reportSizeChange,
+      ...(onSelect && { onSelect: reportSelection }),
+      ...(onActive && { onActive: reportActive })
     };
   });
   let sizeDisabled = $derived(selectConfig.disabled ?? blocked);
@@ -252,13 +277,25 @@
     onChange?.(next.current, next.pageSize);
   }
 
-  function chooseSelectSize(value: number | undefined) {
-    if (value === undefined) {
+  /** fieldNames can map the size to a string in a custom option record. */
+  function readSizeOption(value: unknown) {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string' || value.trim() === '') return undefined;
+
+    const size = Number(value);
+    return Number.isFinite(size) ? size : undefined;
+  }
+
+  function chooseSelectSize(value: number | string | undefined) {
+    const size = readSizeOption(value);
+    if (size === undefined) {
       return;
     }
+
     const props = selectConfig;
-    chooseSize(value);
-    props.onValueChange?.(value);
+    // Select treats a string key as distinct from the numeric bound value, even on repetition.
+    chooseSize(size, typeof value === 'string');
+    props.onValueChange?.(size);
   }
 
   function readSimple(input: HTMLInputElement): string | number {
@@ -505,13 +542,12 @@
               title={showTitle ? undefined : null}
               popupMatchSelectWidth={false}
               getPopupContainer={trigger => trigger.parentElement ?? trigger.ownerDocument.body}
-              {...selectConfig} options={selectConfig.options ?? sizeOptions}
+              {...selectConfig} {...selectNotifications} options={selectConfig.options ?? sizeOptions}
               size={resolvedSize}
               disabled={sizeDisabled} aria-label={selectConfig['aria-label'] ?? strings.pageSize}
               class={[`${prefixCls}-options-size-changer`,
                   `${prefixCls}-options-size-changer-select`, selectConfig.class].filter(Boolean)
                 .join(' ')}
-              onChange={notifySelectSizeChange}
               bind:value={() => pagination.pageSize, () => {}}
               onValueChange={chooseSelectSize}
             />{/if}

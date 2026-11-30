@@ -1,0 +1,1927 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "browser": "158.0.8127.36",
+    "rcPagination": "1.4.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "rcPaginationArchiveSha256": "c2362be6fbbed451e4025074e12fb3e2358118cc25fc55d335fedcefc3102997",
+    "captureSha256": "d1d83b994b66c75c0006c1b13ace5ad89f8538a1dadd0067cfa02e3422039d51"
+  },
+  "samples": [
+    {
+      "sample": {
+        "id": "inherit",
+        "context": "provider",
+        "choose": "Provider twenty",
+        "repeat": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Provider size",
+          "selected": "Provider ten",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Provider size",
+          "selected": "Provider ten",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Provider ten",
+            "Provider twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Provider size",
+          "selected": "Provider twenty",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Provider twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Provider twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "open",
+          "label": "Provider size",
+          "selected": "Provider twenty",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Provider ten",
+            "Provider twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Provider size",
+          "selected": "Provider twenty",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Provider twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-true",
+        "context": "provider",
+        "local": true,
+        "choose": "20 / page"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "10 / page",
+            "20 / page",
+            "50 / page"
+          ],
+          "events": []
+        },
+        {
+          "step": "choose",
+          "label": "Page Size",
+          "selected": "20 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-false",
+        "context": "provider",
+        "local": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": null,
+          "selected": null,
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-empty",
+        "context": "provider",
+        "local": "empty",
+        "choose": "20 / page"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "10 / page",
+            "20 / page",
+            "50 / page"
+          ],
+          "events": []
+        },
+        {
+          "step": "choose",
+          "label": "Page Size",
+          "selected": "20 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-object",
+        "context": "provider",
+        "local": "local",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "search",
+        "context": "provider",
+        "local": "local",
+        "search": "twenty",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "search",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "search",
+              "twenty"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-disabled",
+        "context": "provider",
+        "local": "disabled"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": true,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "local-enabled",
+        "disabled": true,
+        "local": "enabled",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "clear",
+        "local": "clear"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "clear",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              "undefined",
+              "undefined"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "clear-held",
+        "local": "clear",
+        "controlled": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "clear",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              "undefined",
+              "undefined"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "empty-options",
+        "local": "no-options"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "labeled",
+        "local": "labeled",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "strings",
+        "local": "strings",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "value": "20",
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "value": "20",
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "numeric-string-alias",
+        "local": "mapped",
+        "choose": "Local twenty",
+        "repeat": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "numeric-string-inherited",
+        "context": "mapped-provider",
+        "choose": "Provider twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Provider size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Provider size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Provider ten",
+            "Provider twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Provider size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "size": "20",
+                "caption": "Provider twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "size": "20",
+                "caption": "Provider twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "numeric-string-clamped",
+        "local": "mapped",
+        "total": 35,
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "2",
+          "range": "21-35/35",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              2,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "numeric-string-held",
+        "local": "mapped",
+        "total": 35,
+        "controlled": true,
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "2",
+          "range": "11-20/35",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              2,
+              20
+            ],
+            [
+              "select-change",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "20",
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "invalid-numeric-alias",
+        "local": "mapped-invalid",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "unavailable"
+            ],
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              "unavailable",
+              {
+                "size": "unavailable",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              "unavailable",
+              {
+                "size": "unavailable",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "simple",
+        "local": "local",
+        "simple": true,
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "simple-readonly",
+        "local": "local",
+        "simple": {
+          "readOnly": true
+        },
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4/20",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4/20",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4/10",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "threshold",
+        "total": 35,
+        "contextThreshold": 30,
+        "choose": "20 / page"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-35/35",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Page Size",
+          "selected": "10 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-35/35",
+          "focused": true,
+          "open": true,
+          "options": [
+            "10 / page",
+            "20 / page",
+            "50 / page"
+          ],
+          "events": []
+        },
+        {
+          "step": "choose",
+          "label": "Page Size",
+          "selected": "20 / page",
+          "disabled": false,
+          "ownerClass": null,
+          "page": "2",
+          "range": "21-35/35",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              2,
+              20
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "sample": {
+        "id": "boundary-equality",
+        "total": 35,
+        "threshold": 35,
+        "contextThreshold": 30
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": null,
+          "selected": null,
+          "disabled": false,
+          "ownerClass": null,
+          "page": "4",
+          "range": "31-35/35",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "ssr": [
+    {
+      "id": "inherit",
+      "control": 1,
+      "label": "Provider size",
+      "events": []
+    },
+    {
+      "id": "local-true",
+      "control": 1,
+      "label": "Page Size",
+      "events": []
+    },
+    {
+      "id": "local-false",
+      "control": 0,
+      "label": null,
+      "events": []
+    },
+    {
+      "id": "local-empty",
+      "control": 1,
+      "label": "Page Size",
+      "events": []
+    },
+    {
+      "id": "local-object",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "search",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "local-disabled",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "local-enabled",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "clear",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "clear-held",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "empty-options",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "labeled",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "strings",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "numeric-string-alias",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "numeric-string-inherited",
+      "control": 1,
+      "label": "Provider size",
+      "events": []
+    },
+    {
+      "id": "numeric-string-clamped",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "numeric-string-held",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "invalid-numeric-alias",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "simple",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "simple-readonly",
+      "control": 1,
+      "label": "Local size",
+      "events": []
+    },
+    {
+      "id": "threshold",
+      "control": 1,
+      "label": "Page Size",
+      "events": []
+    },
+    {
+      "id": "boundary-equality",
+      "control": 0,
+      "label": null,
+      "events": []
+    }
+  ]
+}
