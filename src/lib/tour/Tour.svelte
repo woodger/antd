@@ -8,7 +8,11 @@
   import { getTourPrefixCss } from './tour-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { getTourClosable, getTourSemantics, type TourHighlight } from './tour.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
+  import {
+    getTourClosable, getTourPanelSnippetInfo, getTourSemantics, type TourHighlight
+  } from './tour.engine';
   import { connectTourEscape } from './tour-portal.dom';
   import {
     connectTourLayout,
@@ -101,7 +105,22 @@
   let maskId = $derived(`${prefixCls}-mask-${generatedId}`);
   let maskSize = $state('100vw');
   let maskHeight = $state('100vh');
-  let panel = $derived<TourPanelInfo>({
+  let maskPosition = $derived(props.getPopupContainer === false ? 'absolute' : 'fixed');
+  let maskPointerEvents = $derived(highlight && !props.disabledInteraction ? 'none' : 'auto');
+  let maskInlineStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    `position:${maskPosition};left:0;right:0;top:0;bottom:0;z-index:${zIndex};`
+      + `pointer-events:${maskPointerEvents}`,
+    maskStyle,
+    semantics.styles.mask
+  ));
+  let popupInlineStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    getTourOffsetStyle(position),
+    `z-index:${zIndex}`,
+    step.style
+  ));
+  let panel = $derived<TourPanelInfo<CSSStyle>>({
     classNames: semantics.classes,
     styles: semantics.styles,
     prefixCls,
@@ -116,6 +135,7 @@
     ...step,
     closable
   });
+  let snippetInfo = $derived(getTourPanelSnippetInfo(panel));
 
   $effect.pre(() => {
     const next = props.current;
@@ -262,7 +282,7 @@
   }
 </script>
 
-{#snippet standardPanel(info: TourPanelInfo)}
+{#snippet standardPanel(info: TourPanelInfo<CSSStyle>)}
   <TourPanel {info} type={props.type} {locale} {closeLabel}
     indicatorsRender={props.indicatorsRender} actionsRender={props.actionsRender} />
 {/snippet}
@@ -271,13 +291,7 @@
   <div bind:this={host} style="display:contents">
     <TourPortal getPopupContainer={props.getPopupContainer}>
       <div {...prefixAttributes} class={[`${prefixCls}-mask`, ...rootClass, semantics.classes.mask]}
-        style={`${componentTheme.style ?? ''};position:${props.getPopupContainer === false ? 'absolute' : 'fixed'};`
-          + `left:0;`
-          + `right:0;`
-          + `top:0;`
-          + `bottom:0;`
-          + `z-index:${zIndex};`
-          + `pointer-events:${highlight && !props.disabledInteraction ? 'none' : 'auto'};${maskStyle ?? ''};${semantics.styles.mask ?? ''}`}>
+        style={maskInlineStyle}>
         {#if mask}
           <svg style={'width:100%;'
             + 'height:100%'} aria-hidden="true">
@@ -310,12 +324,14 @@
     <TourPortal getPopupContainer={props.getPopupContainer} reference={placeholder} popup onReady={handlePopupReady}>
       <div {...prefixAttributes} bind:this={popup} class={[prefixCls, position?.placement && `${prefixCls}-placement-${position.placement}`,
         ...rootClass, step.class]}
-        style={`${componentTheme.style ?? ''};${getTourOffsetStyle(position)};z-index:${zIndex};${step.style ?? ''}`}>
+        style={popupInlineStyle}>
         {#if arrow && position?.align.points}
           <div class={`${prefixCls}-arrow`} style={getTourArrowStyle(position)}></div>
         {/if}
-        {#if typeof panel.renderPanel === 'function'}{@render panel.renderPanel(panel, panel.current)}
-        {:else}<TourDefaultPanel info={panel} />{/if}
+        {#if panel.renderPanel === standardPanel}{@render standardPanel(panel)}
+        {:else if typeof panel.renderPanel === 'function'}
+          {@render panel.renderPanel(snippetInfo, panel.current)}
+        {:else}<TourDefaultPanel info={snippetInfo} />{/if}
       </div>
     </TourPortal>
   </div>

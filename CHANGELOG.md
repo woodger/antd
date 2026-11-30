@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Tour mask, step, panel, and button styles.
 - Accept CSS objects in App and Watermark wrapper styles.
 - Accept CSS objects in Splitter and Masonry, including panel, dragger, and item styles.
 - Accept CSS objects in Collapse, including provider slots and panel styles.

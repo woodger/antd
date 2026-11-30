@@ -1,0 +1,602 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "15a44cc8a52e52fce382d1f9a0d08146d42bfab7e46c1cef54c26c44dbd05ebb"
+  },
+  "settings": {
+    "provider": {
+      "style": {
+        "outlineOffset": 4,
+        "--probe-provider": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 2,
+          "--probe-provider-root": "yes"
+        },
+        "mask": {
+          "outlineOffset": 3,
+          "--probe-owner": "provider-mask"
+        },
+        "cover": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-cover"
+        },
+        "close": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-close"
+        },
+        "section": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-section"
+        },
+        "footer": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-footer"
+        },
+        "actions": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-actions"
+        },
+        "indicator": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-indicator"
+        },
+        "indicators": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-indicators"
+        },
+        "header": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-header"
+        },
+        "title": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-title"
+        },
+        "description": {
+          "outlineOffset": 4,
+          "--probe-owner": "provider-description"
+        }
+      }
+    },
+    "mask": {
+      "color": "rgba(12, 34, 56, 0.5)",
+      "style": {
+        "outlineOffset": 1,
+        "--probe-owner": "mask-option",
+        "--probe-mask": "yes"
+      }
+    },
+    "styles": {
+      "root": {
+        "outlineOffset": 5,
+        "--probe-local-root": "yes"
+      },
+      "mask": {
+        "outlineOffset": 6,
+        "--probe-owner": "local-mask"
+      },
+      "title": {
+        "outlineOffset": 0,
+        "--probe-owner": "local-title"
+      },
+      "description": {
+        "outlineOffset": null,
+        "--probe-owner": ""
+      }
+    },
+    "phases": [
+      {
+        "outlineOffset": 7,
+        "--probe-owner": "root-prop"
+      },
+      {
+        "outlineOffset": null,
+        "--probe-owner": ""
+      },
+      {}
+    ],
+    "steps": [
+      {
+        "style": {
+          "outlineOffset": 8,
+          "--probe-owner": "first-popup"
+        },
+        "nextButtonProps": {
+          "style": {
+            "outlineOffset": 1,
+            "--probe-owner": "next"
+          }
+        }
+      },
+      {
+        "style": {
+          "outlineOffset": 9,
+          "--probe-owner": "second-popup"
+        },
+        "styles": {
+          "root": {
+            "outlineOffset": 10,
+            "--probe-owner": "step-root"
+          },
+          "mask": {
+            "outlineOffset": 11,
+            "--probe-owner": "step-mask"
+          },
+          "title": {
+            "outlineOffset": 12,
+            "--probe-owner": "step-title"
+          }
+        },
+        "nextButtonProps": {
+          "style": {
+            "outlineOffset": 2,
+            "--probe-owner": "finish"
+          }
+        },
+        "prevButtonProps": {
+          "style": {
+            "outlineOffset": 3,
+            "--probe-owner": "prev"
+          }
+        }
+      }
+    ],
+    "slots": [
+      "cover",
+      "close",
+      "section",
+      "footer",
+      "actions",
+      "indicator",
+      "indicators",
+      "header",
+      "title",
+      "description"
+    ],
+    "properties": [
+      "outline-offset",
+      "--probe-owner"
+    ],
+    "maskProperties": [
+      "outline-offset",
+      "--probe-owner",
+      "--probe-mask",
+      "--probe-provider",
+      "--probe-provider-root",
+      "--probe-local-root"
+    ]
+  },
+  "frames": [
+    {
+      "title": "Step 1",
+      "mask": {
+        "outline-offset": "7px",
+        "--probe-owner": "root-prop",
+        "--probe-mask": "yes",
+        "--probe-provider": "yes",
+        "--probe-provider-root": "yes",
+        "--probe-local-root": "yes"
+      },
+      "maskColor": "rgba(12, 34, 56, 0.5)",
+      "popup": {
+        "outline-offset": "8px",
+        "--probe-owner": "first-popup"
+      },
+      "slots": {
+        "cover": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-cover"
+        },
+        "close": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-close"
+        },
+        "section": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-section"
+        },
+        "footer": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-footer"
+        },
+        "actions": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-actions"
+        },
+        "indicator": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicator"
+        },
+        "indicators": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicators"
+        },
+        "header": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-header"
+        },
+        "title": {
+          "outline-offset": "0px",
+          "--probe-owner": "local-title"
+        },
+        "description": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        }
+      },
+      "next": {
+        "outline-offset": "1px",
+        "--probe-owner": "next"
+      },
+      "previous": null,
+      "portal": [
+        "portal",
+        "portal"
+      ],
+      "samePopup": true,
+      "editor": {
+        "value": "Edited",
+        "same": true,
+        "focus": true,
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "events": []
+    },
+    {
+      "title": "Step 1",
+      "mask": {
+        "outline-offset": "",
+        "--probe-owner": "",
+        "--probe-mask": "yes",
+        "--probe-provider": "yes",
+        "--probe-provider-root": "yes",
+        "--probe-local-root": "yes"
+      },
+      "maskColor": "rgba(12, 34, 56, 0.5)",
+      "popup": {
+        "outline-offset": "8px",
+        "--probe-owner": "first-popup"
+      },
+      "slots": {
+        "cover": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-cover"
+        },
+        "close": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-close"
+        },
+        "section": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-section"
+        },
+        "footer": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-footer"
+        },
+        "actions": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-actions"
+        },
+        "indicator": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicator"
+        },
+        "indicators": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicators"
+        },
+        "header": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-header"
+        },
+        "title": {
+          "outline-offset": "0px",
+          "--probe-owner": "local-title"
+        },
+        "description": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        }
+      },
+      "next": {
+        "outline-offset": "1px",
+        "--probe-owner": "next"
+      },
+      "previous": null,
+      "portal": [
+        "portal",
+        "portal"
+      ],
+      "samePopup": true,
+      "editor": {
+        "value": "Edited",
+        "same": true,
+        "focus": true,
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "events": []
+    },
+    {
+      "title": "Step 1",
+      "mask": {
+        "outline-offset": "6px",
+        "--probe-owner": "local-mask",
+        "--probe-mask": "yes",
+        "--probe-provider": "yes",
+        "--probe-provider-root": "yes",
+        "--probe-local-root": "yes"
+      },
+      "maskColor": "rgba(12, 34, 56, 0.5)",
+      "popup": {
+        "outline-offset": "8px",
+        "--probe-owner": "first-popup"
+      },
+      "slots": {
+        "cover": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-cover"
+        },
+        "close": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-close"
+        },
+        "section": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-section"
+        },
+        "footer": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-footer"
+        },
+        "actions": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-actions"
+        },
+        "indicator": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicator"
+        },
+        "indicators": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicators"
+        },
+        "header": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-header"
+        },
+        "title": {
+          "outline-offset": "0px",
+          "--probe-owner": "local-title"
+        },
+        "description": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        }
+      },
+      "next": {
+        "outline-offset": "1px",
+        "--probe-owner": "next"
+      },
+      "previous": null,
+      "portal": [
+        "portal",
+        "portal"
+      ],
+      "samePopup": true,
+      "editor": {
+        "value": "Edited",
+        "same": true,
+        "focus": true,
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "events": []
+    },
+    {
+      "title": "Step 2",
+      "mask": {
+        "outline-offset": "6px",
+        "--probe-owner": "local-mask",
+        "--probe-mask": "yes",
+        "--probe-provider": "yes",
+        "--probe-provider-root": "yes",
+        "--probe-local-root": "yes"
+      },
+      "maskColor": "rgba(12, 34, 56, 0.5)",
+      "popup": {
+        "outline-offset": "9px",
+        "--probe-owner": "second-popup"
+      },
+      "slots": {
+        "cover": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "close": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "section": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "footer": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "actions": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "indicator": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "indicators": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "header": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        },
+        "title": {
+          "outline-offset": "12px",
+          "--probe-owner": "step-title"
+        },
+        "description": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        }
+      },
+      "next": {
+        "outline-offset": "2px",
+        "--probe-owner": "finish"
+      },
+      "previous": {
+        "outline-offset": "3px",
+        "--probe-owner": "prev"
+      },
+      "portal": [
+        "portal",
+        "portal"
+      ],
+      "samePopup": true,
+      "editor": {
+        "value": "Edited",
+        "same": true,
+        "focus": true,
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "events": [
+        "change:1",
+        "next:0"
+      ]
+    },
+    {
+      "title": "Step 1",
+      "mask": {
+        "outline-offset": "6px",
+        "--probe-owner": "local-mask",
+        "--probe-mask": "yes",
+        "--probe-provider": "yes",
+        "--probe-provider-root": "yes",
+        "--probe-local-root": "yes"
+      },
+      "maskColor": "rgba(12, 34, 56, 0.5)",
+      "popup": {
+        "outline-offset": "8px",
+        "--probe-owner": "first-popup"
+      },
+      "slots": {
+        "cover": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-cover"
+        },
+        "close": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-close"
+        },
+        "section": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-section"
+        },
+        "footer": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-footer"
+        },
+        "actions": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-actions"
+        },
+        "indicator": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicator"
+        },
+        "indicators": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-indicators"
+        },
+        "header": {
+          "outline-offset": "4px",
+          "--probe-owner": "provider-header"
+        },
+        "title": {
+          "outline-offset": "0px",
+          "--probe-owner": "local-title"
+        },
+        "description": {
+          "outline-offset": "",
+          "--probe-owner": ""
+        }
+      },
+      "next": {
+        "outline-offset": "1px",
+        "--probe-owner": "next"
+      },
+      "previous": null,
+      "portal": [
+        "portal",
+        "portal"
+      ],
+      "samePopup": true,
+      "editor": {
+        "value": "Edited",
+        "same": true,
+        "focus": true,
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "events": [
+        "change:1",
+        "next:0",
+        "change:0",
+        "prev:1"
+      ]
+    }
+  ]
+}

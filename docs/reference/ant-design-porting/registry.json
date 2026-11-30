@@ -24052,6 +24052,8 @@
         "src/lib/vendor/tour.css",
         "tests/package/tour/tour.ssr.test.ts",
         "tests/browser/tour/tour.spec.ts",
+        "tests/browser/tour/tour-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-tour-css-object-reference.json",
         "tests/browser/fixtures/TourFixtures.svelte",
         "src/lib/popup/popup-portal.dom.ts",
         "src/lib/popup/popup-position.engine.ts",
@@ -24132,9 +24134,11 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/tour/tour.engine.test.ts",
-            "tests/browser/tour/tour.spec.ts"
+            "tests/browser/tour/tour.spec.ts",
+            "tests/browser/tour/tour-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-tour-css-object-reference.json"
           ],
-          "note": "Context/local class/style callbacks получают raw props с merged step primary class. Root styles относятся к mask; step semantic objects заменяют panel slots. Locale.tour и исходный Tour alias, global.close, light/dark/compact; body portal сохраняет физическое направление контейнера при RTL config, как upstream."
+          "note": "Context/local class/style callbacks получают raw props с merged step primary class. Root styles относятся к mask; step semantic objects заменяют panel slots. Пять повторяемых замеров React UMD 6.6.8 подтверждают CSS objects для mask, panel и navigation buttons, очистку отдельных свойств, портал, сохранение узлов, draft, focus, selection и порядок callbacks. Пользовательский renderPanel получает CSS text. Locale.tour и исходный Tour alias, global.close, light/dark/compact; body portal сохраняет физическое направление контейнера при RTL config, как upstream."
         },
         {
           "id": "ssr-lifecycle",
