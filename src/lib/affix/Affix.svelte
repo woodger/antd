@@ -4,6 +4,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { getAffixPrefixCss } from './affix-prefix.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { AffixPosition, AffixProps, AffixUpdatePosition } from './affix.types';
@@ -26,8 +27,12 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefix !== 'ant-affix');
   let prefixCss = $derived(runtimeStyles && getAffixPrefixCss(prefix));
-  let wrapperStyle = $derived(config.affix?.style
-    ? [config.affix.style, style].filter(Boolean).join(';') : style);
+  let wrapperStyle = $derived.by(() => {
+    const shared = config.affix?.style;
+    if (!shared && typeof style === 'string') return style;
+
+    return inlineStyleText(shared, style) || undefined;
+  });
   let content = $state<HTMLDivElement>();
   let position = $state<AffixPosition>();
   let runtime = $state.raw<ReturnType<typeof createAffixRuntime>>();

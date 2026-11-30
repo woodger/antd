@@ -28377,9 +28377,12 @@
             "src/lib/affix/affix.types.ts",
             "tests/package/affix/affix-config.ssr.test.ts",
             "tests/browser/affix/affix-config.spec.ts",
-            "tests/browser/fixtures/ant-design-affix-config-reference.json"
+            "tests/browser/fixtures/ant-design-affix-config-reference.json",
+            "tests/browser/fixtures/ant-design-affix-css-object-reference.json",
+            "tests/browser/affix/affix-css-object.spec.ts",
+            "tests/package/affix/affix-css-object.ssr.test.ts"
           ],
-          "note": "Common class/style относятся к outer wrapper; local class идёт перед context, local style имеет приоритет. Undefined наследует, {} очищает, nested record заменяется целиком. Public AffixConfig экспортирован. Шесть official UMD presets фиксируют wrapper styles/classes и fixed/unfixed CSS/geometry; native light/dark/compact сохраняются. Config updates сохраняют DOM/ref/draft/selection/focus, placeholder и onChange; prefix/theme scopes независимы."
+          "note": "Common class/style относятся к outer wrapper; local class идёт перед context, local style имеет приоритет. Undefined наследует, {} очищает, nested record заменяется целиком. Public AffixConfig экспортирован. CSS-объекты сливаются по свойствам. Два одинаковых прогона UMD фиксируют локальные стили, очистку свойств и возврат настроек провайдера на той же закреплённой панели. SSR отдельно проверяет отсутствие чтения scroll target и начальной fixed geometry. Шесть official UMD presets фиксируют wrapper styles/classes и fixed/unfixed CSS/geometry; native light/dark/compact сохраняются. Config updates сохраняют DOM/ref/draft/selection/focus, placeholder и onChange; prefix/theme scopes независимы."
         },
         {
           "id": "local-prefix",

@@ -890,6 +890,11 @@
     "root": "affix-config-fixture"
   },
   {
+    "id": "affix-css-object",
+    "module": "./AffixCssObjectFixtures.svelte",
+    "root": "affix-css-object-fixture"
+  },
+  {
     "id": "target-container",
     "module": "./TargetContainerFixtures.svelte",
     "root": "target-container-fixture"
