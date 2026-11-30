@@ -4,6 +4,7 @@
   import RenderContent from '../RenderContent.svelte';
   import Skeleton from '../skeleton/Skeleton.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
     getDrawerPanelSemanticProps, hasDrawerContent, resolveDrawerClose, resolveDrawerSemantics
   } from './drawer-panel.engine';
@@ -62,7 +63,7 @@
       control.placement === 'end' && `${prefix}-close-end`,
       classes.close
     ]}
-    style={styles.close}
+    style={inlineStyleText(styles.close) || undefined}
     disabled={control.disabled}
     onclick={control.disabled ? undefined : requestClose}>
     {#if control.icon === undefined}<Icon name="close" />
@@ -73,26 +74,27 @@
 {#if hasTitle || close || hasExtra}
   <div data-ant-drawer-header class={[
     `${prefix}-header`, closeOnly && `${prefix}-header-close-only`, classes.header
-  ]} style={styles.header}>
+  ]} style={inlineStyleText(styles.header) || undefined}>
     <div data-ant-drawer-header-title class={`${prefix}-header-title`}>
       {#if close?.placement === 'start' && close.icon !== null}{@render closeButton(close)}{/if}
       {#if hasTitle}
         <h2 id={titleId} data-ant-drawer-title
-          class={[`${prefix}-title`, classes.title]} style={styles.title}>
+          class={[`${prefix}-title`, classes.title]} style={inlineStyleText(styles.title) || undefined}>
           <RenderContent value={title} />
         </h2>
       {/if}
     </div>
     {#if hasExtra}<div data-ant-drawer-extra class={[`${prefix}-extra`, classes.extra]}
-      style={styles.extra}><RenderContent value={extra} /></div>{/if}
+      style={inlineStyleText(styles.extra) || undefined}><RenderContent value={extra} /></div>{/if}
     {#if close?.placement === 'end' && close.icon !== null}{@render closeButton(close)}{/if}
   </div>
 {/if}
-<div data-ant-drawer-body class={[`${prefix}-body`, classes.body]} style={styles.body}>
+<div data-ant-drawer-body class={[`${prefix}-body`, classes.body]}
+  style={inlineStyleText(styles.body) || undefined}>
   {#if loading}
     <Skeleton active title={false} paragraph={{ rows: 5 }}
       class="ant-svelte-drawer-loading" rootClassName={`${prefix}-body-skeleton`} />
   {:else}{@render children?.()}{/if}
 </div>
 {#if hasFooter}<div data-ant-drawer-footer class={[`${prefix}-footer`, classes.footer]}
-  style={styles.footer}><RenderContent value={footer} /></div>{/if}
+  style={inlineStyleText(styles.footer) || undefined}><RenderContent value={footer} /></div>{/if}

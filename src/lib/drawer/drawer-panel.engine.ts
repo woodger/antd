@@ -1,5 +1,7 @@
 // Allows content settings, buttons and semantic slots. Attributes and styles go to the node that
 // owns them, even when Drawer is transferred through the portal.
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   DrawerClosable, DrawerClosableConfig, DrawerCloseIcon, DrawerConfig, DrawerContent, DrawerProps,
   DrawerSemantic, DrawerSemanticSlots
@@ -118,7 +120,7 @@ export function getDrawerPanelSemanticProps(
 }
 
 /** Calculates the transferred object or callback from props of the corresponding stage. */
-function resolveSemantic(value: DrawerSemantic | undefined, props: DrawerProps) {
+function resolveSemantic<Value>(value: DrawerSemantic<Value> | undefined, props: DrawerProps) {
   return typeof value === 'function' ? value({ props }) : value;
 }
 
@@ -133,16 +135,16 @@ export function resolveDrawerSemantics(
   const providerStyles = resolveSemantic(config?.styles, props);
   const localStyles = resolveSemantic(props.styles, props);
   const classes: DrawerSemanticSlots = {};
-  const styles: DrawerSemanticSlots = {};
+  const styles: DrawerSemanticSlots<CSSStyle> = {};
   const slots = part === 'shell' ? shellSlots : panelSlots;
 
   for (const slot of slots) {
     classes[slot] = [providerClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-    styles[slot] = [
+    styles[slot] = mergeInlineStyleLayers(
       providerStyles?.[slot],
       slot === 'section' ? config?.style : undefined,
       localStyles?.[slot]
-    ].filter(Boolean).join(';') || undefined;
+    ) || undefined;
   }
 
   return { classes, styles };

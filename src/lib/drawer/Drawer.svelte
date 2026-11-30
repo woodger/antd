@@ -14,7 +14,7 @@
   import { useWatermarkPanel } from '../watermark/watermark-context';
   import { createDrawerDialog, type DrawerTransitionOptions } from './drawer.dom';
   import type { CssMotionState } from '../motion/css-motion.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
     DEFAULT_DRAWER_PUSH_DISTANCE, DEFAULT_DRAWER_SIZE,
     getDrawerPushDistance, getDrawerPushOffset, getDrawerSize, isDrawerHorizontal,
@@ -109,11 +109,11 @@
   let maskCss = $state.raw<CssMotionState>({});
   let maskRequested = $state(false);
   let maskSeen = $state(false);
-  const wrapperStyle = $derived(serializeInlineStyleLayers([
+  const wrapperStyle = $derived(inlineStyleText(
     panelCss.style,
     pushOffset && `translate:${pushOffset}`,
     styles.wrapper
-  ]));
+  ) || undefined);
   const watermarkPanel = useWatermarkPanel();
   const generatedId = $props.id();
   let dialog = $state<HTMLDialogElement>();
@@ -161,18 +161,18 @@
     movingOrVisibleMask || maskMotion.forceRender
     || maskMotion.removeOnLeave === false && (!maskMotion.leavedClassName || maskSeen)
   ) : interaction.mask.enabled);
-  const maskStyle = $derived(serializeInlineStyleLayers([
+  const maskStyle = $derived(inlineStyleText(
     maskCss.style,
     maskMotion && !movingOrVisibleMask && !maskAfterLeave ? 'display:none' : undefined,
     styles.mask
-  ]));
-  const dialogStyle = $derived([
+  ) || undefined);
+  const dialogStyle = $derived(inlineStyleText(
     componentTheme.style,
     layer.style,
     styles.root,
     style,
     rootStyle
-  ].filter(Boolean).join(';') || undefined);
+  ) || undefined);
   const container = createDialogContainer(() => ({
     component: 'drawer',
     open,
@@ -517,11 +517,11 @@
         `${componentPrefix}-resizable-dragger-${horizontal ? 'horizontal' : 'vertical'}`,
         resizing && `${componentPrefix}-resizable-dragger-dragging`,
         classes.dragger
-      ]} style={styles.dragger} {@attach connectResizeHandle}></div>{/if}
+      ]} style={inlineStyleText(styles.dragger) || undefined} {@attach connectResizeHandle}></div>{/if}
       {#snippet section()}
         <div {...sectionEvents} data-ant-drawer-section
           class={[`${componentPrefix}-section`, config.drawer?.class, classes.section]}
-          style={styles.section} {@attach bindPanel} {@attach watermarkPanel}
+          style={inlineStyleText(styles.section) || undefined} {@attach bindPanel} {@attach watermarkPanel}
           ontransitionend={event => runtime?.end('panel', event)}
           onanimationend={event => runtime?.end('panel', event)}>
           <DrawerPanel {props} prefix={componentPrefix} {titleId} {requestClose} />

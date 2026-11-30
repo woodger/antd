@@ -178,14 +178,23 @@ the section is removed.
 the function receives wrapper props with resolved mask and focus
 settings. For `header`, `title`, `extra`, `body`, `footer`, and
 `close`, it receives section props with inherited `closable` if
-omitted locally. `styles` accepts CSS strings.
+omitted locally. `styles` slots, `style`, and `rootStyle` accept
+CSS text or objects. In a CSS object, `null` or an empty string
+clears a property supplied by an earlier layer.
 
 Provider and instance slot classes accumulate.
 `ConfigProvider.drawer.class` adds a section class, and its
 `style` applies between the provider and instance slot styles.
-`rootClassName` adds to the dialog class. `rootStyle` applies after
-`styles.root` and `style`. [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-drawer-panel-reference.json) ·
+The Drawer instance's `style` applies to the native dialog.
+Use `styles.section` for the section. `rootClassName` adds to the
+dialog class, and `rootStyle` applies after `styles.root` and
+`style`. [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-drawer-panel-reference.json) ·
 [Chromium](../../../tests/browser/drawer/drawer-panel.spec.ts) · [SSR](../../../tests/package/drawer/drawer-panel.ssr.test.ts) · [Hydration](../../../tests/browser/drawer/drawer-panel-hydration.spec.ts)
+
+The CSS object comparison covers the root, wrapper, mask, and
+all section parts. Updating their layers after hydration
+preserves editor identity, value, selection, and focus.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-drawer-css-object-reference.json) · [Browser test](../../../tests/browser/drawer/drawer-css-object.spec.ts)
 
 ## Motion and theme
 

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Drawer and its provider styles.
 - Accept CSS objects in Modal, confirmations, and their provider styles.
 - Accept CSS objects in Affix and its provider styles.
 - Accept CSS objects in Tabs panel motion callbacks and event styles.

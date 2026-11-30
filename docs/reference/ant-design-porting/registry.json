@@ -25288,6 +25288,8 @@
         "src/lib/drawer/drawer-panel.engine.ts",
         "tests/browser/fixtures/DrawerPanelFixtures.svelte",
         "tests/browser/fixtures/ant-design-drawer-panel-reference.json",
+        "tests/browser/fixtures/ant-design-drawer-css-object-reference.json",
+        "tests/browser/drawer/drawer-css-object.spec.ts",
         "tests/browser/drawer/drawer-panel.spec.ts",
         "tests/browser/drawer/drawer-panel-hydration.spec.ts",
         "tests/package/drawer/drawer-panel.ssr.test.ts",
@@ -25345,11 +25347,13 @@
             "src/lib/drawer/drawer.types.ts",
             "tests/browser/fixtures/DrawerPanelFixtures.svelte",
             "tests/browser/fixtures/ant-design-drawer-panel-reference.json",
+            "tests/browser/fixtures/ant-design-drawer-css-object-reference.json",
+            "tests/browser/drawer/drawer-css-object.spec.ts",
             "tests/browser/drawer/drawer-panel.spec.ts",
             "tests/browser/drawer/drawer-panel-hydration.spec.ts",
             "tests/package/drawer/drawer-panel.ssr.test.ts"
           ],
-          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 покрывают 24 профиля и 48 кадров. Отдельные два прогона подтверждают приоритет transform и opacity в четырёх состояниях перехода и порядок afterOpenChange. Кнопка учитывает logical placement, disabled, locale/ARIA и приоритет иконок. Loading заменяет тело активным Skeleton из пяти строк. drawerRender переиспользует или заменяет секцию, bind:panelRef следует её lifecycle. Semantic callbacks получают props оболочки и содержимого раздельно. CSS declarations, snippets и bindable ref следуют публичным контрактам Svelte. Прежние class/style остаются на нативном dialog; ConfigProvider.drawer.class/style оформляют секцию. Проверены RTL, custom prefix, forceRender, destroyOnHidden и строгая гидратация."
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 покрывают 24 профиля и 48 кадров. Отдельные два прогона подтверждают приоритет transform и opacity в четырёх состояниях перехода и порядок afterOpenChange. Кнопка учитывает logical placement, disabled, locale/ARIA и приоритет иконок. Loading заменяет тело активным Skeleton из пяти строк. drawerRender переиспользует или заменяет секцию, bind:panelRef следует её lifecycle. Semantic callbacks получают props оболочки и содержимого раздельно. CSS declarations, snippets и bindable ref следуют публичным контрактам Svelte. Прежние class/style остаются на нативном dialog; ConfigProvider.drawer.class/style оформляют секцию. С CSS-объектами проверены все слоты и восстановление значений провайдера при обновлении. После строгой гидратации обновления сохраняют редактор, текст, выделение и фокус. Проверены RTL, custom prefix, forceRender, destroyOnHidden и строгая гидратация."
         },
         {
           "id": "panel-dom",
