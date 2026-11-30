@@ -154,6 +154,7 @@ async function act(page: Page, action: string) {
 for (const { profile, states } of source.cases) {
   test('Table pagination matches Ant Design for ' + profile.id, async ({ page }) => {
     await page.goto(fixture + profile.id);
+    await expect(page.locator(`${root} ${table}`)).toBeAttached();
 
     for (const { action, state } of states) {
       if (action) {
