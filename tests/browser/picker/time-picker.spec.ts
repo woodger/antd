@@ -336,10 +336,20 @@ test('TimePicker combines source semantic layers, themes, RTL and nested config 
     'data-type',
     'time'
   );
-  const hour = await popup(page).locator('[data-type="hour"]').boundingBox();
-  const minute = await popup(page).locator('[data-type="minute"]').boundingBox();
+  // The popup can still move while its columns are being laid out.
+  await expect.poll(() => popup(page).evaluate(panel => {
+    const hour = panel.querySelector('[data-type="hour"]');
+    const minute = panel.querySelector('[data-type="minute"]');
+    if (!hour || !minute) {
+      return Number.POSITIVE_INFINITY;
+    }
 
-  expect(hour!.x).toBeLessThan(minute!.x);
+    const hourBounds = hour.getBoundingClientRect();
+    const minuteBounds = minute.getBoundingClientRect();
+
+    return hourBounds.x - minuteBounds.x;
+  })).toBeLessThan(0);
+
   await unit(page, 'hour 13').click();
   await unit(page, 'ОК').click();
   await control(page, 'Replace time picker config').check();
