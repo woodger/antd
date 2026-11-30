@@ -1,6 +1,8 @@
 // Manages CSSMotion for a Tree group. DOM, callbacks, and visibility state share a revision for the
 // active transition.
 // CSSMotion @rc-component/motion 1.3.3; MIT, vendor/LICENSE.rc-motion.
+import { inlineStyleText } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import { getTreeMotionClassName } from './tree-motion.engine';
 import type { TreeMotionConfig, TreeMotionEvent } from './tree-motion.types';
 
@@ -10,6 +12,16 @@ export interface TreeGroupMotionState {
   running: boolean;
   className?: string;
   style?: string;
+}
+
+/** Suppresses transitions for a prepared start unless the start hook overrides that property. */
+function serializeStartStyle(style: CSSStyle | void, prepared: boolean) {
+  let transition: CSSStyle | undefined;
+  if (prepared) {
+    transition = style && typeof style === 'object' ? { transition: 'none' } : 'transition:none';
+  }
+
+  return inlineStyleText(transition, style || undefined) || undefined;
 }
 
 /** DOM phases of the group with cancellation RAF, prepare Promise, deadline and late end events. */
@@ -135,18 +147,18 @@ export function createTreeGroupMotion(
         if (!active || current !== revision) {
           return;
         }
-        style = handlers().prepare ? ['transition:none', result].filter(Boolean).join(';')
-          : result || undefined;
+        style = serializeStartStyle(result, Boolean(handlers().prepare));
         update(true);
         if (!active || current !== revision) {
           return;
         }
         nextFrame(() => {
           step = 'active';
-          style = handlers().active?.(node, null) || undefined;
+          const result = handlers().active?.(node, null);
           if (!active || current !== revision) {
             return;
           }
+          style = inlineStyleText(result || undefined) || undefined;
           update();
           if (config.motionDeadline && config.motionDeadline > 0) {
             deadline = view.setTimeout(() => {

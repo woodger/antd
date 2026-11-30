@@ -21,3 +21,11 @@ export function readTreeMotion(prefix: string) {
     } : null
   };
 }
+
+/** Records authored declarations and the rows held by the current motion group. */
+export function readTreeMotionStyles(group: HTMLElement, properties: readonly string[]) {
+  const entries = properties.map(name => [name, group.style.getPropertyValue(name)]);
+  const titles = [...group.querySelectorAll('.ant-tree-title')].map(title => title.textContent);
+
+  return { css: Object.fromEntries(entries), titles };
+}

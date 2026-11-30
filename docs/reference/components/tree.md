@@ -340,7 +340,13 @@ immediately.
 
 `motionName` accepts a string or an object of phase names.
 Prepare hooks may return a Promise. Start and active hooks
-receive the group DOM and `event=null` and return a CSS string.
+receive the group DOM and `event=null` and can return CSS text
+or an object. A start with a prepare hook defaults to
+`transition: none`. The start callback can override it or clear
+it with `transition: null` in a CSS object. Active styles replace
+start styles. `eventProps.style` accepts the same formats for the
+settled group. [React measurements](../../../tests/browser/fixtures/ant-design-tree-motion-css-object-reference.json) · [Browser tests](../../../tests/browser/tree/tree-motion-css-object.spec.ts)
+
 End hooks receive a native transition or animation event or
 `{deadline:true}`. `false` keeps the group active. Default collapse
 ignores opacity end and finishes on height end or deadline.
