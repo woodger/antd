@@ -156,7 +156,8 @@ the table and pagers inside Spin become `inert`. `delay` defers the
 indicator. When loading ends, Spin restores editor focus if the user
 left focus on Spin. Pagers and the table remain siblings in the
 same Spin container in every loading mode. Table theme tokens and
-`styles.root` apply within the container. [Spin](./spin.md)
+`styles.root` apply within the container. CSS objects in `loading.styles.container`
+apply after the restored Table theme variables. [Spin](./spin.md)
 
 With object `loading` and omitted or `null` `dataSource`, the empty
 cell has no label until loading completes. An explicit empty array

@@ -50,7 +50,7 @@
   } from './table.engine';
   import { flattenTableRows, type TableRow } from './table-tree.engine';
   import type { SpinSemanticInfo } from '../spin/spin.types';
-  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import type { RenderEmptyContent } from '../types';
   import type {
@@ -935,8 +935,8 @@
   function getLoadingStyles(info: SpinSemanticInfo) {
     const options = spinOptions?.styles;
     const styles = typeof options === 'function' ? options(info) : options;
-    const container = appendSemanticStyle(spinTheme?.content, styles?.container);
-    return { ...styles, container: container ?? undefined };
+    const container = mergeInlineStyleLayers(spinTheme?.content, styles?.container);
+    return { ...styles, container: container || undefined };
   }
 
   function readTableData(sorts: readonly TableSortState[], selected: TableFilters) {

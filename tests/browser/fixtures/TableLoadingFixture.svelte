@@ -9,6 +9,7 @@
 
   interface Row { key: string; name: string; }
   const query = new URLSearchParams(globalThis.location?.search);
+  const cssObjectStyles = query.has('css-object');
   let {
     profileId = query.get('profile') ?? 'omitted',
     initiallyIdle = query.has('idle'),
@@ -51,7 +52,9 @@
       size,
       indicator: profile.indicator ? customIndicator : undefined,
       classNames: profile.semantic ? semanticClasses : undefined,
-      styles: profile.semantic ? {
+      styles: cssObjectStyles ? {
+        container: { paddingInlineStart: 3, '--probe-table-spin': 'active' }
+      } : profile.semantic ? {
         root: 'margin-inline-start:5px', section: 'color:#123456', container: 'min-width:2px'
       } : undefined
     };

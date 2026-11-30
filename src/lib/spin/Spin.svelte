@@ -2,6 +2,8 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { createSpinModel, normalizeSpinDelay } from './spin.model.svelte.js';
   import { createSpinFocus } from './spin.dom';
   import { advanceSpinPercent } from './spin-percent.engine';
@@ -104,21 +106,28 @@
     const localClasses = typeof classNames === 'function' ? classNames(semanticInfo) : classNames;
     const localStyles = typeof styles === 'function' ? styles(semanticInfo) : styles;
     const classes: SpinSemanticSlots = {};
-    const slots: SpinSemanticSlots = {};
+    const slots: SpinSemanticSlots<CSSStyle> = {};
 
     for (const slot of [
       'root', 'section', 'indicator', 'description', 'container'
     ] as const) {
       classes[slot] = [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
+      slots[slot] = mergeInlineStyleLayers(
         contextStyles?.[slot],
-        slot === 'root' && config.spin?.style,
+        slot === 'root' ? config.spin?.style : undefined,
         localStyles?.[slot]
-      ].filter(Boolean).join(';');
+      );
     }
 
     return { classes, styles: slots };
   });
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style,
+    semantics.styles.root,
+    nested ? undefined : semantics.styles.section,
+    style
+  ));
+  let indicatorStyle = $derived(inlineStyleText(semantics.styles.indicator));
 
   $effect(() => {
     const node = host;
@@ -208,15 +217,15 @@
 {#snippet visual()}
   {#if resolvedIndicator}
     <span class={[`${prefix}-dot`, semantics.classes.indicator]}
-      style={semantics.styles.indicator} aria-hidden="true" data-ant-spin-part="custom">
+      style={indicatorStyle} aria-hidden="true" data-ant-spin-part="custom">
       {@render resolvedIndicator({ percent: resolvedPercent, prefixCls: prefix,
         class: [`${prefix}-dot`, semantics.classes.indicator].filter(Boolean).join(' '),
-        style: semantics.styles.indicator })}
+        style: indicatorStyle })}
     </span>
   {:else}
     <span class={[`${prefix}-dot-holder`, semantics.classes.indicator,
       (resolvedPercent ?? 0) > 0 && `${prefix}-dot-holder-hidden`]}
-      style={semantics.styles.indicator} data-ant-spin-part="holder" aria-hidden="true">
+      style={indicatorStyle} data-ant-spin-part="holder" aria-hidden="true">
       <span class={`${prefix}-dot ${prefix}-dot-spin`} data-ant-spin-part="dot" aria-hidden="true">
         {#each [1, 2, 3, 4] as dot (dot)}<i class={`${prefix}-dot-item`} data-ant-spin-part="item"></i>{/each}
       </span>
@@ -225,7 +234,7 @@
   {/if}
   {#if hasDescription}
     <div class={[`${prefix}-description`, semantics.classes.description]}
-      style={semantics.styles.description}
+      style={inlineStyleText(semantics.styles.description)}
       data-ant-spin-part="description">{#if typeof description === 'function'}{@render description()}{:else if typeof description !== 'boolean'}{description}{/if}</div>
   {:else if description === 0}0{/if}
 {/snippet}
@@ -248,12 +257,11 @@
     config.direction === 'rtl' && `${prefix}-rtl`, rootClassName, semantics.classes.root,
     !nested && [`${prefix}-section`, semantics.classes.section],
     config.spin?.class, className
-  ]} style={[componentTheme.style, semantics.styles.root, !nested && semantics.styles.section,
-    style].filter(Boolean).join(';') || undefined} {...rest}>
+  ]} style={rootStyle || undefined} {...rest}>
   {#if visible}
     {#if nested}
       <div class={[`${prefix}-section`, semantics.classes.section]}
-        style={semantics.styles.section} data-ant-spin-part="section"
+        style={inlineStyleText(semantics.styles.section)} data-ant-spin-part="section"
         role={hasChildren && announce ? 'status' : undefined}
         aria-live={hasChildren && announce ? 'polite' : undefined}
         aria-atomic={hasChildren && announce || undefined}
@@ -262,6 +270,6 @@
     {:else}{@render visual()}{/if}
   {/if}
   {#if hasChildren}<div bind:this={content} class={[`${prefix}-container`, semantics.classes.container]}
-    style={semantics.styles.container} data-ant-spin-part="container" inert={spinning}
+    style={inlineStyleText(semantics.styles.container)} data-ant-spin-part="container" inert={spinning}
     aria-busy={spinning}>{#if typeof children === 'function'}{@render children()}{:else if typeof children !== 'boolean'}{children}{/if}</div>{/if}
 </div>

@@ -42,7 +42,8 @@ JavaScript animation. Wrapper height follows its content.
 `description` accepts a string, number, or passive Snippet. `indicator` is
 a passive Snippet that replaces the four dots. It receives
 `{ percent, prefixCls, class, style }`. Existing Snippets without parameters
-keep working. Svelte applies the dot class and semantic style to a decorative
+keep working. The snippet’s style is CSS text for a native style attribute.
+Svelte applies the dot class and semantic style to a decorative
 `span` around the Snippet's content, since it has no equivalent to React's
 `cloneElement` for the content. Strings are escaped. The indicator is
 decorative, without controls or Tab stops. `id`, `class`, and `style` apply
@@ -102,6 +103,8 @@ and `fullscreen`, and a numeric `percent`. Slots are `root`, `section`,
 `indicator`, `description`, and `container`. Styles apply in this order:
 provider `styles.root`, provider `style`, and local `styles.root`. A
 standalone Spin then receives `section` styles. Local `style` comes last.
+The provider and Spin accept CSS objects and CSS text. An empty or null
+property clears the inherited property.
 `rootClassName`, native attributes and events, `bind:nativeElement`, and
 `bind:ref` with `nativeElement` are preserved on updates. Refs are cleared
 on unmount.

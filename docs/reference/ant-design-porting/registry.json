@@ -19554,6 +19554,9 @@
         "tests/package/empty/empty.ssr.test.ts",
         "tests/browser/empty/empty.spec.ts",
         "tests/browser/empty/empty-source.spec.ts",
+        "tests/browser/style/feedback-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+        "tests/package/style/feedback-css-object.ssr.test.ts",
         "tests/browser/fixtures/ant-design-empty-reference.json",
         "tools/ant-design-css-recipes.json"
       ],
@@ -19578,9 +19581,12 @@
             "src/lib/empty/empty.component.ts",
             "src/lib/empty/empty.types.ts",
             "tests/package/empty/empty.ssr.test.ts",
-            "tests/browser/empty/empty-source.spec.ts"
+            "tests/browser/empty/empty-source.spec.ts",
+            "tests/browser/style/feedback-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+            "tests/package/style/feedback-css-object.ssr.test.ts"
           ],
-          "note": "PRESENTED_IMAGE_DEFAULT/SIMPLE соответствуют сохранённым aliases. URL img получает исходные alt/draggable; 0 и true следуют isReactRenderable 1.14.0. ConfigProvider.empty image/class/style и object/function slots root/image/description/footer; raw callback props, local→context image fallback, nested record replacement. Source root style order, local prefix/rootClassName и bind:nativeElement/ref; cleanup после unmount и SSR без присваивания refs."
+          "note": "PRESENTED_IMAGE_DEFAULT/SIMPLE соответствуют сохранённым aliases. URL img получает исходные alt/draggable; 0 и true следуют isReactRenderable 1.14.0. ConfigProvider.empty image/class/style и object/function slots root/image/description/footer; raw callback props, local→context image fallback, nested record replacement. Source root style order, local prefix/rootClassName и bind:nativeElement/ref; cleanup после unmount и SSR без присваивания refs. Три кадра React UMD 6.6.8 подтверждают применение, очистку и откат отдельных свойств CSS objects при сохранении footer input, draft, focus и selection."
         },
         {
           "id": "theme-paint",
@@ -21999,7 +22005,7 @@
             "tests/package/table/table-loading.ssr.test.ts",
             "tests/package/table/table-loading.types.ts"
           ],
-          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали 42 браузерных состояния и 14 SSR-снимков. Объект loading делегируется Spin, включая size, delay, percent, fullscreen, description, indicator и semantic styles. Исходный placeholder зависит от отсутствия данных и запроса загрузки до delay. Нативный Spin блокирует собственные controls и snippets через inert, отменяет отложенный индикатор и возвращает удержанный фокус; проверены браузер, SSR без таймеров и строгая гидратация редактора. Таблица сохраняет свои CSS-токены внутри Spin при стандартном и пользовательском префиксе. Boolean loading сохраняет согласованный отдельный статус и скрытие пустого описания для явно пустого массива."
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали 42 браузерных состояния и 14 SSR-снимков. Объект loading делегируется Spin, включая size, delay, percent, fullscreen, description, indicator и semantic styles. Исходный placeholder зависит от отсутствия данных и запроса загрузки до delay. Нативный Spin блокирует собственные controls и snippets через inert, отменяет отложенный индикатор и возвращает удержанный фокус; проверены браузер, SSR без таймеров и строгая гидратация редактора. Таблица сохраняет свои CSS-токены внутри Spin при стандартном и пользовательском префиксе. CSS objects в loading.styles.container применяются поверх восстановленных CSS variables и удаляются после загрузки с возвратом фокуса и черновика. Boolean loading сохраняет согласованный отдельный статус и скрытие пустого описания для явно пустого массива."
         },
         {
           "id": "element-components",
@@ -27831,6 +27837,9 @@
         "tests/package/result/result.ssr.test.ts",
         "tests/browser/result/result.spec.ts",
         "tests/browser/result/result-source.spec.ts",
+        "tests/browser/style/feedback-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+        "tests/package/style/feedback-css-object.ssr.test.ts",
         "tests/browser/fixtures/ant-design-result-reference.json",
         "tools/ant-design-css-recipes.json",
         "docs/reference/components/result.md",
@@ -27872,9 +27881,12 @@
             "src/lib/result/Result.svelte",
             "src/lib/config-provider/ConfigProvider.svelte",
             "tests/package/result/result.ssr.test.ts",
-            "tests/browser/result/result-source.spec.ts"
+            "tests/browser/result/result-source.spec.ts",
+            "tests/browser/style/feedback-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+            "tests/package/style/feedback-css-object.ssr.test.ts"
           ],
-          "note": "Slots root/title/subTitle/body/extra/icon; callback props — входные значения с разрешённым status. Root style priority: context styles→context style→local styles→local style. Undefined наследует record, явный объект заменяет целиком; source own values/0 сохранены. Локальные prefixCls/rootClassName, явный role, data/ARIA и bind:nativeElement/ref с очисткой после unmount. Live config/theme/prefix не заменяет root/actions/draft и сохраняет focus/selection."
+          "note": "Slots root/title/subTitle/body/extra/icon; callback props — входные значения с разрешённым status. Root style priority: context styles→context style→local styles→local style. Undefined наследует record, явный объект заменяет целиком; source own values/0 сохранены. Локальные prefixCls/rootClassName, явный role, data/ARIA и bind:nativeElement/ref с очисткой после unmount. Live config/theme/prefix не заменяет root/actions/draft и сохраняет focus/selection. Три кадра React UMD 6.6.8 подтверждают CSS objects для всех slots, включая локальную очистку унаследованных свойств и сохранение body input, draft, focus и selection."
         },
         {
           "id": "theme-tokens",
@@ -28126,6 +28138,9 @@
         "src/lib/spin/spin.ssr.test.ts",
         "tests/browser/spin/spin.spec.ts",
         "tests/browser/spin/spin-source.spec.ts",
+        "tests/browser/style/feedback-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+        "tests/package/style/feedback-css-object.ssr.test.ts",
         "tests/package/spin/spin-source.ssr.test.ts",
         "tests/browser/fixtures/ant-design-spin-source-reference.json",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
@@ -28191,9 +28206,12 @@
           "evidence": [
             "src/lib/config-provider/ConfigProvider.svelte",
             "tests/browser/spin/spin-source.spec.ts",
-            "tests/package/spin/spin-source.ssr.test.ts"
+            "tests/package/spin/spin-source.ssr.test.ts",
+            "tests/browser/style/feedback-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
+            "tests/package/style/feedback-css-object.ssr.test.ts"
           ],
-          "note": "Provider record class/style/indicator/classNames/styles; undefined наследует, явный объект заменяет целиком. Object/function root/section/indicator/description/container получают нормализованные size/spinning/description/fullscreen/percent. Style order: provider slots → provider style → local slots; root → standalone section → local style. RootClassName сохранён. Deprecated tip/wrapperClassName и semantic tip/mask удалены; текущие semantic-профили заново измерены на неизменённом UMD."
+          "note": "Provider record class/style/indicator/classNames/styles; undefined наследует, явный объект заменяет целиком. Object/function root/section/indicator/description/container получают нормализованные size/spinning/description/fullscreen/percent. Style order: provider slots → provider style → local slots; root → standalone section → local style. RootClassName сохранён. Шесть кадров React UMD 6.6.8 подтверждают CSS objects, отдельные root/section в nested, сохранение children и внешнего фокуса. Indicator snippet по-прежнему получает CSS text. Deprecated tip/wrapperClassName и semantic tip/mask удалены; текущие semantic-профили заново измерены на неизменённом UMD."
         },
         {
           "id": "theme-tokens",

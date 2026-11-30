@@ -1,20 +1,21 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type EmptyContent = string | number | boolean | null | Snippet;
 /** default/simple – previous aliases of built-in images; other lines – URL. */
 export type EmptyImage = EmptyContent;
 export type EmptyDescription = EmptyContent;
-export interface EmptySemanticSlots {
-  root?: string;
-  image?: string;
-  description?: string;
-  footer?: string;
+export interface EmptySemanticSlots<Value = string> {
+  root?: Value;
+  image?: Value;
+  description?: Value;
+  footer?: Value;
 }
 export interface EmptySemanticInfo {
   props: EmptyProps;
 }
-export type EmptySemantic = EmptySemanticSlots
-  | ((info: EmptySemanticInfo) => EmptySemanticSlots | undefined);
+export type EmptySemantic<Value = string> = EmptySemanticSlots<Value>
+  | ((info: EmptySemanticInfo) => EmptySemanticSlots<Value> | undefined);
 export interface EmptyRef {
   readonly nativeElement: HTMLDivElement;
 }
@@ -31,12 +32,12 @@ export interface EmptyProps {
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Local CSS prefix. Omission and an empty string inherit ConfigProvider. */
   prefixCls?: string;
   rootClassName?: string;
   classNames?: EmptySemantic;
-  styles?: EmptySemantic;
+  styles?: EmptySemantic<CSSStyle>;
   /** Assigned after mount and cleaned at unmount. */
   nativeElement?: HTMLDivElement;
   ref?: EmptyRef;
