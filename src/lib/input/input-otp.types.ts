@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { ComponentSize } from '../types';
 import type { InputStyle, InputVariant } from './input.types';
 
@@ -63,7 +64,7 @@ export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   /** By default, size ConfigProvider; Compact continues to operate on internal Input. */
   size?: ComponentSize | 'medium';
   disabled?: boolean;
-  status?: 'error' | 'warning' | '';
+  status?: FormValidateStatus;
   /** Priority: local variant, Form, otp, input, global variant, */
   variant?: InputVariant;
   /** Is called for cells, including a focus redirected to the first empty cell. */

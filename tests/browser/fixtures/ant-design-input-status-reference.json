@@ -1,0 +1,74 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "archives": "./ant-design-input-style-reference.json",
+    "captures": 2,
+    "captureSha256": "f718d7fe3be6c808ad42bbdb6664b80bc5eaac84af715f99f2bac3de5a9550b3"
+  },
+  "cases": [
+    {
+      "scenario": "local-success",
+      "status": "success",
+      "controls": {
+        "input": "success",
+        "textarea": "success",
+        "password": "success",
+        "search": "success",
+        "otp": "success"
+      }
+    },
+    {
+      "scenario": "local-validating",
+      "status": "validating",
+      "controls": {
+        "input": "validating",
+        "textarea": "validating",
+        "password": "validating",
+        "search": "validating",
+        "otp": "validating"
+      }
+    },
+    {
+      "scenario": "local-over-error",
+      "status": "success",
+      "context": "error",
+      "controls": {
+        "input": "success",
+        "textarea": "success",
+        "password": "success",
+        "search": "success",
+        "otp": "success"
+      }
+    },
+    {
+      "scenario": "inherited-error",
+      "context": "error",
+      "controls": {
+        "input": "error",
+        "textarea": "error",
+        "password": "error",
+        "search": "error",
+        "otp": "error"
+      }
+    },
+    {
+      "scenario": "empty-under-error",
+      "status": "",
+      "context": "error",
+      "controls": {
+        "input": "error",
+        "textarea": "error",
+        "password": "error",
+        "search": "error",
+        "otp": "error"
+      }
+    }
+  ]
+}

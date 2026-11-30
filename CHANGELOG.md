@@ -23,9 +23,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept CSS objects in the Input family's `style`, `styles`, and provider styles.
 - Accept CSS objects in Button's direct and provider styles, including Search's
   built-in search button.
+- Accept the `success` and `validating` status values in the Input family's
+  public types.
 
 ### Fixed
 
+- Apply the inherited FormItem status to OTP cells when its status is empty.
 - Retain local Input, TextArea, Input.Password, and Input.Search drafts across
   updates to props supplied through spreads.
 - Preserve current Input, Input.Search, and TextArea text on native form reset,

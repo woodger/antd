@@ -24,7 +24,7 @@ callback calls preventDefault(). Bind:nativeElement exposes HTMLTextAreaElement
 for focus, blur, select, setSelectionRange, and reading selectionStart,
 selectionEnd, and selectionDirection.
 
-Size and status=error or warning, Compact, RTL, themes, Form and FormItem disabled,
+Size and status, Compact, RTL, themes, Form and FormItem disabled,
 name and id, required, aria-invalid, and error descriptions inherit existing
 contexts. Explicit props take priority. Form.resetFields restores the bound
 field through the form model. Without allowClear, showCount, or count.show,

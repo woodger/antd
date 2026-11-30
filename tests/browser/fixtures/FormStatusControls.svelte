@@ -18,6 +18,8 @@
   });
   let selected = $state('success');
   let status = $derived(selected === 'automatic' ? undefined : selected as FormValidateStatus);
+  let selectedInputStatus = $state<FormValidateStatus | 'inherit'>('inherit');
+  let inputStatus = $derived(selectedInputStatus === 'inherit' ? undefined : selectedInputStatus);
 
   function seedErrors() {
     model.setFields(names.map(name => ({ name, errors: ['Stored error'] })));
@@ -35,6 +37,15 @@
       <option value="">empty</option>
       <option value="success">success</option>
       <option value="warning">warning</option>
+      <option value="error">error</option>
+      <option value="validating">validating</option>
+    </select>
+  </label>
+  <label>Direct input status
+    <select bind:value={selectedInputStatus}>
+      <option value="inherit">inherit</option>
+      <option value="">empty</option>
+      <option value="success">success</option>
       <option value="validating">validating</option>
     </select>
   </label>
@@ -42,16 +53,16 @@
   <button type="button" onclick={() => model.resetFields()}>Reset control errors</button>
   <Form form={model}>
     <FormItem name="input" validateStatus={status} class="status-control-input">
-      <Input aria-label="Status input" />
+      <Input aria-label="Status input" status={inputStatus} />
     </FormItem>
     <FormItem name="password" validateStatus={status} class="status-control-password">
-      <InputPassword aria-label="Status password" />
+      <InputPassword aria-label="Status password" status={inputStatus} />
     </FormItem>
     <FormItem name="search" validateStatus={status} class="status-control-search">
-      <InputSearch aria-label="Status search" />
+      <InputSearch aria-label="Status search" status={inputStatus} />
     </FormItem>
     <FormItem name="textarea" validateStatus={status} class="status-control-textarea">
-      <TextArea aria-label="Status textarea" />
+      <TextArea aria-label="Status textarea" status={inputStatus} />
     </FormItem>
     <FormItem name="mentions" validateStatus={status} class="status-control-mentions">
       <Mentions aria-label="Status mentions" />
@@ -96,7 +107,7 @@
       <Slider ariaLabelForHandle="Status slider" />
     </FormItem>
     <FormItem name="otp" validateStatus={status} class="status-control-otp">
-      <InputOTP aria-label="Status OTP" />
+      <InputOTP aria-label="Status OTP" status={inputStatus} />
     </FormItem>
     <FormItem name="transfer" validateStatus={status} class="status-control-transfer">
       <Transfer dataSource={[{ key: 'a', title: 'Alpha' }]} />

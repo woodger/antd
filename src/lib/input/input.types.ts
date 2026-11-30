@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { ComponentSize, Variant } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { InputAllowClear, InputCountConfig, InputShowCount } from './input-count.types';
@@ -62,7 +63,7 @@ export interface InputProps extends Omit<
   size?: ComponentSize | 'medium';
   /** Native attribute size; the visual size is set through size. */
   htmlSize?: number;
-  status?: 'error' | 'warning' | '';
+  status?: FormValidateStatus;
   /** Priority: variant, Form, component config, global variant, */
   variant?: InputVariant;
   prefix?: InputContent;

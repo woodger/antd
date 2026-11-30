@@ -24,6 +24,12 @@ style, and hidden apply to the outermost element. ReadOnly, maxLength, autoCompl
 and autoFocus are additional camel-case aliases. Lowercase native attributes
 remain available. Size accepts medium, and htmlSize sets native size separately.
 
+`status` accepts `success`, `validating`, `warning`, `error`, and an
+empty string. Omit it to inherit FormItem. An empty status on Input,
+Password, Search, or TextArea clears its visual status class while keeping
+FormItem's error accessibility. OTP resolves an empty status from FormItem.
+[Pinned status comparison](../../../tests/browser/form/form-status.spec.ts)
+
 In a native form, Input and Input.Search use the current text as the browser's
 reset value. `form.reset()` keeps that text available to `FormData` in the same
 call. When a number input has focus, reset uses the last committed default.

@@ -236,7 +236,7 @@
       bind:inputElement={elements[index]}
       size={resolvedSize}
       disabled={blocked}
-      {status}
+      status={status || undefined}
       variant={appearance}
       {mask}
       {type}

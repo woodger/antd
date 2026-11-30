@@ -4,6 +4,7 @@ import type {
   InputAllowClear as TextAreaAllowClear
 } from './input-count.types';
 import type { HTMLTextareaAttributes } from 'svelte/elements';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { ComponentSize } from '../types';
 import type { InputStyle } from './input.types';
 
@@ -54,7 +55,7 @@ export interface TextAreaProps extends Omit<
   /** Initial local value. Later prop changes do not reinitialize state. */
   defaultValue?: string;
   size?: ComponentSize | 'medium';
-  status?: 'error' | 'warning' | '';
+  status?: FormValidateStatus;
   /** Priority: variant, Form, textArea config, global variant, */
   variant?: TextAreaVariant;
   /** Measures the contents or placeholder; minRows/maxRows limits the height. */

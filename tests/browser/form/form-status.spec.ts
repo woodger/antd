@@ -1,6 +1,8 @@
 import { test, expect } from '../test';
 import { formStatusMetrics } from '../form-status-metrics';
 import reference from '../fixtures/ant-design-form-status-reference.json' with { type: 'json' };
+import inputStatusReference from '../fixtures/ant-design-input-status-reference.json'
+  with { type: 'json' };
 
 for (const { sample, metrics } of reference.cases) {
   test(`Form validation status matches source classes and colors for ${sample.id}`, async ({ page }) => {
@@ -105,4 +107,37 @@ test('Form visual success or empty status retains error accessibility across con
   await expect(page.locator('[class*="status-control-"] [aria-invalid="true"]')).toHaveCount(0);
   await expect(page.locator('[class*="status-control-"] [data-ant-form-invalid="true"]'))
     .toHaveCount(0);
+});
+
+test('Input variants accept direct success and validating status', async ({ page }) => {
+  await page.goto('/?fixture=form-status');
+  await page.getByRole('button', { name: 'Show status controls', exact: true }).click();
+  const fieldStatus = page.getByRole('combobox', { name: 'Direct input status', exact: true });
+  const formStatus = page.getByRole('combobox', { name: 'Control visual status', exact: true });
+  const seedErrors = page.getByRole('button', { name: 'Seed control errors', exact: true });
+
+  for (const sample of inputStatusReference.cases) {
+    if (sample.scenario === 'local-over-error') {
+      await seedErrors.click();
+    }
+    await formStatus.selectOption(sample.context ?? 'automatic');
+    await fieldStatus.selectOption(sample.status ?? 'inherit');
+
+    for (const [kind, source] of Object.entries(sample.controls)) {
+      const item = page.locator(`.status-control-${kind}`);
+      const editors = item.locator('input,textarea');
+      const expected = sample.scenario === 'empty-under-error' && kind !== 'otp' ? '' : source;
+      await expect.poll(() => editors.evaluateAll(nodes => nodes.map(node => {
+        const root = node.closest('.ant-input-affix-wrapper') ?? node;
+        const status = [...root.classList].find(name => name.startsWith('ant-input-status-'));
+        return status?.slice('ant-input-status-'.length) ?? '';
+      }))).toEqual(Array.from({ length: kind === 'otp' ? 6 : 1 }, () => expected));
+
+      if (sample.context === 'error') {
+        await expect(item.locator('[aria-invalid="true"],[data-ant-form-invalid="true"]').first())
+          .toBeAttached();
+        await expect(item.locator('.ant-form-item-explain-error')).toHaveText('Stored error');
+      }
+    }
+  }
 });

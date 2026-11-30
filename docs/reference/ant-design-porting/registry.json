@@ -10221,6 +10221,20 @@
           "note": "На 9b391182 обновление spread со строковым style очищало локальный ввод при отсутствующем value в Input, TextArea, Input.Password и Input.Search. Ant Design 6.6.8 сохраняет черновик при смене авторских props. Svelte удерживает принятый локальный черновик при отсутствии значения владельца. Проверяются ширина, DOM identity, фокус и выделение, сброс связанного значения в undefined и отклонение правки сеттером."
         },
         {
+          "id": "input-validation-status",
+          "title": "Complete validation status union on Input family props",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/input.types.ts",
+            "tests/browser/fixtures/ant-design-input-status-reference.json",
+            "tests/browser/fixtures/FormStatusControls.svelte",
+            "tests/browser/form/form-status.spec.ts",
+            "docs/reference/components/input.md"
+          ],
+          "note": "В двух идентичных замерах Ant Design 6.6.8 на пяти полях success и validating дают классы редактора, явный success имеет приоритет над ошибкой FormItem, пропуск status наследует контекст. Теперь общие типы Input принимают success и validating. OTP наследует ошибку FormItem при пустом status и сохраняет её на ячейках. Input, TextArea, Password и Search сохраняют прежнюю семантику Svelte для пустой строки и снимают визуальный класс, сохраняя метаданные ошибки и ARIA. В React пустая строка наследует контекст на всех пяти полях."
+        },
+        {
           "id": "input-native-reset",
           "title": "Native form reset for Input and TextArea",
           "state": "supported",
