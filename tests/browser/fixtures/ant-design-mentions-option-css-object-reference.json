@@ -1,0 +1,376 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "3856eb6733c5826ef49e58a763158060ee73777e9f207eeff2eb56d61a2c1bb5"
+  },
+  "settings": {
+    "options": [
+      {
+        "value": "alice",
+        "label": "Alice",
+        "key": "alice"
+      },
+      {
+        "value": "alex",
+        "label": "Alex",
+        "key": "alex",
+        "disabled": true
+      },
+      {
+        "value": "alfred",
+        "label": "Alfred",
+        "key": "alfred"
+      },
+      {
+        "value": "bob",
+        "label": "Bob",
+        "key": "bob"
+      }
+    ],
+    "phases": [
+      {
+        "option": {
+          "outlineOffset": 0,
+          "fontWeight": 650,
+          "color": "rgb(25, 55, 95)",
+          "--probe-row": "initial"
+        }
+      },
+      {
+        "option": {
+          "outlineOffset": null,
+          "fontWeight": null,
+          "color": null,
+          "--probe-row": ""
+        }
+      },
+      {
+        "option": {
+          "outlineOffset": 3,
+          "--probe-row": "final"
+        }
+      }
+    ],
+    "parts": {
+      ".probe-option": [
+        "outline-offset",
+        "font-weight",
+        "color",
+        "--probe-row"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "profile": "mentions",
+      "frames": [
+        {
+          "slots": {
+            ".probe-option": [
+              {
+                "own": {
+                  "outline-offset": "0px",
+                  "font-weight": "650",
+                  "color": "rgb(25, 55, 95)",
+                  "--probe-row": "initial"
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "0px",
+                  "font-weight": "650",
+                  "color": "rgb(25, 55, 95)",
+                  "--probe-row": "initial"
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "0px",
+                  "font-weight": "650",
+                  "color": "rgb(25, 55, 95)",
+                  "--probe-row": "initial"
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "query": "@al",
+            "selection": [
+              3,
+              3
+            ],
+            "active": "Alfred",
+            "rows": [
+              "Alice",
+              "Alex",
+              "Alfred"
+            ],
+            "events": [
+              [
+                "change",
+                "@"
+              ],
+              [
+                "search",
+                "",
+                "@"
+              ],
+              [
+                "change",
+                "@a"
+              ],
+              [
+                "search",
+                "a",
+                "@"
+              ],
+              [
+                "change",
+                "@al"
+              ],
+              [
+                "search",
+                "al",
+                "@"
+              ]
+            ]
+          }
+        },
+        {
+          "slots": {
+            ".probe-option": [
+              {
+                "own": {
+                  "outline-offset": "",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": ""
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": ""
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": ""
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "query": "@al",
+            "selection": [
+              3,
+              3
+            ],
+            "active": "Alfred",
+            "rows": [
+              "Alice",
+              "Alex",
+              "Alfred"
+            ],
+            "events": [
+              [
+                "change",
+                "@"
+              ],
+              [
+                "search",
+                "",
+                "@"
+              ],
+              [
+                "change",
+                "@a"
+              ],
+              [
+                "search",
+                "a",
+                "@"
+              ],
+              [
+                "change",
+                "@al"
+              ],
+              [
+                "search",
+                "al",
+                "@"
+              ]
+            ]
+          }
+        },
+        {
+          "slots": {
+            ".probe-option": [
+              {
+                "own": {
+                  "outline-offset": "3px",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": "final"
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "3px",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": "final"
+                },
+                "same": true
+              },
+              {
+                "own": {
+                  "outline-offset": "3px",
+                  "font-weight": "",
+                  "color": "",
+                  "--probe-row": "final"
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "query": "@al",
+            "selection": [
+              3,
+              3
+            ],
+            "active": "Alfred",
+            "rows": [
+              "Alice",
+              "Alex",
+              "Alfred"
+            ],
+            "events": [
+              [
+                "change",
+                "@"
+              ],
+              [
+                "search",
+                "",
+                "@"
+              ],
+              [
+                "change",
+                "@a"
+              ],
+              [
+                "search",
+                "a",
+                "@"
+              ],
+              [
+                "change",
+                "@al"
+              ],
+              [
+                "search",
+                "al",
+                "@"
+              ]
+            ]
+          }
+        }
+      ],
+      "afterSelection": {
+        "focused": true,
+        "value": "@alfred ",
+        "selection": [
+          8,
+          8
+        ],
+        "events": [
+          [
+            "change",
+            "@"
+          ],
+          [
+            "search",
+            "",
+            "@"
+          ],
+          [
+            "change",
+            "@a"
+          ],
+          [
+            "search",
+            "a",
+            "@"
+          ],
+          [
+            "change",
+            "@al"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "@alfred "
+          ],
+          [
+            "select",
+            "alfred",
+            {
+              "outlineOffset": 3,
+              "--probe-row": "final"
+            },
+            "@"
+          ]
+        ]
+      }
+    }
+  ]
+}

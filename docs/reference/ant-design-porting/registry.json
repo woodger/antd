@@ -11342,6 +11342,20 @@
           "note": "18 сценариев официального UMD 6.6.8 повторены дважды. Отсутствующий и undefined value обрабатываются как пустая строка при фильтрации и вставке, а onSelect сохраняет исходные поля, включая отсутствие value или key. Нативный ключ callback остаётся переданным потребителем, включая число 0. Скалярные и составные label повторяют видимое содержимое Source. Native listbox сохраняет доступное имя из value для отсутствующего или null label. При одинаковом ключе указатель выбирает первый вариант в отфильтрованном списке, а Enter выбирает по индексу. Отключённый первый вариант сохраняет открытый список без выбора. В Svelte штатный popover также сохраняет фокус textarea при таком клике. Визуальная подсветка следует ключу, активный пункт ARIA остаётся один. Отдельно проверена передача исходного варианта в пользовательский filterOption."
         },
         {
+          "id": "css-object-option-styles",
+          "title": "CSS-объекты в стилях вариантов Mentions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.types.ts",
+            "src/lib/mentions/MentionsListbox.svelte",
+            "tests/browser/fixtures/ant-design-mentions-option-css-object-reference.json",
+            "tests/browser/style/mentions-option-css-object.spec.ts",
+            "docs/reference/components/mentions.md"
+          ],
+          "note": "Два одинаковых прогона официального UMD 6.6.8 проверяют числовые, нулевые и пользовательские CSS-свойства, удаление деклараций через null, сохранение строки, фокуса и каретки. ArrowDown пропускает отключённую опцию. Enter вставляет упоминание, затем onSelect получает исходный CSS-объект после onChange. Нативная версия также сохраняет поддержку CSS-текста."
+        },
+        {
           "id": "textarea-count",
           "title": "Счётчик, нативный maxLength, форматирование и IME",
           "state": "supported",

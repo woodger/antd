@@ -22,6 +22,7 @@
   // Each menu call owns its DOM IDs, options, and focus subscriptions.
   import { onDestroy, onMount, untrack, type Snippet } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { MentionMenuRow } from './mentions.engine';
   import type { MentionsProps } from './mentions.types';
 
@@ -101,7 +102,7 @@
         activeRow?.menuKey === menuKey && `${prefix}-menu-item-active`,
         option.disabled && `${prefix}-menu-item-disabled`,
         option.class
-      ]} style={option.style} onpointermove={() => {
+      ]} style={option.style == null ? undefined : inlineStyleText(option.style)} onpointermove={() => {
         if (!option.disabled) owner.activate(index);
       }} onclick={() => chooseByKey(menuKey)}
       {@attach opened && owner.active === index ? revealOption : undefined}>

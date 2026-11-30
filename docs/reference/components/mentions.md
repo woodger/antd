@@ -29,6 +29,10 @@ between a missing field, explicit `undefined`, and the empty string.
 An omitted or `null` label leaves the visible text blank. The native
 list takes its accessible name from `value` when supplied.
 
+An option's `style` accepts CSS text or a CSS object. A property set to
+`null` clears its inline declaration. `onSelect` receives the original
+option with its authored style. [React measurements](../../../tests/browser/fixtures/ant-design-mentions-option-css-object-reference.json) · [Browser tests](../../../tests/browser/style/mentions-option-css-object.spec.ts)
+
 CSS `prefixCls` is independent of the text trigger `prefix`. A nonempty
 local value takes precedence. Empty and undefined values inherit
 ConfigProvider. Editor, mirror, variants and status, clear, and

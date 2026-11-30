@@ -15,7 +15,8 @@ export interface MentionsOption {
   key?: string | number;
   disabled?: boolean;
   class?: string;
-  style?: string;
+  /** Inline CSS for the option in the suggestion list. */
+  style?: MentionsStyle;
 }
 
 /** Default list data available in popupRender. */
