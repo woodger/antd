@@ -2208,6 +2208,11 @@
     "root": "table-semantic-fixture"
   },
   {
+    "id": "table-style",
+    "module": "./TableStyleFixtures.svelte",
+    "root": "table-style-fixture"
+  },
+  {
     "id": "table-pagination",
     "module": "./TablePaginationFixture.svelte",
     "root": "table-pagination-fixture"

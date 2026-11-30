@@ -1,0 +1,453 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 720
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "ae81f6c6166684511fd5da18514032acb66cb57113eb267e96f2760a6ae4a95a"
+  },
+  "settings": {
+    "tableConfig": {
+      "style": {
+        "marginBlockEnd": 11,
+        "--source-root": "table-direct"
+      },
+      "styles": {
+        "root": {
+          "paddingBlock": 6,
+          "marginBlockEnd": 7,
+          "--source-root": "table-root-slot"
+        },
+        "section": {
+          "paddingBlock": 7,
+          "opacity": 0.95
+        },
+        "title": {
+          "fontWeight": 650
+        },
+        "footer": {
+          "paddingInline": 13
+        },
+        "content": {
+          "paddingBlock": 8,
+          "scrollPaddingTop": 4
+        },
+        "header": {
+          "wrapper": {
+            "fontWeight": 550
+          },
+          "row": {
+            "color": "rgb(31, 41, 51)"
+          },
+          "cell": {
+            "paddingInline": 4,
+            "color": "rgb(41, 51, 61)"
+          }
+        },
+        "body": {
+          "wrapper": {
+            "color": "rgb(51, 61, 71)"
+          },
+          "row": {
+            "opacity": 0.9
+          },
+          "cell": {
+            "paddingInline": 12,
+            "color": "rgb(61, 71, 81)"
+          }
+        },
+        "pagination": {
+          "root": {
+            "marginBlockEnd": 17,
+            "--source-pager": "table-slot"
+          },
+          "item": {
+            "paddingInline": 11,
+            "--source-pager-item": "table-slot"
+          }
+        }
+      }
+    },
+    "paginationConfig": {
+      "style": {
+        "marginBlockStart": 15,
+        "fontWeight": 500,
+        "--source-pager": "provider-direct"
+      },
+      "styles": {
+        "root": {
+          "marginBlockStart": 19,
+          "opacity": 0.9,
+          "--source-pager": "provider-slot"
+        },
+        "item": {
+          "color": "rgb(90, 100, 110)",
+          "paddingInline": 4,
+          "--source-pager-item": "provider"
+        }
+      }
+    },
+    "pager": {
+      "style": {
+        "marginBlockStart": 6,
+        "--source-pager": "owned-pager-style"
+      },
+      "styles": {
+        "root": {
+          "fontWeight": 650,
+          "--source-pager": "owned-pager-root"
+        },
+        "item": {
+          "opacity": 0.65,
+          "color": "rgb(70, 80, 90)"
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "marginBlockEnd": 4,
+          "--source-root": "table-style"
+        },
+        "styles": {
+          "root": {
+            "paddingBlock": 9,
+            "--source-root": "local-root-slot"
+          },
+          "section": {
+            "opacity": 0.8
+          },
+          "title": {
+            "marginBlockStart": 2
+          },
+          "footer": {
+            "fontWeight": 500
+          },
+          "body": {
+            "cell": {
+              "color": "rgb(81, 91, 101)",
+              "paddingBlock": 3
+            }
+          },
+          "header": {
+            "cell": {
+              "color": "rgb(101, 111, 121)"
+            }
+          },
+          "pagination": {
+            "root": {
+              "--source-pager": "table-local",
+              "marginBlockEnd": 3
+            },
+            "item": {
+              "paddingInline": 0,
+              "--source-pager-item": "table-local"
+            }
+          }
+        },
+        "standAloneStyle": {
+          "marginBlockStart": 3,
+          "--source-pager": "standalone-direct"
+        },
+        "standAloneStyles": {
+          "root": {
+            "opacity": 0.75,
+            "--source-pager": "standalone-slot"
+          },
+          "item": {
+            "paddingInline": 14,
+            "color": "rgb(41, 51, 61)"
+          }
+        }
+      },
+      {
+        "style": {
+          "marginBlockEnd": 0,
+          "--source-root": null
+        },
+        "styles": {
+          "root": {
+            "paddingBlock": null
+          },
+          "section": {
+            "opacity": 0
+          },
+          "title": {
+            "fontWeight": null
+          },
+          "footer": {
+            "paddingInline": 0
+          },
+          "content": {
+            "scrollPaddingTop": null
+          },
+          "body": {
+            "cell": {
+              "paddingInline": 0,
+              "color": null
+            }
+          },
+          "header": {
+            "cell": {}
+          },
+          "pagination": {
+            "root": {
+              "--source-pager": null,
+              "marginBlockEnd": 0
+            },
+            "item": {
+              "color": null,
+              "--source-pager-item": null
+            }
+          }
+        },
+        "standAloneStyle": {
+          "marginBlockStart": null,
+          "--source-pager": null
+        },
+        "standAloneStyles": {
+          "root": {
+            "opacity": 0
+          },
+          "item": {
+            "paddingInline": 0,
+            "color": null
+          }
+        }
+      }
+    ]
+  },
+  "slots": {
+    "root": [
+      "padding-block",
+      "margin-block-end",
+      "--source-root"
+    ],
+    "section": [
+      "padding-block",
+      "opacity"
+    ],
+    "title": [
+      "margin-block-start",
+      "font-weight"
+    ],
+    "footer": [
+      "padding-inline",
+      "font-weight"
+    ],
+    "content": [
+      "padding-block",
+      "scroll-padding-top"
+    ],
+    "head-wrap": [
+      "font-weight"
+    ],
+    "head-row": [
+      "color"
+    ],
+    "head-cell": [
+      "padding-inline",
+      "color"
+    ],
+    "body-wrap": [
+      "color"
+    ],
+    "body-row": [
+      "opacity"
+    ],
+    "body-cell": [
+      "padding-inline",
+      "padding-block",
+      "color"
+    ],
+    "pager-root": [
+      "font-weight",
+      "margin-block-start",
+      "margin-block-end",
+      "opacity",
+      "--source-pager"
+    ],
+    "pager-item": [
+      "padding-inline",
+      "color",
+      "opacity",
+      "--source-pager-item"
+    ]
+  },
+  "frames": [
+    {
+      "declarations": {
+        "table": {
+          "root": {
+            "padding-block": "9px",
+            "margin-block-end": "4px",
+            "--source-root": "table-style"
+          },
+          "section": {
+            "padding-block": "7px",
+            "opacity": "0.8"
+          },
+          "title": {
+            "margin-block-start": "2px",
+            "font-weight": "650"
+          },
+          "footer": {
+            "padding-inline": "13px",
+            "font-weight": "500"
+          },
+          "content": {
+            "padding-block": "8px",
+            "scroll-padding-top": "4px"
+          },
+          "head-wrap": {
+            "font-weight": "550"
+          },
+          "head-row": {
+            "color": "rgb(31, 41, 51)"
+          },
+          "head-cell": {
+            "color": "rgb(101, 111, 121)"
+          },
+          "body-wrap": {
+            "color": "rgb(51, 61, 71)"
+          },
+          "body-row": {
+            "opacity": "0.9"
+          },
+          "body-cell": {
+            "padding-block": "3px",
+            "color": "rgb(81, 91, 101)"
+          },
+          "pager-root": {
+            "font-weight": "650",
+            "margin-block-start": "6px",
+            "margin-block-end": "3px",
+            "opacity": "0.9",
+            "--source-pager": "owned-pager-style"
+          },
+          "pager-item": {
+            "padding-inline": "0px",
+            "color": "rgb(70, 80, 90)",
+            "opacity": "0.65",
+            "--source-pager-item": "table-local"
+          }
+        },
+        "pager": {
+          "pager-root": {
+            "font-weight": "500",
+            "margin-block-start": "3px",
+            "opacity": "0.75",
+            "--source-pager": "standalone-direct"
+          },
+          "pager-item": {
+            "padding-inline": "14px",
+            "color": "rgb(41, 51, 61)",
+            "--source-pager-item": "provider"
+          }
+        }
+      },
+      "field": {
+        "value": "Edited one",
+        "focus": true,
+        "selection": [
+          2,
+          5
+        ],
+        "sameNode": true
+      },
+      "pageNumber": "2"
+    },
+    {
+      "declarations": {
+        "table": {
+          "root": {
+            "margin-block-end": "0px"
+          },
+          "section": {
+            "padding-block": "7px",
+            "opacity": "0"
+          },
+          "title": {},
+          "footer": {
+            "padding-inline": "0px"
+          },
+          "content": {
+            "padding-block": "8px"
+          },
+          "head-wrap": {
+            "font-weight": "550"
+          },
+          "head-row": {
+            "color": "rgb(31, 41, 51)"
+          },
+          "head-cell": {},
+          "body-wrap": {
+            "color": "rgb(51, 61, 71)"
+          },
+          "body-row": {
+            "opacity": "0.9"
+          },
+          "body-cell": {
+            "padding-inline": "0px"
+          },
+          "pager-root": {
+            "font-weight": "650",
+            "margin-block-start": "6px",
+            "margin-block-end": "0px",
+            "opacity": "0.9",
+            "--source-pager": "owned-pager-style"
+          },
+          "pager-item": {
+            "padding-inline": "4px",
+            "opacity": "0.65"
+          }
+        },
+        "pager": {
+          "pager-root": {
+            "font-weight": "500",
+            "opacity": "0"
+          },
+          "pager-item": {
+            "padding-inline": "0px",
+            "--source-pager-item": "provider"
+          }
+        }
+      },
+      "field": {
+        "value": "Edited one",
+        "focus": true,
+        "selection": [
+          2,
+          5
+        ],
+        "sameNode": true
+      },
+      "pageNumber": "2"
+    }
+  ]
+}

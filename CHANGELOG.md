@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Table and Pagination styles, including Table's pager slots.
 - Accept CSS objects in Tooltip, Popover, and Popconfirm semantic styles and provider defaults.
 - Accept CSS objects on Row and Col, including the Form label and control columns.
 - Accept CSS objects in Form and FormItem styles, including provider slots.

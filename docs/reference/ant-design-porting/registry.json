@@ -4164,9 +4164,12 @@
             "src/lib/pagination/pagination.ssr.test.ts",
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
-            "tests/browser/checkbox/checkbox-pagination.spec.ts"
+            "tests/browser/checkbox/checkbox-pagination.spec.ts",
+            "tests/browser/fixtures/ant-design-table-style-reference.json",
+            "tests/browser/table/table-style.spec.ts",
+            "tests/package/table/table-style.ssr.test.ts"
           ],
-          "note": "OriginalElement snippet содержит готовый native button; info заменяет cloneElement и LI click. Root semantic соответствует nav, прежний class остаётся на ul; item охватывает страницы, prev/next и simple counter, исключая jumps. Context/local style priority, raw semantic props с явным resolved size, source locale aliases и сохранённый camelCase словарь. 115 CSS rules с двумя media scopes, source jump/ellipsis SVG и существующая MIT-лицензия."
+          "note": "OriginalElement snippet содержит готовый native button; info заменяет cloneElement и LI click. Root semantic соответствует nav, прежний class остаётся на ul; item охватывает страницы, prev/next и simple counter, исключая jumps. Context/local style priority, raw semantic props с явным resolved size, source locale aliases и сохранённый camelCase словарь. 115 CSS rules с двумя media scopes, source jump/ellipsis SVG и существующая MIT-лицензия. CSS objects and CSS text apply to direct style and root/item slots. The pinned comparison covers provider and local precedence, zero and clear values, and independent pagination state. A Table pager receives its authored slot layers before its own direct style."
         },
         {
           "id": "layout-lifecycle",
@@ -22273,9 +22276,12 @@
             "tests/browser/table/table-semantic.spec.ts",
             "tests/browser/table/table-column-layout-hydration.spec.ts",
             "tests/package/table/table-semantic.ssr.test.ts",
-            "tests/package/table/table-semantic.types.ts"
+            "tests/package/table/table-semantic.types.ts",
+            "tests/browser/fixtures/ant-design-table-style-reference.json",
+            "tests/browser/table/table-style.spec.ts",
+            "tests/package/table/table-style.ssr.test.ts"
           ],
-          "note": "Два одинаковых прогона Ant Design 6.6.8 и rc-table 1.11.1 дают 17 состояний и 13 SSR-снимков. Проверены обычное тело при пустых виртуальных данных и без scroll.y, object и callback, сокращённые классы групп, размер из контекста, накопление классов, CSS-контекст и inline порядок внешнего узла, замена вложенного стиля и явно заданный undefined. Слоты покрывают заголовки и подвал, scroll, обычные и виртуальные строки, служебные ячейки, пустую таблицу и скрытую шапку. rootClassName передаётся панели фильтра вместе с её локальным классом. Классы и стили Pagination разрешаются с параметрами пейджера. Native сохраняет nav и tr/td виртуального тела, класс onHeaderRow и существующее расположение пагинации. Строгая гидратация и смена семантических настроек сохраняют редактор, черновик, фокус и выделение."
+          "note": "Два одинаковых прогона Ant Design 6.6.8 и rc-table 1.11.1 дают 17 состояний и 13 SSR-снимков. Проверены обычное тело при пустых виртуальных данных и без scroll.y, object и callback, сокращённые классы групп, размер из контекста, накопление классов, CSS-контекст и inline порядок внешнего узла, замена вложенного стиля и явно заданный undefined. Слоты покрывают заголовки и подвал, scroll, обычные и виртуальные строки, служебные ячейки, пустую таблицу и скрытую шапку. rootClassName передаётся панели фильтра вместе с её локальным классом. Классы и стили Pagination разрешаются с параметрами пейджера. Native сохраняет nav и tr/td виртуального тела, класс onHeaderRow и существующее расположение пагинации. Строгая гидратация и смена семантических настроек сохраняют редактор, черновик, фокус и выделение. Two matching 6.6.8 captures also cover CSS objects. Outer slots merge properties; header, body and pagination replace each supplied group slot. The pager preserves property clears and the precedence of its own direct style. Browser checks retain the editor and selection."
         },
         {
           "id": "pagination-config",

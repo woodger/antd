@@ -110,11 +110,14 @@ Select props are still pending in Svelte Select.
 Semantic callbacks receive the original props and explicit resolved
 size. Omitted original props stay omitted. The semantic root is the
 native `nav`, and the existing `class` stays on the `ul`. Root
-`style` overrides `styles.root`. `classNames.item` and `styles.item` apply
+`style` overrides `styles.root`. Both style slots and direct `style` accept
+CSS text and camel-case CSS objects. An explicit null or undefined property
+in an object clears the earlier authored declaration. `classNames.item` and `styles.item` apply
 to pages, previous and next, and the simple counter, excluding jump
 controls as upstream. `locale` accepts the original snake_case aliases.
 `locale.page` sets the quick jumper suffix.
 `config.locale.pagination.page` remains the accessible page name.
+[Pinned style comparison](../../../tests/browser/table/table-style.spec.ts)
 
 The existing Svelte API retains `bind:current` and `bind:pageSize`,
 number normalization, sorted and deduplicated sizes, and an accessible

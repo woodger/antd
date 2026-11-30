@@ -13,6 +13,7 @@
   import { provideFormField, useFormField } from '../form/form-context';
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { getGridMediaQueries } from '../grid/grid.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getPaginationItems, getPaginationState, getPageSizeOptions } from './pagination.engine';
   import { ruRU } from '../types';
   import type {
@@ -170,15 +171,15 @@
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.pagination?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived(join([
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles.root,
     config.pagination?.style,
     localStyles.root,
     style
-  ], ';'));
+  ) || undefined);
   let itemClass = $derived(join([contextClasses.item, localClasses.item], ' '));
-  let itemStyle = $derived(join([contextStyles.item, localStyles.item], ';'));
+  let itemStyle = $derived(inlineStyleText(contextStyles.item, localStyles.item) || undefined);
   let simpleText = $state<string | number>(untrack(() => pagination.current));
   let quickText = $state('');
   let goButton = $derived(
@@ -210,7 +211,8 @@
     return values.filter(Boolean).join(separator) || undefined;
   }
 
-  function resolve(value: PaginationSemantic | undefined) {
+  /** Uses the same normalized owner props for class and style callbacks. */
+  function resolve<Value>(value: PaginationSemantic<Value> | undefined) {
     return (typeof value === 'function' ? value({ props: semanticProps }) : value) ?? {};
   }
 

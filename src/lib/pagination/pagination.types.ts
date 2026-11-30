@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { ComponentSize, PaginationLocale, SelectOption } from '../types';
 import type { SelectProps } from '../select/select.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type PaginationItemType = 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next';
 export type PaginationContent = string | number | boolean | null | Snippet;
@@ -35,20 +36,20 @@ export interface PaginationSizeChangerProps extends Omit<
   onChange?: (value: number, option: PaginationSizeChangerOption | undefined) => void;
 }
 
-export interface PaginationSlots {
-  root?: string;
-  item?: string;
+export interface PaginationSlots<Value = string> {
+  root?: Value;
+  item?: Value;
 }
 
-export type PaginationSemantic = PaginationSlots
-  | ((info: { props: PaginationProps; }) => PaginationSlots | undefined);
+export type PaginationSemantic<Value = string> = PaginationSlots<Value>
+  | ((info: { props: PaginationProps; }) => PaginationSlots<Value> | undefined);
 
 /** General Pagination settings; local props take precedence. */
 export interface PaginationComponentConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: PaginationSemantic;
-  styles?: PaginationSemantic;
+  styles?: PaginationSemantic<CSSStyle>;
   showSizeChanger?: boolean | PaginationSizeChangerProps;
   /** @defaultValue 50 */
   totalBoundaryShowSizeChanger?: number;
@@ -100,7 +101,7 @@ export interface PaginationProps {
   jumpNextIcon?: PaginationContent;
   components?: { sizeChanger?: Snippet<[PaginationSizeChangerInfo]>; };
   classNames?: PaginationSemantic;
-  styles?: PaginationSemantic;
+  styles?: PaginationSemantic<CSSStyle>;
   rootClassName?: string;
   /** Pagination parts local prefix; empty string inherits ConfigProvider. */
   prefixCls?: string;
@@ -113,7 +114,7 @@ export interface PaginationProps {
   'aria-describedby'?: string;
   /** The former class applies to ul; semantic root corresponds to native nav. */
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   [attribute: `data-${string}`]: unknown;
   [attribute: `aria-${string}`]: unknown;
 }

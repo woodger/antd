@@ -12,6 +12,7 @@ import type { GridBreakpoint } from '../grid/grid.types';
 import type { PaginationSlots } from '../pagination/pagination.types';
 import type { RadioChangeEvent } from '../radio/radio.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize, RenderEmptyContent, TableLocale } from '../types';
 
 export type TableKey = string | number;
@@ -323,22 +324,22 @@ export interface TableExpandable<Row extends object> {
   fixed?: TableFixed;
 }
 
-interface TableSemanticGroup {
-  wrapper?: string;
-  row?: string;
-  cell?: string;
+interface TableSemanticGroup<Value = string> {
+  wrapper?: Value;
+  row?: Value;
+  cell?: Value;
 }
 
-/** Semantic areas of the table. The values of styles are written in rows CSS. */
-export interface TableSemanticSlots {
-  root?: string;
-  section?: string;
-  title?: string;
-  footer?: string;
-  content?: string;
-  header?: TableSemanticGroup;
-  body?: TableSemanticGroup;
-  pagination?: PaginationSlots;
+/** Semantic areas of the table, its header and body, and the delegated pager. */
+export interface TableSemanticSlots<Value = string> {
+  root?: Value;
+  section?: Value;
+  title?: Value;
+  footer?: Value;
+  content?: Value;
+  header?: TableSemanticGroup<Value>;
+  body?: TableSemanticGroup<Value>;
+  pagination?: PaginationSlots<Value>;
 }
 
 /** The string of the group draws up a wrapper of the hats or body or the root of pagination. */
@@ -349,12 +350,15 @@ export interface TableClassNameSlots
   pagination?: string | PaginationSlots;
 }
 
-export type TableSemantic<Row extends object, Slots extends TableClassNameSlots = TableSemanticSlots>
-  = Slots | ((info: { props: TableProps<Row>; }) => Slots | undefined);
+export type TableSemantic<
+  Row extends object,
+  Slots extends TableClassNameSlots | TableSemanticSlots<CSSStyle> = TableSemanticSlots
+> = Slots | ((info: { props: TableProps<Row>; }) => Slots | undefined);
 
 /** Provider settings are suitable for tables with different types of records. */
-export type TableConfigSemantic<Slots extends TableClassNameSlots = TableSemanticSlots>
-  = Slots | (<Row extends object>(info: { props: TableProps<Row>; }) => Slots | undefined);
+export type TableConfigSemantic<
+  Slots extends TableClassNameSlots | TableSemanticSlots<CSSStyle> = TableSemanticSlots
+> = Slots | (<Row extends object>(info: { props: TableProps<Row>; }) => Slots | undefined);
 
 /** General key settings, scrolling and registration of the provider's tables. */
 export interface TableConfig {
@@ -364,9 +368,9 @@ export interface TableConfig {
   scroll?: TableScrollOptions;
   expandable?: Pick<TableExpandable<object>, 'expandIcon'>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TableConfigSemantic<TableClassNameSlots>;
-  styles?: TableConfigSemantic;
+  styles?: TableConfigSemantic<TableSemanticSlots<CSSStyle>>;
 }
 
 /** Vertical side and logical alignment of the pager relative to the table. */
@@ -626,11 +630,11 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   nativeElement?: HTMLDivElement;
   'aria-label'?: string;
   classNames?: TableSemantic<Row, TableClassNameSlots>;
-  styles?: TableSemantic<Row>;
+  styles?: TableSemantic<Row, TableSemanticSlots<CSSStyle>>;
   /** Complements the root class and filter panels. */
   rootClassName?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Table accepts either an explicit column array or a snippet with column declarations. */

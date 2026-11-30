@@ -1046,7 +1046,7 @@ coverage limits, and the root style observation.
 `Table` and `ConfigProvider.table` accept `classNames` and
 `styles` as an object or function of `{ props }`. The function
 receives Table props with any explicit provider size. Styles
-are CSS strings.
+and direct `style` accept CSS text or camel-case CSS objects.
 
 | Slot | Element |
 | --- | --- |
@@ -1071,14 +1071,17 @@ from `onHeaderRow`, `onRow`, `onHeaderCell`, and `onCell` are
 preserved, and matching slots supplement their CSS. The root
 applies theme styles, `ConfigProvider.table.styles.root`,
 `ConfigProvider.table.style`, `Table.styles.root`, and
-`Table.style` in order.
+`Table.style` in order. CSS objects merge by property in the
+outer slots. An explicit null or undefined property clears
+an earlier authored declaration.
 
 In `header`, `body`, and `pagination`, an omitted instance slot
 inherits the provider slot. A supplied slot replaces it in
 full. Explicit `undefined` clears inherited group styling.
 Pagination classes from `Table.classNames.pagination` precede
 `pagination.classNames`. Table styles follow
-`pagination.styles`.
+`pagination.styles`. The pager's direct `style` applies last
+on its root. [Pinned style comparison](../../../tests/browser/table/table-style.spec.ts)
 
 Layer order and elements were compared against 17 states
 and 13 Ant Design 6.6.8 server snapshots. Hydration tests
