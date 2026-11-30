@@ -27,6 +27,32 @@ to the avatar's DOM. Other item DOM props and callbacks apply to its
 Avatar. Set `bind:nativeElement` on a standalone Avatar. `items` does
 not create bindings for individual refs.
 
+Use `children` for authored Avatars and other markup. Each Snippet or scalar is
+one member. The group flattens nested read-only arrays, skips nullish and boolean
+entries, and keeps numbers including zero. A default Snippet counts as one member
+even when it renders several nodes. Pass an array when `max.count` must split
+those members. Explicit `items`, including an empty array, take precedence.
+
+```svelte
+<script lang="ts">
+  import { Avatar } from '@woodger/antd';
+</script>
+
+{#snippet anna()}<Avatar alt="Anna">AN</Avatar>{/snippet}
+{#snippet team()}<a href="/team">Team</a>{/snippet}
+
+<Avatar.Group size={40} max={{ count: 1 }} children={[anna, team]} />
+```
+
+Authored Avatars inherit size and shape through nested groups, including in the
+overflow popup. Local Avatar props take precedence. The popup renders authored
+members directly and gives them their own native semantics. `max.popover.content`
+can replace them. A member that stays in the popup across a limit change keeps its
+DOM, draft, selection, and focus. Replacing the focused member follows the native
+Popover focus recovery and closes an uncontrolled popup. Hydration retains the
+server-rendered members and focus on an authored control.
+[Authored children tests](../../../tests/browser/avatar/avatar-group-children.spec.ts)
+
 `class`, `rootClassName`, and `style` apply to the group `div`.
 `bind:nativeElement` supplies it after mount and clears on unmount.
 `ConfigProvider.avatar` classes and styles apply to the avatars,
@@ -70,7 +96,7 @@ getters, ARIA, classes and styles, trigger, placement, arrow,
 `class` and `style` apply to the Popover wrapper. `popupClass` joins
 the group popover class. The defaults are hover and click at `top`.
 The native button opens on click, Enter, Space, or hover. Use
-`click` or `focus` in custom triggers for keyboard access. Popover
+`click` or `focus` in custom triggers for keyboard access. With `items`, Popover
 shows a named list of hidden members with full labels. Its avatars
 are decorative except for `src` Snippets, which retain their own
 accessibility and controls. Explicit `aria-hidden=true` makes those

@@ -17799,6 +17799,23 @@
           "note": "Общий RenderEmptyContent принимает scalar, Snippet и вложенные readonly arrays. Два UMD-профиля подтверждают наличие нуля, true и пустого массива, приоритет src, ветку текстового fallback и font-size для числового и адаптивного размеров. Существующая доступность и изоляция fallback сохранены. SSR проверяет обе ветки."
         },
         {
+          "id": "authored-children",
+          "title": "Дочерние элементы Avatar.Group и контекст группы",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroup.svelte",
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "src/lib/avatar/avatar-group-context.ts",
+            "src/lib/avatar/avatar-group.engine.ts",
+            "docs/reference/components/avatar-group.md",
+            "tests/browser/fixtures/ant-design-avatar-group-children-reference.json",
+            "tests/browser/avatar/avatar-group-children.spec.ts",
+            "tests/package/avatar/avatar-group-children.ssr.test.ts"
+          ],
+          "note": "Массивы детей разворачиваются в позиционные записи с семантикой source Children. Сниппет считается одним элементом. Явные items сохраняют приоритет и собственную нормализацию. Авторские Avatar наследуют size и shape из вложенных групп и в портале. Два UMD-профиля сверяют ноль, порядок, счётчик, обновление размеров, приоритет локальных props и сохранение редактируемого поля при переносе других детей через границу max.count. UMD оставляет открытый popup при замене содержимого с удалением сфокусированного поля. Svelte сохраняет нативное восстановление фокуса и закрытие Popup в этом случае. Повторное открытие выводит новое содержимое. SSR проверяет видимые элементы и приоритет items."
+        },
+        {
           "id": "advanced-api",
           "title": "Remaining AvatarGroup API",
           "state": "partial",
@@ -17809,7 +17826,7 @@
             "src/lib/avatar/avatar.types.ts",
             "src/lib/config-provider/ConfigProvider.svelte"
           ],
-          "note": "RootClassName, ConfigProvider.avatar, native DOM/events/ref, prefixCls и deprecated max* aliases перенесены отдельными features. Max.popover принимает весь текущий Svelte Popover API, включая content/title, controlled/default open, destroy и getters. Произвольные children вместо items и остальные исходные Popover props (motion, полная React.memo-заморозка opaque Snippet) остаются в работе. Согласованные passive/native contracts, нормализация размеров/лимита, кнопка и список сохраняются; Semantic classNames/styles исходный Avatar 6.6.8 не объявляет."
+          "note": "RootClassName, ConfigProvider.avatar, native DOM/events/ref, prefixCls перенесены отдельными features. Deprecated max* aliases исключены. Max.popover принимает весь текущий Svelte Popover API, включая content/title, controlled/default open, destroy и getters. Авторские children перенесены отдельной feature. Полная React.memo-заморозка opaque Snippet и остальные исходные Popover props остаются в работе. Согласованные passive/native contracts, нормализация размеров/лимита, кнопка и список сохраняются; Semantic classNames/styles исходный Avatar 6.6.8 не объявляет."
         },
         {
           "id": "display-theme-tokens",

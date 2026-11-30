@@ -1,0 +1,400 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "05f9df746ddebf95c6f299ef6483ad536a8a06ef6a0ac971ad897aff584ca5ae"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "id": "group-ltr",
+        "direction": "ltr",
+        "prefix": "ant-avatar",
+        "size": 54
+      },
+      {
+        "id": "group-rtl",
+        "direction": "rtl",
+        "prefix": "probe-avatar",
+        "size": 48
+      }
+    ]
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "group-ltr",
+        "direction": "ltr",
+        "prefix": "ant-avatar",
+        "size": 54
+      },
+      "frames": [
+        {
+          "primary": [
+            "A0",
+            "42px",
+            true
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "42px",
+            true
+          ],
+          "hidden": null,
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "42px",
+            true
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "42px",
+            true
+          ],
+          "hidden": {
+            "text": "0",
+            "inherited": [
+              "B",
+              "42px",
+              true
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "54px",
+            false
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "54px",
+            false
+          ],
+          "hidden": {
+            "text": "0",
+            "inherited": [
+              "B",
+              "54px",
+              false
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "54px",
+            false
+          ],
+          "visibleText": "0",
+          "action": "Action 1",
+          "more": [
+            "+2",
+            "54px",
+            false
+          ],
+          "hidden": {
+            "text": "",
+            "inherited": [
+              "B",
+              "54px",
+              false
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "54px",
+            false
+          ],
+          "visibleText": "0",
+          "action": "Action 1",
+          "more": [
+            "+2",
+            "54px",
+            false
+          ],
+          "hidden": {
+            "text": "Replacement 0",
+            "inherited": null,
+            "override": null,
+            "draft": null,
+            "focused": null,
+            "same": null
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "group-rtl",
+        "direction": "rtl",
+        "prefix": "probe-avatar",
+        "size": 48
+      },
+      "frames": [
+        {
+          "primary": [
+            "A0",
+            "42px",
+            true
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "42px",
+            true
+          ],
+          "hidden": null,
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "42px",
+            true
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "42px",
+            true
+          ],
+          "hidden": {
+            "text": "0",
+            "inherited": [
+              "B",
+              "42px",
+              true
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "48px",
+            false
+          ],
+          "visibleText": "",
+          "action": "Action 1",
+          "more": [
+            "+3",
+            "48px",
+            false
+          ],
+          "hidden": {
+            "text": "0",
+            "inherited": [
+              "B",
+              "48px",
+              false
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "48px",
+            false
+          ],
+          "visibleText": "0",
+          "action": "Action 1",
+          "more": [
+            "+2",
+            "48px",
+            false
+          ],
+          "hidden": {
+            "text": "",
+            "inherited": [
+              "B",
+              "48px",
+              false
+            ],
+            "override": [
+              "C",
+              "24px",
+              true
+            ],
+            "draft": [
+              "Edited author",
+              2,
+              6
+            ],
+            "focused": true,
+            "same": true
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "primary": [
+            "A0",
+            "48px",
+            false
+          ],
+          "visibleText": "0",
+          "action": "Action 1",
+          "more": [
+            "+2",
+            "48px",
+            false
+          ],
+          "hidden": {
+            "text": "Replacement 0",
+            "inherited": null,
+            "override": null,
+            "draft": null,
+            "focused": null,
+            "same": null
+          },
+          "same": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

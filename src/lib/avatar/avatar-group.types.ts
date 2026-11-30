@@ -1,6 +1,7 @@
 import type { AvatarProps, AvatarShape, AvatarSize } from './avatar.types';
 import type { PopoverProps } from '../popover/popover.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type AvatarGroupKey = string | number;
 export interface AvatarGroupItem extends Omit<AvatarProps, 'nativeElement'> {
@@ -13,15 +14,18 @@ export interface AvatarGroupMax {
   /** Applied to the +N Avatar after the inherited Avatar style. */
   style?: CSSStyle;
   /**
-   * Svelte Popover settings. children remains the +N button. content replaces the list and title
-   * replaces the heading. destroyOnHidden defaults to true. open is controlled with onOpenChange.
+   * Svelte Popover settings. children remains the +N button. content replaces hidden members and
+   * title sets the heading. destroyOnHidden defaults to true. open is controlled with onOpenChange.
    * Without open, state is internal.
    */
   popover?: Omit<PopoverProps, 'children'>;
 }
 /** Groups avatars with a visible limit and a Popover for the rest. */
 export interface AvatarGroupProps {
-  items: readonly AvatarGroupItem[];
+  /** Explicit data entries take precedence over children. */
+  items?: readonly AvatarGroupItem[];
+  /** Arrays are flattened. A Snippet is one member for max.count. */
+  children?: RenderEmptyContent;
   size?: AvatarSize;
   shape?: AvatarShape;
   /** Local group or popup prefix. Otherwise inherits ConfigProvider. Member Avatar components resolve their own prefix. */

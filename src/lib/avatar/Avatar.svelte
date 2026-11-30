@@ -10,6 +10,7 @@
   import { resolveAvatarSize, normalizeAvatarGap } from './avatar.engine';
   import { connectAvatarText } from './avatar.dom';
   import { getAvatarPrefixCss } from './avatar-prefix.engine';
+  import { useAvatarGroup } from './avatar-group-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { AvatarProps } from './avatar.types';
   import type { GridBreakpoint } from '../grid/grid.types';
@@ -21,7 +22,7 @@
     alt,
     crossOrigin,
     draggable,
-    shape = 'circle',
+    shape,
     size,
     gap = 4,
     icon,
@@ -46,6 +47,7 @@
     ...attributes
   }: AvatarProps = $props();
   const config = useConfig();
+  const group = useAvatarGroup();
   const componentTheme = useComponentTheme('Avatar');
   const theme = useToken();
   const breakpoint = createBreakpoint();
@@ -61,7 +63,8 @@
   let hasImage = $derived(Boolean(imageSnippet) || Boolean(source.src) && failed !== source);
   let hasIcon = $derived(isAvatarContent(icon));
   let hasChildren = $derived(isAvatarContent(children));
-  let resolvedSize = $derived(resolveAvatarSize(size, config.componentSize));
+  let resolvedSize = $derived(resolveAvatarSize(size ?? group?.size, config.componentSize));
+  let resolvedShape = $derived(shape ?? group?.shape ?? 'circle');
   let responsive = $derived(typeof resolvedSize === 'object'
     && Object.keys(resolvedSize).some(key => gridBreakpoints.includes(key as GridBreakpoint)));
   let responsiveSize = $derived(typeof resolvedSize === 'object'
@@ -165,7 +168,7 @@
     prefix,
     'ant-avatar-css-var',
     componentTheme.className,
-    `${prefix}-${shape}`,
+    `${prefix}-${resolvedShape}`,
     resolvedSize === 'small' && `${prefix}-sm`,
     resolvedSize === 'large' && `${prefix}-lg`,
     hasImage && `${prefix}-image`,

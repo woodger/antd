@@ -1,15 +1,18 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import Avatar from './Avatar.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import Popover from '../popover/Popover.svelte';
   import { captureRenderContent } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { ruRU, type RenderEmptyContent } from '../types';
   import type { AvatarGroupItem, AvatarGroupMax } from './avatar-group.types';
+  import type { AvatarGroupChild } from './avatar-group.engine';
   import type { AvatarShape, AvatarSize } from './avatar.types';
 
-  let { items, size, shape, max, prefix }: {
+  let { items, authoredChildren, size, shape, max, prefix }: {
     items: readonly AvatarGroupItem[];
+    authoredChildren?: readonly AvatarGroupChild[];
     size?: AvatarSize;
     shape?: AvatarShape;
     max?: AvatarGroupMax;
@@ -22,7 +25,9 @@
   let open = $derived(Boolean(popover.open !== undefined ? popover.open : innerOpen));
   let visited = $state(false);
   let strings = $derived({ ...ruRU.avatarGroup, ...config.locale.avatarGroup });
-  let title = $derived('title' in popover ? popover.title : strings.hiddenLabel);
+  let count = $derived(authoredChildren?.length ?? items.length);
+  let title = $derived('title' in popover ? popover.title
+    : authoredChildren === undefined ? strings.hiddenLabel : undefined);
   let content = $derived('content' in popover ? popover.content : hiddenItems);
   let renderedTitle = $derived(prepareContent(title));
   let renderedContent = $derived(prepareContent(content));
@@ -90,11 +95,15 @@
   }
 </style>
 
-{#snippet hiddenItems()}<ul class="ant-avatar-group-list" aria-label={strings.hiddenLabel}>{#each items as { key, label, text, ...item } (key)}
+{#snippet hiddenItems()}
+  {#if authoredChildren}
+    {#each authoredChildren as child (child.key)}<RenderContent value={child.content} />{/each}
+  {:else}<ul class="ant-avatar-group-list" aria-label={strings.hiddenLabel}>{#each items as { key, label, text, ...item } (key)}
 {#snippet textContent()}{text}{/snippet}
 <li><Avatar {...item} size={item.size ?? size} shape={item.shape ?? shape}
   aria-hidden={typeof item.src === 'function' ? item['aria-hidden'] : true}
-  children={item.children ?? (text ? textContent : undefined)} /><span class="ant-avatar-group-name">{label}</span></li>{/each}</ul>{/snippet}
+  children={item.children ?? (text ? textContent : undefined)} /><span class="ant-avatar-group-name">{label}</span></li>{/each}</ul>{/if}
+{/snippet}
 {#snippet popupTitle()}{#if visited && typeof title === 'function'}{@render title()}{/if}{/snippet}
 {#snippet popupContent()}{#if visited && typeof content === 'function'}{@render content()}{/if}{/snippet}
 <Popover
@@ -109,5 +118,5 @@
     : 'title' in popover || popover['aria-labelledby'] ? undefined : strings.hiddenLabel}
   popupClass={[`${prefix}-group-popover`, popover.popupClass].filter(Boolean).join(' ')}
 >
-  <button type="button" class="ant-avatar-group-more" aria-label={`${strings.overflow}: ${items.length}`}><Avatar {size} {shape} style={max?.style} aria-hidden>+{items.length}</Avatar></button>
+  <button type="button" class="ant-avatar-group-more" aria-label={`${strings.overflow}: ${count}`}><Avatar {size} {shape} style={max?.style} aria-hidden>+{count}</Avatar></button>
 </Popover>
