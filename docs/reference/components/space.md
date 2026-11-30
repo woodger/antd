@@ -83,11 +83,12 @@ Size accepts small, medium, and large. It defaults to explicit componentSize.
 Control size takes priority, then Compact size, then ConfigProvider.componentSize.
 Block sets width=100% and display=flex. Otherwise, it uses inline-flex.
 Orientation and vertical follow Space. Native attributes, class, rootClassName,
-style, and bind:nativeElement apply to the root. Button, Input, InputNumber,
-and Select support Compact. Horizontal joins use logical corners and overlap
-by lineWidth. Vertical joins support Button, as upstream does. Select keeps its
-outer container and the inner border inherits the radii. Keyed DOM and focus
-are preserved on reorder.
+style, and bind:nativeElement apply to the root. Compact supports Button, Input,
+Password, TextArea, Search, InputNumber, Select, AutoComplete, TreeSelect,
+Cascader, single and range date and time pickers, ColorPicker, and Space.Addon.
+Horizontal joins use logical corners and overlap by lineWidth. Vertical joins
+support Button, as upstream does. Select keeps its outer container and the inner
+border inherits the radii. Keyed DOM and focus are preserved on reorder.
 
 Nested Compact inherits edge flags from its outer group position. Its own size
 resolves from props and ConfigProvider independently of the parent's Compact size,
@@ -119,9 +120,16 @@ The `?fixture=space-compact` checks cover size, borders and RTL, nesting, focus,
 popup isolation, variants, status, disabled, and hydration. The space-compact,
 space-addon, and input-number-compact recipes extract 4, 29, and 8 rules without
 keyframes. InputSearch uses inner Compact with separate Input and button items.
-The registry tracks Compact support in other families. Space-prefix,
-space-compact-prefix, and space-addon-prefix reproduce 16, 4, and 29 rules as CSS
-modules with SHA-256 verification. Runtime substitutes namespaces and selectors.
+Space-prefix, space-compact-prefix, and space-addon-prefix reproduce 16, 4, and
+29 rules as CSS modules with SHA-256 verification. Runtime substitutes
+namespaces and selectors.
+
+The adapter tests compare group and provider sizes, position classes, and
+Search's editor, selection, and focus in Ant Design 6.6.8. ColorPicker uses a
+native button. Cascader applies its inherited RTL class. The React measurements
+include the inherited case and a second case with explicit `direction="rtl"`,
+which adds that class.
+[Reference](../../../tests/browser/fixtures/ant-design-space-compact-adapters-reference.json) · [Browser](../../../tests/browser/space/space-compact-adapters.spec.ts)
 
 Nested content checks compare item and separator order with Ant Design 6.6.8.
 Inserting empty and numeric positions updates Compact edge flags in LTR and RTL

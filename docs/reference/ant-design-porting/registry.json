@@ -2568,11 +2568,17 @@
         },
         {
           "id": "remaining-controls",
-          "title": "Compact adapters for controls that have yet to be ported",
-          "state": "missing",
+          "title": "Compact size and position adapters for current controls",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "AutoComplete, InputSearch, DatePicker, RangePicker, TimePicker, TimeRangePicker, TreeSelect и Cascader наследуют Compact context. Полный аудит оставшихся child API выполняется вместе с их переносом."
+          "evidence": [
+            "src/lib/space/space-compact.engine.ts",
+            "tests/browser/space/space-compact.spec.ts",
+            "tests/browser/space/space-compact-adapters.spec.ts",
+            "tests/browser/fixtures/ant-design-space-compact-adapters-reference.json",
+            "docs/reference/components/space.md"
+          ],
+          "note": "На Ant Design 6.6.8 проверены Button, Input/Password/TextArea/Search, InputNumber, Select, AutoComplete, TreeSelect, Cascader, DatePicker/RangePicker, TimePicker/TimeRangePicker, ColorPicker и Addon. Замена Compact size=small на наследуемый large и переход LTR→RTL сохраняют classes первой/последней позиции, вклады Search и размер. Черновик Search, selection и focus остаются на том же input. Измерения сохраняют raw DIV trigger ColorPicker, native использует BUTTON. В inherited RTL исходный Cascader не добавляет compact-item-rtl; отдельный Source-профиль с direction=rtl даёт класс, который native вычисляет по разрешённому направлению. Устаревший Dropdown.Button вне объёма."
         },
         {
           "id": "control-theme-tokens",
