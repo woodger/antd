@@ -534,7 +534,11 @@ DatePicker and RangePicker accept `prefix`, `classNames`, and
 before the editor. `classNames` and `styles` support `root`,
 `prefix`, `input`, `suffix`, and `popup` roles `root`, `header`,
 `body`, `content`, `item`, `footer`, and `container`. A string
-`popup` applies to `popup.root`. Styles are CSS strings.
+`popup` applies to `popup.root`. `style` and `styles` accept CSS
+text and CSS objects. Control CSS objects merge by property,
+and an empty property value clears the inherited declaration.
+A local CSS object replaces its popup slot. The other slots
+continue to inherit their styles.
 Both props accept a slot object or a function
 `({ props }) => slots`. The function sees local field props
 with resolved `size` and `disabled` and can return `undefined`.
@@ -551,6 +555,7 @@ The root applies provider `styles.root` and `style`, then
 local `styles.root` and `style`. A nested provider inherits an
 omitted setting. An explicit object, including `{}`, replaces
 the parent setting in full.
+[Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 `allowClear` accepts a boolean or `{ clearIcon }`. The local
 value overrides the provider. When enabled, a local icon

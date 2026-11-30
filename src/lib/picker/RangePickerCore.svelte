@@ -58,6 +58,7 @@
   } from './time-range-picker.engine';
   import { timeRangeSemantic } from './time-range-picker-semantic.engine';
   import { datePickerSemantic } from './date-picker-semantic.engine';
+  import { pickerRootStyle } from './picker-style.engine';
   import type { TimeRangePickerRuntimeProps } from './time-range-picker.types';
   import { connectRangePickerPopup } from './range-picker-popup.dom';
   let {
@@ -363,7 +364,7 @@
 
     // Semantic slots receive the original props without changing core callback calls.
     const props = { ...dateProps, size: resolvedSize, disabled: semanticDisabled, status, variant };
-    return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+    return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
   });
   let semantic = $derived(time
     ? timeRangeSemantic(rootTimeProps ?? time, config.timePicker, config.rangePicker, {
@@ -371,6 +372,9 @@
       disabled: semanticDisabled
     })
     : dateSemantic);
+  let rootStyle = $derived(
+    pickerRootStyle(componentTheme.style, semantic?.styles.root, style, Boolean(time))
+  );
   let timeLocale = $derived(time ? timePickerLang(time, lang) : undefined);
   let timePlaceholder = $derived.by(() => {
     if (!time) {
@@ -1895,9 +1899,7 @@
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
   bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'}
-  style={componentTheme.style || time || semantic?.styles.root
-    ? [componentTheme.style, semantic?.styles.root,
-      style].filter(Boolean).join(';') : style}
+  style={rootStyle}
   dir={config.direction}
   onfocusout={blurWithin}
   onclick={time ? handleTimeRootClick : undefined}

@@ -1,6 +1,7 @@
 import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { DatePickerDisabledTime, DatePickerMode } from './date-picker.types';
 import type { PickerModeFooter } from './picker-components.types';
 import type {
@@ -21,8 +22,10 @@ export type TimeRangePickerFocusOptions = FocusOptions & {
 };
 
 /** In the semantic callback range receives size/disabled and the original variant. */
-export type TimeRangePickerSemantic<DateType extends object = Dayjs> = TimePickerSlots
-  | ((info: { props: TimeRangePickerProps<'time', DateType>; }) => TimePickerSlots | undefined);
+export type TimeRangePickerSemantic<DateType extends object = Dayjs, Value = string> =
+  TimePickerSlots<Value> | ((
+    info: { props: TimeRangePickerProps<'time', DateType>; }
+  ) => TimePickerSlots<Value> | undefined);
 
 /** A pair of dates with picker=time; each boundary is confirmed separately, as in rc-picker. */
 export interface TimeRangePickerProps<
@@ -43,7 +46,7 @@ export interface TimeRangePickerProps<
   prefix?: TimePickerContent;
   status?: 'error' | 'warning' | 'success' | 'validating';
   classNames?: TimeRangePickerSemantic<DateType>;
-  styles?: TimeRangePickerSemantic<DateType>;
+  styles?: TimeRangePickerSemantic<DateType, CSSStyle>;
   cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
   panelRender?: Snippet<[Snippet]>;
   renderExtraFooter?: Snippet<[Mode]>;

@@ -3,10 +3,14 @@
 import type {
   DatePickerConfig, DatePickerSemantic, DatePickerSlots
 } from './date-picker.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import { mergePickerStyleLayers, pickerStyleText } from './picker-style.engine';
 import { mergePickerSlots } from './time-picker-semantic.engine';
 
 /** Resolves slots in the actual field's context without changing the received props. */
-function resolveSlots<Props extends object>(value: DatePickerSemantic<Props> | undefined, props: Props) {
+function resolveSlots<Props extends object, Value>(
+  value: DatePickerSemantic<Props, Value> | undefined, props: Props
+) {
   return typeof value === 'function' ? value({ props }) : value;
 }
 
@@ -39,20 +43,21 @@ export function datePickerSemantic<Props extends object>(
   props: Props,
   config: DatePickerConfig | undefined,
   localClassNames: DatePickerSemantic<Props> | undefined,
-  localStyles: DatePickerSemantic<Props> | undefined,
-  providerStyle: string | undefined
+  localStyles: DatePickerSemantic<Props, CSSStyle> | undefined,
+  providerStyle: CSSStyle | undefined,
+  directStyle: CSSStyle | undefined
 ) {
   // ConfigProvider is shared by pickers with different adapters. Its callback receives the actual
   // field props, including a date object from the selected adapter.
   const providerClasses = config?.classNames as DatePickerSemantic<Props> | undefined;
-  const providerStyles = config?.styles as DatePickerSemantic<Props> | undefined;
+  const providerStyles = config?.styles as DatePickerSemantic<Props, CSSStyle> | undefined;
 
   const classes = mergeCalendarSlots([
     resolveSlots(providerClasses, props), resolveSlots(localClassNames, props)
   ], ' ');
-  const styles = mergeCalendarSlots([
+  const styles = mergePickerStyleLayers([
     resolveSlots(providerStyles, props), { root: providerStyle }, resolveSlots(localStyles, props)
-  ], ';');
+  ]);
 
-  return { classes, styles };
+  return { classes, styles: pickerStyleText(styles, directStyle) };
 }

@@ -1,6 +1,7 @@
 import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   DatePickerProps,
   DatePickerTimeConfig,
@@ -37,7 +38,7 @@ export interface RangePickerPreset<DateType extends object = Dayjs> {
 /** Settings of the general range-wrapper; nested ConfigProvider replaces the whole object. */
 export interface RangePickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: DatePickerProps['variant'];
   separator?: string | Snippet;
 }
@@ -106,7 +107,7 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   onPanelChange?: (value: RangePickerValue<DateType>, modes: RangePickerMode) => void;
   separator?: string | Snippet;
   classNames?: DatePickerSemantic<RangePickerProps<DateType>>;
-  styles?: DatePickerSemantic<RangePickerProps<DateType>>;
+  styles?: DatePickerSemantic<RangePickerProps<DateType>, CSSStyle>;
   presets?: readonly RangePickerPreset<DateType>[];
   /** @defaultValue 'hover' */
   previewValue?: false | 'hover';

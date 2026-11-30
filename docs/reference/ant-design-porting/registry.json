@@ -7790,10 +7790,13 @@
             "tests/browser/fixtures/ant-design-date-picker-provider-ssr-reference.json.gz",
             "tests/browser/picker/date-picker-provider.spec.ts",
             "tests/package/picker/date-picker-provider.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-picker-style-reference.json",
+            "tests/browser/picker/picker-style.spec.ts",
+            "tests/package/picker/picker-style.ssr.test.ts",
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "DatePicker и RangePicker получают общие classNames/styles, suffixIcon и boolean/object allowClear из datePicker. Одиночное поле берёт class/style/variant из datePicker, диапазон берёт class/style/variant/separator из rangePicker. Слоты принимают object/function и строки CSS. Props функций содержат итоговые size/disabled и исходные variant/status. Поддержаны prefix, слот popup root и шесть частей панели. Week number не получает item, datetime применяет header/content/item также к времени. Undefined наследует запись, явный объект заменяет её целиком. Два одинаковых прогона официального Ant Design 6.6.8 охватывают 28 браузерных сценариев и 112 состояний, а также 18 закрытых SSR профилей. Сравниваются классы и авторские CSS декларации всех слотов, аргументы функций DatePicker/RangePicker, видимый текст, очистка и фокус. В Svelte отдельно проверяются черновик, каретка, фокус в панели, а также гидратация и удаление диапазона. TimePicker и TimeRangePicker сохраняют свои настройки."
+          "note": "DatePicker и RangePicker получают общие classNames/styles, suffixIcon и boolean/object allowClear из datePicker. Одиночное поле берёт class/style/variant из datePicker, диапазон берёт class/style/variant/separator из rangePicker. Слоты принимают object/function и строки CSS. Props функций содержат итоговые size/disabled и исходные variant/status. Поддержаны prefix, слот popup root и шесть частей панели. Week number не получает item, datetime применяет header/content/item также к времени. Undefined наследует запись, явный объект заменяет её целиком. Два одинаковых прогона официального Ant Design 6.6.8 охватывают 28 браузерных сценариев и 112 состояний, а также 18 закрытых SSR профилей. Сравниваются классы и авторские CSS декларации всех слотов, аргументы функций DatePicker/RangePicker, видимый текст, очистка и фокус. В Svelte отдельно проверяются черновик, каретка, фокус в панели, а также гидратация и удаление диапазона. TimePicker и TimeRangePicker сохраняют свои настройки. Two further React captures check CSS objects, direct root priority, property clears, and popup slot replacement. DatePicker with picker=time keeps datePicker styles. Native editor identity, selection, and focus are checked across live updates."
         },
         {
           "id": "confirmation-button",
@@ -14293,9 +14296,12 @@
             "src/lib/picker/time-picker.ssr.test.ts",
             "tests/package/picker/time-picker.ssr.test.ts",
             "tests/browser/picker/time-picker.spec.ts",
-            "tests/browser/picker/time-range-picker.spec.ts"
+            "tests/browser/picker/time-range-picker.spec.ts",
+            "tests/browser/fixtures/ant-design-picker-style-reference.json",
+            "tests/browser/picker/picker-style.spec.ts",
+            "tests/package/picker/picker-style.ssr.test.ts"
           ],
-          "note": "Общие DatePickerLocale/lang/timePickerLocale с cellDateFormat и en/ru, отдельный ConfigProvider.timePicker с replacement. SinglePicker сохраняет два semantic слоя и raw local props; RangePicker один слой с resolved size/disabled и raw variant. Prefix/icons/clear, cellRender originNode/range, panelRender, presets и footer — Svelte snippets; deprecated addon/onSelect, popup aliases, clearIcon и прямые disabled units удалены. Используется существующий извлечённый CSS DatePicker, source RTL marker; React runtime не добавляется."
+          "note": "Общие DatePickerLocale/lang/timePickerLocale с cellDateFormat и en/ru, отдельный ConfigProvider.timePicker с replacement. SinglePicker сохраняет два semantic слоя и raw local props; RangePicker один слой с resolved size/disabled и raw variant. Prefix/icons/clear, cellRender originNode/range, panelRender, presets и footer — Svelte snippets; deprecated addon/onSelect, popup aliases, clearIcon и прямые disabled units удалены. Используется существующий извлечённый CSS DatePicker, source RTL marker; React runtime не добавляется. Two matching source captures verify CSS objects in TimePicker, TimeRangePicker, and DatePicker.TimePicker. Control slots merge by property, popup slots replace independently, and the range plain style comes from rangePicker. Legacy CSS text and native editor attributes retain their existing contracts."
         },
         {
           "id": "range-picker",

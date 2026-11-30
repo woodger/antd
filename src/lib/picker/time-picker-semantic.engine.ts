@@ -1,5 +1,5 @@
-// Combines slots of total picker and external TimePicker. The factory family removes slots from the
-// actual props single field or time set.
+// Combines the wrapper and generated TimePicker layers. Only standalone single-time fields
+// resolve the semantic provider twice.
 import type {
   TimePickerConfig,
   TimePickerMultipleProps,
@@ -7,6 +7,8 @@ import type {
   TimePickerSlots,
   TimePickerPopupSlots
 } from './time-picker.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import { mergePickerStyleLayers, pickerStyleText } from './picker-style.engine';
 
 /** Reserves the order of the sources and translates the string popup into the root slot. */
 export function mergePickerSlots(values: (TimePickerSlots | undefined)[], separator: string) {
@@ -32,13 +34,13 @@ export function mergePickerSlots(values: (TimePickerSlots | undefined)[], separa
   };
 }
 
-type SlotOptions<Props extends object> = TimePickerSlots
-  | ((info: { props: Props; }) => TimePickerSlots | undefined);
+type SlotOptions<Props extends object, Value = string> = TimePickerSlots<Value>
+  | ((info: { props: Props; }) => TimePickerSlots<Value> | undefined);
 
 interface AppearanceConfig<Props extends object> {
   classNames?: SlotOptions<Props>;
-  styles?: SlotOptions<Props>;
-  style?: string;
+  styles?: SlotOptions<Props, CSSStyle>;
+  style?: CSSStyle;
 }
 
 /** Merges the provider and local slots against the props of the picker being rendered. */
@@ -46,19 +48,19 @@ function mergeTimePickerAppearance<Props extends object>(
   props: Props,
   config: AppearanceConfig<NoInfer<Props>> | undefined,
   localClasses: SlotOptions<Props> | undefined,
-  localStyles: SlotOptions<Props> | undefined
+  localStyles: SlotOptions<Props, CSSStyle> | undefined
 ) {
   /** Each callback receives the same props for this pass through the style layers. */
-  const resolve = (value: SlotOptions<Props> | undefined) =>
+  const resolve = <Value>(value: SlotOptions<Props, Value> | undefined) =>
     typeof value === 'function' ? value({ props }) : value;
   const providerClasses = config?.classNames;
   const providerStyles = config?.styles;
 
   return {
     classes: mergePickerSlots([resolve(providerClasses), resolve(localClasses)], ' '),
-    styles: mergePickerSlots([
+    styles: mergePickerStyleLayers([
       resolve(providerStyles), { root: config?.style }, resolve(localStyles)
-    ], ';')
+    ])
   };
 }
 
@@ -71,7 +73,8 @@ export function timePickerSemantic<DateType extends object>(
 ) {
   if (props.multiple) {
     const resolvedProps = { ...props, size: resolved.size, disabled: resolved.disabled };
-    return mergeTimePickerAppearance(resolvedProps, config, props.classNames, props.styles);
+    const appearance = mergeTimePickerAppearance(resolvedProps, config, props.classNames, props.styles);
+    return { classes: appearance.classes, styles: pickerStyleText(appearance.styles, props.style) };
   }
   const outerProps = standalone
     ? { ...props, variant: resolved.variant }
@@ -79,16 +82,19 @@ export function timePickerSemantic<DateType extends object>(
       variant: props.variant };
   const outer = mergeTimePickerAppearance(outerProps, config, props.classNames, props.styles);
   if (!standalone) {
-    return outer;
+    return { classes: outer.classes, styles: pickerStyleText(outer.styles, props.style) };
   }
 
+  // The wrapper always supplies a popup root, even when it carries no declarations.
+  const forwardedStyles = { ...outer.styles, popup: { root: undefined, ...outer.styles.popup } };
   const innerProps: TimePickerProps<'time', DateType> = {
     ...outerProps,
     ...resolved,
     classNames: outer.classes,
-    styles: outer.styles,
+    styles: forwardedStyles,
     renderExtraFooter: props.renderExtraFooter
   };
 
-  return mergeTimePickerAppearance(innerProps, config, outer.classes, outer.styles);
+  const inner = mergeTimePickerAppearance(innerProps, config, outer.classes, forwardedStyles);
+  return { classes: inner.classes, styles: pickerStyleText(inner.styles, props.style) };
 }

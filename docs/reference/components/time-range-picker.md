@@ -62,7 +62,8 @@ typed TimeRangePickerProps. Shared classNames and styles receive single, range,
 or multiple-picker props. Check arrays with Array.isArray and date instances
 with dayjs.isDayjs before using Dayjs methods because the factory can use
 another adapter. Root style order is timePicker styles.root, rangePicker style,
-local styles.root, then local style.
+local styles.root, then local style. CSS objects follow the shared TimePicker
+rules for control properties and popup slots. [TimePicker](./time-picker.md)
 
 Prefix and icons, cellRender with info.range and originNode, panelRender,
 presets, and footer use Svelte snippets. Footer receives mode='time'.

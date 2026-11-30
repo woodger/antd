@@ -3,6 +3,7 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import type { InputContent } from '../input/input.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 import type { PickerLocale } from './picker-locale.types';
 import type { RangePickerProps } from './range-picker.types';
@@ -66,38 +67,38 @@ export interface DatePickerTimeConfig<DateType extends object = Dayjs> {
   /** Value for the panel. The field's Now prop governs visibility. */
   showNow?: boolean;
 }
-export interface DatePickerPopupSlots {
-  root?: string;
-  header?: string;
-  body?: string;
-  content?: string;
-  item?: string;
-  footer?: string;
-  container?: string;
+export interface DatePickerPopupSlots<Value = string> {
+  root?: Value;
+  header?: Value;
+  body?: Value;
+  content?: Value;
+  item?: Value;
+  footer?: Value;
+  container?: Value;
 }
 
-export interface DatePickerSlots {
-  root?: string;
-  prefix?: string;
-  input?: string;
-  suffix?: string;
+export interface DatePickerSlots<Value = string> {
+  root?: Value;
+  prefix?: Value;
+  input?: Value;
+  suffix?: Value;
   /** A string sets popup.root. */
-  popup?: string | DatePickerPopupSlots;
+  popup?: string | DatePickerPopupSlots<Value>;
 }
 
 /** Custom slot class or CSS. The callback receives the actual field props. */
-export type DatePickerSemantic<Props extends object = DatePickerProps> = DatePickerSlots
-  | ((info: { props: Props; }) => DatePickerSlots | undefined);
+export type DatePickerSemantic<Props extends object = DatePickerProps, Value = string> =
+  DatePickerSlots<Value> | ((info: { props: Props; }) => DatePickerSlots<Value> | undefined);
 
 export type DatePickerAllowClear = boolean | { clearIcon?: InputContent; };
 
 /** Shared DatePicker and RangePicker semantics. A nested provider replaces the object. */
 export interface DatePickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: DatePickerProps['variant'];
   classNames?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps>;
-  styles?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps>;
+  styles?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps, CSSStyle>;
   suffixIcon?: InputContent;
   allowClear?: DatePickerAllowClear;
 }
@@ -105,8 +106,9 @@ export interface DatePickerConfig {
 export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   HTMLInputAttributes,
   'value' | 'defaultValue' | 'size' | 'type' | 'children' | 'prefix' | 'multiple'
-    | 'onchange' | 'oninput' | 'onselect'
+    | 'onchange' | 'oninput' | 'onselect' | 'style'
 >, DatePickerPanelNavigation, Omit<DatePickerTimeConfig<DateType>, 'format'> {
+  style?: CSSStyle;
   multiple?: false;
   /** Calendar period or time selection. @defaultValue 'date' */
   picker?: DatePickerPicker | 'time';
@@ -189,7 +191,7 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   class?: string;
   rootClassName?: string;
   classNames?: DatePickerSemantic<DatePickerProps<DateType>>;
-  styles?: DatePickerSemantic<DatePickerProps<DateType>>;
+  styles?: DatePickerSemantic<DatePickerProps<DateType>, CSSStyle>;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -230,7 +232,7 @@ export interface DatePickerMultipleProps<DateType extends object = Dayjs> extend
   ): void;
   onOk?: (value: DateType[]) => void;
   classNames?: DatePickerSemantic<DatePickerMultipleProps<DateType>>;
-  styles?: DatePickerSemantic<DatePickerMultipleProps<DateType>>;
+  styles?: DatePickerSemantic<DatePickerMultipleProps<DateType>, CSSStyle>;
 }
 
 type SelectionField = 'value' | 'defaultValue' | 'showTime' | 'onChange'

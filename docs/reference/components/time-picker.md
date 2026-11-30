@@ -63,7 +63,10 @@ clear, and semantic configuration. A nested object replaces the parent.
 ClassNames and styles support root, prefix, input, suffix, and popup root,
 content, item, footer, and container. A local callback receives raw props with
 resolved variant. Context follows both upstream TimePicker and SinglePicker
-layers. Local style applies last to the root.
+layers. Local style applies last to the root. `style` and `styles` accept CSS
+text and CSS objects. Control slots merge CSS objects by property. A local
+CSS object replaces its popup slot and leaves the other slots inherited.
+[Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
 renderExtraFooter, and presets accept Svelte snippets. Cell info.originNode
@@ -83,8 +86,7 @@ The default TimePickerProps mode type is 'time'. [Panel context](date-picker.md#
 The accessibility adaptation uses native unit buttons, arrows, Home and End,
 ArrowDown from input, Enter and Tab, and Escape with focus restoration.
 Popup uses the library's native popover lifecycle. All four picker components
-use classNames.popup.root for popup class. Other DatePicker and RangePicker
-semantic slots are still outside the port. ShowNow controls Today and Now.
+use classNames.popup.root for popup class. ShowNow controls Today and Now.
 DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
 icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,

@@ -53,6 +53,7 @@
   } from './time-picker.engine';
   import { timePickerSemantic } from './time-picker-semantic.engine';
   import { datePickerSemantic } from './date-picker-semantic.engine';
+  import { pickerRootStyle } from './picker-style.engine';
   import type {
     TimePickerMultipleProps, TimePickerPreset, TimePickerRuntimeProps
   } from './time-picker.types';
@@ -320,12 +321,12 @@
         return undefined;
       }
       const props = { ...dateMultipleProps, size: resolvedSize, disabled: blocked, status, variant };
-      return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+      return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
     }
     if (rootTimeProps) {
       const { classNames, styles } = rootTimeProps;
       const props = { ...rootTimeProps, size: resolvedSize, disabled: blocked, status, variant };
-      return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+      return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
     }
     if (!dateProps || !(settings?.classNames || settings?.styles
       || classNames || styles || providerStyle)) {
@@ -334,13 +335,16 @@
 
     // The public wrapper supplies the original props. The core preserves the receiver of its callbacks.
     const props = { ...dateProps, size: resolvedSize, disabled: blocked, status, variant };
-    return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+    return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
   });
   let timeSemantic = $derived(time && !rootTimeProps
     ? timePickerSemantic(timeMultipleProps ?? time, config.timePicker, {
       variant: actualVariant, size: resolvedSize, disabled: blocked
     }, standaloneTime) : undefined);
   let semantic = $derived(timeSemantic ?? dateSemantic);
+  let rootStyle = $derived(
+    pickerRootStyle(componentTheme.style, semantic?.styles.root, style, Boolean(time))
+  );
   let timeCellRender = $derived(rootTimeProps?.cellRender ?? time?.cellRender);
   let localClearConfig = $derived(time ? time.allowClear : allowClear);
   let providerClearConfig = $derived(pickerConfig?.allowClear);
@@ -1843,10 +1847,9 @@
       {#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}{#if time}<PickerClockIcon />{:else}<PickerCalendarIcon />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}
     </span>
   {/if}
-{/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} role={time ? 'presentation' : 'group'} style={
-    componentTheme.style || time || semantic?.styles.root
-      ? [componentTheme.style, semantic?.styles.root, style].filter(Boolean).join(';')
-      : style}
+{/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
+  bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
+  role={time ? 'presentation' : 'group'} style={rootStyle}
   dir={config.direction} onfocusout={blurWithin}
   onclick={time || multipleOptions ? handleRootClick : undefined}
   class={[

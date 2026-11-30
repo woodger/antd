@@ -971,6 +971,11 @@
     "root": "date-picker-fixture"
   },
   {
+    "id": "picker-style",
+    "module": "./PickerStyleFixtures.svelte",
+    "root": "picker-style-fixture"
+  },
+  {
     "id": "date-picker-provider",
     "module": "./DatePickerProviderFixtures.svelte",
     "root": "date-picker-provider-fixture"
