@@ -5,7 +5,9 @@ import { readSelectIcons as readFlowIcons } from './select-components-flow-metri
 import { drainSelectSurface } from './select-surface-driver';
 import { decodeSelectSurface } from './select-surface-receipts';
 import { normalizedSelectSurfaceAuthoredProps, selectSurfaceEventValue, verifySelectSurfaceEventGraph } from './select-surface-assertions';
-import type { ComponentsCase, ComponentsPoint, SelectComponentsSample } from './select-components-reference';
+import type {
+  ComponentsCase, ComponentsPoint, SelectComponentsEditorLayout, SelectComponentsSample
+} from './select-components-reference';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import { verifySelectComponentsGraph, verifySelectComponentsProducers } from './select-components-producers';
 import { verifyIconGraph, type IconNodeSpecification } from './select-icons-assertions';
@@ -289,13 +291,14 @@ export function verifySelectComponentsObservations(
     );
   }
 }
-/** No source data is altered; every complete actual point stays in the attachment. */
+/** Checks the full point with measured geometry for the editor with a one-line minimum. */
 export function verifySelectComponentsPoint(
   actual: NativeComponentsPoint,
   source: ComponentsPoint,
   owner: ComponentsCase,
   _sample: SelectComponentsSample,
-  label: string
+  label: string,
+  editorLayout?: SelectComponentsEditorLayout
 ): string[] {
   const failures: string[] = [];
   const check = (name: string, work: () => void) => {
@@ -366,14 +369,18 @@ export function verifySelectComponentsPoint(
       );
     }
   });
-  check(
-    'editor',
-    () => verifySelectComponentsNode(
-      actual.icons.current.editor,
-      source.icons.current.editor,
-      label + '/editor'
-    )
-  );
+  check('editor', () => {
+    const editor = source.icons.current.editor;
+    const expected = editor && editorLayout
+      ? {
+        ...editor,
+        css: { ...editor.css, height: editorLayout.editorHeight },
+        box: editorLayout.editorBox
+      }
+      : editor;
+
+    verifySelectComponentsNode(actual.icons.current.editor, expected, label + '/editor');
+  });
   const settings = decodeSelectSurface(source.owner.settings) as { components: {
     slot: string;
     kind: string
@@ -390,8 +397,11 @@ export function verifySelectComponentsPoint(
   }
   else {
     check('retained-default-root-box', () => {
-      assert.equal(actual.icons.current.root?.tag, source.icons.current.root?.tag);
-      assert.deepEqual(actual.icons.current.root?.box, source.icons.current.root?.box);
+      const root = source.icons.current.root;
+      const expectedBox = editorLayout?.rootBox ?? root?.box;
+
+      assert.equal(actual.icons.current.root?.tag, root?.tag);
+      assert.deepEqual(actual.icons.current.root?.box, expectedBox);
     });
   }
   if (settings.components.kind === 'function' || settings.components.kind.startsWith('composite')) {

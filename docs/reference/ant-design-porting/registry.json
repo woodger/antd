@@ -5881,10 +5881,12 @@
             "src/lib/auto-complete/AutoComplete.svelte",
             "tests/browser/auto-complete/auto-complete-editor-height.spec.ts",
             "tests/browser/fixtures/ant-design-auto-complete-editor-height-reference.json",
+            "tests/browser/fixtures/ant-design-select-components-editor-layout-reference.json",
+            "tests/browser/select/select-components.spec.ts",
             "tests/browser/select/select-components-ac-style.spec.ts",
             "docs/reference/components/auto-complete.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: заполненный components.input скрывает ::before в content, а абсолютный input или textarea остаётся высотой 0px. В Svelte content сохраняет минимум 1lh. Авторский styles.content.minHeight имеет приоритет. Два одинаковых React-прогона сохраняют сбой отдельно от публичного counterpart с заданным minHeight. Браузерные проверки сверяют высоту, события, фокус, DOM и выделение, включая начальное значение, гидратацию и компактный RTL."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: заполненный components.input скрывает ::before в content, а абсолютный input или textarea остаётся высотой 0px. В Svelte content сохраняет минимум 1lh. Авторский styles.content.minHeight имеет приоритет. Два одинаковых React-прогона сохраняют сбой отдельно от публичного counterpart с заданным minHeight. Браузерные проверки сверяют высоту, события, фокус, DOM и выделение, включая начальное значение, гидратацию и компактный RTL. Для select-icons-ac-components-input отдельно повторены начальное состояние и все пять действий с публичным styles.content.minHeight. Сверяются измеренные высота и координаты редактора и поля, а остальные ожидания берутся из исходного корпуса."
         }
       ]
     },

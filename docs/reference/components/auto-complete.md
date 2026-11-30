@@ -142,3 +142,8 @@ height after typing and for a nonempty initial value. Set styles.content.minHeig
 for a different minimum. In React 6.6.8, an absolute editor without that setting
 collapsed to 0px. The reference records both the failure and
 styles.content.minHeight = '1lh'. [React measurements](../../../tests/browser/fixtures/ant-design-auto-complete-editor-height-reference.json)
+
+The complete custom-input comparison uses the React measurements with
+`styles.content.minHeight = '1lh'` for the editor height and boxes in all six
+recorded states. The original fixture supplies the DOM, focus, and callback expectations.
+[Custom-input layout measurements](../../../tests/browser/fixtures/ant-design-select-components-editor-layout-reference.json)
