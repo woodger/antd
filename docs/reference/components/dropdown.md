@@ -146,14 +146,15 @@ and `menu.styles` while preserving the `ConfigProvider.menu`
 layer.
 
 `ConfigProvider.dropdown` sets the panel's `class`, `style`,
-`classNames`, and `styles`. Slot classes accumulate. The root
+`classNames`, and `styles`. Semantic styles and the provider's
+plain style accept CSS text and CSS objects. Slot classes accumulate. The root
 applies the provider's `styles.root`, then its `style`, then
-local `styles.root`. Item styles combine from provider to
-instance. `undefined` inherits the entire setting. An object
+local `styles.root`. Item objects merge by property and carry
+explicit clears into the nested Menu. `undefined` inherits the entire setting. An object
 in a nested provider replaces it. Provider callbacks get the
 effective delays and `autoAdjustOverflow`. Local callbacks
 receive input props. Both measurements use Ant Design 6.6.8.
-[Provider measurements](../../../tests/browser/fixtures/ant-design-dropdown-provider-reference.json) · [Trigger measurements](../../../tests/browser/fixtures/ant-design-dropdown-appearance-reference.json)
+[Provider measurements](../../../tests/browser/fixtures/ant-design-dropdown-provider-reference.json) · [Trigger measurements](../../../tests/browser/fixtures/ant-design-dropdown-appearance-reference.json) · [CSS object measurements](../../../tests/browser/fixtures/ant-design-dropdown-css-object-reference.json)
 
 `placement` sets side and alignment, with `top`, `topLeft`,
 `topRight`, `bottom`, `bottomLeft`, `bottomRight`, `left`, `leftTop`,

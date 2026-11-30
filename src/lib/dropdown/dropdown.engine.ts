@@ -3,10 +3,12 @@ import type {
   DropdownConfig, DropdownMenuClickInfo, DropdownMenuEntry, DropdownPlacement, DropdownProps,
   DropdownSemantic, DropdownSlots
 } from './dropdown.types';
-import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { MenuClickInfo, MenuItem, MenuItemType } from '../menu/menu.types';
 
-const dropdownSlots = ['root', 'item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
+const menuSlots = ['item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
+const dropdownSlots = ['root', ...menuSlots] as const;
 
 // The first item with this key remains in the rendering list.
 export function normalizeDropdownItems<T extends DropdownMenuEntry>(items: readonly T[]): T[] {
@@ -97,9 +99,9 @@ export function dropdownSemantics(
     resolveDropdownSlots(config?.styles, providerProps) ?? {};
   const { root: localRootStyle, ...localStyles } = resolveDropdownSlots(props.styles, props) ?? {};
 
-  const { root: rootClass, ...classes } = mergeDropdownSlots(providerClasses, localClasses, ' ');
-  const styles = mergeDropdownSlots(providerStyles, localStyles, ';');
-  const rootStyle = serializeInlineStyleLayers([providerRootStyle, config?.style, localRootStyle]);
+  const { root: rootClass, ...classes } = mergeDropdownClasses(providerClasses, localClasses);
+  const styles = mergeDropdownStyles(providerStyles, localStyles);
+  const rootStyle = inlineStyleText(providerRootStyle, config?.style, localRootStyle) || undefined;
 
   return {
     rootClass,
@@ -110,15 +112,16 @@ export function dropdownSemantics(
 }
 
 /** Transfers callback props instances, including the parameters of the nested Menu. */
-function resolveDropdownSlots(value: DropdownSemantic | undefined, props: DropdownProps) {
+function resolveDropdownSlots<Value>(
+  value: DropdownSemantic<Value> | undefined, props: DropdownProps
+) {
   return typeof value === 'function' ? value({ props }) : value;
 }
 
-/** Combines explicit slots, leaving missing keys to Menu settings. */
-function mergeDropdownSlots(
+/** Appends slot classes in provider and local order. */
+function mergeDropdownClasses(
   inherited: DropdownSlots | undefined,
-  local: DropdownSlots | undefined,
-  separator: ' ' | ';'
+  local: DropdownSlots | undefined
 ): DropdownSlots {
   const merged = { ...inherited, ...local };
   if (!inherited || !local) return merged;
@@ -126,10 +129,26 @@ function mergeDropdownSlots(
   for (const slot of dropdownSlots) {
     const inheritedValue = inherited[slot];
     if (inheritedValue && Object.hasOwn(local, slot)) {
-      merged[slot] = [inheritedValue, local[slot]].filter(Boolean).join(separator);
+      merged[slot] = [inheritedValue, local[slot]].filter(Boolean).join(' ');
     }
   }
   return merged;
+}
+
+/** Preserves explicit property clears through the merge with ConfigProvider.menu. */
+function mergeDropdownStyles(
+  inherited: DropdownSlots<CSSStyle>, local: DropdownSlots<CSSStyle>
+): DropdownSlots<CSSStyle> {
+  const styles = { ...inherited, ...local };
+
+  for (const slot of menuSlots) {
+    const inheritedValue = inherited[slot];
+    if (inheritedValue && Object.hasOwn(local, slot)) {
+      styles[slot] = mergeInlineStyleLayers(inheritedValue, local[slot]);
+    }
+  }
+
+  return styles;
 }
 
 // A single letter is looking after the current paragraph, so that the re-input will cross the matches.

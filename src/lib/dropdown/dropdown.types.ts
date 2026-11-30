@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   MenuClickInfo, MenuDivider, MenuGroup, MenuItem, MenuProps, MenuSubMenu
 } from '../menu/menu.types';
@@ -63,18 +64,18 @@ export interface DropdownMenuProps extends Omit<MenuProps, 'items' | 'nativeElem
   onClick?: (info: DropdownMenuClickInfo) => void;
 }
 
-export type DropdownSlots = Partial<Record<
-  'root' | 'item' | 'itemTitle' | 'itemIcon' | 'itemContent', string
+export type DropdownSlots<Value = string> = Partial<Record<
+  'root' | 'item' | 'itemTitle' | 'itemIcon' | 'itemContent', Value
 >>;
-export type DropdownSemantic = DropdownSlots | ((info: { props: DropdownProps; }) =>
-  DropdownSlots | undefined);
+export type DropdownSemantic<Value = string> = DropdownSlots<Value>
+  | ((info: { props: DropdownProps; }) => DropdownSlots<Value> | undefined);
 
 /** Shared classes and styles of the panel and its menu. The nested provider replaces the entire record. */
 export interface DropdownConfig extends Pick<DropdownProps, 'classNames' | 'styles'> {
   /** Additional panel root class. */
   class?: string;
   /** Root layer between styles.root provider and styles.root copies. */
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** The command menu at trigger snippet with mouse, keyboard and focus return. */
@@ -121,8 +122,8 @@ export interface DropdownProps {
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   /** Surfacing classes and lines at each menu level. */
   classNames?: DropdownSemantic;
-  /** CSS-declaration of the surface and lines at each menu level. */
-  styles?: DropdownSemantic;
+  /** CSS text or object styles for the surface and items at each menu level. */
+  styles?: DropdownSemantic<CSSStyle>;
   'aria-label'?: string;
   'aria-labelledby'?: string;
   class?: string;

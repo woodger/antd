@@ -560,6 +560,11 @@
     "root": "dropdown-fixture"
   },
   {
+    "id": "dropdown-css-object",
+    "module": "./DropdownCssObjectFixtures.svelte",
+    "root": "dropdown-css-object-fixture"
+  },
+  {
     "id": "dropdown-menu",
     "module": "./DropdownMenuFixtures.svelte",
     "root": "dropdown-menu-fixture"
