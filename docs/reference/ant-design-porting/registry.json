@@ -8133,7 +8133,24 @@
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown and retains editor focus during the popup mouse press in the captured panelRender profiles. The raw ledger preserves these React differences."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown. Authored popup focus is covered by authored-panel-pointer-focus."
+        },
+        {
+          "id": "authored-panel-pointer-focus",
+          "title": "Pointer focus in authored picker popup controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "src/lib/picker/DatePickerTimePanel.svelte",
+            "tests/reference/ant-design-picker-authored-focus-reference.json",
+            "tests/browser/picker/picker-authored-focus.spec.ts",
+            "tests/package/picker/picker-authored-focus.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. Outside pointerdown hides the native popover before the outside control receives focus and reports popup blur with null relatedTarget."
         },
         {
           "id": "extended-api",
@@ -15053,6 +15070,22 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared selector capture covers TimePicker and TimeRangePicker. Clicking an adornment opens the panel while preserving the active endpoint. The direct clock exports keep their native onclick alias, which takes priority over onClick. DatePicker with picker=time uses the DatePicker selector and HTML input callbacks. Package declarations and DOM-free rendering are covered by the shared SSR suite."
+        },
+        {
+          "id": "authored-panel-pointer-focus",
+          "title": "Pointer focus in authored clock popup controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "tests/reference/ant-design-picker-authored-focus-reference.json",
+            "tests/browser/picker/picker-authored-focus.spec.ts",
+            "tests/package/picker/picker-authored-focus.ssr.test.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "TimePicker, TimeRangePicker, and DatePicker with picker=time are covered by the shared authored focus capture. Physical focus, typed text, action callbacks, selection values, and popup visibility follow React. The native TimeRangePicker reports the active endpoint on composite focus. Standalone TimePicker retains its typed HTML input focus aliases. Its raw React panel focus callbacks are recorded in the capture."
         },
         {
           "id": "advanced-api",

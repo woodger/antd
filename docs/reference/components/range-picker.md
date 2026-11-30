@@ -107,6 +107,10 @@ period, and its onPickerValueChange converts it back to the first calendar's dat
 HoverRangeValue contains the preview range. If highlighting only one candidate
 date, it is passed as hoverValue. [Panel context](date-picker.md#custom-panels)
 
+Authored popup controls receive pointer focus while the range stays open.
+Their focus callbacks report the active endpoint in `info.range`.
+[Custom panels](date-picker.md#custom-panels)
+
 Checks cover SSR without browser APIs, input, errors, clear, focus transitions,
 time confirmation, constraints and from, nullable endpoints, controlled
 rejection, Form and native submission, and UTC across browser zones.

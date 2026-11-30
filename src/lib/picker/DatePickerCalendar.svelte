@@ -368,7 +368,8 @@
               </td>{/if}{#each cells.slice(row * width, (row + 1) * width) as date (label(date))}
             {@const disabled = unavailable(date)}
             {@const inView = cellInView(date)}
-            <td onclick={cellRender ? () => {
+            <td data-picker-authored-content={cellRender ? true : undefined}
+              onclick={cellRender ? () => {
               if (!disabled) onSelect(date);
             } : undefined}
               onkeydown={cellRender ? event => {

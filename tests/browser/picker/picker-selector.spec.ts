@@ -93,7 +93,7 @@ function outsideEvents(
   profile: PickerSelectorProfile, events: unknown[][], previous?: SourceFrame
 ) {
   const blur = profile.multiple ? ['blur', 'multiple', null]
-    : profile.panel ? ['blur', 'start', null] : events.find(([name]) => name === 'blur');
+    : events.find(([name]) => name === 'blur');
   const leave = profile.portalInRoot && previous?.events.find(([name]) => name === 'leave');
   return [
     ...(leave ? [nativeMouseTarget(leave)] : []),
@@ -102,7 +102,7 @@ function outsideEvents(
   ];
 }
 
-/** Keeps the native multiple editor, disabled guard, and popup pointer focus behavior. */
+/** Keeps the native multiple editor, disabled guard, and popup containment. */
 function nativeFrames(profile: PickerSelectorProfile, frames: SourceFrame[]): Frame[] {
   return frames.map((frame, index) => {
     const [action, target] = frame.step;
@@ -118,10 +118,8 @@ function nativeFrames(profile: PickerSelectorProfile, frames: SourceFrame[]): Fr
       events = events.flatMap(event => event[0] === 'open' && event[1] === true
         ? [['focus', 'multiple', null], event] : [event]);
     }
-    if (profile.panel && target === 'panel') {
-      focus = 'start';
-      events = events.filter(([name]) => name !== 'focus' && name !== 'blur'
-        && (name !== 'leave' || !profile.portalInRoot));
+    if (profile.portalInRoot && target === 'panel') {
+      events = events.filter(([name]) => name !== 'leave');
     }
     if (leaving) {
       events = outsideEvents(profile, events, frames[index - 1]);

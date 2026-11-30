@@ -1,0 +1,3826 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "viewport": {
+      "width": 1180,
+      "height": 960
+    },
+    "time": "2024-06-19T16:00:00Z",
+    "locale": "en-US",
+    "timezone": "UTC",
+    "browser": "158.0.8127.36",
+    "captureSha256": "d999b6bff88e01fcadaf69318601fbe8ecd693677704c92a5b189590944e8fb4"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "date-panel-wrap",
+        "kind": "date",
+        "panel": "wrap"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "Tab"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-link",
+              null
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "panel-button",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-tab"
+          ],
+          "open": true,
+          "focus": "panel-tab",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "panel-tab",
+              null
+            ],
+            [
+              "focus",
+              "panel-tab",
+              "popup",
+              "panel-link",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-input"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-tab",
+              "popup",
+              "panel-input",
+              null
+            ],
+            [
+              "focus",
+              "panel-input",
+              "popup",
+              "panel-tab",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "panel-editable"
+          ],
+          "open": true,
+          "focus": "panel-editable",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-input",
+              "popup",
+              "panel-editable",
+              null
+            ],
+            [
+              "focus",
+              "panel-editable",
+              "popup",
+              "panel-input",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "y"
+          ],
+          "open": true,
+          "focus": "panel-editable",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "notey"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-editable",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-panel-replace",
+        "kind": "date",
+        "panel": "replace"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-link"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-link",
+              null
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "panel-button",
+              null
+            ],
+            [
+              "action",
+              "panel-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-editable"
+          ],
+          "open": true,
+          "focus": "panel-editable",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "panel-editable",
+              null
+            ],
+            [
+              "focus",
+              "panel-editable",
+              "popup",
+              "panel-link",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "panel-editable",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "notex"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-editable",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-panel-portal",
+        "kind": "date",
+        "panel": "wrap",
+        "portalInRoot": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-link"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-link",
+              null
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "panel-button",
+              null
+            ],
+            [
+              "action",
+              "panel-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-footer",
+        "kind": "date",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "footer-button",
+              null
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-tab"
+          ],
+          "open": true,
+          "focus": "footer-tab",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "footer-tab",
+              null
+            ],
+            [
+              "focus",
+              "footer-tab",
+              "popup",
+              "footer-button",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-label"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-tab",
+              "popup",
+              "popup",
+              null
+            ],
+            [
+              "focus",
+              "popup",
+              "popup",
+              "footer-tab",
+              null
+            ],
+            [
+              "blur",
+              "popup",
+              "popup",
+              "footer-input",
+              null
+            ],
+            [
+              "focus",
+              "footer-input",
+              "popup",
+              "popup",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draftx"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "footer-link"
+          ],
+          "open": true,
+          "focus": "footer-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draftx"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-input",
+              "popup",
+              "footer-link",
+              null
+            ],
+            [
+              "focus",
+              "footer-link",
+              "popup",
+              "footer-input",
+              null
+            ],
+            [
+              "action",
+              "footer-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-link",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-panel-cancel-pointer",
+        "kind": "date",
+        "panel": "wrap",
+        "cancelPointer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-link"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-link",
+              null
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-panel-touch",
+        "kind": "date",
+        "panel": "wrap",
+        "touch": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "tap",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "tap",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "tap",
+            "panel-link"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-link",
+              null
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "panel-button",
+              null
+            ],
+            [
+              "action",
+              "panel-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "tap",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-authored-cell",
+        "kind": "date",
+        "cell": "date"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "cell-button"
+          ],
+          "open": true,
+          "focus": "cell-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "cell-button",
+              null
+            ],
+            [
+              "focus",
+              "cell-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "cell-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "cell-button",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "datetime-authored-time-cell",
+        "kind": "date",
+        "dateTime": true,
+        "cell": "time"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15 13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15 13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "cell-button"
+          ],
+          "open": true,
+          "focus": "cell-button",
+          "values": [
+            "2024-06-15 13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "cell-button",
+              null
+            ],
+            [
+              "focus",
+              "cell-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "cell-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15 13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "cell-button",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-panel",
+        "kind": "range",
+        "panel": "wrap",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "open": true,
+          "focus": "end",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "end",
+              "end",
+              null,
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "end",
+              "end",
+              "panel-button",
+              "end"
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "end",
+              "end"
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "footer-button",
+              "end"
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "panel-button",
+              "end"
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-input"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "panel-input",
+              "end"
+            ],
+            [
+              "focus",
+              "panel-input",
+              "popup",
+              "footer-button",
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "panel-input",
+              "popup",
+              "outside",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-footer-rtl",
+        "kind": "range",
+        "footer": true,
+        "rtl": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              "start"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-link"
+          ],
+          "open": true,
+          "focus": "footer-link",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "footer-link",
+              "start"
+            ],
+            [
+              "focus",
+              "footer-link",
+              "popup",
+              "start",
+              "start"
+            ],
+            [
+              "action",
+              "footer-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-editable"
+          ],
+          "open": true,
+          "focus": "footer-editable",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-link",
+              "popup",
+              "footer-editable",
+              "start"
+            ],
+            [
+              "focus",
+              "footer-editable",
+              "popup",
+              "footer-link",
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "footer-editable",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "notex"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "notex"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-editable",
+              "popup",
+              "footer-button",
+              "start"
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "footer-editable",
+              "start"
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "outside",
+              "start"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-authored-cell",
+        "kind": "range",
+        "cell": "date"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              "start"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "cell-button"
+          ],
+          "open": true,
+          "focus": "cell-button",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "cell-button",
+              "start"
+            ],
+            [
+              "focus",
+              "cell-button",
+              "popup",
+              "start",
+              "start"
+            ],
+            [
+              "action",
+              "cell-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "cell-button",
+              "popup",
+              "outside",
+              "start"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-clock",
+        "kind": "date",
+        "clockMode": true,
+        "panel": "wrap",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-input"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-input",
+              null
+            ],
+            [
+              "focus",
+              "panel-input",
+              "popup",
+              "panel-button",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-input",
+              "popup",
+              "footer-button",
+              null
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "panel-input",
+              null
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-panel",
+        "kind": "time",
+        "panel": "wrap",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-input"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-button",
+              "popup",
+              "panel-input",
+              null
+            ],
+            [
+              "focus",
+              "panel-input",
+              "popup",
+              "panel-button",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "panel-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draftx"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-input",
+              "popup",
+              "footer-button",
+              null
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "panel-input",
+              null
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-footer",
+        "kind": "time",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-label"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "popup",
+              null
+            ],
+            [
+              "focus",
+              "popup",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "blur",
+              "popup",
+              "popup",
+              "footer-input",
+              null
+            ],
+            [
+              "focus",
+              "footer-input",
+              "popup",
+              "popup",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draftx"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "footer-link"
+          ],
+          "open": true,
+          "focus": "footer-link",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draftx"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-input",
+              "popup",
+              "footer-link",
+              null
+            ],
+            [
+              "focus",
+              "footer-link",
+              "popup",
+              "footer-input",
+              null
+            ],
+            [
+              "action",
+              "footer-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-link",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-authored-cell",
+        "kind": "time",
+        "cell": "time"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "cell-button"
+          ],
+          "open": true,
+          "focus": "cell-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "cell-button",
+              null
+            ],
+            [
+              "focus",
+              "cell-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "cell-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "cell-button",
+              "popup",
+              "outside",
+              null
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range",
+        "kind": "time-range",
+        "panel": "wrap",
+        "footer": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "open": true,
+          "focus": "end",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "end",
+              "end",
+              null,
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-link"
+          ],
+          "open": true,
+          "focus": "panel-link",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "end",
+              "end",
+              "panel-link",
+              "end"
+            ],
+            [
+              "focus",
+              "panel-link",
+              "popup",
+              "end",
+              "end"
+            ],
+            [
+              "action",
+              "panel-link"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "panel-link",
+              "popup",
+              "footer-button",
+              "end"
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "panel-link",
+              "end"
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-input"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "footer-button",
+              "popup",
+              "footer-input",
+              "end"
+            ],
+            [
+              "focus",
+              "footer-input",
+              "popup",
+              "footer-button",
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "type",
+            "x"
+          ],
+          "open": true,
+          "focus": "footer-input",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ],
+            [
+              "footer-input",
+              "draftx"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "footer-input",
+              "popup",
+              "outside",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-authored-cell",
+        "kind": "time-range",
+        "cell": "time"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "open": true,
+          "focus": "end",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "focus",
+              "end",
+              "end",
+              null,
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "cell-button"
+          ],
+          "open": true,
+          "focus": "cell-button",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "end",
+              "end",
+              "cell-button",
+              "end"
+            ],
+            [
+              "focus",
+              "cell-button",
+              "popup",
+              "end",
+              "end"
+            ],
+            [
+              "action",
+              "cell-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "open": false,
+          "focus": "outside",
+          "values": [
+            "13:14:15",
+            "19:24:25"
+          ],
+          "widgets": [],
+          "events": [
+            [
+              "blur",
+              "cell-button",
+              "popup",
+              "outside",
+              "end"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-remove-control",
+        "kind": "date",
+        "panel": "replace",
+        "remove": "panel"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "remove",
+            "remove"
+          ],
+          "open": true,
+          "focus": "body",
+          "values": [
+            "2024-06-15"
+          ],
+          "widgets": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-remove-control",
+        "kind": "range",
+        "footer": true,
+        "remove": "footer"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "open": true,
+          "focus": "end",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "end",
+              "end",
+              null,
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "footer-button"
+          ],
+          "open": true,
+          "focus": "footer-button",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [
+            [
+              "footer-input",
+              "draft"
+            ],
+            [
+              "footer-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "end",
+              "end",
+              "footer-button",
+              "end"
+            ],
+            [
+              "focus",
+              "footer-button",
+              "popup",
+              "end",
+              "end"
+            ],
+            [
+              "action",
+              "footer-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "remove",
+            "remove"
+          ],
+          "open": true,
+          "focus": "body",
+          "values": [
+            "2024-06-15",
+            "2024-06-23"
+          ],
+          "widgets": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-remove-control",
+        "kind": "time",
+        "panel": "wrap",
+        "remove": "panel"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "open": false,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "open": true,
+          "focus": "start",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "start",
+              null,
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "panel-button"
+          ],
+          "open": true,
+          "focus": "panel-button",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [
+            [
+              "panel-input",
+              "draft"
+            ],
+            [
+              "panel-editable",
+              "note"
+            ]
+          ],
+          "events": [
+            [
+              "blur",
+              "start",
+              "start",
+              "panel-button",
+              null
+            ],
+            [
+              "focus",
+              "panel-button",
+              "popup",
+              "start",
+              null
+            ],
+            [
+              "action",
+              "panel-button"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "remove",
+            "remove"
+          ],
+          "open": true,
+          "focus": "body",
+          "values": [
+            "13:14:15"
+          ],
+          "widgets": [],
+          "events": []
+        }
+      ]
+    }
+  ],
+  "ssr": [
+    {
+      "id": "date-panel-wrap",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-panel-replace",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-panel-portal",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-footer",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-panel-cancel-pointer",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-panel-touch",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-authored-cell",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "datetime-authored-time-cell",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "range-panel",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "range-footer-rtl",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "range-authored-cell",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-clock",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-panel",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-footer",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-authored-cell",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-range",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-range-authored-cell",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "date-remove-control",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "range-remove-control",
+      "editors": 2,
+      "panels": 0,
+      "events": []
+    },
+    {
+      "id": "time-remove-control",
+      "editors": 1,
+      "panels": 0,
+      "events": []
+    }
+  ]
+}

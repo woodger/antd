@@ -38,9 +38,9 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    pickerSelectorEventPath, preservePickerPanelFocus, restoreDisabledPickerPanelFocus,
-    retainPickerReplacementFocus
+    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
+    restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -628,7 +628,7 @@
     return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
-      preserveFocus: event => keepPickerEditorFocus(event, surface,
+      preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onPlacement: next => {
         alignedPlacement = next;
@@ -1090,6 +1090,7 @@
         ))) {
       return;
     }
+    const authoredControl = pickerBlurredAuthoredControl(event, popup);
     queueMicrotask(() => {
       // Blur on field removal can finish after the derived refs have been disposed.
       const root = rootElement;
@@ -1101,7 +1102,9 @@
         return;
       }
       const current = popup ? getPopupActiveElement(popup) : editor.ownerDocument.activeElement;
-      if (panelFocus.moving && (!current || current === editor.ownerDocument.body)
+      const lostFocus = !current || current === editor.ownerDocument.body;
+      const removedControl = visible && authoredControl?.isConnected === false;
+      if (lostFocus && (panelFocus.moving || removedControl)
         || current && (root.contains(current) || popup?.contains(current))) {
         return;
       }
@@ -1843,7 +1846,7 @@
 {/snippet}
 
 {#snippet datePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each presets as preset, index (index)}<li><button type="button" onpointerenter={() => {
             if (previewValue)
               presetHover = rangePair(
@@ -1902,7 +1905,8 @@
         {#if renderExtraFooter || confirm || mode === 'date' && showCurrent}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}>{@render renderExtraFooter(mode)}</div>{/if}
+          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}
+            data-picker-authored-content>{@render renderExtraFooter(mode)}</div>{/if}
           {#if confirm || mode === 'date' && showCurrent}<ul class={`${prefix}-ranges`}>{#if mode === 'date' && showCurrent}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
             now,
             { minDate, maxDate, disabledDate: panelDisabled }
@@ -1920,7 +1924,7 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
       {#each presets as preset, index (index)}<li><button
         type="button"
@@ -1961,7 +1965,7 @@
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
         >
-          {#if time?.renderExtraFooter}<div class={`${prefix}-footer-extra`}>
+          {#if time?.renderExtraFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
             {@render time.renderExtraFooter(mode)}
           </div>{/if}
           {#if confirm || showCurrent}<ul class={`${prefix}-ranges`}>
@@ -2138,6 +2142,7 @@
             semantic?.styles.popup.container
           ].filter(Boolean).join(';')}
           tabindex="-1"
+          data-picker-authored-content={(time ? time.panelRender : panelRender) ? true : undefined}
           onfocusin={panelFocusIn}
           onfocusout={panelFocusOut}
         >

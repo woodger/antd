@@ -72,6 +72,9 @@ rules for control properties and popup slots. [TimePicker](./time-picker.md)
 
 Prefix and icons, cellRender with info.range and originNode, panelRender,
 presets, and footer use Svelte snippets. Footer receives mode='time'.
+Authored popup controls receive pointer focus and report the active endpoint
+in focus callbacks. [Custom panels](date-picker.md#custom-panels)
+
 Bind:nativeElement, startInput, and endInput expose native refs and clear on
 unmount. Focus accepts index, cursor, and preventScroll in an object or an
 index 0 or 1, defaulting to 0. Focusing alone leaves a closed panel closed.

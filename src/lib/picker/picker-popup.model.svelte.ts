@@ -252,18 +252,54 @@ export function retainPickerReplacementFocus<DateType extends object>(getOptions
   });
 }
 
-/** Author's panels and editors themselves manage the focus of their controls. */
+/** A label delegates focus to its control, and an explicit tabindex also supports mouse focus. */
+function canFocusPickerContent(target: HTMLElement) {
+  return !target.matches(':disabled') && (target.tabIndex >= 0 || target.isContentEditable
+    || target.matches('[tabindex], label'));
+}
+
+/** Lets authored controls receive focus while built-in navigation keeps the editor active. */
 export function keepPickerEditorFocus(
-  event: PointerEvent, popup: HTMLElement | undefined, allowNestedEditors: boolean
+  path: readonly EventTarget[], popup: HTMLElement, allowNestedEditors: boolean
 ) {
-  for (const target of event.composedPath()) {
+  let canFocus = false;
+  let originalCellControl = false;
+
+  for (const target of path) {
     if (target === popup) break;
     if (!(target instanceof HTMLElement)) continue;
-    if (target.hasAttribute('data-picker-authored-panel')
-      || allowNestedEditors
-        && (target.matches('input, textarea, select') || target.isContentEditable)) {
+    if (target.hasAttribute('data-picker-authored-panel')) {
       return false;
     }
+    if (target.hasAttribute('data-picker-authored-content')) {
+      return originalCellControl || !canFocus;
+    }
+    // panelRender may wrap the default layout. Its built-in controls keep their own focus behavior.
+    if (target.hasAttribute('data-picker-panel-layout')) {
+      return true;
+    }
+    if (allowNestedEditors && (target.matches('input, textarea, select') || target.isContentEditable)) {
+      return false;
+    }
+
+    canFocus ||= canFocusPickerContent(target);
+    originalCellControl ||= target.matches('button[data-picker-date], button[data-picker-time-control]');
   }
+
   return true;
+}
+
+/** Records the focused node before the owner finishes removing it from a live popup. */
+export function pickerBlurredAuthoredControl(event?: FocusEvent, popup?: HTMLElement) {
+  if (!event || !popup) {
+    return undefined;
+  }
+
+  const path = event.composedPath();
+  const control = path[0];
+  if (!(control instanceof HTMLElement) || !path.includes(popup)
+    || keepPickerEditorFocus(path, popup, false)) {
+    return undefined;
+  }
+  return control;
 }

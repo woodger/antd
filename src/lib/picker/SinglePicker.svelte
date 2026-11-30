@@ -32,9 +32,9 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerPopupMotionName,
-    pickerSelectorEventPath, preservePickerPanelFocus, restoreDisabledPickerPanelFocus,
-    retainPickerReplacementFocus
+    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
+    restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -606,7 +606,7 @@
     return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
-      preserveFocus: event => keepPickerEditorFocus(event, surface,
+      preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onVisibilityChange: next => {
         shown = next;
@@ -1391,6 +1391,7 @@
         ))) {
       return;
     }
+    const authoredControl = pickerBlurredAuthoredControl(event, popup);
     queueMicrotask(() => {
       // A removed component no longer owns focus or the derived editor ref.
       const root = rootElement;
@@ -1402,7 +1403,9 @@
         return;
       }
       const active = popup ? getPopupActiveElement(popup) : editor.ownerDocument.activeElement;
-      if (panelFocus.moving && (!active || active === editor.ownerDocument.body)
+      const lostFocus = !active || active === editor.ownerDocument.body;
+      const removedControl = visible && authoredControl?.isConnected === false;
+      if (lostFocus && (panelFocus.moving || removedControl)
         || active && (root.contains(active) || popup?.contains(active))) {
         return;
       }
@@ -1754,7 +1757,7 @@
   />
 {/snippet}
 {#snippet datePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
           {#each presets as preset, index (index)}<li onmouseenter={() => handleDateHover(datePresetValue(preset))} onmouseleave={() => handleDateHover(null)}>
             <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}
@@ -1797,7 +1800,8 @@
         {#if renderExtraFooter || confirm || showDateNow}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}>{@render renderExtraFooter(mode)}</div>{/if}
+          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}
+            data-picker-authored-content>{@render renderExtraFooter(mode)}</div>{/if}
           {#if (confirm || showTime) && (confirm || showDateNow)}<ul class={`${prefix}-ranges`}>
             {#if showDateNow}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
                 const next = validPickerTime(adapter.getNow(), clock, disabledTime);
@@ -1821,7 +1825,7 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if time?.presets?.length}
       <div data-picker-presets class={`${prefix}-presets`}><ul>
         {#each time.presets as preset, index (index)}
@@ -1865,7 +1869,7 @@
           style={semantic?.styles.popup.footer}
         >
           {#if time?.renderExtraFooter}
-            <div class={`${prefix}-footer-extra`}>
+            <div class={`${prefix}-footer-extra`} data-picker-authored-content>
               {#if rootTimeProps || timeMultipleProps || panelReplacement || authoredMode}
                 {@render time.renderExtraFooter(mode)}
               {:else}{@render time.renderExtraFooter()}{/if}
@@ -2058,6 +2062,7 @@
             semantic?.classes.popup.container]}
           style={semantic?.styles.popup.container}
           tabindex="-1"
+          data-picker-authored-content={time.panelRender ? true : undefined}
           onfocusin={rootTimeProps ? panelFocusIn : undefined}
           onfocusout={rootTimeProps ? panelFocusOut : undefined}
         >
@@ -2070,6 +2075,7 @@
           panelReplacement && `${prefix}-${replacementMode}-panel-container`,
           dateSemantic?.classes.popup.container]}
         style={dateSemantic?.styles.popup.container} tabindex="-1"
+        data-picker-authored-content={panelRender ? true : undefined}
         onfocusin={panelFocusIn} onfocusout={panelFocusOut}>
         {#if panelRender}{@render panelRender(datePanelLayout)}
         {:else}{@render datePanelLayout()}{/if}

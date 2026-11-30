@@ -141,6 +141,7 @@
     <li
       role="presentation"
       data-value={option.value}
+      data-picker-authored-content={cellRender ? true : undefined}
       data-picker-time-cell-selected={value === option.value || undefined}
       class={[
         `${prefixCls}-time-panel-cell`,

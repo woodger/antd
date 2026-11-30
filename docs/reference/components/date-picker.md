@@ -372,8 +372,14 @@ with `showTime`). An empty Snippet keeps the extra footer,
 while an omitted prop removes it. Existing zero-argument
 Snippets remain compatible. Today or Now appears in date mode.
 With `needConfirm`, OK is available in other modes as well.
-Custom inputs, textareas, selects, and contenteditable in
-hooks receive focus on normal mouse press.
+
+Focusable controls authored in `panelRender`, `renderExtraFooter`, and
+`cellRender` receive native pointer focus. Labels can transfer focus to
+their associated fields. Focus can move between these controls and the
+editor while the popup is open. The original calendar and clock controls
+keep the editor focused during pointer navigation. Removing a focused
+authored control leaves the popup open when focus falls back to the document.
+[React measurements](../../../tests/reference/ant-design-picker-authored-focus-reference.json)
 
 ```svelte
 <script lang="ts">
