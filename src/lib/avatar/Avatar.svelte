@@ -6,12 +6,14 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { getGridMediaQueries, gridBreakpoints, gridResponsiveValue } from '../grid/grid.engine';
+  import RenderContent from '../RenderContent.svelte';
   import { resolveAvatarSize, normalizeAvatarGap } from './avatar.engine';
   import { connectAvatarText } from './avatar.dom';
   import { getAvatarPrefixCss } from './avatar-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { AvatarProps } from './avatar.types';
   import type { GridBreakpoint } from '../grid/grid.types';
+  import type { RenderEmptyContent } from '../types';
 
   let {
     src,
@@ -57,6 +59,8 @@
   let source = $derived({ src: sourceSrc, srcSet: sourceSet });
   let failed = $state.raw<typeof source>();
   let hasImage = $derived(Boolean(imageSnippet) || Boolean(source.src) && failed !== source);
+  let hasIcon = $derived(isAvatarContent(icon));
+  let hasChildren = $derived(isAvatarContent(children));
   let resolvedSize = $derived(resolveAvatarSize(size, config.componentSize));
   let responsive = $derived(typeof resolvedSize === 'object'
     && Object.keys(resolvedSize).some(key => gridBreakpoints.includes(key as GridBreakpoint)));
@@ -72,12 +76,12 @@
   let numericStyle = $derived(typeof resolvedSize === 'number'
     ? `width: ${resolvedSize}px;`
       + ` height: ${resolvedSize}px;`
-      + ` font-size: ${icon ? resolvedSize / 2 : 18}px`
+      + ` font-size: ${hasIcon ? resolvedSize / 2 : 18}px`
     : undefined);
   let responsiveStyle = $derived(responsiveSize
     ? `width: ${responsiveSize}px;`
       + ` height: ${responsiveSize}px;`
-      + ` font-size: ${icon || children ? responsiveSize / 2 : 18}px`
+      + ` font-size: ${hasIcon || hasChildren ? responsiveSize / 2 : 18}px`
     : undefined);
   let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
@@ -89,6 +93,11 @@
   let resolvedGap = $derived(normalizeAvatarGap(gap));
   let named = $derived(Boolean(ariaLabel || ariaLabelledby || alt));
   let hidden = $derived(ariaHidden || !imageSnippet && !named);
+
+  /** Source presence controls the content branch and size even for zero and empty arrays. */
+  function isAvatarContent(content: RenderEmptyContent) {
+    return content != null && content !== false && content !== '';
+  }
 
   function watchImage(node: HTMLImageElement, request: typeof source) {
     let reported = false;
@@ -160,10 +169,18 @@
     resolvedSize === 'small' && `${prefix}-sm`,
     resolvedSize === 'large' && `${prefix}-lg`,
     hasImage && `${prefix}-image`,
-    icon && `${prefix}-icon`,
+    hasIcon && `${prefix}-icon`,
     config.avatar?.class,
     className,
     rootClassName
   ]} style={rootStyle}>
-  {#if imageSnippet}{@render imageSnippet()}{:else if hasImage}{#key source}{@const request = source}<img src={request.src} srcset={request.srcSet} alt="" aria-hidden="true" {draggable} crossorigin={crossOrigin} {@attach node => watchImage(node, request)} />{/key}{:else if icon}<span class="ant-avatar-icon-content" aria-hidden="true" inert>{@render icon()}</span>{:else}<span class={`${prefix}-string`} data-ant-avatar-string="" aria-hidden="true" inert {@attach fitText}>{@render children?.()}</span>{/if}
+  {#if imageSnippet}{@render imageSnippet()}
+  {:else if hasImage}{#key source}
+    {@const request = source}
+    <img src={request.src} srcset={request.srcSet} alt="" aria-hidden="true" {draggable}
+      crossorigin={crossOrigin} {@attach node => watchImage(node, request)} />
+  {/key}
+  {:else if hasIcon}<span class="ant-avatar-icon-content" aria-hidden="true" inert>{#if typeof icon === 'function'}{@render icon()}{:else}<RenderContent value={icon} />{/if}</span>
+  {:else}<span class={`${prefix}-string`} data-ant-avatar-string="" aria-hidden="true" inert {@attach fitText}>{#if typeof children === 'function'}{@render children()}{:else if hasChildren}<RenderContent value={children} />{/if}</span>
+  {/if}
 </span>

@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type AvatarShape = 'circle' | 'square';
 /** The map uses the largest matching breakpoint. With no match, CSS defaults apply. */
@@ -29,8 +30,8 @@ export interface AvatarProps extends Omit<
   size?: AvatarSize;
   /** @defaultValue 4 */
   gap?: number;
-  icon?: Snippet;
-  children?: Snippet;
+  icon?: RenderEmptyContent;
+  children?: RenderEmptyContent;
   /** Local component prefix. Omission and the empty string inherit ConfigProvider. */
   prefixCls?: string;
   onError?: () => boolean | void;

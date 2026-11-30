@@ -17753,6 +17753,21 @@
           "note": "Готовый Snippet передаётся без wrapper и имеет приоритет над icon/children даже при пустом содержимом. Атрибуты, ошибки и интерактивность принадлежат Snippet; Avatar.srcSet/draggable/crossOrigin/onError внутрь не передаются. Состояние сохраняется при размере/теме/атрибутах и пересоздаётся при смене вида src. Перенесено исходное Image display:block; preview работает отдельно и внутри AvatarGroup overflow, родительский Popover остаётся видимым, Escape закрывает viewer раньше родителя с возвратом фокуса. Именованный Snippet имеет role=group, неназванный сохраняет собственную доступность, явный aria-hidden делает корень inert. Прежние строковые изображения, пассивные icon/children и ошибки не изменены. 14 UMD-эталонов покрывают DOM/CSS/SSR, ошибки, caller state и preview lifecycle; дополнительные browser checks защищают keyboard, nonmodal preview и unmount. На c6aa4693 пять сценариев предпросмотра в AvatarGroup закрывали родительский Popover. Image сохраняет ближайший открытый popover как default host; Escape сначала закрывает viewer, pointer close удерживает Popup, focus возвращается на Image."
         },
         {
+          "id": "structured-avatar-content",
+          "title": "Составные icon и children в Avatar",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/Avatar.svelte",
+            "src/lib/avatar/avatar.types.ts",
+            "tests/browser/fixtures/ant-design-avatar-content-reference.json",
+            "tests/browser/avatar/avatar-content.spec.ts",
+            "tests/package/avatar/avatar-content.ssr.test.ts",
+            "docs/reference/components/avatar.md"
+          ],
+          "note": "Общий RenderEmptyContent принимает scalar, Snippet и вложенные readonly arrays. Два UMD-профиля подтверждают наличие нуля, true и пустого массива, приоритет src, ветку текстового fallback и font-size для числового и адаптивного размеров. Существующая доступность и изоляция fallback сохранены. SSR проверяет обе ветки."
+        },
+        {
           "id": "advanced-api",
           "title": "Remaining AvatarGroup API",
           "state": "partial",

@@ -14,14 +14,21 @@
 
 Avatar displays an image, icon, or member initials. `src` accepts a string
 or a Snippet. An empty or omitted `src` uses the fallback. An image takes
-precedence, followed by the `icon` Snippet and then the `children`
-Snippet. When a string `src` fails to load, `onError` runs once for the
-current image. Returning `false` keeps the image and cancels fallback.
+precedence, followed by `icon` and then `children`. When a string `src`
+fails to load, `onError` runs once for the current image. Returning `false`
+keeps the image and cancels fallback.
 Other results select the icon or children. Changing `src` or `srcSet`
 allows a new load, including a return to a previously failed address.
 Changing only the error handler leaves the load untouched. `srcSet`
 alone does not enable image mode. Native `draggable` and `crossOrigin` are
 supported.
+
+`icon` and `children` accept scalars, Snippets, and nested read-only arrays.
+An icon with value `0` renders zero. `false`, `null`, and an empty string
+allow the children fallback. `true` and an empty array select the icon branch
+with no visible content. At a responsive size, authored fallback content
+such as zero also uses half the resolved width as its font size.
+[Structured content tests](../../../tests/browser/avatar/avatar-content.spec.ts)
 
 A `src` Snippet renders directly, even when empty, and takes precedence
 over icon and children. Its DOM, attributes, events, and interactivity
