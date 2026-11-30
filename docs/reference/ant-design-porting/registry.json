@@ -19066,6 +19066,9 @@
         "src/lib/vendor/carousel.css",
         "tests/package/carousel/carousel.ssr.test.ts",
         "tests/browser/carousel/carousel.spec.ts",
+        "tests/browser/style/carousel-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-carousel-css-object-reference.json",
+        "tests/package/style/carousel-css-object.ssr.test.ts",
         "tests/browser/fixtures/CarouselFixtures.svelte",
         "src/lib/theme/theme-component-style.engine.ts",
         "src/lib/theme/theme-component-token.types.ts",
@@ -19140,6 +19143,18 @@
             "tests/browser/carousel/carousel.spec.ts"
           ],
           "note": "Custom arrows/paging/appendDots получают исходные render props. DotPlacement; ConfigProvider.carousel class/style относятся к inner slider, rootClassName/id — к wrapper. Locale.carousel и исходный Carousel alias. Light/dark/compact, CSS variables, source arrow spacing и duration keyframes; клавиатурный фокус имеет видимый outline."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Carousel",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/carousel-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-carousel-css-object-reference.json",
+            "tests/package/style/carousel-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты для style, ConfigProvider.carousel и CarouselItem.style. Два совпадающих захвата UMD сверяют внутренний slider, коллекцию из одного слайда и исходные дочерние стили responsive unslick. При обновлении сохраняются узлы, активный слайд, фокус стрелки и порядок событий."
         },
         {
           "id": "ssr-lifecycle",

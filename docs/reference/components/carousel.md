@@ -61,8 +61,11 @@ slide before commit, as in react-slick.
 PrevArrow and nextArrow receive class, style, onClick, currentSlide, and slideCount.
 CustomPaging receives the index and onClick. AppendDots receives the default dots
 snippet and root props. Custom renderers apply these props explicitly.
-ConfigProvider.carousel sets class and style on the inner slick-slider. Local
-values take precedence. RootClassName and id apply to the outer wrapper.
+ConfigProvider.carousel sets class and style on the inner slick-slider. Direct
+and provider styles accept CSS text or CSS objects. Local values take precedence,
+and a null object property clears the inline declaration. Responsive unslick
+applies each item's original style, including CSS objects, with its explicit
+width applied last. RootClassName and id apply to the outer wrapper.
 Locale.carousel and upstream alias Carousel set arrow names, with local
 Carousel taking precedence. Light, dark, compact, and RTL use shared CSS variables.
 
