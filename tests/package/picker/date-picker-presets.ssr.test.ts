@@ -1,9 +1,8 @@
 import dayjs, { type Dayjs } from 'dayjs';
 import { render } from 'svelte/server';
-import type { Snippet } from 'svelte';
 import { expect, expectTypeOf, it, vi } from 'vitest';
 import type {
-  DatePickerPreset, DatePickerProps, RangePickerPreset, RangePickerProps,
+  DatePickerPreset, DatePickerProps, RangePickerPreset, RangePickerProps, RenderEmptyContent,
   TimePickerPreset, TimePickerProps
 } from '@woodger/antd';
 import Case from '../../browser/fixtures/DatePickerPresetsCase.svelte';
@@ -79,7 +78,9 @@ for (const sample of datePickerPresetSamples) {
 it('keeps single preset types distinct from range tuples and compatible with time presets', () => {
   expectTypeOf<DatePickerProps['presets']>()
     .toEqualTypeOf<readonly DatePickerPreset[] | undefined>();
-  expectTypeOf<DatePickerPreset['label']>().toEqualTypeOf<string | Snippet>();
+  expectTypeOf<DatePickerPreset['label']>().toEqualTypeOf<RenderEmptyContent>();
+  expectTypeOf<RangePickerPreset['label']>().toEqualTypeOf<RenderEmptyContent>();
+  expectTypeOf<TimePickerPreset['label']>().toEqualTypeOf<RenderEmptyContent>();
   expectTypeOf<DatePickerPreset['value']>().toEqualTypeOf<Dayjs | (() => Dayjs)>();
   expectTypeOf<RangePickerProps['presets']>()
     .toEqualTypeOf<readonly RangePickerPreset[] | undefined>();

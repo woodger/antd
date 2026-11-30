@@ -2,6 +2,7 @@ import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type {
   DatePickerProps,
   DatePickerTimeConfig,
@@ -32,7 +33,7 @@ export interface RangePickerTimeConfig<DateType extends object = Dayjs> extends 
   ) => DatePickerDisabledTime;
 }
 export interface RangePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: RangePickerInputValue<DateType> | (() => RangePickerInputValue<DateType>);
 }
 /** Settings of the general range-wrapper; nested ConfigProvider replaces the whole object. */

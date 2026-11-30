@@ -36,6 +36,7 @@
     preservePickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
   import PickerEditor from './PickerEditor.svelte';
   import PickerPanelReplacement from './PickerPanelReplacement.svelte';
@@ -1636,7 +1637,9 @@
   <div class={`${prefix}-panel-layout`}>
         {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
           {#each presets as preset, index (index)}<li onmouseenter={() => handleDateHover(datePresetValue(preset))} onmouseleave={() => handleDateHover(null)}>
-            <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}{:else}{preset.label}{/if}</button>
+            <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}
+            {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+            {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button>
           </li>{/each}
         </ul></div>{/if}
         <div><div class={[`${prefix}-panel`,
@@ -1710,7 +1713,8 @@
               onmouseleave={() => handleTimeHover(null)}
               onclick={() => selectPreset(preset)}
             >{#if typeof preset.label === 'function'}{@render preset.label()}
-            {:else}{preset.label}{/if}</button>
+            {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+            {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button>
           </li>
         {/each}
       </ul></div>

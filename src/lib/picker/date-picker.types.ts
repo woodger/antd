@@ -4,7 +4,7 @@ import type { HTMLInputAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import type { InputContent } from '../input/input.types';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { PickerLocale } from './picker-locale.types';
 import type { RangePickerProps } from './range-picker.types';
 import type { TimePickerColumnType } from './time-picker.types';
@@ -25,7 +25,7 @@ export type DatePickerFormat<DateType extends object = Dayjs> = string | ((value
 export interface DatePickerFormatConfig { format: string; type?: 'mask'; }
 /** Shortcut for selecting one date from a supplied or lazy value. */
 export interface DatePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: DateType | (() => DateType);
 }
 /** OriginNode keeps the standard native button. A renderer replaces it entirely. */

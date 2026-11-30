@@ -259,8 +259,10 @@ empty string values and `info` with `{source}`. TimePicker and
 TimeRangePicker keep their own event handling.
 
 `presets` accepts ready Day.js objects or zero-argument functions.
-Labels are strings or Snippets. The function runs separately on
-hover and selection without a `this` binding.
+Labels can use text, numbers, Snippets, or nested read-only arrays
+of renderable content. The value function runs separately on hover
+and selection without a `this` binding.
+[Structured preset tests](../../../tests/browser/picker/picker-preset-label.spec.ts)
 `previewValue='hover'` temporarily displays the date under the
 pointer without changing the selected `value`. `false` disables
 preview while still evaluating lazy presets. Turning off an

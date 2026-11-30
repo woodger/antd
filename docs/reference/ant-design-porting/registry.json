@@ -7525,6 +7525,23 @@
           "note": "Single date/showTime: static и lazy Dayjs, string/Snippet labels, previewValue hover/false. Независимые Original CSR first/repeat:6 owners/58 actions/64 settled points/14 close transitions;6 initial closed SSR states×2serializers в обоих captures. Все raw parts сохранены побайтно и читаются по одной. Lazy вызывается unbound без аргументов отдельно при hover/click даже при preview=false; выключение активного preview сохраняет текст до закрытия. Preset сначала меняет calendar/onCalendarChange, затем вызывает user disabledDate и min/max/time validation. Invalid сохраняет новый draft, прежний model и открытый popup; valid сохраняет полный timestamp/alias, обходит needConfirm/onOk и закрывает popup. Rejected controlled preset сохраняет submitted calendar/text при прежнем model; panel Escape сохраняет draft, input Escape сбрасывает с calendar callback, включая закрытый input после public focus(). Native HTMLInput focus hooks и calendar info {source}, conditional popup/Snippet lifecycle остаются явно отделёнными от React composite callbacks/retained popup; никакие Source calls не имитируются. Native input attrs/defaultValue/caret не заявляются побайтно равными React selector; полные наблюдения сохранены. Общая extended API/global parity остаётся отдельной задачей. Дополнительные 13 Source-профилей охватывают 123 действия, 136 состояний и 28 закрытий: format, reset/default/controlled pickerValue, min/max, hover колонок и смену preview. Вместе с основными шестью это 19 профилей/181 действие/200 состояний/42 закрытия. Native сохраняет primitive scroll между условными popup; selected/optional(defaultOpenValue) и value/label/disabled строк определяют повторное выравнивание, actual portal target сбрасывает память. Начальный закрытый caret без событий сохраняет измеренную границу none/forward; после действий caret строго совпадает. Native disabledTime вызывается с одним аргументом, Source validation может передать три; журналы не подменяются и равное число pure calls не заявляется. Дополнительные Source first/repeat проверяют отдельно2 профиля шаблона/контейнера(17 действий/19 состояний) и1 профиль значения вне шага(5 действий/6 состояний). При отсутствующем target выбранного времени сохраняется прежний offset той же колонки даже после смены disabled flags; browser ограничивает offset реальным scroll range. Hidden Source retained DOM остаётся отдельным от отсутствующего Native popup. Для значения вне шага фикстура содержит наблюдения обоих прогонов и ревизию с полными Source clock probes и промежуточной afterCall-анимацией. С Native сравниваются проверяемые видимые состояния, без подмены времени или pure-call counts."
         },
         {
+          "id": "structured-preset-labels",
+          "title": "Вложенное содержимое подписей presets",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/range-picker.types.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-preset-label-reference.json",
+            "tests/browser/picker/picker-preset-label.spec.ts",
+            "tests/package/picker/picker-preset-label.ssr.test.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "DatePicker и RangePicker принимают число 0, Snippet и вложенные readonly-массивы как label. Два совпадающих захвата UMD проверяют подписи, DOM identity после обновления, ленивые значения и выбор мышью с исходным timestamp и строкой onChange. Публичные кнопки сохраняют доступное имя и ведут себя по существующему native контракту. Открытая SSR-панель отображает содержимое без вызова lazy value."
+        },
+        {
           "id": "datetime",
           "title": "ShowTime, подтверждение и исходная точность Dayjs",
           "state": "supported",
@@ -14658,6 +14675,21 @@
             "tests/package/picker/picker-popup-motion.types.ts"
           ],
           "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Svelte сохраняет свою семантику подтверждения, отмены и удаления панели, а также DOM при строгой гидратации."
+        },
+        {
+          "id": "structured-preset-labels",
+          "title": "Вложенные подписи пресетов времени",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/time-picker.types.ts",
+            "src/lib/picker/range-picker.types.ts",
+            "tests/browser/fixtures/ant-design-picker-preset-label-reference.json",
+            "tests/browser/picker/picker-preset-label.spec.ts",
+            "tests/package/picker/picker-preset-label.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "TimePicker и TimeRangePicker используют общий рендерер подписей. Эталон UMD сверяет число 0, вложенный Snippet, реактивную замену текста, ленивость и onChange с полным временем либо парой. SSR проверяет открытые панели обоих типов."
         },
         {
           "id": "advanced-api",

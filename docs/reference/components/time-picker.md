@@ -69,8 +69,9 @@ CSS object replaces its popup slot and leaves the other slots inherited.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-renderExtraFooter, and presets accept Svelte snippets. Cell info.originNode
-is the native button snippet. Bind:nativeElement exposes the root div, and
+and renderExtraFooter accept Svelte snippets. Preset labels in TimePicker
+and TimeRangePicker accept text, numbers, snippets, and nested read-only arrays.
+Cell info.originNode is the native button snippet. Bind:nativeElement exposes the root div, and
 bind:this exposes focus({ cursor, preventScroll }) and blur(). Native name,
 id, required, and FormItem work without a hidden ISO input. FormData contains
 the display string and the form model keeps Dayjs directly. [Types](../../../src/lib/picker/time-picker.types.ts)

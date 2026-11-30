@@ -40,6 +40,7 @@
     preservePickerPanelFocus, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
   import PickerEditor from './PickerEditor.svelte';
   import PickerPanelReplacement from './PickerPanelReplacement.svelte';
@@ -1748,7 +1749,9 @@
               presetHover = null;
             }} onclick={() => presetValue(
               rangePair(typeof preset.value === 'function' ? preset.value() : preset.value)
-            )}>{#if typeof preset.label === 'function'}{@render preset.label()}{:else}{preset.label}{/if}</button></li>{/each}</ul></div>{/if}
+            )}>{#if typeof preset.label === 'function'}{@render preset.label()}
+            {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+            {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}</ul></div>{/if}
         <div><div class={multiplePanels ? `${prefix}-panels` : undefined}>
           <div class={[`${prefix}-panel`,
             panelReplacement && config.direction === 'rtl' && `${prefix}-panel-rtl`]}
@@ -1827,7 +1830,8 @@
           typeof preset.value === 'function' ? preset.value() : preset.value
         ))}
       >{#if typeof preset.label === 'function'}{@render preset.label()}
-      {:else}{preset.label}{/if}</button></li>{/each}
+      {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+      {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}
     </ul></div>{/if}
     <div>
       <div

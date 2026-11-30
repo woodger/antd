@@ -8,6 +8,7 @@ import type { PickerModeFooter } from './picker-components.types';
 import type { PickerLocale } from './picker-locale.types';
 import type { InputContent } from '../input/input.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { TimeRangePickerProps } from './time-range-picker.types';
 
 export type TimePickerUnit = 'hour' | 'minute' | 'second' | 'millisecond';
@@ -33,7 +34,7 @@ export interface TimePickerCellRenderInfo<DateType extends object = Dayjs> {
 }
 
 export interface TimePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: DateType | (() => DateType);
 }
 
