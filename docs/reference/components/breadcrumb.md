@@ -56,12 +56,14 @@ an empty Snippet leaves the `li` in place. A React callback returning
 `classNames` and `styles` support `root`, `item`, and `separator`, as an
 object or a callback receiving `{ props }`. `ConfigProvider.breadcrumb`
 provides shared `class`, `style`, and semantic defaults. Classes accumulate.
-Root styles apply after component variables in this order: context
+`style` and the semantic styles accept CSS text or CSS objects.
+Object styles merge by property. An empty property clears an earlier
+declaration. Root styles apply after component variables in this order: context
 semantic, context plain, local semantic, and local plain. Item and separator
 styles apply to the `li`. Callbacks receive the resolved separator and the
 existing native defaults of the other props, including `params={}` when it
 is omitted. The original callback behavior with absent `params` is captured
-separately. [Raw reference](../../../tests/browser/fixtures/ant-design-breadcrumb-config-reference.json)
+separately. [Raw reference](../../../tests/browser/fixtures/ant-design-breadcrumb-config-reference.json) · [CSS object measurements](../../../tests/browser/fixtures/ant-design-breadcrumb-css-object-reference.json)
 
 The concrete type of `params` and `itemRender` is preserved. Configuration
 accepts the same semantic callbacks as the local props. The pinned

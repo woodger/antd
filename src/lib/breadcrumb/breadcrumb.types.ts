@@ -1,23 +1,25 @@
 import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   DropdownClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownProps
 } from '../dropdown/dropdown.types';
 
 export type BreadcrumbContent = string | number | boolean | null | Snippet;
-export type BreadcrumbSlots = Partial<Record<'root' | 'item' | 'separator', string>>;
+export type BreadcrumbSlots<Value = string> = Partial<Record<'root' | 'item' | 'separator', Value>>;
 export type BreadcrumbSemantic<
-  Params extends Record<string, unknown> = Record<string, unknown>
-> = BreadcrumbSlots | ((info: { props: BreadcrumbProps<Params>; }) => BreadcrumbSlots);
+  Params extends Record<string, unknown> = Record<string, unknown>,
+  Value = string
+> = BreadcrumbSlots<Value> | ((info: { props: BreadcrumbProps<Params>; }) => BreadcrumbSlots<Value>);
 
 /** Shared defaults with the same semantic callbacks as local Props. */
 export interface BreadcrumbConfig<
   Params extends Record<string, unknown> = Record<string, unknown>
 > {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: BreadcrumbSemantic<Params>;
-  styles?: BreadcrumbSemantic<Params>;
+  styles?: BreadcrumbSemantic<Params, CSSStyle>;
   separator?: BreadcrumbContent;
   dropdownIcon?: BreadcrumbContent;
 }
@@ -55,7 +57,8 @@ export interface BreadcrumbItem extends AriaAttributes {
   menu?: BreadcrumbMenuProps;
   dropdownProps?: Partial<Omit<DropdownProps, 'children' | 'menu'>>;
   class?: string;
-  style?: string;
+  /** Accepted by the upstream item type. The item renders its semantic style. */
+  style?: CSSStyle;
   onClick?: (event: MouseEvent) => void;
   type?: 'separator';
   separator?: BreadcrumbContent;
@@ -77,10 +80,10 @@ export interface BreadcrumbProps<
   itemRender?: Snippet<[BreadcrumbItem, Params, readonly BreadcrumbItem[], readonly string[]]>;
   classNames?: BreadcrumbSemantic<Params>;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: BreadcrumbSemantic<Params>;
+  styles?: BreadcrumbSemantic<Params, CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLElement;
 }

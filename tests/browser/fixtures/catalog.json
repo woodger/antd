@@ -850,6 +850,11 @@
     "root": "breadcrumb-config-fixture"
   },
   {
+    "id": "breadcrumb-css-object",
+    "module": "./BreadcrumbCssObjectFixtures.svelte",
+    "root": "breadcrumb-css-object-fixture"
+  },
+  {
     "id": "theme",
     "module": "./ThemeFixtures.svelte",
     "root": "theme-fixture"
