@@ -163,7 +163,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   prefixCls?: string;
   /** Navigation direction. Omitted inherits the provider; an explicit undefined uses LTR. */
   direction?: 'ltr' | 'rtl';
-  items: readonly TabsItem[];
+  /** The tab and panel records. An omitted or undefined value starts with an empty set. */
+  items?: readonly TabsItem[];
   /** Maintenances bind:activeKey. */
   activeKey?: string | undefined;
   /** Initial local value. Later prop changes do not reinitialize state. */

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Allow Tabs to start and return to an empty set with `items` omitted.
 - Support local navigation direction in Tabs and Card.
 - Support custom More popup prefixes in Tabs and Card.
 - Support custom Cascader editors through `components.input`.

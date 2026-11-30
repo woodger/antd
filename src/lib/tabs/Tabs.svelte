@@ -25,7 +25,7 @@
   import type { TabsProps } from './tabs.types';
 
   let {
-    items: sourceItems,
+    items: sourceItems = [],
     activeKey = $bindable<string | undefined>(),
     activeKey: providedActiveKey,
     defaultActiveKey,

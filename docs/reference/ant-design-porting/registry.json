@@ -5176,6 +5176,21 @@
           "note": "Medium даёт исходный средний размер без small/large класса и локально перекрывает ConfigProvider.componentSize. TabPlacement top/bottom/start/end учитывает RTL и согласованный native mobile fallback до 575px. При смене props сохраняются keyed panes, drafts, selection и focus; callbacks и native manual keyboard не меняются. Deprecated tabPosition удалён."
         },
         {
+          "id": "optional-items",
+          "title": "Omitted items and the empty editable lifecycle",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/Tabs.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "tests/reference/ant-design-tabs-items-reference.json",
+            "tests/package/tabs/tabs-items.ssr.test.ts",
+            "tests/browser/tabs/tabs-items.spec.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Ant Design 6.6.8 renders omitted items, own undefined and [] equivalently. Four DOM-free SSR specimens cover line, card, editable-card, and hideAdd, with byte-identical output across the three forms. Browser captures cover all forms, first Add, last remove, re-add, callback order, form data, semantic items array and stable root and Add DOM identities. Native uses its existing empty label and repairs focus to the empty tablist when the last focused remove control is removed."
+        },
+        {
           "id": "local-direction",
           "title": "Local direction and provider-relative placement",
           "state": "supported",

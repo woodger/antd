@@ -48,8 +48,11 @@ With a binding, set the initial value in the owner and omit
 `defaultActiveKey`. An unknown, removed, or disabled key displays
 the first available panel. The external value is retained, so
 restoring that key's tab selects it again. With no available tabs,
-no panel is selected and the tablist can receive focus. Empty
-`items` displays `ConfigProvider.locale.emptyText`.
+no panel is selected and the tablist can receive focus. Omitting
+`items`, passing `undefined`, and passing `[]` all display
+`ConfigProvider.locale.emptyText`. An empty editable card offers Add,
+and semantic callbacks still receive an array in `props.items`.
+[React browser and SSR capture](../../../tests/reference/ant-design-tabs-items-reference.json)
 
 `onTabClick(key, MouseEvent)` runs on click and native Enter or
 Space activation, including on the selected tab. `preventDefault`
