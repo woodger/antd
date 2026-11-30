@@ -31,8 +31,12 @@ the cached gradient until the single color changes. DisabledAlpha preserves
 the upstream condition that the current alpha is accounted for at the next
 change.
 
-Presets accept colors or gradients, keys, a label or snippet, and initial
-defaultOpen. ShowText can be a snippet receiving Color. Children replaces the
+Presets accept colors or gradients, keys, a label, and initial defaultOpen.
+Labels can combine text, numbers, and snippets in nested arrays. The heading
+remains focusable, and updating a keyed label preserves its expanded state.
+[React measurements](../../../tests/browser/fixtures/ant-design-color-picker-preset-content-reference.json) · [Browser test](../../../tests/browser/color-picker/preset-content.spec.ts)
+
+ShowText can be a snippet receiving Color. Children replaces the
 trigger. PanelRender receives the original panel snippet and
 `extra.components.Picker/Presets` for custom composition. ConfigProvider.colorPicker
 sets class, style, semantic slots, and arrow. Local style takes precedence.

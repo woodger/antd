@@ -2,10 +2,10 @@ import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { AggregationColor } from '../color/color';
 import type { ColorMode, ColorFormat, ColorValue } from './color-picker.engine';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 
-export type ColorPickerContent = string | number | null | undefined | Snippet;
+export type ColorPickerContent = RenderEmptyContent;
 export type ColorPickerPlacement = 'top' | 'bottom' | 'left' | 'right'
   | 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
   | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';

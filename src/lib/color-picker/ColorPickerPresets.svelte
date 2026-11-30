@@ -12,6 +12,7 @@
   import Icon from '../icon/Icon.svelte';
   import { getCollapsePrefixCss } from '../collapse/collapse-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
 
   let { prefixCls, presets, value, onChange }: {
     prefixCls: string;
@@ -88,7 +89,9 @@
                 </span>
               </span>
               <span class={`${prefixCls}-presets-label`}>
-                {#if typeof preset.label === 'function'}{@render preset.label()}{:else}{preset.label}{/if}
+                {#if typeof preset.label === 'function'}{@render preset.label()}
+                {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+                {:else if typeof preset.label !== 'boolean'}{preset.label}{/if}
               </span>
             </button>
           </h3>
