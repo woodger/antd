@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <style>
+    body { padding: 80px 40px; }
+    #fixture-stage { width: 300px; }
+    .alpha-more { --more-probe: alpha; }
+    .beta-more { --more-probe: beta; }
+    .rc-dropdown { --more-probe: fallback; }
+    .alpha-more-hidden, .beta-more-hidden, .rc-dropdown-hidden, .-hidden { display: none; }
+    .fixture-overlay { padding: 4px; }
+    @keyframes probe-more-clock {
+      from { opacity: .25; }
+      to { opacity: 1; }
+    }
+    .alpha-more-wave-appear-active, .alpha-more-wave-enter-active {
+      animation: probe-more-clock .18s linear both;
+    }
+    .alpha-more-wave-leave-active {
+      animation: probe-more-clock .18s linear reverse both;
+    }
+  </style>
+  <script type="module" src="./tabs-more-prefix.client.ts"></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

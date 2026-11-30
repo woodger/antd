@@ -115,6 +115,10 @@
   let motionProperties: string[] = [];
   let alignmentFlips: PopupFlipCache = {};
   let popupId = $derived(`${rootId}-more-popup`);
+  let dropdownPrefix = $derived(`${prefixCls}-dropdown`);
+  // OperationNode supplies its menu prefix before spreading the raw Dropdown props.
+  let triggerPrefix = $derived(more && Object.hasOwn(more, 'prefixCls')
+    ? more.prefixCls ?? 'rc-dropdown' : dropdownPrefix);
   let available = $derived(items.length > 0 && !mobile);
   let dropdownVisible = $derived(more && Object.hasOwn(more, 'visible')
     ? more.visible : Boolean(items.length && open));
@@ -122,7 +126,7 @@
   let focusReady = $derived(visible && shown && dropdownVisible !== undefined);
   let actions = $derived(getTabsMoreActions(more ?? {}));
   let autoDestroy = $derived(more?.autoDestroy === true);
-  let motionName = $derived(more?.animation ? `${prefixCls}-dropdown-${more.animation}`
+  let motionName = $derived(more?.animation ? `${triggerPrefix}-${more.animation}`
     : more?.transitionName);
   let present = $derived(visible || motionState.running);
   let motionConfig = $derived({
@@ -709,26 +713,29 @@
 {#snippet menu()}
   <ul bind:this={list} id={popupId} role="listbox" tabindex="-1"
     aria-label={locale?.dropdownAriaLabel !== undefined ? locale.dropdownAriaLabel : 'expanded dropdown'}
-    aria-activedescendant={selectedId} data-ant-tabs-part="dropdown-menu" class={`${prefixCls}-dropdown-menu ${prefixCls}-dropdown-menu-root ${prefixCls}-dropdown-menu-vertical`}
+    aria-activedescendant={selectedId} data-ant-tabs-part="dropdown-menu"
+    class={`${dropdownPrefix}-menu ${dropdownPrefix}-menu-root ${dropdownPrefix}-menu-vertical`}
     onkeydown={handleKeydown}>
     {#each items as item (item.key)}
       <li role="presentation" data-ant-tabs-part="dropdown-menu-item" class={[
-        `${prefixCls}-dropdown-menu-item`,
-        item.disabled && `${prefixCls}-dropdown-menu-item-disabled`,
-        selectedKey === item.key && `${prefixCls}-dropdown-menu-item-selected`
+        `${dropdownPrefix}-menu-item`,
+        item.disabled && `${dropdownPrefix}-menu-item-disabled`,
+        selectedKey === item.key && `${dropdownPrefix}-menu-item-selected`
       ]} onpointerenter={event => {
         if (!item.disabled && event.pointerType !== 'touch') menuKey = item.key;
       }}>
         <button type="button" role="option" id={optionId(item.key)}
           data-tabs-overflow-key={item.key} aria-controls={panelId(item.key)}
           aria-selected={selectedKey === item.key} aria-disabled={item.disabled || undefined}
-          disabled={item.disabled} tabindex="-1" data-ant-tabs-part="dropdown-menu-option" class={`${prefixCls}-dropdown-menu-option`}
+          disabled={item.disabled} tabindex="-1" data-ant-tabs-part="dropdown-menu-option"
+          class={`${dropdownPrefix}-menu-option`}
           onfocus={() => menuKey = item.key}
           onpointerdown={event => event.preventDefault()} onclick={event => select(item, event)}>
           {@render value(item.label)}
         </button>
         {#if isTabsItemRemovable(item, editable)}
-          <button type="button" data-ant-tabs-part="dropdown-menu-item-remove" class={[`${prefixCls}-dropdown-menu-item-remove`, removeClassName]}
+          <button type="button" data-ant-tabs-part="dropdown-menu-item-remove"
+            class={[`${dropdownPrefix}-menu-item-remove`, removeClassName]}
             style={removeStyle} data-tabs-overflow-key={item.key}
             aria-label={locale?.removeAriaLabel || 'remove'} tabindex="0"
             onclick={event => onRemove(item, event)}>
@@ -747,7 +754,7 @@
 ]}>
   <button data-ant-tabs-part="nav-more" bind:this={button} type="button" id={`${rootId}-more`} class={[
       `${prefixCls}-nav-more`,
-      dropdownVisible && (more?.openClassName ?? `${prefixCls}-dropdown-open`)
+      dropdownVisible && (more?.openClassName ?? `${triggerPrefix}-open`)
     ]} hidden={mobile}
     style={`${tabBarGutter === undefined ? '' : `margin-inline-start:${tabBarGutter}px;`}${items.length ? '' : 'visibility:hidden;'
       + 'order:1'}`}
@@ -790,21 +797,23 @@
       inert={!visible} aria-hidden={!visible}
       data-tabs-popup-owner={ownerId ?? rootId}
       dir={popupDirection} class={[
-        `${prefixCls}-dropdown`,
+        triggerPrefix,
         'ant-tabs-css-var',
         motionState.className,
-        rendered && !present && `${prefixCls}-dropdown-hidden`,
+        rendered && !present && `${triggerPrefix}-hidden`,
         themeClassName,
-        more?.arrow && `${prefixCls}-dropdown-show-arrow`,
+        more?.arrow && `${triggerPrefix}-show-arrow`,
         (aligned ? actualPlacement : initialPlacement)
-          && `${prefixCls}-dropdown-placement-${aligned ? actualPlacement : initialPlacement}`,
+          && `${triggerPrefix}-placement-${aligned ? actualPlacement : initialPlacement}`,
         !ownOverlayClass && (rtl ?? config.direction === 'rtl')
-          && `${prefixCls}-dropdown-rtl`,
+          && `${dropdownPrefix}-rtl`,
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
       onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
       onclick={event => more?.onOverlayClick?.(event)}>
-      {#if rendered && more?.arrow}<div data-ant-tabs-part="dropdown-arrow" class={`${prefixCls}-dropdown-arrow`}></div>{/if}
+      {#if rendered && more?.arrow}
+        <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
+      {/if}
       {#if rendered && more && Object.hasOwn(more, 'overlay')}
         {@render more.overlay?.()}
       {:else if rendered && more?.popupRender}

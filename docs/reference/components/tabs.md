@@ -316,7 +316,7 @@ For a mobile user agent, More is hidden while scrolling and
 Add remain available.
 
 A nonempty `prefixCls` supplies classes for Tabs, navigation,
-panels, and More. An empty value inherits
+panels, and the default More popup. An empty value inherits
 `ConfigProvider.prefixCls`. Switch names use the local Tabs
 prefix, and default More slide uses the shared prefix
 independently of `cssVar.prefix`. Canonical theme markers and
@@ -328,6 +328,19 @@ including the remove button, so the active tab does not appear
 in More when only its text is visible. The fixture is
 `?fixture=tabs-prefix`. [Official prefix reference](../../../tests/browser/fixtures/ant-design-tabs-prefix-reference.json) ·
 [Browser tests](../../../tests/browser/tabs/tabs-prefix.spec.ts) · [SSR tests](../../../tests/package/tabs/tabs-prefix.ssr.test.ts)
+
+`more.prefixCls` names the popup shell, arrow, placement and hidden
+classes, and the default open class on the More button. Omitting it
+uses the Tabs prefix with `-dropdown`. An explicit `undefined` uses
+`rc-dropdown`. An empty string keeps suffix classes such as `-open`.
+The list, options, remove controls, and inherited RTL class use the
+Tabs dropdown namespace. Built-in dropdown CSS targets that Tabs class.
+Changing the local prefix keeps the popup, menu, focus, and editor
+selection. `Card` passes the same setting through `tabProps.more`.
+[React browser capture](../../../tests/browser/fixtures/ant-design-tabs-more-prefix-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-tabs-more-prefix-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/tabs/tabs-more-prefix.spec.ts) ·
+[Package SSR](../../../tests/package/tabs/tabs-more-prefix.ssr.test.ts)
 
 More opens by hover with 0.1s enter and leave delays.
 `more.trigger` also supports click, focus, context menu, and
@@ -458,7 +471,8 @@ or Modal.
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
 string disables motion. A nonempty `animation` takes
-precedence and gets the `ant-tabs-dropdown-` prefix. The
+precedence and uses the resolved popup prefix with a hyphen,
+for example `ant-tabs-dropdown-` or `project-more-`. The
 consumer supplies CSS for a custom name. Theme motion off
 and reduced motion finish transitions. `openClassName`
 replaces the open button's class, with an empty string
@@ -607,8 +621,7 @@ For text removal controls, the action reference measures width in whole CSS
 pixels. The automatic indicator's CSS width follows the measured active tab
 when that width depends on the glyphs. [Indicator width observations](../../../tests/browser/fixtures/ant-design-tab-indicator-width-reference.json)
 
-Panel destruction retains native v1 precedence. Remaining
-low-level Dropdown and Trigger options for More need a
-separate audit. The ported arrow, alignment and point
-alignment, placements, actions, callbacks, overlay, and
-motion are described above.
+Panel destruction retains native v1 precedence. The More settings
+above cover the option names declared by rc-tabs 1.13.0 and
+rc-dropdown 1.0.3. The published types adapt the callback and content
+boundaries to Svelte.

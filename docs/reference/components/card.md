@@ -106,10 +106,12 @@ including the empty string, takes precedence over tabProps.defaultActiveKey.
 Label supplies the heading, including explicit null or undefined. Card size sets
 large or small tabs, and tabProps.size overrides it. Card owns items, class,
 onChange, and tabBarExtraContent. Other supported tabProps pass through.
+This includes the overflow popup namespace in `tabProps.more.prefixCls`.
 The top-level activeTabKey takes precedence over tabProps.activeKey.
 TabBarExtraContent accepts a right slot or { left, right }. Keyboard behavior
 and fallback keys follow the agreed Svelte Tabs. The rest of the React Tabs
 API remains in the broader porting scope.
+[Tabs reference](./tabs.md)
 
 The `?fixture=card` unit, SSR, and Chromium checks cover styles, slots, Grid,
 loading, focus, and tabs. The card recipe extracts 59 rules without keyframes.

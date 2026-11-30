@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support custom More popup prefixes in Tabs and Card.
 - Support custom Cascader editors through `components.input`.
 - Render structured InputNumber affixes and step icons.
 - Render structured Cascader labels, tag summaries, and icons across the field and panel.

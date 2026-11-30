@@ -43,13 +43,15 @@ export interface TabsMoreRenderInfo {
 export interface TabsMoreProps {
   icon?: TabsContent;
   popupRender?: Snippet<[Snippet, TabsMoreRenderInfo]>;
+  /** Names the popup shell and its states. Omitted uses the Tabs prefix, own undefined uses rc-dropdown. */
+  prefixCls?: string;
   /** @defaultValue 'hover' */
   trigger?: TabsMoreTrigger | readonly TabsMoreTrigger[];
   /** Overlaps trigger actions only for opening; an empty array disables them. */
   showAction?: readonly TabsMoreTrigger[];
   /** Overlaps the closing actions; contextMenu default — ['click'], focus blur closes at the button. */
   hideAction?: readonly TabsMoreTrigger[];
-  /** Own class of open More; undefined uses the current Tabs prefix + dropdown-open. */
+  /** Own class of open More; undefined uses the popup shell prefix with the -open suffix. */
   openClassName?: string;
   /** Replaces the standard menu and popupRender; content is lazy. */
   overlay?: Snippet;
@@ -57,7 +59,7 @@ export interface TabsMoreProps {
   autoDestroy?: boolean;
   /** Motion class prefix; default - total ConfigProvider prefix + slide-up; '' disables CSS motion. */
   transitionName?: string;
-  /** overrides transitionName with current Tabs prefix + dropdown-; '' does not overlap. */
+  /** A nonempty animation uses the popup shell prefix and takes precedence over transitionName. */
   animation?: string;
   /** @defaultValue 'bottomLeft' */
   placement?: TabsMorePlacement;

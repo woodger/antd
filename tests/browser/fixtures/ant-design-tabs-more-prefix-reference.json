@@ -1,0 +1,2202 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "declarations": [
+      {
+        "version": "1.13.0",
+        "revision": "dea2f5f48991865ddbf743b0f783f45eb72ff671",
+        "package": "@rc-component/tabs",
+        "member": "package/es/interface.d.ts",
+        "sha256": "4e78fff19e0ecff72a80537804251c6d068efde37b34286e7a448b346a38c9b3"
+      },
+      {
+        "version": "1.0.3",
+        "revision": "1c37540097219029d7463e2cdcf7ef37e6b2d47f",
+        "package": "@rc-component/dropdown",
+        "member": "package/es/Dropdown.d.ts",
+        "sha256": "d34ee27b9d784a9b6be9177bdc57df1797edbac16aa95c5ef4adea7e4f0e0af6"
+      }
+    ],
+    "rcTrigger": {
+      "version": "3.10.1",
+      "revision": "6e7b38514578d8c259eb42f2b79d69817c66b41e"
+    },
+    "viewport": {
+      "width": 1060,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "c8fc447ef0d4dc0bd8855c32973a4d257ae57b33344d711c02db9db47dedefae"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "tabs",
+        "actions": [
+          "initial",
+          "open",
+          "navigate",
+          "draft",
+          "beta",
+          "undefined",
+          "empty",
+          "omitted",
+          "owner",
+          "alpha",
+          "overlay",
+          "remove",
+          "close",
+          "reopen"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": null,
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "open",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "navigate",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "draft",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "beta",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "beta-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "beta-more",
+              "beta-more-placement-bottomLeft",
+              "beta-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl"
+            ],
+            "arrow": "beta-more-arrow",
+            "visible": true,
+            "marker": "beta",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "undefined",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "rc-dropdown-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl",
+              "rc-dropdown",
+              "rc-dropdown-placement-bottomLeft",
+              "rc-dropdown-show-arrow"
+            ],
+            "arrow": "rc-dropdown-arrow",
+            "visible": true,
+            "marker": "fallback",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "empty",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "-placement-bottomLeft",
+              "-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown-rtl"
+            ],
+            "arrow": "-arrow",
+            "visible": true,
+            "marker": "",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "omitted",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "owner-tabs-dropdown-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var",
+              "owner-tabs-dropdown",
+              "owner-tabs-dropdown-placement-bottomLeft",
+              "owner-tabs-dropdown-rtl",
+              "owner-tabs-dropdown-show-arrow"
+            ],
+            "arrow": "owner-tabs-dropdown-arrow",
+            "visible": true,
+            "marker": "",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "owner",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more",
+              "next-tabs-dropdown-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "next-tabs-css-var",
+              "next-tabs-dropdown",
+              "next-tabs-dropdown-placement-bottomLeft",
+              "next-tabs-dropdown-rtl",
+              "next-tabs-dropdown-show-arrow"
+            ],
+            "arrow": "next-tabs-dropdown-arrow",
+            "visible": true,
+            "marker": "",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "alpha",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "next-tabs-css-var",
+              "next-tabs-dropdown-rtl"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "overlay",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "owned-overlay"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "remove",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "owned-overlay"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-active",
+                  "next-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [
+            [
+              "edit",
+              "beta"
+            ]
+          ],
+          "motion": []
+        },
+        {
+          "action": "close",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-hidden",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "owned-overlay"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": false,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": "probe-tabs-more-popup-beta"
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-selected"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [
+            [
+              "edit",
+              "beta"
+            ]
+          ],
+          "motion": []
+        },
+        {
+          "action": "reopen",
+          "profile": "tabs",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "next-tabs-nav-more"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "rtl"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "owned-overlay"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "next-tabs-dropdown-menu",
+                "next-tabs-dropdown-menu-root",
+                "next-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item",
+                  "next-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "next-tabs-dropdown-menu-item"
+                ],
+                "remove": "next-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [
+            [
+              "edit",
+              "beta"
+            ]
+          ],
+          "motion": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "motion",
+        "actions": [
+          "initial",
+          "open",
+          "close",
+          "reopen"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "profile": "motion",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": null,
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "open",
+          "profile": "motion",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "custom-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": [
+            [
+              "alpha-more-wave-appear-active",
+              "probe-more-clock"
+            ]
+          ]
+        },
+        {
+          "action": "close",
+          "profile": "motion",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-hidden",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": false,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": [
+            [
+              "alpha-more-wave-leave-active",
+              "probe-more-clock"
+            ]
+          ]
+        },
+        {
+          "action": "reopen",
+          "profile": "motion",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "custom-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": [
+            [
+              "alpha-more-wave-enter-active",
+              "probe-more-clock"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "card",
+        "actions": [
+          "initial",
+          "open",
+          "draft",
+          "beta",
+          "choose"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "profile": "card",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": null,
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "open",
+          "profile": "card",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "",
+              "selection": [
+                0,
+                0
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "draft",
+          "profile": "card",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "alpha-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "alpha-more",
+              "alpha-more-placement-bottomLeft",
+              "alpha-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "alpha-more-arrow",
+            "visible": true,
+            "marker": "alpha",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "beta",
+          "profile": "card",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more",
+              "beta-more-open"
+            ],
+            "expanded": "true",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "beta-more",
+              "beta-more-placement-bottomLeft",
+              "beta-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "beta-more-arrow",
+            "visible": true,
+            "marker": "beta",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": true
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [],
+          "motion": []
+        },
+        {
+          "action": "choose",
+          "profile": "card",
+          "button": {
+            "text": "More tabs",
+            "classes": [
+              "owner-tabs-nav-more"
+            ],
+            "expanded": "false",
+            "controls": "probe-tabs-more-popup",
+            "direction": "ltr"
+          },
+          "surface": {
+            "classes": [
+              "beta-more",
+              "beta-more-hidden",
+              "beta-more-placement-bottomLeft",
+              "beta-more-show-arrow",
+              "css-dev-only-do-not-override-1hy9bib",
+              "css-var-r0",
+              "owner-tabs-css-var"
+            ],
+            "arrow": "beta-more-arrow",
+            "visible": false,
+            "marker": "beta",
+            "menu": {
+              "classes": [
+                "owner-tabs-dropdown-menu",
+                "owner-tabs-dropdown-menu-root",
+                "owner-tabs-dropdown-menu-vertical"
+              ],
+              "id": "probe-tabs-more-popup",
+              "active": null
+            },
+            "options": [
+              {
+                "id": "probe-tabs-more-popup-beta",
+                "label": "Beta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-gamma",
+                "label": "Gamma disabled overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item",
+                  "owner-tabs-dropdown-menu-item-disabled"
+                ],
+                "remove": null,
+                "disabled": "true"
+              },
+              {
+                "id": "probe-tabs-more-popup-delta",
+                "label": "Delta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-epsilon",
+                "label": "Epsilon overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              },
+              {
+                "id": "probe-tabs-more-popup-zeta",
+                "label": "Zeta overflow tab",
+                "classes": [
+                  "owner-tabs-dropdown-menu-item"
+                ],
+                "remove": "owner-tabs-dropdown-menu-item-remove",
+                "disabled": null
+              }
+            ],
+            "field": {
+              "text": "retained draft",
+              "selection": [
+                3,
+                8
+              ],
+              "focused": false
+            },
+            "same": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "changes": [
+            [
+              "tab",
+              "beta"
+            ],
+            [
+              "change",
+              "beta"
+            ]
+          ],
+          "motion": []
+        }
+      ]
+    }
+  ]
+}
