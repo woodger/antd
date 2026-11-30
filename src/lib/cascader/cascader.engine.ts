@@ -4,9 +4,9 @@
 import type {
   CascaderContent,
   CascaderFieldNames,
-  CascaderOption,
-  CascaderPath,
-  CascaderRawValue,
+  CascaderInternalPath,
+  CascaderOptionData,
+  CascaderPathSegment,
   CascaderSearchConfig,
   CascaderSlots,
   CascaderStrategy
@@ -38,22 +38,22 @@ export function cascaderFields(fields?: CascaderFieldNames): Required<CascaderFi
 }
 
 // Serializes a full path to a check tree key using the rc-cascader separator.
-export function cascaderPathKey(path: CascaderPath): string {
+export function cascaderPathKey(path: CascaderInternalPath): string {
   return path.join('__RC_CASCADER_SPLIT__');
 }
 
 // Normalizes a single path and a list of paths for traversal. An empty selection yields an empty list.
 export function cascaderRawValues(
-  value: CascaderPath | readonly CascaderPath[] | undefined
-): CascaderPath[] {
+  value: CascaderInternalPath | readonly CascaderInternalPath[] | undefined
+): CascaderInternalPath[] {
   if (!value?.length) {
     return [];
   }
-  return Array.isArray(value[0]) ? [...value] as CascaderPath[] : [value as CascaderPath];
+  return Array.isArray(value[0]) ? [...value] as CascaderInternalPath[] : [value as CascaderInternalPath];
 }
 
 // Reads children from the field configured by the caller.
-export function cascaderChildren<OptionType extends CascaderOption>(
+export function cascaderChildren<OptionType extends CascaderOptionData>(
   option: OptionType,
   fields: Required<CascaderFieldNames>
 ): readonly OptionType[] | undefined {
@@ -62,15 +62,15 @@ export function cascaderChildren<OptionType extends CascaderOption>(
 
 // Gives explicit isLeaf precedence over the presence of children, including lazy loading.
 export function cascaderLeaf(
-  option: CascaderOption,
+  option: CascaderOptionData,
   fields: Required<CascaderFieldNames>
 ): boolean {
   return option.isLeaf ?? !cascaderChildren(option, fields)?.length;
 }
 
 // Resolves the node at each path level. After a missing branch, subsequent levels remain undefined.
-export function cascaderPathOptions<OptionType extends CascaderOption>(
-  path: CascaderPath,
+export function cascaderPathOptions<OptionType extends CascaderOptionData>(
+  path: CascaderInternalPath,
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>
 ): (OptionType | undefined)[] {
@@ -83,16 +83,16 @@ export function cascaderPathOptions<OptionType extends CascaderOption>(
 }
 
 // Builds the path index and check tree in one traversal using identical keys in both.
-export function cascaderIndex<OptionType extends CascaderOption>(
+export function cascaderIndex<OptionType extends CascaderOptionData>(
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>
 ) {
-  const paths = new Map<string, { path: CascaderRawValue[]; options: OptionType[]; }>();
+  const paths = new Map<string, { path: CascaderPathSegment[]; options: OptionType[]; }>();
   // Registers the path before visiting descendants and copies node selection flags into the check tree.
   function walk(list: readonly OptionType[], parents: OptionType[]): TreeDataNode[] {
     return list.map(option => {
       const nodes = [...parents, option];
-      const path = nodes.map(node => node[fields.value] as CascaderRawValue);
+      const path = nodes.map(node => node[fields.value] as CascaderPathSegment);
       const key = cascaderPathKey(path);
       paths.set(key, { path, options: nodes });
       return {
@@ -112,13 +112,13 @@ export type CascaderIndex = ReturnType<typeof cascaderIndex>;
 
 // Separates paths absent from options and runs conduction only for multiple selection.
 export function cascaderChecks(
-  paths: readonly CascaderPath[],
+  paths: readonly CascaderInternalPath[],
   multiple: boolean,
-  options: readonly CascaderOption[],
+  options: readonly CascaderOptionData[],
   fields: Required<CascaderFieldNames>,
   index: CascaderIndex
 ) {
-  const missing: CascaderPath[] = [];
+  const missing: CascaderInternalPath[] = [];
   const existing: string[] = [];
   for (const path of paths) {
     if (cascaderPathOptions(path, options, fields).every(Boolean)) {
@@ -158,13 +158,13 @@ export function cascaderCheckedPaths(
   checked: readonly string[],
   strategy: CascaderStrategy,
   index: CascaderIndex
-): CascaderPath[] {
+): CascaderInternalPath[] {
   const visibleKeys = cascaderStrategy(checked, strategy, index);
   return visibleKeys.map(readPath);
 
   // Rule 2: Valid checked values come from the same index as paths. Preserve the original entry
   // access if this input contract is violated.
-  function readPath(key: string): CascaderPath {
+  function readPath(key: string): CascaderInternalPath {
     const entry = index.paths.get(key);
     return entry!.path;
   }
@@ -172,11 +172,11 @@ export function cascaderCheckedPaths(
 
 // Recalculates conduction after selection or removes a path that was already missing.
 export function toggleCascader(
-  path: CascaderPath,
+  path: CascaderInternalPath,
   checks: ReturnType<typeof cascaderChecks>,
   strategy: CascaderStrategy,
   index: CascaderIndex
-): CascaderPath[] {
+): CascaderInternalPath[] {
   const key = cascaderPathKey(path);
   const checked = checks.checked.includes(key);
   if (!checked && checks.missing.some(path => cascaderPathKey(path) === key)) {
@@ -194,8 +194,8 @@ export function toggleCascader(
 
 // Prepares selected path labels. Missing nodes use the original value, and snippets are retained
 // as-is.
-export function cascaderDisplay<OptionType extends CascaderOption>(
-  paths: readonly CascaderPath[],
+export function cascaderDisplay<OptionType extends CascaderOptionData>(
+  paths: readonly CascaderInternalPath[],
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>,
   multiple: boolean
@@ -221,9 +221,9 @@ export function cascaderDisplay<OptionType extends CascaderOption>(
   });
 }
 
-export interface CascaderRow<OptionType extends CascaderOption = CascaderOption> {
+export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOptionData> {
   key: string;
-  path: CascaderRawValue[];
+  path: CascaderPathSegment[];
   options: OptionType[];
   option: OptionType;
   disabled: boolean;
@@ -231,7 +231,7 @@ export interface CascaderRow<OptionType extends CascaderOption = CascaderOption>
 }
 
 // Builds search rows in option traversal order. With sort, applies the limit after sorting.
-export function searchCascader<OptionType extends CascaderOption>(
+export function searchCascader<OptionType extends CascaderOptionData>(
   search: string,
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>,
@@ -264,7 +264,7 @@ export function searchCascader<OptionType extends CascaderOption>(
       const disabled = parentDisabled || Boolean(option.disabled);
       if ((!children?.length || includeParents)
         && filter(search, pathOptions, { label: fields.label })) {
-        const path = pathOptions.map(node => node[fields.value] as CascaderRawValue);
+        const path = pathOptions.map(node => node[fields.value] as CascaderPathSegment);
         rows.push({
           key: cascaderPathKey(path),
           path,
@@ -286,9 +286,9 @@ export function searchCascader<OptionType extends CascaderOption>(
 }
 
 // Builds successive columns along the active path through the end of the existing branch.
-export function cascaderColumns<OptionType extends CascaderOption>(
+export function cascaderColumns<OptionType extends CascaderOptionData>(
   options: readonly OptionType[],
-  active: CascaderPath,
+  active: CascaderInternalPath,
   fields: Required<CascaderFieldNames>
 ): CascaderRow<OptionType>[][] {
   const columns: CascaderRow<OptionType>[][] = [];
@@ -297,7 +297,7 @@ export function cascaderColumns<OptionType extends CascaderOption>(
   for (let depth = 0; list.length; depth++) {
     const rows = list.map(option => {
       const pathOptions = [...nodes, option];
-      const path = pathOptions.map(node => node[fields.value] as CascaderRawValue);
+      const path = pathOptions.map(node => node[fields.value] as CascaderPathSegment);
       return {
         key: cascaderPathKey(path),
         path,
@@ -320,11 +320,11 @@ export function cascaderColumns<OptionType extends CascaderOption>(
 /** rc-cascader keyboard handling uses one search column. Arrow keys skip disabled items. */
 export function navigateCascader(
   columns: readonly (readonly CascaderRow[])[],
-  active: CascaderPath,
+  active: CascaderInternalPath,
   key: string,
   rtl: boolean,
   searchKey?: string | null
-): { path?: CascaderRawValue[]; searchKey?: string; close?: boolean; } {
+): { path?: CascaderPathSegment[]; searchKey?: string; close?: boolean; } {
   const searching = searchKey !== undefined;
   let depth = 0;
   let selected: CascaderRow | undefined;

@@ -18,7 +18,7 @@ import {
   searchCascader,
   toggleCascader
 } from './cascader.engine';
-import type { CascaderOption, CascaderPath } from './cascader.types';
+import type { CascaderInternalPath, CascaderOption, CascaderPath } from './cascader.types';
 
 const options: CascaderOption[] = [
   { value: 'p', label: 'Parent', children: [
@@ -35,7 +35,7 @@ const options: CascaderOption[] = [
 const fields = cascaderFields();
 const index = cascaderIndex(options, fields);
 const key = (path: CascaderPath) => cascaderPathKey(path);
-const checks = (paths: CascaderPath[], multiple = true) =>
+const checks = (paths: CascaderInternalPath[], multiple = true) =>
   cascaderChecks(paths, multiple, options, fields, index);
 
 describe('Cascader paths and checks', () => {

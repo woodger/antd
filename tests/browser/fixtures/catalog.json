@@ -1256,6 +1256,11 @@
     "root": "cascader-alignment-fixture"
   },
   {
+    "id": "cascader-field-values",
+    "module": "./CascaderFieldValues.svelte",
+    "root": "cascader-field-values-fixture"
+  },
+  {
     "id": "cascader-motion",
     "module": "./CascaderMotionFixtures.svelte",
     "root": "cascader-motion-fixture"

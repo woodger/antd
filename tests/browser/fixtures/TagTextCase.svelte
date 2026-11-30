@@ -8,7 +8,7 @@
   let tagMode = $state(false);
   let changes = $state(0);
   let values = $state(['a']);
-  let paths = $state<CascaderValue<true>>([['a']]);
+  let paths = $state<CascaderValue<true, string>>([['a']]);
   let componentProps = $derived({
     options: [{ value: 'a', label: sample.text }],
     maxTagTextLength: override ? length : getTagTextLimit(sample.length),

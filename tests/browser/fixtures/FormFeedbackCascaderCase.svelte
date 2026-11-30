@@ -16,7 +16,7 @@
   let root = $state<HTMLDivElement>();
   let input = $state<HTMLInputElement>();
   let pending: { resolve(): void; reject(error: Error): void; } | undefined;
-  const model = createForm<{ node: CascaderValue<boolean> | undefined }>({
+  const model = createForm<{ node: CascaderValue<boolean, string> | undefined }>({
     initialValues: { node: untrack(() => sample.multiple ? [['p', 'a']] : ['p', 'a']) }
   });
   untrack(() => { if (sample.initialTouched) model.setFields([{ name: 'node', touched: true }]); });

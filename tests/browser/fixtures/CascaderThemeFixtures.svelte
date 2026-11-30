@@ -18,7 +18,7 @@
   let color = $state('');
   let popupPadding = $state('');
   let responsiveWidth = $state(200);
-  let value = $state<CascaderPath>(['p', 'a']);
+  let value = $state<CascaderPath<string>>(['p', 'a']);
   let search = $state('');
   let changes = $state(0);
   let searches = $state(0);

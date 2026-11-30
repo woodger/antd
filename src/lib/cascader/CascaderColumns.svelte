@@ -1,11 +1,12 @@
-<script lang="ts" generics="OptionType extends CascaderOption = CascaderOption">
+<script lang="ts" generics="OptionType extends CascaderOptionData = CascaderOption">
   import { tick } from 'svelte';
   import type { Snippet } from 'svelte';
   import type {
     CascaderContent,
     CascaderFieldNames,
+    CascaderInternalPath,
     CascaderOption,
-    CascaderPath,
+    CascaderOptionData,
     CascaderProps
   } from './cascader.types';
   import { cascaderHighlight, cascaderPathKey, type CascaderRow } from './cascader.engine';
@@ -43,7 +44,7 @@
   }: {
     prefixCls: string;
     columns: CascaderRow<OptionType>[][];
-    active: CascaderPath;
+    active: CascaderInternalPath;
     search: string;
     searchRender?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
     fields: Required<CascaderFieldNames>;

@@ -9,7 +9,7 @@ defaults. An embedded panel inherits its owner's layer.
 <script lang="ts">
   import { Cascader, CascaderPanel, type CascaderPath } from '@woodger/antd';
 
-  let path = $state<CascaderPath>([]);
+  let path = $state<CascaderPath<string>>([]);
   const options = [
     { value: 'asia', label: 'Asia', children: [
       { value: 'japan', label: 'Japan' }
@@ -21,8 +21,29 @@ defaults. An embedded panel inherits its owner's layer.
 <CascaderPanel {options} value={path} onChange={next => { path = next ?? []; }} />
 ```
 
-`value` and `defaultValue` are full paths of strings or numbers.
-`multiple` uses an array of paths. The owner controls `value` through
+`value` and `defaultValue` are full readonly paths. Cascader and both
+Panel exports infer the segment type from the option's `value` field
+or from a literal `fieldNames.value`. The same type reaches `onChange`.
+A nullable option field admits `null` as a path segment. For example,
+`[null]` can select an option with a null value.
+
+Use `CascaderProps<Option, false, 'code'>` or
+`CascaderPanelProps<Option, true, 'code'>` to specify a field in a
+typed configuration. `CascaderAutoProps<Option, 'code'>` and
+`CascaderPanelAutoProps<Option, 'code'>` infer single and multiple
+path shapes from `multiple`. `CascaderPath` without a type argument
+still accepts strings and numbers. Annotating options as
+`readonly CascaderOption[]` keeps this broad path type for stored
+values with mixed segments. A dynamic field name also keeps the
+broad type and admits null when the canonical option value is
+declared nullable. When rendering a typed search Snippet on the
+server, specialize the component to the Snippet's option type,
+for example `render(Cascader<CascaderOption>, { props })`.
+[Template fixture](../../../tests/browser/fixtures/CascaderFieldValues.svelte) ·
+[Package type checks](../../../tests/package/cascader/cascader-field-values.types.ts) ·
+[React value fields](../../../tests/browser/fixtures/ant-design-cascader-field-values-reference.json)
+
+`multiple` uses a readonly array of paths. The owner controls `value` through
 `onChange`. `defaultValue` is read at creation. Clearing a single
 selection calls `onChange(undefined, undefined)`. Clearing in multiple
 mode calls `onChange([], [])`. The second argument holds the original
@@ -93,7 +114,8 @@ their own semantic slots. `allowClear=true` inherits
 icon. An `allowClear` object is passed through without inheritance. Its
 missing or falsy `clearIcon` falls back to `×`. Semantic callbacks
 receive the original props, including raw `multiple`, and resolved
-`disabled`, `size`, `variant`, and `status`. Panel inherits disabled
+`disabled`, `size`, `variant`, and `status`. Their `value` can include
+nullable path segments. Panel inherits disabled
 state, direction, and expand and loading icons. Cascader's root
 `class` and `style` and popup semantic configuration do not apply to
 Panel. Themes and compact mode use the library's current tokens, and
@@ -178,8 +200,8 @@ Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
 SSR avoids DOM access and `loadData` calls. The inherited `choiceTransitionName`
 prop is pending. rc-select 1.10.1 drops it from the attributes before rendering.
-React-specific components, refs and warnings, and `ValueField` inference remain
-open.
+React-specific components, refs and warnings, and fully generic semantic props
+remain open.
 
 A nonempty `prefixCls` sets the namespace for the Select control and
 Cascader columns or Panel. An empty value inherits independent shared

@@ -1,0 +1,255 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "rcCascader": {
+      "version": "1.22.0",
+      "sha256": "df553e1a8fcdaab1b01ddab0b89941317ebbc7916c7298a0fa41b880675b488d"
+    },
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "name": "canonical",
+      "popup": true,
+      "initial": {
+        "text": "Zero",
+        "events": []
+      },
+      "frames": [
+        {
+          "rows": [
+            "West",
+            "City"
+          ],
+          "text": "West / City",
+          "events": [
+            {
+              "value": [
+                17,
+                31
+              ],
+              "labels": [
+                "West",
+                "City"
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            "Zero"
+          ],
+          "text": "Zero",
+          "events": [
+            {
+              "value": [
+                17,
+                31
+              ],
+              "labels": [
+                "West",
+                "City"
+              ]
+            },
+            {
+              "value": [
+                0
+              ],
+              "labels": [
+                "Zero"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nullable",
+      "popup": true,
+      "initial": {
+        "text": "Unassigned",
+        "events": []
+      },
+      "frames": [
+        {
+          "rows": [
+            "District"
+          ],
+          "text": "District",
+          "events": [
+            {
+              "value": [
+                17
+              ],
+              "labels": [
+                "District"
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            "Unassigned"
+          ],
+          "text": "Unassigned",
+          "events": [
+            {
+              "value": [
+                17
+              ],
+              "labels": [
+                "District"
+              ]
+            },
+            {
+              "value": [
+                null
+              ],
+              "labels": [
+                "Unassigned"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "panel",
+      "popup": false,
+      "initial": {
+        "text": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "rows": [
+            "West"
+          ],
+          "check": "City",
+          "text": null,
+          "events": [
+            {
+              "value": [
+                [
+                  "zero"
+                ],
+                [
+                  "west",
+                  "city"
+                ]
+              ],
+              "labels": [
+                [
+                  "Zero"
+                ],
+                [
+                  "West",
+                  "City"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "check": "Zero",
+          "text": null,
+          "events": [
+            {
+              "value": [
+                [
+                  "zero"
+                ],
+                [
+                  "west",
+                  "city"
+                ]
+              ],
+              "labels": [
+                [
+                  "Zero"
+                ],
+                [
+                  "West",
+                  "City"
+                ]
+              ]
+            },
+            {
+              "value": [
+                [
+                  "west",
+                  "city"
+                ]
+              ],
+              "labels": [
+                [
+                  "West",
+                  "City"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nullable-default",
+      "popup": false,
+      "initial": {
+        "text": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "rows": [
+            "Assigned value"
+          ],
+          "text": null,
+          "events": [
+            {
+              "value": [
+                4
+              ],
+              "labels": [
+                "Assigned value"
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            "No assigned value"
+          ],
+          "text": null,
+          "events": [
+            {
+              "value": [
+                4
+              ],
+              "labels": [
+                "Assigned value"
+              ]
+            },
+            {
+              "value": [
+                null
+              ],
+              "labels": [
+                "No assigned value"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

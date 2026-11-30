@@ -1,18 +1,22 @@
-<script lang="ts" generics="OptionType extends CascaderOption = CascaderOption, Multiple extends boolean = false">
+<script lang="ts" generics="
+  OptionType extends CascaderOptionData = CascaderOption,
+  Multiple extends boolean = false,
+  ValueField extends string = string
+">
   // Manages selected paths, search, and expanded Cascader columns. The popup and panel share one
   // option index.
   import { tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import type {
     CascaderContent,
-    CascaderOption,
+    CascaderInternalPath,
     CascaderOmittedTag,
-    CascaderPath,
+    CascaderOption,
+    CascaderOptionData,
+    CascaderPathSegment,
     CascaderProps,
-    CascaderRawValue,
     CascaderSearchConfig,
-    CascaderSemanticValue,
-    CascaderValue
+    CascaderSemanticValue
   } from './cascader.types';
   import {
     cascaderChecks,
@@ -132,9 +136,9 @@
     onfocusin,
     onfocusout,
     ...attributes
-  }: CascaderProps<OptionType, Multiple> & {
+  }: CascaderProps<OptionType, Multiple, ValueField> & {
     panel?: boolean;
-    semanticProps?: CascaderProps<OptionType, Multiple>;
+    semanticProps?: CascaderProps<OptionType, Multiple, ValueField>;
   } = $props();
   const config = useConfig();
   const tokens = useToken();
@@ -177,7 +181,7 @@
   let fields = $derived(cascaderFields(fieldNames));
   let index = $derived(cascaderIndex(options, fields));
   let isMultiple = $derived(Boolean(multiple));
-  let internalValue = $state.raw<CascaderPath[]>(untrack(() => cascaderRawValues(defaultValue)));
+  let internalValue = $state.raw<CascaderInternalPath[]>(untrack(() => cascaderRawValues(defaultValue)));
   let paths = $derived(value === undefined ? internalValue : cascaderRawValues(value));
   let checks = $derived(cascaderChecks(paths, isMultiple, options, fields, index));
   let displayPaths = $derived([
@@ -236,7 +240,7 @@
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let shown = $state(false);
   let focused = $state(false);
-  let active = $state.raw<CascaderRawValue[]>([]);
+  let active = $state.raw<CascaderPathSegment[]>([]);
   let searchKey = $derived(typeof active[0] === 'string' ? active[0] : null);
   let loadingKeys = $state.raw<string[]>([]);
   let root = $state<HTMLDivElement>();
@@ -309,7 +313,7 @@
   let previous = untrack(() => ({ value, open, search: searchConfig.searchValue }));
   let previousVisible: boolean | undefined;
   let previousRawOpen: boolean | undefined;
-  let previousFirst: CascaderPath | undefined;
+  let previousFirst: CascaderInternalPath | undefined;
 
   $effect(() => {
     nativeElement = root;
@@ -488,17 +492,20 @@
     if (changed)
       onOpenChange?.(next);
   }
-  function publish(next: CascaderPath[]) {
+  function publish(next: CascaderInternalPath[]) {
     internalValue = next;
     const selected = next.map(path => cascaderPathOptions(path, options, fields));
     const result = isMultiple ? next : next[0];
+    type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
+    type ChangeArguments = Parameters<Change>;
+
+    // The configured field supplies the path segments, and isMultiple selects the callback shape.
     onChange?.(
-      result as CascaderValue<Multiple> | (Multiple extends true ? never : undefined),
-      (isMultiple ? selected : selected[0]) as Multiple extends true
-        ? (OptionType | undefined)[][] : (OptionType | undefined)[] | undefined
+      result as ChangeArguments[0],
+      (isMultiple ? selected : selected[0]) as ChangeArguments[1]
     );
   }
-  function choose(path: CascaderPath) {
+  function choose(path: CascaderInternalPath) {
     if (blocked) {
       return;
     }
@@ -520,7 +527,7 @@
     const path = hover && row.leaf ? row.path.slice(0, -1) : row.path;
     activatePath(path);
   }
-  function activatePath(path: CascaderRawValue[]) {
+  function activatePath(path: CascaderPathSegment[]) {
     active = path;
     if (!loadData || search || !path.length) {
       return;
@@ -558,7 +565,7 @@
     changeSearch('');
     if (!isMultiple) requestOpen(false);
   }
-  function removeTag(path: CascaderPath) {
+  function removeTag(path: CascaderInternalPath) {
     choose(path);
   }
   function blurWithin(event: FocusEvent) {

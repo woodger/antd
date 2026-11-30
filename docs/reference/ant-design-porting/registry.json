@@ -6127,13 +6127,29 @@
         },
         {
           "id": "advanced-api",
-          "title": "Full portal and React-specific API and generic ValueField inference",
+          "title": "Inherited choice motion prop, React-specific API and generic semantic props",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "The inherited choiceTransitionName field is pending. rc-select 1.10.1 omits it from the Attributes passed through SelectInput. React components and ref shapes, development warnings, ValueField inference, and fully generic semantic props remain open. Popup motion, popup alignment, and renderEmpty have their own verified entries."
+          "note": "The inherited choiceTransitionName field is pending. rc-select 1.10.1 omits it from the Attributes passed through SelectInput. React components and ref shapes, development warnings, and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, and value field inference have their own verified entries."
+        },
+        {
+          "id": "option-value-field",
+          "title": "Path type inference from the selected option value field",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.types.ts",
+            "tests/package/cascader/cascader-field-values.types.ts",
+            "tests/package/cascader/cascader.ssr.test.ts",
+            "tests/browser/fixtures/CascaderFieldValues.svelte",
+            "tests/browser/fixtures/ant-design-cascader-field-values-reference.json",
+            "tests/browser/cascader/cascader-field-values.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Published 6.6.8 and rc-cascader 1.22.0 declarations infer the canonical value field or a named field, including nullable values. Cascader, Cascader.Panel, and CascaderPanel infer readonly single and multiple path shapes for value, defaultValue, and onChange. Existing Svelte positional generics and broad path aliases remain available. Clear and missing option outputs keep their native shapes. Two equal React UMD captures cover numeric zero, nested paths, nullable keys, and Panel conduction. SSR and Svelte templates verify the public types and their rendered selections."
         },
         {
           "id": "cascader-theme-tokens",

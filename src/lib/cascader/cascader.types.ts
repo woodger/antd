@@ -5,19 +5,22 @@ import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 
 export type CascaderRawValue = string | number;
-export type CascaderPath = readonly CascaderRawValue[];
-export type CascaderValue<Multiple extends boolean = false> = Multiple extends true
-  ? readonly CascaderPath[]
-  : CascaderPath;
+export type CascaderPathSegment = CascaderRawValue | null;
+export type CascaderPath<Value extends CascaderPathSegment = CascaderRawValue> = readonly Value[];
+export type CascaderInternalPath = CascaderPath<CascaderPathSegment>;
+export type CascaderValue<
+  Multiple extends boolean = false,
+  Value extends CascaderPathSegment = CascaderRawValue
+> = Multiple extends true ? readonly CascaderPath<Value>[] : CascaderPath<Value>;
 export type CascaderContent = string | number | boolean | null | Snippet;
 export type CascaderStrategy = 'SHOW_PARENT' | 'SHOW_CHILD';
 /** Popup alignment points, offsets, and overflow constraints. */
 export type CascaderPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 
-export interface CascaderOption {
+export interface CascaderOption<Value extends CascaderPathSegment = CascaderRawValue> {
   label?: CascaderContent;
-  value?: CascaderRawValue;
-  children?: readonly CascaderOption[];
+  value?: Value;
+  children?: readonly CascaderOption<Value>[];
   disabled?: boolean;
   disableCheckbox?: boolean;
   /** false keeps expansion and loadData enabled until children appear. */
@@ -26,13 +29,15 @@ export interface CascaderOption {
   [property: string]: unknown;
 }
 
-export interface CascaderFieldNames {
+export type CascaderOptionData = CascaderOption<CascaderPathSegment>;
+
+export interface CascaderFieldNames<ValueField extends string = string> {
   label?: string;
-  value?: string;
+  value?: ValueField;
   children?: string;
 }
 
-export interface CascaderRenderInfo<OptionType extends CascaderOption = CascaderOption> {
+export interface CascaderRenderInfo<OptionType extends CascaderOptionData = CascaderOption> {
   path: readonly OptionType[];
   searchValue: string;
   /** Original row content, including highlighted search matches. */
@@ -40,7 +45,7 @@ export interface CascaderRenderInfo<OptionType extends CascaderOption = Cascader
 }
 
 /** Searches full paths and manages the search text through showSearch. */
-export interface CascaderSearchConfig<OptionType extends CascaderOption = CascaderOption> {
+export interface CascaderSearchConfig<OptionType extends CascaderOptionData = CascaderOption> {
   filter?: (search: string, path: OptionType[], fields: CascaderFieldNames) => boolean;
   render?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
   sort?: (
@@ -71,8 +76,8 @@ export type CascaderSlots<Value> = Partial<Record<
 export interface CascaderSemantic {
   props: {
     multiple?: boolean;
-    options?: readonly CascaderOption[];
-    value?: CascaderValue<boolean>;
+    options?: readonly CascaderOptionData[];
+    value?: CascaderValue<boolean, CascaderPathSegment>;
     open?: boolean;
     disabled: boolean;
     size: ComponentSize;
@@ -118,7 +123,7 @@ export interface CascaderTagInfo {
   isMaxTag: boolean;
 }
 
-export interface CascaderOmittedTag<OptionType extends CascaderOption = CascaderOption> {
+export interface CascaderOmittedTag<OptionType extends CascaderOptionData = CascaderOption> {
   /** Default label. A custom displayRender receives labels and options. */
   label: CascaderContent | undefined;
   labels: CascaderContent[];
@@ -138,10 +143,35 @@ export interface CascaderTriggerInfo {
   'aria-controls': string;
 }
 
+/** An unknown indexed field retains the unrestricted string and number path type. */
+type CascaderKnownValue<Value> = unknown extends Value
+  ? CascaderRawValue
+  : Extract<Value, CascaderPathSegment>;
+
+/** A dynamic name keeps the broad path type. Keys inferred from options use canonical value. */
+type CascaderFieldValue<OptionType extends CascaderOptionData, ValueField extends string> =
+  string extends ValueField ? CascaderRawValue | Extract<OptionType['value'], null>
+    : keyof OptionType extends ValueField ? CascaderKnownValue<OptionType['value']>
+    : CascaderNamedFieldValue<OptionType, ValueField>;
+
+/** An empty value field maps to canonical value just as it does in path lookup. */
+type CascaderNamedFieldValue<OptionType extends CascaderOptionData, ValueField extends string> =
+  ValueField extends '' ? CascaderKnownValue<OptionType['value']>
+    : ValueField extends keyof OptionType ? CascaderKnownValue<OptionType[ValueField]>
+    : CascaderRawValue;
+
+/** Uses the specified field only after inference from options and fieldNames. */
+type CascaderSelection<
+  OptionType extends CascaderOptionData,
+  Multiple extends boolean,
+  ValueField extends string
+> = CascaderValue<Multiple, CascaderFieldValue<NoInfer<OptionType>, NoInfer<ValueField>>>;
+
 /** Shared path selection contract for the popup and standalone Panel. */
 export interface CascaderPanelProps<
-  OptionType extends CascaderOption = CascaderOption,
-  Multiple extends boolean = false
+  OptionType extends CascaderOptionData = CascaderOption,
+  Multiple extends boolean = false,
+  ValueField extends string = string
 > extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'onchange' | 'onfocus' | 'onblur' | 'onkeydown' | 'onkeyup'
@@ -149,21 +179,23 @@ export interface CascaderPanelProps<
 > {
   /** Local Select/Cascader namespace. An empty string inherits ConfigProvider. */
   prefixCls?: string;
-  options?: readonly OptionType[];
+  /** Infers candidate keys from the options when fieldNames.value is omitted. */
+  options?: readonly (OptionType & Partial<Record<ValueField, unknown>>)[];
   /** Controlled paths. Passing undefined after a controlled value releases local state. */
-  value?: CascaderValue<Multiple>;
+  value?: CascaderSelection<OptionType, Multiple, ValueField>;
   /** Read once when the instance is created. */
-  defaultValue?: CascaderValue<Multiple>;
+  defaultValue?: CascaderSelection<OptionType, Multiple, ValueField>;
   /** @defaultValue false */
   multiple?: Multiple;
   /** Clearing yields undefined in single mode and an empty array in multiple mode. Missing options are preserved. */
   onChange?: (
-    value: CascaderValue<Multiple> | (Multiple extends true ? never : undefined),
+    value: CascaderSelection<OptionType, Multiple, ValueField>
+      | (Multiple extends true ? never : undefined),
     options: Multiple extends true
       ? (OptionType | undefined)[][]
       : (OptionType | undefined)[] | undefined
   ) => void;
-  fieldNames?: CascaderFieldNames;
+  fieldNames?: CascaderFieldNames<ValueField>;
   /** Allows selecting intermediate nodes in single mode. @defaultValue false */
   changeOnSelect?: boolean;
   /** @defaultValue 'SHOW_PARENT' */
@@ -186,10 +218,11 @@ export interface CascaderPanelProps<
 
 /** Single or multiple cascader selection. value and open follow the controlled/default contract. */
 export interface CascaderProps<
-  OptionType extends CascaderOption = CascaderOption,
-  Multiple extends boolean = false
+  OptionType extends CascaderOptionData = CascaderOption,
+  Multiple extends boolean = false,
+  ValueField extends string = string
 > extends Omit<
-  CascaderPanelProps<OptionType, Multiple>,
+  CascaderPanelProps<OptionType, Multiple, ValueField>,
   'onkeydown' | 'onkeyup' | 'onfocus' | 'onblur'
 > {
   /** @defaultValue false */
@@ -249,11 +282,17 @@ export interface CascaderProps<
 }
 
 /** `multiple` selects the path shape and change callback for a Cascader configuration. */
-export type CascaderAutoProps<OptionType extends CascaderOption = CascaderOption> =
-  | CascaderProps<OptionType>
-  | (CascaderProps<OptionType, true> & { multiple: true; });
+export type CascaderAutoProps<
+  OptionType extends CascaderOptionData = CascaderOption,
+  ValueField extends string = string
+> =
+  | CascaderProps<OptionType, false, ValueField>
+  | (CascaderProps<OptionType, true, ValueField> & { multiple: true; });
 
 /** `multiple` selects the path shape and change callback for a panel configuration. */
-export type CascaderPanelAutoProps<OptionType extends CascaderOption = CascaderOption> =
-  | CascaderPanelProps<OptionType>
-  | (CascaderPanelProps<OptionType, true> & { multiple: true; });
+export type CascaderPanelAutoProps<
+  OptionType extends CascaderOptionData = CascaderOption,
+  ValueField extends string = string
+> =
+  | CascaderPanelProps<OptionType, false, ValueField>
+  | (CascaderPanelProps<OptionType, true, ValueField> & { multiple: true; });
