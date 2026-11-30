@@ -18,10 +18,14 @@ for the ribbon and its corner. A custom color sets the ribbon background and cor
 color independently of style. Overriding the background through style leaves the
 corner color in place.
 
-Text and children accept a string, number, null, boolean, or snippet. Booleans
-render no content and 0 remains visible. Snippets render without an extra wrapper
-and retain their controls and events. Placement, color, and theme updates preserve
-their DOM, state, and focus. Ribbon adds no Tab stops, live region, or autofocus.
+`text` and `children` accept strings, numbers, booleans, null, Snippets, and nested
+read-only arrays of these values. Arrays and Snippets render without an extra
+wrapper. Zero remains visible and booleans render no content. The caption keeps
+its content slot and semantic styles. Children retain their controls and events.
+Placement, color, and theme updates preserve their DOM, state, and focus. Ribbon
+adds no Tab stops, live region, or autofocus. Hydration keeps the server-rendered
+caption and the focused owner control in place.
+[Structured content tests](../../../tests/browser/badge/badge-ribbon-content.spec.ts)
 
 Class and style apply to the ribbon indicator, and rootClassName applies to the
 wrapper. ClassNames and styles accept root, content, and indicator slots or a

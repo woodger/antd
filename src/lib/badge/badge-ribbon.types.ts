@@ -1,8 +1,8 @@
-import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type BadgeRibbonPlacement = 'start' | 'end';
-export type BadgeRibbonContent = string | number | boolean | null | Snippet;
+export type BadgeRibbonContent = RenderEmptyContent;
 
 export interface BadgeRibbonSlots<Value = string> {
   root?: Value;

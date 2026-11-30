@@ -18478,12 +18478,15 @@
             "tests/browser/fixtures/ant-design-badge-ribbon-reference.json",
             "tests/browser/badge/badge-ribbon.spec.ts",
             "tests/package/badge/badge-ribbon.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-badge-ribbon-content-reference.json",
+            "tests/browser/badge/badge-ribbon-content.spec.ts",
+            "tests/package/badge/badge-ribbon-content.ssr.test.ts",
             "src/lib/badge/badge-ribbon.dom.ts",
             "tests/browser/fixtures/ant-design-badge-css-object-reference.json",
             "tests/browser/style/inline-css-object.spec.ts",
             "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "Отдельный BadgeRibbon сохраняет source wrapper/indicator/content/corner, default end и логические start/end в RTL. Все 13 preset colors, CSS colors и независимый цвет corner; class/style относятся к indicator, rootClassName и semantic root — к wrapper. Object/function classNames/styles и ConfigProvider.ribbon объединяются с исходным приоритетом; text/children принимают scalar или Snippet, nativeElement заменяет RibbonRef. CSS properties обновляются по source diff, включая взаимодействие shorthand/longhand при смене color и удалении стилей. Используются Badge component aliases/algorithm и исходные CSS declarations. Изменение props/theme сохраняет DOM, caller state, focus/selection; ref очищается при unmount. Эталоны официального UMD покрывают SSR, геометрию, темы, классы, стиль и lifecycle. Глобальная генерация CSS для произвольного ConfigProvider.prefixCls остаётся вне текущего движка; локальный prefixCls сохраняет исходные DOM-классы. CSS objects поддержаны во всех слоях, включая отдельные background индикатора и corner color. Повторная сверка с React UMD 6.6.8 подтверждает очистку свойств, восстановление цвета и сохранение DOM, focus и selection."
+          "note": "Отдельный BadgeRibbon сохраняет source wrapper/indicator/content/corner, default end и логические start/end в RTL. Все 13 preset colors, CSS colors и независимый цвет corner; class/style относятся к indicator, rootClassName и semantic root — к wrapper. Object/function classNames/styles и ConfigProvider.ribbon объединяются с исходным приоритетом; text/children принимают scalar, Snippet и вложенные readonly arrays. Два UMD-профиля проверяют прямых детей, отдельный content slot, стили, фокус и события после обновления. nativeElement заменяет RibbonRef. CSS properties обновляются по source diff, включая взаимодействие shorthand/longhand при смене color и удалении стилей. Используются Badge component aliases/algorithm и исходные CSS declarations. Изменение props/theme сохраняет DOM, caller state, focus/selection; ref очищается при unmount. Эталоны официального UMD покрывают SSR, геометрию, темы, классы, стиль и lifecycle. Глобальная генерация CSS для произвольного ConfigProvider.prefixCls остаётся вне текущего движка; локальный prefixCls сохраняет исходные DOM-классы. CSS objects поддержаны во всех слоях, включая отдельные background индикатора и corner color. Повторная сверка с React UMD 6.6.8 подтверждает очистку свойств, восстановление цвета и сохранение DOM, focus и selection."
         },
         {
           "id": "display-theme-tokens",

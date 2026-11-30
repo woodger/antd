@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Badge.Ribbon captions and children.
 - Render structured Badge counts and status text.
 - Render structured Segmented option labels and icons.
 - Render structured Progress formatter output in indicators and small-circle tooltips.

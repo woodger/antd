@@ -9,6 +9,7 @@
   import { connectBadgeRibbonStyle } from './badge-ribbon.dom';
   import { badgeStyleText, type BadgeStyleInput } from './badge-style.engine';
   import { getBadgeRibbonPrefixCss } from './badge-ribbon-prefix.engine';
+  import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { BadgeRibbonProps, BadgeRibbonSemantic } from './badge-ribbon.types';
 
@@ -102,7 +103,9 @@
     contextClasses.root,
     localClasses.root
   ]} style={untrack(() => rootStyle)} {@attach rootStyles}>
-  {#if typeof children === 'function'}{@render children()}{:else if typeof children !== 'boolean'}{children ?? ''}{/if}
+  {#if typeof children === 'function'}{@render children()}
+  {:else if Array.isArray(children)}<RenderContent value={children} />
+  {:else if typeof children !== 'boolean'}{children ?? ''}{/if}
   <div class={[
       prefix,
       'ant-ribbon-css-var',
@@ -117,7 +120,9 @@
     ]} style={untrack(() => indicatorStyle)} {@attach indicatorStyles}>
     <span class={[`${prefix}-content`, 'ant-ribbon-content-css-var', contextClasses.content,
       localClasses.content]}
-      style={untrack(() => contentStyle)} {@attach contentStyles}>{#if typeof text === 'function'}{@render text()}{:else if typeof text !== 'boolean'}{text ?? ''}{/if}</span>
+      style={untrack(() => contentStyle)} {@attach contentStyles}>{#if typeof text === 'function'}{@render text()}
+      {:else if Array.isArray(text)}<RenderContent value={text} />
+      {:else if typeof text !== 'boolean'}{text ?? ''}{/if}</span>
     <div class={[`${prefix}-corner`, 'ant-ribbon-corner-css-var']}
       style={untrack(() => color && !isPreset ? `color:${color}` : undefined)}
       {@attach cornerStyles}></div>
