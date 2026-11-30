@@ -14586,7 +14586,7 @@
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Самостоятельный TimePicker принимает одно значение. DatePicker.TimePicker и фабричный Picker.TimePicker поддерживают multiple, как зафиксировано в DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger API и отдельные различия retained popup lifecycle остаются следующими этапами. Styles — CSS strings, nodes/renderers — Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
+          "note": "Самостоятельный TimePicker принимает одно значение. DatePicker.TimePicker и фабричный Picker.TimePicker поддерживают multiple, как зафиксировано в DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. React diagnostics, полный rc-trigger API и отдельные различия retained popup lifecycle остаются следующими этапами. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
         },
         {
           "id": "confirmation-button",
@@ -18671,7 +18671,7 @@
           "evidence": [
             "docs/reference/components/calendar.md"
           ],
-          "note": "Каталог языка перенесён в ConfigProvider locale-catalog. React deprecated/invalid-value warnings и неаудированные возможности используемых Select/Radio не объявляются перенесёнными. Адаптация: class/styles strings, snippets, отдельный factory и nativeElement binding вместо React refs/statics."
+          "note": "Каталог языка перенесён в ConfigProvider locale-catalog. React deprecated/invalid-value warnings и неаудированные возможности используемых Select/Radio не объявляются перенесёнными. Классы задаются строками, стили принимают CSS-строки и объекты. Svelte API включает snippets, отдельную фабрику и binding nativeElement."
         },
         {
           "id": "component-theme",
