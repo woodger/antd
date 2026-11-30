@@ -17,6 +17,7 @@
   } from './slider.engine';
   import {
     createSliderRangeOffset,
+    sliderMarkAccessibleName,
     sliderRangeKey,
     sliderRangeMarks,
     sliderRangePosition
@@ -26,6 +27,7 @@
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import SliderTooltip from './SliderTooltip.svelte';
 
   interface Interaction {
@@ -686,14 +688,14 @@
       {#each markEntries as mark}
         <button type="button" class={[`${prefix}-mark-text`, 'slider-mark',
           isIncluded(mark.value) && `${prefix}-mark-text-active`]}
-          aria-label={typeof mark.label === 'boolean' ? String(mark.value) : undefined}
+          aria-label={sliderMarkAccessibleName(mark.label, mark.value)}
           style={inlineStyleText(
             sliderRangePosition(direction, mark.value, options.min, options.max),
             mark.style
           )}
           disabled={resolvedDisabled} onpointerdown={event => event.preventDefault()}
           onclick={() => handleMark(mark.value)}>
-          {#if typeof mark.label === 'function'}{@render mark.label()}{:else if typeof mark.label !== 'boolean'}{mark.label}{/if}
+          <RenderContent value={mark.label} />
         </button>
       {/each}
     </div>

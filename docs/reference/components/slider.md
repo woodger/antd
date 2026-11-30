@@ -53,15 +53,22 @@ mark, step, min, or max in the original tie-breaking order.
 `step=null` allows only marks and endpoints, even without
 marks. `dots` adds visual divisions without restricting the value.
 `included=false` hides the track and active marks and dots.
-`track=false` hides only the track. A mark label accepts text,
-a number, a Snippet, or `{ label, style }` with CSS text or an object.
+`track=false` hides only the track. A mark accepts text, a number,
+a Snippet, a nested read-only array of these values, or `{ label, style }`
+with any of those labels and CSS text or an object.
 Both `dotStyle` and `activeDotStyle` accept these style formats or
 a function of the dot value. The active layer follows the base dot style.
 Marks use native buttons for Tab, Enter, and Space, and are
 excluded when disabled. Mark changes normalize display and
 FormData without writing to the owner or calling callbacks.
+Marks with a boolean or a blank array label use their numeric
+position as the accessible name. Pointer selection keeps focus on
+the previously focused handle, so the next arrow key moves it.
 Marks and dots use the same native preset styling as range.
 A regular numeric Slider without divisions keeps its styling.
+
+[React mark measurements](../../../tests/browser/fixtures/ant-design-slider-mark-content-reference.json) ·
+[Mark browser tests](../../../tests/browser/slider/slider-mark-content.spec.ts)
 
 External value and bounds changes leave callbacks and owner
 state untouched. Display and FormData use the normalized
@@ -223,11 +230,10 @@ TypeScript can specify the component as `Slider<true>`.
 Range uses rc-slider's alignment by step, marks, and bounds.
 `step=null` leaves only marks and endpoints, including `max`.
 `dots` adds divisions. Step and marks determine how a handle
-position is chosen. Marks accept text, numbers, Snippets,
-or label and style. Interactive labels are native buttons
-with keyboard access that do not submit the form. `included`
-and `track` control the tracks, and the extreme values set
-the start and end of the highlight.
+position is chosen. Marks accept the same labels and styles as single
+mode. The buttons provide keyboard access without submitting the form.
+`included` and `track` control the tracks, and the extreme values set the
+start and end of the highlight.
 
 `allowCross` defaults to `true`. `pushable` sets a minimum gap
 and pushes neighboring handles. `true` uses the step. `disabled`

@@ -11,6 +11,7 @@
     sliderClosestHandle,
     sliderDisabledState,
     sliderHandleDisabled,
+    sliderMarkAccessibleName,
     sliderRangeCache,
     sliderRangeKey,
     sliderRangeMarks,
@@ -26,6 +27,7 @@
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import type { SliderRangeProps } from './slider-range.types';
   import SliderTooltip from './SliderTooltip.svelte';
 
@@ -663,6 +665,7 @@
       {#each marks as mark}
         <button type="button" class={[`${prefixCls}-mark-text`, 'range-mark',
           isIncluded(mark.value) && `${prefixCls}-mark-text-active`]}
+          aria-label={sliderMarkAccessibleName(mark.label, mark.value)}
           style={inlineStyleText(
             sliderRangePosition(direction, mark.value, minimum, maximum),
             mark.style
@@ -672,7 +675,7 @@
             event.preventDefault();
           }}
           onclick={() => closest(mark.value)}>
-          {#if typeof mark.label === 'function'}{@render mark.label()}{:else if typeof mark.label !== 'boolean'}{mark.label}{/if}
+          <RenderContent value={mark.label} />
         </button>
       {/each}
     </div>

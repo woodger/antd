@@ -13793,6 +13793,22 @@
           "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Полный scalar onBeforeChange/source completion lifecycle, pointer hover handle и diagnostics остаются в работе. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
         },
         {
+          "id": "structured-mark-content",
+          "title": "Structured labels для Slider marks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/slider-range.types.ts",
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/browser/fixtures/ant-design-slider-mark-content-reference.json",
+            "tests/browser/slider/slider-mark-content.spec.ts",
+            "tests/package/slider/slider-mark-content.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Прямые readonly-массивы и вложенные label со Snippet отображаются рекурсивно. Два совпадающих захвата UMD для scalar/range сверяют число 0, вложенный текст и разметку, обновление CSS, активные деления, DOM identity и события по нажатию на метку и ArrowRight при step=null. Native buttons сохраняют фокус бегунка при указателе и дают числовое доступное имя метке с пустым массивом или boolean. SSR проверяет оба публичных режима."
+        },
+        {
           "id": "css-object-styles",
           "title": "CSS-объекты стилей Slider",
           "state": "supported",

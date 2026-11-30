@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Slider mark labels in single and range mode.
 - Accept Snippets and structured content from Slider tooltip formatters.
 - Accept CSS objects in BorderBeam layer styles and provider defaults.
 - Accept CSS objects in Listy and its provider, including row and group header styles.

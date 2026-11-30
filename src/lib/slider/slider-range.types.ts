@@ -1,7 +1,7 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SliderTooltipConfig } from '../tooltip/tooltip.types';
+import type { RenderEmptyContent } from '../types';
 import type { SliderSingleProps } from './slider.types';
 
 /** The starting settings of several points; editable takes precedence over draggableTrack. */
@@ -12,7 +12,7 @@ export interface SliderRangeConfig {
   maxCount?: number;
 }
 
-export type SliderMarkContent = string | number | boolean | null | undefined | Snippet;
+export type SliderMarkContent = RenderEmptyContent;
 export type SliderMarks = Readonly<Record<string | number,
   SliderMarkContent | { label?: SliderMarkContent; style?: CSSStyle; }
 >>;

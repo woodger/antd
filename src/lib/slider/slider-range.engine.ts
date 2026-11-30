@@ -52,6 +52,23 @@ export function sliderRangeMarks(marks?: SliderMarks) {
     .sort((a, b) => a.value - b.value);
 }
 
+// Treats snippets as opaque and checks plain structured labels for readable content.
+function hasMarkContent(content: SliderMarkContent): boolean {
+  if (Array.isArray(content)) {
+    return content.some(hasMarkContent);
+  }
+  return typeof content === 'function' || typeof content === 'number'
+    || (typeof content === 'string' && content.trim() !== '');
+}
+
+// Keeps stops with empty structured labels identifiable through their native button.
+export function sliderMarkAccessibleName(label: SliderMarkContent, value: number) {
+  if (typeof label === 'boolean' || (Array.isArray(label) && !hasMarkContent(label))) {
+    return String(value);
+  }
+  return undefined;
+}
+
 // Uses the nearest locked handles as the limits of movement, taking into account the gap.
 export function sliderDisabledBoundaries(
   values: readonly number[],
