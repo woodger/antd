@@ -92,7 +92,9 @@ clear, and count or a callback({ props }) with the current Svelte value.
 Context and local semantic styles merge. Root style follows the corresponding
 semantic root styles. Root resize passes to the textarea, and styles.textarea
 takes priority over it. Without a wrapper, root styles follow textarea styles
-as in upstream. ConfigProvider.textArea supports allowClear, autoComplete,
+as in upstream. `style` and the style slots accept CSS text and CSS objects.
+The authored declarations are restored after autoSize is disabled.
+ConfigProvider.textArea supports allowClear, autoComplete,
 variant, class, style, classNames, and styles. An explicit nested config replaces
 the parent.
 

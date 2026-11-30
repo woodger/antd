@@ -34,7 +34,8 @@ license covers Eye and EyeInvisible from @ant-design/icons-svg 4.6.0.
 IconRender returns a scalar or snippet. An empty result leaves an accessible button.
 
 ConfigProvider.inputPassword supplies iconRender, variant, and semantic styles
-on top of ConfigProvider.input. A nested inputPassword record replaces the parent
+on top of ConfigProvider.input. CSS text and CSS objects follow the shared
+Input style priority. A nested inputPassword record replaces the parent
 in full. Toggle labels use locale.global.show and hide. A partial global record
 inherits the remaining fields. An explicit size adds an ant-input-password class
 with the size suffix. An inherited size changes only Input as in upstream.

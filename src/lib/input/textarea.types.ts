@@ -5,6 +5,7 @@ import type {
 } from './input-count.types';
 import type { HTMLTextareaAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
+import type { InputStyle } from './input.types';
 
 export type TextAreaVariant = 'outlined' | 'filled' | 'borderless' | 'underlined';
 export type {
@@ -14,16 +15,16 @@ export type {
   InputCountConfig as TextAreaCountConfig,
   InputAllowClear as TextAreaAllowClear
 } from './input-count.types';
-export type TextAreaSemanticSlots = Partial<Record<
+export type TextAreaSemanticSlots<Content = string> = Partial<Record<
   'root'
   | 'textarea'
   | 'clear'
   | 'count',
-  string
+  Content
 >>;
-export type TextAreaSemantic =
-  TextAreaSemanticSlots
-  | ((info: { props: TextAreaProps; }) => TextAreaSemanticSlots | undefined);
+export type TextAreaSemantic<Content = string> =
+  TextAreaSemanticSlots<Content>
+  | ((info: { props: TextAreaProps; }) => TextAreaSemanticSlots<Content> | undefined);
 export type TextAreaChangeEvent = Event & {
   target: HTMLTextAreaElement;
   currentTarget: HTMLTextAreaElement;
@@ -38,15 +39,15 @@ export interface TextAreaConfig {
   autoComplete?: HTMLTextareaAttributes['autocomplete'];
   variant?: TextAreaVariant;
   class?: string;
-  style?: string;
+  style?: InputStyle;
   classNames?: TextAreaSemantic;
-  styles?: TextAreaSemantic;
+  styles?: TextAreaSemantic<InputStyle>;
 }
 
 /** Multi-string native control from bind:value, autoSize, clear/count and FormItem. */
 export interface TextAreaProps extends Omit<
   HTMLTextareaAttributes,
-  'value' | 'defaultValue' | 'children' | 'class'
+  'value' | 'defaultValue' | 'children' | 'class' | 'style'
 > {
   /** Maintenances bind:value. */
   value?: string;
@@ -67,7 +68,9 @@ export interface TextAreaProps extends Omit<
   autoComplete?: HTMLTextareaAttributes['autocomplete'];
   autoFocus?: boolean;
   classNames?: TextAreaSemantic;
-  styles?: TextAreaSemantic;
+  styles?: TextAreaSemantic<InputStyle>;
+  /** Inline declarations for the outer field. */
+  style?: InputStyle;
   rootClassName?: string;
   /** Total from Input basic CSS prefix; empty/undefined inherits ConfigProvider. */
   prefixCls?: string;

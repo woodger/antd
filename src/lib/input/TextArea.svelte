@@ -20,6 +20,7 @@
   import { createTextAreaMeasure, textAreaChangeEvent } from './textarea.dom';
   import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
+  import { inputStyleText } from './input-style.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { TextAreaProps } from './textarea.types';
@@ -184,28 +185,18 @@
       : config.textArea?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(semanticInfo) : styles);
-  let rootStyle = $derived(
-    [
+  let rootStyleLayers = $derived([
+    componentTheme.style, contextStyles?.root, config.textArea?.style, localStyles?.root, style
+  ]);
+  let rootStyle = $derived(inputStyleText(...rootStyleLayers));
+  let leafStyle = $derived(wrapped
+    ? inputStyleText(
       componentTheme.style,
-      contextStyles?.root,
-      config.textArea?.style,
-      localStyles?.root,
-      style
-    ].filter(Boolean).join(';')
-  );
-  let leafStyle = $derived(
-    [
-      wrapped && componentTheme.style,
-      wrapped && textAreaResizeStyle(rootStyle),
+      textAreaResizeStyle(rootStyle),
       contextStyles?.textarea,
-      localStyles?.textarea,
-      !wrapped && rootStyle
-    ].filter(
-      Boolean
-    ).join(
-      ';'
+      localStyles?.textarea
     )
-  );
+    : inputStyleText(contextStyles?.textarea, localStyles?.textarea, ...rootStyleLayers));
   let variantClasses = $derived(
     [`${componentPrefix}-${appearance}`, resolvedStatus && `${componentPrefix}-status-${resolvedStatus}`]
   );
@@ -445,17 +436,14 @@
           (counter.show || feedback.hasFeedback) && `${componentPrefix}-clear-icon-has-suffix`,
           contextClasses?.clear,
           localClasses?.clear
-        ]} style={[contextStyles?.clear, localStyles?.clear].filter(Boolean).join(
-            ';'
-          )} onpointerdown={event => event.preventDefault()} onclick={handleClear}>
+        ]} style={inputStyleText(contextStyles?.clear, localStyles?.clear)}
+        onpointerdown={event => event.preventDefault()} onclick={handleClear}>
         {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
       </button>{/if}{#if feedback.hasFeedback}<span class={`${componentPrefix}-textarea-suffix`}>{#if feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if counter.show}<span class={[
           `${componentPrefix}-data-count`,
           contextClasses?.count,
           localClasses?.count
-        ]} style={[contextStyles?.count, localStyles?.count].filter(Boolean).join(
-          ';'
-        )}>
+        ]} style={inputStyleText(contextStyles?.count, localStyles?.count)}>
         {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
       </span>{/if}
     </span>

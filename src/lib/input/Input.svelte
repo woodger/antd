@@ -19,6 +19,7 @@
   import { inputChangeEvent } from './input-event.dom';
   import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
+  import { inputStyleText } from './input-style.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputProps, InputContent } from './input.types';
@@ -186,15 +187,13 @@
     typeof config.input?.styles === 'function' ? config.input.styles(info) : config.input?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(info) : styles);
-  let rootStyle = $derived(
-    [
-      componentTheme.style,
-      contextStyles?.root,
-      config.input?.style,
-      localStyles?.root,
-      style
-    ].filter(Boolean).join(';')
-  );
+  let rootStyleLayers = $derived([
+    componentTheme.style, contextStyles?.root, config.input?.style, localStyles?.root, style
+  ]);
+  let rootStyle = $derived(inputStyleText(...rootStyleLayers));
+  let editorStyle = $derived(wrapped
+    ? inputStyleText(componentTheme.style, contextStyles?.input, localStyles?.input)
+    : inputStyleText(contextStyles?.input, localStyles?.input, ...rootStyleLayers));
   let variantClasses = $derived([
     `${componentPrefix}-${appearance}`,
     resolvedStatus && `${componentPrefix}-status-${resolvedStatus}`
@@ -464,12 +463,7 @@
         !wrapped && variantClasses,
         !wrapped && rootClasses
       ]}
-    style={[
-        wrapped && componentTheme.style,
-        contextStyles?.input,
-        localStyles?.input,
-        !wrapped && rootStyle
-      ].filter(Boolean).join(';')} />
+    style={editorStyle} />
 {/snippet}
 {#snippet fieldControl()}
   {#if wrapped}
@@ -502,9 +496,7 @@
             contextClasses?.prefix,
             localClasses?.prefix
           ]}
-        style={[contextStyles?.prefix, localStyles?.prefix].filter(Boolean).join(
-            ';'
-          )}
+        style={inputStyleText(contextStyles?.prefix, localStyles?.prefix)}
       >{@render content(prefix)}</span>{/if}
       {@render control()}
       {#if suffix || counter.show || clear || feedback.hasFeedback}
@@ -514,13 +506,7 @@
               contextClasses?.suffix,
               localClasses?.suffix
             ]}
-          style={[contextStyles
-              ?.suffix, localStyles
-              ?.suffix]
-              .filter(Boolean)
-              .join(
-                ';'
-              )}>
+          style={inputStyleText(contextStyles?.suffix, localStyles?.suffix)}>
           {#if clear}<button
             type="button"
             aria-label={config.locale.clearText}
@@ -531,13 +517,7 @@
                 contextClasses?.clear,
                 localClasses?.clear
               ]}
-            style={[contextStyles
-                ?.clear, localStyles
-                ?.clear]
-                .filter(Boolean)
-                .join(
-                  ';'
-                )}
+            style={inputStyleText(contextStyles?.clear, localStyles?.clear)}
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
             {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
@@ -548,13 +528,7 @@
                 contextClasses?.count,
                 localClasses?.count
               ]}
-            style={[contextStyles
-                ?.count, localStyles
-                ?.count]
-                .filter(Boolean)
-                .join(
-                  ';'
-                )}>
+            style={inputStyleText(contextStyles?.count, localStyles?.count)}>
             {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
           </span>{/if}{@render content(suffix)}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>

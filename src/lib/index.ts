@@ -597,6 +597,7 @@ export type {
   InputConfig,
   InputVariant,
   InputContent,
+  InputStyle,
   InputSemanticSlots,
   InputSemantic,
   InputChangeEvent,

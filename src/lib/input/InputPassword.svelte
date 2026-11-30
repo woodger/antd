@@ -13,10 +13,11 @@
   import { useForm, useFormField } from '../form/form-context';
   import { inputPasswordIcons } from './input-password-icons';
   import { getInputPasswordPrefixCss } from './input-password-prefix.engine';
+  import { mergeInputStyles } from './input-style.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputPasswordProps } from './input-password.types';
-  import type { InputSemanticSlots } from './input.types';
+  import type { InputSemanticSlots, InputStyle } from './input.types';
 
   let {
     value = $bindable(),
@@ -106,13 +107,12 @@
     slot,
     [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ')
   ])));
-  let mergedStyles = $derived<InputSemanticSlots>({
+  let mergedStyles = $derived<InputSemanticSlots<InputStyle>>({
     ...Object.fromEntries(slots.map(slot => [
       slot,
-      [contextStyles?.[slot], localStyles?.[slot]].filter(Boolean).join(';')
+      mergeInputStyles(contextStyles?.[slot], localStyles?.[slot])
     ])),
-    root: [contextStyles?.root, config.inputPassword?.style, localStyles?.root, style]
-      .filter(Boolean).join(';')
+    root: mergeInputStyles(contextStyles?.root, config.inputPassword?.style, localStyles?.root, style)
   });
   let renderer = $derived(iconRender ?? config.inputPassword?.iconRender);
   let icon = $derived(renderer?.(visible));

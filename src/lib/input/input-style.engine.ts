@@ -1,0 +1,116 @@
+// Merges provider and local Input styles by property. Delegated inputs preserve
+// explicit empty property values until the final DOM style is serialized.
+import { cssPropertyName, getInlineStyleDeclarations, serializeCssProperties } from '../style/inline-style.engine';
+import type { CSSProperties, CSSPropertyValue, CSSStyle } from '../style/inline-style.types';
+
+type StyleLayer = string | CSSProperties;
+
+const styleLayers = Symbol('input-style-layers');
+type GroupedStyles = CSSProperties & { [styleLayers]: readonly StyleLayer[] };
+
+interface StyleDeclaration {
+  property: string;
+  key: string;
+  value: CSSPropertyValue;
+  fromText: boolean;
+}
+
+/** Converts a parsed declaration to the same key used by a CSS object. */
+function objectKey(property: string): string {
+  if (property.startsWith('--')) return property;
+
+  return property.replace(/^-ms-/, 'ms-').replace(/-([a-z])/g, (_, letter: string) =>
+    letter.toUpperCase()
+  );
+}
+
+/** Restores the layers from a delegated Input, including CSS fallbacks and clears. */
+function presentLayers(layers: readonly (CSSStyle | undefined)[]): readonly StyleLayer[] {
+  const present: StyleLayer[] = [];
+
+  for (const layer of layers) {
+    if (layer == null || layer === '') continue;
+    if (typeof layer === 'object' && styleLayers in layer) {
+      // The private symbol is assigned only by mergeInputStyles.
+      present.push(...(layer as GroupedStyles)[styleLayers]);
+    }
+    else {
+      present.push(layer);
+    }
+  }
+
+  return present;
+}
+
+/** Keeps CSS text declarations in order and combines repeated object keys in place. */
+function mixedDeclarations(layers: readonly StyleLayer[]): StyleDeclaration[] {
+  const declarations: StyleDeclaration[] = [];
+  const objectEntries = new Map<string, StyleDeclaration>();
+
+  for (const layer of layers) {
+    if (typeof layer === 'string') {
+      for (const { property, value, priority } of getInlineStyleDeclarations([layer])) {
+        declarations.push({
+          property,
+          key: objectKey(property),
+          value: priority === 'important' ? `${value} !important` : value,
+          fromText: true
+        });
+        objectEntries.delete(property);
+      }
+      continue;
+    }
+
+    for (const [key, value] of Object.entries(layer)) {
+      const property = cssPropertyName(key);
+      if (value == null || value === '') {
+        for (const declaration of declarations) {
+          if (declaration.property === property) declaration.value = undefined;
+        }
+      }
+
+      const previous = objectEntries.get(property);
+      if (previous) {
+        previous.key = key;
+        previous.value = value;
+      }
+      else {
+        const declaration = { property, key, value, fromText: false };
+        declarations.push(declaration);
+        objectEntries.set(property, declaration);
+      }
+    }
+  }
+
+  return declarations;
+}
+
+/** Retains authored properties when passing styles to an inner Input. */
+export function mergeInputStyles(...layers: readonly (CSSStyle | undefined)[]): string | CSSProperties {
+  const present = presentLayers(layers);
+  if (present.every(layer => typeof layer === 'string')) return present.join(';');
+  if (present.every(layer => typeof layer !== 'string')) return Object.assign({}, ...present);
+
+  const properties = Object.fromEntries(mixedDeclarations(present).map(({ key, value }) => [key, value]));
+  return Object.defineProperty(properties, styleLayers, { value: present });
+}
+
+/** Produces the DOM style after applying the last authored value for each property. */
+export function inputStyleText(...layers: readonly (CSSStyle | undefined)[]): string {
+  const present = presentLayers(layers);
+  if (present.every(layer => typeof layer === 'string')) return present.join(';');
+  if (present.every(layer => typeof layer !== 'string')) {
+    const properties = Object.assign({}, ...present);
+    return serializeCssProperties(properties) ?? '';
+  }
+
+  const text: string[] = [];
+  for (const { property, key, value, fromText } of mixedDeclarations(present)) {
+    if (value == null || value === '') continue;
+
+    const declaration = fromText ? `${property}:${value}` : serializeCssProperties({ [key]: value });
+    if (declaration) text.push(declaration);
+  }
+
+  return text.join(';');
+}

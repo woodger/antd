@@ -10174,6 +10174,23 @@
           "note": "Перенесено из woodger/ant-design@cf3e20c по @rc-component/input 1.3.1: count/clear/event proxy, compositionend/Enter, input/root refs, password attribute cleanup. Прежний string bind:value/native handlers сохраняются. Полный аудит семейства остаётся unreviewed."
         },
         {
+          "id": "input-css-objects",
+          "title": "CSS objects in Input family styles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/input-style.engine.ts",
+            "tests/browser/fixtures/ant-design-input-style-reference.json",
+            "tests/browser/fixtures/ant-design-input-style-boundaries-reference.json",
+            "tests/browser/input/input-style.spec.ts",
+            "tests/package/input/input-style.ssr.test.ts",
+            "docs/reference/components/input.md",
+            "docs/reference/components/text-area.md",
+            "docs/reference/components/input-search.md"
+          ],
+          "note": "Два идентичных замера UMD Ant Design 6.6.8 с React 18.3.1, 7 вариантов и 21 снимок. Поддерживаются объектные style и styles в пяти полях и их конфигурации, поименованные слоты, CSS-переменные, px/безразмерные числа, null/undefined, порядок provider styles.root → provider style → local styles.root → local style. Search неглубоко объединяет слоты кнопки на своём уровне. Явная очистка свойства из ConfigProvider.button пока теряется на границе сериализации стилей Button. При обновлении shorthand сохраняется авторский longhand, как при новом монтировании React. Смешанные строковые и объектные слои сохраняют CSS fallback, !important и сброс свойства через вложенный Input. SSR, гидратация, autoSize, DOM identity, фокус, выделение и FormData проверяются со свежей сборкой."
+        },
+        {
           "id": "input-local-draft",
           "title": "Local draft across parent prop spreads",
           "state": "supported",

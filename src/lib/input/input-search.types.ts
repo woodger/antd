@@ -6,6 +6,7 @@ import type {
   InputContent,
   InputProps,
   InputSemanticSlots,
+  InputStyle,
   InputVariant
 } from './input.types';
 
@@ -20,25 +21,27 @@ export interface InputSearchButtonContext {
   getNativeProps: (props?: HTMLButtonAttributes) => HTMLButtonAttributes;
 }
 
-export type InputSearchSemanticSlots = InputSemanticSlots & { button?: ButtonSlots | string; };
+export type InputSearchSemanticSlots<Content = string> = InputSemanticSlots<Content> & {
+  button?: Partial<Record<keyof ButtonSlots, Content>> | string;
+};
 
 /**
  * The callback receives the original props with the default enterButton and Search variant. As in
  * upstream, ConfigProvider does not override disabled here. A string in button is shorthand for
  * button.root.
  */
-export type InputSearchSemantic =
-  | InputSearchSemanticSlots
-  | ((info: { props: InputSearchProps; }) => InputSearchSemanticSlots | undefined);
+export type InputSearchSemantic<Content = string> =
+  | InputSearchSemanticSlots<Content>
+  | ((info: { props: InputSearchProps; }) => InputSearchSemanticSlots<Content> | undefined);
 
 /** Settings ConfigProvider.inputSearch; the nested object replaces the parent whole. */
 export interface InputSearchConfig {
   searchIcon?: InputContent;
   variant?: InputVariant;
   class?: string;
-  style?: string;
+  style?: InputStyle;
   classNames?: InputSearchSemantic;
-  styles?: InputSearchSemantic;
+  styles?: InputSearchSemantic<InputStyle>;
 }
 
 /**
@@ -71,5 +74,5 @@ export interface InputSearchProps extends Omit<InputProps, 'classNames' | 'style
   /** Blocked at loading/IME and is called before onSearch for Enter. */
   onPressEnter?: InputProps['onPressEnter'];
   classNames?: InputSearchSemantic;
-  styles?: InputSearchSemantic;
+  styles?: InputSearchSemantic<InputStyle>;
 }

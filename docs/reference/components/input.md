@@ -79,6 +79,16 @@ then outlined. ClassNames and styles support root, input, prefix, suffix, clear,
 and count as objects or a callback({ props }) with size and disabled resolved
 from context. Root priority is provider styles.root, provider style, local
 styles.root, then local style. Without a wrapper, root styles follow styles.input.
+`style` and each slot in `styles` accept `InputStyle`, which covers CSS text
+and camel-case CSS objects. Numeric lengths use pixels. Properties such as
+`fontWeight`, `lineHeight`, and `opacity` retain unitless numbers. CSS objects
+merge by property, and an explicit `null` or `undefined` clears the preceding
+declaration for that property. CSS text keeps declaration order, fallbacks,
+and `!important` priority.
+Each update applies the current declarations in order. When `padding` changes
+and an unchanged `paddingLeft` follows it, the left padding keeps the authored
+`paddingLeft`. Ant Design 6.6.8 on React applies that left padding on mount
+and overwrites it with the shorthand on update.
 ConfigProvider.input sets allowClear, autoComplete, variant, class, style,
 classNames, and styles. A nested provider inherits or explicitly replaces the
 entire record. Form and FormItem disabled, errors and reset, Compact, themes and

@@ -20,6 +20,12 @@ for (const property of unitlessNames) {
   }
 }
 
+/** Converts a DOM style key while keeping case-sensitive custom properties. */
+export function cssPropertyName(property: string): string {
+  return property.startsWith('--') ? property : property.replace(/[A-Z]/g, '-$&')
+    .toLowerCase().replace(/^ms-/, '-ms-');
+}
+
 /** Converts Source CSS object in declarations with units React DOM. */
 export function serializeCssProperties(style: object) {
   const declarations: string[] = [];
@@ -27,8 +33,7 @@ export function serializeCssProperties(style: object) {
     if (value == null || typeof value === 'boolean' || value === '') continue;
 
     const custom = property.startsWith('--');
-    const name = custom ? property : property.replace(/[A-Z]/g, '-$&')
-      .toLowerCase().replace(/^ms-/, '-ms-');
+    const name = cssPropertyName(property);
     const text = !custom && typeof value === 'number' && value !== 0 && !unitless.has(property)
       ? `${value}px` : String(value).trim();
     if (text) declarations.push(`${name}:${text}`);

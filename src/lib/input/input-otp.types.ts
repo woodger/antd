@@ -1,13 +1,15 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
-import type { InputVariant } from './input.types';
+import type { InputStyle, InputVariant } from './input.types';
 
-export type InputOTPSemanticSlots = Partial<Record<'root' | 'input' | 'separator', string>>;
+export type InputOTPSemanticSlots<Content = string> = Partial<Record<
+  'root' | 'input' | 'separator', Content
+>>;
 /** Callback receives the original Props with default length and authorized variant. */
-export type InputOTPSemantic =
-  | InputOTPSemanticSlots
-  | ((info: { props: InputOTPProps; }) => InputOTPSemanticSlots | undefined);
+export type InputOTPSemantic<Content = string> =
+  | InputOTPSemanticSlots<Content>
+  | ((info: { props: InputOTPProps; }) => InputOTPSemanticSlots<Content> | undefined);
 
 export type InputOTPSeparatorContent = string | number | boolean | null | Snippet<[number]>;
 
@@ -17,16 +19,16 @@ export type InputOTPSeparatorContent = string | number | boolean | null | Snippe
 export interface InputOTPConfig {
   variant?: InputVariant;
   class?: string;
-  style?: string;
+  style?: InputStyle;
   classNames?: InputOTPSemantic;
-  styles?: InputOTPSemantic;
+  styles?: InputOTPSemantic<InputStyle>;
 }
 
 /**
  * Svelte-export Input.OTP. Each cell stores one UTF-16 code unit; normal input accepts any text.
  * Native attributes refer to div role=group, except for explicit input Props.
  */
-export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class'> {
+export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'> {
   /** CSS prefix groups, cells, masks and separator; empty/undefined inherited ConfigProvider. */
   prefixCls?: string;
   /** Number of cells; by default 6. */
@@ -68,9 +70,11 @@ export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   onFocus?: HTMLInputAttributes['onfocus'];
   onBlur?: HTMLInputAttributes['onblur'];
   class?: string;
+  /** Inline declarations for the group. */
+  style?: InputStyle;
   rootClassName?: string;
   classNames?: InputOTPSemantic;
-  styles?: InputOTPSemantic;
+  styles?: InputOTPSemantic<InputStyle>;
   /** bind:nativeElement returns div groups; bind:this provides focus() and blur(). */
   nativeElement?: HTMLDivElement;
 }

@@ -51,7 +51,8 @@ False, null, undefined, and an empty string omit the separator. True leaves an
 empty wrapper as in upstream isReactRenderable.
 
 ConfigProvider.otp sets class, style, semantic root, input, and separator slots,
-and variant. A nested object replaces the parent in full. Variant inherits from
+and variant. `style` and each style slot accept CSS text and CSS objects.
+A nested object replaces the parent in full. Variant inherits from
 otp, then input. Shared Input config still applies to the cells. The inherited
 Input clear control leaves OTP alone because it listens to native input and
 the clear action uses onChange(click). The group size inherits componentSize.

@@ -4,6 +4,7 @@ import type { ComponentSize, RenderEmptyContent, SelectOption } from '../types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollConfig, VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { CSSProperties, CSSStyle } from '../style/inline-style.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { SelectComponents } from './select-components.types';
 import type { SelectOptionSnapshot } from './select-data.types';
@@ -11,19 +12,8 @@ import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, Select
 
 export type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select-icons.types';
 
-type SelectCSSValue = string | number | null | undefined;
-type SelectDOMStringStyleKey = {
-  [Key in keyof CSSStyleDeclaration]-?: CSSStyleDeclaration[Key] extends string ? Key : never
-}[keyof CSSStyleDeclaration];
-type SelectDOMStyleKey = Exclude<Extract<SelectDOMStringStyleKey, string>, 'cssText' | 'cssFloat'> | 'float';
-type SelectWebkitStyleKey = Extract<SelectDOMStyleKey, `webkit${string}`> extends `webkit${infer Tail}`
-  ? `Webkit${Tail}` : never;
-type SelectKnownCSSProperties = Readonly<Partial<Record<SelectDOMStyleKey | SelectWebkitStyleKey, SelectCSSValue>>>;
-type SelectCustomStyleKey = `--${string}` | `Webkit${string}` | `Moz${string}` | `ms${string}` | `O${string}`;
-/** A normal interface with CSS properties needs no index signature. A custom-property-only interface needs its own template literal index signature. */
-export type SelectCSSProperties = SelectKnownCSSProperties
-  | (SelectKnownCSSProperties & Readonly<Partial<Record<SelectCustomStyleKey, SelectCSSValue>>>);
-export type SelectStyle = string | SelectCSSProperties | null;
+export type SelectCSSProperties = CSSProperties;
+export type SelectStyle = CSSStyle;
 /** Select panel alignment with pixel and percentage offsets. */
 export type SelectPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 export type SelectPopupContent = string | number | boolean | null | undefined
