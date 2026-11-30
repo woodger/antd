@@ -1,4 +1,4 @@
-// Copies renderable sequences for popup caches while Svelte owns state inside each Snippet.
+// Determines slot presence and copies cached content while retaining Snippet identity.
 import type { RenderEmptyContent } from './types';
 
 /** Copies array entries recursively and preserves the identity of selected Snippets. */
@@ -14,6 +14,11 @@ export function captureRenderContent(
   }
 
   return value;
+}
+
+/** Matches the source label slot presence. True and arrays can keep an empty slot. */
+export function hasContentSlot(value: RenderEmptyContent): boolean {
+  return value != null && value !== false && value !== '';
 }
 
 /** A list is an authored section. Blank scalar strings keep the existing card behavior. */

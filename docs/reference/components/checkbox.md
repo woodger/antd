@@ -13,6 +13,13 @@
 </Checkbox>
 ```
 
+`Checkbox` children and `CheckboxGroup` option labels accept strings, numbers,
+snippets, and nested arrays. Zero renders as text. Booleans and nullish entries
+in an array render nothing. An authored checkbox label supplies the input's
+accessible name. CheckboxGroup also accepts an array of authored children
+when its options produce no entries.
+[React measurements](../../../tests/browser/fixtures/ant-design-selection-control-content-reference.json) · [Browser tests](../../../tests/browser/selection-control-content.spec.ts)
+
 `checked` supports a binding and the `onCheckedChange(checked)` callback.
 Use `defaultChecked` for a standalone control. With a binding, set the initial
 value in the owner. Native form reset restores `defaultChecked` and updates the

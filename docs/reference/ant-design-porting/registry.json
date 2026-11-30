@@ -6845,11 +6845,14 @@
             "src/lib/checkbox/checkbox-group.engine.test.ts",
             "tests/package/checkbox/checkbox-features.ssr.test.ts",
             "tests/browser/checkbox/checkbox-features.spec.ts",
+            "tests/browser/fixtures/ant-design-selection-control-content-reference.json",
+            "tests/browser/selection-control-content.spec.ts",
+            "tests/package/selection-control-content.ssr.test.ts",
             "tests/browser/fixtures/ant-design-control-css-object-reference.json",
             "tests/browser/style/inline-css-object.spec.ts",
             "tests/package/style/control-css-object.ssr.test.ts"
           ],
-          "note": "Label принимает string/number/snippet; id относится к input, title — к внутреннему span, className/style — к label. Option onChange вызывается до Group.onChange/onValueChange. Сохранены required, typed primitive options, первая запись повторного значения и прежняя нормализация options в порядке массива. Callback arrays не разделяются с bind:value. Group и option.style принимают CSS objects. Сверены независимые слои группы и опции, порядок callbacks и сохранение checked/DOM при реактивной смене стиля."
+          "note": "Checkbox children и option.label принимают string/number/snippet и вложенные массивы; React UMD подтверждает наличие прямого label slot, 0, доступное имя и сохранение input/focus при обновлении. Group children принимает массив при отсутствии нормализованных options. Id относится к input, title — к внутреннему span, className/style — к label. Option onChange вызывается до Group.onChange/onValueChange. Сохранены required, typed primitive options, первая запись повторного значения и прежняя нормализация options в порядке массива. Callback arrays не разделяются с bind:value. Group и option.style принимают CSS objects. Сверены независимые слои группы и опции, порядок callbacks и сохранение checked/DOM при реактивной смене стиля."
         },
         {
           "id": "semantic-config",
@@ -11760,11 +11763,14 @@
           "evidence": [
             "tests/package/radio/radio-features.ssr.test.ts",
             "tests/browser/radio/radio-features.spec.ts",
+            "tests/browser/fixtures/ant-design-selection-control-content-reference.json",
+            "tests/browser/selection-control-content.spec.ts",
+            "tests/package/selection-control-content.ssr.test.ts",
             "tests/browser/fixtures/ant-design-control-css-object-reference.json",
             "tests/browser/style/inline-css-object.spec.ts",
             "tests/package/style/control-css-object.ssr.test.ts"
           ],
-          "note": "Label принимает string/number/snippet, значения не приводятся к строкам до native input. Id относится к input, title/className/style — к label. Option callback получает типизированное source event до Group; option required действует вместе с прежним group required. RadioGroup.style и option.style принимают CSS objects. Сверены самостоятельные стили группы и button options при активном выборе и стабильном DOM."
+          "note": "Radio/RadioButton children и option.label принимают string/number/snippet и вложенные массивы. Group children принимает массив при отсутствии options. Проверены accessible name, native input, Space activation и callback/FormData в LTR/RTL; значения не приводятся к строкам до native input. Id относится к input, title/className/style — к label. Option callback получает типизированное source event до Group; option required действует вместе с прежним group required. RadioGroup.style и option.style принимают CSS objects. Сверены самостоятельные стили группы и button options при активном выборе и стабильном DOM."
         },
         {
           "id": "semantic-config",
@@ -14339,11 +14345,14 @@
           "evidence": [
             "tests/package/switch/switch-features.ssr.test.ts",
             "tests/browser/switch/switch-features.spec.ts",
+            "tests/browser/fixtures/ant-design-selection-control-content-reference.json",
+            "tests/browser/selection-control-content.spec.ts",
+            "tests/package/selection-control-content.ssr.test.ts",
             "tests/browser/fixtures/ant-design-control-css-object-reference.json",
             "tests/browser/style/inline-css-object.spec.ts",
             "tests/package/style/control-css-object.ssr.test.ts"
           ],
-          "note": "ConfigProvider.switch наследуется, classNames/styles принимают objects/functions от props с resolved size/disabled. Root style priority config.styles.root -> config.style -> styles.root -> style; content на обеих подписях, indicator на handle. String/number/snippets сохраняют zero. Medium — ordinary, small — малый размер; inherited large остаётся ordinary. PrefixCls/rootClassName, текущие темы/RTL/mobile/reduced motion сохранены. CSS objects применяются к root, indicator и обеим content labels. Три кадра React UMD 6.6.8 подтверждают приоритет и очистку свойств, ArrowRight, сохранение focus/aria-checked и порядок callbacks."
+          "note": "ConfigProvider.switch наследуется, classNames/styles принимают objects/functions от props с resolved size/disabled. Root style priority config.styles.root -> config.style -> styles.root -> style; content на обеих подписях, indicator на handle. Обе подписи принимают string/number/snippet и вложенные массивы. Сверены 0, порядок, пробелы и обновление подписи, сохранение имени и Enter callbacks. Medium — ordinary, small — малый размер; inherited large остаётся ordinary. PrefixCls/rootClassName, текущие темы/RTL/mobile/reduced motion сохранены. CSS objects применяются к root, indicator и обеим content labels. Три кадра React UMD 6.6.8 подтверждают приоритет и очистку свойств, ArrowRight, сохранение focus/aria-checked и порядок callbacks."
         },
         {
           "id": "refs-lifecycle",

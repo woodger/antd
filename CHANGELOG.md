@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Checkbox, Radio, and Switch labels, including group options.
 - Flatten authored Space and Space.Compact child lists and render structured separators and addons.
 - Render structured Anchor link titles in navigation and retain them in click callbacks.
 - Render structured Breadcrumb titles, separators, dropdown icons, and menu labels.

@@ -1,9 +1,9 @@
-import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type SwitchSize = 'small' | 'medium';
-export type SwitchContent = string | number | null | undefined | Snippet;
+export type SwitchContent = RenderEmptyContent;
 export type SwitchEvent = (MouseEvent | KeyboardEvent) & {
   currentTarget: EventTarget & HTMLButtonElement;
 };

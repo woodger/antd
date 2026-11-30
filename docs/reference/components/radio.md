@@ -83,9 +83,11 @@ Clicking the FormItem label or focusing a form error targets the
 selected enabled option or the first enabled one. An empty group can
 receive focus without an additional Tab stop.
 
-RadioGroup also accepts `children` with nested Radio and RadioButton.
-Nonempty `options` take precedence. An empty array leaves `children`
-in place.
+Radio and RadioButton children, and RadioGroup option labels, accept strings,
+numbers, snippets, and nested arrays. Rich labels supply the radio's accessible
+name through the native label. RadioGroup accepts authored children, including
+arrays of Radio or RadioButton snippets. Nonempty `options` take precedence.
+[React measurements](../../../tests/browser/fixtures/ant-design-selection-control-content-reference.json) · [Browser tests](../../../tests/browser/selection-control-content.spec.ts)
 
 ```svelte
 <script lang="ts">

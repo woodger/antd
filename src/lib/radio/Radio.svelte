@@ -14,6 +14,8 @@
   import { getRadioPrefixCss } from './radio-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
   import type { RadioChangeEvent, RadioProps } from './radio.types';
 
   let {
@@ -300,10 +302,11 @@
       }}
     />
   </span>
-  {#if props.children}
+  {#if hasContentSlot(props.children)}
     <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]}
       style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
-      {@render props.children()}
+      {#if typeof props.children === 'function'}{@render props.children()}
+      {:else}<RenderContent value={props.children} />{/if}
     </span>
   {/if}
 </label>

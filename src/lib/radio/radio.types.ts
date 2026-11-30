@@ -1,10 +1,9 @@
-import type { Snippet } from 'svelte';
 import type { HTMLFieldsetAttributes, HTMLInputAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type RadioValue = string | number | boolean;
-export type RadioContent = string | number | null | undefined | Snippet;
+export type RadioContent = RenderEmptyContent;
 
 export interface RadioSemanticSlots<Value = string> {
   root?: Value;
@@ -43,7 +42,7 @@ export interface RadioProps extends Omit<
   checked?: boolean | undefined;
   /** @defaultValue false */
   defaultChecked?: boolean;
-  children?: Snippet;
+  children?: RadioContent;
   onCheckedChange?: (checked: boolean) => void;
   /** Is called up to onChange groups; native onchange receives a separate DOM-event. */
   onChange?: (event: RadioChangeEvent) => void;
@@ -91,9 +90,9 @@ export interface RadioGroupProps<Value extends RadioValue = string> extends Omit
   HTMLFieldsetAttributes,
   'children' | 'class' | 'style' | 'onchange'
 > {
-  /** Non-empty options take precedence over children; an empty array leaves a snippet. */
+  /** Non-empty options take precedence over authored children. */
   options?: readonly (Value | RadioOption<Value>)[];
-  children?: Snippet;
+  children?: RadioContent;
   /** Maintenances bind:value. */
   value?: Value | undefined;
   /** Initial local value. Later prop changes do not reinitialize state. */

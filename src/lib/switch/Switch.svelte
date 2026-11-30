@@ -15,6 +15,7 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import type { SwitchEvent, SwitchProps } from './switch.types';
 
   let {
@@ -259,12 +260,12 @@
     <span class={[`${prefix}-inner-checked`, contextClasses?.content, localClasses?.content]}
       style={contentStyle}>
       {#if typeof props.checkedChildren === 'function'}{@render props.checkedChildren()}
-      {:else}{props.checkedChildren ?? ''}{/if}
+      {:else}<RenderContent value={props.checkedChildren} />{/if}
     </span>
     <span class={[`${prefix}-inner-unchecked`, contextClasses?.content, localClasses?.content]}
       style={contentStyle}>
       {#if typeof props.unCheckedChildren === 'function'}{@render props.unCheckedChildren()}
-      {:else}{props.unCheckedChildren ?? ''}{/if}
+      {:else}<RenderContent value={props.unCheckedChildren} />{/if}
     </span>
   </span>
   {#if fieldName && resolvedChecked}<input type="hidden" name={fieldName} value="on" disabled={resolvedDisabled} form={attributes.form} />{/if}

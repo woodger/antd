@@ -17,6 +17,8 @@
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
   import type { CheckboxChangeEvent, CheckboxProps } from './checkbox.types';
 
   let {
@@ -246,10 +248,11 @@
         if (alive) props.onkeypress?.(event);
       }} />
   </span>
-  {#if props.children}
+  {#if hasContentSlot(props.children)}
     <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]} data-ant-checkbox-label
       style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
-      {@render props.children()}
+      {#if typeof props.children === 'function'}{@render props.children()}
+      {:else}<RenderContent value={props.children} />{/if}
     </span>
   {/if}
 </label>

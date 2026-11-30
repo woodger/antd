@@ -1,9 +1,9 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type CheckboxValue = HTMLInputAttributes['value'] | boolean;
-export type CheckboxContent = string | number | null | undefined | Snippet;
+export type CheckboxContent = RenderEmptyContent;
 
 export interface CheckboxSemanticSlots<Value = string> {
   root?: Value;
@@ -47,7 +47,7 @@ export interface CheckboxProps extends Omit<
   /** Bindable mixed state. User toggles reset it, matching the existing API. */
   indeterminate?: boolean;
   value?: CheckboxValue;
-  children?: Snippet;
+  children?: CheckboxContent;
   /** Excludes the value from the group. An outer fieldset's disabled state still applies. */
   skipGroup?: boolean;
   onCheckedChange?: (checked: boolean) => void;
