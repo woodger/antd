@@ -10,7 +10,15 @@ export function snapshotNotificationTheme() {
       return null;
     }
     const style = getComputedStyle(node);
-    return Object.fromEntries(keys.map(key => [key, style.getPropertyValue(key)]));
+
+    return Object.fromEntries(keys.map(key => {
+      const value = style.getPropertyValue(key);
+      // CSSOM can serialize flex-start as flow-start for this non-wrapping flex row.
+      const sameFlexStart = key === 'align-items' && value === 'flow-start'
+        && style.display === 'flex' && style.flexDirection === 'row' && style.flexWrap === 'nowrap';
+
+      return [key, sameFlexStart ? 'flex-start' : value];
+    }));
   };
   const typography = ['font-family', 'font-size', 'font-weight', 'line-height', 'color'];
   const box = [
