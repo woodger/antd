@@ -75,18 +75,19 @@ export function getTableSemantics<Row extends object>(
     outerSlots
   );
 
-  // At the group level, the instance replaces CSS of the specified slot in its entirety.
+  // A supplied group slot replaces the provider slot. Keep clears for the merge with DOM attributes.
+  const headerStyles = { ...providerStyles?.header, ...localStyles?.header };
+  const bodyStyles = { ...providerStyles?.body, ...localStyles?.body };
+  const paginationStyles = { ...providerStyles?.pagination, ...localStyles?.pagination };
+
   const header = mergeComponentSemantics(
     { classNames: providerClasses?.header },
-    {
-      classNames: localClasses?.header,
-      styles: { ...providerStyles?.header, ...localStyles?.header }
-    },
+    { classNames: localClasses?.header },
     groupSlots
   );
   const body = mergeComponentSemantics(
     { classNames: providerClasses?.body },
-    { classNames: localClasses?.body, styles: { ...providerStyles?.body, ...localStyles?.body } },
+    { classNames: localClasses?.body },
     groupSlots
   );
   const pagination = mergeComponentSemantics(
@@ -94,14 +95,13 @@ export function getTableSemantics<Row extends object>(
     { classNames: localClasses?.pagination },
     paginationSlots
   );
-  const paginationStyles = { ...providerStyles?.pagination, ...localStyles?.pagination };
 
   return {
     classes: {
       ...outer.classes, header: header.classes, body: body.classes, pagination: pagination.classes
     },
     styles: {
-      ...outer.styles, header: header.styles, body: body.styles, pagination: paginationStyles
+      ...outer.styles, header: headerStyles, body: bodyStyles, pagination: paginationStyles
     }
   };
 }

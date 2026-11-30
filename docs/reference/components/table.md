@@ -800,8 +800,8 @@ the data column.
 Use `onCell(record, index)` for body cells. Its index refers
 to the current expanded page, including visible descendants.
 `column.render(record, index, value)` gets a sibling index.
-Both attribute callbacks can return `TableCellProps` with
-`class`, CSS string `style`, `data-*`, `aria-*`, and Svelte
+Both attribute callbacks can return `TableCellCallbackProps` with
+`class`, CSS text or object `style`, `data-*`, `aria-*`, and Svelte
 handlers such as `onclick`. The class supplements column
 classes. `render` controls content, and `scope` comes from
 the header or column `rowScope`.
@@ -880,7 +880,7 @@ current flat rows at `?fixture=table-row-options`.
 
 ## Row attributes
 
-`onRow(record, index)` returns `TableRowProps` for a data row.
+`onRow(record, index)` returns `TableRowCallbackProps` for a data row.
 The index starts at 0 on the expanded page after filtering,
 sorting, and pagination. The virtual window passes the same
 index. Empty, summary, and detail rows skip the callback.
@@ -891,12 +891,17 @@ and expansion positions. If the header has only an empty cell,
 the callback gets a definition with empty `key` and `title`.
 `showHeader={false}` skips the callback.
 
-The returned object can contain `class`, CSS string `style`,
+The returned object can contain `class`, CSS text or object `style`,
 `data-*`, `aria-*`, and native Svelte handlers. The data row class
 supplements `rowClassName`. Row-click expansion updates keys and
 calls `onExpand` and `onExpandedRowsChange` before `onRow`'s
 `onclick`. Built-in expand buttons handle their own clicks.
 `onRow` can receive an editor click without expanding the row.
+
+Semantic row and cell styles follow callback styles. An explicit null or
+undefined property clears an earlier declaration. Custom row and cell
+elements receive serialized CSS text through their native attributes.
+[Pinned CSS object comparison](../../../tests/browser/table/table-callback-style.spec.ts)
 
 Table owns `data-row-key` and computed virtual `aria-rowindex`.
 A custom ID on a nested row is used in the expansion button's

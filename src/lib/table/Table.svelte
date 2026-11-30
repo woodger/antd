@@ -50,6 +50,8 @@
   } from './table.engine';
   import { flattenTableRows, type TableRow } from './table-tree.engine';
   import type { SpinSemanticInfo } from '../spin/spin.types';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { RenderEmptyContent } from '../types';
   import type {
     TableChange,
@@ -64,6 +66,7 @@
     TableKey,
     TableProps,
     TableProvidedValues,
+    TableRowCallbackProps,
     TableRowProps,
     TableScrollConfig,
     TableSorter,
@@ -532,7 +535,7 @@
       return undefined;
     }
 
-    const properties = new Map<TableKey, TableRowProps | undefined>();
+    const properties = new Map<TableKey, TableRowCallbackProps | undefined>();
     const start = scrollport.start;
     for (const [offset, { row }] of scrollport.rows.entries()) {
       properties.set(row.key, configure(row.record, start + offset) ?? undefined);
@@ -717,15 +720,15 @@
     zIndex: number,
     align: TableColumn<Row>['align'],
     custom: TableCell['style'],
-    semantic?: string
+    semantic?: CSSStyle
   ) {
     const side = fixed?.side;
     const inset = side && (
       `inset-inline-${side}: ${fixed.offset};`
       + ` z-index: ${zIndex}`
     );
-    return [inset, align && `text-align: ${align}`, custom, semantic]
-      .filter(Boolean).join('; ') || undefined;
+    const alignment = align && `text-align: ${align}`;
+    return inlineStyleText(inset, alignment, custom, semantic) || undefined;
   }
 
   // A merged cell is pinned according to the side of its outermost columns.
@@ -1795,7 +1798,7 @@
     {@const attributes: TableElementAttributes<'thead'> = {
       'data-ant-table-part': 'head',
       class: [`${prefix}-thead`, classes.header.wrapper],
-      style: slots.header.wrapper
+      style: inlineStyleText(slots.header.wrapper) || undefined
     }}
     {#snippet headings()}
       {#each headerRows as row, depth}
@@ -1803,7 +1806,7 @@
         {@const rowAttributes: TableElementAttributes<'tr'> = {
           ...rowProperties,
           class: [rowProperties?.class, classes.header.row],
-          style: appendSemanticStyle(rowProperties?.style, slots.header.row),
+          style: inlineStyleText(rowProperties?.style, slots.header.row) || undefined,
           'aria-rowindex': virtualRowIndices ? depth + 1 : rowProperties?.['aria-rowindex']
         }}
         {#snippet headerCells()}
@@ -1817,7 +1820,7 @@
             {@render headCell({
               'data-ant-table-part': 'cell',
               class: [`${prefix}-cell`, classes.header.cell],
-              style: slots.header.cell
+              style: inlineStyleText(slots.header.cell) || undefined
             }, emptyElement)}
           {/each}
           {#if gutter && depth === 0}
@@ -1955,7 +1958,7 @@
       classes.body.row,
       selected && `${prefix}-row-selected`
     ],
-    style: appendSemanticStyle(properties?.style, slots.body.row),
+    style: inlineStyleText(properties?.style, slots.body.row) || undefined,
     'data-row-key': row.key,
     'aria-rowindex': virtualRowIndices ? index + inlineHeaderCount + 1 : properties?.['aria-rowindex'],
     id: properties?.id ?? (depth > 0 ? expansionId(row.key, 'row') : undefined),
@@ -1983,7 +1986,7 @@
       {@render dataCell('td', {
         'data-ant-table-part': 'cell',
         class: [`${prefix}-cell`, classes.body.cell],
-        style: slots.body.cell
+        style: inlineStyleText(slots.body.cell) || undefined
       }, emptyCellContent)}
     {/each}
   {/snippet}
@@ -2002,6 +2005,7 @@
   {@const canExpand = canExpandRow(row)}
   {@const expanded = expandedKeys.has(row.key)}
   {@const selected = rowSelection && selectedKeys.has(row.key)}
+  {@const rowStyle = inlineStyleText(properties?.style, slots.body.row)}
   {@const attributes: TableElementAttributes<'tr'> = {
     ...properties,
     'data-ant-table-part': 'span-row',
@@ -2019,9 +2023,7 @@
       classes.body.row,
       selected && `${prefix}-row-selected`
     ],
-    style: appendSemanticStyle(
-      appendSemanticStyle(properties?.style, slots.body.row), `top: ${cssSize(top)}`
-    ),
+    style: appendSemanticStyle(rowStyle, `top: ${cssSize(top)}`),
     onclick: rowClick(row, canExpand, properties?.onclick)
   }}
   {#snippet cells()}
@@ -2040,7 +2042,7 @@
       `${prefix}-tbody`, useBodyWrapperSlot && classes.body.wrapper,
       mergedRows.length > 0 && 'table-span-body'
     ],
-    style: useBodyWrapperSlot ? slots.body.wrapper : undefined
+    style: useBodyWrapperSlot ? inlineStyleText(slots.body.wrapper) || undefined : undefined
   }}
   {#snippet rows()}
     {@render virtualSpacer(scrollport.before)}

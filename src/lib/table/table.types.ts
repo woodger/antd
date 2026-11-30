@@ -114,6 +114,12 @@ export interface TableCellProps extends Omit<HTMLTdAttributes, 'children' | 'col
 /** DOM attributes and Svelte events lines. Cells remain at Table. */
 export type TableRowProps = Omit<HTMLAttributes<HTMLTableRowElement>, 'children'>;
 
+/** Row callbacks can supply CSS objects before attributes reach the native element. */
+export type TableRowCallbackProps = Omit<TableRowProps, 'style'> & { style?: CSSStyle; };
+
+/** Cell callbacks can supply CSS objects along with native attributes and spans. */
+export type TableCellCallbackProps = Omit<TableCellProps, 'style'> & { style?: CSSStyle; };
+
 /** Column with permitted string key. The key is unique in the whole tree. */
 export interface TableColumn<Row extends object> {
   key: string;
@@ -174,9 +180,9 @@ export interface TableColumn<Row extends object> {
   /** Redefines the height of the header in strings. Zero hides the cell. */
   rowSpan?: number;
   /** Attributes and spans of the data cell. index is the position in the disclosed page. */
-  onCell?: (record: Row, index: number) => TableCellProps | void;
+  onCell?: (record: Row, index: number) => TableCellCallbackProps | void;
   /** Attributes of the header with priority over spans columns. */
-  onHeaderCell?: (column: TableColumn<Row>) => TableCellProps | void;
+  onHeaderCell?: (column: TableColumn<Row>) => TableCellCallbackProps | void;
   /** Removes the column from DOM, saving its sorting and data filters. @defaultValue false */
   hidden?: boolean;
   /** Subsidiary columns form the next level of the title. */
@@ -565,9 +571,9 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   /** Complements line classes. index — position on the page, indent — depth in the tree. */
   rowClassName?: string | ((record: Row, index: number, indent: number) => string);
   /** Attributes of the data line. index is the position in the entire opened page. */
-  onRow?: (record: Row, index: number) => TableRowProps | void;
+  onRow?: (record: Row, index: number) => TableRowCallbackProps | void;
   /** Attributes of the hat line. index - the level of the visible columns after their placement. */
-  onHeaderRow?: (columns: TableColumnsType<Row>, index: number) => TableRowProps | void;
+  onHeaderRow?: (columns: TableColumnsType<Row>, index: number) => TableRowCallbackProps | void;
   /** Illumination of strings when hovering; the change immediately updates the design. @defaultValue true */
   rowHoverable?: boolean;
   /** Displays column header, saving data, caption and panels. @defaultValue true */

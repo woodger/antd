@@ -1,6 +1,6 @@
 // Reads the values and attributes of the cells and defines the strings needed for spans around the
 // virtual window. Invisible beginnings of the combined cells measure viewport.
-import type { TableCellProps, TableColumn, TableDataIndex } from './table.types';
+import type { TableCellCallbackProps, TableColumn, TableDataIndex } from './table.types';
 
 /** Recognizes also the readonly path from the definition of a column. */
 function isDataPath(index: PropertyKey | readonly (string | number)[]): index is
@@ -49,7 +49,7 @@ export function resolveTableCellDisplay<Row extends object>(
 }
 
 /** Separates the placement parameters from DOM attributes and owner handlers. */
-export function resolveTableCell(properties?: TableCellProps | void, col = 1, row = 1) {
+export function resolveTableCell(properties?: TableCellCallbackProps | void, col = 1, row = 1) {
   // Scope is determined by the column type and the cap markings.
   const { colSpan, rowSpan, scope: _scope, class: className, style, ...attributes } = properties ?? {};
   return { colSpan: colSpan ?? col, rowSpan: rowSpan ?? row, className, style, attributes };

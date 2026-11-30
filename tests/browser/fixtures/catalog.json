@@ -2213,6 +2213,11 @@
     "root": "table-style-fixture"
   },
   {
+    "id": "table-callback-style",
+    "module": "./TableCallbackStyleFixtures.svelte",
+    "root": "table-callback-style-fixture"
+  },
+  {
     "id": "table-pagination",
     "module": "./TablePaginationFixture.svelte",
     "root": "table-pagination-fixture"
