@@ -1,11 +1,12 @@
 <script lang="ts" generics="
   OptionType extends CascaderOptionData = CascaderOption,
   Multiple extends boolean = false,
-  ValueField extends string = string
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
 ">
   // Manages selected paths, search, and expanded Cascader columns. The popup and panel share one
   // option index.
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import type {
     CascaderInternalPath,
@@ -53,6 +54,19 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import SelectComponent from '../select/SelectComponent.svelte';
+  import type { SelectInputRegistration } from '../select/select-components.types';
+  import {
+    blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
+    selectComponentInputElement
+  } from '../select/select-components.engine';
+  import {
+    createSelectComponentInputStyle, type SelectComponentInputLifetime
+  } from '../select/select-component-input-style.dom';
+  import {
+    clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration
+  } from '../select/select-components-hydration.dom';
+  import { resolveSelectStyleFrame } from '../select/select-style.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
@@ -120,6 +134,7 @@
     maxTagTextLength,
     maxTagPlaceholder,
     children,
+    components,
     autoFocus = false,
     showAction = [],
     onInputKeyDown,
@@ -141,9 +156,9 @@
     onfocusin,
     onfocusout,
     ...attributes
-  }: CascaderProps<OptionType, Multiple, ValueField> & {
+  }: CascaderProps<OptionType, Multiple, ValueField, EditorElement> & {
     panel?: boolean;
-    semanticProps?: CascaderProps<OptionType, Multiple, ValueField>;
+    semanticProps?: CascaderProps<OptionType, Multiple, ValueField, EditorElement>;
   } = $props();
   const config = useConfig();
   const tokens = useToken();
@@ -256,7 +271,30 @@
   const hiddenDuringSearch = 'display:none!important';
   let loadingKeys = $state.raw<string[]>([]);
   let root = $state<HTMLDivElement>();
-  let editor = $state<HTMLInputElement>();
+  let defaultEditor = $state<HTMLInputElement>();
+  let registration = $state.raw<{ value: SelectInputRegistration<EditorElement> }>();
+  let inputSlot = $derived(!panel && !children ? components?.input : undefined);
+  let inputOwnProps = $derived(inputSlot && typeof inputSlot === 'object' ? inputSlot.props : undefined);
+  let editor = $derived(inputSlot ? registeredEditor(registration?.value) : defaultEditor);
+  let inputContext = $derived(inputSlot ? createInputContext() : undefined);
+  const inputStyles = createSelectComponentInputStyle();
+  const initializedEditors = new WeakSet<HTMLElement>();
+  let measuredWidth = $state<number>();
+  let inputLifetime = $derived<SelectComponentInputLifetime>(
+    !inputSlot ? undefined : isMultiple ? 'multiple' : 'single'
+  );
+  let inputStyle = $derived.by(() => {
+    void measuredWidth;
+    if (inputOwnProps && Object.hasOwn(inputOwnProps, 'style')) {
+      return resolveSelectStyleFrame(inputOwnProps.style);
+    }
+    const width = inputStyles.width(inputLifetime);
+    const measured = width === undefined ? undefined : `--select-input-width:${width}`;
+    return resolveSelectStyleFrame(css.input, [], [measured]);
+  });
+  let committedInputValue: string | undefined;
+  let disposed = false;
+  onDestroy(() => { disposed = true; });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let alignedPopupPlacement = $state<string>();
@@ -336,6 +374,26 @@
     return () => { inputElement = undefined; };
   });
   $effect(() => {
+    const input = inputSlot && isEditable(editor) ? editor : undefined;
+    const attributes = inputContext?.attributes;
+    const value = attributes?.value;
+    committedInputValue = value == null ? undefined : String(value);
+    if (input && committedInputValue !== undefined) {
+      const text = committedInputValue;
+      if (input.value !== text) input.value = text;
+      if (input.localName === 'textarea' || attributes?.type !== 'number'
+        || input.ownerDocument.activeElement !== input) {
+        if (input.defaultValue !== text || input.localName === 'input' && !input.hasAttribute('value')) {
+          input.defaultValue = text;
+        }
+      }
+    }
+    measuredWidth = inputStyles.commit(input, inputStyle, {
+      lifetime: inputLifetime, syncWidth: isMultiple, value: inputValue
+    });
+    clearSelectComponentHydration(root);
+  });
+  $effect(() => {
     const element = root;
     if (!element) {
       return;
@@ -390,13 +448,13 @@
     if (pending.length !== loadingKeys.length) loadingKeys = pending;
   });
   $effect(() => {
-    if (!editor || !isMultiple) {
+    if (!defaultEditor || !isMultiple || inputSlot) {
       return;
     }
     void inputValue;
     void resolvedSize;
     void config.theme;
-    const input = editor;
+    const input = defaultEditor;
     const previous = input.style.getPropertyValue('--select-input-width');
     input.style.setProperty('--select-input-width', `${measureCascaderInput(input)}px`);
     return () => {
@@ -483,10 +541,13 @@
     void tagRender;
     void maxTagPlaceholder;
     const host = contentElement;
+    const authoredEditor = inputSlot ? editor : undefined;
     let disposed = false;
     let disconnect: (() => void) | undefined;
     void tick().then(() => {
-      if (!disposed) disconnect = connectCascaderTags(host, count => { responsiveCount = count; });
+      if (!disposed) {
+        disconnect = connectCascaderTags(host, count => { responsiveCount = count; }, authoredEditor);
+      }
     });
     return () => {
       disposed = true;
@@ -557,15 +618,143 @@
     internalSearch = next;
     if (notify && changed) searchConfig.onSearch?.(next);
   }
+  function searchFromEditor(next: string) {
+    changeSearch(next);
+    if (next && !disposed) requestOpen(true);
+  }
   function handleSearch(next: string) {
     if (blocked) {
       return;
     }
-    changeSearch(next);
-    if (next) requestOpen(true);
+    searchFromEditor(next);
     void tick().then(() => {
-      if (editor) editor.value = inputValue;
+      if (defaultEditor) defaultEditor.value = inputValue;
     });
+  }
+
+  /** Resolves the same physical editor for the public binding and interaction handlers. */
+  function registeredEditor(value: SelectInputRegistration<EditorElement> | undefined) {
+    const input = selectComponentInputElement<EditorElement>(value);
+    return input ?? (value && 'nodeType' in value ? value : undefined);
+  }
+  function isEditable(node: HTMLElement | undefined): node is HTMLInputElement | HTMLTextAreaElement {
+    return node?.localName === 'input' || node?.localName === 'textarea';
+  }
+  /** Retires only the registration associated with this attachment. */
+  function registerInput(value: SelectInputRegistration<EditorElement>) {
+    const input = registeredEditor(value);
+    const hydrating = input && takeSelectComponentHydration(input);
+    if (input && !initializedEditors.has(input)) {
+      initializedEditors.add(input);
+      if (!hydrating && input instanceof HTMLTextAreaElement) {
+        const initial = untrack(() => {
+          const props = inputContext?.attributes;
+          return props?.value ?? props?.defaultValue ?? props?.defaultvalue;
+        });
+        if (initial != null && input.defaultValue !== String(initial)) {
+          input.defaultValue = String(initial);
+        }
+        input.setSelectionRange(0, 0);
+      }
+    }
+    untrack(() => inputStyles.prepare(input, inputStyle, hydrating));
+    const current = { value };
+    registration = current;
+    return () => { if (registration === current) registration = undefined; };
+  }
+  function acceptsInputEvent(event: Event) {
+    return !disposed && editor?.isConnected && event.currentTarget === editor;
+  }
+  function searchFromComponent(event: Event) {
+    if (!acceptsInputEvent(event)) {
+      return;
+    }
+    const input = editor;
+    if (!isEditable(input) || blocked) {
+      return;
+    }
+    const current = registration;
+    searchFromEditor(input.value);
+    void tick().then(() => {
+      if (disposed || registration !== current || !input.isConnected) {
+        return;
+      }
+      const value = committedInputValue;
+      if (value !== undefined && input.value !== value) input.value = value;
+    });
+  }
+  function componentKeyDown(event: KeyboardEvent) {
+    if (!acceptsInputEvent(event)) {
+      return;
+    }
+    const textarea = editor?.localName === 'textarea';
+    const verticalArrow = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+    const preventCaret = visible && !textarea && verticalArrow;
+    const alreadyPrevented = event.defaultPrevented;
+    // rc-select prevents native vertical movement before the input hook for single-line editors.
+    if (preventCaret) event.preventDefault();
+
+    onInputKeyDown?.(event);
+    if (!acceptsInputEvent(event) || event.cancelBubble) {
+      return;
+    }
+    const cancelled = alreadyPrevented || !preventCaret && event.defaultPrevented;
+    handleKeyDown(event, { textarea, cancelled });
+  }
+  /** Keeps textarea arrows with the editor and applies the rc-select opening keys. */
+  function opensFromComponentKey(event: KeyboardEvent, textarea: boolean) {
+    if (textarea && event.key.startsWith('Arrow')) {
+      return false;
+    }
+    const code = event.which;
+    if (!code || event.ctrlKey || event.altKey || event.metaKey || code >= 112 && code <= 123) {
+      return false;
+    }
+    const ignoredCodes = [27, 16, 8, 9, 224, 18, 91, 92, 17, 186, 187, 20, 93, 38, 37, 39];
+    return !ignoredCodes.includes(code);
+  }
+  type EditorFocusEvent = FocusEvent & { currentTarget: EditorElement | HTMLInputElement; };
+  function focusEditor(event: EditorFocusEvent) {
+    if (blocked) {
+      return;
+    }
+    if (showAction.includes('focus')) requestOpen(true);
+    onfocus?.(event);
+  }
+  function blurEditor(event: EditorFocusEvent) {
+    enterHeld = false;
+    if (isMultiple) changeSearch('', false);
+    if (!blocked) onblur?.(event);
+  }
+  /** Merges the caller's editor props with attributes for the live Cascader menu. */
+  function createInputContext() {
+    const aria = Object.fromEntries(Object.entries(attributes).filter(([name]) => name.startsWith('aria-')));
+    const generated = {
+      ...(typeof inputSlot === 'object' && typeof placeholder === 'string' ? { placeholder } : {}),
+      ...aria, id: controlId, type: 'text', role: attributes.role ?? 'combobox',
+      class: [`${selectPrefix}-input`, classes.input].filter(Boolean).join(' '),
+      style: inputStyle.text,
+      'aria-haspopup': 'menu', 'aria-controls': visible ? listId : undefined,
+      'aria-expanded': visible, 'aria-activedescendant': visible ? activeId : undefined,
+      'aria-autocomplete': canSearch ? 'list' : 'none',
+      'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined,
+      'aria-required': attributes['aria-required'] ?? field?.required,
+      'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
+      'aria-busy': loading || undefined,
+      autocomplete: 'new-password', disabled: blocked, readonly: !canSearch,
+      autofocus: autoFocus || attributes.autofocus,
+      tabindex: tabIndex ?? attributes.tabindex, inputmode: attributes.inputmode, value: inputValue,
+      oninput: searchFromComponent, oncompositionend: searchFromComponent,
+      onkeydown: componentKeyDown,
+      onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
+      onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
+      onblur: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) blurEditor(event); }
+    };
+    const merged = mergeSelectComponentAttributes<Record<string, unknown>>({}, generated,
+      inputOwnProps, 'input');
+    // Preserve the typed CSS object for the writer while passing CSS text to the authored DOM.
+    merged.style = inputStyle.text;
+    return { attributes: merged, register: registerInput };
   }
   function clear() {
     if (blocked) {
@@ -609,8 +798,11 @@
   let enterHeld = false;
   let clearLock: boolean | null = null;
   let clearLockUntil = 0;
-  function handleKeyDown(event: KeyboardEvent) {
-    if (blocked || event.isComposing || event.defaultPrevented) {
+  function handleKeyDown(
+    event: KeyboardEvent,
+    replacement?: { textarea: boolean; cancelled: boolean; }
+  ) {
+    if (blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
       return;
     }
     const key = event.key;
@@ -639,9 +831,12 @@
       }
       if (key === 'Enter') enterHeld = true;
     }
+    else if (replacement && !visible && key !== 'Backspace') {
+      if (key === ' ' || opensFromComponentKey(event, replacement.textarea)) requestOpen(true);
+    }
     else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
       const editingSearch = Boolean(search) && (key === 'ArrowLeft' || key === 'ArrowRight');
-      if (key !== 'Backspace' && !editingSearch) event.preventDefault();
+      if (!replacement && key !== 'Backspace' && !editingSearch) event.preventDefault();
       if (!visible && key !== 'Backspace' && !editingSearch) {
         requestOpen(true);
       }
@@ -662,12 +857,20 @@
     return item.text === undefined ? undefined : getSelectTagText(item.text, maxTagTextLength);
   }
   export function focus(options?: FocusOptions) {
+    if (inputSlot) {
+      focusSelectComponent(registration?.value, options);
+      return;
+    }
     const target = editor ?? root?.querySelector<HTMLElement>(
       'button,a[href],input,[tabindex="0"]'
     );
     target?.focus(options);
   }
   export function blur() {
+    if (inputSlot) {
+      blurSelectComponent(registration?.value);
+      return;
+    }
     const target = root && getPopupActiveElement(root);
     if (target instanceof HTMLElement && root?.contains(target)) target.blur();
   }
@@ -889,10 +1092,12 @@
       compactClasses(selectPrefix, resolvedDirection, compact),
       context?.class, className, rootClassName, classes.root
     ]} style={inlineStyleText(componentStyle, css.root)}
+    {...selectComponentHydrationAttributes(Boolean(inputSlot))}
     onmousedown={event => {
       onmousedown?.(event);
       if (event.defaultPrevented || blocked || children) return;
-      if (event.target instanceof Element && !event.target.closest('button,input')) {
+      if (event.target instanceof Element && !event.target.closest('button,input')
+        && !(inputSlot && editor?.contains(event.target))) {
         event.preventDefault();
         focus();
       }
@@ -1023,7 +1228,8 @@
         {/if}
         <div class={['overflow-item', cascaderTheme.className && isMultiple
           && `${selectPrefix}-content-item ${selectPrefix}-content-item-suffix`]}>
-          <input bind:this={editor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
+          {#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />
+          {:else}<input bind:this={defaultEditor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
             data-ant-path-choice-input class={[`${selectPrefix}-input`, classes.input]} style={css.input}
             aria-haspopup="menu" aria-controls={visible ? listId : undefined}
             aria-expanded={visible} aria-activedescendant={visible ? activeId : undefined}
@@ -1040,17 +1246,7 @@
             onkeydown={event => {
               onInputKeyDown?.(event);
               handleKeyDown(event);
-            }} onkeyup={handleKeyUp}
-            onfocus={event => {
-              if (blocked) return;
-              if (showAction.includes('focus')) requestOpen(true);
-              onfocus?.(event);
-            }}
-            onblur={event => {
-              enterHeld = false;
-              if (isMultiple) changeSearch('', false);
-              if (!blocked) onblur?.(event);
-            }} />
+            }} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
         </div>
       </div>
       {#if hasClear}<button type="button" class={`clear ${selectPrefix}-clear`}

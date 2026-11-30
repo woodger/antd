@@ -6406,6 +6406,22 @@
           "note": "Два совпавших прогона официального UMD 6.6.8, locale en-US, single LTR, multiple RTL и Panel RTL. Строка поиска сопоставляется со String(label), при этом вложенный Snippet соответствует opaque element. Подсветка применяется только к scalar labels. Проверены точные сегменты и разделитель пути, 0, nested label/placeholder/prefix/suffix/clear/remove/rest и loading/expand, результаты поиска и empty, original option/label identity, numeric key, keyboard selection, порядок событий и прежний FormData. Выбранная подпись и placeholder сохраняют DOM при поиске. Native скрывает их с приоритетом над authored display и восстанавливает inline style после отмены. Strict hydration проверяет серверный editor и узел подписи в popup, focus и callback после выбора."
         },
         {
+          "id": "component-input",
+          "title": "Replacement editor inside the Cascader control",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/browser/fixtures/ant-design-cascader-editor-reference.json",
+            "tests/reference/ant-design-cascader-editor-ssr-reference.json",
+            "tests/browser/cascader/cascader-editor.spec.ts",
+            "tests/package/cascader/cascader-editor.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover single LTR, multiple RTL, rejected controlled search, native tag and trigger, and both keyboard editor shapes. The authored editor retains its attributes, option identity, callback order, focus, form data, and source CSSOM sizing. Multiple query measurement clears inline width, while single retains it. The textarea keeps native arrow-key caret movement alongside open-menu navigation. Native emits one open change per transition, including when Source requests opening from both input and root for Enter and Space. Cascader overrides the inert source components.root with children. Svelte uses the shared Select renderer and registration context, preserves live menu semantics, and releases the ref with its DOM node. SSR captures closed multiple query handling. Strict hydration retains the textarea, selection, focus, and open menu."
+        },
+        {
           "id": "lazy-paths",
           "title": "LoadData и завершение загрузки через options",
           "state": "supported",
@@ -6450,13 +6466,13 @@
         },
         {
           "id": "advanced-api",
-          "title": "React-specific APIs and generic semantic props",
+          "title": "React diagnostics and generic semantic props",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "React components and ref shapes, development warnings, and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, choiceTransitionName, and value field inference have their own verified entries."
+          "note": "React development warnings and fully generic semantic props remain open. Popup motion, popup alignment, renderEmpty, choiceTransitionName, value field inference, and the replacement editor have their own verified entries."
         },
         {
           "id": "choice-transition-option",

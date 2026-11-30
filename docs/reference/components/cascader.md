@@ -163,6 +163,32 @@ label and original labels and options for each hidden path. A custom
 replacing React's `cloneElement`. `inputElement` is absent when it is
 used.
 
+`components.input` replaces the editor inside the standard control. It
+accepts an HTML tag, a descriptor with its own props and ref, or a
+Snippet receiving `SelectInputContext`. Apply the context's attributes
+to the editor and use its `register` callback as an attachment. A handle
+can provide focus and blur for a composite editor. For a typed textarea,
+specialize the component as `Cascader<Place, false, 'value', HTMLTextAreaElement>`.
+`bind:inputElement` follows the registered editor and returns to an input
+when the replacement is removed. Descriptor props override generated
+attributes, and descriptor input and key handlers run before the field's
+handlers. A physical ref is released when its node is detached.
+
+A textarea retains the browser's arrow-key caret movement. When the menu
+is open, Up and Down also move through the rows. In a closed single-line
+editor, Down opens the menu. Open changes fire once per transition,
+including when pressing Enter or Space.
+
+With `multiple`, measuring a new search value can clear the authored
+inline width, as in rc-select. Single selection keeps that width. Custom
+`children` still replace the entire control. Ant Design also uses
+`children` as its root override, so `components.root` has no effect in
+Cascader.
+[React browser capture](../../../tests/browser/fixtures/ant-design-cascader-editor-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-cascader-editor-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/cascader/cascader-editor.spec.ts) ·
+[Package SSR](../../../tests/package/cascader/cascader-editor.ssr.test.ts)
+
 `getPopupContainer` receives the `.ant-select` root or, with custom
 `children`, the DOM trigger from the Snippet. `nativeElement` continues
 to refer to the wrapper `div`. The local getter overrides
@@ -220,8 +246,7 @@ the editor and shell through hydration.
 Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
 SSR avoids DOM access and `loadData` calls.
-React-specific components, refs and warnings, and fully generic semantic props
-remain open.
+React development warnings and fully generic semantic props remain open.
 
 A nonempty `prefixCls` sets the namespace for the Select control and
 Cascader columns or Panel. An empty value inherits independent shared

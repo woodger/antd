@@ -1,9 +1,10 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
+import type { DOMAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { SelectInputComponent } from '../select/select-components.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -230,7 +231,8 @@ export interface CascaderPanelProps<
 export interface CascaderProps<
   OptionType extends CascaderOptionData = CascaderOption,
   Multiple extends boolean = false,
-  ValueField extends string = string
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
 > extends Omit<
   CascaderPanelProps<OptionType, Multiple, ValueField>,
   'onkeydown' | 'onkeyup' | 'onfocus' | 'onblur' | 'style'
@@ -281,26 +283,29 @@ export interface CascaderProps<
   maxTagPlaceholder?: CascaderContent | Snippet<[CascaderOmittedTag<OptionType>[]]>;
   /** Svelte equivalent of React children. The native trigger receives handlers and ARIA attributes through the snippet. */
   children?: Snippet<[CascaderTriggerInfo]>;
+  /** Replaces the editor inside the standard control. Custom children replace the entire control. */
+  components?: { input?: SelectInputComponent<EditorElement>; };
   autoFocus?: boolean;
   showAction?: ('focus' | 'click')[];
   onInputKeyDown?: (event: KeyboardEvent) => void;
   tabIndex?: number;
   onkeydown?: (event: KeyboardEvent) => void;
   onkeyup?: (event: KeyboardEvent) => void;
-  onfocus?: HTMLInputAttributes['onfocus'];
-  onblur?: HTMLInputAttributes['onblur'];
+  onfocus?: DOMAttributes<EditorElement | HTMLInputElement>['onfocus'];
+  onblur?: DOMAttributes<EditorElement | HTMLInputElement>['onblur'];
   onPopupScroll?: HTMLAttributes<HTMLUListElement>['onscroll'];
-  /** The input ref is unavailable with custom children. */
-  inputElement?: HTMLInputElement;
+  /** The current editor, including the default input after a replacement is removed. */
+  inputElement?: NoInfer<EditorElement> | HTMLInputElement;
 }
 
 /** `multiple` selects the path shape and change callback for a Cascader configuration. */
 export type CascaderAutoProps<
   OptionType extends CascaderOptionData = CascaderOption,
-  ValueField extends string = string
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
 > =
-  | CascaderProps<OptionType, false, ValueField>
-  | (CascaderProps<OptionType, true, ValueField> & { multiple: true; });
+  | CascaderProps<OptionType, false, ValueField, EditorElement>
+  | (CascaderProps<OptionType, true, ValueField, EditorElement> & { multiple: true; });
 
 /** `multiple` selects the path shape and change callback for a panel configuration. */
 export type CascaderPanelAutoProps<

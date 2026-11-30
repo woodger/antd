@@ -1,7 +1,8 @@
 <script lang="ts" generics="
   OptionType extends CascaderOptionData = CascaderOption,
   Multiple extends boolean = false,
-  ValueField extends string = string
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
 ">
   import type { CascaderOption, CascaderOptionData, CascaderProps } from './cascader.types';
   import CascaderCore from './CascaderCore.svelte';
@@ -10,7 +11,7 @@
     nativeElement = $bindable(),
     inputElement = $bindable(),
     ...props
-  }: CascaderProps<OptionType, Multiple, ValueField> = $props();
+  }: CascaderProps<OptionType, Multiple, ValueField, EditorElement> = $props();
   let core = $state<InstanceType<typeof CascaderCore>>();
 
   export function focus(options?: FocusOptions) {
