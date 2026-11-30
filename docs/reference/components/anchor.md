@@ -40,11 +40,12 @@ link unset, and content unfixed. Focus stays on the link.
 
 ClassNames and styles accept an object or function of { props } for root, item,
 itemTitle, and indicator. ConfigProvider.anchor provides shared class, style,
-and semantic defaults. Undefined inherits the parent record. An explicit
-object, including {}, replaces it. Semantic classes accumulate. After component
-variables and computed max-height, root style order is context semantic,
-context plain, local semantic, then local plain. The callback receives
-current props with resolved direction and the existing native defaults.
+and semantic defaults. Plain style and each semantic style slot accept CSS text
+or a CSS object. Object layers merge by property. Undefined inherits the parent
+record. An explicit object, including {}, replaces it. Semantic classes
+accumulate. After component variables and computed max-height, root style order
+is context semantic, context plain, local semantic, then local plain. The callback
+receives current props with resolved direction and the existing native defaults.
 Class, rootClassName, and bind:nativeElement apply to the wrapper.
 ShowInkInFixed preserves the upstream ant-anchor-fixed class for false or
 affix=false. Theme and RTL inherit. The horizontal indicator uses offsetLeft

@@ -13,6 +13,16 @@ describe('Anchor configuration public package SSR', () => {
     });
   });
 
+  it('renders the CSS object root layers in the measured order', () => {
+    const sample = reference.cases.find(entry => entry.name === 'root-priority');
+    expect(sample).toBeDefined();
+
+    const { body } = render(AnchorConfigFixtures, { props: { sample, probeSSR: true } });
+
+    expect(body).toContain('background-color:#ffff00;margin-top:3px;padding-top:2px;max-height:223px');
+    expect(body).not.toContain('[object Object]');
+  });
+
   for (const sample of reference.cases) {
     it(`renders source semantic slots and native links without reading DOM for ${sample.name}`, () => {
       const { body } = render(AnchorConfigFixtures, { props: { sample, probeSSR: true } });
