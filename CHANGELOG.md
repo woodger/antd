@@ -23,6 +23,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve current Input, Input.Search, and TextArea text on native form reset,
+  following the original number and password rules.
 - Pass grouped page-size options to Pagination's Select `onChange` on a
   selection change.
 - Clear stale Message and Notification views when App replaces its root.

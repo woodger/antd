@@ -22,6 +22,15 @@ style, and hidden apply to the outermost element. ReadOnly, maxLength, autoCompl
 and autoFocus are additional camel-case aliases. Lowercase native attributes
 remain available. Size accepts medium, and htmlSize sets native size separately.
 
+In a native form, Input and Input.Search use the current text as the browser's
+reset value. `form.reset()` keeps that text available to `FormData` in the same
+call. When a number input has focus, reset uses the last committed default.
+Blurring the number input records its displayed value for subsequent resets.
+The Svelte `defaultvalue` prop sets an explicit browser reset value.
+A hidden password removes its value attribute, so native reset clears the
+displayed password. These resets leave change and clear callbacks idle.
+[React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
+
 Prefix and suffix accept scalars or snippets. Without affixes, clear, and count,
 Input renders one input. Prefix, suffix, clear, and count add ant-input-affix-wrapper.
 The suffix order is clear, count, then suffix content. Count and clear follow the

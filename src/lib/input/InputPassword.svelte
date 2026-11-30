@@ -5,7 +5,7 @@
 <script lang="ts">
   // Manages password visibility and delegates editing to Input. The ref points to the same text
   // editor.
-  import { onDestroy, untrack } from 'svelte';
+  import { untrack } from 'svelte';
   import Input from './Input.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
@@ -47,7 +47,6 @@
   const form = useForm();
   const field = useFormField();
   const slots = ['root', 'input', 'prefix', 'suffix', 'clear', 'count'] as const;
-  const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
   let input: {
     focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }): void;
     blur(): void;
@@ -119,27 +118,9 @@
     if (controlledVisible !== undefined) visible = controlledVisible;
   });
 
-  $effect(() => {
-    // React restores the value attribute when showing the password. Svelte updates only the property.
-    if (visible && inputElement)
-      inputElement.setAttribute('value', value ?? inputElement.value);
-  });
-
-  onDestroy(() => {
-    passwordTimers.forEach(clearTimeout);
-  });
-
   function handleVisibleChange() {
     if (blocked) {
       return;
-    }
-
-    if (visible) {
-      const timeout = setTimeout(() => {
-        passwordTimers.delete(timeout);
-        if (inputElement?.type === 'password') inputElement.removeAttribute('value');
-      });
-      passwordTimers.add(timeout);
     }
 
     const nextVisible = !visible;

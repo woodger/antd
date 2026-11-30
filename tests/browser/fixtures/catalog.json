@@ -1121,6 +1121,11 @@
     "root": "input-features-fixture"
   },
   {
+    "id": "input-native-reset",
+    "module": "./InputNativeResetFixtures.svelte",
+    "root": "input-native-reset-fixture"
+  },
+  {
     "id": "input-password",
     "module": "./InputPasswordFixtures.svelte",
     "root": "input-password-fixture"

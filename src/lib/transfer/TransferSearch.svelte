@@ -15,14 +15,6 @@
     'aria-label': accessibleName
   }: TransferSearchProps = $props();
   let localValue = $state('');
-  let inputElement = $state<HTMLInputElement>();
-
-  $effect(() => {
-    // A native form reset reads the value attribute. Keep it in sync with the controlled query.
-    if (inputElement && value !== undefined) {
-      inputElement.defaultValue = value;
-    }
-  });
 
   function updateLocalValue(next: string | undefined) {
     localValue = next ?? '';
@@ -46,7 +38,6 @@
   bind:value={() => value ?? localValue, updateLocalValue}
   {disabled}
   aria-label={accessibleName}
-  bind:inputElement
   allowClear
   prefix={searchIcon}
   onChange={handleChange}

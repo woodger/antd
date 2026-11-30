@@ -1,0 +1,635 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "textareaEdit": "Set the native textarea value and dispatch one bubbling input event",
+    "scripts": [
+      {
+        "archive": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "memberSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "archive": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "memberSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "archive": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "memberSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "captures": 2,
+    "captureSha256": "86745a5d0636542c05188108ef103164f2c95fc63ad093a1bb496cca4cad8fb6"
+  },
+  "cases": [
+    {
+      "profile": "input",
+      "controlled": false,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "initial",
+        "valueAttribute": "initial",
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited",
+        "formData": "edited"
+      },
+      "reset": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again",
+        "defaultValue": "again",
+        "valueAttribute": "again",
+        "focused": true,
+        "formData": "again",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "input",
+      "controlled": true,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "initial",
+        "valueAttribute": "initial",
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited",
+        "formData": "edited"
+      },
+      "reset": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again",
+        "defaultValue": "again",
+        "valueAttribute": "again",
+        "focused": true,
+        "formData": "again",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "textarea",
+      "controlled": false,
+      "initial": {
+        "value": "initial\nline",
+        "defaultValue": "initial\nline",
+        "valueAttribute": null,
+        "focused": false,
+        "formData": "initial\nline",
+        "events": []
+      },
+      "edited": {
+        "value": "edited\nline",
+        "defaultValue": "edited\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited\nline",
+        "formData": "edited\nline"
+      },
+      "reset": {
+        "value": "edited\nline",
+        "defaultValue": "edited\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again\nline",
+        "defaultValue": "again\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "again\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ],
+          [
+            "change",
+            "again\nline"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "textarea",
+      "controlled": true,
+      "initial": {
+        "value": "initial\nline",
+        "defaultValue": "initial\nline",
+        "valueAttribute": null,
+        "focused": false,
+        "formData": "initial\nline",
+        "events": []
+      },
+      "edited": {
+        "value": "edited\nline",
+        "defaultValue": "edited\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited\nline",
+        "formData": "edited\nline"
+      },
+      "reset": {
+        "value": "edited\nline",
+        "defaultValue": "edited\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again\nline",
+        "defaultValue": "again\nline",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "again\nline",
+        "events": [
+          [
+            "change",
+            "edited\nline"
+          ],
+          [
+            "change",
+            "again\nline"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "password",
+      "controlled": false,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "",
+        "formData": ""
+      },
+      "reset": {
+        "value": "",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "password",
+      "controlled": true,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "",
+        "formData": ""
+      },
+      "reset": {
+        "value": "",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "",
+        "defaultValue": "",
+        "valueAttribute": null,
+        "focused": true,
+        "formData": "",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "search",
+      "controlled": false,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "initial",
+        "valueAttribute": "initial",
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited",
+        "formData": "edited"
+      },
+      "reset": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again",
+        "defaultValue": "again",
+        "valueAttribute": "again",
+        "focused": true,
+        "formData": "again",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "search",
+      "controlled": true,
+      "initial": {
+        "value": "initial",
+        "defaultValue": "initial",
+        "valueAttribute": "initial",
+        "focused": false,
+        "formData": "initial",
+        "events": []
+      },
+      "edited": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "edited",
+        "formData": "edited"
+      },
+      "reset": {
+        "value": "edited",
+        "defaultValue": "edited",
+        "valueAttribute": "edited",
+        "focused": true,
+        "formData": "edited",
+        "events": [
+          [
+            "change",
+            "edited"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "again",
+        "defaultValue": "again",
+        "valueAttribute": "again",
+        "focused": true,
+        "formData": "again",
+        "events": [
+          [
+            "change",
+            "edited"
+          ],
+          [
+            "change",
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "number",
+      "controlled": false,
+      "initial": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": false,
+        "formData": "120",
+        "events": []
+      },
+      "edited": {
+        "value": "234",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "234",
+        "events": [
+          [
+            "change",
+            "234"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "120",
+        "formData": "120"
+      },
+      "reset": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "120",
+        "events": [
+          [
+            "change",
+            "234"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "120",
+        "events": [
+          [
+            "change",
+            "234"
+          ],
+          [
+            "change",
+            "345"
+          ]
+        ]
+      },
+      "blurred": {
+        "value": "456",
+        "formData": "456"
+      }
+    },
+    {
+      "profile": "number",
+      "controlled": true,
+      "initial": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": false,
+        "formData": "120",
+        "events": []
+      },
+      "edited": {
+        "value": "234",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "234",
+        "events": [
+          [
+            "change",
+            "234"
+          ]
+        ]
+      },
+      "immediate": {
+        "value": "120",
+        "formData": "120"
+      },
+      "reset": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "120",
+        "events": [
+          [
+            "change",
+            "234"
+          ]
+        ]
+      },
+      "clicked": {
+        "value": "120",
+        "defaultValue": "120",
+        "valueAttribute": "120",
+        "focused": true,
+        "formData": "120",
+        "events": [
+          [
+            "change",
+            "234"
+          ],
+          [
+            "change",
+            "345"
+          ]
+        ]
+      },
+      "blurred": {
+        "value": "456",
+        "formData": "456"
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 <script lang="ts">
   // Coordinates the native editor with value, clearing, the counter, and FormItem. The public ref
   // delegates to the same input.
-  import { onDestroy, onMount, tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -98,9 +98,18 @@
   let keyLock = false;
   let alive = true;
   let affix = $state<HTMLSpanElement>();
+  let numberResetValue = $state<string>();
   const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
 
   let text = $derived(String(value ?? (useDefault ? initialDefault : '') ?? ''));
+  let nativeType = $derived(type?.toLowerCase());
+  let explicitResetValue = $derived(attributes.defaultvalue);
+  let resetValue = $derived.by(() => {
+    if (nativeType === 'password') return '';
+    if (explicitResetValue !== undefined) return explicitResetValue;
+
+    return nativeType === 'number' ? numberResetValue ?? text : text;
+  });
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let blocked = $derived(
@@ -210,7 +219,28 @@
     }
   });
 
-  onMount(removePasswordAttribute);
+  $effect.pre(() => {
+    if (nativeType !== 'number' || explicitResetValue !== undefined) {
+      numberResetValue = undefined;
+      return;
+    }
+
+    const element = inputElement;
+    const next = text;
+    if (element?.matches(':focus')) {
+      // As in React, changing the default while editing a number can change its native draft.
+      if (untrack(() => numberResetValue === undefined)) {
+        numberResetValue = element.defaultValue;
+      }
+      return;
+    }
+
+    numberResetValue = next;
+  });
+
+  $effect(() => {
+    if (nativeType === 'password' && inputElement) removePasswordAttribute();
+  });
 
   onDestroy(() => {
     alive = false;
@@ -279,6 +309,23 @@
     onClear?.();
   }
 
+  function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement; }) {
+    focused = false;
+    keyLock = false;
+
+    if (nativeType === 'number' && explicitResetValue === undefined) {
+      const element = event.currentTarget;
+      const next = element.value;
+      numberResetValue = next;
+      if (element.defaultValue !== next) element.defaultValue = next;
+    }
+
+    removePasswordAttribute();
+    field?.onBlur();
+    onBlur?.(event);
+    onblur?.(event);
+  }
+
   function focusOnClick(element: HTMLSpanElement) {
     const click = (event: MouseEvent) => {
       if (element.contains(event.target as Node))
@@ -342,6 +389,7 @@
     name={name ?? field?.name}
     {type}
     value={text}
+    defaultValue={resetValue}
     size={htmlSize}
     required={attributes.required ?? field?.required}
     disabled={blocked}
@@ -390,14 +438,7 @@
         onFocus?.(event);
         onfocus?.(event);
       }}
-    onblur={event => {
-        focused = false;
-        keyLock = false;
-        removePasswordAttribute();
-        field?.onBlur();
-        onBlur?.(event);
-        onblur?.(event);
-      }}
+    onblur={handleBlur}
     oncompositionstart={event => {
         composing = true;
         onCompositionStart?.(event);

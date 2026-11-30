@@ -8,6 +8,13 @@ input. Programmatic values can exceed it. DefaultValue is captured on creation
 and value takes precedence. After an edit, value=undefined clears the field as
 in the local Input.
 
+In a native form, `form.reset()` uses the current text as the reset value,
+including line breaks. The Svelte `defaultvalue` prop sets an explicit reset
+value. `FormData` can read the result immediately. The reset leaves
+change callbacks idle. Ant Design `Form.resetFields()` uses the form model's
+initial value.
+[React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
+
 OnValueChange receives a string on each input before native oninput. Onchange
 is the native change event at commit. Onselect, onbeforeinput, composition,
 and keyboard events reach the textarea. OnPressEnter precedes onkeydown except
