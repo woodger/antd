@@ -1,10 +1,9 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
-export type DescriptionsContent = string | number | boolean | null | Snippet;
+export type DescriptionsContent = Exclude<RenderEmptyContent, undefined>;
 export type DescriptionsCellSlots<Value = string> = Partial<Record<'label' | 'content', Value>>;
 export type DescriptionsSlots<Value = string> = Partial<
   Record<'root' | 'header' | 'title' | 'extra' | 'label' | 'content', Value>

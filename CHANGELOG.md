@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Render structured Descriptions titles, extras, labels, and values.
 - Render direct Menu expand icons and inherit branch overrides through nested submenus.
 - Render structured Menu icons, extras, tooltip titles, and overflow indicators.
 - Render structured Pagination navigation icons and quick-jump labels.

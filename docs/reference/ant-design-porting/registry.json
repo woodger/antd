@@ -19858,7 +19858,23 @@
             "src/lib/descriptions/descriptions.ssr.test.ts",
             "tests/browser/descriptions/descriptions.spec.ts"
           ],
-          "note": "Нативные table/tbody/tr/th/td; label/children/title/extra принимают text/number/Snippet. React Descriptions.Item не исполнялся в upstream: вместо JSX sugar используется items."
+          "note": "Нативные table/tbody/tr/th/td; label/children/title/extra принимают text/number/Snippet и вложенные массивы. React Descriptions.Item не исполнялся в upstream: вместо JSX sugar используется items."
+        },
+        {
+          "id": "structured-content",
+          "title": "Structured description headers and cell contents",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/descriptions/descriptions.types.ts",
+            "src/lib/descriptions/Descriptions.svelte",
+            "src/lib/descriptions/DescriptionsCell.svelte",
+            "tests/browser/fixtures/ant-design-descriptions-content-reference.json",
+            "tests/browser/descriptions/descriptions-content.spec.ts",
+            "tests/package/descriptions/descriptions-content.ssr.test.ts",
+            "docs/reference/components/descriptions.md"
+          ],
+          "note": "Официальный UMD 6.6.8: вложенные массивы в title/extra/label/children, 0 как текст, массив без дочерних узлов сохраняет slot. Три профиля сопоставляют теги, colSpan и точный текст при смене заголовка и подписи, включая bordered RTL и vertical LTR. Пакетный SSR и строгая hydration сохраняют выбранный DOM, черновик, выделение и фокус. Кнопка заголовка обрабатывает Enter, поле сохраняет FormData. Раскладка и responsive remount contract прежние."
         },
         {
           "id": "responsive",
