@@ -1,9 +1,11 @@
 # Anchor
 
 `Anchor` takes items with key, href, title, target, class, nested children,
-replace, and targetOffset. Title accepts text, a number, or a snippet.
-Horizontal mode omits nested items. Native anchors retain Tab and Enter
-without additional keyboard handling.
+replace, and targetOffset. Titles accept text, numbers, snippets, and nested
+arrays of those values. Boolean and nullish entries render nothing. A string
+title also sets the native `title` attribute. `onClick` receives the original
+title value. Horizontal mode omits nested items. Native anchors retain Tab and
+Enter without additional keyboard handling.
 
 ```svelte
 <Anchor affix={false} showInkInFixed items={[
@@ -102,6 +104,10 @@ indicator, and production hydration. The anchor and anchor-prefix recipes
 contain 22 rules. The latter keeps a module template for local classes.
 [Official UMD token and geometry data](../../../src/lib/theme/theme-anchor-tokens-reference.test.ts) · [Browser comparison](../../../tests/browser/anchor/anchor-theme.spec.ts)
 The prefix fixture is `?fixture=anchor-prefix`. [Browser](../../../tests/browser/anchor/anchor-prefix.spec.ts) · [SSR](../../../tests/package/anchor/anchor-prefix.ssr.test.ts)
+
+The structured title checks compare accessible link names, updates, focus,
+and callback order with Ant Design 6.6.8. They also verify strict hydration
+of a focused server-rendered link. [Reference](../../../tests/browser/fixtures/ant-design-anchor-content-reference.json) · [Browser](../../../tests/browser/anchor/anchor-content.spec.ts) · [SSR](../../../tests/package/anchor/anchor-content.ssr.test.ts)
 
 Item links use linkDecoration, linkHoverDecoration, and linkFocusDecoration
 without cssVar too. Defaults are none. User variables and inline styles.itemTitle

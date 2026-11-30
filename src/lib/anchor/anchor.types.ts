@@ -1,9 +1,9 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { AffixProps } from '../affix/affix.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 export type AnchorContainer = HTMLElement | Window;
-export type AnchorContent = string | number | boolean | null | undefined | Snippet;
+export type AnchorContent = RenderEmptyContent;
 export type AnchorDirection = 'vertical' | 'horizontal';
 export type AnchorSlots<Value = string> = Partial<
   Record<'root' | 'item' | 'itemTitle' | 'indicator', Value>

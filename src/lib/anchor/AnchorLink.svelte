@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useAnchor } from './anchor-context';
   import { useConfig } from '../config-provider/config-context';
   import type { AnchorItem } from './anchor.types';
@@ -55,7 +56,9 @@
     data-ant-anchor-link-title
     data-ant-anchor-title-active={context?.activeLink === href || undefined}
     {href} {target} title={typeof title === 'string' ? title : undefined} onclick={click}>
-    {#if typeof title === 'function'}{@render title()}{:else if title !== true && title !== false}{title ?? ''}{/if}
+    {#if typeof title === 'function'}{@render title()}
+    {:else if Array.isArray(title)}<RenderContent value={title} />
+    {:else if typeof title !== 'boolean'}{title ?? ''}{/if}
   </a>
   {#if context?.direction !== 'horizontal'}{@render children?.()}{/if}
 </div>

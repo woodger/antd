@@ -2946,6 +2946,20 @@
           "note": "Нативные ссылки, raw fragment regexp, 450ms cubic scroll, offset приоритеты, mapped highlight с raw callbacks и отмена анимации. Horizontal скрывает вложенность."
         },
         {
+          "id": "structured-titles",
+          "title": "Structured link titles and original onClick content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/anchor/AnchorLink.svelte",
+            "src/lib/anchor/anchor.types.ts",
+            "tests/browser/fixtures/ant-design-anchor-content-reference.json",
+            "tests/browser/anchor/anchor-content.spec.ts",
+            "tests/package/anchor/anchor-content.ssr.test.ts"
+          ],
+          "note": "Вложенные массивы AnchorContent сохраняют порядок текста, числа и snippets. Булевы и nullish элементы не видны. Только строковый title задаёт нативный атрибут. onClick получает исходный title до смены active link и истории. Замеры UMD для vertical LTR и horizontal RTL подтверждают обновление подписи без замены ссылки, сохранение фокуса и Enter с replace. В horizontal вложенные ссылки опущены, исходное предупреждение записано. Пакет проверяется в SSR и строгой hydration."
+        },
+        {
           "id": "presentation",
           "title": "Affix, indicator, semantic styles, SSR/RTL",
           "state": "supported",
