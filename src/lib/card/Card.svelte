@@ -8,13 +8,14 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
-  import { cardHasContent, cardTabItems } from './card.engine';
+  import { cardHasBody, cardHasContent, cardTabItems } from './card.engine';
   import { cardSemantics } from './card-semantic.engine';
   import { connectCardGrid } from './card.dom';
   import { createSkeletonFocus } from '../skeleton/skeleton.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
   import Skeleton from '../skeleton/Skeleton.svelte';
   import Tabs from '../tabs/Tabs.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import type { CardContent, CardProps } from './card.types';
 
   let {
@@ -100,7 +101,12 @@
   });
   $effect(() => {
     const node = body;
-    if (node && !loading) {
+    if (!node) {
+      detectedGrid = false;
+      return;
+    }
+
+    if (!loading) {
       return untrack(() => connectCardGrid(node, value => {
         detectedGrid = value;
       }));
@@ -131,7 +137,9 @@
 </style>
 
 {#snippet value(node: CardContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
   data-ant-card-root data-ant-card-loading={loading || undefined}
@@ -170,11 +178,11 @@
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}
     style={inlineStyleText(slots.cover) || undefined}>{@render value(cover)}</div>{/if}
-  {#if loading || children}
+  {#if loading || cardHasBody(children)}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Holds focus while Skeleton replaces the content.) -->
     <div data-ant-card-part="body" bind:this={body} class={[`${prefixCls}-body`, classes.body]}
       style={inlineStyleText(slots.body)} tabindex="-1" aria-busy={loading || undefined}>
-      {#if loading}<Skeleton active title={false} paragraph={{ rows: 4 }} />{:else}{@render children?.()}{/if}
+      {#if loading}<Skeleton active title={false} paragraph={{ rows: 4 }} />{:else}{@render value(children)}{/if}
     </div>
   {/if}
   {#if actions?.length}<ul class={[`${prefixCls}-actions`, classes.actions]}

@@ -4900,6 +4900,22 @@
       ],
       "features": [
         {
+          "id": "structured-tabs-content",
+          "title": "Составные подписи, панели, иконки и боковые слоты Tabs",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsNav.svelte",
+            "src/lib/tabs/TabsPanel.svelte",
+            "src/lib/tabs/TabsOverflow.svelte",
+            "docs/reference/components/tabs.md",
+            "tests/browser/fixtures/ant-design-tabs-content-reference.json",
+            "tests/browser/tabs/tabs-content.spec.ts",
+            "tests/package/tabs/tabs-content.ssr.test.ts"
+          ],
+          "note": "Общий RenderEmptyContent работает в подписях, внутри панели, в edit/More controls и в пунктах меню. Стороны tabBarExtraContent принимают массивы, прямой массив сохраняет семантику source rc-tabs 1.13.0. Нулевой icon выводится без слота, массив [0] — внутри слота. Два UMD-профиля и пакетный SSR сверяют порядок, пробелы, черновик и выделение текста, выбор из More и add/remove callbacks. Нативная декоративная оболочка icon и ID сохранены."
+        },
+        {
           "id": "core-v1",
           "title": "Согласованные native tabs, выбор, keyboard/focus и lifecycle панелей",
           "state": "supported",
@@ -19062,6 +19078,22 @@
         "tests/package/card/card-descriptions-css-object.ssr.test.ts"
       ],
       "features": [
+        {
+          "id": "structured-card-content",
+          "title": "Составные слоты и тело Card, Meta и Grid",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/card/Card.svelte",
+            "src/lib/card/CardMeta.svelte",
+            "src/lib/card/CardGrid.svelte",
+            "docs/reference/components/card.md",
+            "tests/browser/fixtures/ant-design-card-content-reference.json",
+            "tests/browser/card/card-content.spec.ts",
+            "tests/package/card/card-content.ssr.test.ts"
+          ],
+          "note": "Title/extra/cover/actions, Meta и children Card/Grid используют RenderEmptyContent. Body следует source child count: ноль и пустая строка учитываются, массив пустых детей не создаёт body. Очистка body сбрасывает его наблюдаемое состояние Grid. Два UMD-профиля проверяют стили, ноль, отсутствие body, Skeleton, реактивные слоты, дочерние Tabs и действия, редактирование и сохранение DOM/фокуса. Пакетный SSR проверяет Card/Meta/Grid и прохождение подписей в Tabs."
+        },
         {
           "id": "compound-members",
           "title": "Card.Grid, Card.Meta",

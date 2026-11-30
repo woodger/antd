@@ -2,6 +2,7 @@
   // Routes tab focus and actions by key. Custom cells register for the same keyboard navigation.
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import TabsOverflow from './TabsOverflow.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { connectTabsNav, connectTabsScroll, revealTab } from './tabs.dom';
   import { getTabsIndicatorStyle, isTabsIndicatorStyleEqual } from './tabs-indicator.engine';
   import type { TabsIndicatorOffset, TabsIndicatorStyle } from './tabs-indicator.engine';
@@ -14,7 +15,7 @@
     getTabsNavigationKey,
     isTabsItemRemovable
   } from './tabs.engine';
-  import type { TabsContent, TabsItem } from './tabs.types';
+  import type { TabsContent, TabsExtraContent, TabsItem } from './tabs.types';
   import type { TabsNavContext, TabsTabAttributes, TabsTabBarProps } from './tabs-nav.types';
 
   let { bar, context }: { bar: TabsTabBarProps<CSSStyle>; context: TabsNavContext; } = $props();
@@ -55,12 +56,14 @@
   let headerStyle = $derived(inlineStyleText(slots.header, bar.style) || undefined);
   let indicatorStyle = $derived(inlineStyleText(inkBarStyle, slots.indicator) || undefined);
   let removeStyle = $derived(inlineStyleText(slots.remove) || undefined);
-  let extraLeft = $derived(
-    bar.extra && typeof bar.extra === 'object' ? bar.extra.left : undefined
-  );
-  let extraRight = $derived(
-    bar.extra && typeof bar.extra === 'object' ? bar.extra.right : bar.extra
-  );
+  let extra = $derived(bar.extra);
+  let extraLeft = $derived(isExtraSlots(extra) ? extra.left : undefined);
+  let extraRight = $derived(isExtraSlots(extra) ? extra.right : extra);
+
+  /** The source treats objects as side slots. A bare array has no left or right field. */
+  function isExtraSlots(content: TabsExtraContent): content is Exclude<TabsExtraContent, TabsContent> {
+    return content !== null && typeof content === 'object';
+  }
 
   onMount(() => context.register({
     get element() { return element; },
@@ -457,7 +460,14 @@
 </style>
 
 {#snippet value(node: TabsContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
+{/snippet}
+
+{#snippet tabLabel(item: TabsItem)}
+  {#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render value(item.icon)}</span>
+  {:else if typeof item.icon === 'number'}{item.icon}{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span>
 {/snippet}
 
 {#snippet tabButton(
@@ -468,9 +478,9 @@
 )}
   <button {...attributes} {...overrides}>
     {#if editing}
-      {#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render item.icon()}</span>{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span>
+      {@render tabLabel(item)}
     {:else}
-      <span data-ant-tabs-part="tab-btn" class={`${prefixCls}-tab-btn`}>{#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render item.icon()}</span>{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span></span>
+      <span data-ant-tabs-part="tab-btn" class={`${prefixCls}-tab-btn`}>{@render tabLabel(item)}</span>
     {/if}
   </button>
 {/snippet}

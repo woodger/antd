@@ -2,6 +2,7 @@
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
   import { flushSync, onDestroy, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { encodeDomIdKey } from '../dom-id';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
@@ -700,7 +701,9 @@
 </style>
 
 {#snippet value(node: TabsContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet menu()}

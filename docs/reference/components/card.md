@@ -17,16 +17,19 @@ action beside the title.
 </Card>
 ```
 
-Title, extra, cover, actions, and Meta.avatar, title, and description accept
-text, numbers, booleans, or snippets. Zero and true count as present, and
-booleans render no text. Card and Grid children are snippets. All three
+Title, extra, cover, each action, and Meta avatar, title, and description
+accept strings, numbers, booleans, null, Snippets, and nested read-only arrays.
+Zero, true, and an empty array count as present in these slots. Booleans
+render no text. Card and Grid children accept the same content. All three
 components support native attributes, class, style, and bind:nativeElement.
 Card also accepts rootClassName. Roots stay divs. Actions use ul, li, and span
 with equal shares of the width. Use native buttons and links for interactive
 action content. Hoverable changes styling and leaves the container's role
 and keyboard behavior alone.
 
-An empty Card omits its body. Loading replaces children with an active Skeleton
+An empty Card omits its body. Zero and an empty string count as children.
+Arrays containing only booleans, nullish values, and empty arrays omit the body.
+Loading replaces children with an active Skeleton
 with four lines and no title. Header, cover, and actions stay in place.
 The replaced content loses its state, as in upstream. Focus from inside the
 body is parked on body with tabindex=-1 and aria-busy. Unmount restores focus
@@ -93,8 +96,9 @@ geometry until mount. A direct-child MutationObserver then updates
 ant-card-contain-grid. Cleanup removes the observer and ignores pending callbacks.
 Use containGrid=true for the exact SSR class and initial loading with Grid.
 False disables detection. This adapts opaque snippets to the Grid structure.
-The flag persists while an already visible Grid is loading. Meta outside
-Card omits standalone styles, as upstream does.
+The flag persists while an already visible Grid is loading and clears when
+the body is removed. Meta outside Card omits standalone styles, as upstream does.
+[Structured content tests](../../../tests/browser/card/card-content.spec.ts)
 
 TabList supplies Tabs headers, and Card children still render the body.
 Selection supports bind:activeTabKey and onTabChange. DefaultActiveTabKey,

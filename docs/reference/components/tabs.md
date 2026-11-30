@@ -23,10 +23,11 @@
 />
 ```
 
-`items` accepts a readonly array of `TabsItem`: a string `key`,
-`label` (string, number, boolean, `null`, or passive Snippet),
-optional `children` (a Snippet), `icon`, `disabled`, `forceRender`,
-`destroyOnHidden`, `closable`, and `closeIcon`. Keys identify panels
+`items` accepts a readonly array of `TabsItem`. Each item has a string `key`
+and a `label`. Optional fields include `children`, `icon`, `disabled`,
+`forceRender`, `destroyOnHidden`, `closable`, and `closeIcon`. Labels, panel
+content, and icons accept strings, numbers, booleans, null, Snippets, and
+nested read-only arrays. Keys identify panels
 across reordering, preserving content and focus. The empty string
 is valid. The first occurrence of a duplicate key wins. Icons
 are decorative. Labels must give tabs accessible names and contain
@@ -249,12 +250,16 @@ a CSS object for the entire header including extra content. Root
 `style` applies separately. For example,
 `<Tabs {items} centered tabBarGutter={12} tabBarStyle="margin-bottom:8px" />`.
 
-`tabBarExtraContent` sets the right slot or `{ left, right }`
-with a string, number, boolean, or Snippet. These slots sit
+`tabBarExtraContent` sets the right slot or `{ left, right }`.
+Pass arrays through `left` or `right` to render their contents.
+The source interprets a bare array as a side record with no slot fields.
+The slots sit
 outside the tablist and allow native interactive controls.
 Arrow navigation excludes them. As in `@rc-component/tabs`
 1.13.0, falsy extra content including 0 creates no wrapper.
-Numeric `label=0` still renders.
+Numeric `label=0` still renders. `icon=0` renders before the label without
+an icon wrapper. `icon={[0]}` renders zero in the decorative icon slot.
+[Structured content tests](../../../tests/browser/tabs/tabs-content.spec.ts)
 
 In editable-card mode, `onEdit(target, action)` requests a change
 from the owner. Add receives a native click event and remove

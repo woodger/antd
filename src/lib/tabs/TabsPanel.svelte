@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { flushSync, untrack, type Snippet } from 'svelte';
+  import { flushSync, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { createTabsPaneMotion, type TabsPaneMotionState } from './tabs-motion.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import type { TabsPaneMotion } from './tabs-motion.types';
+  import type { TabsContent } from './tabs.types';
 
   let {
     prefixCls = 'ant-tabs',
@@ -24,7 +26,7 @@
     labelledBy: string;
     itemKey: string;
     active: boolean;
-    children?: Snippet;
+    children?: TabsContent;
     forceRender?: boolean;
     destroyOnHidden?: boolean;
     class?: string;
@@ -125,5 +127,6 @@
     hiddenClass,
     motionState.className
   ]} style={inlineStyleText(style, motionStyle) || undefined}>
-  {#if renderContent}<div class={`${prefixCls}-content-inner`} {@attach rememberContent}>{@render children?.()}</div>{/if}
+  {#if renderContent}<div class={`${prefixCls}-content-inner`} {@attach rememberContent}>{#if typeof children === 'function'}{@render children()}
+    {:else if children !== undefined}<RenderContent value={children} />{/if}</div>{/if}
 </div>

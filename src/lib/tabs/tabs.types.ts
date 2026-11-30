@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
 import type { TabsRenderTabBar } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
@@ -9,7 +9,7 @@ import type { CSSStyle } from '../style/inline-style.types';
 export type TabsType = 'line' | 'card' | 'editable-card';
 export type TabsPlacement = 'top' | 'bottom' | 'start' | 'end';
 export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
-export type TabsContent = string | number | boolean | null | Snippet;
+export type TabsContent = RenderEmptyContent;
 export type TabsExtraContent = TabsContent | { left?: TabsContent; right?: TabsContent; };
 export type TabsIndicatorSize = number | ((origin: number) => number);
 
@@ -95,8 +95,8 @@ export interface TabsMoreProps {
 export interface TabsItem {
   key: string;
   label: TabsContent;
-  children?: Snippet;
-  icon?: Snippet;
+  children?: TabsContent;
+  icon?: TabsContent;
   /** Detailed panel class after classNames.content; does not change tab title. */
   className?: string;
   /** Panel styles after styles.content and before motion styles. */

@@ -1,4 +1,3 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
@@ -35,12 +34,12 @@ export type CardMetaSemantic<Value = string> = CardMetaSlots<Value>
 export interface CardTabItem extends Omit<TabsItem, 'label'> {
   label?: TabsContent;
 }
-/** Card with title, extra, actions, and tabs. Content is retained while loading. */
+/** Card with title, extra, actions, and tabs. Loading replaces the body content. */
 export interface CardProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'title' | 'class' | 'style'
 > {
-  children?: Snippet;
+  children?: CardContent;
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */
   prefixCls?: string;
   title?: CardContent;
@@ -78,7 +77,7 @@ export interface CardGridProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'class' | 'style'
 > {
-  children?: Snippet;
+  children?: CardContent;
   /** Base Card prefix. undefined inherits the owning Card's prefix. An empty string uses ConfigProvider. */
   prefixCls?: string;
   /** @defaultValue true */
