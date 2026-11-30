@@ -1,18 +1,20 @@
 import type { Snippet } from 'svelte';
 import type { HTMLFieldsetAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type RadioValue = string | number | boolean;
 export type RadioContent = string | number | null | undefined | Snippet;
 
-export interface RadioSemanticSlots {
-  root?: string;
-  icon?: string;
-  label?: string;
+export interface RadioSemanticSlots<Value = string> {
+  root?: Value;
+  icon?: Value;
+  label?: Value;
 }
 
 /** The function receives actual Svelte checked/disabled/value/name, including the local state. */
-export type RadioSemantic = RadioSemanticSlots | ((info: { props: RadioProps; }) => RadioSemanticSlots);
+export type RadioSemantic<Value = string> = RadioSemanticSlots<Value>
+  | ((info: { props: RadioProps; }) => RadioSemanticSlots<Value>);
 
 /** Event Ant Design with the original value type; nativeEvent — this DOM change. */
 export interface RadioChangeEvent<Value extends RadioValue = RadioValue> {
@@ -33,7 +35,7 @@ export interface RadioRef {
 /** Native radio with typical value and bind:checked outside RadioGroup. */
 export interface RadioProps extends Omit<
   HTMLInputAttributes,
-  'type' | 'value' | 'checked' | 'children' | 'class' | 'size'
+  'type' | 'value' | 'checked' | 'children' | 'class' | 'style' | 'size'
 > {
   /** @defaultValue 'on' */
   value?: RadioValue;
@@ -58,8 +60,9 @@ export interface RadioProps extends Omit<
   /** Base prefix without -button; empty/undefined inherit ConfigProvider. */
   prefixCls?: string;
   classNames?: RadioSemantic;
-  styles?: RadioSemantic;
+  styles?: RadioSemantic<CSSStyle>;
   class?: string;
+  style?: CSSStyle;
   rootClassName?: string;
   /** Bindable internal span; coincides with ref.nativeElement and purifies at unmount. */
   nativeElement?: HTMLSpanElement;
@@ -77,7 +80,7 @@ export interface RadioOption<Value extends RadioValue = string> {
   disabled?: boolean;
   id?: string;
   title?: string;
-  style?: string;
+  style?: CSSStyle;
   className?: string;
   required?: boolean;
   onChange?: (event: RadioChangeEvent) => void;
@@ -86,7 +89,7 @@ export interface RadioOption<Value extends RadioValue = string> {
 /** A single choice of typical value through an independent native radio group. */
 export interface RadioGroupProps<Value extends RadioValue = string> extends Omit<
   HTMLFieldsetAttributes,
-  'children' | 'class' | 'onchange'
+  'children' | 'class' | 'style' | 'onchange'
 > {
   /** Non-empty options take precedence over children; an empty array leaves a snippet. */
   options?: readonly (Value | RadioOption<Value>)[];
@@ -121,6 +124,7 @@ export interface RadioGroupProps<Value extends RadioValue = string> extends Omit
   /** Bindable fieldset; preserves native disabled, validation and form association. */
   nativeElement?: HTMLFieldSetElement;
   class?: string;
+  style?: CSSStyle;
   rootClassName?: string;
 }
 
@@ -130,7 +134,7 @@ export interface RadioGroupProps<Value extends RadioValue = string> extends Omit
  */
 export interface RadioConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: RadioSemantic;
-  styles?: RadioSemantic;
+  styles?: RadioSemantic<CSSStyle>;
 }

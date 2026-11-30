@@ -8,6 +8,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { getSwitchPrefixCss } from './switch-prefix.engine';
@@ -56,13 +57,16 @@
     ? config.switch.styles(info) : config.switch?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
-  let rootStyle = $derived([
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles?.root,
     config.switch?.style,
     localStyles?.root,
     props.style
-  ].filter(Boolean).join(';') || undefined);
+  ) || undefined);
+  let contentStyle = $derived(inlineStyleText(
+    contextStyles?.content, localStyles?.content
+  ) || undefined);
   let blurCallbacks = untrack(() => ({ onBlur: props.onBlur, onblur: props.onblur }));
   const owned = new Set([
     'checked', 'value', 'defaultChecked', 'defaultValue', 'nativeElement', 'ref', 'loading',
@@ -247,18 +251,18 @@
   onblur={handleBlur}
 >
   <span class={[`${prefix}-handle`, contextClasses?.indicator, localClasses?.indicator]}
-    style={[contextStyles?.indicator, localStyles?.indicator].filter(Boolean).join(';') || undefined}
+    style={inlineStyleText(contextStyles?.indicator, localStyles?.indicator) || undefined}
     aria-hidden="true">
     {#if props.loading}<span class={`${prefix}-loading-icon anticon`}><Icon name="loading" /></span>{/if}
   </span>
   <span class={`${prefix}-inner`} aria-hidden="true">
     <span class={[`${prefix}-inner-checked`, contextClasses?.content, localClasses?.content]}
-      style={[contextStyles?.content, localStyles?.content].filter(Boolean).join(';') || undefined}>
+      style={contentStyle}>
       {#if typeof props.checkedChildren === 'function'}{@render props.checkedChildren()}
       {:else}{props.checkedChildren ?? ''}{/if}
     </span>
     <span class={[`${prefix}-inner-unchecked`, contextClasses?.content, localClasses?.content]}
-      style={[contextStyles?.content, localStyles?.content].filter(Boolean).join(';') || undefined}>
+      style={contentStyle}>
       {#if typeof props.unCheckedChildren === 'function'}{@render props.unCheckedChildren()}
       {:else}{props.unCheckedChildren ?? ''}{/if}
     </span>

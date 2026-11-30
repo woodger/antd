@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type SwitchSize = 'small' | 'medium';
 export type SwitchContent = string | number | null | undefined | Snippet;
@@ -9,20 +10,20 @@ export type SwitchEvent = (MouseEvent | KeyboardEvent) & {
 export type SwitchChangeEventHandler = (checked: boolean, event: SwitchEvent) => void;
 export type SwitchClickEventHandler = SwitchChangeEventHandler;
 
-export interface SwitchSemanticSlots {
-  root?: string;
-  content?: string;
-  indicator?: string;
+export interface SwitchSemanticSlots<Value = string> {
+  root?: Value;
+  content?: Value;
+  indicator?: Value;
 }
 
-export type SwitchSemantic = SwitchSemanticSlots | ((info: {
+export type SwitchSemantic<Value = string> = SwitchSemanticSlots<Value> | ((info: {
   props: Omit<SwitchProps, 'size'> & { size?: SwitchSize | 'large'; };
-}) => SwitchSemanticSlots);
+}) => SwitchSemanticSlots<Value>);
 
 /** Native Switch button with Svelte bindings, source callbacks and previous form/reset contracts. */
 export interface SwitchProps extends Omit<
   HTMLButtonAttributes,
-  'type' | 'value' | 'children' | 'class' | 'onchange'
+  'type' | 'value' | 'children' | 'class' | 'style' | 'onchange'
 > {
   /** Bindable; a certain checked takes precedence over value. */
   checked?: boolean | undefined;
@@ -52,11 +53,12 @@ export interface SwitchProps extends Omit<
   prefixCls?: string;
   rootClassName?: string;
   classNames?: SwitchSemantic;
-  styles?: SwitchSemantic;
+  styles?: SwitchSemantic<CSSStyle>;
   /** Bindable native button; focus/blur is also available via bind:this. */
   nativeElement?: HTMLButtonElement;
   ref?: HTMLButtonElement;
   class?: string;
+  style?: CSSStyle;
 }
 
 /**
@@ -65,7 +67,7 @@ export interface SwitchProps extends Omit<
  */
 export interface SwitchConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SwitchSemantic;
-  styles?: SwitchSemantic;
+  styles?: SwitchSemantic<CSSStyle>;
 }

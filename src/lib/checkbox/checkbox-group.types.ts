@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLFieldsetAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { CheckboxChangeEvent, CheckboxContent } from './checkbox.types';
 
 export type CheckboxGroupValue = string | number | boolean;
@@ -11,7 +12,7 @@ export interface CheckboxGroupOption<Value extends CheckboxGroupValue = string> 
   id?: string;
   title?: string;
   className?: string;
-  style?: string;
+  style?: CSSStyle;
   required?: boolean;
   onChange?: (event: CheckboxChangeEvent) => void;
 }
@@ -23,7 +24,7 @@ export type CheckboxOptionType<Value extends CheckboxGroupValue = CheckboxGroupV
 /** Typed array of values and independent native checkboxes for FormData. */
 export interface CheckboxGroupProps<Value extends CheckboxGroupValue = string> extends Omit<
   HTMLFieldsetAttributes,
-  'children' | 'class' | 'onchange'
+  'children' | 'class' | 'style' | 'onchange'
 > {
   /** Nonempty options override children. Nullish entries and values are skipped. */
   options?: readonly (Value | CheckboxGroupOption<Value> | null | undefined)[];
@@ -42,4 +43,5 @@ export interface CheckboxGroupProps<Value extends CheckboxGroupValue = string> e
   /** Bindable fieldset with the existing native form, reset, and disabled contracts. */
   nativeElement?: HTMLFieldSetElement;
   class?: string;
+  style?: CSSStyle;
 }

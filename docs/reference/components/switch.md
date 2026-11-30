@@ -78,6 +78,8 @@ Zero is preserved. ConfigProvider.switch sets class, style, and semantic root,
 content, and indicator slots. Nested providers inherit them. ClassNames and
 styles accept objects or functions of props with resolved size and disabled.
 Content applies to both internal labels, and indicator applies to the handle.
+Direct and semantic styles accept CSS objects and CSS text. An empty or null
+property clears the inherited declaration.
 Root style order is config.styles.root, config.style, styles.root, then style.
 PrefixCls changes classes and connects extracted CSS. RootClassName applies to
 the button.

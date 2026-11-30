@@ -13,8 +13,8 @@ Use RadioGroup for a shared typed value. `RadioGroupProps<Value>` and
 `RadioOption<Value>` accept strings, numbers, and booleans. `options`
 contains primitives or
 `{ value, label, disabled?, id?, title?, className?, style?, required?, onChange? }`.
-`label` accepts a string, number, or Snippet. `style` remains a CSS
-string as in the other Svelte components. Duplicate values render
+`label` accepts a string, number, or Snippet. The group and option styles
+accept CSS objects and CSS text. Duplicate values render
 once with the first option's label and disabled state.
 
 ```svelte
@@ -143,7 +143,9 @@ contain actual `checked`, `disabled`, `value`, and `name`.
 shared `class`, `style`, and semantic slots, including for Radios
 from `options` and a nested provider. Root styles apply as
 `config.styles.root`, `config.style`, `styles.root`, and `style`.
-Settings apply to each Radio as upstream, and the group keeps its
+Direct and semantic styles accept CSS objects and CSS text. An empty or null
+property clears the inherited declaration. Settings apply to each Radio as
+upstream, and the group keeps its
 own class and style.
 
 `prefixCls` sets the Radio base name without `-button`. A nonempty

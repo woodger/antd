@@ -5,6 +5,7 @@
   import Checkbox from './Checkbox.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -203,7 +204,7 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}
+  style={inlineStyleText(componentTheme.style, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-checkbox-css-var`,

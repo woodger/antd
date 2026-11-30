@@ -42,8 +42,10 @@ so one click bubbles out when the label is activated.
 ConfigProvider.checkbox sets class, style, and semantic root, icon, and label
 slots, including Group variants and nested providers. Local classNames and styles
 accept objects or callbacks over resolved checked, indeterminate, and disabled
-props. Root style order is config.styles.root, config.style, styles.root, and
-style. Title applies to the inner span as in upstream. Class, rootClassName, and
+props. Direct and semantic styles accept CSS objects and CSS text. An empty or
+null property clears the inherited declaration. Root style order is
+config.styles.root, config.style, styles.root, and style. Title applies to the
+inner span as in upstream. Class, rootClassName, and
 style apply to the label. PrefixCls changes the classes. Consumers supply CSS
 for arbitrary prefixes.
 

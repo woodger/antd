@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Accept CSS objects in Checkbox, Radio, and Switch styles, including group option styles.
 - Accept CSS objects in Avatar, AvatarGroup, Badge, Badge.Ribbon, and Skeleton styles.
 - Accept CSS objects in Alert, Divider, Statistic, and StatisticTimer styles.
 - Accept CSS objects in Empty, Result, and Spin, including provider and semantic styles.

@@ -1,0 +1,752 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "8f4c4488b0ccea26b07ba1a102f54296a4a68005ce623521430fa0f8572f6fb2"
+  },
+  "settings": {
+    "providers": {
+      "checkbox": {
+        "style": {
+          "outlineOffset": 4,
+          "--probe-provider": "checkbox"
+        },
+        "styles": {
+          "root": {
+            "outlineOffset": 2,
+            "--probe-root": "shared"
+          },
+          "icon": {
+            "opacity": 0.7
+          },
+          "label": {
+            "paddingInlineStart": 4
+          }
+        }
+      },
+      "radio": {
+        "style": {
+          "outlineOffset": 4,
+          "--probe-provider": "radio"
+        },
+        "styles": {
+          "root": {
+            "outlineOffset": 2,
+            "--probe-root": "shared"
+          },
+          "icon": {
+            "opacity": 0.7
+          },
+          "label": {
+            "paddingInlineStart": 4
+          }
+        }
+      },
+      "switch": {
+        "style": {
+          "outlineOffset": 4,
+          "--probe-provider": "switch"
+        },
+        "styles": {
+          "root": {
+            "outlineOffset": 2,
+            "--probe-root": "shared"
+          },
+          "indicator": {
+            "opacity": 0.7
+          },
+          "content": {
+            "letterSpacing": 1
+          }
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "outlineOffset": 0,
+          "--probe-owner": "local"
+        },
+        "root": {
+          "outlineOffset": 6
+        },
+        "icon": {
+          "opacity": 0.5
+        },
+        "label": {
+          "paddingInlineStart": 0
+        },
+        "content": {
+          "letterSpacing": 0
+        }
+      },
+      {
+        "style": {
+          "outlineOffset": null,
+          "--probe-owner": "",
+          "--probe-root": ""
+        },
+        "root": {
+          "outlineOffset": 6
+        },
+        "icon": {
+          "opacity": null
+        },
+        "label": {
+          "paddingInlineStart": null
+        },
+        "content": {
+          "letterSpacing": null
+        }
+      },
+      {
+        "style": {},
+        "root": {},
+        "icon": {},
+        "label": {},
+        "content": {}
+      }
+    ],
+    "parts": {
+      "checkbox": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "checkbox-icon": [
+        "opacity"
+      ],
+      "checkbox-label": [
+        "padding-inline-start"
+      ],
+      "checkbox-group": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "checkbox-option": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "radio": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "radio-icon": [
+        "opacity"
+      ],
+      "radio-label": [
+        "padding-inline-start"
+      ],
+      "radio-button": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "radio-group": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "radio-option": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "switch": [
+        "outline-offset",
+        "--probe-provider",
+        "--probe-owner",
+        "--probe-root"
+      ],
+      "switch-indicator": [
+        "opacity"
+      ],
+      "switch-checked": [
+        "letter-spacing"
+      ],
+      "switch-unchecked": [
+        "letter-spacing"
+      ]
+    },
+    "selectors": {
+      "switch-checked": ".probe-switch .ant-switch-inner-checked",
+      "switch-unchecked": ".probe-switch .ant-switch-inner-unchecked"
+    },
+    "focusSelector": ".probe-switch",
+    "snapshots": [
+      [
+        "checkbox",
+        ".probe-checkbox input",
+        "checked"
+      ],
+      [
+        "checkboxOption",
+        ".probe-checkbox-option input",
+        "checked"
+      ],
+      [
+        "radio",
+        ".probe-radio input",
+        "checked"
+      ],
+      [
+        "radioOption",
+        ".probe-radio-option input",
+        "checked"
+      ],
+      [
+        "radioButton",
+        ".probe-radio-button input",
+        "checked"
+      ],
+      [
+        "switch",
+        ".probe-switch",
+        "aria-checked"
+      ],
+      [
+        "switchFocused",
+        ".probe-switch",
+        "focused"
+      ],
+      [
+        "events",
+        "#probe-events",
+        "text"
+      ],
+      [
+        "form",
+        "#probe-form",
+        "formData"
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "parts": {
+        "checkbox": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "checkbox-icon": {
+          "style": {
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "checkbox-label": {
+          "style": {
+            "padding-inline-start": "0px"
+          },
+          "same": true
+        },
+        "checkbox-group": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "",
+            "--probe-owner": "local",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "checkbox-option": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "radio",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio-icon": {
+          "style": {
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "radio-label": {
+          "style": {
+            "padding-inline-start": "0px"
+          },
+          "same": true
+        },
+        "radio-button": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "radio",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio-group": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "",
+            "--probe-owner": "local",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio-option": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "radio",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "switch": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-provider": "switch",
+            "--probe-owner": "local",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "switch-indicator": {
+          "style": {
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "switch-checked": {
+          "style": {
+            "letter-spacing": "0px"
+          },
+          "same": true
+        },
+        "switch-unchecked": {
+          "style": {
+            "letter-spacing": "0px"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": false,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "checkbox": true,
+        "checkboxOption": true,
+        "radio": true,
+        "radioOption": true,
+        "radioButton": true,
+        "switch": "true",
+        "switchFocused": true,
+        "events": "[\"checkbox:true\",\"checkbox-group:alpha,beta\",\"radio:yes\",\"radio-button:yes\",\"radio-group:beta\",\"switch:true\"]",
+        "form": [
+          [
+            "flag",
+            "yes"
+          ],
+          [
+            "flags",
+            "alpha"
+          ],
+          [
+            "flags",
+            "beta"
+          ],
+          [
+            "radio",
+            "yes"
+          ],
+          [
+            "button",
+            "yes"
+          ],
+          [
+            "choice",
+            "beta"
+          ]
+        ]
+      }
+    },
+    {
+      "parts": {
+        "checkbox": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "checkbox-icon": {
+          "style": {
+            "opacity": ""
+          },
+          "same": true
+        },
+        "checkbox-label": {
+          "style": {
+            "padding-inline-start": ""
+          },
+          "same": true
+        },
+        "checkbox-group": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "checkbox-option": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio-icon": {
+          "style": {
+            "opacity": ""
+          },
+          "same": true
+        },
+        "radio-label": {
+          "style": {
+            "padding-inline-start": ""
+          },
+          "same": true
+        },
+        "radio-button": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio-group": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio-option": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "switch": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "switch",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "switch-indicator": {
+          "style": {
+            "opacity": ""
+          },
+          "same": true
+        },
+        "switch-checked": {
+          "style": {
+            "letter-spacing": ""
+          },
+          "same": true
+        },
+        "switch-unchecked": {
+          "style": {
+            "letter-spacing": ""
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": false,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "checkbox": true,
+        "checkboxOption": true,
+        "radio": true,
+        "radioOption": true,
+        "radioButton": true,
+        "switch": "true",
+        "switchFocused": true,
+        "events": "[\"checkbox:true\",\"checkbox-group:alpha,beta\",\"radio:yes\",\"radio-button:yes\",\"radio-group:beta\",\"switch:true\"]",
+        "form": [
+          [
+            "flag",
+            "yes"
+          ],
+          [
+            "flags",
+            "alpha"
+          ],
+          [
+            "flags",
+            "beta"
+          ],
+          [
+            "radio",
+            "yes"
+          ],
+          [
+            "button",
+            "yes"
+          ],
+          [
+            "choice",
+            "beta"
+          ]
+        ]
+      }
+    },
+    {
+      "parts": {
+        "checkbox": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "checkbox-icon": {
+          "style": {
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "checkbox-label": {
+          "style": {
+            "padding-inline-start": "4px"
+          },
+          "same": true
+        },
+        "checkbox-group": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "checkbox-option": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "checkbox",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio-icon": {
+          "style": {
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "radio-label": {
+          "style": {
+            "padding-inline-start": "4px"
+          },
+          "same": true
+        },
+        "radio-button": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "radio-group": {
+          "style": {
+            "outline-offset": "",
+            "--probe-provider": "",
+            "--probe-owner": "",
+            "--probe-root": ""
+          },
+          "same": true
+        },
+        "radio-option": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "radio",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "switch": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-provider": "switch",
+            "--probe-owner": "",
+            "--probe-root": "shared"
+          },
+          "same": true
+        },
+        "switch-indicator": {
+          "style": {
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "switch-checked": {
+          "style": {
+            "letter-spacing": "1px"
+          },
+          "same": true
+        },
+        "switch-unchecked": {
+          "style": {
+            "letter-spacing": "1px"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": false,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {
+        "checkbox": true,
+        "checkboxOption": true,
+        "radio": true,
+        "radioOption": true,
+        "radioButton": true,
+        "switch": "true",
+        "switchFocused": true,
+        "events": "[\"checkbox:true\",\"checkbox-group:alpha,beta\",\"radio:yes\",\"radio-button:yes\",\"radio-group:beta\",\"switch:true\"]",
+        "form": [
+          [
+            "flag",
+            "yes"
+          ],
+          [
+            "flags",
+            "alpha"
+          ],
+          [
+            "flags",
+            "beta"
+          ],
+          [
+            "radio",
+            "yes"
+          ],
+          [
+            "button",
+            "yes"
+          ],
+          [
+            "choice",
+            "beta"
+          ]
+        ]
+      }
+    }
+  ]
+}

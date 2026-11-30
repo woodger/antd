@@ -1,5 +1,6 @@
 import avatar from '../fixtures/ant-design-avatar-css-object-reference.json' with { type: 'json' };
 import badge from '../fixtures/ant-design-badge-css-object-reference.json' with { type: 'json' };
+import control from '../fixtures/ant-design-control-css-object-reference.json' with { type: 'json' };
 import skeleton from '../fixtures/ant-design-skeleton-css-object-reference.json'
   with { type: 'json' };
 import { expect, test } from '../test';
@@ -13,7 +14,8 @@ const cases = [
     '.probe-status-text': '.probe-status .ant-badge-status-text',
     '.probe-corner': '.probe-ribbon-indicator .ant-ribbon-corner'
   } },
-  { kind: 'skeleton', source: skeleton, selectors: {} }
+  { kind: 'skeleton', source: skeleton, selectors: {} },
+  { kind: 'control', source: control, selectors: {} }
 ];
 
 for (const { kind, source, selectors } of cases) {
@@ -25,19 +27,34 @@ for (const { kind, source, selectors } of cases) {
       await page.addScriptTag({ type: 'module', url: '/inline-css-object.client.ts' });
       const scopedSelectors: Record<string, string | undefined> = selectors;
       const { settings } = source;
+      const partSelectors: Record<string, string | undefined> =
+        'selectors' in settings ? settings.selectors : {};
       const parts = Object.entries(settings.parts).map(([name, keys]) => {
         const marker = '.probe-' + name;
-        return { name, keys, selector: scopedSelectors[marker] ?? marker };
+        return { name, keys, selector: partSelectors[name] ?? scopedSelectors[marker] ?? marker };
       });
       const computed: Record<string, string[]> = 'computed' in settings ? settings.computed : {};
       const snapshots = 'snapshots' in settings ? settings.snapshots.map(([name, selector, key]) =>
         [name, scopedSelectors[selector] ?? selector, key]
       ) : [];
-      const handles = await Promise.all(parts.map(part => page.locator(part.selector).elementHandle()));
+      if (kind === 'control') {
+        const inputs = ['checkbox', 'checkbox-option', 'radio', 'radio-button', 'radio-option'];
+        for (const name of inputs) {
+          const input = page.locator('.probe-' + name + ' input');
+          await input.evaluate((node: HTMLInputElement) => node.click());
+        }
+        await page.locator('.probe-switch').press('ArrowRight');
+        await expect(page.locator('#probe-events')).toContainText('switch:true');
+      }
+
       const editor = page.locator('#probe-editor');
       await editor.fill('Edited');
       await editor.evaluate((node: HTMLInputElement) => node.setSelectionRange(1, 4));
       const originalEditor = await editor.elementHandle();
+      if ('focusSelector' in settings) {
+        await page.locator(settings.focusSelector).focus();
+      }
+      const handles = await Promise.all(parts.map(part => page.locator(part.selector).elementHandle()));
 
       for (const [phase, frame] of source.frames.entries()) {
         if (phase > 0) {
@@ -65,6 +82,12 @@ for (const { kind, source, selectors } of cases) {
           const editor = document.querySelector<HTMLInputElement>('#probe-editor');
           const snapshot = Object.fromEntries(snapshots.map(([name, selector, key]) => {
             const node = document.querySelector(selector);
+            if (key === 'checked' && node instanceof HTMLInputElement) return [name, node.checked];
+            if (key === 'focused') return [name, node === document.activeElement];
+            if (key === 'formData' && node instanceof HTMLFormElement) {
+              const data = new FormData(node);
+              return [name, [...data.entries()]];
+            }
             return [name, key === 'text' ? node?.textContent : node?.getAttribute(key)];
           }));
 

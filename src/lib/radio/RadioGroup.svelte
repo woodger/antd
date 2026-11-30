@@ -3,6 +3,7 @@
   import Radio from './Radio.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useForm, useFormField } from '../form/form-context';
   import { provideRadioGroup } from './radio-context';
   import { getRadioOptions } from './radio.engine';
@@ -204,7 +205,7 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}
+  style={inlineStyleText(componentTheme.style, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-radio-css-var`,
