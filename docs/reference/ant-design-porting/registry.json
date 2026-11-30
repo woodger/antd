@@ -25050,7 +25050,7 @@
             "src/lib/tree-select/TreeSelect.svelte",
             "src/lib/tree/tree.types.ts",
             "src/lib/tree/tree-semantic.engine.ts",
-            "src/lib/style/semantic-style.engine.ts",
+            "src/lib/style/inline-style-layers.engine.ts",
             "src/lib/config-provider/ConfigProvider.svelte",
             "src/lib/config-provider/config-context.ts",
             "src/lib/index.ts",
@@ -25065,6 +25065,19 @@
             "docs/reference/components/tree.md"
           ],
           "note": "Class/style и object/function classNames/styles для root,item,itemIcon,itemTitle,itemSwitcher. Config record наследуется при undefined и заменяется целиком любым объектом, включая {}; sibling scope изолирован. Callback получает исходные Native props с wrapper defaults showIcon/blockNode/checkable/selectable/disabled; rc-tree defaults не подставляются, generic data и identity сохраняются. Provider callbacks универсальны для data любой схемы, local callbacks выводят Data. Classes накапливаются; root сохраняет Native слои context semantic/plain и local semantic/plain после theme variables. Semantic item style перекрывает data node.style; leaf switcher и pending icon при showIcon=false получают slots. TreeSelect явно использует свою компонентную конфигурацию. 18 неизменённых UMD6.6.8 случаев и3 observations фиксируют CSS/classes, callback input markers, local/context/whole-record replacement, Directory overrides, prefix/RTL, style priorities, pending и live default icon/context updates. Raw plain-style placement отделён от public root-style counterpart существующего Native contract; raw stale icon memo отделён от public custom-icon refresh counterpart. Motion props остаются отдельным API. SSR не загружает детей и не создаёт timers; updates сохраняют DOM/ref/active IDs/selection/focus, один pending load и внешний draft."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты Tree, DirectoryTree и строк дерева",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-tree-css-object-reference.json",
+            "tests/browser/style/tree-css-object.spec.ts",
+            "tests/package/style/tree-css-object.ssr.test.ts",
+            "docs/reference/components/tree.md"
+          ],
+          "note": "Официальный UMD 6.6.8 подтверждает прямые CSS-объекты на внутреннем списке с position:relative и styles.root на внешней обёртке. Строковый style следует контракту Svelte для внешней обёртки. Слоты и стили узлов сохраняют приоритет и очистку свойств. Сверены SSR, RTL, сохранение узлов, клавиатурный выбор, фокус и активная строка при живых обновлениях."
         },
         {
           "id": "native-semantic-icon-refresh",

@@ -19,7 +19,8 @@ or bigint `key`, a `title` (text, number, empty content, array, or
 Snippet), and `children`. Keys must stay unique after `String(key)`,
 as in the upstream entity index. Nodes support `disabled`,
 `disableCheckbox`, `checkable`, `selectable`, `isLeaf`, `icon`, and
-local `class` and `style`. `expandedKeys`, `selectedKeys`,
+local `class` and `style`. A node's style accepts CSS text or a CSS object.
+`expandedKeys`, `selectedKeys`,
 `checkedKeys`, and `loadedKeys` are controlled. Their default props
 initialize local state. The owner can reject a callback. Assign new
 arrays for keys and `treeData`, following the upstream controlled API.
@@ -263,9 +264,9 @@ TreeSelect's internal tree uses the Select and TreeSelect theme
 independently of `components.Tree`. The UMD reference includes a
 case with conflicting settings for all three components.
 
-In the retained native contract, `Tree.style` styles the outer
-root. In React it applies to the inner `.ant-tree-list`. The
-reference keeps measurements of both layers. Visible content
+CSS text in `Tree.style` styles the outer root in Svelte. CSS objects
+apply to the inner `.ant-tree-list`, the placement used by React.
+The theme reference keeps measurements of both layers. Visible content
 comparisons cover 14 themes and 112 CSS measurement sets, including
 checkbox, disabled, selected, and active nodes, RTL, and nested,
 reset, and sibling scopes. [UMD reference](../../../tests/browser/fixtures/ant-design-tree-theme-reference.json)
@@ -293,13 +294,13 @@ object, including `{}`, replaces it in full.
 ```
 
 Provider and local classes accumulate. After theme variables,
-the outer root applies provider `styles.root`, provider `style`,
-local `styles.root`, then local `style`. `Tree.style` and context
-`tree.style` keep the outer native root. React applies ordinary and
-context style to the inner list. Raw observations and public
-comparisons using `styles.root` are recorded separately.
-`styles.item` overrides `node.style` as upstream. Switcher slots
-also apply to leaves. `itemIcon` exists during pending load with
+the outer root applies provider `styles.root`, provider `style` text,
+local `styles.root`, then local `style` text. The inner list applies
+CSS objects from `ConfigProvider.tree.style` and `Tree.style` in that
+order. The list keeps relative positioning for its scrollbars.
+Semantic styles accept CSS text and objects. A property set to `null`
+clears its inline declaration. `styles.item` overrides `node.style`.
+Switcher slots also apply to leaves. `itemIcon` exists during pending load with
 `showIcon=false`. TreeSelect keeps its own internal tree settings
 and is independent of the tree record.
 
@@ -314,7 +315,8 @@ slots, callbacks and defaults, nested, reset, replaced, and
 sibling scopes, DirectoryTree, prefix and RTL, style priorities,
 and updates including pending load and independent TreeSelect.
 [18 upstream cases and three raw observations](../../../tests/browser/fixtures/ant-design-tree-semantic-reference.json) ·
-[Browser tests](../../../tests/browser/tree/tree-semantic.spec.ts) · [SSR tests](../../../tests/package/tree/tree-semantic.ssr.test.ts)
+[Browser tests](../../../tests/browser/tree/tree-semantic.spec.ts) · [SSR tests](../../../tests/package/tree/tree-semantic.ssr.test.ts) ·
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-tree-css-object-reference.json)
 
 Deprecated `TreeNode` children are outside the port. rc-tree 1.4.0
 marks `Tree.children` deprecated in favor of `treeData`.
