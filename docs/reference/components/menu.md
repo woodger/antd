@@ -44,8 +44,11 @@ Numeric keys are converted to strings for selection, expansion, and
 events, and the original value stays in `itemData`. The `label` of
 an item, group, or submenu accepts strings, numbers, Snippets, and
 nested arrays. `null`, `undefined`, and booleans produce an empty
-label. `extra` takes a string, number, or Snippet, and `icon` takes a
-Snippet. Items support `disabled`, `danger`, `title`, `class`, and
+label. `extra` and the leading `icon` accept the same structured
+content. Text, numbers, and arrays are rendered directly. A leading
+Snippet receives the existing icon style slot. `extra` uses the
+extra slot for zero and authored arrays, including an empty array.
+Items support `disabled`, `danger`, `title`, `class`, and
 `style`. Submenus also support `theme`, `popupClassName`, and
 `onTitleClick`. Groups add no indentation level and are excluded
 from `keyPath`. Item `data-*` attributes pass to its `li`, with
@@ -164,7 +167,7 @@ ellipsis button opens the rest in their original order. Changes
 in width, items, or indicator size recalculate the row.
 `disabledOverflow` disables this behavior.
 
-`overflowedIndicator` accepts text, a number, or a Snippet. An
+`overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
 omitted prop uses the Ant Design icon. Explicit `undefined`
 renders `...`, and `null` and `false` leave its button without visible
 content. `overflowedIndicatorPopupClassName` styles the submenu
@@ -234,8 +237,8 @@ preparation results.
 Collapsed Menu shows a Tooltip on item hover. The tooltip opens
 on the right in LTR and on the left in RTL. A first-level item
 shows its label and `extra`. A nested item's content comes from
-`title` or `tooltip.title`. A string `title` also becomes the row's
-HTML attribute. `title={false}` removes an item's tooltip if Menu
+`title` or `tooltip.title`. `title` can contain nested content. A string
+`title` also becomes the row's HTML attribute. `title={false}` removes an item's tooltip if Menu
 has no shared content. `tooltip={false}` disables tooltips for all
 items.
 
@@ -304,10 +307,15 @@ submenu it applies to descendants. `undefined` and `null` inherit
 the parent setting. `false` disables the icon in a branch. An empty
 item value, including `false` and 0, uses the branch setting.
 
-Supply a string, number, or Snippet with `MenuItemIconInfo`. The
-Snippet receives item data, its string `eventKey`, and current
+Supply text, numbers, a nested content array, or a Snippet with
+`MenuItemIconInfo`. The Snippet receives item data, its string `eventKey`, and current
 `isSelected`. `icon` remains before the label, and `expandIcon`
 applies to the submenu title. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
+
+The structured content checks cover leading and trailing icons, extras,
+collapsed titles, overflow commands, and Dropdown icons in LTR and RTL.
+They also cover focus, keyboard activation, and the original values in
+`itemData`. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-content-reference.json)
 
 ### Submenu popup content
 

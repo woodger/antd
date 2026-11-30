@@ -13,6 +13,11 @@ export interface MenuEntry {
   children: MenuEntry[];
 }
 
+/** Zero and authored arrays occupy the extra slot even when their contents are empty. */
+export function hasMenuExtra(extra: MenuItem['extra']): boolean {
+  return Boolean(extra) || extra === 0;
+}
+
 // Builds a tree and a map of action keys for events and finding parents.
 export function buildMenuEntries(items: readonly MenuItemType[]) {
   const entries = new Map<string, MenuEntry>();

@@ -601,8 +601,12 @@
         if (!blocked)
           context.activate(entry.key);
       }}>
-    {#if item.icon}<span class={[`${context.prefixCls}-item-icon`, context.semantics.classes.itemIcon]}
-      style={context.semantics.styles.itemIcon}>{@render item.icon()}</span>{#if !context.componentTheme.className}{' '}{/if}{/if}{#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
+    {#if typeof item.icon === 'function'}<span class={[`${context.prefixCls}-item-icon`, context.semantics.classes.itemIcon]}
+      style={context.semantics.styles.itemIcon}>{@render item.icon()}</span>{#if !context.componentTheme.className}{' '}{/if}
+    {:else if item.icon && typeof item.icon !== 'boolean'}
+      {#if dropdown}<span aria-hidden="true"><RenderContent value={item.icon} /></span>
+      {:else}<RenderContent value={item.icon} />{/if}
+    {/if}{#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
       <span class={`${context.prefixCls}-inline-collapsed-noicon`}>{item.label.charAt(0)}</span>
     {:else}<span data-ant-dropdown-title={dropdown ? true : undefined}
       class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}

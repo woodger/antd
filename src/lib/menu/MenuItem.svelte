@@ -1,7 +1,7 @@
 <script lang="ts">
   // Owns the row node, its focus, and the lifetime of its tooltip.
   import { on } from 'svelte/events';
-  import { menuItem, type MenuEntry } from './menu.engine';
+  import { hasMenuExtra, menuItem, type MenuEntry } from './menu.engine';
   import { useMenu } from './menu-context';
   import { getDropdownCommandAttributes, isDropdownMenuKey } from '../dropdown/dropdown.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -28,6 +28,7 @@
   const classes = $derived(nested ? semantic.classes.subMenu : semantic.classes);
   const styles = $derived(nested ? semantic.styles.subMenu : semantic.styles);
   const selected = $derived(context.selected.includes(entry.key));
+  const hasExtra = $derived(hasMenuExtra(item.extra));
   const trailingIcon = $derived(item.itemIcon || context.itemIcon);
   const locked = $derived(inactive || context.locked);
   const id = $derived(inactive || context.exiting ? undefined : context.id(entry.key));
@@ -213,16 +214,20 @@
 </style>
 
 {#snippet rowContents()}
-  <!-- Upstream places the icon and label consecutively. The native theme keeps the space between them. -->
-  {#if item.icon}<span class={[`${context.prefixCls}-item-icon`, classes.itemIcon]}
-    style={inlineStyleText(styles.itemIcon) || undefined} aria-hidden={dropdown ? true : undefined}>{@render item.icon()}</span>{#if !dropdown && !context.componentTheme.className}{' '}{/if}{/if}<span data-ant-dropdown-title={dropdown ? true : undefined} class={[
+  <!-- Authored snippets keep their style slot. Direct nodes retain the source's flat icon content. -->
+  {#if typeof item.icon === 'function'}<span class={[`${context.prefixCls}-item-icon`, classes.itemIcon]}
+    style={inlineStyleText(styles.itemIcon) || undefined} aria-hidden={dropdown ? true : undefined}>{@render item.icon()}</span>{#if !dropdown && !context.componentTheme.className}{' '}{/if}
+  {:else if item.icon != null && typeof item.icon !== 'boolean' && item.icon !== ''}
+    {#if dropdown}<span aria-hidden="true"><RenderContent value={item.icon} /></span>
+    {:else}<RenderContent value={item.icon} />{/if}
+  {/if}<span data-ant-dropdown-title={dropdown ? true : undefined} class={[
       `${context.prefixCls}-title-content`,
-      item.extra !== undefined && `${context.prefixCls}-title-content-with-extra`,
+      hasExtra && `${context.prefixCls}-title-content-with-extra`,
       classes.itemContent
     ]} style={inlineStyleText(styles.itemContent) || undefined}>
     {#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
       <span class={`${context.prefixCls}-inline-collapsed-noicon`}>{item.label.charAt(0)}</span>
-    {:else if item.extra !== undefined}
+    {:else if hasExtra}
       <span class={`${context.prefixCls}-item-label`}><RenderContent value={item.label} /></span><span
         class={`${context.prefixCls}-item-extra`}><RenderContent value={item.extra} /></span>
     {:else}<RenderContent value={item.label} />{/if}
@@ -230,7 +235,8 @@
     ...item,
     eventKey: entry.key,
     isSelected: selected
-  })}{:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked && context.tooltip !== false && (showTooltip || tooltipMounted)}
+  })}{:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />
+  {:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked && context.tooltip !== false && (showTooltip || tooltipMounted)}
   <MenuItemTooltip {element} {item} firstLevel={!entry.parent} {connectClick} />
 {/if}
 {/snippet}

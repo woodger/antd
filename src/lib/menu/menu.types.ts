@@ -8,7 +8,7 @@ import type { RenderEmptyContent } from '../types';
 
 export type MenuMode = 'vertical' | 'horizontal' | 'inline';
 export type MenuTheme = 'light' | 'dark';
-export type MenuContent = string | number | Snippet;
+export type MenuContent = Exclude<RenderEmptyContent, undefined>;
 
 /** The crossing of the border of the point, the header or the whole branch. */
 export interface MenuHoverInfo {
@@ -25,8 +25,8 @@ export interface MenuItemIconInfo extends MenuItem {
   isSelected: boolean;
 }
 
-/** Draws the contents after the label and extra. Boolean and null do not create a knot. */
-export type MenuItemIcon = Snippet<[MenuItemIconInfo]> | string | number | boolean | null;
+/** Draws direct content or a state-aware snippet after the label and extra. */
+export type MenuItemIcon = Snippet<[MenuItemIconInfo]> | Exclude<MenuContent, Snippet>;
 
 /** Position of the surface relative to the heading, including offsets and edge handling. */
 export type MenuPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
@@ -73,12 +73,12 @@ export interface MenuItem extends MenuCommon {
   [attribute: `data-${string}`]: unknown;
   type?: 'item';
   key: string | number;
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   /** The icon at the end of the line. Empty value uses the configuration of the branch or Menu. */
   itemIcon?: MenuItemIcon;
   extra?: MenuContent;
   /** The string also sets HTML title. False disables a hint for point. */
-  title?: MenuContent | false | null;
+  title?: MenuContent;
   disabled?: boolean;
   danger?: boolean;
   /** Line events are available at the included item. */
@@ -90,7 +90,7 @@ export interface MenuSubMenu extends MenuCommon {
   type?: 'submenu';
   key: string | number;
   children: readonly MenuItemType[];
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   /** An icon at the end of lines of descendants. False disables an inherited badge. */
   itemIcon?: MenuItemIcon;
   title?: string;
@@ -180,7 +180,7 @@ export interface MenuProps extends Omit<
   /** Leaves all the items in the horizontal Menu line. */
   disabledOverflow?: boolean;
   /** Overflow button content. Defaults to the ellipsis icon. */
-  overflowedIndicator?: MenuContent | false | null;
+  overflowedIndicator?: MenuContent;
   /** The class of the pop-up list of unincluded items. */
   overflowedIndicatorPopupClassName?: string;
   selectedKeys?: readonly string[];

@@ -29,8 +29,9 @@
 `menu` uses Menu in vertical mode. `menu.items` accepts commands, groups,
 dividers, and submenus with `children`. A command key can be a string
 or number. The empty string is valid. The first occurrence of a
-duplicate key at the same level wins. `label` accepts a string, number,
-or passive Snippet. `icon` is decorative. For a Snippet with complex
+duplicate key at the same level wins. `label` accepts strings, numbers,
+passive Snippets, and nested arrays. A command's `icon` is decorative and
+can combine text, numbers, and Snippets. For a Snippet with complex
 or nontext content, supply `textValue` for the command's accessible
 name and search text. Keep buttons, links, and inputs out of the
 label. An empty list displays `ConfigProvider.locale.emptyText`.

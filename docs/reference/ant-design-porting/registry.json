@@ -3844,6 +3844,22 @@
           "note": "Menu использует общий RenderContent для label пункта, группы и подменю. Вложенный массив выводит числа и snippets в порядке объявления, булевы и nullish элементы дают пустое содержимое. Подменю с составными подписями сверено в двух UMD-прогонах фильтра Table. SSR проверяет группу и лист напрямую."
         },
         {
+          "id": "structured-item-content",
+          "title": "Structured leading and trailing icons, extras, tooltips and overflow indicators",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/menu.types.ts",
+            "src/lib/menu/MenuItem.svelte",
+            "src/lib/menu/MenuSubMenu.svelte",
+            "tests/browser/fixtures/ant-design-menu-content-reference.json",
+            "tests/browser/menu/menu-content.spec.ts",
+            "tests/package/menu/menu-content.ssr.test.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Непосредственные icon arrays остаются без обёртки в Menu с порядком текста и разметки из UMD, существующий Snippet сохраняет оформляемый itemIcon slot. У Dropdown команда сохраняет декоративную границу значка и поиск по подписи. Extra=0/[]/true создаёт slot, пустая строка/false/null его пропускают. Trailing itemIcon сохраняет наследование, title и overflowedIndicator принимают массивы. Сверены LTR/RTL, ArrowDown/Enter, оригинальные значения itemData, numeric key, фокус и идентичность DOM. Пакетный SSR подтверждает вывод массивов; фокус проверяется в строгой hydration."
+        },
+        {
           "id": "modes-popup",
           "title": "Horizontal/vertical/inline, openKeys, hover/click подменю и Sider collapse",
           "state": "supported",
