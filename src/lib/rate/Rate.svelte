@@ -4,6 +4,7 @@
   import { onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { getRateKeyValue, getRatePointerValue, getRateStarClass } from './rate.engine';
@@ -219,7 +220,7 @@
       rootClassName,
       config.rate?.class
     ]}
-  style={[componentTheme.style, transformFallback, config.rate?.style, style].filter(Boolean).join(';')}
+  style={inlineStyleText(componentTheme.style, transformFallback, config.rate?.style, style)}
   onfocusin={event => {
       if (!blocked) {
         focused = true;

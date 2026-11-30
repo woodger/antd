@@ -19,8 +19,9 @@ or an option aria-label for icon-only options. An empty string beside an icon
 is treated as icon-only and omits the text span. Numeric 0 is visible.
 CSS margin sets icon and label spacing. Title defaults to the scalar label
 when there is no icon, as in Ant Design. ClassNames and styles accept root, item,
-label, and icon through an object or a ({ props }) callback. Styles are CSS strings,
-and style overrides styles.root.
+label, and icon through an object or a ({ props }) callback. Direct and
+semantic styles accept CSS text or CSS objects. A property set to `null`
+clears its inline declaration. Direct style overrides styles.root.
 
 ConfigProvider.segmented sets class and style and classNames and styles for all
 four slots. Undefined inherits the parent record. An explicit record, including

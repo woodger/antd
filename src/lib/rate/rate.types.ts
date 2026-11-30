@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 
@@ -18,7 +19,7 @@ export interface RateCharacterInfo {
 /** Styles ConfigProvider.rate; class and component style complement provider settings. */
 export interface RateConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Estimation with stars, halves of choice, hover and controlled or local value. */
@@ -58,7 +59,7 @@ export interface RateProps extends Omit<
   onMouseLeave?: (event: MouseEvent) => void;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLUListElement;
 }

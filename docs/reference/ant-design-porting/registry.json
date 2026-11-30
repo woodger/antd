@@ -11776,6 +11776,9 @@
         "src/lib/rate/rate.ssr.test.ts",
         "tests/package/rate/rate.ssr.test.ts",
         "tests/browser/rate/rate.spec.ts",
+        "tests/browser/style/rate-segmented-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-rate-segmented-css-object-reference.json",
+        "tests/package/style/rate-segmented-css-object.ssr.test.ts",
         "integration:rate",
         "src/lib/theme/theme-component-style.engine.ts",
         "src/lib/theme/theme-component-token.types.ts",
@@ -11903,6 +11906,18 @@
             "tests/package/rate/rate-prefix.ssr.test.ts"
           ],
           "note": "Ant Design 6.6.8 / rc-rate 1.0.1: nonempty local wins; empty/undefined наследуют ConfigProvider. Root/size/disabled/RTL, star states/layers и character info используют resolved prefix; canonical token marker/variables и независимый Tooltip namespace сохраняются. 21 Source CSS rule с прежним native button adapter; default CSS не меняется. Raw UMD 26 configurations и 3 live shared-prefix transitions. Native buttons/keyboard/clear/half/ref, value/focus и draft/selection/FormData остаются прежними. Structured-transform fallback и оставшийся Tooltip API учтены отдельно."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты корня Rate",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/rate-segmented-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-rate-segmented-css-object-reference.json",
+            "tests/package/style/rate-segmented-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты для style и ConfigProvider.rate.style сверяются с двумя совпадающими захватами UMD. Три фазы проверяют приоритет, нули, очистку свойств и восстановление наследуемых значений. Hydration сохраняет корень и звёзды, обновления сохраняют выбранный с клавиатуры рейтинг и последовательность onChange."
         },
         {
           "id": "extended-api",
@@ -21367,6 +21382,9 @@
         "src/lib/segmented/segmented.types.ts",
         "src/lib/segmented/segmented.engine.ts",
         "docs/reference/components/segmented.md",
+        "tests/browser/style/rate-segmented-css-object.spec.ts",
+        "tests/browser/fixtures/ant-design-rate-segmented-css-object-reference.json",
+        "tests/package/style/rate-segmented-css-object.ssr.test.ts",
         "integration:segmented",
         "src/lib/theme/theme-component-style.engine.ts",
         "src/lib/theme/theme-segmented-tokens-reference.test.ts",
@@ -21515,6 +21533,18 @@
             "docs/reference/components/segmented.md"
           ],
           "note": "Class/style и classNames/styles root/item/label/icon, object/function callbacks и undefined return. Context/local classes объединяются; root styles следуют context slots→context style→local slots→local style. Вложенный undefined наследует record, {} и собственный record заменяют его целиком; siblings изолированы. Callbacks сохраняют local size и исходные defaults shape. Live config сохраняет value, DOM/radio/focus/ref и не вызывает onChange. Лишний whitespace между icon и label удалён по исходной геометрии; SSR не создаёт DOM/refs/animation/timers."
+        },
+        {
+          "id": "css-object-styles",
+          "title": "CSS-объекты стилей Segmented",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/style/rate-segmented-css-object.spec.ts",
+            "tests/browser/fixtures/ant-design-rate-segmented-css-object-reference.json",
+            "tests/package/style/rate-segmented-css-object.ssr.test.ts"
+          ],
+          "note": "CSS-объекты поддержаны для style, ConfigProvider.segmented и root/item/label/icon. Три фазы сверяют нули, очистку свойств и восстановление наследуемых значений с двумя совпадающими захватами UMD. Проверены сохранение всех узлов, radio focus при hydration, выбранная стрелкой опция и порядок событий при обновлениях."
         },
         {
           "id": "native-semantic-props",

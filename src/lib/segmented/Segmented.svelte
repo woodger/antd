@@ -2,6 +2,8 @@
   import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { normalizeSegmentedOptions, offsetSegmentedValue } from './segmented.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { animateSegmentedThumb } from './segmented.dom';
@@ -84,16 +86,16 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: SegmentedSemanticSlots = {};
-    const slots: SegmentedSemanticSlots = {};
+    const slots: SegmentedSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'item', 'label', 'icon'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      const layers = [
-        inheritedStyles?.[slot], slot === 'root' && config.segmented?.style,
-        localStyles?.[slot], slot === 'root' && style
-      ];
-      if (layers.some(value => typeof value === 'string'))
-        slots[slot] = layers.filter(Boolean).join(';');
+      slots[slot] = mergeInlineStyleLayers(
+        inheritedStyles?.[slot],
+        slot === 'root' ? config.segmented?.style : undefined,
+        localStyles?.[slot],
+        slot === 'root' ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -237,14 +239,16 @@
       (disabled || item.disabled) && `${prefix}-item-disabled`,
       item.class,
       classes.item
-    ]} style={slotStyles.item}>
+    ]} style={inlineStyleText(slotStyles.item) || undefined}>
     <input type="radio" class={`${prefix}-item-input`} name={nativeName} checked={item.value === selected} disabled={disabled || item.disabled} aria-label={item['aria-label']
         ?? (item.icon && (item.label === undefined || item.label === '')
           ? item.title
           : undefined)} onchange={() => choose(item.value)} onkeydown={handleKey} />
-    <div class={[`${prefix}-item-label`, classes.label]} title={item.title} style={slotStyles.label}>
+    <div class={[`${prefix}-item-label`, classes.label]} title={item.title}
+      style={inlineStyleText(slotStyles.label) || undefined}>
       <!-- CSS margin sets the icon-to-label spacing. A text space changes the original width. -->
-      {#if item.icon}<span class={[`${prefix}-item-icon`, classes.icon]} style={slotStyles.icon} aria-hidden="true">{@render item.icon()}</span>{/if}{#if item.icon && item.label !== undefined && item.label !== ''}<span>{#if typeof item.label === 'function'}{@render item.label()}{:else}{item.label}{/if}</span>
+      {#if item.icon}<span class={[`${prefix}-item-icon`, classes.icon]}
+        style={inlineStyleText(slotStyles.icon) || undefined} aria-hidden="true">{@render item.icon()}</span>{/if}{#if item.icon && item.label !== undefined && item.label !== ''}<span>{#if typeof item.label === 'function'}{@render item.label()}{:else}{item.label}{/if}</span>
       {:else if typeof item.label === 'function'}{@render item.label()}{:else}{item.label}{/if}
     </div>
   </label>
@@ -272,7 +276,7 @@
       config.segmented?.class,
       classes.root
     ]}
-  style={[componentTheme.style, slotStyles.root].filter(Boolean).join(';')}>
+  style={inlineStyleText(componentTheme.style, slotStyles.root)}>
   <div class={`${prefix}-group`} data-ant-segmented-group bind:this={group}>
     {#each items as item (item.value)}
       {#if item.tooltip}

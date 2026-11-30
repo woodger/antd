@@ -56,8 +56,10 @@ The fixture is `?fixture=rate-prefix`. [Unmodified UMD reference](../../../tests
 Size accepts small, medium, or large and inherits componentSize. Disabled
 inherits the shared disabled context, including Form. Explicit false takes
 precedence. ConfigProvider.rate accepts class and style. Local class and
-rootClassName are added and local style follows contextual style. An explicit
-nested rate record replaces the parent. Light and dark themes, compact, RTL,
+rootClassName are added and local style follows contextual style. Both styles
+accept CSS text or CSS objects. An object property set to `null` clears the
+corresponding inline declaration. An explicit nested rate record replaces the
+parent. Light and dark themes, compact, RTL,
 and reduced motion update reactively. CSS variables --ant-rate-star-color,
 --ant-rate-star-size, --ant-rate-star-size-sm, --ant-rate-star-size-lg,
 --ant-rate-star-bg, --ant-rate-star-hover-scale, and --ant-rate-line-width-focus
@@ -75,7 +77,7 @@ callbacks. The fixture is `?fixture=rate-theme`. [UMD](../../../tests/browser/fi
 Array and CSSObject starHoverScale values are outside the current port. Ant Design
 6.6.8 omits the CSS variable for them, so its hover transform is none. The
 registry records the observation. The native implementation keeps scale(1.1),
-which user CSS variables and styles can override. The full CSSObject API,
+which user CSS variables and styles can override. The full token CSSObject API,
 including the upstream _multi_value_ and _skip_check_ markers, is a separate gap.
 
 Bind:this provides focus() and blur(), which have no effect while disabled.
