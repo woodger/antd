@@ -17478,6 +17478,20 @@
           "note": "Массивы и functional splitters повторяют BaseSelect1.10.1: разделённый запрос очищается, popup закрывается отложенно без изменения tree values или selection callbacks. TreeSelect1.16.1 не передаёт maxCount в BaseSelect search; полный/нулевой лимит не блокирует split. IME откладывает splitter до compositionend; paste восстанавливает CR/LF при tokenWithEnter. OnSearch вызывается при изменении merged search; Single search очищается на client mount, включая initial open=true, и при rawOpen=false; смена mode/search/token props сама не перезапускает effect. Source initial ssrSafeOpen=false воспроизводится только search cleanup, Native SSR hidden-open shell сохраняется. Split-close ставится до onSearch, позволяя callback с повторным фокусом отменить закрытие. Paste cache потребляется только input, не compositionend или close effect. 23 неизменённых UMD6.6.8 случая/56 действий и5 DOM-free SSR случаев, controlled search hold/accept, input identity и отсутствие server timers сверены. Native inherited paste/composition handlers сохраняются. Обработанный rawOpen учитывает synchronous owner close из mount onSearch, не повторяя callback; reopen восстанавливает held query. Form reset/unmount отменяют pending split close, lower-case native handlers и refs/model сохраняются."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Search and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-select-query-owner-observation.json",
+            "tests/browser/fixtures/TreeSelectQueryOwnerFixture.svelte",
+            "tests/browser/tree-select/tree-select-query-owner.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
+        },
+        {
           "id": "inherited-scrollbar",
           "title": "ShowScrollBar как inherited no-op закреплённого TreeSelect",
           "state": "supported",

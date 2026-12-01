@@ -21,6 +21,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep AutoComplete input and clear callbacks consistent when the owner updates synchronously.
 - Preserve Select callbacks across synchronous clear updates and start searches from the typed text.
 - Match Cascader search, clear, and keyboard opening through synchronous owner updates.
+- Preserve TreeSelect search and clear callbacks through owner updates and start each query
+  with the text entered in a closed single field.
 
 ## [0.1.3]
 

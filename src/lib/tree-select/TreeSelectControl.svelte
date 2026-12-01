@@ -273,9 +273,11 @@
       ? String(maxTagPlaceholder) : undefined);
   let tagContent = $state<HTMLDivElement>();
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
-  let pendingClose: MessageChannel | undefined;
+  let pendingClose: { channel: MessageChannel; source?: 'clear'; } | undefined;
   let selectorMouseDown: MessageChannel | undefined;
   let componentDestroyed = false;
+  let clearingSelection = false;
+  let clearCloseOnRemoval = false;
   let internalSearch = $state('');
   let composing = false;
   let pastedText: string | undefined;
@@ -348,6 +350,22 @@
   let root = $derived(rootSlot ? customRoot && rootNode(customRoot.registration) : defaultRoot);
   let editor = $derived(rootSlot ? undefined : inputSlot
     ? customInput && inputNode(customInput.registration) : defaultEditor);
+  let committedControl: ReturnType<typeof readControlState> | undefined;
+  let committedClear: ReturnType<typeof readChangeState> | undefined;
+
+  // Native blur can run while Svelte is detaching the field. Read the last committed props.
+  $effect(() => { committedControl = readControlState(); });
+  $effect(() => {
+    if (!onChange) {
+      committedClear = undefined;
+      return;
+    }
+
+    // Only an effective negative limit rejects the empty selection.
+    const rejectsClear = maxCount !== undefined && maxCount < 0 && limit.changeMaxCount !== undefined;
+    committedClear = rejectsClear ? undefined : readChangeState();
+  });
+
   let editorAutoFocus = $derived(selectEditorAutofocus(
     autoFocus, attributes.autofocus != null, inputOwnProps
   ));
@@ -476,6 +494,7 @@
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
+    clearCloseOnRemoval = clearingSelection && pendingClose?.source === 'clear';
     cancelClose();
     selectorMouseDown?.port1.close();
     selectorMouseDown?.port2.close();
@@ -601,7 +620,7 @@
       untrack(() => {
         if (!isMultiple) searchInput('', false, false);
         // Mount cleanup has already handled the synchronous owner update within the React batch.
-        handledSearchOpen = rawOpen;
+        if (!componentDestroyed) handledSearchOpen = rawOpen;
       });
     }
   });
@@ -812,9 +831,6 @@
     return Array.isArray(label) ? label.map(text).join('')
       : typeof label === 'function' || typeof label === 'boolean' || label == null ? '' : String(label);
   }
-  function renderedLabel(node: Data, fallback: TreeSelectLabel): TreeSelectLabel {
-    return treeTitleRender ? labelCache.forChange(treeTitleRender, node, fallback) : fallback;
-  }
   function tagText(item: TreeSelectLabeledValue): string {
     return text(labelCache.original(item.label) ?? item.value);
   }
@@ -850,12 +866,22 @@
     if (event.target instanceof Node && popup?.contains(event.target)) {
       return;
     }
-    if (rootSlot || inputSlot || event.relatedTarget instanceof Node && popup?.contains(event.relatedTarget)) focused = false;
-    if ((rootSlot || inputSlot) && isMultiple && search) {
-      internalSearch = '';
-      searchConfig.onSearch?.('');
+
+    const state = committedControl ?? (componentDestroyed ? undefined : readControlState());
+    if (!state) {
+      return;
     }
-    if (!blocked) onBlur?.(event);
+
+    if (state.customSelector || event.relatedTarget instanceof Node && popup?.contains(event.relatedTarget)) {
+      focused = false;
+    }
+    if (state.customSelector && state.multiple && state.query && !clearingSelection) {
+      internalSearch = '';
+      state.searchConfig.onSearch?.('');
+    }
+
+    const notify = state.onBlur;
+    if (!state.blocked) notify?.(event);
     blurWithin(event);
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
@@ -919,6 +945,18 @@
     pastedText = undefined;
     searchInput(next);
   }
+  function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    const input = event.currentTarget;
+    attributes.onbeforeinput?.call(input, event);
+    if (event.defaultPrevented || componentDestroyed || isMultiple || visible || !canSearch
+      || !event.inputType?.startsWith('insert')) {
+      return;
+    }
+
+    // The closed native editor displays the selection. An insertion starts a separate query.
+    const label = inputValue;
+    if (label && input.value === label) input.setSelectionRange(0, label.length);
+  }
   function editorFocus(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     focused = true;
     editorFocused = true;
@@ -927,7 +965,8 @@
   function editorBlur(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     editorFocused = false;
     enterLocked = false;
-    onblur?.(event);
+    const notify = committedControl ? committedControl.onblur : componentDestroyed ? undefined : onblur;
+    notify?.(event);
   }
   function componentInputContext(): TreeSelectInputContext<EditorElement> {
     const attrs: TreeSelectInputContext<EditorElement>['attributes'] = {};
@@ -978,19 +1017,37 @@
     internalOpen = next;
     onOpenChange?.(next);
   }
-  function searchInput(next: string, isComposing = composing, fromTyping = true) {
-    const input = editor;
+  function readControlState() {
+    return {
+      visible, blocked, multiple: isMultiple, customSelector: Boolean(rootSlot || inputSlot),
+      customInput: Boolean(inputSlot), root, query: search, searchConfig,
+      onBlur, onblur, onOpenChange, onKeyDown
+    };
+  }
+  function readSearchState() {
+    return { previousSearch: search, separators: tokenSeparators, config: searchConfig };
+  }
+  function searchInput(
+    next: string,
+    isComposing = composing,
+    fromTyping = true,
+    state = readSearchState()
+  ) {
+    const input = fromTyping ? editor : undefined;
     const decision = treeSelectTokenSearch(next, {
-      previousSearch: search, separators: tokenSeparators, composing: isComposing, fromTyping
+      previousSearch: state.previousSearch, separators: state.separators, composing: isComposing, fromTyping
     });
-    internalSearch = decision.search;
-    if (decision.open === false) scheduleClose();
-    if (decision.notifySearch) searchConfig.onSearch?.(decision.search);
-    if (decision.open === true) requestOpen(true, Boolean(inputSlot));
 
-    if (fromTyping && (decision.split || inputSlot || searchConfig.searchValue !== undefined) && input) {
+    if (!componentDestroyed) {
+      internalSearch = decision.search;
+      if (decision.open === false) scheduleClose();
+    }
+    if (decision.notifySearch) state.config.onSearch?.(decision.search);
+    if (decision.open === true) openFromSearch();
+
+    if (!componentDestroyed && input && (decision.split || inputSlot || searchConfig.searchValue !== undefined)) {
       void tick().then(() => {
-        if (!input.isConnected || input !== editor) {
+        if (componentDestroyed || !input.isConnected || input !== editor) {
           return;
         }
         if (inputSlot) {
@@ -1003,18 +1060,39 @@
       });
     }
   }
-  function publish(raw: TreeSelectRawValue[], triggerValue?: TreeSelectRawValue) {
-    const formatted = treeSelectStrategy(raw, strategy, index);
-    if (limit.changeMaxCount && formatted.length > limit.changeMaxCount) {
+  function openFromSearch() {
+    if (!componentDestroyed) {
+      requestOpen(true, Boolean(inputSlot));
       return;
     }
+
+    const state = committedControl;
+    if (state && !state.visible && (!state.blocked || state.customInput)) {
+      const notify = state.onOpenChange;
+      notify?.(true);
+    }
+  }
+  function readChangeState(previous = items) {
+    return {
+      previous, index, labelProp: treeNodeLabelProp, titleRender: treeTitleRender,
+      strict: treeCheckStrictly, labeled, multiple: isMultiple, onChange
+    };
+  }
+  function publish(raw: TreeSelectRawValue[], triggerValue?: TreeSelectRawValue) {
+    const formatted = treeSelectStrategy(raw, strategy, index);
+    const maxForChange = limit.changeMaxCount;
+    if (maxForChange && formatted.length > maxForChange) {
+      return;
+    }
+
     const before = items;
+    const render = treeTitleRender;
     const nextItems = treeSelectLabels(
       raw.map(value => ({ value })),
       index,
       treeNodeLabelProp,
       before,
-      renderedLabel
+      render ? (node, fallback) => labelCache.forChange(render, node, fallback) : undefined
     );
     internalValue = nextItems;
     if (autoClear)
@@ -1023,22 +1101,31 @@
       return;
     }
     const values = conduction ? formatted : raw;
+    notifyChange(values, readChangeState(before), triggerValue);
+  }
+  function notifyChange(
+    values: TreeSelectRawValue[],
+    state: ReturnType<typeof readChangeState>,
+    triggerValue?: TreeSelectRawValue
+  ) {
+    const { onChange: notify, previous, titleRender } = state;
+    if (!notify) {
+      return;
+    }
+
+    const selected = values.map(value => ({ value }));
+    const halfChecked = state.strict
+      ? previous.filter(item => item.halfChecked && !values.includes(item.value))
+      : [];
+    const records = [...selected, ...halfChecked];
     const returnItems = treeSelectLabels(
-      [
-        ...values.map(value => ({ value })),
-        ...treeCheckStrictly
-          ? before.filter(item => item.halfChecked && !values.includes(item.value))
-          : []
-      ],
-      index,
-      treeNodeLabelProp,
-      before,
-      renderedLabel
+      records, state.index, state.labelProp, previous,
+      titleRender ? (node, fallback) => labelCache.forChange(titleRender, node, fallback) : undefined
     );
-    const returnValue = labeled ? returnItems : returnItems.map(item => item.value);
-    onChange(
-      (isMultiple ? returnValue : returnValue[0]) as ValueType,
-      labeled ? null : returnItems.map(item => item.label!),
+    const returnValue = state.labeled ? returnItems : returnItems.map(item => item.value);
+    notify(
+      (state.multiple ? returnValue : returnValue[0]) as ValueType,
+      state.labeled ? null : returnItems.map(item => item.label),
       { triggerValue }
     );
   }
@@ -1103,7 +1190,7 @@
   }
   function clearMouseDown(event: MouseEvent) {
     event.preventDefault();
-    if (!isMultiple && visible) scheduleClose();
+    if (!isMultiple && visible) scheduleClose('clear');
   }
   function isPopupEvent(event: Event) {
     // The dispatch path survives a synchronous detach during option selection.
@@ -1151,13 +1238,14 @@
       }
     }
   }
-  function scheduleClose() {
+  function scheduleClose(source?: 'clear') {
     cancelClose();
     // rc-select useOpen defers false through MessageChannel until after click and close callbacks.
     const channel = new MessageChannel();
-    pendingClose = channel;
+    const request = { channel, source };
+    pendingClose = request;
     channel.port1.onmessage = () => {
-      if (pendingClose !== channel) {
+      if (pendingClose !== request) {
         return;
       }
       requestOpen(false);
@@ -1165,8 +1253,8 @@
     channel.port2.postMessage(null);
   }
   function cancelClose() {
-    pendingClose?.port1.close();
-    pendingClose?.port2.close();
+    pendingClose?.channel.port1.close();
+    pendingClose?.channel.port2.close();
     pendingClose = undefined;
   }
   function markSelectorMouseDown() {
@@ -1189,13 +1277,41 @@
     if (blocked) {
       return;
     }
-    const hadSearch = Boolean(search);
-    onClear?.();
-    editor?.focus();
-    publish([]);
-    if (hadSearch) {
-      internalSearch = '';
-      searchConfig.onSearch?.('');
+
+    const searchState = readSearchState();
+    const previousClear = clearingSelection;
+    clearingSelection = true;
+    try {
+      onClear?.();
+      if (!componentDestroyed) editor?.focus();
+      publishClear();
+      searchInput('', false, false, searchState);
+      completeClearClose();
+    }
+    finally {
+      clearingSelection = previousClear;
+    }
+  }
+  function publishClear() {
+    // Clear publishes the selection through the current TreeSelect handler after onClear and focus.
+    if (!componentDestroyed) {
+      publish([]);
+    }
+    else if (committedClear) {
+      notifyChange([], committedClear);
+    }
+  }
+  function completeClearClose() {
+    if (!clearCloseOnRemoval) {
+      return;
+    }
+
+    // Finish the active pointer clear without retaining its delayed close task after removal.
+    clearCloseOnRemoval = false;
+    const state = committedControl;
+    if (state?.visible) {
+      const notify = state.onOpenChange;
+      notify?.(false);
     }
   }
   function panelSelect(node: TreeEventNode) {
@@ -1251,10 +1367,14 @@
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
   }
   function blurWithin(event: FocusEvent) {
-    const element = root;
+    if (componentDestroyed) {
+      return;
+    }
+    const element = committedControl ? committedControl.root : root;
     if (!element) {
       return;
     }
+
     if (event.relatedTarget instanceof Node
       && (element.contains(event.relatedTarget)
         || popup?.contains(
@@ -1264,7 +1384,7 @@
     }
     const mouseDownInPopup = popupMouseDownTimer !== undefined || selectorMouseDown !== undefined;
     queueMicrotask(() => {
-      if (!element.isConnected || root !== element) {
+      if (componentDestroyed || !element.isConnected || root !== element) {
         return;
       }
       const target = getPopupActiveElement(element);
@@ -1275,11 +1395,11 @@
       }
       focused = false;
       field?.onBlur();
-      if (mouseDownInPopup) {
+      if (componentDestroyed || mouseDownInPopup) {
         return;
       }
       requestOpen(false);
-      if (autoClear && isMultiple && !rootSlot && !inputSlot)
+      if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot)
         internalSearch = '';
     });
   }
@@ -1314,11 +1434,13 @@
     if (forwardedKeys.has(event)) {
       return;
     }
-    if (event.target === editor && !cancelledKeys.has(event) && !event.isComposing && (!blocked || inputSlot)) {
+    if (!componentDestroyed && event.target === editor && !cancelledKeys.has(event)
+      && !event.isComposing && (!blocked || inputSlot)) {
       if (inputSlot && openingKeys.has(event) && visible && (event.key === 'Enter' || event.key === ' ')) onOpenChange?.(true);
-      handleKeyboard(event, visible && !openingKeys.has(event));
+      if (!componentDestroyed) handleKeyboard(event, visible && !openingKeys.has(event));
     }
-    onKeyDown?.(event);
+    const notify = componentDestroyed ? committedControl?.onKeyDown : onKeyDown;
+    notify?.(event);
   }
   function handleKeyboard(event: KeyboardEvent, wasOpen: boolean) {
     if (event.key === 'Escape') {
@@ -1722,11 +1844,8 @@
             .join(
               ' '
             )
-            || undefined} aria-required={attributes.required ?? field?.required} aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch} placeholder={display.length ? '' : placeholderText} value={inputValue} oninput={event => {
-            const next = treeSelectPastedSearch(event.currentTarget.value, pastedText, tokenSeparators);
-            pastedText = undefined;
-            searchInput(next);
-          }} onpaste={event => {
+            || undefined} aria-required={attributes.required ?? field?.required} aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch} placeholder={display.length ? '' : placeholderText} value={inputValue}
+          onbeforeinput={defaultBeforeInput} oninput={editorInput} onpaste={event => {
             pastedText = event.clipboardData?.getData('text');
             attributes.onpaste?.(event);
           }} oncompositionstart={event => {
@@ -1736,15 +1855,7 @@
             composing = false;
             searchInput(event.currentTarget.value, false);
             attributes.oncompositionend?.(event);
-          }} onkeydown={inputKeyboard} onfocus={event => {
-            focused = true;
-            editorFocused = true;
-            onfocus?.(event);
-          }} onblur={event => {
-          editorFocused = false;
-          enterLocked = false;
-          onblur?.(event);
-        }} />
+          }} onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
     {/if}
   </div>
   {#if suffix != null ? suffix : showArrow}
