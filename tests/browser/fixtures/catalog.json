@@ -1041,6 +1041,11 @@
     "root": "date-picker-offgrid-scroll-fixture"
   },
   {
+    "id": "picker-reopen-scroll",
+    "module": "./PickerReopenScrollFixtures.svelte",
+    "root": "picker-reopen-scroll-fixture"
+  },
+  {
     "id": "range-picker",
     "module": "./RangePickerFixtures.svelte",
     "root": "range-picker-fixture"

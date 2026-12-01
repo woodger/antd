@@ -63,6 +63,10 @@ is restored on open and field switch. DisabledTime receives (date, partial,
 { from }). During final validation, end receives start, including null for an
 allowed empty endpoint.
 
+Built-in time columns restore their manual position when reopened on the same
+endpoint. When opening on another endpoint changes the selected unit, the
+column aligns to that row. [Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
 Panel edits preserve the input Dayjs date, UTC mode, and timezone. The default
 millisecondStep is 100 and applies even to hidden units. A step of 1 preserves
 milliseconds. Manual entry uses the shared strict Day.js parser without panel

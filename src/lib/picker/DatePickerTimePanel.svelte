@@ -1,5 +1,7 @@
 <script module lang="ts">
-  export type DatePickerTimeScrollMemory = Map<string, { signature: string; top: number }>;
+  import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
+
+  export type DatePickerTimeScrollMemory = PickerTimeScrollMemory;
 </script>
 
 <script lang="ts" generics="DateType extends object">

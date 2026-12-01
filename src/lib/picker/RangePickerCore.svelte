@@ -52,6 +52,7 @@
   import PickerPanelReplacement from './PickerPanelReplacement.svelte';
   import DatePickerCalendar from './DatePickerCalendar.svelte';
   import DatePickerTimePanel from './DatePickerTimePanel.svelte';
+  import { createPickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
   import Icon from '../icon/Icon.svelte';
   import PickerCalendarIcon from './PickerCalendarIcon.svelte';
   import PickerRangeSeparator from './PickerRangeSeparator.svelte';
@@ -504,6 +505,12 @@
     get rootPrefix() { return rootPrefix; },
     get enabled() { return tokens.token.motion; }
   });
+
+  let dateTimePanel = $state<{ captureScroll: () => void }>();
+  const timeScroll = createPickerTimeScrollMemory(() => ({
+    open: visible, target: container.target, mode, clock: Boolean(time),
+    showTime: Boolean(showTime), replacement: Boolean(panelReplacement)
+  }), () => dateTimePanel?.captureScroll());
 
   $effect(() => {
     nativeElement = rootElement;
@@ -2230,6 +2237,8 @@
             {#if mode === 'time' || showTime && mode === 'date'}
               <DatePickerTimePanel
                 dateOperations={dates}
+                bind:this={dateTimePanel}
+                scrollMemory={timeScroll}
                 classNames={dateSemantic?.classes.popup}
                 styles={dateSemantic?.styles.popup}
                 prefixCls={prefix}
@@ -2352,6 +2361,8 @@
   {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
     value={calendar[active] || clock.defaultOpenValue || null}
     pickerValue={view}
+    scrollMemory={timeScroll}
+    scrollActive={visible}
     config={clock}
     locale={timeLocale}
     {now}

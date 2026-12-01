@@ -137,6 +137,10 @@ period, and its onPickerValueChange converts it back to the first calendar's dat
 HoverRangeValue contains the preview range. If highlighting only one candidate
 date, it is passed as hoverValue. [Panel context](date-picker.md#custom-panels)
 
+Datetime columns retain manual scroll across close and reopen. The active
+endpoint's selected row takes precedence when the column changes.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
 Authored popup controls receive pointer focus while the range stays open.
 Their focus callbacks report the active endpoint in `info.range`.
 [Custom panels](date-picker.md#custom-panels)

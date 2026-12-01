@@ -468,6 +468,12 @@ checks closed inputs and the absence of browser APIs.
 [Time template and container](../../../tests/browser/picker/date-picker-time-scroll.spec.ts) · [Off-step value](../../../tests/browser/picker/date-picker-offgrid-scroll.spec.ts)
 · [Browser tests](../../../tests/browser/picker/date-picker-presets.spec.ts) · [SSR tests](../../../tests/package/picker/date-picker-presets.ssr.test.ts)
 
+The same scroll behavior applies to datetime ranges. Each column keeps its
+manual offset when its inputs stay the same. A new selected row or changed
+options realign that column when a matching row exists. Reopening restores
+the position without selecting a value.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
 DatePicker, RangePicker, TimePicker, and TimeRangePicker
 confirmation buttons use the shared Button with `size=small`
 and `type=primary` as in upstream PickerButton. They inherit

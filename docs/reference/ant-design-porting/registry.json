@@ -8064,6 +8064,21 @@
           "note": "Single date/showTime: static и lazy Dayjs, string/Snippet labels, previewValue hover/false. Независимые Original CSR first/repeat:6 owners/58 actions/64 settled points/14 close transitions;6 initial closed SSR states×2serializers в обоих captures. Все raw parts сохранены побайтно и читаются по одной. Lazy вызывается unbound без аргументов отдельно при hover/click даже при preview=false; выключение активного preview сохраняет текст до закрытия. Preset сначала меняет calendar/onCalendarChange, затем вызывает user disabledDate и min/max/time validation. Invalid сохраняет новый draft, прежний model и открытый popup; valid сохраняет полный timestamp/alias, обходит needConfirm/onOk и закрывает popup. Rejected controlled preset сохраняет submitted calendar/text при прежнем model; panel Escape сохраняет draft, input Escape сбрасывает с calendar callback, включая закрытый input после public focus(). Native HTMLInput focus hooks и calendar info {source}, conditional popup/Snippet lifecycle остаются явно отделёнными от React composite callbacks/retained popup; никакие Source calls не имитируются. Native input attrs/defaultValue/caret не заявляются побайтно равными React selector; полные наблюдения сохранены. Общая extended API/global parity остаётся отдельной задачей. Дополнительные 13 Source-профилей охватывают 123 действия, 136 состояний и 28 закрытий: format, reset/default/controlled pickerValue, min/max, hover колонок и смену preview. Вместе с основными шестью это 19 профилей/181 действие/200 состояний/42 закрытия. Native сохраняет primitive scroll между условными popup; selected/optional(defaultOpenValue) и value/label/disabled строк определяют повторное выравнивание, actual portal target сбрасывает память. Начальный закрытый caret без событий сохраняет измеренную границу none/forward; после действий caret строго совпадает. Native disabledTime вызывается с одним аргументом, Source validation может передать три; журналы не подменяются и равное число pure calls не заявляется. Дополнительные Source first/repeat проверяют отдельно2 профиля шаблона/контейнера(17 действий/19 состояний) и1 профиль значения вне шага(5 действий/6 состояний). При отсутствующем target выбранного времени сохраняется прежний offset той же колонки даже после смены disabled flags; browser ограничивает offset реальным scroll range. Hidden Source retained DOM остаётся отдельным от отсутствующего Native popup. Для значения вне шага фикстура содержит наблюдения обоих прогонов и ревизию с полными Source clock probes и промежуточной afterCall-анимацией. С Native сравниваются проверяемые видимые состояния, без подмены времени или pure-call counts."
         },
         {
+          "id": "time-reopen-scroll",
+          "title": "Datetime column scroll after complete popup close",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-time-scroll.model.svelte.ts",
+            "src/lib/picker/DatePickerTimePanel.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two byte-identical Ant Design 6.6.8 captures include six datetime profiles with a trusted wheel event, scalar and both range endpoints, an endpoint switch, an owner value update, and an off-grid value after a constraint change. The reopened column restores its physical scroll position unless a changed column can align to a matching row. Chromium checks visible offsets, selected and disabled rows, field text, focus, and callback order. The native popup removes its DOM and restores the measured column position on reopen."
+        },
+        {
           "id": "structured-preset-labels",
           "title": "Вложенное содержимое подписей presets",
           "state": "supported",
@@ -15693,6 +15708,22 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved. Six replacement time panel traces cover selection, navigation, and explicit mode changes, including synchronous handler replacement and removal while navigating the end field."
+        },
+        {
+          "id": "time-reopen-scroll",
+          "title": "Time column scroll after complete popup close",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-time-scroll.model.svelte.ts",
+            "src/lib/picker/time-picker-column.dom.ts",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout."
         },
         {
           "id": "advanced-api",

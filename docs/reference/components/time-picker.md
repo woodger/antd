@@ -75,6 +75,12 @@ selects the nearest allowed unit 300 ms after scrolling. Programmatic
 alignment leaves user input untouched. Selection changes and panel removal
 clear animation frames, scroll listeners, and delayed callbacks.
 
+Reopening a built-in time column restores its manual scroll when the selected
+time unit, template unit, and options match. A changed column with a matching
+row aligns to that row. If no row matches, the manual offset is retained.
+Restoration leaves the time value unchanged with `changeOnScroll` enabled.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS
 switches to English. ConfigProvider.timePicker sets variant, class, style, icons,

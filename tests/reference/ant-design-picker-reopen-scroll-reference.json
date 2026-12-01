@@ -1,0 +1,2262 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "now": "2024-06-19T16:20:30Z",
+    "viewport": {
+      "width": 1120,
+      "height": 720
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2,
+    "captureSha256": "2324b07a0183afb33f77c70cba9c5b9541308a8478c4f69d1a195ca200f2b1f7"
+  },
+  "scenario": "Open a saved date and time or time-only value at the requested endpoint. Scroll the minute column with a physical wheel, close through the controlled open prop, optionally update the owner, and reopen from the same or the other endpoint. The retained React DOM reports zero scrollTop while hidden and restores its offset when laid out. Native removes the closed panel and compares the visible frames.",
+  "react": [
+    {
+      "sample": {
+        "id": "datetime",
+        "kind": "date"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-range-start",
+        "kind": "range"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-range-end",
+        "kind": "range",
+        "endpoint": "end"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time",
+        "kind": "time"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-range-start",
+        "kind": "time-range"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-range-end",
+        "kind": "time-range",
+        "endpoint": "end"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-range-switch",
+        "kind": "range",
+        "reopen": "end"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-range-switch",
+        "kind": "time-range",
+        "reopen": "end"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-range-offgrid",
+        "kind": "range",
+        "offgrid": true,
+        "update": "disabled"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 58,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 58,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": "0"
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-range-offgrid",
+        "kind": "time-range",
+        "offgrid": true,
+        "update": "disabled"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 58,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": null,
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 58,
+          "first": 28,
+          "selected": null,
+          "firstDisabled": "0"
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-range-new-value",
+        "kind": "range",
+        "endpoint": "end",
+        "update": "value"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:34:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:36:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 1008,
+          "first": 28,
+          "selected": "36",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:34:10"
+          ],
+          [
+            "end",
+            "2024-06-24 18:36:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-new-hour",
+        "kind": "time",
+        "update": "hour"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "14:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "14:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-disabled-list",
+        "kind": "time",
+        "update": "disabled"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": "0"
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-enable-scroll-selection",
+        "kind": "time",
+        "update": "enable-scroll-selection"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 252,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 310,
+          "first": 28,
+          "selected": "9",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ]
+        ],
+        "focus": "start",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "time-range-enable-scroll-selection",
+        "kind": "time-range",
+        "endpoint": "end",
+        "update": "enable-scroll-selection"
+      },
+      "input": {
+        "trusted": true,
+        "delta": 58
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 532,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "scrolled": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "updated": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "column": {
+          "scroll": 0,
+          "first": 0,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "column": {
+          "scroll": 590,
+          "first": 28,
+          "selected": "19",
+          "firstDisabled": null
+        },
+        "fields": [
+          [
+            "start",
+            "08:09:10"
+          ],
+          [
+            "end",
+            "18:19:20"
+          ]
+        ],
+        "focus": "end",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      "diagnostics": {}
+    }
+  ]
+}
