@@ -6527,13 +6527,29 @@
         },
         {
           "id": "advanced-api",
-          "title": "Inherited selector controls and React development diagnostics",
+          "title": "React development diagnostics",
           "state": "missing",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/cascader.md"
           ],
-          "note": "Remaining inherited types include maxCount, maxLength, and showScrollBar from rc-select 1.10.1. Two matching Ant Design 6.6.8 UMD probes confirm that maxLength=2 leaves the query unrestricted and all showScrollBar values preserve native column scrolling. The maxCount branch guards multiple-mode search once the displayed selection count reaches the cap. A key can still open the list, column clicks can exceed the cap, and clearing a full selection retains its query when autoClearSearchValue=false. Single-mode search ignores maxCount. The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+          "note": "The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+        },
+        {
+          "id": "selector-settings",
+          "title": "Inherited multiple search limit and selector settings",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/reference/ant-design-cascader-settings-reference.json",
+            "tests/browser/fixtures/CascaderSettingsFixtures.svelte",
+            "tests/browser/cascader/cascader-settings.spec.ts",
+            "tests/package/cascader/cascader-settings.ssr.test.ts",
+            "tests/package/cascader/cascader-settings.types.ts"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching UMD captures cover 15 DOM-free SSR cases and 42 browser frames. maxCount compares the count of displayed paths after applying showCheckedStrategy, including missing paths and hidden tags. It gates editor search in multiple mode while keys can open the list and column choice still works. The source can exceed the count through column selection. With autoClearSearchValue=false, a pointer clear at capacity retains the query in the UMD. Svelte preserves its existing clear callback and query reset. maxLength is consumed and preserves a custom editor's native maxlength. All three showScrollBar values leave the columns scrollable. The Ant wrapper replaces the inherited popupStyle with the computed semantic popup style. All four props are available to semantic callbacks and stay out of HTML attributes. The Svelte server retains its configured initial open state for strict hydration."
         },
         {
           "id": "selector-affixes",

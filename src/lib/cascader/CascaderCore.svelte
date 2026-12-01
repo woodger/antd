@@ -54,6 +54,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { isSelectCountReached } from '../select/select.engine';
   import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
@@ -123,6 +124,7 @@
     variant,
     classNames,
     styles,
+    popupStyle: _popupStyle,
     popupMatchSelectWidth = false,
     animation,
     transitionName,
@@ -132,6 +134,7 @@
     builtinPlacements,
     popupRender,
     tagRender,
+    maxCount,
     maxTagCount,
     maxTagTextLength,
     maxTagPlaceholder,
@@ -141,6 +144,8 @@
     showAction = [],
     onInputKeyDown,
     tabIndex,
+    maxLength: _maxLength,
+    showScrollBar: _showScrollBar,
     id,
     class: className,
     rootClassName,
@@ -210,6 +215,9 @@
     ...checks.missing,
     ...cascaderCheckedPaths(checks.checked, showCheckedStrategy, index)
   ]);
+  let searchLimitReached = $derived(
+    !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
+  );
   let display = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
   let context = $derived(config.cascader);
   let blocked = $derived(
@@ -639,6 +647,10 @@
     if (notify && changed) searchConfig.onSearch?.(next);
   }
   function searchFromEditor(next: string) {
+    if (searchLimitReached) {
+      return;
+    }
+
     changeSearch(next);
     if (next && !disposed) requestOpen(true);
   }
@@ -722,7 +734,7 @@
     handleKeyDown(event, { textarea, cancelled });
   }
   /** Keeps textarea arrows with the editor and applies the rc-select opening keys. */
-  function opensFromComponentKey(event: KeyboardEvent, textarea: boolean) {
+  function opensFromEditorKey(event: KeyboardEvent, textarea: boolean) {
     if (textarea && event.key.startsWith('Arrow')) {
       return false;
     }
@@ -895,7 +907,7 @@
       if (key === 'Enter') enterHeld = true;
     }
     else if (replacement && !visible && key !== 'Backspace') {
-      if (key === ' ' || opensFromComponentKey(event, replacement.textarea)) requestOpen(true);
+      if (key === ' ' || opensFromEditorKey(event, replacement.textarea)) requestOpen(true);
     }
     else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
       const editingSearch = Boolean(search) && (key === 'ArrowLeft' || key === 'ArrowRight');
@@ -909,6 +921,11 @@
         if (next.searchKey !== undefined) activatePath([next.searchKey]);
         if (next.close) requestOpen(false);
       }
+    }
+    else if (!visible && canSearch && searchLimitReached && event.currentTarget === defaultEditor
+      && opensFromEditorKey(event, false)) {
+      // The key can open the columns even when the editor rejects its new query.
+      requestOpen(true);
     }
     onkeydown?.(event);
   }

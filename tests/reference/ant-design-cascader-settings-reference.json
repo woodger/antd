@@ -1,0 +1,1304 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "full",
+        "limit": "1",
+        "selection": "first"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "1/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "0"
+                ],
+                [
+                  "1"
+                ]
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "action": "remove",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "0"
+                ]
+              ],
+              1
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              [],
+              0
+            ]
+          ]
+        },
+        {
+          "action": "retry",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 23",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 23"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "parent",
+        "limit": "2",
+        "selection": "north",
+        "strategy": "SHOW_PARENT",
+        "hiddenTags": true
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "2/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Ridge",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Ridge"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "children",
+        "limit": "2",
+        "selection": "north",
+        "strategy": "SHOW_CHILD",
+        "hiddenTags": true
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "2/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "missing-selection",
+        "limit": "1",
+        "selection": "missing",
+        "hiddenTags": true
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "1/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "zero",
+        "limit": "0"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "0/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "0/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "0/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "negative",
+        "limit": "-1"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "-1/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "-1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "-1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "fractional",
+        "limit": "1.5",
+        "selection": "first"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "1.5/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "1.5/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "1.5/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 23",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 23"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "nan",
+        "limit": "NaN",
+        "selection": "first"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "NaN/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "NaN/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "NaN/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 23",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 23"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "infinity",
+        "limit": "Infinity",
+        "selection": "first"
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "Infinity/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "Infinity/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "Infinity/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 23",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 23"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single",
+        "limit": "0",
+        "multiple": false,
+        "length": 2
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "0/2/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "0/2/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "0/2/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 23",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 23"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "controlled",
+        "limit": "1",
+        "selection": "first",
+        "preserveQuery": true,
+        "textarea": true,
+        "controlled": true,
+        "defaultOpen": true
+      },
+      "ssr": {
+        "editor": "TEXTAREA",
+        "rootSettings": "1/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "Region 3",
+        "open": false,
+        "clear": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "TEXTAREA",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 3",
+          "open": true,
+          "clear": true,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "TEXTAREA",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 3",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "raise-limit",
+          "editor": "TEXTAREA",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 3",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "owner-rejects",
+          "editor": "TEXTAREA",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 3",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 5"
+            ]
+          ]
+        },
+        {
+          "action": "owner-updates",
+          "editor": "TEXTAREA",
+          "rootSettings": "2/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 5",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clear-retained",
+        "limit": "1",
+        "preserveQuery": true,
+        "defaultOpen": true
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "1/undefined/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "fill",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 1",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "Region 1"
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 1",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "1"
+                ]
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "editor": "INPUT",
+          "rootSettings": "1/undefined/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "Region 1",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              [],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "native-length",
+        "length": 2,
+        "textarea": true,
+        "nativeLength": 4
+      },
+      "ssr": {
+        "editor": "TEXTAREA",
+        "rootSettings": "undefined/2/undefined",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": "4",
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "TEXTAREA",
+          "rootSettings": "undefined/2/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": "4",
+          "query": "",
+          "open": false,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "native-length",
+          "editor": "TEXTAREA",
+          "rootSettings": "undefined/2/undefined",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": "4",
+          "query": "Regi",
+          "open": true,
+          "clear": true,
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "R"
+            ],
+            [
+              "search",
+              "Re"
+            ],
+            [
+              "search",
+              "Reg"
+            ],
+            [
+              "search",
+              "Regi"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "scrollbars",
+        "defaultOpen": true,
+        "scrollbar": false
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "undefined/undefined/false",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/false",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "scroll-false",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/false",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "scroll-true",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/true",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "scroll-optional",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/optional",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        }
+      ],
+      "scroll": {
+        "false": {
+          "scrollTop": 110,
+          "scrollable": true,
+          "overflow": "auto",
+          "rows": 30
+        },
+        "true": {
+          "scrollTop": 110,
+          "scrollable": true,
+          "overflow": "auto",
+          "rows": 30
+        },
+        "optional": {
+          "scrollTop": 110,
+          "scrollable": true,
+          "overflow": "auto",
+          "rows": 30
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "popup-style",
+        "defaultOpen": true,
+        "popupStyle": true
+      },
+      "ssr": {
+        "editor": "INPUT",
+        "rootSettings": "undefined/undefined/undefined/3",
+        "leakedAttributes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nativeLength": null,
+        "query": "",
+        "open": false,
+        "clear": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/undefined/3",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "update-popup-style",
+          "editor": "INPUT",
+          "rootSettings": "undefined/undefined/undefined/9",
+          "leakedAttributes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "nativeLength": null,
+          "query": "",
+          "open": true,
+          "clear": false,
+          "focused": false,
+          "sameEditor": true,
+          "events": []
+        }
+      ],
+      "popup": {
+        "initial": {
+          "semantic": "present",
+          "ignored": "",
+          "padding": "7px",
+          "zIndex": "1234"
+        },
+        "update-popup-style": {
+          "semantic": "present",
+          "ignored": "",
+          "padding": "7px",
+          "zIndex": "1234"
+        }
+      }
+    }
+  ]
+}

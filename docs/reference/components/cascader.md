@@ -91,6 +91,19 @@ until blur. Clearing all selections and closing in single mode can
 call `onSearch('')`. With controlled search, the owner decides whether
 to update the query.
 
+In `multiple` mode, `maxCount` blocks new editor input at the count of
+selected paths after `showCheckedStrategy`, including missing paths.
+`maxTagCount` only changes how many tags are visible. Column selection
+and keyboard opening remain available at the limit. An explicit clear
+resets the local query even when the selection fills the limit.
+
+`maxLength` and `showScrollBar` are inherited selector settings. The
+editor uses its own native `maxlength` when supplied through
+`components.input`, and the columns use native scrolling for all
+`showScrollBar` values. The inherited `popupStyle` is available to
+semantic callbacks. `styles.popup.root` sets the actual popup style.
+[React measurements](../../../tests/reference/ant-design-cascader-settings-reference.json)
+
 `loadData` receives the original options of the active path when its
 last node is not a leaf. Its Promise is neither awaited nor used to
 clear loading. The indicator disappears when `children` changes,

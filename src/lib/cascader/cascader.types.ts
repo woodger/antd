@@ -280,6 +280,8 @@ export interface CascaderProps<
     NoInfer<CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>>
   >;
   style?: CSSStyle;
+  /** Inherited selector setting exposed to semantic callbacks. Use styles.popup.root on the popup. */
+  popupStyle?: CSSStyle;
   /** @defaultValue false */
   popupMatchSelectWidth?: boolean | number;
   /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
@@ -300,6 +302,8 @@ export interface CascaderProps<
   builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
   popupRender?: Snippet<[Snippet]>;
   tagRender?: Snippet<[CascaderTagInfo]>;
+  /** In multiple mode, blocks editor search at the count of paths after showCheckedStrategy. */
+  maxCount?: number;
   maxTagCount?: number | 'responsive';
   maxTagTextLength?: number;
   maxTagPlaceholder?: CascaderContent | Snippet<[CascaderOmittedTag<OptionType>[]]>;
@@ -315,6 +319,10 @@ export interface CascaderProps<
   showAction?: ('focus' | 'click')[];
   onInputKeyDown?: (event: KeyboardEvent) => void;
   tabIndex?: number;
+  /** Inherited selector option. An authored editor can set its own native maxlength. */
+  maxLength?: number;
+  /** Inherited selector option. The columns use their native scrollbar. */
+  showScrollBar?: boolean | 'optional';
   onkeydown?: (event: KeyboardEvent) => void;
   onkeyup?: (event: KeyboardEvent) => void;
   onfocus?: DOMAttributes<EditorElement | HTMLInputElement>['onfocus'];
