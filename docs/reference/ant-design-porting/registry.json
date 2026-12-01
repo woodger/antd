@@ -19579,6 +19579,20 @@
           "note": "Локальные Tabs сохраняют согласованную ручную клавиатурную модель. Размер large/small, defaultActiveTabKey > tabProps.defaultActiveKey, label; левый/правый native extra."
         },
         {
+          "id": "tab-owner",
+          "title": "Controlled selection through tabProps.activeKey",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/card/Card.svelte",
+            "tests/reference/ant-design-card-tab-owner-reference.json",
+            "tests/browser/card/card-tab-owner.spec.ts",
+            "tests/package/card/card-tab-owner.ssr.test.ts",
+            "docs/reference/components/card.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. Two matching live captures record seven states with controlled tabProps.activeKey: rejected clicks still emit onTabClick followed by onTabChange, owner updates replace selection, and releasing the key retains the last owner selection while Tabs is mounted. Prior Svelte selected the clicked tab immediately. Native Card preserves its top-level bind:activeTabKey contract and callback order, and SSR retains the precedence of the top-level and nested values over defaults."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Все 13 component tokens, aliases и component algorithms",
           "state": "supported",

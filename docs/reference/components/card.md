@@ -109,6 +109,10 @@ onChange, and tabBarExtraContent. Other supported tabProps pass through.
 This includes the overflow popup namespace in `tabProps.more.prefixCls`
 and the navigation direction in `tabProps.direction`.
 The top-level activeTabKey takes precedence over tabProps.activeKey.
+While tabProps.activeKey controls selection, clicking another tab requests
+a change through onTabChange and keeps the owner's selection. Releasing the
+key keeps the last owner selection for the mounted Tabs. A top-level binding
+updates before onTabChange. [React ownership measurements](../../../tests/reference/ant-design-card-tab-owner-reference.json)
 TabBarExtraContent accepts a right slot or { left, right }. Keyboard behavior
 and fallback keys follow the agreed Svelte Tabs. The rest of the React Tabs
 API remains in the broader porting scope.

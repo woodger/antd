@@ -32,6 +32,7 @@
     containGrid,
     tabList,
     activeTabKey = $bindable(),
+    activeTabKey: providedActiveTabKey,
     defaultActiveTabKey,
     tabBarExtraContent,
     tabProps = {},
@@ -61,6 +62,7 @@
   let mergedVariant = $derived(variantContext.variant);
   let hasGrid = $derived(containGrid ?? detectedGrid);
   let tabs = $derived(cardTabItems(tabList));
+  let retainedNestedTabKey = $state<string>();
   let info = $derived(
     {
       props: {
@@ -120,9 +122,30 @@
   });
   onDestroy(() => focus.destroy());
 
-  function selectTab(key: string) {
+  $effect(() => {
+    const nestedKey = tabProps.activeKey;
+    if (!tabList || providedActiveTabKey !== undefined) {
+      retainedNestedTabKey = undefined;
+    }
+    else if (nestedKey !== undefined) {
+      retainedNestedTabKey = nestedKey;
+    }
+  });
+
+  /** Retains the last accepted nested key when its owner releases control. */
+  function readTabKey() {
+    if (providedActiveTabKey !== undefined) {
+      return activeTabKey;
+    }
+    return tabProps.activeKey ?? retainedNestedTabKey ?? activeTabKey;
+  }
+
+  /** Publishes a top-level binding before onTabChange without replacing the nested owner. */
+  function writeTabKey(key: string | undefined) {
+    if (providedActiveTabKey !== undefined || tabProps.activeKey === undefined) {
+      retainedNestedTabKey = undefined;
+    }
     activeTabKey = key;
-    onTabChange?.(key);
   }
 </script>
 
@@ -172,8 +195,10 @@
         {#if cardHasContent(extra)}<div class={[`${prefixCls}-extra`, classes.extra]}
           style={inlineStyleText(slots.extra) || undefined}>{@render value(extra)}</div>{/if}
       </div>
-      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs} activeKey={activeTabKey ?? tabProps.activeKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')} class={`${prefixCls}-head-tabs`} onChange={selectTab} />{/if}
+      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs}
+        bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
+        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')}
+        class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
     </div>
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}

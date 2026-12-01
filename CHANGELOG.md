@@ -115,6 +115,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep Card's nested tab selection under owner control until its key changes.
 - Keep Cascader paths distinct when option values share the same joined string.
 - Preserve the authored presence of `multiple` in Cascader semantic callbacks.
 - Apply numeric page sizes from aliased Select option values.

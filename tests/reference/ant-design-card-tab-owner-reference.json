@@ -1,0 +1,352 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcTabs": "1.13.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteCardBaseline": "8c62412f",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "react": {
+    "frames": [
+      {
+        "action": "initial",
+        "selected": "Alpha",
+        "focus": "AlphaBetaGammaSet owner keyRelease owner key",
+        "events": []
+      },
+      {
+        "action": "choose",
+        "target": "Beta",
+        "selected": "Alpha",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "repeat",
+        "target": "Beta",
+        "selected": "Alpha",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "owner",
+        "target": "#owner-set",
+        "selected": "Beta",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "choose",
+        "target": "Alpha",
+        "selected": "Beta",
+        "focus": "Alpha",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "action": "release",
+        "target": "#owner-release",
+        "selected": "Beta",
+        "focus": "Alpha",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "action": "uncontrolled",
+        "target": "Gamma",
+        "selected": "Gamma",
+        "focus": "Gamma",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ],
+          [
+            "click",
+            "gamma"
+          ],
+          [
+            "change",
+            "gamma"
+          ]
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "svelteBaseline": {
+    "frames": [
+      {
+        "action": "initial",
+        "selected": "Alpha",
+        "focus": "   AlphaBetaGamma           Set owner key Release owner key []\n\n",
+        "events": []
+      },
+      {
+        "action": "choose",
+        "target": "Beta",
+        "selected": "Beta",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "repeat",
+        "target": "Beta",
+        "selected": "Beta",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "owner",
+        "target": "#owner-set",
+        "selected": "Beta",
+        "focus": "Beta",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "action": "choose",
+        "target": "Alpha",
+        "selected": "Alpha",
+        "focus": "Alpha",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "action": "release",
+        "target": "#owner-release",
+        "selected": "Alpha",
+        "focus": "Alpha",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "action": "uncontrolled",
+        "target": "Gamma",
+        "selected": "Gamma",
+        "focus": "Gamma",
+        "events": [
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "click",
+            "beta"
+          ],
+          [
+            "click",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ],
+          [
+            "click",
+            "gamma"
+          ],
+          [
+            "change",
+            "gamma"
+          ]
+        ]
+      }
+    ],
+    "errors": []
+  }
+}
