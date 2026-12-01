@@ -23,6 +23,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Match Cascader search, clear, and keyboard opening through synchronous owner updates.
 - Preserve TreeSelect search and clear callbacks through owner updates and start each query
   with the text entered in a closed single field.
+- Complete picker clicks with their original callback when focus or opening updates the field.
 
 ## [0.1.3]
 

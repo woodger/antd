@@ -227,6 +227,9 @@
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let visible = $derived((open ?? internalOpen) && !blocked);
+  let committedSelectorOpen = untrack(captureSelectorOpen);
+  $effect(() => { committedSelectorOpen = captureSelectorOpen(); });
+
   let actualLocale = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
   );
@@ -722,6 +725,21 @@
       internalOpen = next;
     if (!next) closeRevision++;
     onOpenChange?.(next);
+  }
+
+  /** Retains the last rendered open request for a click that loses its editor during focus. */
+  function captureSelectorOpen() {
+    return { allowed: !blocked, wasOpen: visible, notify: onOpenChange?.bind(callbackOwner) };
+  }
+
+  function openFromSelector() {
+    if (!destroyed) {
+      requestOpen(true);
+      return;
+    }
+
+    const { allowed, wasOpen, notify } = committedSelectorOpen;
+    if (allowed && !wasOpen) notify?.(true);
   }
 
   /** Keeps the close request available even if the owner removes the picker during a callback. */
@@ -1570,13 +1588,29 @@
     else {
       dateSelectionInteraction.trigger(0, 'field-switch');
     }
+    notifyEditorFocus(event);
+  }
+  function notifyEditorFocus(event: PickerEditorEvent<FocusEvent>) {
+    if (destroyed) {
+      return;
+    }
+
+    const retainedFocus = onFocus?.bind(callbackOwner);
     if (isPickerInputEvent(event)) {
       onfocus?.(event);
     }
-    onFocus?.(event, {});
+    if (destroyed) {
+      retainedFocus?.(event, {});
+    }
+    else {
+      onFocus?.(event, {});
+    }
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
+    notifyEditorBlur(event);
+  }
+  function notifyEditorBlur(event: PickerEditorEvent<FocusEvent>) {
     // Removal can fire native blur while the props of the connected editor are paused.
     if (isPickerInputEvent(event)) {
       committedNativeBlur?.(event);
@@ -1641,6 +1675,10 @@
     };
   }
   function blurWithin(event?: FocusEvent) {
+    if (destroyed) {
+      return;
+    }
+
     if (event?.relatedTarget instanceof Node
       && (rootElement?.contains(event.relatedTarget)
         || popup?.contains(
@@ -1652,7 +1690,7 @@
     queueMicrotask(() => {
       // A removed component no longer owns focus or the derived editor ref.
       const root = rootElement;
-      if (!root?.isConnected) {
+      if (destroyed || !root?.isConnected) {
         return;
       }
       const editor = input;
@@ -1783,19 +1821,19 @@
     if (!pickerSelectorEventPath(event, popup)) {
       return;
     }
-    if (!blocked) {
+    const enabled = !blocked;
+    const clock = rootTimeProps ? undefined : time;
+    const notifyClick = clock ? clock.onclick ?? clock.onClick : onClick?.bind(callbackOwner);
+    if (enabled) {
       const root = event.currentTarget;
       if (!root.contains(getPopupActiveElement(root))) {
         input?.focus();
       }
-      requestOpen(true);
+      openFromSelector();
     }
 
-    if (time && !rootTimeProps) {
-      if (!blocked) (time.onclick ?? time.onClick)?.(event);
-    }
-    else {
-      onClick?.(event);
+    if (notifyClick && (enabled || !clock)) {
+      publishScalarAction(() => notifyClick(event));
     }
   }
   /** Pressing an adornment keeps the editor focused until the click is complete. */
@@ -2286,14 +2324,9 @@
       onkeydown={multipleKeyboard}
       onfocus={event => {
         focused = true;
-        onfocus?.(event);
-        onFocus?.(event, {});
+        notifyEditorFocus(event);
       }}
-      onblur={event => {
-        onblur?.(event);
-        onBlur?.(event, {});
-        blurWithin(event);
-      }}
+      onblur={notifyEditorBlur}
     />
     {@render pickerSuffix()}
   {:else}

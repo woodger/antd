@@ -238,6 +238,9 @@
   onDestroy(() => { destroyed = true; });
   const panelUpdates = createPickerPanelUpdates(() => !destroyed);
   let visible = $derived((open ?? internalOpen) && !blocked.every(Boolean));
+  let committedSelectorOpen = untrack(captureSelectorOpen);
+  $effect(() => { committedSelectorOpen = captureSelectorOpen(); });
+
   let lang = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
   );
@@ -965,6 +968,23 @@
     publishRangeAction(() => onOpenChange?.(next));
   }
 
+  /** Retains the last rendered open request for a click that loses an endpoint during focus. */
+  function captureSelectorOpen() {
+    return {
+      allowed: !blocked.every(Boolean), wasOpen: visible, notify: onOpenChange?.bind(callbackOwner)
+    };
+  }
+
+  function openFromSelector() {
+    if (!destroyed) {
+      requestOpen(true);
+      return;
+    }
+
+    const { allowed, wasOpen, notify } = committedSelectorOpen;
+    if (allowed && !wasOpen) notify?.(true);
+  }
+
   /** Records the applicable close request before an owner callback can remove the field. */
   function captureClose(opened?: boolean) {
     const notify = onOpenChange?.bind(callbackOwner);
@@ -1622,15 +1642,28 @@
   function editorFocus(index: number, event: PickerEditorEvent<FocusEvent>) {
     maskInputs[index].focus();
     focusField(index, true);
-    if (time) {
-      (time.onfocus ?? time.onFocus)?.(event, { range: index === 0 ? 'start' : 'end' });
+    if (destroyed) {
+      return;
     }
-    else {
+
+    const info: RangePickerInfo = { range: index === 0 ? 'start' : 'end' };
+    publishRangeAction(() => {
+      if (time) {
+        (time.onfocus ?? time.onFocus)?.(event, info);
+        return;
+      }
+
+      const retainedFocus = onFocus?.bind(callbackOwner);
       if (isPickerInputEvent(event)) {
         onfocus?.(event);
       }
-      onFocus?.(event, { range: index === 0 ? 'start' : 'end' });
-    }
+      if (destroyed) {
+        retainedFocus?.(event, info);
+      }
+      else {
+        onFocus?.(event, info);
+      }
+    });
   }
   function editorBlur(
     index: number,
@@ -2065,19 +2098,18 @@
       return;
     }
     const firstEnabled = blocked.findIndex(disabled => !disabled);
+    const clock = time;
+    const notifyClick = clock ? clock.onclick ?? clock.onClick : onClick?.bind(callbackOwner);
     if (firstEnabled !== -1) {
       const root = event.currentTarget;
       if (!root.contains(getPopupActiveElement(root))) {
         inputs()[firstEnabled]?.focus();
       }
-      requestOpen(true);
+      openFromSelector();
     }
 
-    if (time) {
-      if (firstEnabled !== -1) (time.onclick ?? time.onClick)?.(event);
-    }
-    else {
-      onClick?.(event);
+    if (notifyClick && (firstEnabled !== -1 || !clock)) {
+      publishRangeAction(() => notifyClick(event));
     }
   }
   /** The separator and adornments keep the endpoint focused during the mouse press. */

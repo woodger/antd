@@ -1,5 +1,6 @@
 import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
+import PickerClickOwnerFixture from './PickerClickOwnerFixture.svelte';
 import PickerSelectorFixture, {
   type PickerSelectorProfile, selectorPart
 } from './PickerSelectorFixture.svelte';
@@ -11,12 +12,29 @@ declare global {
 }
 
 const target = document.getElementById('root');
-const profile = new URLSearchParams(location.search).get('profile');
-if (!target || !profile) {
-  throw new Error('Picker selector fixture requires a root and a profile');
+if (!target) {
+  throw new Error('Picker selector fixture requires a root');
 }
 
-window.pickerSelectorPart = selectorPart;
-mount(PickerSelectorFixture, {
-  target, props: { profile: JSON.parse(profile) as PickerSelectorProfile }
-});
+const query = new URLSearchParams(location.search);
+if (query.get('scenario') === 'click-owner') {
+  mount(PickerClickOwnerFixture, {
+    target,
+    props: {
+      kind: query.get('kind') ?? 'time',
+      reaction: query.get('reaction') ?? 'ordinary',
+      authored: query.get('authored') === 'true'
+    }
+  });
+}
+else {
+  const profile = query.get('profile');
+  if (!profile) {
+    throw new Error('Picker selector fixture requires a profile');
+  }
+
+  window.pickerSelectorPart = selectorPart;
+  mount(PickerSelectorFixture, {
+    target, props: { profile: JSON.parse(profile) as PickerSelectorProfile }
+  });
+}

@@ -91,6 +91,13 @@ panel. The picker focuses the editor if focus was outside the selector.
 `onClick(event)` runs after the open request. With `open={false}`, the panel
 stays closed and `onOpenChange` receives one request per click.
 
+A focus or open callback can update the owner during the click. The open
+request uses the current visibility and handler, and the click finishes
+with the handler it started with. If focus removes the field, the action
+can still finish its open and click callbacks. A connected native editor
+can report blur during removal.
+[Callback measurements](../../../tests/reference/ant-design-picker-selector-owner-observation.json)
+
 `onMouseDown`, `onMouseEnter`, and `onMouseLeave` receive native mouse events
 with the selector as `currentTarget`. A mouse press on an adornment preserves
 the editor focus. `onclick` is the native HTML input callback and runs before
