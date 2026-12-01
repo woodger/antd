@@ -1,0 +1,350 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "rcPicker": "1.12.2",
+    "react": "18.3.1",
+    "now": "2024-06-19T16:20:30Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "059dadb2d08c1ad7d8c3be6b0bc9e25375ee9977",
+    "repeat": 2
+  },
+  "scenario": "Open a scalar DatePicker or TimePicker containing a saved value. Click Clear. In onChange the owner flushes a new set of callbacks and either leaves the field mounted or removes it. React attempts to focus the removed field before onClear. The raw event payloads are retained, with repeated Svelte warnings counted.",
+  "react": [
+    {
+      "profile": "date:clear:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          null,
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "Cannot read properties of null (reading 'focus')": 1
+      },
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "time:clear:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          null,
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "Cannot read properties of null (reading 'focus')": 1
+      },
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "date:clear:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          null,
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "clear",
+          0
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          ""
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "time:clear:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          null,
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "clear",
+          0
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          ""
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "clear"
+      ]
+    }
+  ],
+  "svelteBaseline": [
+    {
+      "profile": "date:clear:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          "",
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          ""
+        ],
+        [
+          "open",
+          0,
+          false
+        ],
+        [
+          "clear",
+          0
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal": 34
+      },
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "time:clear:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          "",
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          0,
+          false
+        ],
+        [
+          "clear",
+          0
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal": 18
+      },
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "date:clear:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          "",
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          ""
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "clear",
+          1
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          ""
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "clear"
+      ]
+    },
+    {
+      "profile": "time:clear:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          null,
+          "",
+          null
+        ],
+        [
+          "change",
+          0,
+          null,
+          null
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "clear",
+          1
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          ""
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "clear"
+      ]
+    }
+  ]
+}

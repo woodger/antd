@@ -8455,12 +8455,14 @@
             "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-selector-reference.json",
+            "tests/reference/ant-design-picker-clear-owner-observation.json",
             "tests/browser/picker/picker-selector.spec.ts",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "tests/package/picker/picker-selector.ssr.test.ts",
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown. Authored popup focus is covered by authored-panel-pointer-focus."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown. Authored popup focus is covered by authored-panel-pointer-focus. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
         },
         {
           "id": "authored-panel-pointer-focus",
@@ -15522,12 +15524,14 @@
             "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-selector-reference.json",
+            "tests/reference/ant-design-picker-clear-owner-observation.json",
             "tests/browser/picker/picker-selector.spec.ts",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "tests/package/picker/picker-selector.ssr.test.ts",
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "The shared selector capture covers TimePicker and TimeRangePicker. Clicking an adornment opens the panel while preserving the active endpoint. The direct clock exports keep their native onclick alias, which takes priority over onClick. DatePicker with picker=time uses the DatePicker selector and HTML input callbacks. Package declarations and DOM-free rendering are covered by the shared SSR suite."
+          "note": "The shared selector capture covers TimePicker and TimeRangePicker. Clicking an adornment opens the panel while preserving the active endpoint. The direct clock exports keep their native onclick alias, which takes priority over onClick. DatePicker with picker=time uses the DatePicker selector and HTML input callbacks. Package declarations and DOM-free rendering are covered by the shared SSR suite. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
         },
         {
           "id": "authored-panel-pointer-focus",

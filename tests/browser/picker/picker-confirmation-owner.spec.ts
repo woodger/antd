@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-picker-confirmation-owner-observation.json'
   with { type: 'json' };
+import clearReference from '../../reference/ant-design-picker-clear-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -18,6 +20,9 @@ async function act(page: Page, action: string) {
   else if (action === 'ok') {
     await panel.locator('.ant-picker-ok button').click();
   }
+  else if (action === 'clear') {
+    await page.locator('.ant-picker-clear').click();
+  }
   else if (action.startsWith('date ')) {
     const day = action.slice('date '.length);
     await panel.locator(`td[title="${day}"] .ant-picker-cell-inner`).first().click();
@@ -31,8 +36,30 @@ async function act(page: Page, action: string) {
   }
 }
 
-for (const { profile, actions, events, fields, open } of reference.react) {
-  test(`scalar picker confirmation follows React when its owner updates for ${profile}`, async ({
+/** Preserves the existing empty text and the Svelte completion of the clear action. */
+function expectedEvents(profile: string, events: readonly unknown[][]) {
+  if (!profile.includes(':clear:')) {
+    return events;
+  }
+
+  const expected = events.map(event => {
+    const kind = event[0];
+    if (kind === 'calendar' || kind === 'change' && profile.startsWith('date:')) {
+      const copy = [...event];
+      copy[3] = '';
+      return copy;
+    }
+    return event;
+  });
+  if (profile.endsWith(':unmount')) {
+    // React attempts to focus the removed editor before reaching onClear.
+    expected.push(['clear', 0]);
+  }
+  return expected;
+}
+
+for (const { profile, actions, events, fields, open } of [...reference.react, ...clearReference.react]) {
+  test(`scalar picker completes its action during an owner update for ${profile}`, async ({
     page
   }) => {
     await page.clock.setFixedTime(now);
@@ -48,7 +75,9 @@ for (const { profile, actions, events, fields, open } of reference.react) {
     for (const [id, text] of fields) await expect(page.locator('#' + id)).toHaveValue(text);
     await page.evaluate(() => new Promise(resolve =>
       requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(events));
+    await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expectedEvents(profile, events)));
+    const receiverChecks = profile.includes(':clear:') ? [true, true, true] : [true, true];
+    await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
     if (!fields.length) {
       // Chromium delivers native blur while removing the focused Svelte editor.
       await expect(page.locator('#owner-blurs')).toHaveText('1');

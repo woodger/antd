@@ -10,6 +10,9 @@
   let revision = $state(0);
   let events = $state<unknown[][]>([]);
   let blurs = $state(0);
+  let receiverMatches = $state<boolean[]>([]);
+  let calendarReceiver: unknown;
+  let openingReceiver: unknown;
   const initial = dayjs('2024-06-19T08:09:10');
 
   /** Keep the date and its hidden units in the recorded callback. */
@@ -27,19 +30,31 @@
 
   function callbacks(ownerRevision: number) {
     return {
-      onChange(value: unknown, text: unknown) {
+      onChange(this: unknown, value: unknown, text: unknown) {
+        receiverMatches.push(Boolean(this && this === calendarReceiver));
         events.push(['change', ownerRevision, fixedDate(value), text]);
-        if (callback === 'change') updateOwner();
+        if (callback === 'change' || callback === 'clear') updateOwner();
       },
-      onCalendarChange(value: unknown, text: unknown) {
+      onCalendarChange(this: unknown, value: unknown, text: unknown) {
+        calendarReceiver = this;
         events.push(['calendar', ownerRevision, fixedDate(value), text, null]);
       },
       onOk(value: unknown) {
         events.push(['ok', ownerRevision, fixedDate(value)]);
         if (callback === 'ok') updateOwner();
       },
-      onOpenChange(open: boolean) {
+      onOpenChange(this: unknown, open: boolean) {
+        if (open) {
+          openingReceiver = this;
+        }
+        else {
+          receiverMatches.push(Boolean(this && this === openingReceiver));
+        }
         events.push(['open', ownerRevision, open]);
+      },
+      onClear(this: unknown) {
+        receiverMatches.push(Boolean(this && this === openingReceiver));
+        events.push(['clear', ownerRevision]);
       }
     };
   }
@@ -48,7 +63,7 @@
   const common = $derived({
     ...handlers,
     id: 'start',
-    needConfirm: true,
+    needConfirm: isClock || callback !== 'clear',
     format: isClock ? 'HH:mm:ss' : 'YYYY-MM-DD',
     previewValue: false as const,
     transitionName: '',
@@ -66,3 +81,4 @@
 {/if}
 <output id="owner-events" hidden>{JSON.stringify(events)}</output>
 <output id="owner-blurs" hidden>{blurs}</output>
+<output id="owner-receivers" hidden>{JSON.stringify(receiverMatches)}</output>

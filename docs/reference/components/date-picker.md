@@ -83,6 +83,12 @@ Clearing stops the click at the clear button and reports `onClear` after any
 value and close events.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-selector-reference.json)
 
+In a single picker, a synchronous update from `onChange` can replace the
+close handler. The final `onClear` still belongs to the original click.
+Ant Design 6.6.8 throws when it tries to focus an editor removed during
+that update. Svelte completes the clear notification after closing.
+[Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json)
+
 ## Custom date type
 
 `DatePicker.generatePicker(adapter)` creates a picker family for a

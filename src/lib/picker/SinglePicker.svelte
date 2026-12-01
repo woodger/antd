@@ -1637,9 +1637,11 @@
     }
     onMouseDown?.(event);
   }
-  /** The clear button owns the click and reports after restoring focus. */
+  /** Refocuses a surviving editor before reporting the original clear action. */
   function clearSelection(event: MouseEvent) {
     event.stopPropagation();
+    const close = captureClose();
+    const notifyClear = onClear?.bind(callbackOwner);
     if (time) {
       timeInteraction.reset();
     }
@@ -1654,9 +1656,9 @@
       commit(null);
     }
 
-    requestOpen(false);
-    input?.focus();
-    onClear?.();
+    completeClose(close);
+    if (!destroyed) input?.focus();
+    notifyClear?.();
   }
   /** Moves focus into the custom panel or to its first available time cell. */
   function focusTimePanel() {

@@ -61,8 +61,10 @@ hour when autoscroll moves between clicks. The port keeps the first selection.
 With needConfirm={false}, onChange runs when input finishes or the panel
 closes. Escape cancels the draft, and outside close also cancels it when
 needConfirm=true. Now and presets apply immediately. OnCalendarChange gets
-an empty info object. Complete clear gives onChange(null, null) and
-onCalendarChange(null, '', {}), as in SinglePicker. [Pinned upstream](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
+an empty info object. Complete clear gives `onChange(null, null)` and
+`onCalendarChange(null, '', {})`. The final `onClear` belongs to the click
+that initiated clearing, including when `onChange` removes the editor.
+[Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
