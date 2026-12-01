@@ -2,6 +2,7 @@
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
   import { onMount, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type {
     TreeSelectProps,
     TreeSelectSearchConfig,
@@ -364,6 +365,21 @@
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !tagsReady
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
+  const ownedPopups = new WeakSet<EventTarget>();
+  $effect(() => {
+    const surface = popup;
+    if (!surface) {
+      return;
+    }
+
+    ownedPopups.add(surface);
+    const preserveFocus = on(surface, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const releasePress = on(surface, 'mousedown', popupMouseDown);
+    return () => {
+      releasePress();
+      preserveFocus();
+    };
+  });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
   const popupMotion = createPopupCssMotion({
@@ -703,7 +719,7 @@
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
       anchorWidthVariable,
-      preserveFocus: customPopup ? false : preserveEditorFocus,
+      preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
       applyPosition: value => untrack(() => {
         if (sourceMode()) {
           source.commitFrame(() => popupStyle.position(value, source.style));
@@ -834,6 +850,10 @@
     blurWithin(event);
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+
     if (visible) {
       scheduleClose();
     }
@@ -1078,16 +1098,25 @@
     event.preventDefault();
     if (!isMultiple && visible) scheduleClose();
   }
-  function pointerOpen(event: PointerEvent | MouseEvent) {
+  function isPopupEvent(event: Event) {
+    // The dispatch path survives a synchronous detach during option selection.
+    return event.composedPath().some(target => ownedPopups.has(target));
+  }
+  function handleSelectorMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+
+    pointerOpen(event);
+    onMouseDown?.(event);
+    if (inputSlot) markSelectorMouseDown();
+  }
+  function pointerOpen(event: MouseEvent) {
     if (renderTag && event.target instanceof Element
       && event.target.closest('[data-tree-choice-custom-tag]')) {
       return;
     }
     if (blocked || !(event.target instanceof Node)) {
-      return;
-    }
-    if (popup?.contains(event.target)) {
-      requestOpen(true);
       return;
     }
     if (event.target instanceof Element
@@ -1183,7 +1212,7 @@
   function loadPanel(node: TreeEventNode) {
     return loadData?.(panelNode(node)) ?? Promise.resolve();
   }
-  function preserveEditorFocus(event: PointerEvent) {
+  function preserveEditorFocus(event: MouseEvent) {
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
       && !(treeElement ?? menuElement)?.contains(event.target)) {
@@ -1192,7 +1221,25 @@
     // The scrollbar itself retains focus while handling mousedown.
     return !(event.target instanceof Element && event.target.closest('.ant-tree-list-scrollbar'));
   }
-  function popupMouseDown() {
+  function preservePopupMouseFocus(event: MouseEvent) {
+    // With a press listener, cancel the mouse default inside the menu without suppressing
+    // native mouse events synthesized from pointer input. Authored popup content can take focus.
+    if (onMouseDown && menuElement && event.composedPath().includes(menuElement)
+      && preserveEditorFocus(event)) {
+      event.preventDefault();
+    }
+  }
+  function popupMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (!visible) {
+      return;
+    }
+
+    cancelClose();
+    onMouseDown?.(event);
+    if (popup !== event.currentTarget || !event.currentTarget.isConnected) {
+      return;
+    }
+
     clearTimeout(popupMouseDownTimer);
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
   }
@@ -1544,12 +1591,9 @@
   data-ant-tree-choice-component-responsive={componentResponsive || undefined}
   style:--ant-native-tree-choice-height={`var(--${privateNamespace}-select-height)`}
   style:--ant-native-tree-choice-multi-item-height={`var(--${privateNamespace}-select-multi-item-height)`}
-  bind:this={defaultRoot} role="presentation" onmousedown={event => {
-    pointerOpen(event);
-    onMouseDown?.(event);
-    if (inputSlot) markSelectorMouseDown();
-  }} onmouseenter={onMouseEnter} onmouseleave={onMouseLeave} onclick={event => {
-    if (!(event.target instanceof Node && popup?.contains(event.target))) onClick?.(event);
+  bind:this={defaultRoot} role="presentation" onmousedown={handleSelectorMouseDown}
+  onmouseenter={onMouseEnter} onmouseleave={onMouseLeave} onclick={event => {
+    if (!isPopupEvent(event)) onClick?.(event);
   }}
   onkeydown={keyboard} onkeyup={event => {
     if (event.key === 'Enter') enterLocked = false;
@@ -1738,10 +1782,10 @@
   {@attach popupStyle.attach}
   {@attach popupMotion.attach}
   {@attach portal}
-  onfocusout={blurWithin} onmousedown={customPopup ? popupMouseDown : undefined}>
+  onfocusout={blurWithin}>
   {#snippet menu()}
   <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup ? event => {
+    onpointerdown={customPopup && !onMouseDown ? event => {
       if (preserveEditorFocus(event)) event.preventDefault();
     } : undefined}>
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}

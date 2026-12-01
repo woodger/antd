@@ -16934,7 +16934,7 @@
             "tests/package/popup/dependent-select-editor-focus.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "ShowAction focus открывает перед onFocus; click/[] сохраняют pointer opening. AutoFocus/tabIndex имеют native autofocus/tabindex overrides. MaxLength, как в Source TreeSelect, не ограничивает поиск; lowercase maxlength продолжает задавать native limit. OnInputKeyDown получает INPUT, onKeyDown/up/focus/blur/mouse/click — DOM-корень DIV. Native lowercase handlers сохраняют input currentTarget и отмену built-in через onkeydown.preventDefault; Source input hook preventDefault не отменяет выбор, stopPropagation останавливает root handler. Keyboard close и outside dismiss откладываются после root key/blur callback; повторный Enter заблокирован до keyup/blur, Enter/Space кнопки очистки не передаются root keydown, pending close отменяется при unmount. 21 неизменённый UMD6.6.8 сценарий /99 отдельных settled keydown/keyup и pointer/focus actions, 6 DOM-free SSR случаев, strict hydration, controlled open acceptance/rejection и reactive props. SSR DOM projection выполняется в inert host, чтобы browser autofocus не менял результат. Seven repeated React profiles also verify mount focus with another control already focused, the same editor on updates, native and authored priority, disabled and replacement-root cases, and the initial open request before onFocus with defaultOpen. The package retains the hidden SSR shell, and strict hydration keeps the focused outside control and the parsed textarea with its autofocus attribute."
+          "note": "ShowAction focus открывает перед onFocus; click/[] сохраняют pointer opening. AutoFocus/tabIndex имеют native autofocus/tabindex overrides. MaxLength, как в Source TreeSelect, не ограничивает поиск; lowercase maxlength продолжает задавать native limit. OnInputKeyDown получает INPUT. OnKeyDown/up, onFocus/Blur, onMouseEnter/Leave и onClick относятся к корню поля. OnMouseDown получает событие поля или попапа. Native lowercase handlers сохраняют input currentTarget и отмену built-in через onkeydown.preventDefault; Source input hook preventDefault не отменяет выбор, stopPropagation останавливает root handler. Keyboard close и outside dismiss откладываются после root key/blur callback; повторный Enter заблокирован до keyup/blur, Enter/Space кнопки очистки не передаются root keydown, pending close отменяется при unmount. 21 неизменённый UMD6.6.8 сценарий /99 отдельных settled keydown/keyup и pointer/focus actions, 6 DOM-free SSR случаев, strict hydration, controlled open acceptance/rejection и reactive props. SSR DOM projection выполняется в inert host, чтобы browser autofocus не менял результат. Seven repeated React profiles also verify mount focus with another control already focused, the same editor on updates, native and authored priority, disabled and replacement-root cases, and the initial open request before onFocus with defaultOpen. The package retains the hidden SSR shell, and strict hydration keeps the focused outside control and the parsed textarea with its autofocus attribute."
         },
         {
           "id": "native-trigger-event-boundary",
@@ -16986,14 +16986,17 @@
         {
           "id": "selector-press-events",
           "title": "Popup presses and clicks from a nested replacement root",
-          "state": "missing",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/tree-select/TreeSelectControl.svelte",
             "tests/reference/ant-design-tree-select-press-events-observation.json",
+            "tests/browser/tree-select/tree-select-press-events.spec.ts",
+            "tests/browser/tree-select/tree-select-pointer.spec.ts",
+            "tests/package/tree-select/tree-select-trigger.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Two matching captures per port compare the standard editor, a textarea, a nested popup, a replacement root with an embedded popup, and touch. The selector press and click sequences are present. The package skips the popup onMouseDown before selection in all five profiles. Under the replacement root it also reports a selector onClick and reopens the popup after changing the value and closing. The React popup delivers the press before selection and stays closed."
+          "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup onMouseDown runs before selection with the popup as currentTarget and the field focused. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
         },
         {
           "id": "pointer-toggle",

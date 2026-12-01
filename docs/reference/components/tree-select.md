@@ -113,7 +113,7 @@ as in React, first on focus and then on mousedown.
 [Pointer API comparison](../../../tests/browser/tree-select/tree-select-pointer.spec.ts)
 
 `onInputKeyDown` receives the input event. `onKeyDown`, `onKeyUp`,
-`onFocus`, `onBlur`, `onMouseDown`, `onMouseEnter`, `onMouseLeave`,
+`onFocus`, `onBlur`, `onMouseEnter`, `onMouseLeave`,
 and `onClick` apply to the control's DOM root. Native lowercase
 handlers keep the input as `currentTarget`. Native `onkeydown`
 runs first, then `onInputKeyDown`, internal handling, and root
@@ -129,11 +129,15 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
-TreeSelect currently skips the popup `onMouseDown` before a tree option is
-selected. When a popup is mounted inside a replacement root, selection can
-also invoke the root's `onClick` and reopen the popup. Both gaps are recorded
-against the pinned React release, which delivers the popup press before
-selection and stays closed. [Press measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
+The standard selector and the popup each deliver `onMouseDown` with their
+own DOM `currentTarget`. The popup delivers it before selection and preserves
+editor focus when pressing a tree option. Authored popup controls can take
+focus. A popup mounted inside the trigger still has its own public event
+boundary. Native handlers on a replacement root follow the physical DOM path.
+Selecting an option in single mode issues one close request even with an
+embedded popup. A controlled owner can keep it open.
+[Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
 
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
