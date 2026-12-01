@@ -5902,6 +5902,20 @@
           "note": "Thirteen repeated Ant Design 6.6.8 React profiles compare owner entry and exit, the return from the popup, and the callback order of an authored root. A popup nested in the trigger remains on its own boundary. The native DOM placement, relatedTarget and lowercase handlers stay available. The adapted MouseEvent exposes the boundary event type and cancels the original movement event. Browser tests also cover callback replacement and cleanup for detached roots."
         },
         {
+          "id": "selector-press-events",
+          "title": "Standard selector and popup presses with a nested click boundary",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-auto-complete-press-events-observation.json",
+            "tests/browser/auto-complete/auto-complete-press-events.spec.ts",
+            "tests/package/auto-complete/auto-complete-press-events.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",

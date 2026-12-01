@@ -166,7 +166,9 @@ export interface AutoCompleteProps<
   onInputKeyDown?: (event: KeyboardEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
   onKeyUp?: (event: KeyboardEvent) => void;
+  /** Receives native clicks on the selector or authored root. */
   onClick?: (event: MouseEvent) => void;
+  /** Receives native presses on the standard selector and in the popup. */
   onMouseDown?: (event: MouseEvent) => void;
   /** Entering the selector root from outside the field, including from its popup. */
   onMouseEnter?: SelectProps['onMouseEnter'];

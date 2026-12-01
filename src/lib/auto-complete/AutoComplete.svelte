@@ -3,6 +3,7 @@
   // selection separately from search.
   import { autoCompleteMatchesData, autoCompleteNext } from './auto-complete.engine';
   import { onMount, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type {
     AutoCompleteProps,
     AutoCompleteSearchConfig,
@@ -341,6 +342,31 @@
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
     : inputSlot ? customInput && selectComponentInputElement(customInput.registration) : defaultEditor) as HTMLInputElement | HTMLTextAreaElement | undefined);
   let popup = $state<HTMLDivElement>();
+  const ownedPopups = new WeakSet<EventTarget>();
+  $effect(() => {
+    const surface = popup;
+    if (!surface) {
+      return;
+    }
+
+    ownedPopups.add(surface);
+    if (!onMouseDown) {
+      return;
+    }
+
+    const preserveFocus = on(surface, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const reportPress = on(surface, 'mousedown', popupMouseDown);
+    return () => {
+      reportPress();
+      preserveFocus();
+    };
+  });
+  $effect(() => {
+    const selector = defaultRoot;
+    if (selector && !rootSlot && onClick) {
+      return on(selector, 'click', selectorClick);
+    }
+  });
   $effect(() => {
     const selector = root;
     if (selector && (onMouseEnter || onMouseLeave)) {
@@ -514,19 +540,8 @@
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => visible); },
       get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
-      preserveFocus: event => {
-        const path = event.composedPath();
-        if (isMenuIconEvent(event)) {
-          return false;
-        }
-        if (path.some(node => node instanceof Element
-          && node.classList.contains(`${prefix}-dropdown-list-scrollbar`))) {
-          return false;
-        }
-        return !customPopup || path.some(node => node instanceof Element
-          && (node.classList.contains(`${prefix}-dropdown-list`)
-            || node.classList.contains(`${prefix}-item-empty`)));
-      },
+      // Deliver the native mousedown before canceling its focus action.
+      preserveFocus: event => !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -683,6 +698,32 @@
     return event.composedPath().some(node => node instanceof Element
       && node.classList.contains(`${prefix}-item-option-state`));
   }
+
+  /** Authored popup controls and scrollbar drags keep their native focus behavior. */
+  function preservesPopupFocus(event: Event) {
+    const path = event.composedPath();
+    const scrollbar = path.some(node => node instanceof Element
+      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
+    if (scrollbar || isMenuIconEvent(event)) {
+      return false;
+    }
+
+    return !customPopup || path.some(node => node instanceof Element
+      && (node.classList.contains(`${prefix}-dropdown-list`)
+        || node.classList.contains(`${prefix}-item-empty`)));
+  }
+
+  function preservePopupMouseFocus(event: MouseEvent) {
+    if (preservesPopupFocus(event)) event.preventDefault();
+  }
+
+  function popupMouseDown(event: MouseEvent) {
+    if (!componentDestroyed && visible) {
+      cancelClearClose();
+      onMouseDown?.(event);
+    }
+  }
+
   function menuMouseDown(event: MouseEvent) {
     event.preventDefault();
   }
@@ -714,8 +755,8 @@
   function change(next: string | undefined, before = actualValue) {
     innerValue = next;
     if (next !== before) {
-      const option = maps.valueOptions.get(next) ?? (next === undefined ? undefined : cache.options.get(next));
-      onChange?.(next, next === undefined ? undefined : copySelectData(option));
+      const option = next === undefined ? undefined : selectionOption(next);
+      onChange?.(next, copySelectData(option));
     }
   }
   function handleInput(event: Event) {
@@ -736,14 +777,31 @@
         control.value = text;
     });
   }
+  function selectionOption(value: string) {
+    const current = maps.valueOptions.get(value);
+    return current ?? cache.options.get(value);
+  }
+
   function choose(entry: Entry) {
     if (blocked || readonly || entry.group || entry.data.disabled || entry.value === undefined) {
       return;
     }
+    const value = entry.value;
     const overridden = Boolean(rootSlot) || Boolean(inputSlot);
-    change(entry.value);
-    const option = maps.valueOptions.get(entry.value) ?? cache.options.get(entry.value);
-    onSelect?.(entry.value, copySelectData(option) as OptionType);
+    // A synchronous removal in onChange still completes the selection with committed props.
+    const previousSelect = onSelect;
+    const previousOption = previousSelect ? selectionOption(value) : undefined;
+    change(value);
+
+    const notify = componentDestroyed ? previousSelect : onSelect;
+    if (notify) {
+      const option = componentDestroyed ? previousOption : selectionOption(value);
+      notify(value, copySelectData(option) as OptionType);
+    }
+    if (componentDestroyed) {
+      return;
+    }
+
     preview = undefined;
     scheduleClose(Boolean(pendingPointerUpdate));
     if (!overridden) editor?.focus({ preventScroll: true });
@@ -850,7 +908,20 @@
     preview = undefined;
     requestOpen(false);
   }
+  /** The native event path retains an owned popup after synchronous option selection. */
+  function isPopupEvent(event: Event) {
+    return event.composedPath().some(target => ownedPopups.has(target));
+  }
+
+  function selectorClick(event: MouseEvent) {
+    if (!componentDestroyed && !isPopupEvent(event)) onClick?.(event);
+  }
+
   function handleRootMouseDown(event: MouseEvent) {
+    if (componentDestroyed || isPopupEvent(event)) {
+      return;
+    }
+
     if (inputSlot) {
       const state = committedComponentState;
       const target = event.target;
@@ -867,8 +938,14 @@
       state.onMouseDown?.(event);
       return;
     }
+
+    pressDefaultEditor(event);
+    if (!componentDestroyed) onMouseDown?.(event);
+  }
+
+  function pressDefaultEditor(event: MouseEvent) {
     const target = event.target;
-    if (blocked || readonly || !(target instanceof Node) || popup?.contains(target)
+    if (blocked || readonly || !(target instanceof Node)
       || target instanceof Element && target.closest('button')) {
       return;
     }
@@ -1024,6 +1101,10 @@
     componentRootBlur(event);
   }
   function componentRootClick(event: MouseEvent) {
+    if (componentDestroyed || isPopupEvent(event)) {
+      return;
+    }
+
     const state = committedComponentState;
     requestComponentOpen(!state.visible, state.visible);
     state.onClick?.(event);
@@ -1192,7 +1273,7 @@
       ...(Object.hasOwn(componentProps, 'name') ? { name } : {}),
       ...(Object.hasOwn(componentProps, 'readonly') ? { readonly } : {}),
       onfocusin: componentRootFocus, onfocusout: componentDefaultRootBlur,
-      onkeydown: componentRootKeydown, onkeyup: componentRootKeyup, onclick: onClick };
+      onkeydown: componentRootKeydown, onkeyup: componentRootKeyup };
   }
   let componentRootAttributes = $derived.by(componentDefaultRootAttributes);
   let rootContext = $derived.by(componentRootContext);
