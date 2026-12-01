@@ -7,8 +7,17 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 
+- Expose `Splitter.Panel`, `Table.Column`, `Table.ColumnGroup`, and the
+  standalone `Transfer.List`, `Transfer.Search`, and `Transfer.Operation` components.
+- Support `popupAlign` and `builtinPlacements` in Select, Cascader, and date and time pickers.
+- Support named popup transitions in Select, Cascader, ColorPicker, and date and time pickers.
+- Align picker panels, palettes, menus, suggestions, and overlays inside custom portal containers.
+- Support labeled page-size choices in Pagination.
+- Support Cascader token separators and selector focus and mouse callbacks.
 - Support focus-triggered opening in Select and AutoComplete through `showAction`.
 - Support `maxLength` on AutoComplete, including authored editors.
 - Support direct `popupStyle` on Select, AutoComplete, and the Pagination size changer.
@@ -118,6 +127,16 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve date and time picker callback order when the owner replaces handlers
+  or removes the picker during selection or navigation.
+- Keep the last visible date and time panel state during the closing animation
+  and restore manual clock-column scroll on reopen.
+- When the owner closes a DatePicker with time, restore the accepted value with
+  `needConfirm` and submit the draft with `needConfirm={false}`.
+- Complete selection notifications when the owner updates or removes Select,
+  AutoComplete, TreeSelect, Cascader, or Mentions.
+- Keep declarative Table columns inside the server markup boundary.
+- Keep Drawer clipping and panel placement inside custom overflow containers.
 - Keep Card's nested tab selection under owner control until its key changes.
 - Keep Cascader paths distinct when option values share the same joined string.
 - Preserve the authored presence of `multiple` in Cascader semantic callbacks.
