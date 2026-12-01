@@ -16,6 +16,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Match date and time picker editor width and read-only behavior to the first format.
 - Preserve Mentions text selection through hydration in shadow roots and detached containers,
   including values with an initial line break.
+- Preserve TextArea selection and leading line breaks through hydration and keep native form reset.
 
 ## [0.1.3]
 

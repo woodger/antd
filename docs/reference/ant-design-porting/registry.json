@@ -11302,6 +11302,21 @@
           "note": "Два совпавших замера Ant Design 6.6.8 и сборки Svelte на 694af83d. В React Tab и ввод X на исходном first дают Xfirst для простого и обёрнутого TextArea. Svelte раньше оставлял каретку в конце и давал firstX. Установка defaultValue перед value приводит начальное выделение и ввод в соответствие с источником. Проверены клиентский запуск и гидратация, размер поля, сценарии нативного сброса и существующий явный defaultvalue. В контрольных сценариях обычный Input выделяет весь текст по Tab в обоих движках."
         },
         {
+          "id": "textarea-hydration",
+          "title": "TextArea selection, first edit, and native reset after hydration",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/TextArea.svelte",
+            "src/lib/input/textarea.dom.ts",
+            "tests/browser/fixtures/ant-design-textarea-hydration-reference.json",
+            "tests/browser/input/textarea-hydration.spec.ts",
+            "tests/browser/input/input-native-reset.spec.ts",
+            "docs/reference/components/text-area.md"
+          ],
+          "note": "Nine twice-repeated Ant Design 6.6.8 UMD profiles with React 18.3.1 and DOM-free SSR. Strict hydration matches the textarea, focus, selection endpoints and direction, value and defaultValue, count, first key and change event, and synchronous native form reset and FormData. Cases include default and bound values, open and closed shadow roots, detached targets, a leading newline and escaped markup, and edited empty and nonempty fields. An empty SSR field retains its draft at hydration. New focus restores the configured value, and existing focus retains the selection for the first edit. Five local cases preserve explicit defaultvalue and the bound model through reset. They include an empty editor and empty, null, and array reset values."
+        },
+        {
           "id": "input-password",
           "title": "Input.Password: visibility, keyboard/focus, config и value attribute cleanup",
           "state": "supported",
