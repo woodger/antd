@@ -5947,6 +5947,19 @@
           "note": "In two repeated React profiles, onChange synchronously replaces onSelect and removes the selected option or replaces its record under the same key and label. The current selection completes with the original option record and callback. The native editor retains focus and closes the popup. The separate removal profile covers unmount during the callback."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Input and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-auto-complete-query-owner-observation.json",
+            "tests/browser/auto-complete/auto-complete-query-owner.spec.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 cover 21 profiles across the default input, components.input and an authored textarea. Typing and clear keep the in-flight query callbacks and clear option record when the owner replaces handlers or unmounts. The open request sees owner changes committed during the input callbacks. For detached fields the request can reach the last committed listener. Svelte retains native blur during DOM removal, recorded separately in eight profiles."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",

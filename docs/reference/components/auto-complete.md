@@ -67,6 +67,13 @@ can request close before the selection callback runs.
 [Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
 [Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
 
+An edit keeps its original `showSearch.onSearch` when `onChange` synchronously
+replaces the handler. The subsequent open request uses the visibility and
+`onOpenChange` listener after the edit callbacks run. If one of them removes
+the field, native blur can run during removal and the open request can still
+reach the last committed listener.
+[Query callback measurements](../../../tests/reference/ant-design-auto-complete-query-owner-observation.json)
+
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll
@@ -108,9 +115,11 @@ false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that
-order. The port keeps that order. A controlled handler commonly normalizes
-undefined to an empty string. OnInputKeyDown, onFocus, onBlur, focus, and
-blur are available.
+order. Both change notifications and search keep their original listeners
+when the owner updates synchronously during clear. The empty query uses
+its option record from before `onClear`. A controlled handler commonly
+normalizes undefined to an empty string. OnInputKeyDown, onFocus, onBlur,
+focus, and blur are available.
 
 Provide an editor through a children(control) snippet.
 

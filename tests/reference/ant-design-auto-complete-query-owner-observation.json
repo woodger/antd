@@ -1,0 +1,376 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "source": "package/dist/antd.min.js",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "chromium": "158.0.8127.36",
+    "reactRepetitions": 2,
+    "svelteBaseline": "efbeac5b7bdd378a6a323641cddc22813cb488b3"
+  },
+  "scenario": "Focus the field and insert alpha without a keydown, or click clear for the initial value alpha. The owner either stays unchanged or uses flushSync in the named callback to replace every listener and both option records, update controlled open, or unmount. The source is the Ant Design React UMD bundle.",
+  "eventFields": {
+    "change": [
+      "callback",
+      "owner revision",
+      "value (undefined recorded as null)",
+      "option snapshot"
+    ],
+    "search": [
+      "callback",
+      "owner revision",
+      "query"
+    ],
+    "open": [
+      "callback",
+      "owner revision",
+      "requested open"
+    ],
+    "clear": [
+      "callback",
+      "owner revision"
+    ],
+    "blur": [
+      "callback",
+      "owner revision"
+    ]
+  },
+  "react": [
+    {
+      "editor": "default",
+      "reaction": "ordinary",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 0,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "swap-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",1,true]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "swap-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",1,true]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "textarea",
+      "reaction": "swap-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",1,true]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "open-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "open-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "close-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",1,true]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "swap-on-search",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",1,true]
+      ],
+      "revision": 1,
+      "value": "alpha",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "remove-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "remove-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "textarea",
+      "reaction": "remove-on-change",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "remove-on-search",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "remove-on-search",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "textarea",
+      "reaction": "remove-on-search",
+      "events": [
+        ["change",0,"alpha",{"value":"alpha","label":"Alpha","marker":0}],
+        ["search",0,"alpha"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "clear-ordinary",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 0,
+      "value": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "clear-swap-on-clear",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "clear-swap-on-change",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "component",
+      "reaction": "clear-swap-on-clear",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "textarea",
+      "reaction": "clear-swap-on-change",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "clear-remove-on-clear",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "editor": "default",
+      "reaction": "clear-remove-on-change",
+      "events": [
+        ["clear",0],
+        ["change",0,null,null],
+        ["change",0,"",{"value":"","label":"Empty","marker":0}],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    }
+  ],
+  "nativeBlur": [
+    {
+      "reaction": "remove-on-change",
+      "index": 1,
+      "event": [
+        "blur",
+        0
+      ]
+    },
+    {
+      "reaction": "remove-on-search",
+      "index": 2,
+      "event": [
+        "blur",
+        0
+      ]
+    },
+    {
+      "reaction": "clear-remove-on-clear",
+      "index": 1,
+      "event": [
+        "blur",
+        0
+      ]
+    },
+    {
+      "reaction": "clear-remove-on-change",
+      "index": 2,
+      "event": [
+        "blur",
+        0
+      ]
+    }
+  ]
+}
