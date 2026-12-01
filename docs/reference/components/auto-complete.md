@@ -179,3 +179,12 @@ The complete custom-input comparison uses the React measurements with
 `styles.content.minHeight = '1lh'` for the editor height and boxes in all six
 recorded states. The original fixture supplies the DOM, focus, and callback expectations.
 [Custom-input layout measurements](../../../tests/browser/fixtures/ant-design-select-components-editor-layout-reference.json)
+
+The two AutoComplete textarea hydration scenarios also use this setting in
+their React comparison. The measured root box is 32 px high after hydration.
+The counterpart supplies the caret after filling the textarea and after
+reopening through the root. The original hydration archive retains the
+collapsed 10 px box and supplies the remaining expectations for DOM identity,
+focus, callbacks and cleanup.
+[Hydration layout measurements](../../../tests/reference/ant-design-auto-complete-hydration-layout-reference.json) ·
+[SSR-to-hydration comparison](../../../tests/browser/select/select-components-hydration.spec.ts)
