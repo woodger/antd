@@ -204,6 +204,8 @@ export interface AutoCompleteProps<
   style?: SelectStyle | null;
   /** The pure producer also runs while closed and during SSR. A nullish result leaves the popup empty. */
   popupRender?: SelectPopupRender;
+  /** Direct popup-root style. A zIndex from styles.popup.root takes priority. */
+  popupStyle?: SelectStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: NoInfer<RootElement> | HTMLDivElement;
   /** The native ref is available after mount and cleared on unmount. */

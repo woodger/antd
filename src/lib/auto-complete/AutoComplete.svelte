@@ -134,6 +134,7 @@
     classNames,
     styles,
     popupRender,
+    popupStyle: authoredPopupStyle,
     style,
     id,
     name,
@@ -366,7 +367,7 @@
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
   let listLabel = $derived(attributes['aria-label'] ?? attributes.placeholder ?? config.locale.searchText);
   const popupRootStyle = $derived(
-    resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex)
+    resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
   let popupBefore = $derived([
     componentTheme.style,

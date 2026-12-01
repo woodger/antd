@@ -4350,6 +4350,21 @@
           "note": "Auto threshold50, context/local override, numeric/string options и current size; прежние sorting/dedup/invalid filtering сохранены. onShowSizeChange перед onChange, затем Select callbacks; размер Pagination перекрывает Select size. Два совпадающих React 6.6.8 UMD-прогона подтверждают поля выбранной опции для local groups и унаследованного fieldNames, порядок callbacks при ограничении current и отсутствие Select onChange при повторе размера. Svelte onValueChange сообщает каждое числовое подтверждение до Select onChange. Components.sizeChanger получает snippet с value/disabled/class/options/onChange; параметры showSizeChanger принадлежат встроенному Select. Deprecated selectComponentClass удалён. Встроенный Select получает popupMatchSelectWidth=false и parent-container перед spread showSizeChanger: user props перекрывают defaults, own undefined наследует provider. Проверены шесть public nested cases, actual width/stretch и local/user/global container priority; существующий Native intrinsic nav layout сохранён."
         },
         {
+          "id": "popup-style",
+          "title": "Direct popupStyle and semantic layer precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/select/select-style.engine.ts",
+            "tests/reference/ant-design-choice-popup-style-reference.json",
+            "tests/browser/popup/choice-popup-style.spec.ts",
+            "tests/package/popup/choice-popup-style.ssr.test.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Ant Design 6.6.8 passes showSizeChanger.popupStyle to Select. Four live frames and one DOM-free SSR state with the normal numeric size options check the public type, all style layers, focus, popup identity, and absence of a leaked attribute. Local boolean precedence and existing numeric size callbacks stay in the size-changer features."
+        },
+        {
           "id": "size-option-values",
           "title": "Numeric page sizes from mapped Select option values",
           "state": "supported",
@@ -5825,6 +5840,21 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "popup-style",
+          "title": "Direct popupStyle and semantic layer precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-style.engine.ts",
+            "tests/reference/ant-design-choice-popup-style-reference.json",
+            "tests/browser/popup/choice-popup-style.spec.ts",
+            "tests/package/popup/choice-popup-style.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Ant Design 6.6.8 delegates to Select and keeps popupStyle in semantic callback props. Four live frames and one DOM-free SSR state verify direct styles, semantic zIndex including zero, fixed numeric width, and preservation of popup/focus and list-item styles."
         },
         {
           "id": "popup-list-height",
@@ -13456,6 +13486,21 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "popup-style",
+          "title": "Direct popupStyle and semantic layer precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-style.engine.ts",
+            "tests/reference/ant-design-choice-popup-style-reference.json",
+            "tests/browser/popup/choice-popup-style.spec.ts",
+            "tests/package/popup/choice-popup-style.ssr.test.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching captures cover four owners, 16 browser frames and four DOM-free SSR states. Direct popupStyle wins for ordinary properties; semantic zIndex wins including zero. Own undefined clears ordinary declarations, null clears the direct layer, and the modal layer reappears at 1450. Numeric popupMatchSelectWidth sets width last. The popup, editor, focus, and list item style survive updates. Native CSS text also supports this priority."
         },
         {
           "id": "popup-list-height",

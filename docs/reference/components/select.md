@@ -239,6 +239,15 @@ visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts)
 
+### Popup styles
+
+`popupStyle` accepts a CSS object or CSS text and applies directly to the
+popup root. It overrides the ordinary root declarations in `styles.popup`.
+`styles.popup.root.zIndex` keeps priority, including zero. A numeric
+`popupMatchSelectWidth` sets the width after the popup styles. The `list`
+and `listItem` style slots keep their own scopes.
+[React popup style measurements](../../../tests/reference/ant-design-choice-popup-style-reference.json)
+
 ### Popup alignment
 
 `builtinPlacements` replaces the placement map, including when

@@ -220,6 +220,8 @@ export interface SelectProps<
   /** CSS object paints the public control; the previous CSS line remains on the outer container. */
   style?: SelectStyle;
   popupRender?: SelectPopupRender;
+  /** Direct popup-root style. A zIndex from styles.popup.root takes priority. */
+  popupStyle?: SelectStyle;
   /** @internal Intrinsic width for a readonly single selection in a composite owner, with the public default unchanged. */
   _autoWidth?: boolean;
   /** Blank list by default; tags can create values without options. */
