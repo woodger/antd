@@ -5872,6 +5872,17 @@
           "note": "Repeated Ant Design 6.6.8 React captures verify initial focus with an outside control already focused, live attribute updates without moving focus, and an authored editor overriding the top-level settings. Hydration retains the server editor, its tab order and the focus held outside. The default editor and registered children receive tabIndex and initial focus. Native defaults and components.input own autofocus/tabindex keep their precedence. A custom children snippet supplies the editor through the existing register contract."
         },
         {
+          "id": "mouse-enter-leave",
+          "title": "Inherited onMouseEnter and onMouseLeave at the selector boundary",
+          "state": "missing",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-choice-mouse-events-observation.json"
+          ],
+          "note": "Two matching runs capture the React 6.6.8 UMD, the built Svelte baseline, and a separate native-listener probe. The normal editor, replaced editor, and replacement root call the React owner on entry and exit. Moving over another child keeps the same owner. Moving into a popup leaves the React selector, including when getPopupContainer puts the popup DOM inside the trigger. The Svelte public props do not emit either callback. Native DOM listeners report the physical boundary, leaving later in the nested-container case."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
@@ -13559,6 +13570,17 @@
             "docs/reference/components/select.md"
           ],
           "note": "Repeated Ant Design 6.6.8 React captures verify initial focus with an outside control already focused, live attribute updates without moving focus, and an authored editor overriding the top-level settings. Hydration retains the server editor, its tab order and the focus held outside. The default editor and intrinsic textarea receive tabIndex. Multiple Select calls onOpenChange before onFocus with defaultOpen. A newly mounted editor establishes its own focus. A replacement root keeps its own attributes. Lowercase native attributes retain precedence."
+        },
+        {
+          "id": "mouse-enter-leave",
+          "title": "Inherited onMouseEnter and onMouseLeave at the selector boundary",
+          "state": "missing",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-choice-mouse-events-observation.json"
+          ],
+          "note": "Two matching runs capture the React 6.6.8 UMD, the built Svelte baseline, and a separate native-listener probe. The normal editor, replaced editor, and replacement root call the React owner on entry and exit. Moving over another child keeps the same owner. Moving into a popup leaves the React selector, including when getPopupContainer puts the popup DOM inside the trigger. The Svelte public props do not emit either callback. Native DOM listeners report the physical boundary, leaving later in the nested-container case."
         },
         {
           "id": "focus-action",
