@@ -75,6 +75,13 @@ and `onValueChange` are preserved. A removed selected option
 stays cached until deselection. Without `labelInValue`, the selected
 value is a string or number, or an array of those values.
 
+Each selection or removal uses the option record, label mapping,
+and callback from the start of the action. Synchronous owner
+updates in `onChange` can replace those settings or unmount the
+field. The current `onSelect` or `onDeselect` completes with the
+captured settings. Separator input uses them for all its choices.
+[Selection callback measurements](../../../tests/reference/ant-design-select-selection-owner-observation.json)
+
 Select caches the label and original data before passing a
 new value to the owner. The option keeps its label and
 `onDeselect` data even if the owner accepts selection and

@@ -1363,13 +1363,21 @@
     return copySelectData(optionData(value));
   }
 
-  function notifySelect(value: RawValue, data: OptionType | undefined, selected: boolean) {
+  /** An owner can replace its callbacks and fields while accepting a selection. */
+  function selectionNotifier(selected: boolean) {
     const callback = (selected ? onSelect : onDeselect) as
       ((value: unknown, option: OptionSnapshot) => void) | undefined;
-    callback?.(
-      selectValueEvent(value, data, fields, Boolean(labelInValue)),
-      copySelectData(data)
-    );
+    if (!callback) {
+      return;
+    }
+
+    const optionFields = fields;
+    const labeled = Boolean(labelInValue);
+    return function notify(value: RawValue, data: OptionType | undefined) {
+      const selectedValue = selectValueEvent(value, data, optionFields, labeled);
+      const selectedOption = copySelectData(data);
+      callback(selectedValue, selectedOption);
+    };
   }
 
   function submitTag(text: string) {
@@ -1379,10 +1387,13 @@
     }
     const data = optionData(next);
     if (!countReached && !Reflect.get(data ?? {}, 'disabled')) {
+      const notify = selectionNotifier(true);
       if (!selectedKeys.has(next)) changeMultiple([...selectedValues, next], 'raw');
-      notifySelect(next, data, true);
+      notify?.(next, data);
     }
-    internalSearch = '';
+    if (!componentDestroyed) {
+      internalSearch = '';
+    }
   }
 
   function clearSelection() {
@@ -1509,6 +1520,7 @@
     const clearQuery = tagMode && !hasOption && Boolean(search);
     const onClearSearch = clearQuery ? searchCallback : undefined;
     const removing = chosenValue !== undefined && next.has(chosenValue);
+    const notify = chosenValue === undefined ? undefined : selectionNotifier(!removing);
 
     if (chosenValue !== undefined) {
       if (removing) {
@@ -1530,7 +1542,10 @@
       changeMultiple([...next]);
     }
     if (chosenValue !== undefined) {
-      notifySelect(chosenValue, data, !removing);
+      notify?.(chosenValue, data);
+    }
+    if (componentDestroyed) {
+      return;
     }
 
     if (!hasOption || autoClearSearch) {
@@ -1547,6 +1562,7 @@
     const callback = onChange as
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
     const rawOption = chosenValue === undefined ? undefined : copySelectData(data);
+    const notify = chosenValue === undefined ? undefined : selectionNotifier(true);
     if (!hasOption && selected) {
       onClear?.();
     }
@@ -1569,7 +1585,10 @@
       callback?.(output, rawOption);
     }
     if (chosenValue !== undefined) {
-      notifySelect(chosenValue, data, true);
+      notify?.(chosenValue, data);
+    }
+    if (componentDestroyed) {
+      return;
     }
 
     internalSearch = '';
@@ -1601,10 +1620,11 @@
     const data = optionData(item);
 
     if (next.delete(item)) {
+      const notify = selectionNotifier(false);
       changeMultiple([...next], 'display');
-      notifySelect(item, data, false);
+      notify?.(item, data);
     }
-    if (focusEditor) {
+    if (focusEditor && !componentDestroyed) {
       if (rootSlot || inputSlot) {
         focus();
       }
@@ -1618,13 +1638,14 @@
     const onClose = (event?: Event) => {
       if (event) event.stopPropagation();
       const data = optionData(item.value);
+      const notify = selectionNotifier(false);
       // Upstream captures the display record but reads current records when called.
       const remaining = displayValues.filter(current => current !== item);
       if (remaining.length !== displayValues.length) {
         changeMultiple(remaining.map(current => current.value), 'display');
       }
       // A stale or non-closable callback still emits deselect with the current option.
-      notifySelect(item.value, data, false);
+      notify?.(item.value, data);
     };
     return onClose;
   }
@@ -1854,8 +1875,13 @@
         for (const option of resolveSelectTokenOptions(dataMaps, words, tagMode, fields))
           nextValues.add(option.value);
         const rawOptions = new Map([...nextValues].map(value => [value, optionData(value)]));
+        const notify = selectionNotifier(true);
         if (nextValues.size !== selectedValues.length) changeMultiple([...nextValues], 'raw');
-        for (const value of nextValues) notifySelect(value, rawOptions.get(value), true);
+        for (const value of nextValues) notify?.(value, rawOptions.get(value));
+        if (componentDestroyed) {
+          return;
+        }
+
         internalSearch = '';
         activeIndex = -1;
         setOpen(false);

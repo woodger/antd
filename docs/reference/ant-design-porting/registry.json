@@ -13735,6 +13735,20 @@
           "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Selection callback and label mapping during synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-select-selection-owner-observation.json",
+            "tests/browser/select/select-selection-owner.spec.ts",
+            "tests/package/select/select-press-events.ssr.test.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Seven repeated captures from Ant Design 6.6.8 and the prior Svelte build cover single and multiple choice, deselection in the list, tag removal, separator input, tag confirmation and synchronous unmount. The owner replaces its callbacks and moves the option label to a new field during onChange. Selection notifications retain their original handler, label mapping and option record. After unmount, the committed notification completes and the interaction stops reading the destroyed selector."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",

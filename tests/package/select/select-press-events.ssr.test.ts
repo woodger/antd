@@ -4,13 +4,17 @@ import { expect, it } from 'vitest';
 import registry from '../../porting-registry';
 import observation from '../../reference/ant-design-select-press-events-observation.json';
 import surfaces from '../../reference/ant-design-select-press-surfaces-reference.json';
+import ownerObservation from '../../reference/ant-design-select-selection-owner-observation.json';
 
 it('records press sequences against the pinned React bundle', () => {
   const upstream = { version: registry.upstream.version, revision: registry.upstream.revision };
 
   expect(observation.reference).toMatchObject(upstream);
   expect(surfaces.reference).toMatchObject(upstream);
-  for (const capture of [...observation.react, ...observation.svelte, ...surfaces.react]) {
+  expect(ownerObservation.reference).toMatchObject(upstream);
+  const captures = [...observation.react, ...observation.svelte, ...surfaces.react,
+    ...ownerObservation.react];
+  for (const capture of captures) {
     expect(capture.diagnostics).toEqual([]);
   }
 });
