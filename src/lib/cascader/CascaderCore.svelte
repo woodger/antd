@@ -150,6 +150,10 @@
     onInputKeyDown,
     onFocus,
     onBlur,
+    onKeyDown,
+    onKeyUp,
+    onMouseDown,
+    onClick,
     onMouseEnter,
     onMouseLeave,
     tabIndex,
@@ -322,7 +326,11 @@
   });
   let committedInputValue: string | undefined;
   let disposed = false;
-  onDestroy(() => { disposed = true; });
+  let escapeTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => {
+    disposed = true;
+    clearTimeout(escapeTimer);
+  });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let alignedPopupPlacement = $state<string>();
@@ -485,6 +493,31 @@
     }
   });
   $effect(() => {
+    const selector = panel || children ? undefined : root;
+    if (!selector) {
+      return;
+    }
+
+    const releaseKeyDown = onKeyDown ? on(selector, 'keydown', selectorKeyDown) : undefined;
+    const releaseKeyUp = onKeyUp ? on(selector, 'keyup', selectorKeyUp) : undefined;
+    return () => {
+      releaseKeyDown?.();
+      releaseKeyUp?.();
+    };
+  });
+  $effect(() => {
+    if (!popup || !onMouseDown) {
+      return;
+    }
+
+    const releaseFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const releasePress = on(popup, 'mousedown', popupMouseDown);
+    return () => {
+      releasePress();
+      releaseFocus();
+    };
+  });
+  $effect(() => {
     const customTrigger = panel || Boolean(children);
     // Mount focus after the actual trigger has received its public focus handlers.
     const target = anchor && !customTrigger ? editor : undefined;
@@ -591,7 +624,9 @@
       get interactive() { return untrack(() => popupVisible); },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
-      get preserveFocus() { return untrack(() => !children); },
+      // With a public mousedown listener, preserve focus in that event instead. Canceling
+      // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
+      preserveFocus: () => !children && !onMouseDown,
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -869,46 +904,115 @@
     choose(path);
   }
   type ControlMouseEvent = MouseEvent & { currentTarget: HTMLDivElement; };
-  let pressedSuffix = false;
+  let clearButton = $state<HTMLButtonElement>();
+  let pressedToggle = false;
+  const clearClicks = new WeakSet<MouseEvent>();
+  const selectorEscapes = new WeakSet<KeyboardEvent>();
 
-  /** Opens on the suffix press so a renderer may replace its own DOM before click. */
+  function isPopupEvent(event: Event) {
+    return Boolean(popup && event.composedPath().includes(popup));
+  }
+
+  /** Keeps native press cancellation, then reports the selector press after opening logic. */
   function controlMouseDown(event: ControlMouseEvent) {
-    pressedSuffix = false;
+    pressedToggle = false;
     onmousedown?.(event);
-    const target = event.target;
-    if (event.defaultPrevented || blocked || children || !(target instanceof Element)) {
+    if (disposed || children || isPopupEvent(event)) {
       return;
     }
 
+    const target = event.target;
+    if (!event.defaultPrevented && !blocked && target instanceof Element) {
+      pressSelector(event, target);
+    }
+    if (!disposed) onMouseDown?.(event);
+  }
+
+  /** The suffix may replace its own DOM on press, before the browser dispatches click. */
+  function pressSelector(event: MouseEvent, target: Element) {
     if (authoredSuffixElement?.contains(target)) {
       const before = visible;
       const keepOpen = before && !isMultiple && canSearch;
-      pressedSuffix = true;
+      pressedToggle = true;
       event.preventDefault();
       focus();
       if (!keepOpen && !disposed) requestOpen(!before);
       return;
     }
 
-    if (!target.closest('button,input') && !(inputSlot && editor?.contains(target))) {
+    const isButton = Boolean(target.closest('button'));
+    const inEditor = target === editor || Boolean(inputSlot && editor?.contains(target));
+    const focusOnPress = !target.closest('button,input') && !inEditor;
+    // Native onclick may veto the toggle, so it keeps the existing click-time opening.
+    const toggleOnPress = onMouseDown && !onclick && !isButton && event.button === 0;
+    if (focusOnPress) {
       event.preventDefault();
+    }
+    const before = visible;
+    if (focusOnPress || toggleOnPress) {
       focus();
+    }
+    if (toggleOnPress && !disposed) {
+      pressedToggle = true;
+      toggleSelector(inEditor, before);
     }
   }
 
-  /** Skips the click toggle after a suffix press, including when the suffix has disappeared. */
+  function toggleSelector(inEditor: boolean, wasOpen = visible) {
+    const keepOpen = wasOpen && (!isMultiple && canSearch || isMultiple && inEditor);
+    if (!keepOpen) requestOpen(!wasOpen, wasOpen);
+  }
+
+  /** Allows the clear click to reach the public listener while keeping native bubbling scoped. */
+  function clickClear(event: MouseEvent) {
+    if (onClick) {
+      clearClicks.add(event);
+    }
+    else {
+      event.stopPropagation();
+    }
+    clear();
+  }
+
+  /** A pointer press may already have toggled the selector. Programmatic clicks still open it. */
   function controlClick(event: ControlMouseEvent) {
-    const fromSuffix = pressedSuffix && event.detail > 0;
-    pressedSuffix = false;
-    onclick?.(event);
-    const target = event.target;
-    if (event.defaultPrevented || blocked || children || fromSuffix || !(target instanceof Element)
-      || target.closest('button') || authoredSuffixElement?.contains(target)) {
+    const pressed = pressedToggle && event.detail > 0;
+    pressedToggle = false;
+    if (clearClicks.delete(event)) {
+      event.stopPropagation();
+      if (!disposed) onClick?.(event);
       return;
     }
 
-    const keepOpen = visible && (!isMultiple && canSearch || isMultiple && target === editor);
-    if (!keepOpen) requestOpen(!visible);
+    onclick?.(event);
+    if (disposed || children || isPopupEvent(event)) {
+      return;
+    }
+
+    const target = event.target;
+    if (!event.defaultPrevented && !blocked && !pressed && target instanceof Element
+      && !target.closest('button') && !authoredSuffixElement?.contains(target)) {
+      toggleSelector(target === editor);
+    }
+    if (!disposed) onClick?.(event);
+  }
+
+  /** Preserve focus even when popup content stops its own mousedown from bubbling. */
+  function preservePopupMouseFocus(event: MouseEvent) {
+    if (!children) event.preventDefault();
+  }
+
+  /** Options report a press before the click that publishes the new path. */
+  function popupMouseDown(event: MouseEvent) {
+    if (!disposed && popupVisible) onMouseDown?.(event);
+  }
+
+  function triggerClick(event?: MouseEvent) {
+    if (event && isPopupEvent(event)) {
+      return;
+    }
+    requestOpen(!visible);
+    if (event && !disposed) onClick?.(event);
   }
 
   /** Focus in an owned popup belongs to the popup even with a local container. */
@@ -916,7 +1020,7 @@
     if (disposed || blocked || !root?.isConnected || !(event instanceof FocusEvent)) {
       return false;
     }
-    return !popup || !event.composedPath().includes(popup);
+    return !isPopupEvent(event);
   }
   /** Handles focus on authored triggers and selector controls outside the editor. */
   function triggerFocus(event: Event) {
@@ -961,6 +1065,56 @@
   let enterHeld = false;
   let clearLock: boolean | null = null;
   let clearLockUntil = 0;
+
+  /** A handled Escape reaches the owning selector before its deferred close. */
+  function closeOnEscape(event: KeyboardEvent) {
+    event.preventDefault();
+    if (!children && onKeyDown && event.currentTarget === editor && root
+      && event.composedPath().includes(root)) {
+      selectorEscapes.add(event);
+      clearTimeout(escapeTimer);
+      escapeTimer = setTimeout(() => {
+        escapeTimer = undefined;
+        requestOpen(false);
+      }, 0);
+      return;
+    }
+    event.stopPropagation();
+    requestOpen(false);
+  }
+
+  function selectorKeyDown(event: KeyboardEvent) {
+    if (disposed || isPopupEvent(event)) {
+      return;
+    }
+    if (clearButton && (event.key === 'Enter' || event.key === ' ')
+      && event.composedPath().includes(clearButton)) {
+      return;
+    }
+    if (selectorEscapes.delete(event)) event.stopPropagation();
+    onKeyDown?.(event);
+  }
+
+  function selectorKeyUp(event: KeyboardEvent) {
+    if (!disposed && !isPopupEvent(event)) onKeyUp?.(event);
+  }
+
+  function triggerKeyDown(event: KeyboardEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+    handleKeyDown(event);
+    if (!disposed) onKeyDown?.(event);
+  }
+
+  function triggerKeyUp(event: KeyboardEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+    handleKeyUp(event);
+    if (!disposed) onKeyUp?.(event);
+  }
+
   function handleKeyDown(
     event: KeyboardEvent,
     replacement?: { textarea: boolean; cancelled: boolean; }
@@ -974,9 +1128,7 @@
     if (search || clearLocked === null) clearLock = Boolean(search);
     clearLockUntil = now + 250;
     if (key === 'Escape' && visible) {
-      event.preventDefault();
-      event.stopPropagation();
-      requestOpen(false);
+      closeOnEscape(event);
     }
     else if (key === 'Backspace' && !panel && isMultiple && !search && !clearLocked) {
       const last = display.findLast(item => !item.disabled);
@@ -1280,8 +1432,8 @@
     }}>
     {#if children}
       {@render children({
-        open: visible, disabled: blocked, onClick: () => requestOpen(!visible),
-        onKeyDown: handleKeyDown, onKeyUp: handleKeyUp,
+        open: visible, disabled: blocked, onClick: triggerClick,
+        onKeyDown: triggerKeyDown, onKeyUp: triggerKeyUp,
         'aria-expanded': visible, 'aria-controls': listId
       })}
     {:else}
@@ -1417,12 +1569,9 @@
           <RenderContent value={authoredSuffix.content} />
         </div>
       {/if}
-      {#if hasClear}<button type="button" class={`clear ${selectPrefix}-clear`}
+      {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
         aria-label={clearLabel} onmousedown={event => event.preventDefault()}
-        onclick={event => {
-          event.stopPropagation();
-          clear();
-        }}>
+        onclick={clickClear}>
         {#if clearIcon === undefined}<Icon name="close-circle-filled" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}

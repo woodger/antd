@@ -204,12 +204,26 @@ test('Cascader strictly hydrates a textarea with its style, text, caret and menu
     await expect(editor).toBeFocused();
     await expect(editor).toHaveValue('Or');
     await expect(editor).toHaveCSS('width', '96px');
-    await expect(page.getByRole('menuitemcheckbox', { name: 'Origin', exact: true })).toBeVisible();
+    const option = page.getByRole('menuitemcheckbox', { name: 'Origin', exact: true });
+    await expect(option).toBeVisible();
     expect(await editor.evaluate((node, before) => node === before, original)).toBe(true);
     expect(await editor.evaluate(element => {
       const node = element as HTMLTextAreaElement;
       return [node.selectionStart, node.selectionEnd];
     })).toEqual([0, 1]);
+
+    await editor.press('ArrowDown');
+    await option.click();
+
+    const events = JSON.parse(await page.locator('#probe-events').textContent() ?? '[]') as unknown[][];
+    expect(events.filter(([name]) => typeof name === 'string' && name.startsWith('selector-')))
+      .toEqual([
+        ['selector-keydown', 'ArrowDown', true],
+        ['selector-keyup', 'ArrowDown', true],
+        ['selector-mousedown', true]
+      ]);
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveAttribute('aria-expanded', 'false');
   }
   finally {
     await server?.close();

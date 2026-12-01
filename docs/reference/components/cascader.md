@@ -161,6 +161,27 @@ for a popup mounted inside the trigger. Moving back enters it again.
 Lowercase handlers follow their own element's DOM boundary.
 [Mouse measurements](../../../tests/reference/ant-design-cascader-mouse-events-reference.json)
 
+`onKeyDown` and `onKeyUp` report events at the selector after editor
+processing. Escape reaches the selector's keydown callback before it
+requests close. The default editor retains native key cancellation,
+including prevention of caret movement on the handled opening arrow.
+The lowercase key hooks continue to receive editor events.
+
+`onMouseDown` observes a standard selector press after its opening
+logic and a popup press before selection, even if the popup is mounted
+inside the selector. Its popup `currentTarget` is the native popover.
+Mouse and touch selection preserve editor focus. A supplied native
+`onclick` can still cancel selector activation, so opening in that
+case waits for the click. `onClick` receives selector clicks and
+activation of the clear button.
+
+For custom `children`, bind the snippet's key and click handlers to
+the native trigger to forward those events. `info.onClick()` can
+also toggle the list programmatically without a DOM event. The
+forwarded key handlers keep the trigger's existing ArrowDown and
+Escape navigation. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-control-events-observation.json) ·
+[Browser comparisons](../../../tests/browser/cascader/cascader-control-events.spec.ts)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.

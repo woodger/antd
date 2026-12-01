@@ -45,7 +45,15 @@
     styles: { input: { borderColor: 'rgb(210, 30, 40)' } }, classNames: { input: 'probe-semantic' },
     showSearch: search,
     onOpenChange: (open: boolean) => log('open', open), onClear: () => log('clear'),
-    onInputKeyDown: observeKey
+    onInputKeyDown: observeKey,
+    ...(initiallyOpen ? {
+      onKeyDown: (event: KeyboardEvent) => log('selector-keydown', event.key,
+        event.currentTarget instanceof HTMLDivElement),
+      onKeyUp: (event: KeyboardEvent) => log('selector-keyup', event.key,
+        event.currentTarget instanceof HTMLDivElement),
+      onMouseDown: (event: MouseEvent) => log('selector-mousedown',
+        event.currentTarget instanceof Element && event.currentTarget.matches('.ant-cascader-dropdown'))
+    } : {})
   });
   let field = $derived<SelectInputComponent<Editor> | undefined>(defaultInput ? undefined
     : profile === 'tag' ? 'textarea'

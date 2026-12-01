@@ -163,8 +163,8 @@ export interface CascaderOmittedTag<OptionType extends CascaderOptionData = Casc
 export interface CascaderTriggerInfo {
   open: boolean;
   disabled: boolean;
-  /** Svelte equivalent of cloning React children. Bind it to the native control. */
-  onClick: () => void;
+  /** Bind to the native trigger. Pass its event to forward the selector's onClick. */
+  onClick: (event?: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent) => void;
   onKeyUp: (event: KeyboardEvent) => void;
   'aria-expanded': boolean;
@@ -323,6 +323,14 @@ export interface CascaderProps<
   onFocus?: (event: FocusEvent) => void;
   /** Blur at the selector or custom trigger. */
   onBlur?: (event: FocusEvent) => void;
+  /** Keydown on the selector or forwarded by the custom trigger, after editor handling. */
+  onKeyDown?: (event: KeyboardEvent) => void;
+  /** Keyup on the selector or forwarded by the custom trigger. */
+  onKeyUp?: (event: KeyboardEvent) => void;
+  /** Mouse press on the selector or in its popup, before selection. */
+  onMouseDown?: (event: MouseEvent) => void;
+  /** Click on the selector or forwarded by the custom trigger. */
+  onClick?: (event: MouseEvent) => void;
   /** Entering the selector or trigger from outside its field. */
   onMouseEnter?: (event: MouseEvent) => void;
   /** Leaving the selector or trigger, including when moving into its popup. */
