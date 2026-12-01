@@ -141,6 +141,12 @@ Authored popup controls receive pointer focus while the range stays open.
 Their focus callbacks report the active endpoint in `info.range`.
 [Custom panels](date-picker.md#custom-panels)
 
+With a replacement date panel, removing RangePicker in `onCalendarChange`
+during the final automatic selection currently skips `onChange` and
+`onOpenChange(false)`. Replacing handlers in `onCalendarChange` can also
+redirect `onPickerValueChange` for the selection.
+[Custom panel measurements](../../../tests/reference/ant-design-range-picker-custom-owner-observation.json)
+
 Checks cover SSR without browser APIs, input, errors, clear, focus transitions,
 time confirmation, constraints and from, nullable endpoints, controlled
 rejection, Form and native submission, and UTC across browser zones.

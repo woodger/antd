@@ -8569,6 +8569,18 @@
           "note": "Ten repeated Ant Design 6.6.8 traces cover month selection from either endpoint or the second calendar, decade and year selection, reopening and switching endpoints, datetime, month limits, and header navigation. The automatic submission trace checks the second calendar offset in the reported panel date. The native keyboard path retains focus when the calendar advances and restores the editor on Escape."
         },
         {
+          "id": "range-replacement-owner",
+          "title": "Replacement range panel callbacks during synchronous draft updates",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-range-picker-custom-owner-observation.json",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two identical runs against Ant Design 6.6.8 cover a replacement date panel. The Svelte baseline delivers the panel event to the updated handler when the draft callback replaces it. It reads disposed reactive values after removal. Removing the range on the last automatic draft also skips onChange and the close callback."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
