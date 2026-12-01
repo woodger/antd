@@ -562,22 +562,24 @@
       return;
     }
     const selectedEditor = editor;
+    const selectedPrefix = token;
+    // Publishing the new text can synchronously replace the owner's selection handler.
+    const notifySelection = onSelect;
     const result = replaceMention(
       text,
       {
         location,
-        prefix: token,
+        prefix: selectedPrefix,
         target: option.value ?? '',
-        selectionStart: editor.selectionStart,
+        selectionStart: selectedEditor.selectionStart,
         split
       }
     );
-    const selectedPrefix = token;
     change(result.text);
     measuring = false;
     query = '';
     location = 0;
-    onSelect?.({ ...option }, selectedPrefix);
+    notifySelection?.({ ...option }, selectedPrefix);
     await tick();
     if (alive && editor === selectedEditor && selectedEditor.isConnected) {
       editor.focus({ preventScroll: true });

@@ -1,0 +1,190 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcMentions": "1.12.0",
+    "source": "package/dist/antd.js",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "9423928e1c720dfb6aec9d6570e630eaca0db80f",
+    "repeat": 2
+  },
+  "scenario": "Type @al and select Alice by mouse or Enter. After the choice changes the text, the owner synchronously changes the option, prefix and selection callback or unmounts the field. Each implementation was captured twice byte for byte.",
+  "react": [
+    {
+      "profile": "replace-click",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          0,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": {
+        "text": "@alice ",
+        "focused": true,
+        "selection": [
+          7,
+          7
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": "replace-key",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          0,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": {
+        "text": "@alice ",
+        "focused": true,
+        "selection": [
+          7,
+          7
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-click",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          0,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-key",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          0,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": null,
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "replace-click",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          1,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": {
+        "text": "@alice ",
+        "focused": true,
+        "selection": [
+          7,
+          7
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": "replace-key",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          1,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": {
+        "text": "@alice ",
+        "focused": true,
+        "selection": [
+          7,
+          7
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-click",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          1,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-key",
+      "events": [
+        [
+          "change",
+          "@alice "
+        ],
+        [
+          "select",
+          1,
+          "alice",
+          "old",
+          "@"
+        ]
+      ],
+      "field": null,
+      "diagnostics": []
+    }
+  ]
+}

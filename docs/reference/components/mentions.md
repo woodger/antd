@@ -67,6 +67,11 @@ gets original option data without React's key suffix. The separate
 `Mentions.getMentions`. It extracts nonempty tokens at the start of
 each split segment without adding markup.
 
+When `onChange` synchronously replaces options, prefixes, or callbacks,
+the current choice completes with the original option, prefix, and
+`onSelect`. The handler also runs if the owner removes the field during
+the change. [Selection measurements](../../../tests/reference/ant-design-mentions-selection-owner-observation.json)
+
 The item key comes from `key` or `value` and is compared as a string.
 Click selects the first filtered item with that key. If it is disabled,
 the list stays open and inserts nothing. The built-in list keeps focus
