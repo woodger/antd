@@ -787,8 +787,9 @@ An explicit `undefined` or empty string turns off the named transition.
 animation after preparing the panel.
 
 The panel handles `appear`, `enter`, and `leave`. On close, the panel
-becomes inert and is removed after leave. Reopening during leave keeps
-the same panel and footer state. Reopening after removal creates a new
+becomes inert and is removed after leave. The built-in calendar of a
+single picker retains its last displayed view during leave. Reopening during
+leave keeps the same panel and footer state. Reopening after removal creates a new
 panel. rc-trigger retains its visited panel after leave.
 
 An initially open picker renders its hidden panel shell on the server.

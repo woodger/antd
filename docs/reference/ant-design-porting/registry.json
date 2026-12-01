@@ -8251,14 +8251,15 @@
         {
           "id": "date-week-prefix-validation",
           "title": "Single date validation when closing a week-number panel",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/DatePickerCalendar.svelte",
             "tests/browser/picker/date-picker-date-week-prefix.spec.ts",
             "tests/browser/fixtures/ant-design-date-picker-date-week-prefix-source-manifest.json"
           ],
-          "note": "The single-date-week-prefix browser scenario fails the disabledDate argument comparison on 7f21e7fd and cf7c996d. In step 3, after hiding the week numbers and clicking 2021-01-03, Svelte validates 2021-01-10 at midnight twice. The two Ant Design 6.6.8 captures have no validation for that date in the same step. The range-date-week-prefix scenario passes. This observation concerns the standard date panel with showWeek."
+          "note": "Ant Design 6.6.8 retains the open calendar content while the popup closes. The single Svelte editor retains the last displayed panel date while the accepted value and panel events update. An instrumented replay of step 3 observed two validations for 2021-01-10 at midnight on 13038ca2 and zero after retaining the displayed view. Both upstream captures omit that candidate. The strict single and range browser profiles pass against both captures, including the displayed calendar, callback arguments, focus, and reopening."
         },
         {
           "id": "numeric-mask",

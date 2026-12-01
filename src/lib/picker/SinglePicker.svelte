@@ -246,6 +246,12 @@
     )
   );
   let panel = $derived(pickerValue ?? internalPanel);
+  let lastOpenPanel = $state.raw(untrack(() => panel));
+  let renderedCalendarPanel = $derived(visible ? panel : lastOpenPanel);
+  $effect.pre(() => {
+    // The leaving popup retains the calendar it last displayed while open.
+    if (visible) lastOpenPanel = panel;
+  });
   let terminalMode = $derived(time ? 'time' as const : picker);
   let localMode = $state<DatePickerMode>(untrack(() => terminalMode));
   let mode = $derived(providedMode ?? localMode);
@@ -1884,8 +1890,8 @@
     {showWeek}
     {...navigationIcons}
     prefixCls={prefix}
-    {panel}
-    timeTemplate={time ? panel : clock.defaultOpenValue}
+    panel={renderedCalendarPanel}
+    timeTemplate={time ? renderedCalendarPanel : clock.defaultOpenValue}
     selected={multipleOptions ? null : draft}
     multipleValues={multipleOptions ? multiplePicker.values : undefined}
     hovered={hoverValue ?? (multipleOptions ? null : draft)}
