@@ -75,8 +75,8 @@ import '@woodger/antd/styles.css';
 ## Developer guide
 
 Install dependencies, build the package, and run checks with the instructions in the
-[developer guide](docs/development.md). Repository rules are in the
-[development policies](docs/policy/index.md).
+[developer guide](docs/development.md). Shared rules are in the
+[development policies](https://woodger.org/development).
 
 ## License
 

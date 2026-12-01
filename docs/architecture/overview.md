@@ -11,7 +11,7 @@ tests/package/  SSR checks for the built public package
 tests/browser/  component browser checks and their fixtures
 tests/reference/ shared reference data for tests
 tools/          coverage registry and CSS extraction
-docs/           documentation, policies, and registry data
+docs/           documentation and registry data
 dist/           svelte-package output, excluded from Git
 .upstream/      local Ant Design reference and npm archives, excluded from Git
 ```
@@ -43,5 +43,5 @@ built public package and its own fixtures. The consumer owns application models,
 and its scenarios. `tools/test-boundaries.test.mjs` enforces the test app's import boundaries.
 
 `src/lib/architecture.test.ts` enforces the runtime import boundaries. See
-[UI architecture](ui.md) for dependency direction, the [readme](../../readme.md) for commands,
-and the [development policies](../policy/index.md) for repository rules.
+[UI architecture](ui.md) for dependency direction and the [readme](../../readme.md) for commands.
+Shared rules are in the [development policies](https://woodger.org/development).
