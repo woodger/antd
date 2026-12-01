@@ -305,11 +305,12 @@ remaining events. A removed picker completes the confirmation through the
 callbacks retained by the action.
 [Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
 
-Direct cell selection with synchronous owner updates still has a panel-date
-callback difference. Ant Design 6.6.8 reports the selected `panel` date through
-the handler held by the choice. A mounted replacement can also report a
-`reset` through the current handler. The Svelte baseline reports a reset in
-place of the explicit panel update, including when selection removes the field.
+Selecting a built-in date cell retains the initiating `onPickerValueChange`
+handler for the `panel` event. If `onCalendarChange` synchronously replaces
+handlers and keeps the field mounted, a `reset` reaches the current handler
+before submission. Removing the field skips the reset. A date that submits
+immediately still reports the committed value and close request before its
+panel event.
 [Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)
 
 With empty datetime, `defaultOpenValue` on the field or in

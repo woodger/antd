@@ -46,10 +46,12 @@ handlers while the editor stays mounted. Removing it during `onOk` or
 callbacks retained by the action.
 [Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
 
-Column selection still differs when `onCalendarChange` synchronously changes
-the owner. The pinned React release reports the new `panel` date to the
-handler from the choice. If the picker survives a handler replacement, it
-can also report a `reset` to the current handler.
+Selecting an option in a built-in time column retains the initiating
+`onPickerValueChange` handler for the `panel` event. If `onCalendarChange`
+synchronously replaces the handlers, the mounted field can report a `reset`
+through the current handler before the `panel` event. Removing the field
+during `onCalendarChange` still reports the panel date through the initiating
+handler.
 [Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)
 
 For ranges, closing belongs to the last confirmation. Enter and Tab accept

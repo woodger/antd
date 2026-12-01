@@ -3,6 +3,8 @@ import reference from '../../reference/ant-design-picker-confirmation-owner-obse
   with { type: 'json' };
 import clearReference from '../../reference/ant-design-picker-clear-owner-observation.json'
   with { type: 'json' };
+import choice from '../../reference/ant-design-picker-panel-selection-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -58,7 +60,8 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
   return expected;
 }
 
-for (const { profile, actions, events, fields, open } of [...reference.react, ...clearReference.react]) {
+const cases = [...reference.react, ...clearReference.react, ...choice.react];
+for (const { profile, actions, events, fields, open } of cases) {
   test(`scalar picker completes its action during an owner update for ${profile}`, async ({
     page
   }) => {
@@ -75,8 +78,13 @@ for (const { profile, actions, events, fields, open } of [...reference.react, ..
     for (const [id, text] of fields) await expect(page.locator('#' + id)).toHaveValue(text);
     await page.evaluate(() => new Promise(resolve =>
       requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expectedEvents(profile, events)));
-    const receiverChecks = profile.includes(':clear:') ? [true, true, true] : [true, true];
+    const expected = expectedEvents(profile, events);
+    await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expected));
+    const eventsWithReceiver = expected.filter(([kind, , detail]) =>
+      kind === 'change' || kind === 'clear' || kind === 'panel'
+      || (kind === 'open' && detail === false)
+    );
+    const receiverChecks = eventsWithReceiver.map(() => true);
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
     if (!fields.length) {
       // Chromium delivers native blur while removing the focused Svelte editor.

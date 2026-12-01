@@ -6,6 +6,9 @@
   let { profile }: { profile: string; } = $props();
   const [kind, callback, action] = $derived(profile.split(':'));
   const isClock = $derived(kind === 'time');
+  const reportsPanel = $derived(
+    callback === 'calendar' || (kind === 'date' && callback === 'change')
+  );
   let mounted = $state(true);
   let revision = $state(0);
   let events = $state<unknown[][]>([]);
@@ -37,6 +40,7 @@
       onCalendarChange(this: unknown, value: unknown, text: unknown) {
         callbackReceivers.set('calendar', this);
         events.push(['calendar', ownerRevision, fixedDate(value), text, null]);
+        if (callback === 'calendar') updateOwner();
       },
       onOk(value: unknown) {
         events.push(['ok', ownerRevision, fixedDate(value)]);
@@ -54,6 +58,11 @@
       onClear(this: unknown) {
         receiverMatches.push(Boolean(this && this === callbackReceivers.get('open')));
         events.push(['clear', ownerRevision]);
+      },
+      /** Records which handler received each kind of panel date change. */
+      onPickerValueChange(this: unknown, value: unknown, info: { source: string; mode: string; }) {
+        receiverMatches.push(Boolean(this && this === callbackReceivers.get('calendar')));
+        events.push(['panel', ownerRevision, fixedDate(value), info.source, info.mode, null]);
       }
     };
   }
@@ -62,7 +71,8 @@
   const common = $derived({
     ...handlers,
     id: 'start',
-    needConfirm: isClock || callback !== 'clear',
+    needConfirm: isClock || callback === 'ok',
+    onPickerValueChange: reportsPanel ? handlers.onPickerValueChange : undefined,
     format: isClock ? 'HH:mm:ss' : 'YYYY-MM-DD',
     previewValue: false as const,
     transitionName: '',

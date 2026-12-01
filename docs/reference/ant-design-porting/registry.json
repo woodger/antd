@@ -8483,15 +8483,17 @@
         },
         {
           "id": "panel-choice-owner",
-          "title": "Panel-date callbacks during synchronous owner updates",
-          "state": "partial",
+          "title": "Built-in single-value panel callbacks during synchronous owner updates",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/DatePickerCalendar.svelte",
             "tests/reference/ant-design-picker-panel-selection-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/date-picker.md"
           ],
-          "note": "Two identical captures per implementation cover direct DatePicker and TimePicker selection after onCalendarChange or onChange synchronously replaces the owner callbacks or removes the field. React 6.6.8 publishes the selected panel date using the initial handler. A mounted replacement also publishes a reset through the current handler. At 059dadb2 Svelte publishes only a reset with the previous handler and can still report it when the callback removes the picker. The traces preserve the complete public callback order."
+          "note": "Two identical captures of Ant Design 6.6.8 cover built-in date selection when onCalendarChange replaces the handlers or when onCalendarChange or onChange removes the field. Both implementations deliver the reset to the current handlers of a mounted field. Svelte drains a reset raised by its synchronous update after the initiating callback returns. The value and close events finish before the original handler receives the explicit panel update. Removal skips the reset and completes the action without reading a detached calendar cell. Chromium replays the exact callback order and fields against the compiled package and checks callback receivers and diagnostics."
         },
         {
           "id": "extended-api",
@@ -15551,15 +15553,16 @@
         },
         {
           "id": "panel-choice-owner",
-          "title": "Panel-date callbacks during synchronous owner updates",
-          "state": "partial",
+          "title": "Built-in single-value panel callbacks during synchronous owner updates",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/SinglePicker.svelte",
             "tests/reference/ant-design-picker-panel-selection-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
-          "note": "The shared repeated 6.6.8 capture records clock selection when onCalendarChange removes the TimePicker or replaces its handlers. The explicit panel notification retains the initial callback. A mounted replacement emits a reset using the current handler before the explicit update. The former Svelte sequence substitutes a reset for the explicit update."
+          "note": "The repeated Ant Design 6.6.8 capture covers a built-in time column when onCalendarChange removes the field or replaces its handlers. Native preserves the clock value and callback order. After owner update, a mounted field publishes any reset using its current handler. The explicit panel update retains the initial handler in both scenarios. Chromium checks the full public sequence, receivers, fields, and diagnostics."
         },
         {
           "id": "advanced-api",

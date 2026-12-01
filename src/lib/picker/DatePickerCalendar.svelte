@@ -369,9 +369,10 @@
             {@const disabled = unavailable(date)}
             {@const inView = cellInView(date)}
             <td data-picker-authored-content={cellRender ? true : undefined}
-              onclick={cellRender ? () => {
-              if (!disabled) onSelect(date);
-            } : undefined}
+              onclick={event => {
+                // A built-in button can remove the calendar before its click reaches the cell.
+                if (event.currentTarget.isConnected && cellRender && !disabled) onSelect(date);
+              }}
               onkeydown={cellRender ? event => {
                 const target = event.target;
                 if (target instanceof HTMLButtonElement && target.hasAttribute('data-picker-date'))

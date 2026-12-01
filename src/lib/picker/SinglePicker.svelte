@@ -59,6 +59,10 @@
   import type {
     TimePickerMultipleProps, TimePickerPreset, TimePickerRuntimeProps
   } from './time-picker.types';
+
+  type PanelSnapshot = { previous: DateType; mode: DatePickerMode; };
+  type PanelUpdateSource = 'reset' | 'panel';
+
   let {
     dateOperations,
     pickerCallbackOwner,
@@ -330,6 +334,7 @@
   let datePanelWasOpen = false;
   let previousDateCalendar = untrack(() => draft);
   let panelWasOpen = false;
+  let pendingPanelResets: (() => void)[] | undefined;
   const dateTimeScroll: DatePickerTimeScrollMemory = new Map();
   let dateTimePanel = $state<{ captureScroll: () => void }>();
   let actualVariant = $derived(time && standaloneTime ? timeVariant.variant : dateVariant.variant);
@@ -442,7 +447,7 @@
         return;
       }
       setDraft(next?.[0] ?? null, 'time');
-      text = formatPicker(draft, actualLocale.locale, formats);
+      if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
     },
     flushSubmit: (_index, all) => submitTimeSelection(all),
     resetValue: () => {
@@ -933,15 +938,60 @@
     }
     setDatePanel(next, 'reset');
   }
-  function setDatePanel(
-    next: DateType,
-    source: 'reset' | 'panel',
-    event?: { previous: DateType; mode: DatePickerMode }
-  ) {
+  function setDatePanel(next: DateType, source: PanelUpdateSource, event?: PanelSnapshot) {
     const previous = event?.previous ?? panel;
     if (pickerValue == null) internalPanel = next;
-    if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale))
-      onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
+    if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale)) {
+      publishPanelUpdate(source, () => {
+        onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
+      });
+    }
+  }
+
+  /** Gives a synchronous owner update time to replace the reset handler or remove the field. */
+  function deferPanelResets<Result>(update: () => Result): Result {
+    const previousResets = pendingPanelResets;
+    const resets: (() => void)[] = [];
+    pendingPanelResets = resets;
+    let result: Result;
+    try {
+      result = update();
+    }
+    finally {
+      pendingPanelResets = previousResets;
+    }
+
+    for (const publish of resets) {
+      if (destroyed) break;
+      publish();
+    }
+    return result;
+  }
+
+  function publishPanelUpdate(source: PanelUpdateSource, publish: () => void) {
+    if (source === 'reset' && pendingPanelResets) {
+      pendingPanelResets.push(publish);
+    }
+    else {
+      publish();
+    }
+  }
+
+  /** Retains the panel date and its handler from the start of the cell selection. */
+  function capturePanelChoice(event: PanelSnapshot) {
+    const timeProps = time;
+    const hasTime = Boolean(showTime);
+    const selectionMode = picker;
+    const locale = actualLocale.locale;
+    const notify = timeProps ? timeProps.onPickerValueChange?.bind(timeProps)
+      : onPickerValueChange?.bind(callbackOwner);
+
+    return (next: DateType) => {
+      if (!destroyed && pickerValue == null) internalPanel = next;
+      const samePanelDate = timeProps ? dates.sameTime(event.previous, next)
+        : samePickerPanelValue(event.previous, next, hasTime, selectionMode, locale);
+      if (!samePanelDate) notify?.(next, { source: 'panel', mode: event.mode });
+    };
   }
   function navigate(next: DateType) {
     if (authoredMode || time) {
@@ -990,7 +1040,7 @@
   function selectPanelMode(
     next: DatePickerMode,
     date: DateType,
-    event: { previous: DateType; mode: DatePickerMode }
+    event: PanelSnapshot
   ) {
     // PickerPanel.triggerModeChange(viewDate) sets the view again before the mode event.
     setDatePanel(date, 'panel', event);
@@ -998,7 +1048,7 @@
   }
   function selectIntermediateDate(
     date: DateType,
-    event: { previous: DateType; mode: DatePickerMode },
+    event: PanelSnapshot,
     source: 'date' | 'time' = 'date'
   ) {
     const nextMode = nextPickerPanelMode(picker, event.mode);
@@ -1047,16 +1097,39 @@
     if (pickerDateDisabled(candidate, restrictions, picker, actualLocale.locale)) {
       return;
     }
+
+    selectScalarDate(candidate, event);
+  }
+
+  /** A cell selection may still need to submit and close after its calendar callback. */
+  function selectScalarDate(candidate: DateType, event: PanelSnapshot) {
+    const publishPanel = capturePanelChoice(event);
+    const removedSubmission = !confirm && !showTime ? {
+      close: captureClose(), change: captureValueChange(mergedValue), rules: validationRules()
+    } : undefined;
     draftSource = 'panel';
-    setDraft(candidate, 'date');
-    text = formatPicker(candidate, actualLocale.locale, formats);
-    dirty = true;
-    if (!confirm && !showTime && commit(candidate)) {
-      requestOpen(false);
-      if (picker === 'date') input?.focus();
+    deferPanelResets(() => setDraft(candidate, 'date'));
+
+    if (destroyed) {
+      if (removedSubmission && fields.isValidate(candidate)
+        && selectionIsAllowed(candidate, removedSubmission.rules)) {
+        notifyRemovedChange(candidate, removedSubmission.change);
+        completeClose(removedSubmission.close);
+      }
     }
-    setDatePanel(candidate, 'panel', picker !== 'date' || providedMode !== undefined
-      ? event : undefined);
+    else {
+      text = formatPicker(candidate, actualLocale.locale, formats);
+      dirty = true;
+      if (!confirm && !showTime) {
+        const close = captureClose();
+        const committed = deferPanelResets(() => commit(candidate));
+        if (committed) {
+          completeClose(close);
+          if (!destroyed && picker === 'date') input?.focus();
+        }
+      }
+    }
+    publishPanel(candidate);
   }
   /** Navigating panel levels retains the current set of selected periods. */
   function selectMultipleDate(value: DateType) {
@@ -1080,8 +1153,15 @@
       return;
     }
     if (time) {
-      stageTimeSelection(value);
-      syncTimePickerValue(value, 'panel');
+      if (multipleOptions) {
+        stageTimeSelection(value);
+        syncTimePickerValue(value, 'panel');
+      }
+      else {
+        const publishPanel = capturePanelChoice({ previous: panel, mode });
+        deferPanelResets(() => stageTimeSelection(value));
+        publishPanel(value);
+      }
       return;
     }
     retainedDateSelection = undefined;
@@ -1518,13 +1598,15 @@
   }
   function syncTimePickerValue(
     next: DateType,
-    source: 'reset' | 'panel',
+    source: PanelUpdateSource,
     event = { previous: panel, mode }
   ) {
     const { previous } = event;
     if (pickerValue == null) internalPanel = next;
     if (!dates.sameTime(previous, next)) {
-      time?.onPickerValueChange?.(next, { source, mode: event.mode });
+      publishPanelUpdate(source, () => {
+        time?.onPickerValueChange?.(next, { source, mode: event.mode });
+      });
     }
   }
   function handleTimeHover(next: DateType | null) {
