@@ -7,6 +7,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep DatePicker's `aria-invalid` state when invalid typed text remains after closing.
+
 ## [0.1.4]
 
 ### Added

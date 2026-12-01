@@ -97,12 +97,74 @@ test(
     await page.getByRole('heading', { name: 'Component browser fixtures', exact: true }).click();
 
     await expect(input).toHaveValue('2026-10-15');
+    await expect(input).not.toHaveAttribute('aria-invalid');
 
     await input.fill('2024-02-29');
     await input.press('Enter');
 
     await expect(page.getByLabel('Picker value', { exact: true }))
       .toHaveText('2024-02-29');
+  }
+);
+
+test(
+  'DatePicker keeps aria-invalid on preserved invalid text after outside close',
+  async ({ page }) => {
+    const input = page.getByRole('combobox', { name: 'Uncontrolled date', exact: true });
+    const popup = page.getByRole('dialog');
+    const outside = page.getByRole('heading', { name: 'Component browser fixtures', exact: true });
+    await page.getByLabel('Preserve invalid picker text').check();
+    await expect(input).toHaveValue('15.10.2026');
+
+    await input.fill('ошибка');
+
+    await expect(popup).toBeVisible();
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await outside.click();
+
+    await expect(popup).toHaveCount(0);
+    await expect(input).toHaveValue('ошибка');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await input.fill('16.10.2026');
+    await input.press('Enter');
+
+    await expect(popup).toHaveCount(0);
+    await expect(input).toHaveValue('16.10.2026');
+    await expect(input).not.toHaveAttribute('aria-invalid');
+  }
+);
+
+test(
+  'DatePicker validates preserved input separately from a submitted date',
+  async ({ page }) => {
+    const input = page.getByRole('combobox', { name: 'Calendar date', exact: true });
+    const popup = page.getByRole('dialog');
+    const value = page.getByLabel('Picker value', { exact: true });
+    const bounds = page.getByLabel('Restrict picker dates and times');
+    await page.getByLabel('Preserve invalid picker text').check();
+    await bounds.check();
+
+    await input.fill('2026-10-16');
+    await input.fill('2026-10-13');
+
+    await expect(popup).toBeVisible();
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await page.getByRole('heading', { name: 'Component browser fixtures', exact: true }).click();
+
+    await expect(popup).toHaveCount(0);
+    await expect(value).toHaveText('2026-10-16');
+    await expect(page.getByLabel('Picker changes', { exact: true })).toHaveText('["2026-10-16"]');
+    await expect(input).toHaveValue('2026-10-13');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await bounds.uncheck();
+
+    await expect(input).toHaveValue('2026-10-13');
+    await expect(input).not.toHaveAttribute('aria-invalid');
+    await expect(value).toHaveText('2026-10-16');
   }
 );
 

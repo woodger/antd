@@ -39,6 +39,7 @@
       id="fixture-date"
       name="date"
       {value}
+      preserveInvalidOnBlur={invalid}
       onChange={(next, text) => {
         changes = [...changes, text];
         if (accept) value = next;
@@ -124,6 +125,8 @@
     <label for="default-date-picker">Uncontrolled date</label><DatePicker
       id="default-date-picker"
       defaultValue={dayjs('2026-10-15')}
+      format={invalid ? 'DD.MM.YYYY' : undefined}
+      preserveInvalidOnBlur={invalid}
     />
     <label for="enabled-date-picker">Enabled date</label><DatePicker
       id="enabled-date-picker"

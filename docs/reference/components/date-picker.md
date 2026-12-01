@@ -239,7 +239,8 @@ first position makes the editor read-only, including with
 `inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
 showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
-reverts on blur. `preserveInvalidOnBlur` retains it.
+reverts on blur. With `preserveInvalidOnBlur`, the editor keeps that text
+and reports `aria-invalid="true"` for as long as it remains invalid.
 `inputReadOnly` sets native readonly while keeping calendar and
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.

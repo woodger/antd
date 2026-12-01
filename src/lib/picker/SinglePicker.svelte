@@ -287,7 +287,9 @@
   );
   let dirty = $state(false);
   let invalidTimeInput = $state(false);
-  let quarterInputValue = $state.raw<DateType | null>(null);
+  // Closing can settle the draft while the editor still holds the typed date text.
+  let hasTypedDateText = $state(false);
+  let parsedDateInput = $state.raw<DateType | null>(null);
   let draftSource = $state<'input' | 'panel'>('input');
   let focused = $state(false);
   let nativeInput = $state<HTMLInputElement>();
@@ -315,9 +317,7 @@
   let invalid = $derived(
     time
       ? !!draft && !valid(draft) || invalidTimeInput
-      : text !== '' && !valid(picker === 'date' || picker === 'quarter' || picker === 'week'
-        ? dirty && draftSource === 'input' ? quarterInputValue : draft
-        : parsePicker(text, actualLocale.locale, formats)) && !readOnly
+      : text !== '' && !valid(dateEditorValidationValue()) && !readOnly
   );
   let clockFormat = $derived(typeof rootTimeProps?.showTime === 'object'
     ? rootTimeProps.showTime?.format : undefined);
@@ -479,7 +479,7 @@
         return;
       }
       setDraft(next?.[0] ?? null, 'time');
-      if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
+      if (!destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
     },
     flushSubmit: (_index, all) => submitTimeSelection(all),
     resetValue: () => {
@@ -506,7 +506,7 @@
         else {
           setDraft(candidate, 'date');
         }
-        if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
+        if (!destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
       }
     },
     isMounted: () => !destroyed,
@@ -568,7 +568,7 @@
     }
 
     if (!switchedEditorMode && !time && mergedValue === previousMergedValue) {
-      text = formatPicker(draft, actualLocale.locale, formats);
+      setFormattedText(formatPicker(draft, actualLocale.locale, formats));
       previousDateText = formatted;
       return;
     }
@@ -576,7 +576,7 @@
     const rendered = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
     const keepText = !switchedEditorMode && untrack(() => preserveInvalidOnBlur && !visible
       && formatPicker(draft, actualLocale.locale, formats) === rendered);
-    if (!keepText) text = rendered;
+    if (!keepText) setFormattedText(rendered);
     draft = mergedValue;
     dirty = false;
     retainedDateSelection = undefined;
@@ -585,7 +585,7 @@
   });
   $effect(() => {
     if (formattedTimeDraft !== undefined) {
-      text = formattedTimeDraft;
+      setFormattedText(formattedTimeDraft);
       invalidTimeInput = false;
     }
   });
@@ -692,6 +692,14 @@
       if (!time) resetText();
     }
   });
+  /** Keeps the original adapter value when the editor shows a formatted calendar date. */
+  function dateEditorValidationValue() {
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
+      return hasTypedDateText ? parsedDateInput : draft;
+    }
+    return parsePicker(text, actualLocale.locale, formats);
+  }
+
   function valid(next: DateType | null) {
     return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
   }
@@ -775,12 +783,18 @@
     }
   }
 
+  /** Formatted text returns validation to the calendar value. */
+  function setFormattedText(next: string) {
+    text = next;
+    hasTypedDateText = false;
+  }
+
   function resetText() {
     if (destroyed) {
       return;
     }
     retainedDateSelection = undefined;
-    text = formatPicker(mergedValue, actualLocale.locale, formats);
+    setFormattedText(formatPicker(mergedValue, actualLocale.locale, formats));
     dirty = false;
     draft = mergedValue;
   }
@@ -867,8 +881,12 @@
     const retainText = preserveInvalidOnBlur && draftSource === 'input'
       && formatPicker(draft, actualLocale.locale, formats) === formattedDateValue;
     const rawText = text;
+    const retainedTypedDateText = hasTypedDateText;
     dateSelectionInteraction.trigger(0, 'popupClose', undefined, submitClosedDraft);
-    if (!destroyed && retainText) text = rawText;
+    if (!destroyed && retainText) {
+      text = rawText;
+      hasTypedDateText = retainedTypedDateText;
+    }
   }
   /** Single-value confirmation replaces the accepted list with one date. */
   function storeDate(next: DateType | null) {
@@ -1135,7 +1153,7 @@
     draftSource = 'panel';
     panelUpdates.deferResets(() => setDraft(date, source));
     if (!destroyed) {
-      text = formatPicker(date, actualLocale.locale, formats);
+      setFormattedText(formatPicker(date, actualLocale.locale, formats));
       dirty = true;
     }
 
@@ -1199,7 +1217,7 @@
       }
     }
     else {
-      text = formatPicker(candidate, actualLocale.locale, formats);
+      setFormattedText(formatPicker(candidate, actualLocale.locale, formats));
       dirty = true;
       if (!confirm && !showTime) {
         const close = captureClose();
@@ -1261,7 +1279,7 @@
     draftSource = 'panel';
     setDraft(next, 'time');
     setDatePanel(next, 'panel');
-    text = formatPicker(next, actualLocale.locale, formats);
+    setFormattedText(formatPicker(next, actualLocale.locale, formats));
     dirty = true;
   }
 
@@ -1344,7 +1362,7 @@
 
     const outcome = dateSelectionInteraction.trigger(0, source, [date]);
     if (outcome === 'removed-before-submit') finishRemoved?.();
-    if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
+    if (!destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
   }
 
   /** The panel already built the complete value, including the precise time and calendar day. */
@@ -1482,7 +1500,10 @@
       timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
       return;
     }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') quarterInputValue = parsed;
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
+      parsedDateInput = parsed;
+      hasTypedDateText = true;
+    }
     if (parsed && valid(parsed)) {
       setDraft(parsed, 'date');
       if (destroyed) {
@@ -1490,7 +1511,7 @@
       }
 
       if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
-        text = formatPicker(draft, actualLocale.locale, formats);
+        setFormattedText(formatPicker(draft, actualLocale.locale, formats));
       }
       if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
     }
@@ -1501,6 +1522,7 @@
       dateSelectionInteraction.trigger(0, 'input');
     }
     text = next;
+    hasTypedDateText = false;
     dirty = true;
     draftSource = 'input';
   }
@@ -1640,7 +1662,7 @@
     }
     const typed = dirty && draftSource === 'input' && text !== '';
     if (typed && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
-      if (!quarterInputValue || picker === 'date' && invalid) {
+      if (!parsedDateInput || picker === 'date' && invalid) {
         return;
       }
     }
@@ -1795,7 +1817,7 @@
         return;
       }
       if (!preserveInvalidOnBlur) {
-        text = formatPicker(draft, actualLocale.locale, formats);
+        setFormattedText(formatPicker(draft, actualLocale.locale, formats));
         if (time) invalidTimeInput = false;
       }
       requestOpen(false);
@@ -1804,7 +1826,7 @@
   function resetTimeValue() {
     const changed = !timePickerSameValue(draft, mergedValue);
     setDraft(mergedValue, 'time');
-    if (!destroyed && changed) text = formatPicker(draft, actualLocale.locale, formats);
+    if (!destroyed && changed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
     dirty = false;
   }
   function syncTimePickerValue(
@@ -1823,7 +1845,7 @@
       return;
     }
     hoverValue = next;
-    if (!next) text = formatPicker(draft, actualLocale.locale, formats);
+    if (!next) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
   }
   function datePresetValue(preset: DatePickerPreset<DateType>) {
     const candidate = preset.value;
@@ -1872,7 +1894,7 @@
     retainedDateSelection = 'preset';
     dirty = false;
     draftSource = 'panel';
-    text = formatPicker(next, actualLocale.locale, formats);
+    setFormattedText(formatPicker(next, actualLocale.locale, formats));
     if (submitDateSelection(next)) closeDateSelection();
   }
   /** Commits the draft from a preset or custom panel when the interaction ends. */
