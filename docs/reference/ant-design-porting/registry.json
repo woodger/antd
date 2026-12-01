@@ -6545,12 +6545,14 @@
         {
           "id": "advanced-api",
           "title": "React development diagnostics",
-          "state": "missing",
+          "state": "partial",
           "requiredForV1": false,
           "evidence": [
+            "tests/reference/ant-design-cascader-search-diagnostics-reference.json",
+            "src/lib/cascader/cascader.engine.test.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "The pinned UMD warns about a null option value. Svelte preserves the existing nullable path contract. Deprecated aliases retain their excluded status."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with rc-cascader 1.22.0. Independently repeated Chromium captures cover seven profiles with 55 matching options. The public development UMD reports the positive-limit diagnostic for false, 0, and -1, including the documented false option, and warns for a null option value. The production UMD emits neither diagnostic. Both React builds and Svelte return the same result counts and boundary labels. Svelte preserves nullable paths and unlimited search with false and nonpositive numbers. React console messages and deprecated aliases remain outside the adapted behavior."
         },
         {
           "id": "selector-settings",

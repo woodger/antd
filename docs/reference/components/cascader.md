@@ -85,6 +85,9 @@ in the path. An object configures controlled `searchValue` and
 `onSearch`, `filter`, `sort`, `render`, `limit`,
 `matchInputWidth`, `searchIcon`, and `autoClearSearchValue`. The
 default limit is 50. `false` or a nonpositive number removes it.
+The React development build warns even for the documented `false` value.
+The development and production builds return the same search results.
+[Search diagnostic measurements](../../../tests/reference/ant-design-cascader-search-diagnostics-reference.json)
 Without `sort`, the limit stops traversal. With `sort`, it applies
 after sorting. `changeOnSelect` and `multiple` include intermediate
 paths in the results. A disabled parent disables its descendants in
