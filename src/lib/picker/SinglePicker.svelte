@@ -11,7 +11,8 @@
   import { normalizePickerFieldFormat } from './picker-mask.engine';
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
-    createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, type PickerEditorEvent
+    createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, pickerEditorServerAutofocus,
+    usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -89,6 +90,9 @@
     maxDate,
     needConfirm,
     allowClear,
+    autoFocus,
+    tabIndex,
+    autoComplete,
     inputReadOnly,
     preserveInvalidOnBlur = false,
     showNow: providedShowNow,
@@ -287,6 +291,8 @@
   let nativeInput = $state<HTMLInputElement>();
   const customInput = createPickerEditor(node => maskInput.attach(node, true));
   let input = $derived(!multipleOptions && components?.input ? customInput.element : nativeInput);
+  let autofocusRequest = $derived(attributes.autofocus == null ? autoFocus : null);
+  usePickerEditorAutofocus(() => input, () => autofocusRequest);
   let rootElement = $state<HTMLDivElement>();
   let popup = $state<HTMLDivElement>();
   const panelFocus = preservePickerPanelFocus(() => ({
@@ -1612,6 +1618,8 @@
     const describedBy = [attributes['aria-describedby'], field?.describedBy].filter(Boolean);
     return {
       ...nativeAttributes,
+      ...pickerEditorServerAutofocus(autofocusRequest),
+      tabindex: attributes.tabindex ?? tabIndex,
       id: id ?? field?.id,
       name: name ?? field?.name,
       placeholder: placeholderText,
@@ -1629,7 +1637,7 @@
       disabled: blocked,
       readonly: readOnly,
       required: attributes.required ?? field?.required,
-      autocomplete: 'off',
+      autocomplete: attributes.autocomplete ?? autoComplete ?? 'off',
       value: maskInput.value,
       defaultValue: maskInput.value,
       oninput: editorInput,
@@ -2260,6 +2268,7 @@
     />
     <input
       {...attributes}
+      {...pickerEditorServerAutofocus(autofocusRequest)}
       bind:this={nativeInput}
       id={id ?? field?.id}
       name={name ?? field?.name}
@@ -2278,6 +2287,7 @@
       value={multipleText}
       defaultValue={multipleText}
       autocomplete="off"
+      tabindex={attributes.tabindex ?? tabIndex}
       disabled={blocked}
       readonly
       {onclick}

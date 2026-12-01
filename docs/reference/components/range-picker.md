@@ -107,6 +107,9 @@ reference reports `start` until the end editor receives focus. Native
 `onfocus` and `onblur` apply to the input and run first when both forms are
 supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 
+`autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
+and `autoComplete`. [Editor options](date-picker.md#editor-options)
+
 `onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
 a valid endpoint and move focus to the next one. That focus transfer can open a
 closed range even when the handler cancels the key's browser default. When the

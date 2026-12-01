@@ -23,6 +23,9 @@ untouched until selection. DefaultPickerValue sets panel time on open.
 `defaultPickerValue` uses the same panel date as omitting that option.
 [Panel date rules](date-picker.md)
 
+`autoFocus`, `tabIndex`, and `autoComplete` follow the shared picker editor
+rules, including on mount and hydration. [Editor options](date-picker.md#editor-options)
+
 Format defaults to HH:mm:ss. Use12Hours selects hh:mm:ss A. Format accepts a
 string, an array of formats, or a display callback. A callback makes the input
 readonly even with inputReadOnly={false}. ShowHour, showMinute, showSecond,

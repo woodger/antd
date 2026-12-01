@@ -1,4 +1,5 @@
-// Links the custom DOM editor to the mask controller.
+// Manages picker editor registration, mount focus, and native mask events.
+import { untrack } from 'svelte';
 import type { DatePickerEditorElement, DatePickerEditorRegistration } from './picker-components.types';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { createPickerMaskInput } from './picker-mask-input.model.svelte';
@@ -6,6 +7,43 @@ import type { createPickerMaskInput } from './picker-mask-input.model.svelte';
 export type PickerEditorEvent<EventType extends Event> = EventType & {
   currentTarget: EventTarget & DatePickerEditorElement;
 };
+
+/** Let the browser apply autofocus when it parses the server-rendered editor. */
+export function pickerEditorServerAutofocus(requested: boolean | null | undefined) {
+  return requested && typeof document === 'undefined' ? { autofocus: true } : {};
+}
+
+/** Focuses each new editor once. A null request leaves the native attribute in charge. */
+export function usePickerEditorAutofocus(
+  readEditor: () => DatePickerEditorElement | undefined,
+  readRequest: () => boolean | null | undefined
+) {
+  let previous: { editor: DatePickerEditorElement; request: boolean | null | undefined; } | undefined;
+
+  $effect(() => {
+    const editor = readEditor();
+    const request = readRequest();
+    if (!editor?.isConnected) {
+      previous = undefined;
+      return;
+    }
+
+    const last = previous;
+    previous = { editor, request };
+    if (request === null) {
+      return;
+    }
+
+    if (last?.editor === editor) {
+      if (last.request !== request) {
+        editor.toggleAttribute('autofocus', request === true);
+      }
+    }
+    else if (request && !editor.autofocus) {
+      untrack(() => editor.focus());
+    }
+  });
+}
 
 /** Old native callbacks and refs belong to input elements. */
 export function isPickerInput(element: DatePickerEditorElement | undefined): element is HTMLInputElement {

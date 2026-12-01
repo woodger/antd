@@ -8441,6 +8441,22 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent captures agree across 12 profiles and 103 frames, plus three DOM-free SSR cases. The callbacks report actual focus and blur on editors and panel descendants, including intra-panel moves, custom textarea, mask, datetime lock, and replaced callbacks. Info is empty in DatePicker and identifies the current endpoint in RangePicker. Disabling the focused panel button restores focus before reporting the original blur. Native HTML input callbacks run before the composite callbacks. The Native multiple editor remains focusable and reports its actual events. An initially open Native range with disabled start uses the enabled end; the raw React panel initially reports start."
         },
         {
+          "id": "editor-options",
+          "title": "Picker editor autofocus, tab order, and autocomplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-editor-options-reference.json",
+            "tests/browser/fixtures/ant-design-picker-editor-options-capture.mjs",
+            "tests/browser/picker/picker-editor-options.spec.ts",
+            "tests/package/picker/picker-editor-options.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. The source capture covers 16 profiles across server markup, client mount, and live updates. Range autofocus targets the first enabled editor. Registered textarea and generated range editors use the shared mount focus. Lowercase native attributes retain priority. Svelte multiple mode preserves its accessible editor and autocomplete=off. Strict hydration keeps the server editor and the browser's current focus."
+        },
+        {
           "id": "editor-key-down",
           "title": "Editor onKeyDown and keyboard confirmation order",
           "state": "supported",
@@ -15616,6 +15632,22 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "TimePicker и TimeRangePicker используют общий рендерер подписей. Эталон UMD сверяет число 0, вложенный Snippet, реактивную замену текста, ленивость и onChange с полным временем либо парой. SSR проверяет открытые панели обоих типов."
+        },
+        {
+          "id": "editor-options",
+          "title": "Clock editor autofocus, tab order, and autocomplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md",
+            "tests/reference/ant-design-picker-editor-options-reference.json",
+            "tests/browser/picker/picker-editor-options.spec.ts",
+            "tests/package/picker/picker-editor-options.ssr.test.ts"
+          ],
+          "note": "The shared editor comparison covers TimePicker with scalar and multiple values, TimeRangePicker, and DatePicker with picker=time. The first enabled range editor receives mount focus without opening the popup. Explicit autocomplete and tab index reach both range editors. Multiple mode retains the native focusable read-only field with autocomplete off."
         },
         {
           "id": "standalone-multiple-selection",

@@ -100,6 +100,9 @@ Keyboard and native popover follow the agreed Svelte adaptation. Unmount
 clears deferred focus, geometry animation frames, scroll timers, and observers.
 [Types](../../../src/lib/picker/time-range-picker.types.ts)
 
+`autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
+and `autoComplete`. [Editor options](date-picker.md#editor-options)
+
 The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave`.
 Clicking the separator or an icon keeps the focused endpoint and opens the
 panel. `onclick` takes precedence over `onClick` and runs after the open request.

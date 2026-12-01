@@ -48,6 +48,23 @@ composite callbacks when both are supplied. A replacement textarea receives
 the composite callbacks. RangePicker includes the endpoint in `info.range`.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-focus-reference.json)
 
+## Editor options
+
+`autoFocus` focuses a newly mounted editor. A closed popup stays closed.
+Ranges focus the first enabled endpoint. Subsequent prop updates keep the
+current focus. The server emits `autofocus` on the intended field, and
+hydration preserves the browser's current focus.
+
+`tabIndex` applies to every editor. `autoComplete` sets the browser hint
+for single and range editors and defaults to `off`. Native `autofocus`,
+`tabindex`, and `autocomplete` take precedence. These options also reach
+registered custom editors and pickers created with `generatePicker`.
+
+The Svelte multiple editor remains focusable and uses `autocomplete="off"`.
+React renders the tab index and server autofocus attribute on its multiple
+editor. Its mount leaves focus on the previous element.
+[React measurements](../../../tests/reference/ant-design-picker-editor-options-reference.json)
+
 ## Editor keyboard callbacks
 
 `onKeyDown(event)` receives one native `DatePickerKeyboardEvent` from the

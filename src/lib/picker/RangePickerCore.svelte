@@ -19,8 +19,8 @@
   import { normalizePickerFieldFormat } from './picker-mask.engine';
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
-    createPickerEditor, isPickerInput, isPickerInputEvent,
-    pickerEditorMaskEvents, type PickerEditorEvent
+    createPickerEditor, isPickerInput, isPickerInputEvent, pickerEditorMaskEvents,
+    pickerEditorServerAutofocus, usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -117,6 +117,9 @@
     needConfirm,
     showNow,
     allowClear,
+    autoFocus,
+    tabIndex,
+    autoComplete,
     inputReadOnly,
     preserveInvalidOnBlur = false,
     onChange,
@@ -321,6 +324,9 @@
   ));
   let startElement = $derived(components?.input ? customInputs[0].element : nativeStart);
   let endElement = $derived(components?.input ? customInputs[1].element : nativeEnd);
+  let firstEnabledEditor = $derived(blocked.findIndex(item => !item));
+  usePickerEditorAutofocus(() => startElement, () => editorAutofocus(0));
+  usePickerEditorAutofocus(() => endElement, () => editorAutofocus(1));
   let popup = $state<HTMLDivElement>();
   let popupWrapper = $state<HTMLDivElement>();
   let panelContainer = $state<HTMLDivElement>();
@@ -1693,6 +1699,14 @@
     if (!destroyed) blurWithin(event);
   }
 
+  /** Only the first enabled endpoint receives the component autofocus request. */
+  function editorAutofocus(index: 0 | 1) {
+    if (attributes.autofocus != null) {
+      return null;
+    }
+    return autoFocus && firstEnabledEditor === index;
+  }
+
   /** Keeps a separate mask, accessibility state, and active-endpoint indicator. */
   function editorAttributes(index: 0 | 1): DatePickerEditorAttributes {
     const nativeAttributes: object = attributes;
@@ -1704,6 +1718,8 @@
     const invalid = inputInvalid(index);
     return {
       ...nativeAttributes,
+      ...pickerEditorServerAutofocus(editorAutofocus(index)),
+      tabindex: attributes.tabindex ?? tabIndex,
       id: fieldId,
       name: name ?? field?.name,
       placeholder: time ? timePlaceholder?.[index]
@@ -1719,7 +1735,7 @@
       required: attributes.required ?? field?.required,
       disabled: blocked[index],
       readonly: readOnly,
-      autocomplete: 'off',
+      autocomplete: attributes.autocomplete ?? autoComplete ?? 'off',
       value: maskInputs[index].value,
       defaultValue: maskInputs[index].value,
       class: semantic?.classes.input,
@@ -2134,7 +2150,7 @@
   export function focus(
     options?: FocusOptions & { index?: 0 | 1; cursor?: 'start' | 'end' | 'all'; }
   ) {
-    const input = inputs()[options?.index ?? blocked.findIndex(item => !item)];
+    const input = inputs()[options?.index ?? firstEnabledEditor];
     input?.focus(options);
     if (options?.cursor) {
       input?.setSelectionRange(
