@@ -4396,7 +4396,7 @@
         },
         {
           "id": "size-option-values",
-          "title": "Numeric page sizes from mapped Select option values",
+          "title": "Numeric page sizes from Select keys and mapped option values",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -4406,7 +4406,7 @@
             "tests/package/pagination/pagination-size-value.ssr.test.ts",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-pagination 1.4.0. Two byte-identical captures cover 22 browser profiles with 62 frames and 22 DOM-free SSR profiles. Local true uses the default Select, false hides it, a local record wins, and omission inherits the provider's record. Numeric strings in mapped option fields update the size, clamp the current page, and work with a controlled owner. Native keeps the numeric callback types and the original option fields. The built-in Select still compares distinct raw keys. Clearing and unusable string keys preserve the Native pager state. The React ledger records NaN for a clear, a nonnumeric option, and labelInValue selection. Direct string-valued options and labelInValue are outside the typed numeric Svelte configuration."
+          "note": "Ant Design 6.6.8 and rc-pagination 1.4.0. Two byte-identical captures cover 22 browser profiles with 62 frames and 22 DOM-free SSR profiles. Local true uses the default Select, false hides it, a local record wins, and omission inherits the provider's record. Numeric strings in value or mapped fields update the size, clamp the current page, and work with a controlled owner. The callbacks receive numeric sizes and keep the original option fields. The built-in Select still compares distinct raw keys. Clearing and unusable string keys preserve the pager state. The React ledger records NaN for a clear, a nonnumeric option, and labelInValue selection. The typed Svelte configuration still limits selection to scalar keys."
         },
         {
           "id": "render-semantic",

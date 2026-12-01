@@ -24,9 +24,9 @@ export interface PaginationSizeChangerInfo {
   onChange: (value: number) => void;
 }
 
-/** Group and option records can use fieldNames in place of the canonical value and label. */
-export type PaginationSizeChangerOption = SelectOption<number>
-  | (Partial<SelectOption<number>> & Record<string, unknown>);
+/** Selectors accept numeric strings and records with custom field names. */
+export type PaginationSizeChangerOption = SelectOption<number | string>
+  | (Partial<SelectOption<number | string>> & Record<string, unknown>);
 
 /** The numeric size and the selected option come from the built-in Select. */
 export interface PaginationSizeChangerProps extends Omit<

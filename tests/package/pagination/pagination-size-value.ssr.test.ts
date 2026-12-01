@@ -9,7 +9,7 @@ import reference from '../../reference/ant-design-pagination-size-value-referenc
 for (const source of reference.ssr) {
   const sample = reference.samples.find(row => row.sample.id === source.id);
   if (!sample) throw new Error('Missing a Pagination size profile');
-  if (sample.sample.local === 'strings' || sample.sample.local === 'labeled') continue;
+  if (sample.sample.local === 'labeled') continue;
 
   it(`renders the selected size without server callbacks for ${source.id}`, () => {
     const profile = sample.sample as PaginationSizeValueCase;

@@ -9,9 +9,7 @@ const editor = (page: Page) => page.locator('.probe-pager [role="combobox"]');
 type SourceFrame = typeof reference.samples[number]['frames'][number];
 
 const numericCallbacks = new Set(['active', 'select-change', 'select']);
-const samples = reference.samples.filter(({ sample }) => (
-  sample.local !== 'strings' && sample.local !== 'labeled'
-));
+const samples = reference.samples.filter(({ sample }) => sample.local !== 'labeled');
 
 /** Opens the public package fixture with its original provider and local Select records. */
 async function open(page: Page, profile: PaginationSizeValueCase) {

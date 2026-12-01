@@ -99,9 +99,10 @@ selection, and focus until confirmation.
 `showSizeChanger` accepts a boolean or supported Select props. Its
 custom `onChange` runs when the selected option key changes and receives
 the selected option's fields, including grouped options and aliases
-from `fieldNames`. A mapped size such as `{ size: '20', caption: 'Twenty' }`
-sets the numeric page size to `20`. The callbacks receive numeric sizes and
-the option record retains its original fields. Clearing or choosing an
+from `fieldNames`. A string key such as `{ value: '20', label: 'Twenty' }`
+or a mapped record such as `{ size: '20', caption: 'Twenty' }` sets the
+numeric page size to `20`. The callbacks receive numeric sizes and the
+option record retains its original fields. Clearing or choosing an
 unusable string key leaves the page and size in place. Pagination calls
 `onShowSizeChange` first, then
 its main `onChange`, then the Select callbacks. The Svelte

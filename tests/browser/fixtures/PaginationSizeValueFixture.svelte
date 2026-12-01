@@ -1,6 +1,6 @@
 <script module lang="ts">
   type SizeChanger = boolean | 'empty' | 'provider' | 'local' | 'disabled' | 'enabled'
-    | 'clear' | 'no-options' | 'mapped' | 'mapped-provider' | 'mapped-invalid';
+    | 'clear' | 'no-options' | 'strings' | 'mapped' | 'mapped-provider' | 'mapped-invalid';
 
   export interface PaginationSizeValueCase {
     id: string;
@@ -40,9 +40,10 @@
     const inherited = name.endsWith('provider');
     const prefix = inherited ? 'Provider' : 'Local';
     const mapped = name.startsWith('mapped');
+    const stringKeys = name === 'strings';
     const options = [
-      { value: 10, label: `${prefix} ten` },
-      { value: 20, label: `${prefix} twenty` }
+      { value: stringKeys ? '10' : 10, label: `${prefix} ten` },
+      { value: stringKeys ? '20' : 20, label: `${prefix} twenty` }
     ];
     const rows = options.map(({ value, label }) => ({
       size: name === 'mapped-invalid' && value === 20 ? 'unavailable' : String(value), caption: label
