@@ -7,7 +7,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
-## [0.2.0]
+## [0.1.3]
 
 ### Added
 
