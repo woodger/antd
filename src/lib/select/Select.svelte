@@ -234,6 +234,7 @@
   let hydrated = $state(false);
   let focused = $state(false);
   let committedOpenChange = untrack(() => onOpenChange);
+  let closeRequestRevision = 0;
   let committedBlur = untrack(() => onblur);
   let committedPublicBlur = untrack(() => onBlur);
   $effect(() => {
@@ -1225,7 +1226,12 @@
 
   function setOpen(next: boolean, fromBlur = false, previousOpen?: boolean) {
     cancelComponentClose();
-    if (next) componentSearchTask++;
+    if (next) {
+      componentSearchTask++;
+    }
+    else {
+      closeRequestRevision++;
+    }
     if (fromBlur) {
       const state = committedBlurState;
       if (next && state.disabled) {
@@ -1563,6 +1569,9 @@
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
     const rawOption = chosenValue === undefined ? undefined : copySelectData(data);
     const notify = chosenValue === undefined ? undefined : selectionNotifier(true);
+    const closeOnRemoval = chosenValue !== undefined && !usesCustomComponent && expanded;
+    const notifyCloseOnRemoval = closeOnRemoval ? onOpenChange : undefined;
+    const previousCloseRevision = closeRequestRevision;
     if (!hasOption && selected) {
       onClear?.();
     }
@@ -1588,6 +1597,11 @@
       notify?.(chosenValue, data);
     }
     if (componentDestroyed) {
+      // A connected blur can close the list while an owner removes the field.
+      if (closeOnRemoval && closeRequestRevision === previousCloseRevision) {
+        open = false;
+        notifyCloseOnRemoval?.(false);
+      }
       return;
     }
 

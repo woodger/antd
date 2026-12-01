@@ -82,6 +82,13 @@ field. The current `onSelect` or `onDeselect` completes with the
 captured settings. Separator input uses them for all its choices.
 [Selection callback measurements](../../../tests/reference/ant-design-select-selection-owner-observation.json)
 
+Choosing from the initially open default editor completes the
+close request when the owner removes Select. The request updates
+`bind:open` and calls `onOpenChange(false)` once. A connected
+input blur can already publish that close during removal. Without
+focus, the close follows `onSelect`.
+[Removal and close measurements](../../../tests/reference/ant-design-select-unmount-close-observation.json)
+
 Select caches the label and original data before passing a
 new value to the owner. The option keeps its label and
 `onDeselect` data even if the owner accepts selection and

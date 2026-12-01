@@ -5,6 +5,7 @@ import registry from '../../porting-registry';
 import observation from '../../reference/ant-design-select-press-events-observation.json';
 import surfaces from '../../reference/ant-design-select-press-surfaces-reference.json';
 import ownerObservation from '../../reference/ant-design-select-selection-owner-observation.json';
+import closeObservation from '../../reference/ant-design-select-unmount-close-observation.json';
 
 it('records press sequences against the pinned React bundle', () => {
   const upstream = { version: registry.upstream.version, revision: registry.upstream.revision };
@@ -12,6 +13,9 @@ it('records press sequences against the pinned React bundle', () => {
   expect(observation.reference).toMatchObject(upstream);
   expect(surfaces.reference).toMatchObject(upstream);
   expect(ownerObservation.reference).toMatchObject(upstream);
+  expect(closeObservation.reference).toMatchObject({
+    ...upstream, bundleSha256: ownerObservation.reference.bundleSha256
+  });
   const captures = [...observation.react, ...observation.svelte, ...surfaces.react,
     ...ownerObservation.react];
   for (const capture of captures) {

@@ -13742,11 +13742,12 @@
           "evidence": [
             "src/lib/select/Select.svelte",
             "tests/reference/ant-design-select-selection-owner-observation.json",
+            "tests/reference/ant-design-select-unmount-close-observation.json",
             "tests/browser/select/select-selection-owner.spec.ts",
             "tests/package/select/select-press-events.ssr.test.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Seven repeated captures from Ant Design 6.6.8 and the prior Svelte build cover single and multiple choice, deselection in the list, tag removal, separator input, tag confirmation and synchronous unmount. The owner replaces its callbacks and moves the option label to a new field during onChange. Selection notifications retain their original handler, label mapping and option record. After unmount, the committed notification completes and the interaction stops reading the destroyed selector."
+          "note": "Seven repeated captures from Ant Design 6.6.8 and the prior Svelte build cover single and multiple choice, deselection in the list, tag removal, separator input, tag confirmation and synchronous unmount. The owner replaces its callbacks and moves the option label to a new field during onChange. Selection notifications retain their original handler, label mapping and option record. After unmount, the committed notification completes without reading the destroyed selector. Two additional React captures and four Svelte replays cover removal on choosing from a default-open editor, with and without focus or bind:open. The close publishes once, including when a connected native input blur has already delivered it, and the binding ends false."
         },
         {
           "id": "focus-action",
