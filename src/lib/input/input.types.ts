@@ -1,6 +1,8 @@
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { ComponentSize, Variant } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { InputAllowClear, InputCountConfig, InputShowCount } from './input-count.types';
 
 export type {
@@ -13,14 +15,15 @@ export type {
 
 export type InputVariant = Variant;
 export type InputContent = string | number | boolean | null | Snippet;
-export type InputSemanticSlots = Partial<
-  Record<'root' | 'input' | 'prefix' | 'suffix' | 'clear' | 'count', string>
+export type InputStyle = CSSStyle;
+export type InputSemanticSlots<Content = string> = Partial<
+  Record<'root' | 'input' | 'prefix' | 'suffix' | 'clear' | 'count', Content>
 >;
 
 /** Callback receives Props with permitted size and disabled size; root is an external wrapper. */
-export type InputSemantic =
-  | InputSemanticSlots
-  | ((info: { props: InputProps; }) => InputSemanticSlots | undefined);
+export type InputSemantic<Content = string> =
+  | InputSemanticSlots<Content>
+  | ((info: { props: InputProps; }) => InputSemanticSlots<Content> | undefined);
 
 /**
  * Adaptation DOM Event for onChange. target and currentTarget — a copy of input with the value at
@@ -42,15 +45,15 @@ export interface InputConfig {
   autoComplete?: HTMLInputAttributes['autocomplete'];
   variant?: InputVariant;
   class?: string;
-  style?: string;
+  style?: InputStyle;
   classNames?: InputSemantic;
-  styles?: InputSemantic;
+  styles?: InputSemantic<InputStyle>;
 }
 
 /** Input with bind:value, native HTML attributes and compatible callbacks Ant Design. */
 export interface InputProps extends Omit<
   HTMLInputAttributes,
-  'value' | 'defaultValue' | 'children' | 'size' | 'class' | 'prefix'
+  'value' | 'defaultValue' | 'children' | 'size' | 'class' | 'prefix' | 'style'
 > {
   /** Maintenances bind:value. The external value is not trimmed through count.exceedFormatter. */
   value?: string;
@@ -60,7 +63,7 @@ export interface InputProps extends Omit<
   size?: ComponentSize | 'medium';
   /** Native attribute size; the visual size is set through size. */
   htmlSize?: number;
-  status?: 'error' | 'warning' | '';
+  status?: FormValidateStatus;
   /** Priority: variant, Form, component config, global variant, */
   variant?: InputVariant;
   prefix?: InputContent;
@@ -78,10 +81,12 @@ export interface InputProps extends Omit<
   autoComplete?: HTMLInputAttributes['autocomplete'];
   autoFocus?: boolean;
   class?: string;
+  /** Inline declarations for the outer field. */
+  style?: InputStyle;
   rootClassName?: string;
   classNames?: InputSemantic;
   /** Inline CSS on semantic slots; local styles go after settings ConfigProvider.input. */
-  styles?: InputSemantic;
+  styles?: InputSemantic<InputStyle>;
   /** bind:inputElement returns native input. */
   inputElement?: HTMLInputElement;
   /** bind:nativeElement returns external root: input or span at affixes. */

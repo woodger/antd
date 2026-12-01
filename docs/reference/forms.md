@@ -5,6 +5,11 @@ or `createForm()` to supply an explicit model.
 `FormItem` associates a field with its label and messages, and `FormList`
 handles arrays of fields.
 
+The v1 review covers the form model, fields, lists, validation, submission,
+and reset against Ant Design 6.6.8 and its form engine. Svelte retains its
+native form events, snippet adapters, typed bindings, and default vertical
+layout. [Porting coverage](./ant-design-porting/status.md)
+
 ## Contents
 
 - [Values and fields](#values-and-fields)
@@ -713,6 +718,14 @@ That reset also clears touched state and errors for the name field.
 keeps the touched state and errors of nested fields. Repeating a path in the
 list resets it once.
 
+`FormItem.onReset` runs without arguments before the selected content remounts.
+The model restores values first, then clears metadata and calls each field in
+mount order. A callback sees its own cleared metadata and the previous metadata
+for fields later in that order. A full reset or `[[]]` also selects nameless
+render items and items with dependencies. Layout-only items stay mounted. A
+native form reset runs the field callbacks before `Form.onreset`.
+[Pinned reset comparison](../../tests/browser/form/form-item-reset.spec.ts)
+
 Reset remounts a selected FormItem's content and local state. A full reset
 remounts all fields. Neighboring fields retain DOM, drafts, focus, and
 selection. The associated HTML control regains focus after remount if it
@@ -1257,9 +1270,10 @@ independently of local settings on the outer form.
 
 Form.labelCol, wrapperCol, and the matching field props accept Col settings
 including span, offset, order, push, pull, flex, responsive sizes, class,
-and string style. A FormItem object replaces the form setting in full.
+and style as CSS text or a CSS object. A FormItem object replaces the form setting in full.
 An empty object clears it. Nested FormItem can set its own columns and does
 not inherit column settings from the parent field.
+[Pinned column style comparison](../../tests/browser/grid/grid-style.spec.ts)
 
 FormItem.label is optional. Undefined, false, and an empty string omit the
 label. A whitespace-only string retains the container. Null also omits the
@@ -1290,8 +1304,9 @@ children, followed by the standard question icon. A custom requiredMark
 snippet receives the label with its tooltip.
 
 The icon stays out of Tab navigation, and a click leaves field focus alone.
-The tooltip goes into body by default. Set getPopupContainer to choose another
-container.
+The tooltip goes into `body` by default. It selects a container from
+`getPopupContainer`, `getTooltipContainer`, or
+`ConfigProvider.getPopupContainer`, in that order.
 
 ### Field descriptions
 
@@ -1399,7 +1414,7 @@ noStyle item still supplies the native field name and registration.
 
 ### Styles and themes
 
-Form and FormItem accept rootClassName. FormItem also accepts string style.
+Form and FormItem accept rootClassName and inline `style` as CSS text or an object.
 ConfigProvider.form.class and style apply to the form root. Provider classes,
 local class, and rootClassName merge. Local style follows the provider style.
 Component={false} supplies form context without a form element or a field
@@ -1408,10 +1423,16 @@ layout container.
 Form.classNames, Form.styles, and the matching ConfigProvider.form settings
 accept an object or callback for root, label, content, help, helpItem, and
 extra. Root styles the form, and the other slots style fields and messages.
-Provider and form classes merge, and styles are CSS strings. Root style order
+Provider and form classes merge. Each style slot accepts CSS text or a
+camel-case CSS object. Root style order
 is component theme, config.styles.root, config.style, Form.styles.root, then
 Form.style. Other slots merge provider and form styles. The callback receives
-form props. An undefined result leaves the preceding layer in place.
+form props. An undefined result leaves the preceding layer in place. CSS
+objects merge by property. An explicit `null` or `undefined` on a property
+clears its earlier authored declaration. CSS text keeps declaration order,
+fallbacks, and `!important` priority. Custom Svelte form roots receive the
+serialized CSS text through `FormRootProps.style`.
+[Pinned style comparison](../../tests/browser/form/form-style.spec.ts)
 
 Theme.components.Form configures label color and size, required markers,
 height, and spacing. It supports nested themes, algorithms, and a custom

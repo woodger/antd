@@ -3,6 +3,11 @@
   position: fixed;
   width: 360px;
 }
+/* Keep the 81px anchor from the React position reference across font engines. */
+#tabs-more-position-fixture .ant-tabs-nav-more,
+#tabs-more-portal-fixture .ant-tabs-nav-more {
+  width: 81px;
+}
 .position-container {
   position: fixed;
   left: 400px;

@@ -1,6 +1,7 @@
 <script lang="ts" generics="T = unknown, K extends ListyKey = ListyKey">
   import { tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { captureListyFocus } from './listy.dom';
@@ -46,19 +47,22 @@
   let contextStyles = $derived(resolve(config.listy?.styles));
   let localStyles = $derived(resolve(styles));
   let mergedClasses = $derived({
-    root: join([config.listy?.class, contextClasses.root, localClasses.root,
-      rootClassName, className, 'ant-listy-css-var', componentTheme.className], ' '),
-    item: join([contextClasses.item, localClasses.item], ' '),
-    groupHeader: join([contextClasses.groupHeader, localClasses.groupHeader], ' ')
+    root: joinClasses([config.listy?.class, contextClasses.root, localClasses.root,
+      rootClassName, className, 'ant-listy-css-var', componentTheme.className]),
+    item: joinClasses([contextClasses.item, localClasses.item]),
+    groupHeader: joinClasses([contextClasses.groupHeader, localClasses.groupHeader])
   });
   let mergedStyles = $derived({
-    root: join([
+    root: mergeInlineStyleLayers(
       componentTheme.style,
       tokens.enabled ? 'line-height:var(--ant-line-height)' : undefined,
-      contextStyles.root, config.listy?.style, localStyles.root, style
-    ], ';'),
-    item: join([contextStyles.item, localStyles.item], ';'),
-    groupHeader: join([contextStyles.groupHeader, localStyles.groupHeader], ';')
+      contextStyles.root,
+      config.listy?.style,
+      localStyles.root,
+      style
+    ),
+    item: mergeInlineStyleLayers(contextStyles.item, localStyles.item),
+    groupHeader: mergeInlineStyleLayers(contextStyles.groupHeader, localStyles.groupHeader)
   });
   let forwarded = $derived(Object.fromEntries(Object.entries(attributes).filter(([name]) =>
     name === 'id' || name === 'role' || name === 'tabindex'
@@ -80,11 +84,12 @@
     attributes: { ...forwarded, 'data-ant-listy': '', 'data-ant-listy-prefix': prefixCls }
   });
 
-  function join(values: (string | undefined)[], separator: string) {
-    return values.filter(Boolean).join(separator) || undefined;
+  function joinClasses(values: (string | undefined)[]) {
+    return values.filter(Boolean).join(' ') || undefined;
   }
 
-  function resolve(value: ListySemantic | undefined) {
+  /** Resolves semantic callbacks against the raw consumer props before applying defaults. */
+  function resolve<Value>(value: ListySemantic<Value> | undefined) {
     return (typeof value === 'function' ? value({ props: { ...rawProps } }) : value) ?? {};
   }
 

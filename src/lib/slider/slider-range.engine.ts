@@ -1,6 +1,7 @@
 // Solves restrictions for Slider pens. Disabled separates sections of the range, and the movement
 // takes into account the step, marks and minimum gap. Algorithms @rc-component/slider 1.1.1; MIT,
 // see vendor/LICENSE.rc-slider.
+import type { CSSStyle } from '../style/inline-style.types';
 import type { SliderRangeConfig, SliderMarks, SliderMarkContent } from './slider-range.types';
 import type { SliderDirection } from './slider.engine';
 
@@ -8,7 +9,7 @@ export interface SliderRangeOptions {
   min: number;
   max: number;
   step: number | null;
-  marks: readonly { value: number; label?: SliderMarkContent; style?: string; }[];
+  marks: readonly { value: number; label?: SliderMarkContent; style?: CSSStyle; }[];
   allowCross: boolean;
   pushable: false | number | null;
   disabled: boolean | readonly boolean[];
@@ -49,6 +50,23 @@ export function sliderRangeMarks(marks?: SliderMarks) {
     return { value: Number(key), ...metadata };
   }).filter(mark => mark.label || typeof mark.label === 'number')
     .sort((a, b) => a.value - b.value);
+}
+
+// Treats snippets as opaque and checks plain structured labels for readable content.
+function hasMarkContent(content: SliderMarkContent): boolean {
+  if (Array.isArray(content)) {
+    return content.some(hasMarkContent);
+  }
+  return typeof content === 'function' || typeof content === 'number'
+    || (typeof content === 'string' && content.trim() !== '');
+}
+
+// Keeps stops with empty structured labels identifiable through their native button.
+export function sliderMarkAccessibleName(label: SliderMarkContent, value: number) {
+  if (typeof label === 'boolean' || (Array.isArray(label) && !hasMarkContent(label))) {
+    return String(value);
+  }
+  return undefined;
 }
 
 // Uses the nearest locked handles as the limits of movement, taking into account the gap.

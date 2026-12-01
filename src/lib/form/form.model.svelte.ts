@@ -185,7 +185,7 @@ interface StoredField {
   persistent?: boolean;
   registration?: FormFieldRegistration;
   registrationOrder?: number;
-  initialValueOrder?: number;
+  mountOrder?: number;
   metaCache?: FormFieldMeta;
   errors?: FormValidationMessage[];
   warnings?: FormValidationMessage[];
@@ -214,6 +214,10 @@ interface PendingFieldRemoval {
 }
 
 type FieldBinding = FieldSelection & { field: StoredField; };
+
+type FormResetTarget =
+  | { order: number; field: StoredField; }
+  | { order: number; reset: () => void; };
 
 /** Matches configured event names without treating false as a trigger. */
 function allowsValidationTrigger(triggers: FormValidateTrigger, event: string): boolean {
@@ -284,7 +288,7 @@ export function createForm<Values extends FormValues>({
   let storeLifetime = 0;
   let restoreDefaultsOnMount = false;
   let registrationOrder = 0;
-  let initialValueOrder = 0;
+  let fieldMountOrder = 0;
   let values = $state<Values>(copyFormValue(defaults));
   let resetKey = $state.raw<object>({});
   // At teardown Svelte reads the previous $state; the registry stores up-to-date registrations.
@@ -294,6 +298,7 @@ export function createForm<Values extends FormValues>({
   const messageProviders = new Set<() => ValidateMessages | undefined>();
   const callbackProviders = new Set<FormCallbackProvider<Values>>();
   const storeListeners = new Set<FormStoreListener>();
+  const resetObservers = new Map<number, () => void>();
   let storeSnapshot: Readonly<Values> | undefined;
   const controlDrivenFields = new WeakSet<StoredField>();
   let fields = $state.raw<StoredField[]>([]);
@@ -1178,6 +1183,32 @@ export function createForm<Values extends FormValues>({
     field.run = ++validationSequence;
   }
 
+  /** Clears each field's metadata immediately before that field's reset callback. */
+  function resetBindings(selected: readonly StoredField[], includeObservers: boolean) {
+    const targets: FormResetTarget[] = selected.map(field => ({
+      order: field.mountOrder ?? 0,
+      field
+    }));
+    if (includeObservers) {
+      for (const [order, reset] of resetObservers) {
+        targets.push({ order, reset });
+      }
+    }
+
+    targets.sort((first, second) => first.order - second.order);
+    for (const target of targets) {
+      if ('field' in target) {
+        const { field } = target;
+        resetFieldMetadata(field);
+        notifyFieldMeta(field);
+        field.registration?.onReset?.();
+      }
+      else {
+        target.reset();
+      }
+    }
+  }
+
   // Discard after the Svelte flush so sibling registrations and keyed list moves are visible.
   function scheduleFieldRemoval(registration: FormFieldRegistration) {
     if (registration.preserve !== false) {
@@ -1519,10 +1550,9 @@ export function createForm<Values extends FormValues>({
         }
       }
 
-      // Defaults are followed by mount order as React Field; registrationOrder preserves the
-      // previous order value projection, refs and reset callbacks.
+      // React Field applies declared defaults in mount order.
       const initialFields = [...selected].sort((first, second) =>
-        (first.initialValueOrder ?? 0) - (second.initialValueOrder ?? 0)
+        (first.mountOrder ?? 0) - (second.mountOrder ?? 0)
       );
       for (const field of initialFields) {
         const registration = field.registration;
@@ -1550,17 +1580,9 @@ export function createForm<Values extends FormValues>({
         resetKey = {};
       }
 
-      for (const field of selected) {
-        resetFieldMetadata(field);
-        notifyFieldMeta(field);
-      }
-
       submissionError = undefined;
-
-      selected.sort((first, second) =>
-        (first.registrationOrder ?? 0) - (second.registrationOrder ?? 0)
-      );
-      for (const field of selected) field.registration?.onReset?.();
+      const includeObservers = !names || names.some(name => sameFormPath(name, []));
+      resetBindings(selected, includeObservers);
       notifyStoreUpdate(previous, { type: 'reset', names });
     },
     validateFields,
@@ -1612,6 +1634,11 @@ export function createForm<Values extends FormValues>({
         if (!storeListeners.size) storeSnapshot = undefined;
       };
     },
+    registerResetObserver(reset) {
+      const order = ++fieldMountOrder;
+      resetObservers.set(order, reset);
+      return () => { resetObservers.delete(order); };
+    },
     setControlledFields: (updates) => applyFieldUpdates(updates, true),
     getWatchValues: () => watchValues,
     getFieldMessages,
@@ -1635,7 +1662,7 @@ export function createForm<Values extends FormValues>({
     initializeList: initializeFieldValue,
     markFieldMounted(mountKey) {
       const field = findFieldByMountKey(mountKey);
-      if (field) field.initialValueOrder = ++initialValueOrder;
+      if (field) field.mountOrder = ++fieldMountOrder;
     },
     changeList(name, next) {
       const previous = readStoreSnapshot();
@@ -1679,7 +1706,7 @@ export function createForm<Values extends FormValues>({
         const registered = available ?? addField(registration.name);
         registered.registration = registration;
         registered.registrationOrder = ++registrationOrder;
-        registered.initialValueOrder = ++initialValueOrder;
+        registered.mountOrder = ++fieldMountOrder;
         registered.metaCache = undefined;
         if (registered.touched || registered.validating || registered.validated
           || registered.errors?.length || registered.warnings?.length) {

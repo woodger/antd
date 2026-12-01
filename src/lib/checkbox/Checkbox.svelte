@@ -8,6 +8,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -16,6 +17,8 @@
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
   import type { CheckboxChangeEvent, CheckboxProps } from './checkbox.types';
 
   let {
@@ -72,13 +75,13 @@
     ? config.checkbox.styles(info) : config.checkbox?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
-  let rootStyle = $derived([
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles?.root,
     config.checkbox?.style,
     localStyles?.root,
     props.style
-  ].filter(Boolean).join(';') || undefined);
+  ) || undefined);
   let blurCallbacks = untrack(() => ({ onBlur: props.onBlur, onblur: props.onblur }));
   const owned = new Set([
     'checked', 'defaultChecked', 'indeterminate', 'value', 'children', 'skipGroup',
@@ -214,7 +217,7 @@
     contextClasses?.icon,
     localClasses?.icon
   ]} title={props.title}
-    style={[contextStyles?.icon, localStyles?.icon].filter(Boolean).join(';') || undefined}>
+    style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input {...attributes} bind:this={inputElement} type="checkbox" class={`${prefix}-input`}
       id={props.id ?? field?.id} name={nativeName} form={nativeForm}
@@ -245,10 +248,11 @@
         if (alive) props.onkeypress?.(event);
       }} />
   </span>
-  {#if props.children}
+  {#if hasContentSlot(props.children)}
     <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]} data-ant-checkbox-label
-      style={[contextStyles?.label, localStyles?.label].filter(Boolean).join(';') || undefined}>
-      {@render props.children()}
+      style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
+      {#if typeof props.children === 'function'}{@render props.children()}
+      {:else}<RenderContent value={props.children} />{/if}
     </span>
   {/if}
 </label>

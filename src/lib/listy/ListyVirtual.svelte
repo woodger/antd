@@ -1,5 +1,6 @@
 <script lang="ts" generics="T, K extends ListyKey">
   import { untrack } from 'svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { listyRows } from './listy.engine';
   import { createListyVirtual } from './listy.model.svelte.js';
   import { connectListyGestures } from './listy-gestures.dom';
@@ -39,6 +40,8 @@
   let inVirtual = $derived(range.virtual);
   let visible = $derived(rows.slice(range.start, range.end + 1));
   let fixed = $derived(model.connected && range.virtual && sticky && group ? model.sticky : undefined);
+  let rootStyle = $derived(inlineStyleText(styles.root, 'position:relative'));
+  let itemStyle = $derived(inlineStyleText(styles.item) || undefined);
 
   $effect(() => {
     const viewport = holder;
@@ -81,7 +84,7 @@
 
 <div {...attributes} {...{ dir: direction === 'rtl' ? 'rtl' : undefined }} bind:this={nativeElement}
   class={[prefixCls, direction === 'rtl' && `${prefixCls}-rtl`, classNames.root]}
-  style={[styles.root, 'position:relative'].filter(Boolean).join(';')}>
+  style={rootStyle}>
   <div bind:this={holder} class={`${prefixCls}-holder`} onscroll={handleScroll} role="presentation"
     onmouseenter={model.flashScrollbar}
     style={height ? `max-height:${height}px;`
@@ -108,7 +111,7 @@
               class={classNames.groupHeader} style={styles.groupHeader}
               attach={element => model.attach(element, row.taggedKey)} />
           {:else if row.type === 'item'}
-            <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={styles.item}
+            <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={itemStyle}
               {@attach element => model.attach(element, row.taggedKey)}>
               {@render itemRender(row.item, row.index)}
             </div>

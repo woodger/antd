@@ -1,0 +1,303 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 920,
+      "height": 840
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "729763d6de928facacba5c270439c160a51bda83c30346d5fd8ef17f8b724520"
+  },
+  "frames": [
+    {
+      "controls": {
+        "button": [
+          [
+            "BUTTON",
+            "ant-btn-compact-first-item ant-btn-compact-item ant-btn-compact-last-item ant-btn-sm",
+            "24px"
+          ]
+        ],
+        "input": [
+          [
+            "INPUT",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-compact-last-item ant-input-sm",
+            "24px"
+          ]
+        ],
+        "password": [
+          [
+            "SPAN",
+            "ant-input-affix-wrapper-sm ant-input-compact-first-item ant-input-compact-item ant-input-compact-last-item",
+            "24px"
+          ]
+        ],
+        "textarea": [
+          [
+            "TEXTAREA",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-compact-last-item ant-input-sm",
+            null
+          ]
+        ],
+        "search": [
+          [
+            "INPUT",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-sm",
+            "24px"
+          ],
+          [
+            "BUTTON",
+            "ant-btn-compact-item ant-btn-compact-last-item ant-btn-sm",
+            "24px"
+          ]
+        ],
+        "number": [
+          [
+            "DIV",
+            "ant-input-number-compact-first-item ant-input-number-compact-item ant-input-number-compact-last-item ant-input-number-sm",
+            "24px"
+          ]
+        ],
+        "select": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-last-item ant-select-sm",
+            "24px"
+          ]
+        ],
+        "autocomplete": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-last-item ant-select-sm",
+            "24px"
+          ]
+        ],
+        "tree": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-last-item ant-select-sm",
+            "24px"
+          ]
+        ],
+        "cascader": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-last-item ant-select-sm",
+            "24px"
+          ]
+        ],
+        "date": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-last-item ant-picker-small",
+            "24px"
+          ]
+        ],
+        "date-range": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-last-item ant-picker-small",
+            "24px"
+          ]
+        ],
+        "time": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-last-item ant-picker-small",
+            "24px"
+          ]
+        ],
+        "time-range": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-last-item ant-picker-small",
+            "24px"
+          ]
+        ],
+        "color": [
+          [
+            "DIV",
+            "ant-color-picker-compact-first-item ant-color-picker-compact-item ant-color-picker-compact-last-item ant-color-picker-sm",
+            "24px"
+          ]
+        ],
+        "addon": [
+          [
+            "DIV",
+            "ant-space-addon-compact-first-item ant-space-addon-compact-item ant-space-addon-compact-last-item ant-space-addon-small",
+            null
+          ]
+        ]
+      },
+      "editor": {
+        "draft": [
+          "Kept draft",
+          1,
+          5
+        ],
+        "focused": true,
+        "same": true
+      }
+    },
+    {
+      "controls": {
+        "button": [
+          [
+            "BUTTON",
+            "ant-btn-compact-first-item ant-btn-compact-item ant-btn-compact-item-rtl ant-btn-compact-last-item ant-btn-lg",
+            "40px"
+          ]
+        ],
+        "input": [
+          [
+            "INPUT",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-compact-item-rtl ant-input-compact-last-item ant-input-lg",
+            "40px"
+          ]
+        ],
+        "password": [
+          [
+            "SPAN",
+            "ant-input-affix-wrapper-lg ant-input-compact-first-item ant-input-compact-item ant-input-compact-item-rtl ant-input-compact-last-item",
+            "40px"
+          ]
+        ],
+        "textarea": [
+          [
+            "TEXTAREA",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-compact-item-rtl ant-input-compact-last-item ant-input-lg",
+            null
+          ]
+        ],
+        "search": [
+          [
+            "INPUT",
+            "ant-input-compact-first-item ant-input-compact-item ant-input-compact-item-rtl ant-input-lg",
+            "40px"
+          ],
+          [
+            "BUTTON",
+            "ant-btn-compact-item ant-btn-compact-item-rtl ant-btn-compact-last-item ant-btn-lg",
+            "40px"
+          ]
+        ],
+        "number": [
+          [
+            "DIV",
+            "ant-input-number-compact-first-item ant-input-number-compact-item ant-input-number-compact-item-rtl ant-input-number-compact-last-item ant-input-number-lg",
+            "40px"
+          ]
+        ],
+        "select": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-item-rtl ant-select-compact-last-item ant-select-lg",
+            "40px"
+          ]
+        ],
+        "autocomplete": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-item-rtl ant-select-compact-last-item ant-select-lg",
+            "40px"
+          ]
+        ],
+        "tree": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-item-rtl ant-select-compact-last-item ant-select-lg",
+            "40px"
+          ]
+        ],
+        "cascader": [
+          [
+            "DIV",
+            "ant-select-compact-first-item ant-select-compact-item ant-select-compact-last-item ant-select-lg",
+            "40px"
+          ]
+        ],
+        "date": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-item-rtl ant-picker-compact-last-item ant-picker-large",
+            "40px"
+          ]
+        ],
+        "date-range": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-item-rtl ant-picker-compact-last-item ant-picker-large",
+            "40px"
+          ]
+        ],
+        "time": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-item-rtl ant-picker-compact-last-item ant-picker-large",
+            "40px"
+          ]
+        ],
+        "time-range": [
+          [
+            "DIV",
+            "ant-picker-compact-first-item ant-picker-compact-item ant-picker-compact-item-rtl ant-picker-compact-last-item ant-picker-large",
+            "40px"
+          ]
+        ],
+        "color": [
+          [
+            "DIV",
+            "ant-color-picker-compact-first-item ant-color-picker-compact-item ant-color-picker-compact-item-rtl ant-color-picker-compact-last-item ant-color-picker-lg",
+            "40px"
+          ]
+        ],
+        "addon": [
+          [
+            "DIV",
+            "ant-space-addon-compact-first-item ant-space-addon-compact-item ant-space-addon-compact-item-rtl ant-space-addon-compact-last-item ant-space-addon-large",
+            null
+          ]
+        ]
+      },
+      "editor": {
+        "draft": [
+          "Kept draft",
+          1,
+          5
+        ],
+        "focused": true,
+        "same": true
+      }
+    }
+  ],
+  "explicitCascader": [
+    [
+      "DIV",
+      "ant-select-compact-first-item ant-select-compact-item ant-select-compact-item-rtl ant-select-compact-last-item ant-select-lg",
+      "40px"
+    ]
+  ]
+}

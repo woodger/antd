@@ -28,7 +28,8 @@
   import { getDialogActiveElement } from '../dialog/dialog-focus.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
@@ -69,7 +70,7 @@
     origin?: ImagePoint;
     appearance: ResolvedImagePreviewAppearance;
     classNames?: ImagePopupSlots;
-    styles?: ImagePopupSlots;
+    styles?: ImagePopupSlots<CSSStyle>;
     fallback?: string;
     imageAttributes?: ImageElementData;
     onClose: () => void;
@@ -92,12 +93,12 @@
     enabled: design.state.token.motion,
     builtInFade: motionName === `${imagePrefix}-preview-fade`
   });
-  const bodyStyle = $derived(serializeInlineStyleLayers([
-    styles?.body, origin && `transform-origin:${origin.x}px ${origin.y}px`
-  ]));
+  const bodyStyle = $derived(inlineStyleText(
+    styles?.body,
+    origin && `transform-origin:${origin.x}px ${origin.y}px`
+  ) || undefined);
   const layer = useZIndex('preview', () => preview.zIndex);
-  const dialogStyle = $derived([componentTheme.style, styles?.root, layer.style]
-    .filter(Boolean).join(';'));
+  const dialogStyle = $derived(inlineStyleText(componentTheme.style, styles?.root, layer.style));
   const container = createDialogContainer(() => ({
     component: 'image',
     open,
@@ -509,7 +510,8 @@
 {#snippet zoomOutIcon()}{@render actionButton('zoomOut', info.actions.onZoomOut, transform.scale <= min)}{/snippet}
 {#snippet zoomInIcon()}{@render actionButton('zoomIn', info.actions.onZoomIn, transform.scale === max)}{/snippet}
 {#snippet defaultActions()}
-  <div class={[`${previewPrefix}-actions`, classNames?.actions]} style={styles?.actions}>
+  <div class={[`${previewPrefix}-actions`, classNames?.actions]}
+    style={inlineStyleText(styles?.actions) || undefined}>
     {@render flipYIcon()}{@render flipXIcon()}
     {@render rotateLeftIcon()}{@render rotateRightIcon()}
     {@render zoomOutIcon()}{@render zoomInIcon()}
@@ -537,7 +539,7 @@
           appearance.mask.blur && `${previewPrefix}-mask-blur`,
           classNames?.mask
         ]}
-        style={styles?.mask} role="presentation" onclick={() => {
+        style={inlineStyleText(styles?.mask) || undefined} role="presentation" onclick={() => {
             if (appearance.mask.closable)
               requestClose();
           }}></div>
@@ -549,7 +551,8 @@
       </div>
       {#if appearance.closeIcon !== false && appearance.closeIcon !== null}
         <button type="button" class={[`${previewPrefix}-close`, classNames?.close]}
-          style={styles?.close} aria-label={context.locale.closeText} onclick={requestClose}>
+          style={inlineStyleText(styles?.close) || undefined}
+          aria-label={context.locale.closeText} onclick={requestClose}>
           {#if typeof appearance.closeIcon === 'function'}
             {@render appearance.closeIcon()}
           {:else if artwork.close}
@@ -571,7 +574,8 @@
           {#if artwork.next}{@render artwork.next()}{/if}
         </button>
       {/if}
-      <div class={[`${previewPrefix}-footer`, classNames?.footer]} style={styles?.footer}>
+      <div class={[`${previewPrefix}-footer`, classNames?.footer]}
+        style={inlineStyleText(styles?.footer) || undefined}>
         {#if group && count >= 1}<div class={`${previewPrefix}-progress`}>{#if countRender}{@render countRender(current + 1, count)}{:else}<bdi>{current + 1} / {count}</bdi>{/if}</div>{/if}
         {#if preview.actionsRender}{@render preview.actionsRender(defaultActions, info)}{:else}{@render defaultActions()}{/if}
       </div>

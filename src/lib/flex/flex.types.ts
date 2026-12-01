@@ -1,5 +1,6 @@
 import type { Component, Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type FlexAlign =
   'center'
@@ -59,7 +60,7 @@ export interface FlexProps<Props extends object = {}> extends Omit<
   component?: keyof HTMLElementTagNameMap | Component<Props>;
   class?: HTMLAttributes<HTMLElement>['class'];
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /**
    * The native ref is available after mount and cleared on unmount. A custom component must forward
    * it through a $bindable nativeElement, or the ref is undefined.

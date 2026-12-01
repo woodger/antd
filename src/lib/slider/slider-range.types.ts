@@ -1,6 +1,7 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { SliderTooltipConfig } from '../tooltip/tooltip.types';
+import type { RenderEmptyContent } from '../types';
 import type { SliderSingleProps } from './slider.types';
 
 /** The starting settings of several points; editable takes precedence over draggableTrack. */
@@ -11,20 +12,20 @@ export interface SliderRangeConfig {
   maxCount?: number;
 }
 
-export type SliderMarkContent = string | number | boolean | null | undefined | Snippet;
+export type SliderMarkContent = RenderEmptyContent;
 export type SliderMarks = Readonly<Record<string | number,
-  SliderMarkContent | { label?: SliderMarkContent; style?: string; }
+  SliderMarkContent | { label?: SliderMarkContent; style?: CSSStyle; }
 >>;
 export type SliderSemanticName = 'root' | 'tracks' | 'track' | 'rail' | 'handle';
 export type SliderClassNames = Partial<Record<SliderSemanticName, string>>;
-export type SliderStyles = Partial<Record<SliderSemanticName, string>>;
+export type SliderStyles = Partial<Record<SliderSemanticName, CSSStyle>>;
 export type SliderSemanticValue<Value, Props = SliderRangeProps> = Value
   | ((info: { props: Props; }) => Value);
 
 /** Common Styles Slider; callbacks distinguish between scalar/range on props.range. */
 export interface SliderConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SliderSemanticValue<SliderClassNames, SliderSingleProps | SliderRangeProps>;
   styles?: SliderSemanticValue<SliderStyles, SliderSingleProps | SliderRangeProps>;
 }
@@ -43,7 +44,7 @@ export interface SliderRef {
 export interface SliderRangeProps extends Omit<
   HTMLInputAttributes,
   'value' | 'defaultValue' | 'type' | 'min' | 'max' | 'step' | 'size' | 'class'
-    | 'children' | 'readonly' | 'disabled'
+    | 'children' | 'readonly' | 'disabled' | 'style'
 > {
   range: true | SliderRangeConfig;
   value?: number[] | null;
@@ -87,10 +88,11 @@ export interface SliderRangeProps extends Omit<
   prefixCls?: string;
   rootClassName?: string;
   class?: string;
+  style?: CSSStyle;
   classNames?: SliderSemanticValue<SliderClassNames>;
   styles?: SliderSemanticValue<SliderStyles>;
-  dotStyle?: string | ((value: number) => string);
-  activeDotStyle?: string | ((value: number) => string);
+  dotStyle?: CSSStyle | ((value: number) => CSSStyle);
+  activeDotStyle?: CSSStyle | ((value: number) => CSSStyle);
   ref?: SliderRef;
   nativeElement?: HTMLDivElement;
 }

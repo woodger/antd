@@ -1,11 +1,12 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type SplitterOrientation = 'horizontal' | 'vertical';
 export type SplitterSize = number | string;
 export type SplitterContent = string | number | boolean | null | Snippet;
 export type SplitterIconVisibility = boolean | 'auto';
 
-/** Svelte-descriptor React Splitter.Panel; the elements are saved by position, not by key. */
+/** Panel settings for both items and Splitter.Panel. Panels retain their state by position. */
 export interface SplitterPanelProps {
   children?: SplitterContent;
   /** Monitors the entire group, if at least one panel size is not null/undefined. */
@@ -27,7 +28,7 @@ export interface SplitterPanelProps {
   destroyOnHidden?: boolean;
   class?: string;
   /** Geometric flex-basis/flex-grow is set after style. */
-  style?: string;
+  style?: CSSStyle;
 }
 
 export interface SplitterClassSlots {
@@ -38,20 +39,20 @@ export interface SplitterClassSlots {
 }
 
 export interface SplitterStyleSlots {
-  root?: string;
-  panel?: string;
+  root?: CSSStyle;
+  panel?: CSSStyle;
   /** As in pinned SplitBar, default is applied; the active field is accepted but not used. */
-  dragger?: { default?: string; active?: string; };
+  dragger?: { default?: CSSStyle; active?: CSSStyle; };
 }
 
-/** Callback receives authorized orientation and vertical; CSS styles are transmitted by strings. */
+/** Semantic callbacks receive the resolved orientation and vertical flag. */
 export type SplitterSemantic<Value> = Value
   | ((info: { props: SplitterProps; }) => Value | undefined);
 
 /** Inherited root/panel/dragger styles; nested config is replaced entirely. */
 export interface SplitterConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SplitterSemantic<SplitterClassSlots>;
   styles?: SplitterSemantic<SplitterStyleSlots>;
 }
@@ -60,8 +61,10 @@ export interface SplitterConfig {
 export interface SplitterProps {
   /** Local CSS prefix. Empty and undefined values inherit ConfigProvider.prefixCls. */
   prefixCls?: string;
-  /** A clear replacement of the analysis React children/Panel; the contents are given scalar or Snippet. */
+  /** When supplied, the array takes precedence over child panel declarations. */
   items?: SplitterPanelProps[];
+  /** Panel declarations written as Splitter.Panel children. */
+  children?: Snippet;
   /** Priority: orientation, boolean vertical, horizontal. */
   orientation?: SplitterOrientation;
   vertical?: boolean;
@@ -87,7 +90,7 @@ export interface SplitterProps {
   onCollapse?: (collapsed: boolean[], sizes: number[]) => void;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SplitterSemantic<SplitterClassSlots>;
   styles?: SplitterSemantic<SplitterStyleSlots>;
   /** bind:nativeElement replaces React SplitterRef and is purified at unmount. */

@@ -62,3 +62,52 @@ test('Table hydrates nested columns and keeps the editor while applying media qu
     await rm(cacheDir, { recursive: true, force: true });
   }
 });
+
+test('Table hydrates declarative column groups around the focused server editor', async ({ page }) => {
+  const cacheDir = await mkdtemp(join(tmpdir(), 'antd-table-declarations-'));
+  let server: ViteDevServer | undefined;
+
+  try {
+    server = await createServer({
+      configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
+      server: { middlewareMode: true, hmr: { server: createHttpServer() }, watch: null },
+      appType: 'custom',
+      cacheDir
+    });
+    const fixture = new URL('../fixtures/table-columns-hydration.server.ts', import.meta.url);
+    const { renderTableDeclarationFixture } = await server.ssrLoadModule(fileURLToPath(fixture));
+    const { body, head } = renderTableDeclarationFixture();
+    await page.goto('/select-components-hydration.html?declarations');
+    await page.addScriptTag({ type: 'module', url: '/table-columns-hydration.client.ts' });
+    const container = page.locator('#root');
+    await expect(container).toHaveAttribute('data-hydration-ready', 'true');
+    await container.evaluate((root, html) => {
+      document.head.insertAdjacentHTML('beforeend', html.head);
+      root.innerHTML = html.body;
+    }, { body, head });
+
+    const score = container.getByRole('columnheader', { name: 'Score', exact: true });
+    const editor = container.getByRole('textbox', { name: 'Draft a', exact: true });
+    await expect(score).toHaveAttribute('aria-sort', 'ascending');
+    await expect(editor).toHaveValue('Ada');
+    const original = await editor.elementHandle();
+    await editor.fill('Server draft');
+    await editor.evaluate((input: HTMLInputElement) => input.setSelectionRange(1, 5));
+
+    await container.dispatchEvent('hydrate-table-columns');
+
+    await expect(container).toHaveAttribute('data-hydrated', 'true');
+    await expect(score).toHaveAttribute('aria-sort', 'ascending');
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue('Server draft');
+    expect(await editor.evaluate((node, before) => node === before, original)).toBe(true);
+    expect(await editor.evaluate((input: HTMLInputElement) => [
+      input.selectionStart, input.selectionEnd
+    ])).toEqual([1, 5]);
+    await expect(container.getByTestId('declared-table-events')).toHaveText('[]');
+  }
+  finally {
+    await server?.close();
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});

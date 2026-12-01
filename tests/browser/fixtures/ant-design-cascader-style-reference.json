@@ -1,0 +1,236 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1000,
+      "height": 600
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "95ff9eac93e36aadec7eabaa44503f788a37447d711cbe637c4ff1adf27ec12a"
+  },
+  "settings": {
+    "config": {
+      "style": {
+        "minHeight": 32,
+        "--cascade-root": "provider-direct"
+      },
+      "styles": {
+        "root": {
+          "minHeight": 30,
+          "paddingInlineStart": 4,
+          "--cascade-root": "provider-slot"
+        },
+        "input": {
+          "fontWeight": 500,
+          "paddingInlineStart": 6
+        },
+        "prefix": {
+          "opacity": 0.6
+        },
+        "item": {
+          "fontWeight": 650,
+          "marginInlineEnd": 3
+        },
+        "itemRemove": {
+          "opacity": 0.65
+        },
+        "popup": {
+          "root": {
+            "backgroundColor": "rgb(21,22,23)",
+            "--cascade-popup": "ctx"
+          },
+          "list": {
+            "paddingBlock": 8,
+            "--cascade-list": "ctx"
+          },
+          "listItem": {
+            "minHeight": 31,
+            "opacity": 0.9
+          }
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "minHeight": 37,
+          "--cascade-root": "direct"
+        },
+        "styles": {
+          "root": {
+            "minHeight": 35,
+            "--cascade-root": "local-slot"
+          },
+          "input": {
+            "paddingInlineStart": 2
+          },
+          "prefix": {
+            "marginInlineEnd": 4
+          },
+          "item": {
+            "color": "rgb(34, 45, 56)"
+          },
+          "itemRemove": {
+            "opacity": 0.5
+          },
+          "popup": {
+            "root": {
+              "paddingBlock": 3
+            },
+            "listItem": {
+              "minHeight": 30
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "minHeight": 38,
+          "--cascade-root": null
+        },
+        "styles": {
+          "root": {
+            "paddingInlineStart": null
+          },
+          "input": {
+            "paddingInlineStart": 0,
+            "fontWeight": null
+          },
+          "item": {
+            "fontWeight": null,
+            "marginInlineEnd": 0
+          },
+          "popup": {
+            "list": {
+              "paddingBlock": 0
+            },
+            "listItem": {
+              "opacity": 0.8
+            }
+          }
+        }
+      }
+    ]
+  },
+  "keys": {
+    "root": [
+      "min-height",
+      "padding-inline-start",
+      "--cascade-root"
+    ],
+    "input": [
+      "padding-inline-start",
+      "font-weight"
+    ],
+    "prefix": [
+      "opacity",
+      "margin-inline-end"
+    ],
+    "item": [
+      "font-weight",
+      "margin-inline-end",
+      "color"
+    ],
+    "itemRemove": [
+      "opacity"
+    ],
+    "popup": [
+      "padding-block",
+      "background-color",
+      "--cascade-popup"
+    ],
+    "list": [
+      "padding-block",
+      "--cascade-list"
+    ],
+    "listItem": [
+      "min-height",
+      "opacity"
+    ]
+  },
+  "frames": [
+    {
+      "root": {
+        "min-height": "37px",
+        "padding-inline-start": "4px",
+        "--cascade-root": "direct"
+      },
+      "input": {
+        "padding-inline-start": "2px",
+        "font-weight": "500"
+      },
+      "prefix": {
+        "opacity": "0.6",
+        "margin-inline-end": "4px"
+      },
+      "item": {
+        "font-weight": "650",
+        "margin-inline-end": "3px",
+        "color": "rgb(34, 45, 56)"
+      },
+      "itemRemove": {
+        "opacity": "0.5"
+      },
+      "popup": {
+        "padding-block": "3px"
+      },
+      "list": {
+        "padding-block": "8px",
+        "--cascade-list": "ctx"
+      },
+      "listItem": {
+        "min-height": "30px"
+      }
+    },
+    {
+      "root": {
+        "min-height": "38px"
+      },
+      "input": {
+        "padding-inline-start": "0px"
+      },
+      "prefix": {
+        "opacity": "0.6"
+      },
+      "item": {
+        "margin-inline-end": "0px"
+      },
+      "itemRemove": {
+        "opacity": "0.65"
+      },
+      "popup": {
+        "background-color": "rgb(21, 22, 23)",
+        "--cascade-popup": "ctx"
+      },
+      "list": {
+        "padding-block": "0px"
+      },
+      "listItem": {
+        "opacity": "0.8"
+      }
+    }
+  ]
+}

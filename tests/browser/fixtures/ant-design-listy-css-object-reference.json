@@ -1,0 +1,493 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "7cbce5a8dd683e031e30aa84219fa63b81855e4d4022897ef698ec848001f257"
+  },
+  "settings": {
+    "profiles": [
+      "raw",
+      "virtual"
+    ],
+    "height": 144,
+    "count": 24,
+    "groupSize": 8,
+    "provider": {
+      "style": {
+        "color": "rgb(45, 65, 105)",
+        "outlineOffset": 6,
+        "--probe-provider": 1
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(25, 55, 95)",
+          "outlineOffset": 8,
+          "--probe-layer": "provider"
+        },
+        "item": {
+          "color": "rgb(24, 50, 83)",
+          "outlineOffset": 5,
+          "--probe-item": "provider"
+        },
+        "groupHeader": {
+          "lineHeight": 1.4,
+          "outlineOffset": 5,
+          "top": 5,
+          "--probe-header": "provider"
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "color": "rgb(110, 35, 120)",
+          "outlineOffset": 0,
+          "--probe-layer": "direct",
+          "position": "static"
+        },
+        "styles": {
+          "root": {
+            "color": "rgb(75, 95, 125)",
+            "outlineOffset": 4,
+            "--probe-layer": "local"
+          },
+          "item": {
+            "color": "rgb(110, 60, 90)",
+            "outlineOffset": 0,
+            "--probe-item": "local"
+          },
+          "groupHeader": {
+            "lineHeight": 1.25,
+            "outlineOffset": 0,
+            "top": 20,
+            "--probe-header": "local"
+          }
+        }
+      },
+      {
+        "style": {
+          "color": null,
+          "outlineOffset": null,
+          "--probe-layer": "",
+          "maxHeight": null,
+          "overflowAnchor": null
+        },
+        "styles": {
+          "root": {
+            "outlineOffset": 1,
+            "--probe-layer": "masked"
+          },
+          "item": {
+            "color": null,
+            "outlineOffset": null,
+            "--probe-item": ""
+          },
+          "groupHeader": {
+            "lineHeight": null,
+            "outlineOffset": null,
+            "top": null,
+            "--probe-header": ""
+          }
+        }
+      },
+      {}
+    ],
+    "parts": {
+      ".probe-listy": [
+        "color",
+        "outline-offset",
+        "position",
+        "max-height",
+        "overflow-anchor",
+        "--probe-layer",
+        "--probe-provider"
+      ],
+      ".probe-item:has(input)": [
+        "color",
+        "outline-offset",
+        "--probe-item"
+      ],
+      ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+        "line-height",
+        "outline-offset",
+        "top",
+        "--probe-header"
+      ],
+      ".probe-header.ant-listy-group-header-fixed": [
+        "line-height",
+        "outline-offset",
+        "top",
+        "--probe-header"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "profile": "raw",
+      "frames": [
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "rgb(110, 35, 120)",
+                  "outline-offset": "0px",
+                  "position": "static",
+                  "max-height": "144px",
+                  "overflow-anchor": "none",
+                  "--probe-layer": "direct",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "rgb(110, 60, 90)",
+                  "outline-offset": "0px",
+                  "--probe-item": "local"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "1.25",
+                  "outline-offset": "0px",
+                  "top": "20px",
+                  "--probe-header": "local"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": []
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        },
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "",
+                  "outline-offset": "",
+                  "position": "",
+                  "max-height": "",
+                  "overflow-anchor": "",
+                  "--probe-layer": "",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "",
+                  "outline-offset": "",
+                  "--probe-item": ""
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "",
+                  "outline-offset": "",
+                  "top": "",
+                  "--probe-header": ""
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": []
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        },
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "rgb(45, 65, 105)",
+                  "outline-offset": "6px",
+                  "position": "",
+                  "max-height": "144px",
+                  "overflow-anchor": "none",
+                  "--probe-layer": "provider",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "rgb(24, 50, 83)",
+                  "outline-offset": "5px",
+                  "--probe-item": "provider"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "1.4",
+                  "outline-offset": "5px",
+                  "top": "5px",
+                  "--probe-header": "provider"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": []
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "virtual",
+      "frames": [
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "rgb(110, 35, 120)",
+                  "outline-offset": "0px",
+                  "position": "relative",
+                  "max-height": "",
+                  "overflow-anchor": "",
+                  "--probe-layer": "direct",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "rgb(110, 60, 90)",
+                  "outline-offset": "0px",
+                  "--probe-item": "local"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "1.25",
+                  "outline-offset": "0px",
+                  "top": "20px",
+                  "--probe-header": "local"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": [
+              {
+                "own": {
+                  "line-height": "1.25",
+                  "outline-offset": "0px",
+                  "top": "0px",
+                  "--probe-header": "local"
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        },
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "",
+                  "outline-offset": "",
+                  "position": "relative",
+                  "max-height": "",
+                  "overflow-anchor": "",
+                  "--probe-layer": "",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "",
+                  "outline-offset": "",
+                  "--probe-item": ""
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "",
+                  "outline-offset": "",
+                  "top": "",
+                  "--probe-header": ""
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": [
+              {
+                "own": {
+                  "line-height": "",
+                  "outline-offset": "",
+                  "top": "0px",
+                  "--probe-header": ""
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        },
+        {
+          "slots": {
+            ".probe-listy": [
+              {
+                "own": {
+                  "color": "rgb(45, 65, 105)",
+                  "outline-offset": "6px",
+                  "position": "relative",
+                  "max-height": "",
+                  "overflow-anchor": "",
+                  "--probe-layer": "provider",
+                  "--probe-provider": "1"
+                },
+                "same": true
+              }
+            ],
+            ".probe-item:has(input)": [
+              {
+                "own": {
+                  "color": "rgb(24, 50, 83)",
+                  "outline-offset": "5px",
+                  "--probe-item": "provider"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header:has([data-probe-group=\"0\"]):not(.ant-listy-group-header-fixed)": [
+              {
+                "own": {
+                  "line-height": "1.4",
+                  "outline-offset": "5px",
+                  "top": "5px",
+                  "--probe-header": "provider"
+                },
+                "same": true
+              }
+            ],
+            ".probe-header.ant-listy-group-header-fixed": [
+              {
+                "own": {
+                  "line-height": "1.4",
+                  "outline-offset": "5px",
+                  "top": "0px",
+                  "--probe-header": "provider"
+                },
+                "same": true
+              }
+            ]
+          },
+          "state": {
+            "focused": true,
+            "value": "Draft text",
+            "selection": [
+              2,
+              5,
+              "backward"
+            ],
+            "index": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

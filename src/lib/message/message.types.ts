@@ -1,26 +1,28 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { createMessage } from './message.model.svelte.js';
 
 export type MessageType = 'info' | 'success' | 'warning' | 'error' | 'loading';
 export type MessageKey = string | number;
-export type MessageContent = string | number | boolean | null | Snippet;
+/** Text, Snippets, and other leaves can be combined in nested readonly arrays. */
+export type MessageContent = Exclude<RenderEmptyContent, undefined>;
 
 export type MessageSemanticName = 'list' | 'listContent' | 'root' | 'wrapper' | 'icon' | 'title';
-export type MessageSemanticSlots = Partial<Record<MessageSemanticName, string>>;
+export type MessageSemanticSlots<Value = string> = Partial<Record<MessageSemanticName, Value>>;
 /** Setting the list and, for the semantics of a separate record, its fields. */
 export type MessageSemanticProps = MessageOptions
   & Partial<Omit<MessageConfig, 'classNames' | 'styles'>>;
-export type MessageSemantic = MessageSemanticSlots
-  | ((info: { props: MessageSemanticProps; }) => MessageSemanticSlots | undefined);
+export type MessageSemantic<Value = string> = MessageSemanticSlots<Value>
+  | ((info: { props: MessageSemanticProps; }) => MessageSemanticSlots<Value> | undefined);
 
 /** Registration of messages inside ConfigProvider and in the configuration of a separate entry. */
 export interface MessageAppearance {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: MessageSemantic;
-  /** Inline CSS every slot. */
-  styles?: MessageSemantic;
+  /** Inline CSS for each semantic slot, as text or a CSS object. */
+  styles?: MessageSemantic<CSSStyle>;
 }
 
 /** How many cards can be shown before the list is folded. */
@@ -64,7 +66,7 @@ export interface MessageOptions {
   /** Folds the list above the threshold, which by default is equal to three. */
   stack?: boolean | MessageStackConfig;
   classNames?: MessageSemantic;
-  styles?: MessageSemantic;
+  styles?: MessageSemantic<CSSStyle>;
 }
 
 /** The call closes the message; await gives true after completion, false when disconnecting the holder. */
@@ -79,5 +81,5 @@ export interface MessageHolderProps extends Omit<MessageOptions, 'duration' | 'p
   message: MessageInstance;
   id?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }

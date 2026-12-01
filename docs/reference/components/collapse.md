@@ -73,14 +73,16 @@ falls back to the first accessible header or to the group. Changes
 while focus is outside Collapse leave it outside.
 
 Content first mounts when opened and by default retains local state
-and DOM drafts while hidden. `destroyOnHidden=true` removes content upon
-closing. Turning it off does not remount a panel that was already
-destroyed. The item value overrides the common one, including
+and DOM drafts while hidden. `destroyOnHidden=true` removes content
+after the close animation, or immediately when motion is disabled.
+Turning it off does not remount content that was already destroyed.
+The item value overrides the common one, including
 `false`. `forceRender=true` mounts content immediately and keeps it
 even with `destroyOnHidden`. Removing a key destroys its panel and
 preserves the surrounding state. Retained hidden panels stay in the
 DOM with their timers and subscriptions running. Fields in visited or
 force-rendered panels participate in `FormData` even when hidden. Fields
+scheduled for removal participate until the animation ends. Fields
 that have not mounted or have been destroyed are absent. The form owner
 must open a hidden panel before focusing an error in it. Header buttons
 do not submit the surrounding form.
@@ -104,13 +106,18 @@ Semantic objects or functions support `root`, `header`, `title`,
 `bordered`, and `expandIconPlacement`. Root styles apply after
 component variables in this order: context slots, context `style`,
 local slots, local `style`. Item slots add classes and override
-styles. The header slot applies to the native button and the body
+styles. Direct and semantic styles accept CSS text or objects on
+the provider, Collapse, and each item. A property set to `null` or
+`''` clears an earlier declaration. The `expandIcon` Snippet receives
+the resolved styles as CSS text for direct use on Svelte elements.
+The header slot applies to the native button and the body
 slot to the inner content. `extra` remains outside the button.
 Item `id`, `class`, `style`, and data and ARIA attributes apply to
 the panel wrapper. `rootClassName` applies to the root.
 `bind:nativeElement` and `bind:ref` receive the `HTMLDivElement` after
 mount and clear on unmount. Configuration, theme, and prefix changes
 preserve panels and fields.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-collapse-css-object-reference.json) · [Browser test](../../../tests/browser/collapse/collapse-css-object.spec.ts)
 
 `theme.components.Collapse` applies all ten tokens:
 `headerPadding`, `headerPaddingSM`, `headerPaddingLG`, `headerBg`,
@@ -119,8 +126,15 @@ preserve panels and fields.
 component algorithm, `cssVar` prefix and key, dark mode, and compact mode
 use the shared theme mechanism. A CSS template from the pinned bundle
 supports the local `prefixCls` or the shared ConfigProvider prefix.
-Tooling reproduces all 49 CSS rules. Content height changes immediately.
-Only the arrow animates, subject to reduced motion.
+Tooling reproduces all 49 base CSS rules. Opening and closing animate
+height and opacity using the theme's motion duration and easing.
+Initially open panels render at full height and hydrate in place.
+The shared ConfigProvider prefix names the motion classes. Closing
+updates the header's expanded state and restores focus immediately,
+while the outgoing content remains inert until the transition ends.
+The hidden panel shell keeps the header's ARIA target valid. Panel
+motion follows `theme.token.motion` and `prefers-reduced-motion`.
+[Pinned browser and SSR reference](../../../tests/reference/ant-design-collapse-height-reference.json) · [Browser checks](../../../tests/browser/collapse/collapse-height.spec.ts)
 
 An item supports `headerClass`, HTML attributes, native lowercase
 events, and camelCase aliases including `Capture`. Comparisons with the
@@ -134,8 +148,8 @@ callback is called only at those boundaries, including when the label
 updates. It uses Svelte's post-DOM lifecycle without mutating React
 `RefObject` instances.
 
-The React height animation is pending. The native group, heading,
-button, region, ARIA relationships, Space, full button hit area,
+The native group, heading, button, region, ARIA relationships,
+Space, full button hit area,
 independent `extra`, focus recovery, and `icon` and `showArrow`
 fallback are documented differences from React DOM. An empty custom
 `expandIcon` Snippet keeps its wrapper. The shared

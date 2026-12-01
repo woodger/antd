@@ -3,6 +3,7 @@
   // popup.
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent } from '../render-content.engine';
   import {
     hasTooltipPopupAncestor, isolateTooltipUnique, useTooltipUnique, type TooltipUniqueOwner
   } from './tooltip-unique.model.svelte';
@@ -18,6 +19,7 @@
   import prefixTemplate from '../vendor/tooltip-prefix.css.js';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { connectInlineStyle } from '../style/inline-style.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex, type ZIndexLayer } from '../popup/z-index-context.svelte';
@@ -35,7 +37,8 @@
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
-  import type { TooltipContent, TooltipSemanticProps } from './tooltip.types';
+  import type { TooltipSemanticProps } from './tooltip.types';
+  import PopupContentContext from '../popup/PopupContentContext.svelte';
 
   let props: TooltipPopupProps = $props();
   let {
@@ -100,7 +103,9 @@
   let actualPosition = $state.raw<TooltipPosition>();
   let resolvedAlign = $derived(align ?? semanticProps?.align);
   let configuredPlacements = $derived(builtinPlacements ?? semanticProps?.builtinPlacements);
-  let configuredContainer = $derived(getPopupContainer || config.getPopupContainer);
+  let configuredContainer = $derived(
+    getPopupContainer || semanticProps?.getTooltipContainer || config.getPopupContainer
+  );
   // The portal owns the built-in tooltip fallback. Semantic props reflect configuration.
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));
@@ -188,12 +193,14 @@
     componentTheme.style,
     layer.style,
     colorInfo.arrowStyle,
-    semantics.styles.root
+    inlineStyleText(semantics.styles.root) || undefined
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
-    semantics.styles.container, colorInfo.overlayStyle
+    inlineStyleText(semantics.styles.container) || undefined,
+    colorInfo.overlayStyle
   ]);
+  const arrowStyle = $derived(inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined);
   let refresh = $derived(fresh ?? semanticProps?.fresh ?? false);
   let payload = $derived({
     id: resolvedId,
@@ -202,7 +209,7 @@
     classes: [`${prefix}-container`, semantics.classNames.container],
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => ({ ...payload, title: captureContent(title) })));
+  let cached = $state.raw(untrack(() => ({ ...payload, title: captureRenderContent(title) })));
   let rendered = $derived(open || refresh ? payload : cached);
   let id = $derived(rendered.id);
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
@@ -291,18 +298,13 @@
   $effect.pre(() => {
     // The first forced render receives the current payload. Later updates while hidden use fresh.
     if (open || refresh || force && !initialized) {
-      cached = { ...payload, title: captureContent(title) };
+      cached = { ...payload, title: captureRenderContent(title) };
     }
     if (open || force) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
-
-  // The array snapshot retains no reactive proxy. Svelte still owns the Snippet's internal state.
-  function captureContent(value: TooltipContent): TooltipContent {
-    return Array.isArray(value) ? value.map(captureContent) : value;
-  }
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -385,6 +387,10 @@
           + designTokens.state.token.marginXXS : undefined),
       get outsideEvents() { return outsideEvents; },
       onDismiss: reason => onDismiss(reason),
+      portalAlignment: {
+        getTarget: () => configuredContainer ? portal.getTarget() : undefined,
+        getAuthoredStyle: () => rootStyle
+      },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
         actualPlacement = next;
@@ -401,7 +407,7 @@
 
 <style>
   [data-ant-tooltip] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     margin: 0;
     padding: 0;
@@ -444,11 +450,11 @@
     }} onpointerleave={() => onHoverChange?.(false)}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
-    style={arrowPositionStyle
-      ? `${arrowPositionStyle};${semantics.styles.arrow ?? ''}` : semantics.styles.arrow}
-    aria-hidden="true"></span>{/if}
+    style={arrowStyle} aria-hidden="true"></span>{/if}
   <span data-ant-tooltip-container="" class={rendered.classes}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}
-    tabindex="-1">{#if renderContent}<RenderContent value={rendered.title} />{/if}</span>
+    tabindex="-1">{#if renderContent}<PopupContentContext>
+      <RenderContent value={rendered.title} />
+    </PopupContentContext>{/if}</span>
 </span>{/if}

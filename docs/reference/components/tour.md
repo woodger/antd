@@ -50,7 +50,10 @@ input drafts when changing steps.
 ConfigProvider.tour sets class, style, closeIcon, and semantic slots or callbacks.
 The callback receives raw props with merged steps and primary classes. Root style
 and styles.root apply to the mask. Step styles and classNames replace panel slots
-in full. Local layers take priority. Locale.tour and upstream Tour alias define
+in full. The provider, Tour, mask, steps, and navigation buttons accept CSS
+objects as well as CSS text. An empty or null property clears the inherited
+property. Custom renderPanel snippets receive styles as CSS text for native
+Svelte elements. Local layers take priority. Locale.tour and upstream Tour alias define
 button labels. Local Tour takes precedence over tour. Global.close names the
 close button. The portal retains light, dark, compact, and RTL context. Physical
 text direction follows the actual container. Body stays LTR with RTL config,

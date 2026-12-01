@@ -27,12 +27,12 @@ function publish(dates: readonly (Dayjs | null)[], texts: string | string[] | nu
 }
 
 const start = readDate('start') ?? dayjs('2020-12-21');
+const panel = readDate('panel');
 const props = {
   picker: 'week' as const,
   locale: ruRU.datePicker,
   minDate: readDate('minDate'),
-  maxDate: readDate('maxDate'),
-  defaultPickerValue: readDate('panel')
+  maxDate: readDate('maxDate')
 };
 if (query.has('range')) {
   const end = readDate('end') ?? dayjs('2024-01-08');
@@ -40,6 +40,7 @@ if (query.has('range')) {
     ...props,
     id: { start: 'week-start', end: 'week-end' },
     defaultValue: [start, end],
+    defaultPickerValue: panel ? [panel, panel] : undefined,
     onChange: (dates, texts) => publish(dates ?? [], texts)
   } });
 }
@@ -48,6 +49,7 @@ else {
     ...props,
     id: 'week-start',
     defaultValue: start,
+    defaultPickerValue: panel,
     onChange: (date, text) => publish([date], text)
   } });
 }

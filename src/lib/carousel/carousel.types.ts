@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type CarouselContent = string | number | bigint | boolean | null | undefined | Snippet
   | readonly CarouselContent[];
@@ -15,7 +16,7 @@ export interface CarouselItem {
   children?: CarouselContent;
   width?: number | string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   attributes?: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'>;
 }
 
@@ -129,7 +130,7 @@ export interface CarouselProps extends Omit<
   /** Takes precedence over children. Snippets are not inspected as a React virtual tree. */
   items?: readonly CarouselItem[];
   effect?: CarouselEffect;
-  style?: string;
+  style?: CSSStyle;
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */
   prefixCls?: string;
   rootClassName?: string;
@@ -213,7 +214,7 @@ export interface CarouselRef {
 /** Inherited class and style apply to the inner slick-slider, as in Ant Design. */
 export interface CarouselConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 export interface CarouselLocale {

@@ -45,13 +45,16 @@ node style and computed top, bottom, width, and height retain their roles.
 Upstream aliases, scopes, and geometry are covered by `?fixture=affix-theme`.
 
 ConfigProvider.affix sets class and style on the outer node. Local classes
-come first and local style follows context style. A nested record replaces
-the configuration in full. Undefined inherits, and {} clears it. Local prefixCls
+come first and local style follows context style. Both style layers accept CSS
+text or a CSS object. An empty CSS object property clears that declaration from
+the shared style. The fixed node keeps its calculated geometry. A nested record
+replaces the configuration in full. Undefined inherits, and {} clears it. Local prefixCls
 changes fixed classes and CSS selectors while keeping variable names. An empty
 value inherits ConfigProvider.prefixCls, producing ant-affix by default.
 Prefix, theme, and config updates preserve the wrapper, fixed content,
 placeholder, draft, selection, focus, and onChange. Reset and unmount remove
 the dynamic stylesheet. The fixture is `?fixture=affix-config`.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-affix-css-object-reference.json)
 
 The upstream horizontal scrolling limitation is preserved. With a custom target,
 listeners follow that container, so moving it with an outer scroll requires

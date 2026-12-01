@@ -91,7 +91,14 @@ export function ownStyleNativeComputedBridge(
       label + ' every private alias preserves Source value and priority'
     );
   }
-  const extra: Record<string, string> = { '--ant-native-select-height': '32px', '--ant-native-select-color': 'rgba(0,0,0,0.88)', '--ant-rate-default-star-color': '#fadb14',
+  const extra: Record<string, string> = {
+    '--ant-native-select-height': '32px',
+    '--ant-native-select-color': 'rgba(0,0,0,0.88)',
+    '--ant-rate-default-star-color': '#fadb14',
+    // Global @property registrations expose their initial scale on non-animated editors.
+    '--ant-overlay-motion-scale': '1',
+    '--ant-overlay-motion-scale-x': '1',
+    '--ant-overlay-motion-scale-y': '1',
     ...(control === 'select' ? {
       '--ant-native-select-multi-item-height': '24px',
       '--ant-native-select-empty-input-gap': 'calc(calc(12px - 1px) - calc(calc((32px - 24px) / 2) - 2px - 1px) - 1px * 2)'
@@ -404,7 +411,7 @@ export function verifyOwnStylePopupContour(
     assert.equal(topology.hidden, false);
     assert.equal(topology.connected, true);
   }
-  return verifyOwnStyleRecordedPopupContour(actual, source, control, label, buildMode);
+  return verifyOwnStyleRecordedPopupContour(actual, source, control, label, buildMode, true);
 }
 /** Pure recorded DOM/CSS/layout comparison also supports the immutable pre-fix
  * captures, which did not measure :popover-open metadata. Live verification
@@ -414,7 +421,8 @@ export function verifyOwnStyleRecordedPopupContour(
   source: OwnStyleInitPoint,
   control: 'select' | 'autocomplete',
   label: string,
-  buildMode: OwnStyleBuildMode = 'development'
+  buildMode: OwnStyleBuildMode = 'development',
+  expectMotionMarker = false
 ) {
   const pairs = new Map<number, number>(), projected = new Map<number, OwnStyleNode>();
   const a = actual.details.popup, b = source.details.popup;
@@ -428,11 +436,30 @@ export function verifyOwnStyleRecordedPopupContour(
   assert.equal(b.tag, 'DIV');
   const sourceClasses = nodeClasses(b), nativeClasses = nodeClasses(a);
   verifyOwnStylePopupClassNames(nativeClasses, sourceClasses, control, label, buildMode);
-  const nativeAttrs = control === 'select' ? [['data-ant-select-dropdown', 'true'], ['data-ant-select-prefix', 'ant-select'],
-    ['data-ant-select-root-prefix', 'ant'], ['data-ant-select-component-popup', ''], ['data-ant-select-source-popup', 'true'],
-    ['popover', 'manual'], ['dir', 'ltr'], ['class', nativeClasses.join(' ')], ['aria-label', 'Icon value']]
-    : [['data-ant-select-prefix', 'ant-select'], ['data-ant-select-root-prefix', 'ant'], ['data-ant-auto-complete-source-popup', 'true'],
-      ['popover', 'manual'], ['class', nativeClasses.join(' ')], ['dir', 'ltr'], ['aria-label', 'Icon value']];
+  const prefixAttrs = [
+    ['data-ant-select-prefix', 'ant-select'],
+    ['data-ant-select-root-prefix', 'ant']
+  ];
+  if (expectMotionMarker) {
+    prefixAttrs.push(['data-ant-select-popup-motion', 'true']);
+  }
+  const nativeAttrs = control === 'select' ? [
+    ['data-ant-select-dropdown', 'true'],
+    ...prefixAttrs,
+    ['data-ant-select-component-popup', ''],
+    ['data-ant-select-source-popup', 'true'],
+    ['popover', 'manual'],
+    ['dir', 'ltr'],
+    ['class', nativeClasses.join(' ')],
+    ['aria-label', 'Icon value']
+  ] : [
+    ...prefixAttrs,
+    ['data-ant-auto-complete-source-popup', 'true'],
+    ['popover', 'manual'],
+    ['class', nativeClasses.join(' ')],
+    ['dir', 'ltr'],
+    ['aria-label', 'Icon value']
+  ];
   assert.deepEqual(
     attrs(a.attributes),
     [...nativeAttrs, ['style', a.cssText]],

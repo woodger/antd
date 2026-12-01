@@ -7,13 +7,15 @@
   import { getCardPrefixCss } from './card-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { cardHasContent, cardTabItems } from './card.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { cardHasBody, cardHasContent, cardTabItems } from './card.engine';
   import { cardSemantics } from './card-semantic.engine';
   import { connectCardGrid } from './card.dom';
   import { createSkeletonFocus } from '../skeleton/skeleton.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
   import Skeleton from '../skeleton/Skeleton.svelte';
   import Tabs from '../tabs/Tabs.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import type { CardContent, CardProps } from './card.types';
 
   let {
@@ -30,6 +32,7 @@
     containGrid,
     tabList,
     activeTabKey = $bindable(),
+    activeTabKey: providedActiveTabKey,
     defaultActiveTabKey,
     tabBarExtraContent,
     tabProps = {},
@@ -59,6 +62,7 @@
   let mergedVariant = $derived(variantContext.variant);
   let hasGrid = $derived(containGrid ?? detectedGrid);
   let tabs = $derived(cardTabItems(tabList));
+  let retainedNestedTabKey = $state<string>();
   let info = $derived(
     {
       props: {
@@ -99,7 +103,12 @@
   });
   $effect(() => {
     const node = body;
-    if (node && !loading) {
+    if (!node) {
+      detectedGrid = false;
+      return;
+    }
+
+    if (!loading) {
       return untrack(() => connectCardGrid(node, value => {
         detectedGrid = value;
       }));
@@ -113,9 +122,30 @@
   });
   onDestroy(() => focus.destroy());
 
-  function selectTab(key: string) {
+  $effect(() => {
+    const nestedKey = tabProps.activeKey;
+    if (!tabList || providedActiveTabKey !== undefined) {
+      retainedNestedTabKey = undefined;
+    }
+    else if (nestedKey !== undefined) {
+      retainedNestedTabKey = nestedKey;
+    }
+  });
+
+  /** Retains the last accepted nested key when its owner releases control. */
+  function readTabKey() {
+    if (providedActiveTabKey !== undefined) {
+      return activeTabKey;
+    }
+    return tabProps.activeKey ?? retainedNestedTabKey ?? activeTabKey;
+  }
+
+  /** Publishes a top-level binding before onTabChange without replacing the nested owner. */
+  function writeTabKey(key: string | undefined) {
+    if (providedActiveTabKey !== undefined || tabProps.activeKey === undefined) {
+      retainedNestedTabKey = undefined;
+    }
     activeTabKey = key;
-    onTabChange?.(key);
   }
 </script>
 
@@ -130,7 +160,9 @@
 </style>
 
 {#snippet value(node: CardContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
   data-ant-card-root data-ant-card-loading={loading || undefined}
@@ -154,23 +186,30 @@
       rootClassName,
       classes.root
     ]}
-  style={[componentTheme.style, slots.root].filter(Boolean).join(';')}>
+  style={inlineStyleText(componentTheme.style, slots.root)}>
   {#if cardHasContent(title) || cardHasContent(extra) || tabList}
-    <div class={[`${prefixCls}-head`, classes.header]} style={slots.header ?? ''}>
+    <div class={[`${prefixCls}-head`, classes.header]} style={inlineStyleText(slots.header)}>
       <div class={`${prefixCls}-head-wrapper`}>
-        {#if cardHasContent(title)}<div class={[`${prefixCls}-head-title`, classes.title]} style={slots.title}>{@render value(title)}</div>{/if}
-        {#if cardHasContent(extra)}<div class={[`${prefixCls}-extra`, classes.extra]} style={slots.extra}>{@render value(extra)}</div>{/if}
+        {#if cardHasContent(title)}<div class={[`${prefixCls}-head-title`, classes.title]}
+          style={inlineStyleText(slots.title) || undefined}>{@render value(title)}</div>{/if}
+        {#if cardHasContent(extra)}<div class={[`${prefixCls}-extra`, classes.extra]}
+          style={inlineStyleText(slots.extra) || undefined}>{@render value(extra)}</div>{/if}
       </div>
-      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs} activeKey={activeTabKey ?? tabProps.activeKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')} class={`${prefixCls}-head-tabs`} onChange={selectTab} />{/if}
+      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs}
+        bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
+        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')}
+        class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
     </div>
   {/if}
-  {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]} style={slots.cover}>{@render value(cover)}</div>{/if}
-  {#if loading || children}
+  {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}
+    style={inlineStyleText(slots.cover) || undefined}>{@render value(cover)}</div>{/if}
+  {#if loading || cardHasBody(children)}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Holds focus while Skeleton replaces the content.) -->
-    <div data-ant-card-part="body" bind:this={body} class={[`${prefixCls}-body`, classes.body]} style={slots.body ?? ''} tabindex="-1" aria-busy={loading || undefined}>
-      {#if loading}<Skeleton active title={false} paragraph={{ rows: 4 }} />{:else}{@render children?.()}{/if}
+    <div data-ant-card-part="body" bind:this={body} class={[`${prefixCls}-body`, classes.body]}
+      style={inlineStyleText(slots.body)} tabindex="-1" aria-busy={loading || undefined}>
+      {#if loading}<Skeleton active title={false} paragraph={{ rows: 4 }} />{:else}{@render value(children)}{/if}
     </div>
   {/if}
-  {#if actions?.length}<ul class={[`${prefixCls}-actions`, classes.actions]} style={slots.actions}>{#each actions as action, index (index)}<li style={`width:${100 / actions.length}%`}><span>{@render value(action)}</span></li>{/each}</ul>{/if}
+  {#if actions?.length}<ul class={[`${prefixCls}-actions`, classes.actions]}
+    style={inlineStyleText(slots.actions) || undefined}>{#each actions as action, index (index)}<li style={`width:${100 / actions.length}%`}><span>{@render value(action)}</span></li>{/each}</ul>{/if}
 </div>

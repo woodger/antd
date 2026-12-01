@@ -23,6 +23,13 @@ on search input and is skipped on selection. A free value passes an empty
 object as the second onChange argument. Clearing the value list passes undefined.
 The Svelte API omits the React option.props wrapper.
 
+`AutoCompleteOption.style` accepts CSS text and CSS objects. The option
+style applies after `styles.popup.listItem`. A property set to `null`
+clears its inline declaration. The AutoComplete wrapper forwards
+`undefined` for an omitted `styles.popup.listItem`, replacing the
+shared Select provider style for that slot.
+[Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
+
 FilterOption defaults to false, matching rc-select combobox runtime. True
 matches value case-insensitively and preserves whitespace and Unicode forms.
 A matching group keeps all its children. Other groups filter their children.
@@ -38,9 +45,30 @@ Consumers own data loading, debounce, and stale-response protection.
 Open and defaultOpen control popup visibility. Without options or nonempty
 notFoundContent, it stays hidden even with open=true. SSR leaves it closed
 until mount like rc-select useOpen. OnOpenChange reports requested changes,
-including a request declined by controlled open=false. PopupMatchSelectWidth
-accepts a boolean or number. Omitted and undefined values inherit
-ConfigProvider.popupMatchSelectWidth. ListHeight limits the viewport and
+including a request declined by controlled open=false. Include `'focus'` in
+`showAction` to request opening before `onFocus`. [Focus action](select.md#list-visibility)
+
+`autoFocus` and `tabIndex` follow Select. They also apply to a textarea
+provided through `components.input` or a registered `children` editor.
+[Editor focus and tab order](select.md#editor-focus-and-tab-order)
+
+`onMouseEnter` and `onMouseLeave` use the selector boundary. Moving over
+suggestions counts as leaving the selector. [Mouse boundary](select.md#mouse-boundary)
+
+`onMouseDown` runs after the selector handles opening and before a popup
+press becomes a selection. `onClick` reports selector or replacement-root
+clicks. The popup owns its events even when its DOM is inside the selector.
+Authored native listeners follow their physical DOM path.
+
+`onSelect` uses the option record and callback from the start of the selection.
+It keeps them if `onChange` synchronously removes or replaces the option or
+installs a new `onSelect`. If `onChange` removes the focused field, native blur
+can request close before the selection callback runs.
+[Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
+[Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
+
+`popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
+values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll
 passes the inner holder's native scroll event. CurrentTarget and this point to
 that div. The surface uses a native popover with input focus preservation,
@@ -48,12 +76,30 @@ outside and Escape dismissal, and cleanup. Virtual, listItemHeight,
 showScrollBar, scrollTo, and onActive follow Select. DefaultActiveFirstOption
 defaults to false. [Select list behavior](select.md#select)
 
+`animation` and `transitionName` follow Select. Closing retains the
+visited panel and the editor keeps its text and caret through the
+leave phase. [Popup motion](select.md#popup-motion)
+
+`choiceTransitionName` follows Select's inherited option. Semantic
+callbacks receive the supplied value. The editor consumes the setting
+before forwarding DOM attributes. [Select motion reference](select.md#popup-motion)
+
 GetPopupContainer receives the Select root, including with a custom input
 or textarea. A local function overrides ConfigProvider.getPopupContainer.
 Undefined inherits it. The getter runs in the browser after opening.
 Moving the popup preserves Select tokens, search, focus, and FormData.
 ShadowRoot needs its own styles. Replacing a function with one that returns
 the same container preserves the field and list.
+
+`placement`, `direction`, `popupStyle`, `popupAlign`, and `builtinPlacements`
+follow Select. A local direction overrides the provider. An explicit
+placement still identifies a physical corner. [Popup alignment](select.md#popup-alignment)
+
+`maxLength` sets the browser's typing limit on the input or textarea. A local
+native `maxlength` or an editor's own attribute takes precedence. Changing
+the limit preserves existing text and focus. A value supplied by the owner
+may be longer than the limit.
+[React editor length measurements](../../../tests/reference/ant-design-choice-editor-length-reference.json)
 
 Arrow keys skip unavailable options. Enter or Tab selects the active option,
 and IME Enter skips selection. Backfill temporarily changes display text
@@ -121,8 +167,8 @@ Suffix, suffixIcon, loadingIcon, showSearch.searchIcon, menuItemSelectedIcon,
 and allowClear follow the shared icon rules. Components.root and
 components.input follow the shared replacement API. Children(control) takes
 precedence over components.input. Components.root replaces the whole field
-and bypasses both editor renderers. Upstream motion and generic numeric
-and object values remain outside the port. [Icon settings](select.md#icons-and-clearing) ·
+and bypasses both editor renderers. The port uses string values.
+[Icon settings](select.md#icons-and-clearing) ·
 [Field replacement API](select.md#replacing-the-root-and-input)
 
 With components.input, the editor wrapper keeps at least one text line of
@@ -130,3 +176,17 @@ height after typing and for a nonempty initial value. Set styles.content.minHeig
 for a different minimum. In React 6.6.8, an absolute editor without that setting
 collapsed to 0px. The reference records both the failure and
 styles.content.minHeight = '1lh'. [React measurements](../../../tests/browser/fixtures/ant-design-auto-complete-editor-height-reference.json)
+
+The complete custom-input comparison uses the React measurements with
+`styles.content.minHeight = '1lh'` for the editor height and boxes in all six
+recorded states. The original fixture supplies the DOM, focus, and callback expectations.
+[Custom-input layout measurements](../../../tests/browser/fixtures/ant-design-select-components-editor-layout-reference.json)
+
+The two AutoComplete textarea hydration scenarios also use this setting in
+their React comparison. The measured root box is 32 px high after hydration.
+The counterpart supplies the caret after filling the textarea and after
+reopening through the root. The original hydration archive retains the
+collapsed 10 px box and supplies the remaining expectations for DOM identity,
+focus, callbacks and cleanup.
+[Hydration layout measurements](../../../tests/reference/ant-design-auto-complete-hydration-layout-reference.json) ·
+[SSR-to-hydration comparison](../../../tests/browser/select/select-components-hydration.spec.ts)

@@ -3,6 +3,7 @@ import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
 import type { GetContainer, RenderEmptyContent } from '../types';
 import type { CssMotionName } from '../motion/css-motion.engine';
 import type { CssMotionConfig, CssMotionEvent, CssMotionStyle } from '../motion/css-motion.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type DrawerPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type DrawerSize = 'default' | 'large' | number | (string & {});
@@ -49,22 +50,22 @@ export interface DrawerClosableConfig extends AriaAttributes {
 
 export type DrawerClosable = boolean | DrawerClosableConfig;
 
-export interface DrawerSemanticSlots {
-  root?: string;
-  mask?: string;
-  wrapper?: string;
-  section?: string;
-  header?: string;
-  title?: string;
-  extra?: string;
-  body?: string;
-  footer?: string;
-  dragger?: string;
-  close?: string;
+export interface DrawerSemanticSlots<Value = string> {
+  root?: Value;
+  mask?: Value;
+  wrapper?: Value;
+  section?: Value;
+  header?: Value;
+  title?: Value;
+  extra?: Value;
+  body?: Value;
+  footer?: Value;
+  dragger?: Value;
+  close?: Value;
 }
 
-export type DrawerSemantic = DrawerSemanticSlots
-  | ((info: { props: DrawerProps; }) => DrawerSemanticSlots | undefined);
+export type DrawerSemantic<Value = string> = DrawerSemanticSlots<Value>
+  | ((info: { props: DrawerProps; }) => DrawerSemanticSlots<Value> | undefined);
 
 /** Drawer panel, mask, and focus settings supplied through ConfigProvider. */
 export interface DrawerConfig extends Pick<
@@ -72,8 +73,8 @@ export interface DrawerConfig extends Pick<
 > {
   /** Additional class of the section inside the shell Drawer. */
   class?: string;
-  /** Inline CSS sections, redefined through styles.section. */
-  style?: string;
+  /** Inline CSS for the section. Local styles.section takes precedence. */
+  style?: CSSStyle;
 }
 
 export interface DrawerResizableConfig {
@@ -162,12 +163,12 @@ export interface DrawerProps extends AriaAttributes, DrawerPanelEvents {
   [attribute: `data-${string}`]: string | number | boolean | null | undefined;
   /** Root dialog class. For the section, use classNames.section. */
   class?: string;
-  /** Inline CSS root dialog. For the section, use styles.section. */
-  style?: string;
+  /** Inline CSS for the root dialog. For the section, use styles.section. */
+  style?: CSSStyle;
   rootClassName?: string;
   /** Extra layer inline CSS on top of styles.root and style. */
-  rootStyle?: string;
+  rootStyle?: CSSStyle;
   classNames?: DrawerSemantic;
-  /** Each slot accepts string CSS declarations. */
-  styles?: DrawerSemantic;
+  /** Inline CSS for each semantic slot, as text or a CSS object. */
+  styles?: DrawerSemantic<CSSStyle>;
 }

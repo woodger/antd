@@ -24,7 +24,7 @@ Space, Enter, clicking the control, and clicking its associated label each toggl
 once without submitting a form. The native onclick is available. Calling
 preventDefault in it cancels the toggle. Name the control with a label, FormItem,
 aria-label, or aria-labelledby. The checkedChildren and unCheckedChildren
-snippets are for short labels and decorative icons. They stay out of the
+slots are for short labels and decorative icons. They stay out of the
 accessibility tree, so the control's name remains constant as its text changes.
 
 Sizes are medium and small. By default, Switch inherits componentSize. Small
@@ -73,11 +73,13 @@ OnFocus and onBlur extend lowercase handlers. Synthetic keydown uses keyCode
 37 or 39, the native equivalent of the which value normalized by React for
 rc-switch. Supply the code alongside the key.
 
-CheckedChildren and unCheckedChildren accept a string, number, or snippet.
-Zero is preserved. ConfigProvider.switch sets class, style, and semantic root,
-content, and indicator slots. Nested providers inherit them. ClassNames and
+CheckedChildren and unCheckedChildren accept strings, numbers, snippets, and
+nested arrays. Zero is preserved. ConfigProvider.switch sets class, style, and
+semantic root, content, and indicator slots. Nested providers inherit them. ClassNames and
 styles accept objects or functions of props with resolved size and disabled.
 Content applies to both internal labels, and indicator applies to the handle.
+Direct and semantic styles accept CSS objects and CSS text. An empty or null
+property clears the inherited declaration.
 Root style order is config.styles.root, config.style, styles.root, then style.
 PrefixCls changes classes and connects extracted CSS. RootClassName applies to
 the button.

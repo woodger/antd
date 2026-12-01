@@ -1,22 +1,22 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { GridResponsive } from '../grid/grid.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
-export type DescriptionsContent = string | number | boolean | null | Snippet;
-export type DescriptionsCellSlots = Partial<Record<'label' | 'content', string>>;
-export type DescriptionsSlots = Partial<
-  Record<'root' | 'header' | 'title' | 'extra' | 'label' | 'content', string>
+export type DescriptionsContent = Exclude<RenderEmptyContent, undefined>;
+export type DescriptionsCellSlots<Value = string> = Partial<Record<'label' | 'content', Value>>;
+export type DescriptionsSlots<Value = string> = Partial<
+  Record<'root' | 'header' | 'title' | 'extra' | 'label' | 'content', Value>
 >;
 /** The callback receives resolved column, items, and size along with the existing native defaults for other props. */
-export type DescriptionsSemantic = DescriptionsSlots
-  | ((info: { props: DescriptionsProps; }) => DescriptionsSlots);
+export type DescriptionsSemantic<Value = string> = DescriptionsSlots<Value>
+  | ((info: { props: DescriptionsProps; }) => DescriptionsSlots<Value>);
 /** Shared Descriptions styling. An explicit nested record replaces the whole parent record. */
 export interface DescriptionsConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: DescriptionsSemantic;
-  styles?: DescriptionsSemantic;
+  styles?: DescriptionsSemantic<CSSStyle>;
 }
 export interface DescriptionsItem {
   key?: string | number;
@@ -24,9 +24,9 @@ export interface DescriptionsItem {
   children?: DescriptionsContent;
   span?: number | 'filled' | GridResponsive<number>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: DescriptionsCellSlots;
-  styles?: DescriptionsCellSlots;
+  styles?: DescriptionsCellSlots<CSSStyle>;
 }
 /** Description table with responsive columns, spans, and semantic cell styles. */
 export interface DescriptionsProps extends Omit<
@@ -48,10 +48,10 @@ export interface DescriptionsProps extends Omit<
   prefixCls?: string;
   classNames?: DescriptionsSemantic;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: DescriptionsSemantic;
+  styles?: DescriptionsSemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

@@ -1,5 +1,7 @@
 <script lang="ts" generics="T, K extends ListyKey">
   import type { Attachment } from 'svelte/attachments';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { ListyHeader } from './listy.engine';
   import type { ListyGroup, ListyKey } from './listy.types';
 
@@ -21,9 +23,13 @@
     fixed?: boolean;
     top?: number;
     class?: string;
-    style?: string;
+    style?: CSSStyle;
     attach?: Attachment<HTMLDivElement>;
   } = $props();
+  let headerStyle = $derived(inlineStyleText(
+    style,
+    top === undefined ? undefined : `top:${top}px`
+  ));
 </script>
 
 <div {@attach attach} class={[
@@ -31,6 +37,6 @@
   sticky && `${prefixCls}-group-header-sticky`,
   fixed && `${prefixCls}-group-header-fixed`,
   className
-]} style={[style, top !== undefined && `top:${top}px`].filter(Boolean).join(';')}>
+]} style={headerStyle}>
   {@render title(row.groupKey, row.items)}
 </div>

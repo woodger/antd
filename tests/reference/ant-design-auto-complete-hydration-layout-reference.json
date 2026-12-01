@@ -1,0 +1,134 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "baselineSha256": "a627192f3ebcee9c1135ee3710eb1569990d0848e424140f846cca4523295937",
+    "captureSha256": "95fd1a2ced9f0c1a061d323e55f1c5a55410f243c454387023b9b8a8a9d51d79",
+    "repeatSha256": "95fd1a2ced9f0c1a061d323e55f1c5a55410f243c454387023b9b8a8a9d51d79",
+    "contentMinHeight": "1lh"
+  },
+  "scenario": "Repeat the two AutoComplete textarea cases with public styles.content.minHeight on the pinned React UMD. Retain the changed root boxes and carets at the checked settled snapshots. The original hydration archive supplies the rest of the comparison.",
+  "cases": [
+    {
+      "id": "select-components-hydration-ac-input-textarea",
+      "frames": [
+        {
+          "phase": "hydrated-settled",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "0/{\"type\":\"rerender\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "1/{\"type\":\"focus\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "2/{\"type\":\"fill\",\"value\":\"Hydrated typed value\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          },
+          "caret": {
+            "start": 20,
+            "end": 20,
+            "direction": "forward"
+          }
+        },
+        {
+          "phase": "3/{\"type\":\"model\",\"value\":\"b\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "4/{\"type\":\"blur\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "before-root-unmount",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-components-hydration-ac-replace-close",
+      "frames": [
+        {
+          "phase": "hydrated-settled",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "0/{\"type\":\"slot\",\"value\":\"input-element\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "2/{\"type\":\"slot\",\"value\":\"input-string\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          }
+        },
+        {
+          "phase": "3/{\"type\":\"root-click\"}",
+          "box": {
+            "x": 300,
+            "y": 200,
+            "width": 280,
+            "height": 32
+          },
+          "caret": {
+            "start": 1,
+            "end": 1,
+            "direction": "forward"
+          }
+        }
+      ]
+    }
+  ]
+}

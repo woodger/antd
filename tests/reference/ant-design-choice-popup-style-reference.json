@@ -1,0 +1,379 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "select",
+        "family": "select"
+      },
+      "ssr": {
+        "marker": "1740",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "phase": "merge",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "11px",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "0",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "merge"
+          }
+        },
+        {
+          "phase": "direct",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "1740",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "direct"
+          }
+        },
+        {
+          "phase": "reset",
+          "marker": "null",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": ""
+          }
+        },
+        {
+          "phase": "zero",
+          "marker": "0",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "0",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "zero"
+          }
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-complete",
+        "family": "auto-complete",
+        "width": 240
+      },
+      "ssr": {
+        "marker": "1740",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "phase": "merge",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "11px",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "0",
+            "width": "240px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "merge"
+          }
+        },
+        {
+          "phase": "direct",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "1740",
+            "width": "240px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "direct"
+          }
+        },
+        {
+          "phase": "reset",
+          "marker": "null",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "",
+            "width": "240px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": ""
+          }
+        },
+        {
+          "phase": "zero",
+          "marker": "0",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "0",
+            "width": "240px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "zero"
+          }
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "pagination",
+        "family": "pagination"
+      },
+      "ssr": {
+        "marker": "1740",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "phase": "merge",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "11px",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "0",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "merge"
+          }
+        },
+        {
+          "phase": "direct",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "1740",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "direct"
+          }
+        },
+        {
+          "phase": "reset",
+          "marker": "null",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": ""
+          }
+        },
+        {
+          "phase": "zero",
+          "marker": "0",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "0",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "zero"
+          }
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "modal-select",
+        "family": "select",
+        "modal": true
+      },
+      "ssr": {
+        "marker": null,
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": null,
+        "popup": false,
+        "diagnostics": [
+          "Warning: Portal only work in client side. Please call 'useEffect' to show Portal instead default render in SSR."
+        ]
+      },
+      "frames": [
+        {
+          "phase": "merge",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "11px",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "0",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "merge"
+          }
+        },
+        {
+          "phase": "direct",
+          "marker": "1740",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "",
+            "color": "rgb(7, 8, 9)",
+            "z-index": "1740",
+            "width": "302px",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "direct"
+          }
+        },
+        {
+          "phase": "reset",
+          "marker": "null",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "1450",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": ""
+          }
+        },
+        {
+          "phase": "zero",
+          "marker": "0",
+          "leakedPopupStyle": false,
+          "sameEditor": true,
+          "samePopup": true,
+          "focused": true,
+          "expanded": "true",
+          "list": "item",
+          "values": {
+            "padding-top": "5px",
+            "color": "rgb(1, 2, 3)",
+            "z-index": "0",
+            "width": "",
+            "--semantic-popup": "semantic",
+            "--raw-popup": "zero"
+          }
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

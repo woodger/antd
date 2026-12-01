@@ -14,13 +14,16 @@
 
 Options are strings, numbers, or objects with value, label, icon, title, tooltip,
 disabled, and class. Values must be unique. The number 0 and string "0" are distinct.
-Label accepts a string, number, or snippet, and icon accepts a snippet. Set title
-or an option aria-label for icon-only options. An empty string beside an icon
-is treated as icon-only and omits the text span. Numeric 0 is visible.
+Labels and icons accept text, numbers, snippets, and nested read-only arrays
+of renderable content. Set title or an option aria-label for icon-only options.
+An icon with a null, undefined, false, or empty string label omits the text span.
+The number 0 is visible as a label. The icon slot uses a span for truthy icons.
 CSS margin sets icon and label spacing. Title defaults to the scalar label
 when there is no icon, as in Ant Design. ClassNames and styles accept root, item,
-label, and icon through an object or a ({ props }) callback. Styles are CSS strings,
-and style overrides styles.root.
+label, and icon through an object or a ({ props }) callback. Direct and
+semantic styles accept CSS text or CSS objects. A property set to `null`
+clears its inline declaration. Direct style overrides styles.root.
+[Structured option tests](../../../tests/browser/segmented/segmented-content.spec.ts)
 
 ConfigProvider.segmented sets class and style and classNames and styles for all
 four slots. Undefined inherits the parent record. An explicit record, including

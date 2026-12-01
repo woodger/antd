@@ -1,18 +1,19 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type CheckboxValue = HTMLInputAttributes['value'] | boolean;
-export type CheckboxContent = string | number | null | undefined | Snippet;
+export type CheckboxContent = RenderEmptyContent;
 
-export interface CheckboxSemanticSlots {
-  root?: string;
-  icon?: string;
-  label?: string;
+export interface CheckboxSemanticSlots<Value = string> {
+  root?: Value;
+  icon?: Value;
+  label?: Value;
 }
 
-export type CheckboxSemantic = CheckboxSemanticSlots | ((info: {
+export type CheckboxSemantic<Value = string> = CheckboxSemanticSlots<Value> | ((info: {
   props: CheckboxProps;
-}) => CheckboxSemanticSlots);
+}) => CheckboxSemanticSlots<Value>);
 
 /** Ant Design event. checked and value retain their types, and nativeEvent is the DOM change event. */
 export interface CheckboxChangeEvent {
@@ -37,7 +38,7 @@ export interface CheckboxRef {
 /** Native checkbox with bind:checked and indeterminate support and CheckboxGroup participation. */
 export interface CheckboxProps extends Omit<
   HTMLInputAttributes,
-  'type' | 'checked' | 'indeterminate' | 'children' | 'class' | 'size' | 'value'
+  'type' | 'checked' | 'indeterminate' | 'children' | 'class' | 'style' | 'size' | 'value'
 > {
   /** Supports bind:checked outside CheckboxGroup. */
   checked?: boolean;
@@ -46,7 +47,7 @@ export interface CheckboxProps extends Omit<
   /** Bindable mixed state. User toggles reset it, matching the existing API. */
   indeterminate?: boolean;
   value?: CheckboxValue;
-  children?: Snippet;
+  children?: CheckboxContent;
   /** Excludes the value from the group. An outer fieldset's disabled state still applies. */
   skipGroup?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -65,8 +66,9 @@ export interface CheckboxProps extends Omit<
   /** Local prefix. An empty string or undefined inherits ConfigProvider.prefixCls. */
   prefixCls?: string;
   classNames?: CheckboxSemantic;
-  styles?: CheckboxSemantic;
+  styles?: CheckboxSemantic<CSSStyle>;
   class?: string;
+  style?: CSSStyle;
   rootClassName?: string;
   /** Bindable inner span, matching ref.nativeElement. */
   nativeElement?: HTMLSpanElement;
@@ -81,7 +83,7 @@ export interface CheckboxProps extends Omit<
  */
 export interface CheckboxConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: CheckboxSemantic;
-  styles?: CheckboxSemantic;
+  styles?: CheckboxSemantic<CSSStyle>;
 }

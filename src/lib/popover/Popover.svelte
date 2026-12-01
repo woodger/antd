@@ -1,13 +1,16 @@
 <script lang="ts">
   // Manages the Popover trigger and content. Focus, hover, and dismissal use the current open
   // state.
-  import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import PopupContentContext from '../popup/PopupContentContext.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
@@ -37,7 +40,6 @@
   } from '../tooltip/tooltip.engine';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type {
-    PopoverContent,
     PopoverProps,
     PopoverRef,
     PopoverSemanticProps,
@@ -139,11 +141,12 @@
     popupThemeStyle,
     layer.style,
     colorInfo.arrowStyle,
-    semantics.styles.root
+    inlineStyleText(semantics.styles.root) || undefined
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
-    semantics.styles.container, colorInfo.overlayStyle
+    inlineStyleText(semantics.styles.container) || undefined,
+    colorInfo.overlayStyle
   ]);
   const initialStyle = untrack(() => rootStyle);
   const popupStyle = createOverlayStyle(() => rootLayers);
@@ -213,8 +216,8 @@
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let hasTitle = $derived(hasContent(title));
-  let hasBody = $derived(hasContent(content));
+  let hasTitle = $derived(hasRenderableSection(title));
+  let hasBody = $derived(hasRenderableSection(content));
   let available = $derived(hasTitle || hasBody);
   let visible = $derived(!props.disabled && available && rawOpen);
   const motion = useOverlayMotion(() => popup, () => ({
@@ -235,14 +238,14 @@
     containerClasses: [`${prefix}-container`, semantics.classNames.container],
     titleClasses: [`${prefix}-title`, semantics.classNames.title],
     contentClasses: [`${prefix}-content`, semantics.classNames.content],
-    titleStyle: semantics.styles.title,
-    contentStyle: semantics.styles.content,
+    titleStyle: inlineStyleText(semantics.styles.title) || undefined,
+    contentStyle: inlineStyleText(semantics.styles.content) || undefined,
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => payload));
+  let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderedTitle = $derived(hasContent(rendered.title));
+  let renderedTitle = $derived(hasRenderableSection(rendered.title));
   let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
   let rootClasses = $derived([
     prefix,
@@ -316,7 +319,7 @@
   const portal = createPopupContainer(() => ({
     open: !grouped && (forceRender || presented),
     reference: anchor,
-    getPopupContainer: getPopupContainer || config.getPopupContainer,
+    getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
   }));
 
@@ -326,22 +329,23 @@
   }
 
   $effect.pre(() => {
-    // The first forced render receives current props. Svelte still owns the captures of the opaque Snippet.
-    if (visible || fresh || forceRender && !initialized) cached = payload;
+    // The first forced render receives current props. Later closed updates depend on fresh.
+    if (visible || fresh || forceRender && !initialized) {
+      cached = capturePayload();
+    }
     if (visible || forceRender) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
 
-  function hasContent(value: PopoverContent | null | undefined) {
-    return typeof value === 'function'
-      || value !== null
-      && value !== undefined
-      && value !== false
-      && Boolean(
-        String(value).trim()
-      );
+  function capturePayload() {
+    const current = payload;
+    return {
+      ...current,
+      title: captureRenderContent(current.title),
+      content: captureRenderContent(current.content)
+    };
   }
 
   function settleVisibility(next: boolean) {
@@ -493,6 +497,7 @@
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
+      portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
         actualPlacement = next;
@@ -837,7 +842,7 @@
     vertical-align: middle;
   }
   [data-ant-popover] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     margin: 0;
     padding: 0;
@@ -865,16 +870,16 @@
 </style>
 
 {#snippet popupSections(sections: typeof payload)}
-  {#if hasContent(sections.title)}<div data-ant-popover-title="" id={titleId} class={sections.titleClasses}
-    style={sections.titleStyle}>{#if typeof sections.title === 'function'}{@render sections.title()}{:else if typeof sections.title !== 'boolean'}{sections.title}{/if}</div>{/if}
-  {#if hasContent(sections.content)}<div class={sections.contentClasses}
-    style={sections.contentStyle}>{#if typeof sections.content === 'function'}{@render sections.content()}{:else if typeof sections.content !== 'boolean'}{sections.content}{/if}</div>{/if}
+  {#if hasRenderableSection(sections.title)}<div data-ant-popover-title="" id={titleId}
+    class={sections.titleClasses} style={sections.titleStyle}><RenderContent value={sections.title} /></div>{/if}
+  {#if hasRenderableSection(sections.content)}<div class={sections.contentClasses}
+    style={sections.contentStyle}><RenderContent value={sections.content} /></div>{/if}
 {/snippet}
 
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>
-{#if !grouped}<NoCompactStyle>
+{#if !grouped}<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
 <div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}
@@ -895,7 +900,7 @@
     onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
-    style={[arrowPositionStyle, semantics.styles.arrow].filter(Boolean).join(';') || undefined}
+    style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}
     aria-hidden="true"></div>{/if}
   <div data-ant-popover-container="" class={rendered.containerClasses}
     data-ant-overlay-color={rendered.customColor || undefined}
@@ -903,4 +908,4 @@
     {#if renderContent}{@render popupSections(rendered)}{/if}
   </div>
 </div>
-</NoCompactStyle>{/if}
+</PopupContentContext>{/if}

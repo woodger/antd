@@ -20,9 +20,12 @@ export function createRangeInteraction<Value>(options: {
   needConfirm: () => boolean;
   allowEmpty: () => readonly boolean[];
   getCalendarValue: () => readonly (Value | null | undefined)[];
-  triggerCalendarChange: (index: number, value: Value | null) => void;
+  triggerCalendarChange: (
+    index: number, value: Value | null, source: RangeInteractionSource
+  ) => void;
   flushSubmit: RangeInteractionSubmit;
   resetValue: (index?: number) => void;
+  isMounted?: () => boolean;
 }) {
   const { getCalendarValue, triggerCalendarChange, flushSubmit, resetValue } = options;
 
@@ -198,7 +201,7 @@ export function createRangeInteraction<Value>(options: {
           confirmedIndex = null;
         }
         if (value !== undefined) {
-          triggerCalendarChange(actionIndex, value);
+          triggerCalendarChange(actionIndex, value, source);
         }
         break;
       case 'submitCurrent':
@@ -208,8 +211,7 @@ export function createRangeInteraction<Value>(options: {
         submitField(actionIndex, flush);
         break;
       case 'switchNext':
-        submitAndSwitch(actionIndex, index, source, value, flush);
-        break;
+        return submitAndSwitch(actionIndex, index, source, value, flush);
       case 'finish':
         reset();
         break;
@@ -247,7 +249,11 @@ export function createRangeInteraction<Value>(options: {
       recordTriggeredField(actionIndex, true);
     }
     if (value !== undefined) {
-      triggerCalendarChange(actionIndex, value);
+      triggerCalendarChange(actionIndex, value, source);
+      // The owner can remove the editor during the draft callback before it submits.
+      if (options.isMounted?.() === false) {
+        return 'removed-before-submit';
+      }
     }
     if (options.needConfirm() && (source === 'keyboard-submit' || source === 'confirm')) {
       confirmedIndex = actionIndex;
@@ -256,6 +262,9 @@ export function createRangeInteraction<Value>(options: {
     const shouldFocusNext = source === 'confirm' || source === 'keyboard-submit'
       || source === 'panel-final' || source === 'popupClose' && !isLastInput;
     const allFieldsTriggered = submitField(actionIndex, flush);
+    if (options.isMounted?.() === false) {
+      return;
+    }
     if (allFieldsTriggered && source === 'field-switch') {
       setCurrentIndex(requestedIndex);
       setForceFocus(false);

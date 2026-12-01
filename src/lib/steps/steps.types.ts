@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { StepsDataItem, StepsSemanticSlots } from './steps-data.engine';
 import type { StepsType, StepsIconRender } from './steps-expanded.types';
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type StepsStatus = 'wait' | 'process' | 'finish' | 'error';
 export type StepsOrientation = 'horizontal' | 'vertical';
@@ -39,7 +40,8 @@ export interface StepsProps extends Omit<
   offset?: number;
   iconRender?: StepsIconRender;
   classNames?: StepsSemanticSlots | ((info: { props: StepsProps; }) => StepsSemanticSlots);
-  styles?: StepsSemanticSlots | ((info: { props: StepsProps; }) => StepsSemanticSlots);
+  styles?: StepsSemanticSlots<CSSStyle>
+    | ((info: { props: StepsProps; }) => StepsSemanticSlots<CSSStyle>);
   rootClassName?: string;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLOListElement;
@@ -58,7 +60,7 @@ export interface StepsProps extends Omit<
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** General classes/styles; Timeline inherits only class/style as internal Steps in source. */

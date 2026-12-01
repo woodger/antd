@@ -1,0 +1,482 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 920,
+      "height": 640
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "35b14b1e4c915fbdb83d36ea48e3aafbfcc83076b9b08d8c655f4afc6e17f809"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "id": "start-ltr",
+        "direction": "ltr",
+        "orientation": "horizontal",
+        "titlePlacement": "start",
+        "placement": "start",
+        "prefix": "ant-divider"
+      },
+      {
+        "id": "right-rtl",
+        "direction": "rtl",
+        "orientation": "horizontal",
+        "titlePlacement": "right",
+        "placement": "start",
+        "prefix": "probe-divider"
+      },
+      {
+        "id": "vertical",
+        "direction": "rtl",
+        "orientation": "vertical",
+        "titlePlacement": "end",
+        "placement": "end",
+        "prefix": "ant-divider"
+      }
+    ],
+    "sequence": [
+      "rich",
+      "edited",
+      "empty",
+      "true",
+      "false",
+      "zero",
+      "none",
+      "rich"
+    ]
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "start-ltr",
+        "direction": "ltr",
+        "orientation": "horizontal",
+        "titlePlacement": "start",
+        "placement": "start",
+        "prefix": "ant-divider"
+      },
+      "frames": [
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Release beta 0",
+          "padding": "7px",
+          "title": "beta",
+          "sameRoot": true,
+          "sameTitle": true,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Build ready 0",
+          "padding": "7px",
+          "title": "ready",
+          "sameRoot": true,
+          "sameTitle": true,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "0",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Release beta 0",
+          "padding": "7px",
+          "title": "beta",
+          "sameRoot": true,
+          "sameTitle": false,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "right-rtl",
+        "direction": "rtl",
+        "orientation": "horizontal",
+        "titlePlacement": "right",
+        "placement": "start",
+        "prefix": "probe-divider"
+      },
+      "frames": [
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Release beta 0",
+          "padding": "7px",
+          "title": "beta",
+          "sameRoot": true,
+          "sameTitle": true,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Build ready 0",
+          "padding": "7px",
+          "title": "ready",
+          "sameRoot": true,
+          "sameTitle": true,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "0",
+          "padding": "7px",
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [
+            "3px",
+            "3px"
+          ],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": "Release beta 0",
+          "padding": "7px",
+          "title": "beta",
+          "sameRoot": true,
+          "sameTitle": false,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "vertical",
+        "direction": "rtl",
+        "orientation": "vertical",
+        "titlePlacement": "end",
+        "placement": "end",
+        "prefix": "ant-divider"
+      },
+      "frames": [
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": false,
+          "logicalPlacement": false,
+          "orientation": true,
+          "rails": [],
+          "rootRail": true,
+          "rootRailStyle": "3px",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        },
+        {
+          "withText": true,
+          "logicalPlacement": true,
+          "orientation": true,
+          "rails": [],
+          "rootRail": false,
+          "rootRailStyle": "",
+          "content": null,
+          "padding": null,
+          "title": null,
+          "sameRoot": true,
+          "sameTitle": null,
+          "focused": true
+        }
+      ]
+    }
+  ]
+}

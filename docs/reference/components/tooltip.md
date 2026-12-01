@@ -24,6 +24,13 @@ advance whether it is empty. An empty string, whitespace,
 the description link, which differs from upstream whitespace and
 controlled empty titles. Numeric zero renders. Text is escaped.
 
+The trigger keeps its `FormItem` and `Space.Compact` context. Fields
+inside the popup use their own native associations and validation
+styles. They inherit the owner's Form size and variant. This also
+applies to the shared panel when its provider is outside the Form.
+[React measurements](../../../tests/browser/fixtures/ant-design-popup-form-context-reference.json) ·
+[Hydration tests](../../../tests/browser/popup/popup-form-context.spec.ts)
+
 `children` is a Snippet with one main DOM element such as Button,
 Input, or a native button. It acts as the anchor and receives
 `aria-describedby`. The wrapper preserves child handlers and adds
@@ -238,9 +245,9 @@ stage. The group then applies its own `mouseEnterDelay` and
 its lifecycle and alignment. Custom `afterOpenChange` and
 `onPopupAlign` apply to a standalone panel. The group retains
 a hidden shell after first open and selects a container in
-`body` or an open native dialog. `getPopupContainer`, `forceRender`,
-and `destroyOnHidden` control the standalone panel when using
-`unique={false}`.
+`body` or an open native dialog. The container getters,
+`forceRender`, and `destroyOnHidden` control the standalone
+panel when using `unique={false}`.
 
 In Svelte, `popupElement` returns the shared panel for the
 current owner, and `aria-describedby` references its actual ID.
@@ -307,9 +314,8 @@ native anchor tracking continues without callbacks on
 unchanged animation frames. SSR and closed popups skip the
 callback. Settings pass to Typography and single, active
 range, and pinned range Slider. Box dimensions are explicit
-in geometry comparisons. Native fixed top-layer and viewport
-limits apply. Full CSS-transform and scroll-container
-clipping are outside this comparison. The fixture uses
+in geometry comparisons. The numeric reference uses native fixed
+top-layer and viewport coordinates. The fixture uses
 `?fixture=tooltip-align`. [38 UMD scenarios](../../../tests/browser/fixtures/ant-design-tooltip-align-reference.json) ·
 [Numeric engine tests](../../../src/lib/tooltip/tooltip-align-reference.test.ts) · [SSR tests](../../../tests/package/tooltip/tooltip-align.ssr.test.ts) ·
 [Browser tests](../../../tests/browser/tooltip/tooltip-align.spec.ts)
@@ -337,15 +343,21 @@ During SSR the surface is hidden. Positioning and
 description retains existing IDs and tracks changes. Cleanup
 removes only the Tooltip ID.
 
-The container resolves from `getPopupContainer` and then
-`ConfigProvider.getPopupContainer`. `undefined` retains the
-fallback. The getter receives the original DOM trigger,
-including SVG, and runs only in the browser after opening.
+### Popup containers
+
+The container resolves from `getPopupContainer`, then
+`getTooltipContainer`, then `ConfigProvider.getPopupContainer`.
+`undefined` keeps the next fallback. The selected getter receives
+the original DOM trigger, including SVG, after the first opening or
+`forceRender` in the browser.
 A new function returning the same container preserves DOM,
 state, focus, and selection. The portal carries inherited
 variables and preserves precedence of its own component
 tokens. Nested popups keep their own coordinates and arrow
 color.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
+[Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
+[Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 
 Strings, numbers, and rich Snippets are supported. Use the
 provider for a shared panel. `autoAdjustOverflow` also accepts
@@ -373,6 +385,20 @@ placement changes are tested. Explicit sizes in some
 references isolate positioning from other components'
 layout. [99 UMD references](../../../tests/browser/fixtures/ant-design-overlay-corner-reference.json) · [Unit tests](../../../src/lib/tooltip/tooltip-corner-reference.test.ts) ·
 [SSR tests](../../../tests/package/popup/overlay-corner.ssr.test.ts) · [Browser tests](../../../tests/browser/popup/overlay-corner.spec.ts)
+
+### Clipped and transformed portals
+
+A local or inherited `getPopupContainer` makes placement account for the
+popup's own scroll and clip ancestors. Without a custom container, placement
+uses the viewport. Tooltip reads the painted plane of a scaled, rotated,
+skewed, or 3D portal, including CSS `zoom`, and projects the popup and arrow
+into the native top layer. The chosen alignment keeps its existing gap,
+flip rules, and `align` settings. Scrolling and changing a transform update
+position while retaining the open content, draft, and focus.
+
+The shared Tooltip.UniqueProvider surface continues to use the provider's
+portal. The comparisons use separate popups, including the pointer anchor
+and authored `position: fixed`. [React measurements](../../../tests/reference/ant-design-overlay-portal-geometry-reference.json) · [Browser comparison](../../../tests/browser/popup/overlay-portal-geometry.spec.ts)
 
 ### Position at the pointer
 
@@ -445,19 +471,24 @@ even if it was opened by click or focus. Events omitted from
 Provider `class` and `style` apply to the popup. Existing local
 `class` and `style` apply to the trigger wrapper.
 `rootClassName` adds a popup class. `classNames` and `styles`
-accept slot records or `({ props })` callbacks. Styles are
-CSS strings. Tooltip supports `root`, `container`, and
+accept slot records or `({ props })` callbacks. Provider `style`
+and each style slot accept CSS text or a camel-case CSS object.
+Tooltip supports `root`, `container`, and
 `arrow`. Popover adds `title` and `content`, and Popconfirm
 adds `icon`. Popconfirm title and content style the confirmation
 heading and description. Callbacks see resolved trigger and
-delays. Popover and Popconfirm also get placement, and Tooltip
-gets original `builtinPlacements` and container getter.
+delays. Popover and Popconfirm also get placement. Tooltip
+gets the original `builtinPlacements` and `getTooltipContainer`,
+and reports the selected getter as `getPopupContainer`.
 In callbacks, `open` is the owner's original prop even when
 uncontrolled visibility changes. Callbacks also run during
 SSR before DOM is available.
 
 Classes accumulate. CSS applies as context `styles`, context
-`style` on the root, then local `styles`. The `color` layer
+`style` on the root, then local `styles`. Objects merge by
+property. An explicit null or undefined property clears an
+earlier authored declaration. CSS text preserves its fallback
+and priority order. The `color` layer
 follows semantic container styles. The popup class comes
 from `rootClassName` and `classNames.root`. Root styles have
 precedence over calculated coordinates as in rc-trigger.
@@ -467,9 +498,10 @@ overflow, and Typography ellipsis Tooltip. Without
 configuration, Typography retains the upstream hover
 trigger. It mounts its Tooltip lazily after DOM measurement
 and skips semantic callbacks during SSR.
+[Pinned style comparison](../../../tests/browser/popup/overlay-style.spec.ts)
 
-The limits of the `fresh` cache for Snippets and of CSS transforms
-and clipping are described above.
+The `fresh` cache for Snippets and [custom portal geometry](#clipped-and-transformed-portals)
+are described above.
 
 ## Tooltip, Popover, and Popconfirm colors
 

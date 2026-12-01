@@ -53,8 +53,11 @@ Group metadata is separate from raw records. Option `title`,
 `className`, CSS object `style`, and allowed DOM, data, and ARIA
 attributes pass to the native button. Mapped fields stay out
 of the DOM. The physical group heading uses only `className`,
-`title`, and content. Native CSS strings and the `class` alias
-are retained.
+`title`, and content. `SelectOption.style` accepts CSS text and CSS
+objects. An option's own CSS properties take precedence over
+`styles.popup.listItem`. A property set to `null` clears its
+inline declaration. Use `class` as a native alias for `className`.
+[Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
 `onChange` runs when the sequence of values changes. `onSelect`
 runs on every selection, including repeated single selection.
@@ -71,6 +74,20 @@ lets TypeScript narrow to the full option type. `bind:value`
 and `onValueChange` are preserved. A removed selected option
 stays cached until deselection. Without `labelInValue`, the selected
 value is a string or number, or an array of those values.
+
+Each selection or removal uses the option record, label mapping,
+and callback from the start of the action. Synchronous owner
+updates in `onChange` can replace those settings or unmount the
+field. The current `onSelect` or `onDeselect` completes with the
+captured settings. Separator input uses them for all its choices.
+[Selection callback measurements](../../../tests/reference/ant-design-select-selection-owner-observation.json)
+
+Choosing from the initially open default editor completes the
+close request when the owner removes Select. The request updates
+`bind:open` and calls `onOpenChange(false)` once. A connected
+input blur can already publish that close during removal. Without
+focus, the close follows `onSelect`.
+[Removal and close measurements](../../../tests/reference/ant-design-select-unmount-close-observation.json)
 
 Select caches the label and original data before passing a
 new value to the owner. The option keeps its label and
@@ -226,14 +243,42 @@ fixed native popover with field width, position updates,
 outside and Escape dismissal, and focus retention. Without a
 getter it keeps the existing DOM parent. `placement` accepts
 `bottomLeft`, `bottomRight`, `topLeft`, and `topRight`. The
-default is `bottomLeft` or `bottomRight` in RTL. The getter
+default is `bottomLeft` or `bottomRight` in RTL. A local
+`direction` overrides the provider for the field and list. The getter
 is skipped during SSR and before first opening. ShadowRoot
 requires its own styles. Replacing the getter with the same
-container preserves list DOM, search, and selection. Closing
-Select removes its list. AutoComplete retains its mounted
-popup until unmount. `?fixture=select-container` compares 32
+container preserves list DOM, search, and selection. The default
+Select list unmounts after its leave phase. AutoComplete retains a
+visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts)
+
+### Popup styles
+
+`popupStyle` accepts a CSS object or CSS text and applies directly to the
+popup root. It overrides the ordinary root declarations in `styles.popup`.
+`styles.popup.root.zIndex` keeps priority, including zero. A numeric
+`popupMatchSelectWidth` sets the width after the popup styles. The `list`
+and `listItem` style slots keep their own scopes.
+[React popup style measurements](../../../tests/reference/ant-design-choice-popup-style-reference.json)
+
+### Popup alignment
+
+`builtinPlacements` replaces the placement map, including when
+supplied as `{}`. `popupAlign` shallowly overrides the selected
+entry. Both use `SelectPopupAlign` for points, pixel and percentage
+offsets, target offsets, and overflow options.
+
+On an open panel, replacing the map can update the placement class at
+the cached coordinates. A later alignment trigger, such as a window
+resize, measures the new geometry. With an entry for the current
+placement, an offset update also waits for the next alignment trigger.
+Without an entry, changing `popupAlign` schedules a measurement.
+The editor, its text and selection, and the popup node survive these updates.
+[React capture](../../../tests/reference/ant-design-select-alignment-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-alignment.spec.ts) ·
+[Hydration](../../../tests/browser/select/select-alignment-hydration.spec.ts) ·
+[SSR](../../../tests/package/select/select-alignment.ssr.test.ts)
 
 `popupMatchSelectWidth` controls list width. `true` uses the
 field width, `false` sizes to content with field width as its
@@ -341,8 +386,15 @@ number of elements.
 `defaultOpen` sets only initial visibility. `open` controls it.
 `onOpenChange` reports a request that the owner can accept or
 reject. Use `bind:open` for two-way Svelte state. External `open`
-changes and initial opening leave `onOpenChange` and field focus
-untouched.
+changes and `defaultOpen` leave `onOpenChange` and field focus untouched.
+
+Include `'focus'` in `showAction` to request opening before `onFocus`.
+Pointer and keyboard actions retain their own triggers. A pointer press
+on a closed standard selector can request opening twice, through focus
+and through the press. A replacement root keeps its click toggle, which
+can close a popup just opened by focus. The default editor reports a close
+caused by blur before it calls `onBlur`.
+[React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
 ```svelte
 <script lang="ts">
@@ -382,9 +434,50 @@ Explicit controlled `open` remains with the owner.
 SSR always emits `aria-expanded=false` without a popup or
 calls to `optionRender` or the getter. Current state applies
 on mount. React defers closing through MessageChannel.
-Svelte retains immediate native closing.
+Svelte updates the editor and open state immediately. The panel
+can still paint its [leave phase](#popup-motion).
 [25 client and React SSR scenarios](../../../tests/browser/fixtures/ant-design-select-open-reference.json) ·
 [Browser tests](../../../tests/browser/select/select-open.spec.ts) · [SSR and public types](../../../tests/package/select/select-open.ssr.test.ts)
+
+### Editor focus and tab order
+
+`autoFocus` focuses a newly mounted editor. Server markup emits the
+`autofocus` attribute so the browser can handle the initial focus before
+hydration. Updating `autoFocus` on a mounted field changes its attribute
+without moving focus. `tabIndex` controls the editor's tab order. Use `-1`
+to skip it during sequential navigation.
+
+Native `autofocus` and `tabindex` take precedence over the inherited settings.
+An editor configured with `components.input` can supply its own attributes.
+A `components.root` replacement owns its focus and tab order.
+[React focus settings measurements](../../../tests/reference/ant-design-choice-editor-focus-settings-observation.json)
+
+### Mouse boundary
+
+`onMouseEnter` and `onMouseLeave` report entering and leaving the selector.
+The callback's `currentTarget` is the selector root, including a registered
+`components.root` replacement. Moving into the popup leaves the selector
+even when `getPopupContainer` mounts the popup inside that root. Moving
+back from the popup enters it again.
+
+The callbacks expose the boundary event type and the DOM `relatedTarget`.
+`preventDefault()` applies to the original mouse movement. Lowercase
+`onmouseenter` and `onmouseleave` follow the receiving element's native
+DOM boundary.
+[React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
+
+`onMouseDown` reports a press at the standard selector after opening
+logic, and at the native popover before option selection. A selector
+press that closes the menu reports the press before the close. Mouse and
+touch selection keep focus in the editor. Focusable content supplied by
+`popupRender` can receive focus, and native editor handlers keep their
+own targets and cancellation.
+
+`onClick` belongs to the selector or the registered replacement root,
+including when `getPopupContainer` mounts the popover inside it. Authored
+native handlers follow the popover's physical DOM path.
+[Original gap measurements](../../../tests/reference/ant-design-select-press-events-observation.json) ·
+[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json)
 
 ## Option content
 
@@ -470,11 +563,6 @@ behavior. Custom popup clears FormItem status and feedback
 and Compact while preserving Form disabled state, variant,
 errors, and warnings.
 
-Select's default panel unmounts on close until first use of
-a custom popup. After that it is retained even when switching
-back to the default menu. AutoComplete retains a visited
-default popup.
-
 `classNames` and `styles` take an object or pure function
 `({ props }) => map`. Metadata keeps supplied props with
 resolved variant, status, disabled state, and size. Functions
@@ -510,6 +598,35 @@ boolean or object `allowClear`. Local values take precedence.
 An explicit nested select record replaces the parent.
 AutoComplete uses the same settings and retains its
 `allowClear=false` default.
+
+## Popup motion
+
+`transitionName` defaults to `${ConfigProvider.prefixCls}-slide-up`.
+An empty string disables named motion. A nonempty `animation`
+takes precedence and uses `${selectPrefix}-dropdown-${animation}`.
+Custom names use consumer CSS. Set `theme.token.motion` to
+`false` to prepare and position the panel without an active effect.
+
+The inherited `choiceTransitionName` is available to semantic callbacks.
+rc-select 1.10.1 consumes the setting before passing attributes to the
+DOM. Changes to choices use the current immediate rendering.
+[React and browser checks](../../../tests/browser/select/choice-transition.spec.ts)
+
+The first opening uses `appear` and later openings use `enter`.
+Closing updates `aria-expanded` and disables pointer interaction
+as `leave` begins. Reopening during leave keeps the panel.
+The default Select list unmounts after leave. Once a custom
+popup has opened, Select retains it across later closes and
+when switching back to the default menu. AutoComplete retains
+its visited panel. Transform transitions on the fixed surface
+use an animation on that same node.
+
+Initially open Select and AutoComplete render a closed editor on
+the server. The first client opening keeps the hydrated editor
+and its focus. [React captures](../../../tests/reference/ant-design-select-popup-motion-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-popup-motion.spec.ts) ·
+[Hydration](../../../tests/browser/select/select-popup-motion-hydration.spec.ts) ·
+[SSR](../../../tests/package/select/select-popup-motion.ssr.test.ts)
 
 ## Icons and clearing
 
@@ -595,7 +712,7 @@ tags submission, `maxCount`, and keyboard hooks. Full original
 records are stored losslessly in gzip. The manifest lists
 hashes and independent runs, including an additional
 pure-menu run. Native editor, ref, buttons, localized names,
-and immediate closing are preserved. A separate manifest
+and immediate open-state updates are preserved. A separate manifest
 describes public React comparisons for plain empty content
 and parent-driven closing, alongside the original corpus.
 [Browser comparison](../../../tests/browser/select/select-icons.spec.ts) · [SSR](../../../tests/package/select/select-icons.ssr.test.ts) ·
@@ -723,7 +840,11 @@ values, and priorities are checked, and order stays strict for
 ordinary computed properties, author inline declarations, and DOM
 attributes. Both raw variants are kept. Existing native light
 scheme, private token aliases, and the exclusion of deprecated seed
-variables are accounted for separately. [CSSOM specification](https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle)
+variables are accounted for separately. The native popup stylesheet
+registers three scale properties. The editor must have their computed
+initial value of `1`. The browser check also verifies the exact
+`data-ant-select-popup-motion` marker in the settled popup's attribute
+order. [CSSOM specification](https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle)
 · [Deprecated seed variable exclusion](../design-tokens.md)
 
 Separate minified client and SSR builds of the public package
@@ -840,7 +961,7 @@ and renderer combinations remain partially covered.
 
 Replacement DOM, events, complete attributes and producer logs,
 refs, and cleanup are covered. The remaining Select and
-AutoComplete callback, search, and motion features are tracked
+AutoComplete callback and search features are tracked
 in the registry. [Browser tests](../../../tests/browser/select/select-components.spec.ts) · [SSR tests](../../../tests/package/select/select-components.ssr.test.ts)
 
 ## Tags
@@ -895,7 +1016,7 @@ that value remains valid. Clear clears pending search and reports
 The owner still controls search. React defers closing via MessageChannel.
 A quick Escape and Enter can select the original option with spaces.
 Enter after close completes trims input. Svelte retains immediate
-closing and first-option selection in uncontrolled mode. Both React
+updates to the open state and first-option selection in uncontrolled mode. Both React
 observations are retained in the manifest and tags tests alongside
 the earlier raw reference.
 
@@ -1037,6 +1158,10 @@ when disabled. The existing single label remains in the input,
 where React uses a separate span. [Raw metadata and events](../../../tests/browser/fixtures/ant-design-select-tag-render-reference.json)
 
 ## Selection limit
+
+The inherited `maxLength` is available to semantic callbacks. In Select,
+the native `maxlength` attribute remains the way to set a typing limit.
+[AutoComplete editor length](./auto-complete.md)
 
 `maxCount` caps selected values in multiple and tags modes.
 Single ignores it. At the limit, new options are disabled, and

@@ -49,6 +49,7 @@ export interface FormHooks<Values extends FormValues> {
   registerValidateMessages(getMessages: () => ValidateMessages | undefined): () => void;
   registerCallbacks(getCallbacks: FormCallbackProvider<Values>): () => void;
   subscribeStoreUpdates(listener: FormStoreListener): () => void;
+  registerResetObserver(reset: () => void): () => void;
   setControlledFields(updates: readonly FormFieldData[]): void;
   getWatchValues(): FormValueProjection<Values>;
   getFieldMessages(name: NamePath, kind: keyof ValidationMessages): readonly FormValidationMessage[];

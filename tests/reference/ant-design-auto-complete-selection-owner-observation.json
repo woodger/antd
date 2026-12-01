@@ -1,0 +1,106 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "2283727073d8251a26417f4a7c4a4cc0c0b83c13"
+  },
+  "scenario": "Choose Alpha. The owner synchronously installs a new onSelect callback and removes the option, or replaces it with the same key and label but new metadata. Each profile was repeated in both ports.",
+  "eventFields": {
+    "change": [
+      "listener",
+      "value",
+      "label",
+      "option metadata"
+    ],
+    "select": [
+      "listener",
+      "callback revision",
+      "value",
+      "label",
+      "option metadata"
+    ]
+  },
+  "react": [
+    {
+      "profile": "remove",
+      "events": [
+        [
+          "change",
+          "a",
+          "Alpha",
+          "original"
+        ],
+        [
+          "select",
+          0,
+          "a",
+          "Alpha",
+          "original"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "replace",
+      "events": [
+        [
+          "change",
+          "a",
+          "Alpha",
+          "original"
+        ],
+        [
+          "select",
+          0,
+          "a",
+          "Alpha",
+          "original"
+        ]
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "remove",
+      "events": [
+        [
+          "change",
+          "a",
+          "Alpha",
+          "original"
+        ],
+        [
+          "select",
+          1,
+          "a",
+          "Alpha",
+          "original"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "replace",
+      "events": [
+        [
+          "change",
+          "a",
+          "Alpha",
+          "original"
+        ],
+        [
+          "select",
+          1,
+          "a",
+          "Alpha",
+          "replacement"
+        ]
+      ],
+      "diagnostics": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Indicates Menu points and computes navigation commands. Groups affect the design, the keys of
 // action belong to the items and the substitution.
-import type { MenuItemType, MenuItem, MenuSubMenu, MenuMode } from './menu.types';
+import type { MenuExpandIcon, MenuItemType, MenuItem, MenuSubMenu, MenuMode } from './menu.types';
 
 export interface MenuEntry {
   key: string;
@@ -11,6 +11,27 @@ export interface MenuEntry {
   path: string[];
   level: number;
   children: MenuEntry[];
+}
+
+/** Zero and authored arrays occupy the extra slot even when their contents are empty. */
+export function hasMenuExtra(extra: MenuItem['extra']): boolean {
+  return Boolean(extra) || extra === 0;
+}
+
+/** The source resolves renderers and explicit hiding before comparing direct content. */
+export function resolveMenuExpandIcon(
+  local: MenuExpandIcon | undefined,
+  configured: MenuExpandIcon | undefined
+): MenuExpandIcon | undefined {
+  if (local === undefined) {
+    return configured;
+  }
+  if (typeof local === 'function' || local === null || local === false) {
+    return local;
+  }
+
+  return typeof configured === 'function' || configured === null || configured === false
+    ? configured : local;
 }
 
 // Builds a tree and a map of action keys for events and finding parents.

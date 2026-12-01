@@ -4,6 +4,7 @@
   import { getBreadcrumbPrefixCss } from './breadcrumb-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { breadcrumbEntries, breadcrumbHasContent } from './breadcrumb.engine';
   import { breadcrumbSemantics } from './breadcrumb-semantic.engine';
   import BreadcrumbEntry from './BreadcrumbEntry.svelte';
@@ -65,7 +66,9 @@
 </style>
 
 {#snippet value(node: BreadcrumbContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`breadcrumb-prefix:${componentPrefix}`} />{/if}<nav {...rest} bind:this={nativeElement} dir={config.direction} class={[
     `${componentPrefix} ant-breadcrumb-css-var`,

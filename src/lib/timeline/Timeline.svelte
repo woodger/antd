@@ -3,7 +3,8 @@
   import { setStepsComposition } from '../steps/steps-composition-context';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { mergeComponentSemantics } from '../style/semantic-style.engine';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { mergeComponentSemanticLayers } from '../style/semantic-style.engine';
   import { getTimelinePrefixCss } from './timeline-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -71,7 +72,7 @@
       }
     }
   );
-  let semantic = $derived(mergeComponentSemantics<keyof TimelineSlots, TimelineProps>(
+  let semantic = $derived(mergeComponentSemanticLayers<keyof TimelineSlots, TimelineProps>(
     config.timeline,
     info.props,
     ['root', 'item', 'itemWrapper', 'itemIcon', 'itemSection', 'itemHeader',
@@ -79,6 +80,10 @@
   ));
   let classes = $derived(semantic.classes);
   let slots = $derived(semantic.styles);
+  const stepStyles = $derived({
+    ...slots,
+    root: mergeInlineStyleLayers(componentTheme.style, slots.root)
+  });
   let names = $derived<TimelineSlots>({
     item: `${componentPrefix}-item`,
     itemTitle: `${componentPrefix}-item-title`,
@@ -175,4 +180,4 @@
     ).join(
       ' '
     )}
-  {rootClassName} classNames={combined} styles={{ ...slots, root: [componentTheme.style, slots.root].filter(Boolean).join(';') }} style={spanStyle} bind:nativeElement />
+  {rootClassName} classNames={combined} styles={stepStyles} style={spanStyle} bind:nativeElement />

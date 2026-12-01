@@ -3,6 +3,7 @@
   import { cardMetaSemantics } from './card-semantic.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useCard } from './card-context';
+  import RenderContent from '../RenderContent.svelte';
   import type { CardContent, CardMetaProps } from './card.types';
   let {
     avatar,
@@ -41,7 +42,9 @@
 </script>
 
 {#snippet value(node: CardContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 <div {...rest} bind:this={nativeElement} data-ant-card-meta
   class={[`${prefixCls}-meta`, className, config.cardMeta?.class, classes.root]} style={slots.root ?? ''}>

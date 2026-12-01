@@ -8,7 +8,9 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTabsPrefixCss } from './tabs-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { tabsSemantics } from './tabs-semantic.engine';
+  import { tabsBarStyleLayers, tabsBarStyleText, tabsSemantics } from './tabs-semantic.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getTabsAnimation } from './tabs-motion.engine';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTabsClickEvent } from './tabs.dom';
@@ -23,8 +25,9 @@
   import type { TabsProps } from './tabs.types';
 
   let {
-    items: sourceItems,
+    items: sourceItems = [],
     activeKey = $bindable<string | undefined>(),
+    activeKey: providedActiveKey,
     defaultActiveKey,
     onChange,
     onTabClick,
@@ -64,8 +67,11 @@
   let getPopupContainer = $derived(rest.getPopupContainer);
   let popupContainer = $derived(Object.hasOwn(rest, 'getPopupContainer')
     ? getPopupContainer : config.getPopupContainer);
+  const navigationDirection = $derived(Object.hasOwn(rest, 'direction')
+    ? rest.direction ?? 'ltr' : config.direction);
+  const rtl = $derived(navigationDirection === 'rtl');
   let attributes = $derived.by(() => {
-    const { getPopupContainer: _container, ...attributes } = rest;
+    const { getPopupContainer: _container, direction: _direction, ...attributes } = rest;
     return attributes;
   });
   const componentTheme = useComponentTheme('Tabs');
@@ -87,9 +93,11 @@
   let active = true;
   let rootId = $derived(id ?? `ant-tabs-${generatedId}`);
   let items = $derived(normalizeTabsItems(sourceItems));
-  let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? initialDefault));
+  let uncontrolledKey = $state<string>();
+  let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? uncontrolledKey ?? initialDefault));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
+  // Ant Design maps logical placement before applying the local rc-tabs direction.
   let placement = $derived(getTabsPlacement(
     tabPlacement ?? 'top',
     config.direction,
@@ -178,12 +186,12 @@
     transitionName: `${rootPrefixCls}-slide-up`,
     ...more
   });
-  let bar = $derived<TabsTabBarProps>({
+  let authoredBar = $derived<TabsTabBarProps<CSSStyle>>({
     id: rootId,
     activeKey: selectedKey,
     animated: animation,
     tabPosition: placement,
-    rtl: config.direction === 'rtl',
+    rtl,
     mobile: mobileDevice,
     editable: editable ? {
       onEdit: (action, info) => onEdit?.(action === 'add' ? info.event : info.key!, action),
@@ -209,6 +217,11 @@
       popup: classes.popup.root || undefined
     },
     styles: { ...slots, popup: slots.popup.root }
+  });
+  let bar = $derived(tabsBarStyleText(authoredBar));
+
+  $effect.pre(() => {
+    if (providedActiveKey !== undefined) uncontrolledKey = undefined;
   });
 
   $effect.pre(() => {
@@ -294,6 +307,8 @@
     }
 
     activeKey = key;
+    // A prop spread may replace the local assignment. A bound owner supplies its own result.
+    if (providedActiveKey === undefined && activeKey === key) uncontrolledKey = key;
     onChange?.(key);
   }
 </script>
@@ -313,11 +328,11 @@
 {#snippet defaultAdd()}<TabsEditIcon name="plus" />{/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet defaultTabBar(props: TabsTabBarProps)}
-  <TabsNav bar={props} context={navContext} />
+  <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} dir={config.direction}
-  data-ant-tabs-root
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
+  dir={navigationDirection} data-ant-tabs-root
   data-ant-tabs-prefix={hasCustomPrefix ? prefixCls : undefined}
   data-ant-tabs-global={hasCustomPrefix ? rootPrefixCls : undefined} class={[
     prefixCls,
@@ -329,25 +344,25 @@
     editable && `${prefixCls}-editable ${prefixCls}-editable-card`,
     centered && `${prefixCls}-centered`,
     (resolvedSize === 'small' || resolvedSize === 'large') && `${prefixCls}-${resolvedSize}`,
-    config.direction === 'rtl' && `${prefixCls}-rtl`,
+    rtl && `${prefixCls}-rtl`,
     config.tabs?.class,
     className,
     rootClassName,
     classes.root
-  ]} style={[componentTheme.style, slots.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, slots.root) || undefined}>
   {#if renderTabBar}{@render renderTabBar(bar, defaultTabBar)}
-  {:else}{@render defaultTabBar(bar)}{/if}
+  {:else}<TabsNav bar={authoredBar} context={navContext} />{/if}
   <div class={`${prefixCls}-body-holder`}><div bind:this={body} class={[
     `${prefixCls}-body`,
     `${prefixCls}-body-${placement}`,
     animation.tabPane && `${prefixCls}-body-animated`,
     classes.body
-  ]} style={slots.body}>
+  ]} style={inlineStyleText(slots.body) || undefined}>
     {#each items as item (item.key)}
       <TabsPanel {prefixCls} id={itemId(item.key, 'panel')} labelledBy={itemId(item.key, 'tab')} itemKey={item.key} active={selectedKey === item.key} children={item.children} forceRender={item.forceRender}
         destroyOnHidden={item.destroyOnHidden ?? rootDestroy}
         class={[classes.content, item.className].filter(Boolean).join(' ') || undefined}
-        style={[slots.content, item.style].filter(Boolean).join(';') || undefined}
+        style={mergeInlineStyleLayers(slots.content, item.style) || undefined}
         motion={animation.tabPaneMotion} motionEnabled={designTokens.token.motion} />
     {:else}<div data-ant-tabs-part="empty" class={`${prefixCls}-empty`}>{config.locale.emptyText}</div>{/each}
   </div></div>

@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLCanvasAttributes, SVGAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type QRCodeErrorLevel = 'L' | 'M' | 'Q' | 'H';
 export type QRStatus = 'active' | 'expired' | 'loading' | 'scanned';
@@ -48,21 +49,21 @@ export interface StatusRenderInfo {
   onRefresh?: () => void;
 }
 
-export interface QRCodeSlots {
-  root?: string;
-  cover?: string;
+export interface QRCodeSlots<SlotValue = string> {
+  root?: SlotValue;
+  cover?: SlotValue;
 }
 
 /** Callback receives allowed type/size/status/bordered/errorLevel/bgColor. */
-export type QRCodeSemantic = QRCodeSlots
-  | ((info: { props: QRCodeProps; }) => QRCodeSlots | undefined);
+export type QRCodeSemantic<SlotValue = string> = QRCodeSlots<SlotValue>
+  | ((info: { props: QRCodeProps; }) => QRCodeSlots<SlotValue> | undefined);
 
 /** Root/cover decoration; nested ConfigProvider.qrcode replaces the object in its entirety. */
 export interface QRCodeConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: QRCodeSemantic;
-  styles?: QRCodeSemantic;
+  styles?: QRCodeSemantic<CSSStyle>;
 }
 
 /** QRCode Ant Design 6.6.8 from canvas/SVG; children and title are not transferred to drawing. */
@@ -98,9 +99,9 @@ export interface QRCodeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style
   class?: string;
   rootClassName?: string;
   /** After semantic root; only width/height plain style are also transmitted canvas/SVG. */
-  style?: string;
+  style?: CSSStyle;
   classNames?: QRCodeSemantic;
-  styles?: QRCodeSemantic;
+  styles?: QRCodeSemantic<CSSStyle>;
   /** Compatible alias; native onclick has priority. */
   onClick?: HTMLAttributes<HTMLDivElement>['onclick'];
   /** Native root ref instead of React QRCodeRef; cleared at an empty value and unmount. */

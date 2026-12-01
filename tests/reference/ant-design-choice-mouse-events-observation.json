@@ -1,0 +1,683 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcSelect": "1.10.1",
+    "react": "18.3.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "d79069ff6fff3aa6c38619fe8b79f8aac52b3e68"
+  },
+  "scenario": {
+    "enter": "Move the physical pointer from a button outside the mount root to the editor or replacement root.",
+    "within": "Move the pointer from the editor to the trailing edge of the same selector.",
+    "popup": "Move the pointer to an option in the open list. In nested profiles getPopupContainer returns the selector itself.",
+    "outside": "Move the pointer to the first outside button.",
+    "svelteNativeProbe": "Attach native mouseenter and mouseleave listeners to the selector DOM for comparison. The public props remain unsupported in the Svelte baseline."
+  },
+  "react": [
+    {
+      "family": "select",
+      "kind": "default",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "editor",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "root",
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "default",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "editor",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "root",
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "family": "select",
+      "kind": "default",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "editor",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "root",
+      "steps": {
+        "enter": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "default",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "editor",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "root",
+      "steps": {
+        "enter": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [],
+        "within": [],
+        "popup": [],
+        "outside": []
+      },
+      "diagnostics": []
+    }
+  ],
+  "svelteNativeProbe": [
+    {
+      "family": "select",
+      "kind": "default",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "editor",
+      "popupInsideRoot": false,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": false
+          }
+        ],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "root",
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "select",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "default",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "editor",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "root",
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "family": "auto-complete",
+      "kind": "nested",
+      "popupInsideRoot": true,
+      "steps": {
+        "enter": [
+          {
+            "type": "mouseenter",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ],
+        "within": [],
+        "popup": [],
+        "outside": [
+          {
+            "type": "mouseleave",
+            "currentTargetIsOwner": true,
+            "relatedTargetIsOutsideButton": true
+          }
+        ]
+      },
+      "diagnostics": []
+    }
+  ],
+  "additionalReact": {
+    "scenario": {
+      "within-popup": "Move from the first option to the next option.",
+      "return": "Move the pointer back to the selector editor.",
+      "direct-popup": "Move to the popup from outside the selector.",
+      "exit-popup": "Move from the popup to the outside button.",
+      "root-own": "Pass both an owner callback and a callback on the authored replacement root.",
+      "pagination": "Pass the owner callbacks through showSizeChanger with two numeric options."
+    },
+    "cases": [
+      {
+        "profile": {
+          "family": "select",
+          "kind": "nested"
+        },
+        "steps": {
+          "enter": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "popup": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "within-popup": [],
+          "return": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "outside": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "direct-popup": [],
+          "exit-popup": []
+        },
+        "diagnostics": []
+      },
+      {
+        "profile": {
+          "family": "auto-complete",
+          "kind": "default"
+        },
+        "steps": {
+          "enter": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "popup": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "within-popup": [],
+          "return": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "outside": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "direct-popup": [],
+          "exit-popup": []
+        },
+        "diagnostics": []
+      },
+      {
+        "profile": {
+          "family": "pagination",
+          "kind": "default"
+        },
+        "steps": {
+          "enter": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "popup": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "within-popup": [],
+          "return": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "outside": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ],
+          "direct-popup": [],
+          "exit-popup": []
+        },
+        "diagnostics": []
+      },
+      {
+        "profile": {
+          "family": "select",
+          "kind": "root-own"
+        },
+        "steps": {
+          "enter": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            },
+            {
+              "listener": "native",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "outside": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            },
+            {
+              "listener": "native",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "profile": {
+          "family": "auto-complete",
+          "kind": "root-own"
+        },
+        "steps": {
+          "enter": [
+            {
+              "listener": "owner",
+              "type": "mouseenter",
+              "owner": true
+            },
+            {
+              "listener": "native",
+              "type": "mouseenter",
+              "owner": true
+            }
+          ],
+          "outside": [
+            {
+              "listener": "owner",
+              "type": "mouseleave",
+              "owner": true
+            },
+            {
+              "listener": "native",
+              "type": "mouseleave",
+              "owner": true
+            }
+          ]
+        },
+        "diagnostics": []
+      }
+    ]
+  }
+}

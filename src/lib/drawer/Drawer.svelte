@@ -14,7 +14,7 @@
   import { useWatermarkPanel } from '../watermark/watermark-context';
   import { createDrawerDialog, type DrawerTransitionOptions } from './drawer.dom';
   import type { CssMotionState } from '../motion/css-motion.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
     DEFAULT_DRAWER_PUSH_DISTANCE, DEFAULT_DRAWER_SIZE,
     getDrawerPushDistance, getDrawerPushOffset, getDrawerSize, isDrawerHorizontal,
@@ -109,11 +109,11 @@
   let maskCss = $state.raw<CssMotionState>({});
   let maskRequested = $state(false);
   let maskSeen = $state(false);
-  const wrapperStyle = $derived(serializeInlineStyleLayers([
+  const wrapperStyle = $derived(inlineStyleText(
     panelCss.style,
     pushOffset && `translate:${pushOffset}`,
     styles.wrapper
-  ]));
+  ) || undefined);
   const watermarkPanel = useWatermarkPanel();
   const generatedId = $props.id();
   let dialog = $state<HTMLDialogElement>();
@@ -161,18 +161,18 @@
     movingOrVisibleMask || maskMotion.forceRender
     || maskMotion.removeOnLeave === false && (!maskMotion.leavedClassName || maskSeen)
   ) : interaction.mask.enabled);
-  const maskStyle = $derived(serializeInlineStyleLayers([
+  const maskStyle = $derived(inlineStyleText(
     maskCss.style,
     maskMotion && !movingOrVisibleMask && !maskAfterLeave ? 'display:none' : undefined,
     styles.mask
-  ]));
-  const dialogStyle = $derived([
+  ) || undefined);
+  const dialogStyle = $derived(inlineStyleText(
     componentTheme.style,
     layer.style,
     styles.root,
     style,
     rootStyle
-  ].filter(Boolean).join(';') || undefined);
+  ) || undefined);
   const container = createDialogContainer(() => ({
     component: 'drawer',
     open,
@@ -181,13 +181,11 @@
     resolveWhenClosed: !destroyOnHidden || closing || forceRender,
     portalByDefault: !interaction.native && (open || closing),
     style: dialogStyle,
-    onPointerDown: event => {
-      backdropPointer = interaction.mask.enabled && event.button === 0 && isBackdrop(event)
-        ? event.pointerId : undefined;
-    },
+    onPointerDown: handlePointerDown,
     onPointerUp: handlePointerUp,
     onPointerCancel: () => { backdropPointer = undefined; }
   }));
+  const localContainer = $derived(getContainer === false || container.target !== undefined);
   const scrollUnlocked = $derived.by(() => {
     if (!interaction.mask.enabled) return true;
     if (interaction.native) return false;
@@ -209,6 +207,7 @@
       () => interaction,
       {
         getSection: () => sectionNode,
+        getStyle: () => dialogStyle,
         getOptions: getTransitionOptions,
         paint: paintMotion,
         maskVisibility: syncMaskVisibility
@@ -289,6 +288,8 @@
     // Changing mask or focusable must update the mode of an open dialog.
     void interaction;
     void transitionOptions;
+    void dialogStyle;
+    void localContainer;
     if (!node || !current || !container.connected || !node.isConnected) {
       return;
     }
@@ -350,8 +351,18 @@
       requestClose(event);
   }
 
+  function handlePointerDown(event: PointerEvent) {
+    if (event.button === 0 && event.target === dialog && runtime?.projected) {
+      // Clicking the transparent native backdrop must leave the active control focused.
+      event.preventDefault();
+    }
+    backdropPointer = interaction.mask.enabled && event.button === 0 && isBackdrop(event)
+      ? event.pointerId : undefined;
+  }
+
   function isBackdrop(event: PointerEvent) {
-    return event.target === dialog
+    // The native backdrop retargets clicks to the dialog even beyond a local mask.
+    return event.target === dialog && !runtime?.projected
       || event.target instanceof HTMLElement
       && event.target.hasAttribute('data-ant-drawer-mask')
       && event.target.parentElement === dialog;
@@ -393,9 +404,12 @@
   }
   .ant-svelte-drawer[data-ant-drawer-maskless] { pointer-events: none; }
   .ant-svelte-drawer > [data-ant-drawer-mask-passive] { pointer-events: none; }
-  .ant-svelte-drawer[data-ant-drawer-inline] {
+  .ant-svelte-drawer[data-ant-drawer-local] {
+    width: auto;
+    height: auto;
+  }
+  .ant-svelte-drawer[data-ant-drawer-inline]:not(:modal) {
     position: absolute;
-    height: 100%;
   }
   .ant-svelte-drawer:not([open]) { display: none; }
   .ant-svelte-drawer::backdrop { background: transparent; }
@@ -463,7 +477,8 @@
   data-ant-drawer-prefix={componentPrefix}
   data-ant-drawer-placement={placement}
   data-ant-drawer-maskless={!interaction.mask.enabled || undefined}
-  data-ant-drawer-inline={!interaction.native && getContainer === false || undefined}
+  data-ant-drawer-inline={getContainer === false || undefined}
+  data-ant-drawer-local={localContainer || undefined}
   data-ant-dialog-unlocked={scrollUnlocked || undefined}
   closedby="closerequest"
   tabindex={interaction.native ? undefined : -1}
@@ -502,11 +517,11 @@
         `${componentPrefix}-resizable-dragger-${horizontal ? 'horizontal' : 'vertical'}`,
         resizing && `${componentPrefix}-resizable-dragger-dragging`,
         classes.dragger
-      ]} style={styles.dragger} {@attach connectResizeHandle}></div>{/if}
+      ]} style={inlineStyleText(styles.dragger) || undefined} {@attach connectResizeHandle}></div>{/if}
       {#snippet section()}
         <div {...sectionEvents} data-ant-drawer-section
           class={[`${componentPrefix}-section`, config.drawer?.class, classes.section]}
-          style={styles.section} {@attach bindPanel} {@attach watermarkPanel}
+          style={inlineStyleText(styles.section) || undefined} {@attach bindPanel} {@attach watermarkPanel}
           ontransitionend={event => runtime?.end('panel', event)}
           onanimationend={event => runtime?.end('panel', event)}>
           <DrawerPanel {props} prefix={componentPrefix} {titleId} {requestClose} />

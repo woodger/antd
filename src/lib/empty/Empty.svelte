@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { connectFeedbackFocus } from '../feedback.dom';
@@ -55,16 +57,17 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: EmptySemanticSlots = {};
-    const slots: EmptySemanticSlots = {};
+    const slots: EmptySemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'image', 'description', 'footer'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
+      const root = slot === 'root';
+      slots[slot] = mergeInlineStyleLayers(
         inheritedStyles?.[slot],
-        slot === 'root' && config.empty?.style,
+        root ? config.empty?.style : undefined,
         localStyles?.[slot],
-        slot === 'root' && style
-      ].filter(Boolean).join(';');
+        root ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -127,9 +130,9 @@
     mergedImage === 'simple' && `${prefix}-normal`,
     config.direction === 'rtl' && `${prefix}-rtl`,
     className, rootClassName, semantics.classes.root
-  ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}>
   {#if mergedImage !== false}<div class={[`${prefix}-image`, semantics.classes.image]}
-    data-ant-empty-part="image" style={semantics.styles.image || undefined} aria-hidden="true" inert>
+    data-ant-empty-part="image" style={inlineStyleText(semantics.styles.image) || undefined} aria-hidden="true" inert>
     {#if mergedImage === 'default' || mergedImage === 'simple'}<BuiltinImage
       simple={mergedImage === 'simple'} />
     {:else if typeof mergedImage === 'string'}<img src={mergedImage} draggable={false}
@@ -138,12 +141,12 @@
     {:else if typeof mergedImage !== 'boolean'}{mergedImage ?? ''}{/if}
   </div>{/if}
   {#if hasDescription}<div class={[`${prefix}-description`, semantics.classes.description]}
-    data-ant-empty-part="description" style={semantics.styles.description || undefined}>
+    data-ant-empty-part="description" style={inlineStyleText(semantics.styles.description) || undefined}>
     {#if typeof content === 'function'}{@render content()}
     {:else if typeof content !== 'boolean'}{content}{/if}
   </div>{/if}
   {#if hasChildren}<div class={[`${prefix}-footer`, semantics.classes.footer]}
-    data-ant-empty-part="footer" style={semantics.styles.footer || undefined}>
+    data-ant-empty-part="footer" style={inlineStyleText(semantics.styles.footer) || undefined}>
     {#if typeof children === 'function'}{@render children()}
     {:else if typeof children !== 'boolean'}{children}{/if}
   </div>{/if}

@@ -3,6 +3,8 @@
 import { getTabsMotionClassName } from './tabs-motion.engine';
 import type { TabsMotionEvent, TabsPaneMotion } from './tabs-motion.types';
 import { createCssMotionFrame } from '../motion/css-motion-frame.dom';
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 
 type MotionStatus = 'appear' | 'enter' | 'leave';
 type MotionStep = 'prepare' | 'start' | 'active';
@@ -10,7 +12,7 @@ type MotionStep = 'prepare' | 'start' | 'active';
 export interface TabsPaneMotionState {
   running: boolean;
   className?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** CSSMotion phases without React: own end events, two RAF and cancellation stale prepare/deadline. */
@@ -29,7 +31,7 @@ export function createTabsPaneMotion(
   let notified = false;
   let status: MotionStatus | undefined;
   let step: MotionStep | undefined;
-  let style: string | undefined;
+  let style: CSSStyle | undefined;
   let deadline: number | undefined;
   let visibleTimer: number | undefined;
   let revision = 0;
@@ -148,7 +150,7 @@ export function createTabsPaneMotion(
           return;
         }
         style = handlers().prepare
-          ? ['transition:none', result].filter(Boolean).join(';') : result || undefined;
+          ? mergeInlineStyleLayers('transition:none', result || undefined) : result || undefined;
         update(true);
         if (!active || current !== revision) {
           return;

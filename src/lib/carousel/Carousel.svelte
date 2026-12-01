@@ -2,6 +2,7 @@
   import { onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getCarouselPrefixCss } from './carousel-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -40,7 +41,7 @@
   const hasCustomPrefix = $derived(prefixCls !== 'ant-carousel' || rootPrefixCls !== 'ant');
   let prefixCss = $derived(runtimeStyles && getCarouselPrefixCss(prefixCls, rootPrefixCls));
   let className = $derived([props.class, config.carousel?.class].filter(Boolean).join(' '));
-  let style = $derived([config.carousel?.style, props.style].filter(Boolean).join(';'));
+  let style = $derived(inlineStyleText(config.carousel?.style, props.style));
   let duration = $derived(typeof props.autoplay === 'object' && props.autoplay.dotDuration
     ? `--dot-duration:${props.autoplaySpeed ?? 3000}ms` : undefined);
   let didReset = false;
@@ -104,7 +105,9 @@
   {#if settings.regular}
     <div class={['regular', 'slider', className]}>
       {#each items as item}
-        <div {...item.attributes} class={item.class} style={`${item.style ?? ''};${item.width === undefined ? '' : `width:${typeof item.width === 'number' ? `${item.width}px` : item.width}`}`}>
+        {@const width = typeof item.width === 'number' ? `${item.width}px` : item.width}
+        <div {...item.attributes} class={item.class}
+          style={inlineStyleText(item.style, width === undefined ? undefined : `width:${width}`)}>
           <CarouselContent value={item.children} />
         </div>
       {/each}

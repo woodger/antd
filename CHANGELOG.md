@@ -7,6 +7,159 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Added
+
+- Expose `Splitter.Panel`, `Table.Column`, `Table.ColumnGroup`, and the
+  standalone `Transfer.List`, `Transfer.Search`, and `Transfer.Operation` components.
+- Support `popupAlign` and `builtinPlacements` in Select, Cascader, and date and time pickers.
+- Support named popup transitions in Select, Cascader, ColorPicker, and date and time pickers.
+- Align picker panels, palettes, menus, suggestions, and overlays inside custom portal containers.
+- Support labeled page-size choices in Pagination.
+- Support Cascader token separators and selector focus and mouse callbacks.
+- Support focus-triggered opening in Select and AutoComplete through `showAction`.
+- Support `maxLength` on AutoComplete, including authored editors.
+- Support direct `popupStyle` on Select, AutoComplete, and the Pagination size changer.
+- Support Cascader's inherited selector settings and multiple-search limit.
+- Support authored Cascader suffixes and clear button labels.
+- Infer Cascader option, path, and editor types in semantic callbacks.
+- Open date and time pickers from their selectors and report native selector mouse events.
+- Support nullable panel dates and independent endpoint views in date and time pickers.
+- Support DatePicker and RangePicker editor key callbacks and their confirmation order.
+- Report editor and popup focus through DatePicker and RangePicker callbacks.
+- Animate Collapse panels with the pinned height and opacity transitions.
+- Allow Tabs to start and return to an empty set with `items` omitted.
+- Support local navigation direction in Tabs and Card.
+- Support custom More popup prefixes in Tabs and Card.
+- Support custom Cascader editors through `components.input`.
+- Render structured InputNumber affixes and step icons.
+- Render structured Cascader labels, tag summaries, and icons across the field and panel.
+- Support typed multiple selection in the standalone TimePicker.
+- Render structured Descriptions titles, extras, labels, and values.
+- Render direct Menu expand icons and inherit branch overrides through nested submenus.
+- Render structured Menu icons, extras, tooltip titles, and overflow indicators.
+- Render structured Pagination navigation icons and quick-jump labels.
+- Render structured ColorPicker preset labels in their collapsible headings.
+- Render structured Checkbox, Radio, and Switch labels, including group options.
+- Flatten authored Space and Space.Compact child lists and render structured separators and addons.
+- Render structured Anchor link titles in navigation and retain them in click callbacks.
+- Render structured Breadcrumb titles, separators, dropdown icons, and menu labels.
+- Accept authored Avatar.Group children in the visible group and overflow popup.
+- Render structured Tabs and Card slots, including panel content and overflow controls.
+- Render structured Statistic slots and formatter output.
+- Render structured Divider labels.
+- Render structured Avatar icons and fallback content.
+- Render structured Badge.Ribbon captions and children.
+- Render structured Badge counts and status text.
+- Render structured Segmented option labels and icons.
+- Render structured Progress formatter output in indicators and small-circle tooltips.
+- Render structured Rate characters in both star layers.
+- Render structured preset labels in date and time pickers.
+- Render structured Slider mark labels in single and range mode.
+- Accept Snippets and structured content from Slider tooltip formatters.
+- Accept CSS objects in BorderBeam layer styles and provider defaults.
+- Accept CSS objects in Listy and its provider, including row and group header styles.
+- Accept CSS objects in Tree motion callbacks and event styles.
+- Accept CSS objects on Mentions options and retain them in selection callbacks.
+- Accept CSS objects in the public Select and AutoComplete option types.
+- Accept CSS objects in Typography, its actions, and its text editor.
+- Accept CSS objects on TreeSelect data and declarative nodes.
+- Accept CSS objects in Tree and DirectoryTree styles, including per-node styles.
+- Accept CSS objects in Transfer and its standalone list and action styles.
+- Accept CSS objects in FloatButton, Group, and BackTop styles.
+- Accept CSS objects in Image, its progress placeholder, and PreviewGroup styles.
+- Accept CSS objects in Carousel styles and the original slides in responsive unslick mode.
+- Accept CSS objects in Tag and its checkable members, including group option styles.
+- Accept CSS objects in Calendar root, header, panel, and cell styles.
+- Accept CSS objects in QRCode root and status cover styles.
+- Accept CSS objects in ColorPicker trigger and palette styles.
+- Accept CSS objects in InputNumber styles, including the editor, affixes, and controls.
+- Accept CSS objects in Rate and Segmented styles, including Segmented items, labels, and icons.
+- Accept CSS objects in Progress and Slider styles, including SVG paths, marks, and dots.
+- Accept CSS objects in Checkbox, Radio, and Switch styles, including group option styles.
+- Accept CSS objects in Avatar, AvatarGroup, Badge, Badge.Ribbon, and Skeleton styles.
+- Accept CSS objects in Alert, Divider, Statistic, and StatisticTimer styles.
+- Accept CSS objects in Empty, Result, and Spin, including provider and semantic styles.
+- Accept CSS objects in Tour mask, step, panel, and button styles.
+- Accept CSS objects in App and Watermark wrapper styles.
+- Accept CSS objects in Splitter and Masonry, including panel, dragger, and item styles.
+- Accept CSS objects in Collapse, including provider slots and panel styles.
+- Accept CSS objects in Card, Meta, Grid, and Descriptions, including cell styles.
+- Accept CSS objects in Flex, Space, and Layout, including Compact, Addon, and Sider styles.
+- Accept CSS objects in Message and Notification styles, including provider and holder layers.
+- Accept CSS objects in Drawer and its provider styles.
+- Accept CSS objects in Modal, confirmations, and their provider styles.
+- Accept CSS objects in Affix and its provider styles.
+- Accept CSS objects in Tabs panel motion callbacks and event styles.
+- Accept CSS objects in Tabs semantic styles, panel styles, and More overlay styles.
+- Accept CSS objects in Steps and Timeline styles, including item and icon layers.
+- Accept CSS objects in Anchor's public style types.
+- Accept CSS objects in Breadcrumb's public style types.
+- Accept CSS objects in Dropdown semantic styles and provider defaults.
+- Accept CSS objects in Menu semantic slots, item styles, and submenu popup styles.
+- Accept CSS objects in Mentions' public style types.
+- Accept CSS objects in TreeSelect's control and popup styles.
+- Accept CSS objects in date and time picker styles, including ranges.
+- Accept CSS objects in Cascader's control and popup styles.
+- Accept CSS objects from Table row and cell attribute callbacks.
+- Accept CSS objects in Table and Pagination styles, including Table's pager slots.
+- Accept CSS objects in Tooltip, Popover, and Popconfirm semantic styles and provider defaults.
+- Accept CSS objects on Row and Col, including the Form label and control columns.
+- Accept CSS objects in Form and FormItem styles, including provider slots.
+- Support the FormItem onReset callback with the source field reset order.
+- Render nested content arrays in Popover, Popconfirm, and AvatarGroup's
+  overflow panel, with the popup cache applying to the array entries.
+- Support nested labels and icons in Button, FloatButton and its members,
+  and Popconfirm actions, including custom loading indicators.
+- Render direct FloatButton tooltip arrays as Tooltip content.
+- Support nested content and direct footers in Modal and its confirmations.
+- Render nested content arrays in Message, Notification, and their App APIs.
+- Infer Cascader and Panel path types from the option value field, including
+  nullable values.
+- Accept the inherited `choiceTransitionName` in Cascader, Select, and
+  AutoComplete, with the same semantic and DOM boundaries as rc-select.
+- Accept CSS objects in the Input family's `style`, `styles`, and provider styles.
+- Accept CSS objects in Button's direct and provider styles, including Search's
+  built-in search button.
+- Accept the `success` and `validating` status values in the Input family's
+  public types.
+
+### Fixed
+
+- Preserve date and time picker callback order when the owner replaces handlers
+  or removes the picker during selection or navigation.
+- Keep the last visible date and time panel state during the closing animation
+  and restore manual clock-column scroll on reopen.
+- When the owner closes a DatePicker with time, restore the accepted value with
+  `needConfirm` and submit the draft with `needConfirm={false}`.
+- Complete selection notifications when the owner updates or removes Select,
+  AutoComplete, TreeSelect, Cascader, or Mentions.
+- Keep declarative Table columns inside the server markup boundary.
+- Keep Drawer clipping and panel placement inside custom overflow containers.
+- Keep Card's nested tab selection under owner control until its key changes.
+- Keep Cascader paths distinct when option values share the same joined string.
+- Preserve the authored presence of `multiple` in Cascader semantic callbacks.
+- Apply numeric page sizes from aliased Select option values.
+- Give authored picker panel, footer, and cell controls native pointer focus.
+- Preserve uncontrolled Tabs selection when the owner updates other props.
+- Match single Slider tooltip and handle styling to the rendered thumb's hover area.
+- Keep the trigger's FormItem and Compact styling out of Tooltip, Popover, and Popconfirm content.
+- Infer the CheckableTagGroup onChange value in Svelte templates when multiple is omitted.
+- Keep an AvatarGroup popover open while its nested Image preview opens and closes.
+- Keep the initial TextArea caret at the start when the field has a default value.
+- Apply the inherited FormItem status to OTP cells when its status is empty.
+- Retain local Input, TextArea, Input.Password, and Input.Search drafts across
+  updates to props supplied through spreads.
+- Preserve current Input, Input.Search, and TextArea text on native form reset,
+  following the original number and password rules.
+- Pass grouped page-size options to Pagination's Select `onChange` on a
+  selection change.
+- Clear stale Message and Notification views when App replaces its root.
+- Restore the active `getTooltipContainer` prop for Tooltip, Popover,
+  Popconfirm, and their delegated options. Slider follows the upstream
+  precedence that puts the provider ahead of this getter.
+
 ## [0.1.2]
 
 ### Added

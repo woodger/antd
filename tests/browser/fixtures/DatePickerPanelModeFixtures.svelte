@@ -3,7 +3,7 @@
 
   export interface PickerModeProfile {
     id: string;
-    mode: DatePickerMode | RangePickerMode;
+    mode?: DatePickerMode | RangePickerMode;
     picker?: DatePickerPicker;
     range?: boolean;
     multiple?: boolean;
@@ -11,7 +11,9 @@
     accept?: boolean;
     controlView?: boolean;
     withoutPreview?: boolean;
+    withoutDefaultPanel?: boolean;
     needConfirm?: boolean;
+    recordConfirmation?: boolean;
     open?: boolean;
     min?: string;
     max?: string;
@@ -117,7 +119,7 @@
           open={profile.open}
           showTime={profile.showTime}
           defaultValue={dates}
-          defaultPickerValue={rangePanels}
+          defaultPickerValue={profile.withoutDefaultPanel ? undefined : rangePanels}
           needConfirm={profile.needConfirm}
           {minDate} {maxDate} {disabledDate}
           getPopupContainer={server ? readServerPortal : undefined}
@@ -163,6 +165,7 @@
           onPickerValueChange={(date, info) => report('picker', encode(date), info)}
           onPanelChange={panelChange}
           onChange={(date, text) => report('change', encode(date), text)}
+          onOk={profile.recordConfirmation ? date => report('ok', encode(date)) : undefined}
         />
       {/if}
     </div>

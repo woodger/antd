@@ -13,6 +13,8 @@
   import { serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
   import { messageHolderKey } from './message.model.svelte.js';
   import { resolveMessageHolder } from './message-semantic.engine';
+  import { noticeSurfaceStyleLayers } from '../notice/notice-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createNoticeContainer } from '../notice/notice-container.model.svelte';
   import { createNoticeClock } from '../notice/notice.dom';
   import type { MessageHolderProps } from './message.types';
@@ -46,23 +48,22 @@
   let expanded = $derived(stack && (hovering || activeCount <= threshold));
   let collapsed = $derived(stack && !expanded);
   let stackSizes = $state.raw({ width: 0, height: 0 });
+  let listContentStyle = $derived(inlineStyleText(appearance.styles.listContent) || undefined);
   let stackStyle = $derived(stack ? serializeInlineStyleLayers([
-    appearance.styles.listContent,
+    listContentStyle,
     [
       ['--top-notificiation-width', `${stackSizes.width}px`],
       ['--top-notificiation-height', `${stackSizes.height}px`],
       ['--ant-svelte-message-depth', `${Math.max(0, Math.min(activeCount, threshold) - 1) * 8}px`]
     ]
-  ]) : appearance.styles.listContent);
+  ]) : listContentStyle);
   let resolvedTop = $derived(
     typeof top === 'number'
       ? `${Number.isFinite(top) && top >= 0 ? top : 8}px`
       : top.trim() || '8px'
   );
   let rootLayers = $derived<readonly InlineStyleLayer[]>([
-    componentTheme.style,
-    appearance.styles.list,
-    style,
+    ...noticeSurfaceStyleLayers(componentTheme.style, appearance.styles.list, style),
     [['--notification-top', resolvedTop]]
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));

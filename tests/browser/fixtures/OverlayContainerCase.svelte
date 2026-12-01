@@ -14,6 +14,7 @@
   } from '@woodger/antd';
   import type { OverlayContainerCase } from './overlay-container-presets';
   import OverlayContainerContent from './OverlayContainerContent.svelte';
+  import OverlayContainerDelegates from './OverlayContainerDelegates.svelte';
 
   let {
     sample,
@@ -61,8 +62,24 @@
     if (sample.resetTheme) options.theme = { inherit: false, token: { motion: false } };
     return options;
   });
+  let aliasOptions = $derived.by<Pick<TooltipProps, 'getTooltipContainer'>>(() => {
+    if (!sample.alias) {
+      return {};
+    }
+
+    void revision;
+    const target = alternate ? 'child' : 'alias';
+    return {
+      getTooltipContainer: trigger => {
+        record('alias', trigger);
+        return trigger.ownerDocument.getElementById(`overlay-${target}`)!;
+      }
+    };
+  });
   let localOptions = $derived.by(() => {
-    const options: Pick<TooltipProps, 'getPopupContainer'> = {};
+    const options: Pick<TooltipProps, 'getPopupContainer' | 'getTooltipContainer'> = {
+      ...aliasOptions
+    };
     if (sample.local === 'undefined') {
       options.getPopupContainer = undefined;
     }
@@ -75,7 +92,7 @@
     return options;
   });
   let tooltipOptions = $derived.by(() => {
-    const options: SliderTooltipConfig = { open: opened };
+    const options: SliderTooltipConfig = { open: opened, ...aliasOptions };
     if (sample.tooltip === 'undefined') {
       options.getPopupContainer = undefined;
     }
@@ -88,14 +105,17 @@
     return options;
   });
 
+  /** Records the native anchor received by the selected public callback. */
   function record(getter: string, trigger?: HTMLElement) {
     untrack(() => {
       onCall?.();
+      const owner = trigger?.closest<HTMLElement>('[data-overlay-delegate]');
       calls.push({
         getter,
         trigger: trigger?.getAttribute('data-overlay-trigger')
           ?? (trigger?.classList.contains('ant-slider-handle') ? 'slider-handle'
-            : trigger?.classList.contains('ant-typography') ? 'typography' : 'other'),
+            : trigger?.classList.contains('ant-typography') ? 'typography'
+            : owner?.dataset.overlayDelegate ?? 'other'),
         tag: trigger?.tagName.toLowerCase() ?? 'none'
       });
     });
@@ -117,6 +137,7 @@
 <div id="overlay-child" data-overlay-container="child"></div>
 <div id="overlay-local" data-overlay-container="local"></div>
 <div id="overlay-tooltip" data-overlay-container="tooltip"></div>
+{#if sample.alias}<div id="overlay-alias" data-overlay-container="alias"></div>{/if}
 <div id="overlay-shadow" data-overlay-container="shadow" {@attach element => {
   const root = element.attachShadow({ mode: 'open' });
   const style = element.ownerDocument.createElement('style');
@@ -162,8 +183,11 @@
             children="A long typography label which needs a tooltip for its full content" />
         {:else if sample.component === 'slider-range'}
           <Slider range defaultValue={[20, 60]} tooltip={tooltipOptions} />
-        {:else}
+        {:else if sample.component === 'slider'}
           <Slider defaultValue={30} tooltip={tooltipOptions} />
+        {:else}
+          <OverlayContainerDelegates component={sample.component} {opened} {localOptions}
+            formDefaults={sample.formDefaults} />
         {/if}
       {/if}
     </ConfigProvider>

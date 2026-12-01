@@ -6,6 +6,7 @@ import {
   getDrawerMotionDuration, getDrawerTransform, type DrawerInteraction
 } from './drawer.engine';
 import { connectDialogFocus } from '../dialog/dialog-focus.dom';
+import { connectDrawerLayout } from './drawer-layout.dom';
 import { createDrawerMotion } from './drawer-motion.dom';
 import type { DrawerMotionConfig, DrawerPlacement } from './drawer.types';
 
@@ -19,6 +20,7 @@ export interface DrawerTransitionOptions {
 
 interface DrawerMotionBinding {
   getSection(): HTMLDivElement | undefined;
+  getStyle(): string | undefined;
   getOptions(): DrawerTransitionOptions;
   paint(surface: 'panel' | 'mask', state: CssMotionState, commit?: boolean): void;
   maskVisibility(visible: boolean, present: boolean): void;
@@ -43,6 +45,7 @@ export function createDrawerDialog(
   const wrapper = contentWrapper;
   const view = documentView;
   const focus = connectDialogFocus(dialog, getInteraction);
+  const layout = connectDrawerLayout(dialog, view, binding.getStyle);
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const panel = createDrawerMotion(view, () => wrapper, binding.getSection, (state, commit) =>
     binding.paint('panel', state, commit));
@@ -88,6 +91,7 @@ export function createDrawerDialog(
 
     phase = 'closed';
     const restore = focus.close();
+    layout.reset();
     const settledRevision = revision;
     try {
       onSettled(false);
@@ -139,6 +143,7 @@ export function createDrawerDialog(
     mask.cancelNative();
     onClosing(!open);
     if (open && !dialog.open) focus.open();
+    layout.sync();
 
     const timing = nativeTiming();
     if (!cssTransition) {
@@ -215,11 +220,14 @@ export function createDrawerDialog(
       if (!dialog.open || phase === 'closing') {
         begin(true, placement, options);
       }
-      else if (side !== placement && !cssTransition) {
-        revision++;
-        panel.cancelNative();
-        mask.cancelNative();
-        if (phase === 'opening') finishWithoutMotion(true);
+      else {
+        layout.sync();
+        if (side !== placement && !cssTransition) {
+          revision++;
+          panel.cancelNative();
+          mask.cancelNative();
+          if (phase === 'opening') finishWithoutMotion(true);
+        }
       }
     }
     else if (dialog.open && phase !== 'closing') {
@@ -245,6 +253,7 @@ export function createDrawerDialog(
 
   return {
     sync,
+    get projected() { return layout.projected; },
     /** The owner's semantic style takes precedence over the built-in effect. */
     syncStyles() {
       panel.syncStyles();
@@ -269,6 +278,7 @@ export function createDrawerDialog(
       mask.reset();
       binding.maskVisibility(false, visited);
       onClosing(false);
+      layout.reset();
       focus.close()?.();
     },
     /** Disconnects both surfaces and releases an open dialog when unmounting. */
@@ -278,6 +288,7 @@ export function createDrawerDialog(
       reducedMotion.removeEventListener('change', handleReducedMotion);
       panel.destroy();
       mask.destroy();
+      layout.reset();
       focus.close()?.();
     }
   };

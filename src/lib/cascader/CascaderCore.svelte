@@ -1,18 +1,25 @@
-<script lang="ts" generics="OptionType extends CascaderOption = CascaderOption, Multiple extends boolean = false">
+<script lang="ts" generics="
+  OptionType extends CascaderOptionData = CascaderOption,
+  Multiple extends boolean = false,
+  ValueField extends string = string,
+  EditorElement extends HTMLElement = HTMLInputElement
+">
   // Manages selected paths, search, and expanded Cascader columns. The popup and panel share one
   // option index.
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type { Snippet } from 'svelte';
   import type {
-    CascaderContent,
-    CascaderOption,
+    CascaderInternalPath,
     CascaderOmittedTag,
-    CascaderPath,
+    CascaderOption,
+    CascaderOptionData,
+    CascaderPathSegment,
     CascaderProps,
-    CascaderRawValue,
     CascaderSearchConfig,
-    CascaderSemanticValue,
-    CascaderValue
+    CascaderSemanticInfo,
+    CascaderSlots,
+    CascaderStyleSlots
   } from './cascader.types';
   import {
     cascaderChecks,
@@ -27,6 +34,7 @@
     cascaderRawValues,
     cascaderCheckedPaths,
     mergeCascaderSlots,
+    mergeCascaderStyles,
     navigateCascader,
     searchCascader,
     toggleCascader,
@@ -34,7 +42,7 @@
   } from './cascader.engine';
   import { connectCascaderTags, measureCascaderInput } from './cascader.dom';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
   import { getCascaderPrefixCss } from './cascader-prefix.engine';
@@ -47,14 +55,38 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { isSelectCountReached } from '../select/select.engine';
+  import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
+  import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
+  import SelectComponent from '../select/SelectComponent.svelte';
+  import type { SelectInputRegistration } from '../select/select-components.types';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import {
+    blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
+    selectComponentInputElement
+  } from '../select/select-components.engine';
+  import {
+    createSelectComponentInputStyle, type SelectComponentInputLifetime
+  } from '../select/select-component-input-style.dom';
+  import {
+    clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration
+  } from '../select/select-components-hydration.dom';
+  import { resolveSelectStyleFrame } from '../select/select-style.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
+  import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import CascaderColumns from './CascaderColumns.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import Empty from '../empty/Empty.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -81,6 +113,7 @@
     disabled,
     direction,
     showSearch = false,
+    tokenSeparators,
     displayRender,
     open,
     defaultOpen = false,
@@ -89,26 +122,45 @@
     onClear,
     placeholder,
     prefix,
+    suffix,
     suffixIcon,
     removeIcon,
-    loading = false,
+    loading,
     size,
     status,
     variant,
     classNames,
     styles,
+    popupStyle: _popupStyle,
     popupMatchSelectWidth = false,
+    animation,
+    transitionName,
+    choiceTransitionName: _choiceTransitionName,
     placement,
+    popupAlign,
+    builtinPlacements,
     popupRender,
     tagRender,
+    maxCount,
     maxTagCount,
     maxTagTextLength,
     maxTagPlaceholder,
     children,
+    components,
     autoFocus = false,
     showAction = [],
     onInputKeyDown,
+    onFocus,
+    onBlur,
+    onKeyDown,
+    onKeyUp,
+    onMouseDown,
+    onClick,
+    onMouseEnter,
+    onMouseLeave,
     tabIndex,
+    maxLength: _maxLength,
+    showScrollBar: _showScrollBar,
     id,
     class: className,
     rootClassName,
@@ -126,11 +178,12 @@
     onfocusin,
     onfocusout,
     ...attributes
-  }: CascaderProps<OptionType, Multiple> & {
+  }: CascaderProps<OptionType, Multiple, ValueField, EditorElement> & {
     panel?: boolean;
-    semanticProps?: CascaderProps<OptionType, Multiple>;
+    semanticProps?: CascaderProps<OptionType, Multiple, ValueField, EditorElement>;
   } = $props();
   const config = useConfig();
+  const tokens = useToken();
   let selectPrefix = $derived(config.getPrefixCls('select', prefixCls));
   let cascaderPrefix = $derived(config.getPrefixCls('cascader', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
@@ -141,6 +194,12 @@
   );
   let cascaderPrefixCss = $derived(
     runtimeStyles && getCascaderPrefixCss(cascaderPrefix, selectPrefix, rootPrefix)
+  );
+  const popupMotionName = $derived(
+    selectPopupMotionName(animation, transitionName, selectPrefix, rootPrefix)
+  );
+  const popupMotionCss = $derived(
+    runtimeStyles && !panel && selectPopupMotionCss(selectPrefix, rootPrefix)
   );
   const variantContext = useVariant('cascader', () => ({ variant }));
   const controlRef = {
@@ -164,13 +223,16 @@
   let fields = $derived(cascaderFields(fieldNames));
   let index = $derived(cascaderIndex(options, fields));
   let isMultiple = $derived(Boolean(multiple));
-  let internalValue = $state.raw<CascaderPath[]>(untrack(() => cascaderRawValues(defaultValue)));
+  let internalValue = $state.raw<CascaderInternalPath[]>(untrack(() => cascaderRawValues(defaultValue)));
   let paths = $derived(value === undefined ? internalValue : cascaderRawValues(value));
   let checks = $derived(cascaderChecks(paths, isMultiple, options, fields, index));
   let displayPaths = $derived([
     ...checks.missing,
     ...cascaderCheckedPaths(checks.checked, showCheckedStrategy, index)
   ]);
+  let searchLimitReached = $derived(
+    !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
+  );
   let display = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
   let context = $derived(config.cascader);
   let blocked = $derived(
@@ -183,26 +245,31 @@
     ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let resolvedVariant = $derived(variantContext.variant);
-  let semantic = $derived({
+  type SemanticInfo = CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>;
+  let semantic: SemanticInfo = $derived({
     props: {
       ...semanticProps,
-      multiple,
       disabled: blocked,
       size: resolvedSize,
       variant: resolvedVariant,
       status: resolvedStatus
     }
   });
-  function resolveSlots(value: CascaderSemanticValue<string> | undefined) {
+  /** Evaluates a class or style callback with the currently resolved field props. */
+  function resolveSlots<Slots extends CascaderSlots<string> | CascaderStyleSlots>(
+    value: Slots | ((info: SemanticInfo) => Slots | undefined) | undefined
+  ) {
     return typeof value === 'function' ? value(semantic) : value;
   }
   let classes = $derived(mergeCascaderSlots([
     !panel ? resolveSlots(context?.classNames) : undefined, resolveSlots(classNames)
   ], ' '));
-  let css = $derived(mergeCascaderSlots([
+  let css = $derived(mergeCascaderStyles(
     !panel ? resolveSlots(context?.styles) : undefined,
-    { root: !panel ? context?.style : undefined }, resolveSlots(styles)
-  ], ';'));
+    !panel ? context?.style : undefined,
+    resolveSlots(styles),
+    style
+  ));
   let searchConfig: CascaderSearchConfig<OptionType> = $derived(
     { ...(typeof showSearch === 'object' ? showSearch : {}) }
   );
@@ -219,14 +286,53 @@
   let emptyOptions = $derived(!(search ? rows : options).length);
   let suppressed = $derived(notFoundContent !== undefined && !notFoundContent && emptyOptions);
   let visible = $derived(panel || rawOpen && !blocked && !suppressed);
+  let popupVisible = $derived(!panel && visible);
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let shown = $state(false);
   let focused = $state(false);
-  let active = $state.raw<CascaderRawValue[]>([]);
-  let searchKey = $derived(typeof active[0] === 'string' ? active[0] : null);
+  let suffixMounted = $state(false);
+  let active = $state.raw<CascaderPathSegment[]>([]);
+  let searchCursor = $state<string | null>(null);
+  let searchKey = $derived(searchCursor ?? (typeof active[0] === 'string'
+    ? cascaderPathKey([active[0]]) : null));
+  // Keep authored labels mounted and override their display only while the query hides them.
+  const hiddenDuringSearch = 'display:none!important';
   let loadingKeys = $state.raw<string[]>([]);
   let root = $state<HTMLDivElement>();
-  let editor = $state<HTMLInputElement>();
+  let authoredSuffixElement = $state<HTMLDivElement>();
+  let defaultEditor = $state<HTMLInputElement>();
+  let registration = $state.raw<{ value: SelectInputRegistration<EditorElement> }>();
+  let inputSlot = $derived(!panel && !children ? components?.input : undefined);
+  let inputOwnProps = $derived(inputSlot && typeof inputSlot === 'object' ? inputSlot.props : undefined);
+  let editor = $derived(inputSlot ? registeredEditor(registration?.value) : defaultEditor);
+  let nativeAutofocus = $derived(autoFocus ? undefined : attributes.autofocus);
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, !autoFocus && Object.hasOwn(attributes, 'autofocus'), inputOwnProps
+  ));
+  const mountFocus = createSelectEditorAutofocus();
+  let inputContext = $derived(inputSlot ? createInputContext() : undefined);
+  const inputStyles = createSelectComponentInputStyle();
+  const initializedEditors = new WeakSet<HTMLElement>();
+  let measuredWidth = $state<number>();
+  let inputLifetime = $derived<SelectComponentInputLifetime>(
+    !inputSlot ? undefined : isMultiple ? 'multiple' : 'single'
+  );
+  let inputStyle = $derived.by(() => {
+    void measuredWidth;
+    if (inputOwnProps && Object.hasOwn(inputOwnProps, 'style')) {
+      return resolveSelectStyleFrame(inputOwnProps.style);
+    }
+    const width = inputStyles.width(inputLifetime);
+    const measured = width === undefined ? undefined : `--select-input-width:${width}`;
+    return resolveSelectStyleFrame(css.input, [], [measured]);
+  });
+  let committedInputValue: string | undefined;
+  let disposed = false;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => {
+    disposed = true;
+    cancelScheduledClose();
+  });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let alignedPopupPlacement = $state<string>();
@@ -235,6 +341,15 @@
     current?: ReturnType<typeof createTreeSelectAlign>;
     snapshot?: TreeSelectAlignSnapshot;
   } = { open: false };
+  const popupMotion = createPopupCssMotion({
+    get visible() { return popupVisible; },
+    get name() { return popupMotionName; },
+    get enabled() { return tokens.token.motion; },
+    get hidden() { return !shown; },
+    get alignment() { return alignment.current; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  const popupPresent = $derived(popupVisible || popupMotionState.present);
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
   let tagCount = $derived(maxTagCount === 'responsive' ? responsiveCount
@@ -249,10 +364,16 @@
     css.popup.root,
     typeof popupMatchSelectWidth === 'number' ? `width:${popupMatchSelectWidth}px` : undefined
   ].filter(Boolean).join(';'));
-  let popupLayers = $derived([componentStyle, layer.style, popupStyle]);
+  let popupLayers = $derived([
+    componentStyle,
+    layer.style,
+    !popupVisible ? 'pointer-events:none' : undefined,
+    popupMotionState.style,
+    popupStyle
+  ]);
   const popupOverlay = createOverlayStyle(() => popupLayers);
   const portal = createPopupContainer(() => ({
-    open: !panel && visible,
+    open: popupVisible,
     reference: anchor,
     getPopupContainer: panel ? undefined : getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
@@ -261,17 +382,39 @@
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
   let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
-  let activeId = $derived(activeKey !== null
-    && columns.some(column => column.some(row => row.key === activeKey))
-    ? `${listId}-${encodeURIComponent(activeKey)}` : undefined);
+  let activeRow = $derived.by(() => {
+    if (activeKey === null) {
+      return;
+    }
+    for (const column of columns) {
+      const row = column.find(row => row.key === activeKey);
+      if (row) {
+        return row;
+      }
+    }
+  });
+  let activeId = $derived(activeRow && optionId(activeRow));
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
   let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
+  let clearLabel = $derived(
+    (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
+  );
   let remove = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
-  let suffix = $derived(suffixIcon === undefined
+  let fallbackSuffix = $derived(suffixIcon === undefined
     ? loading ? loadingNode
       : visible && canSearch ? searchConfig.searchIcon ?? context?.searchIcon : context?.suffixIcon
     : suffixIcon);
+  let fallbackHasSuffix = $derived(
+    fallbackSuffix !== null && fallbackSuffix !== false || feedback.hasFeedback
+  );
+  let authoredSuffix = $derived(suffix != null ? resolveSelectSuffixOverride(suffix, {
+    searchValue: search,
+    open: suffixMounted && visible,
+    focused,
+    showSearch: canSearch,
+    loading
+  }) : undefined);
   let hasClear = $derived(Boolean(allowClear) && !blocked && Boolean(display.length || search));
   let rootAttributes = $derived(panel || children ? attributes : Object.fromEntries(
     Object.entries(attributes).filter(([key]) => !key.startsWith('aria-')
@@ -280,7 +423,10 @@
   let previous = untrack(() => ({ value, open, search: searchConfig.searchValue }));
   let previousVisible: boolean | undefined;
   let previousRawOpen: boolean | undefined;
-  let previousFirst: CascaderPath | undefined;
+  let previousFirst: CascaderInternalPath | undefined;
+
+  // The producer sees the closed server state before the initially open popup mounts.
+  $effect(() => { suffixMounted = true; });
 
   $effect(() => {
     nativeElement = root;
@@ -289,6 +435,26 @@
   $effect(() => {
     inputElement = editor;
     return () => { inputElement = undefined; };
+  });
+  $effect(() => {
+    const input = inputSlot && isEditable(editor) ? editor : undefined;
+    const attributes = inputContext?.attributes;
+    const value = attributes?.value;
+    committedInputValue = value == null ? undefined : String(value);
+    if (input && committedInputValue !== undefined) {
+      const text = committedInputValue;
+      if (input.value !== text) input.value = text;
+      if (input.localName === 'textarea' || attributes?.type !== 'number'
+        || input.ownerDocument.activeElement !== input) {
+        if (input.defaultValue !== text || input.localName === 'input' && !input.hasAttribute('value')) {
+          input.defaultValue = text;
+        }
+      }
+    }
+    measuredWidth = inputStyles.commit(input, inputStyle, {
+      lifetime: inputLifetime, syncWidth: isMultiple, value: inputValue
+    });
+    clearSelectComponentHydration(root);
   });
   $effect(() => {
     const element = root;
@@ -308,6 +474,58 @@
     observer.observe(element, { childList: true });
     return () => observer.disconnect();
   });
+  $effect(() => {
+    const trigger = panel ? undefined : anchor;
+    if (!trigger) {
+      return;
+    }
+
+    const releaseFocus = onFocus || showAction.includes('focus')
+      ? on(trigger, 'focusin', triggerFocus) : undefined;
+    const releaseBlur = onBlur ? on(trigger, 'focusout', triggerBlur) : undefined;
+    return () => {
+      releaseFocus?.();
+      releaseBlur?.();
+    };
+  });
+  $effect(() => {
+    const trigger = panel ? undefined : anchor;
+    if (trigger && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(trigger, () => popup, onMouseEnter, onMouseLeave);
+    }
+  });
+  $effect(() => {
+    const selector = panel || children ? undefined : root;
+    if (!selector) {
+      return;
+    }
+
+    const releaseKeyDown = onKeyDown ? on(selector, 'keydown', selectorKeyDown) : undefined;
+    const releaseKeyUp = onKeyUp ? on(selector, 'keyup', selectorKeyUp) : undefined;
+    return () => {
+      releaseKeyDown?.();
+      releaseKeyUp?.();
+    };
+  });
+  $effect(() => {
+    if (!popup || !onMouseDown) {
+      return;
+    }
+
+    const releaseFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const releasePress = on(popup, 'mousedown', popupMouseDown);
+    return () => {
+      releasePress();
+      releaseFocus();
+    };
+  });
+  $effect(() => {
+    const customTrigger = panel || Boolean(children);
+    // Mount focus after the actual trigger has received its public focus handlers.
+    const target = anchor && !customTrigger ? editor : undefined;
+    const setting = editorAutoFocus;
+    untrack(() => mountFocus.commit(target, setting, customTrigger));
+  });
 
   $effect(() => {
     const next = { value, open, search: searchConfig.searchValue };
@@ -319,11 +537,16 @@
   $effect(() => {
     const next = visible;
     const first = paths.find(path => !checks.missing.includes(path));
-    if (!isMultiple && (next !== previousVisible || first !== previousFirst))
+    if (!isMultiple && (next !== previousVisible || first !== previousFirst)) {
       active = first ? [...first] : [];
+      searchCursor = null;
+    }
     if (!panel && next) mounted = true;
-    if (!panel && !rawOpen && rawOpen !== previousRawOpen && !isMultiple && search)
-      untrack(() => changeSearch(''));
+    if (!panel && !isMultiple && rawOpen !== previousRawOpen) {
+      // Source runs the initial closed search pass before its client-only popup opens.
+      const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
+      if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
+    }
     previousVisible = next;
     previousRawOpen = rawOpen;
     previousFirst = first;
@@ -345,13 +568,13 @@
     if (pending.length !== loadingKeys.length) loadingKeys = pending;
   });
   $effect(() => {
-    if (!editor || !isMultiple) {
+    if (!defaultEditor || !isMultiple || inputSlot) {
       return;
     }
     void inputValue;
     void resolvedSize;
     void config.theme;
-    const input = editor;
+    const input = defaultEditor;
     const previous = input.style.getPropertyValue('--select-input-width');
     input.style.setProperty('--select-input-width', `${measureCascaderInput(input)}px`);
     return () => {
@@ -365,14 +588,15 @@
   });
   $effect.pre(() => {
     // Pre-update visibility also distinguishes a close from a same-open trigger replacement.
-    alignment.open = !panel && visible;
+    alignment.open = popupVisible;
     if (!alignment.open) {
       alignment.snapshot = undefined;
       alignment.current?.resetFlips();
     }
   });
   $effect(() => {
-    if (panel || !visible || !popup || !anchor) {
+    // Use resolved visibility so changing the prop spread preserves the alignment cache.
+    if (!popupPresent || !popup || !anchor) {
       return;
     }
     const trigger = anchor;
@@ -380,9 +604,15 @@
     const requestedPlacement = () => untrack(() => placement ?? (rtl ? 'bottomRight' : 'bottomLeft'));
     const source = untrack(() => createTreeSelectAlign(trigger, surface, () => untrack(() => ({
       placement: placement ?? (rtl ? 'bottomRight' : 'bottomLeft'),
+      popupAlign,
+      builtinPlacements,
       popupOverflow: config.popupOverflow,
       style: serializeInlineStyleLayers(popupLayers),
-      open: visible,
+      open: popupVisible,
+      inMotion: popupMotionState.running,
+      renderReady: popupMotionState.renderReady,
+      motion: popupMotionState,
+      onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
       container: getPopupContainer || config.getPopupContainer
         ? surface.parentNode as HTMLElement | ShadowRoot : surface.ownerDocument.body
     })), undefined, alignment.snapshot));
@@ -396,9 +626,12 @@
       maxWidth: false,
       constrainWidth: false,
       allowOffscreenAnchor: true,
+      get interactive() { return untrack(() => popupVisible); },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
-      preserveFocus: !children,
+      // With a public mousedown listener, preserve focus in that event instead. Canceling
+      // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
+      preserveFocus: () => !children && !onMouseDown,
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -417,7 +650,8 @@
       if (alignment.open) alignment.snapshot = source.snapshot();
       if (alignment.current === source) alignment.current = undefined;
       source.destroy();
-      const retarget = alignment.open && surface.isConnected && root?.isConnected && anchor !== trigger;
+      const retarget = surface.isConnected && root?.isConnected && anchor !== trigger
+        && (alignment.open || popupMotionState.present);
       disconnectPopup(Boolean(retarget));
     };
   });
@@ -429,10 +663,13 @@
     void tagRender;
     void maxTagPlaceholder;
     const host = contentElement;
+    const authoredEditor = inputSlot ? editor : undefined;
     let disposed = false;
     let disconnect: (() => void) | undefined;
     void tick().then(() => {
-      if (!disposed) disconnect = connectCascaderTags(host, count => { responsiveCount = count; });
+      if (!disposed) {
+        disconnect = connectCascaderTags(host, count => { responsiveCount = count; }, authoredEditor);
+      }
     });
     return () => {
       disposed = true;
@@ -440,27 +677,55 @@
     };
   });
 
-  function requestOpen(next: boolean) {
-    if (panel || next && blocked || next === visible && next === rawOpen) {
+  function requestOpen(next: boolean, previousVisible?: boolean) {
+    if (panel || next && blocked) {
       return;
     }
-    const changed = next !== visible;
+    cancelScheduledClose();
+    const wasVisible = previousVisible ?? visible;
+    if (next === wasVisible && next === rawOpen) {
+      return;
+    }
     if (next) mounted = true;
     internalOpen = next;
-    if (changed)
+    if (next !== wasVisible) {
       onOpenChange?.(next);
+    }
   }
-  function publish(next: CascaderPath[]) {
+
+  function cancelScheduledClose() {
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+  }
+
+  /** Complete the event before dismissal. A subsequent request supersedes this close. */
+  function scheduleClose() {
+    if (disposed) {
+      return;
+    }
+
+    cancelScheduledClose();
+    closeTimer = setTimeout(() => {
+      closeTimer = undefined;
+      requestOpen(false);
+    }, 0);
+  }
+  function publish(next: CascaderInternalPath[]) {
     internalValue = next;
     const selected = next.map(path => cascaderPathOptions(path, options, fields));
     const result = isMultiple ? next : next[0];
+    type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
+    type ChangeArguments = Parameters<Change>;
+
+    // The configured field supplies the path segments, and isMultiple selects the callback shape.
     onChange?.(
-      result as CascaderValue<Multiple> | (Multiple extends true ? never : undefined),
-      (isMultiple ? selected : selected[0]) as Multiple extends true
-        ? (OptionType | undefined)[][] : (OptionType | undefined)[] | undefined
+      result as ChangeArguments[0],
+      (isMultiple ? selected : selected[0]) as ChangeArguments[1]
     );
   }
-  function choose(path: CascaderPath) {
+  function choose(path: CascaderInternalPath) {
     if (blocked) {
       return;
     }
@@ -471,9 +736,22 @@
     if (blocked || row.disabled || !(row.leaf || changeOnSelect || isMultiple)) {
       return;
     }
+
+    const closeAfterSelection = !panel && !isMultiple
+      && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard));
+    const notifyCloseOnRemoval = closeAfterSelection && visible ? onOpenChange : undefined;
+
     choose(row.path);
-    if (!isMultiple && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard)))
-      requestOpen(false);
+    if (!closeAfterSelection) {
+      return;
+    }
+    if (disposed) {
+      // A removed field can complete the original callback without reading disposed state.
+      notifyCloseOnRemoval?.(false);
+      return;
+    }
+
+    requestOpen(false);
   }
   function activate(row: CascaderRow<OptionType>, hover: boolean) {
     if (blocked || row.disabled) {
@@ -482,8 +760,9 @@
     const path = hover && row.leaf ? row.path.slice(0, -1) : row.path;
     activatePath(path);
   }
-  function activatePath(path: CascaderRawValue[]) {
+  function activatePath(path: CascaderPathSegment[]) {
     active = path;
+    searchCursor = null;
     if (!loadData || search || !path.length) {
       return;
     }
@@ -495,20 +774,225 @@
     loadingKeys = [...loadingKeys, cascaderPathKey(path)];
     loadData(selected as OptionType[]);
   }
+  /** Keeps existing DOM ids unless two typed paths share the same serialized value. */
+  function optionId(row: CascaderRow<OptionType>) {
+    const value = encodeURIComponent(row.pathValue);
+    const suffix = index.collidingValues.has(row.pathValue) ? `:${encodeURIComponent(row.key)}` : '';
+    return `${listId}-${value}${suffix}`;
+  }
   function changeSearch(next: string, notify = true) {
     const changed = search !== next;
     internalSearch = next;
     if (notify && changed) searchConfig.onSearch?.(next);
   }
-  function handleSearch(next: string) {
+
+  function splitsSearch(text: string) {
+    if (tokenSeparators === undefined) {
+      return false;
+    }
+
+    const cap = maxCount !== undefined && !Number.isNaN(maxCount)
+      ? maxCount - displayPaths.length : undefined;
+    const parts = splitSelectTokens(text, tokenSeparators, cap);
+    return parts !== null;
+  }
+
+  /** Single selection runs a search pass on the empty text when the raw popup closes. */
+  function resetClosedSearch() {
+    const split = splitsSearch('');
+    if (disposed) {
+      return;
+    }
+
+    if (split) scheduleClose();
+    changeSearch('');
+  }
+
+  const composingEditors = new WeakSet<HTMLElement>();
+  const pastedEditorText = new WeakMap<HTMLElement, string>();
+
+  function startEditorComposition(event: CompositionEvent) {
+    const input = editor;
+    if (input && acceptsInputEvent(event)) composingEditors.add(input);
+  }
+
+  function rememberEditorPaste(event: ClipboardEvent) {
+    const input = editor;
+    if (input && acceptsInputEvent(event)) {
+      const text = event.clipboardData?.getData('text') ?? '';
+      pastedEditorText.set(input, text);
+    }
+  }
+
+  function readSearchInput(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {
+    if (event.type === 'compositionend') {
+      composingEditors.delete(input);
+      return input.value;
+    }
+
+    const pasted = pastedEditorText.get(input);
+    pastedEditorText.delete(input);
+    return restoreSelectPastedText(input.value, pasted, tokenSeparators);
+  }
+
+  function searchFromEditor(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {
+    const next = readSearchInput(input, event);
+    if (searchLimitReached) {
+      return;
+    }
+
+    const composing = composingEditors.has(input) || event instanceof InputEvent && event.isComposing;
+    const split = !composing && splitsSearch(next);
+    if (disposed) {
+      return;
+    }
+    if (split) {
+      scheduleClose();
+      changeSearch('');
+      return;
+    }
+
+    changeSearch(next);
+    if (next && !disposed) requestOpen(true);
+  }
+
+  function handleSearch(event: Event & { currentTarget: HTMLInputElement; }) {
     if (blocked) {
       return;
     }
-    changeSearch(next);
-    if (next) requestOpen(true);
+
+    searchFromEditor(event.currentTarget, event);
     void tick().then(() => {
-      if (editor) editor.value = inputValue;
+      if (defaultEditor) defaultEditor.value = inputValue;
     });
+  }
+
+  /** Resolves the same physical editor for the public binding and interaction handlers. */
+  function registeredEditor(value: SelectInputRegistration<EditorElement> | undefined) {
+    const input = selectComponentInputElement<EditorElement>(value);
+    return input ?? (value && 'nodeType' in value ? value : undefined);
+  }
+  function isEditable(node: HTMLElement | undefined): node is HTMLInputElement | HTMLTextAreaElement {
+    return node?.localName === 'input' || node?.localName === 'textarea';
+  }
+  /** Retires only the registration associated with this attachment. */
+  function registerInput(value: SelectInputRegistration<EditorElement>) {
+    const input = registeredEditor(value);
+    const hydrating = input && takeSelectComponentHydration(input);
+    if (input && !initializedEditors.has(input)) {
+      initializedEditors.add(input);
+      if (!hydrating && input instanceof HTMLTextAreaElement) {
+        const initial = untrack(() => {
+          const props = inputContext?.attributes;
+          return props?.value ?? props?.defaultValue ?? props?.defaultvalue;
+        });
+        if (initial != null && input.defaultValue !== String(initial)) {
+          input.defaultValue = String(initial);
+        }
+        input.setSelectionRange(0, 0);
+      }
+    }
+    untrack(() => inputStyles.prepare(input, inputStyle, hydrating));
+    const current = { value };
+    registration = current;
+    return () => { if (registration === current) registration = undefined; };
+  }
+  function acceptsInputEvent(event: Event) {
+    return !disposed && editor?.isConnected && event.currentTarget === editor;
+  }
+  function searchFromComponent(event: Event) {
+    if (!acceptsInputEvent(event)) {
+      return;
+    }
+    const input = editor;
+    if (!isEditable(input) || blocked) {
+      return;
+    }
+    const current = registration;
+    searchFromEditor(input, event);
+    void tick().then(() => {
+      if (disposed || registration !== current || !input.isConnected) {
+        return;
+      }
+      const value = committedInputValue;
+      if (value !== undefined && input.value !== value) input.value = value;
+    });
+  }
+  function componentKeyDown(event: KeyboardEvent) {
+    if (!acceptsInputEvent(event)) {
+      return;
+    }
+    const textarea = editor?.localName === 'textarea';
+    const verticalArrow = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+    const preventCaret = visible && !textarea && verticalArrow;
+    const alreadyPrevented = event.defaultPrevented;
+    // rc-select prevents native vertical movement before the input hook for single-line editors.
+    if (preventCaret) event.preventDefault();
+
+    onInputKeyDown?.(event);
+    if (!acceptsInputEvent(event) || event.cancelBubble) {
+      return;
+    }
+    const cancelled = alreadyPrevented || !preventCaret && event.defaultPrevented;
+    handleKeyDown(event, { textarea, cancelled });
+  }
+  /** Keeps textarea arrows with the editor and applies the rc-select opening keys. */
+  function opensFromEditorKey(event: KeyboardEvent, textarea: boolean) {
+    if (textarea && event.key.startsWith('Arrow')) {
+      return false;
+    }
+    const code = event.which;
+    if (!code || event.ctrlKey || event.altKey || event.metaKey || code >= 112 && code <= 123) {
+      return false;
+    }
+    const ignoredCodes = [27, 16, 8, 9, 224, 18, 91, 92, 17, 186, 187, 20, 93, 38, 37, 39];
+    return !ignoredCodes.includes(code);
+  }
+  type EditorFocusEvent = FocusEvent & { currentTarget: EditorElement | HTMLInputElement; };
+  function focusEditor(event: EditorFocusEvent) {
+    if (blocked) {
+      return;
+    }
+    if (showAction.includes('focus')) {
+      requestOpen(true, mountFocus.isInitialFocus(event.target) ? false : undefined);
+    }
+    onfocus?.(event);
+  }
+  function blurEditor(event: EditorFocusEvent) {
+    enterHeld = false;
+    if (isMultiple) changeSearch('', false);
+    if (!blocked) onblur?.(event);
+  }
+  /** Merges the caller's editor props with attributes for the live Cascader menu. */
+  function createInputContext() {
+    const aria = Object.fromEntries(Object.entries(attributes).filter(([name]) => name.startsWith('aria-')));
+    const generated = {
+      ...(typeof inputSlot === 'object' && typeof placeholder === 'string' ? { placeholder } : {}),
+      ...aria, id: controlId, type: 'text', role: attributes.role ?? 'combobox',
+      class: [`${selectPrefix}-input`, classes.input].filter(Boolean).join(' '),
+      style: inputStyle.text,
+      'aria-haspopup': 'menu', 'aria-controls': visible ? listId : undefined,
+      'aria-expanded': visible, 'aria-activedescendant': visible ? activeId : undefined,
+      'aria-autocomplete': canSearch ? 'list' : 'none',
+      'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined,
+      'aria-required': attributes['aria-required'] ?? field?.required,
+      'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
+      'aria-busy': loading || undefined,
+      autocomplete: 'new-password', disabled: blocked, readonly: !canSearch,
+      autofocus: nativeAutofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
+      tabindex: tabIndex ?? attributes.tabindex, inputmode: attributes.inputmode, value: inputValue,
+      oninput: searchFromComponent, oncompositionstart: startEditorComposition,
+      oncompositionend: searchFromComponent, onpaste: rememberEditorPaste,
+      onkeydown: componentKeyDown,
+      onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
+      onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
+      onblur: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) blurEditor(event); }
+    };
+    const merged = mergeSelectComponentAttributes<Record<string, unknown>>({}, generated,
+      inputOwnProps, 'input');
+    // Preserve the typed CSS object for the writer while passing CSS text to the authored DOM.
+    merged.style = inputStyle.text;
+    return { attributes: merged, register: registerInput };
   }
   function clear() {
     if (blocked) {
@@ -520,8 +1004,141 @@
     changeSearch('');
     if (!isMultiple) requestOpen(false);
   }
-  function removeTag(path: CascaderPath) {
+  function removeTag(path: CascaderInternalPath) {
     choose(path);
+  }
+  type ControlMouseEvent = MouseEvent & { currentTarget: HTMLDivElement; };
+  let clearButton = $state<HTMLButtonElement>();
+  let pressedToggle = false;
+  const clearClicks = new WeakSet<MouseEvent>();
+  const selectorEscapes = new WeakSet<KeyboardEvent>();
+
+  function isPopupEvent(event: Event) {
+    return Boolean(popup && event.composedPath().includes(popup));
+  }
+
+  /** Keeps native press cancellation, then reports the selector press after opening logic. */
+  function controlMouseDown(event: ControlMouseEvent) {
+    pressedToggle = false;
+    onmousedown?.(event);
+    if (disposed || children || isPopupEvent(event)) {
+      return;
+    }
+
+    const target = event.target;
+    if (!event.defaultPrevented && !blocked && target instanceof Element) {
+      pressSelector(event, target);
+    }
+    if (!disposed) onMouseDown?.(event);
+  }
+
+  /** The suffix may replace its own DOM on press, before the browser dispatches click. */
+  function pressSelector(event: MouseEvent, target: Element) {
+    if (authoredSuffixElement?.contains(target)) {
+      const before = visible;
+      const keepOpen = before && !isMultiple && canSearch;
+      pressedToggle = true;
+      event.preventDefault();
+      focus();
+      if (!keepOpen && !disposed) requestOpen(!before);
+      return;
+    }
+
+    const isButton = Boolean(target.closest('button'));
+    const inEditor = target === editor || Boolean(inputSlot && editor?.contains(target));
+    const focusOnPress = !target.closest('button,input') && !inEditor;
+    // Native onclick may veto the toggle, so it keeps the existing click-time opening.
+    const toggleOnPress = onMouseDown && !onclick && !isButton && event.button === 0;
+    if (focusOnPress) {
+      event.preventDefault();
+    }
+    const before = visible;
+    if (focusOnPress || toggleOnPress) {
+      focus();
+    }
+    if (toggleOnPress && !disposed) {
+      pressedToggle = true;
+      toggleSelector(inEditor, before);
+    }
+  }
+
+  function toggleSelector(inEditor: boolean, wasOpen = visible) {
+    const keepOpen = wasOpen && (!isMultiple && canSearch || isMultiple && inEditor);
+    if (!keepOpen) requestOpen(!wasOpen, wasOpen);
+  }
+
+  /** Allows the clear click to reach the public listener while keeping native bubbling scoped. */
+  function clickClear(event: MouseEvent) {
+    if (onClick) {
+      clearClicks.add(event);
+    }
+    else {
+      event.stopPropagation();
+    }
+    clear();
+  }
+
+  /** A pointer press may already have toggled the selector. Programmatic clicks still open it. */
+  function controlClick(event: ControlMouseEvent) {
+    const pressed = pressedToggle && event.detail > 0;
+    pressedToggle = false;
+    if (clearClicks.delete(event)) {
+      event.stopPropagation();
+      if (!disposed) onClick?.(event);
+      return;
+    }
+
+    onclick?.(event);
+    if (disposed || children || isPopupEvent(event)) {
+      return;
+    }
+
+    const target = event.target;
+    if (!event.defaultPrevented && !blocked && !pressed && target instanceof Element
+      && !target.closest('button') && !authoredSuffixElement?.contains(target)) {
+      toggleSelector(target === editor);
+    }
+    if (!disposed) onClick?.(event);
+  }
+
+  /** Preserve focus even when popup content stops its own mousedown from bubbling. */
+  function preservePopupMouseFocus(event: MouseEvent) {
+    if (!children) event.preventDefault();
+  }
+
+  /** Options report a press before the click that publishes the new path. */
+  function popupMouseDown(event: MouseEvent) {
+    if (!disposed && popupVisible) onMouseDown?.(event);
+  }
+
+  function triggerClick(event?: MouseEvent) {
+    if (event && isPopupEvent(event)) {
+      return;
+    }
+    requestOpen(!visible);
+    if (event && !disposed) onClick?.(event);
+  }
+
+  /** Focus in an owned popup belongs to the popup even with a local container. */
+  function isTriggerFocusEvent(event: Event): event is FocusEvent {
+    if (disposed || blocked || !root?.isConnected || !(event instanceof FocusEvent)) {
+      return false;
+    }
+    return !isPopupEvent(event);
+  }
+  /** Handles focus on authored triggers and selector controls outside the editor. */
+  function triggerFocus(event: Event) {
+    if (!isTriggerFocusEvent(event)) {
+      return;
+    }
+    if (showAction.includes('focus') && (!editor || !event.composedPath().includes(editor))) {
+      requestOpen(true);
+    }
+    onFocus?.(event);
+  }
+  /** Reports the trigger's blur before any deferred popup dismissal. */
+  function triggerBlur(event: Event) {
+    if (isTriggerFocusEvent(event)) onBlur?.(event);
   }
   function blurWithin(event: FocusEvent) {
     const element = root;
@@ -552,8 +1169,57 @@
   let enterHeld = false;
   let clearLock: boolean | null = null;
   let clearLockUntil = 0;
-  function handleKeyDown(event: KeyboardEvent) {
-    if (blocked || event.isComposing || event.defaultPrevented) {
+
+  /** A handled Escape reaches the owning selector before its deferred close. */
+  function closeOnEscape(event: KeyboardEvent) {
+    event.preventDefault();
+    if (!children && onKeyDown && event.currentTarget === editor && root
+      && event.composedPath().includes(root)) {
+      selectorEscapes.add(event);
+      scheduleClose();
+      return;
+    }
+    event.stopPropagation();
+    requestOpen(false);
+  }
+
+  function selectorKeyDown(event: KeyboardEvent) {
+    if (disposed || isPopupEvent(event)) {
+      return;
+    }
+    if (clearButton && (event.key === 'Enter' || event.key === ' ')
+      && event.composedPath().includes(clearButton)) {
+      return;
+    }
+    if (selectorEscapes.delete(event)) event.stopPropagation();
+    onKeyDown?.(event);
+  }
+
+  function selectorKeyUp(event: KeyboardEvent) {
+    if (!disposed && !isPopupEvent(event)) onKeyUp?.(event);
+  }
+
+  function triggerKeyDown(event: KeyboardEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+    handleKeyDown(event);
+    if (!disposed) onKeyDown?.(event);
+  }
+
+  function triggerKeyUp(event: KeyboardEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+    handleKeyUp(event);
+    if (!disposed) onKeyUp?.(event);
+  }
+
+  function handleKeyDown(
+    event: KeyboardEvent,
+    replacement?: { textarea: boolean; cancelled: boolean; }
+  ) {
+    if (blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
       return;
     }
     const key = event.key;
@@ -562,9 +1228,7 @@
     if (search || clearLocked === null) clearLock = Boolean(search);
     clearLockUntil = now + 250;
     if (key === 'Escape' && visible) {
-      event.preventDefault();
-      event.stopPropagation();
-      requestOpen(false);
+      closeOnEscape(event);
     }
     else if (key === 'Backspace' && !panel && isMultiple && !search && !clearLocked) {
       const last = display.findLast(item => !item.disabled);
@@ -576,24 +1240,37 @@
         requestOpen(true);
       }
       else if ((key === 'Enter' || panel) && !enterHeld) {
-        const row = search ? rows.find(row => row.key === searchKey)
-          : columns.flat().find(row => row.key === cascaderPathKey(active));
-        if (row) selectRow(row, true);
+        if (activeRow) selectRow(activeRow, true);
       }
       if (key === 'Enter') enterHeld = true;
     }
+    else if (replacement && !visible && key !== 'Backspace') {
+      if (key === ' ' || opensFromEditorKey(event, replacement.textarea)) requestOpen(true);
+    }
     else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
       const editingSearch = Boolean(search) && (key === 'ArrowLeft' || key === 'ArrowRight');
-      if (key !== 'Backspace' && !editingSearch) event.preventDefault();
+      if (!replacement && key !== 'Backspace' && !editingSearch) event.preventDefault();
       if (!visible && key !== 'Backspace' && !editingSearch) {
         requestOpen(true);
       }
       else if (visible) {
         const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
-        if (next.path) activatePath(next.path);
-        if (next.searchKey !== undefined) activatePath([next.searchKey]);
+        if (next.path) {
+          activatePath(next.path);
+        }
+        if (next.searchRow) {
+          const { path, key } = next.searchRow;
+          searchCursor = key;
+          // A flat search result can stay active when the columns return.
+          active = path.length === 1 ? path : [];
+        }
         if (next.close) requestOpen(false);
       }
+    }
+    else if (!visible && canSearch && searchLimitReached && event.currentTarget === defaultEditor
+      && opensFromEditorKey(event, false)) {
+      // The key can open the columns even when the editor rejects its new query.
+      requestOpen(true);
     }
     onkeydown?.(event);
   }
@@ -605,12 +1282,20 @@
     return item.text === undefined ? undefined : getSelectTagText(item.text, maxTagTextLength);
   }
   export function focus(options?: FocusOptions) {
+    if (inputSlot) {
+      focusSelectComponent(registration?.value, options);
+      return;
+    }
     const target = editor ?? root?.querySelector<HTMLElement>(
       'button,a[href],input,[tabindex="0"]'
     );
     target?.focus(options);
   }
   export function blur() {
+    if (inputSlot) {
+      blurSelectComponent(registration?.value);
+      return;
+    }
     const target = root && getPopupActiveElement(root);
     if (target instanceof HTMLElement && root?.contains(target)) target.blur();
   }
@@ -715,6 +1400,10 @@
     color:var(--ant-color-text-quaternary);
     pointer-events:none;
   }
+  .authored-suffix {
+    display:block;
+    pointer-events:auto;
+  }
   [data-ant-path-choice-source-theme] .clear {
     margin-inline-end:0;
     display:inline-block;
@@ -766,21 +1455,18 @@
   }
 </style>
 
-{#snippet content(value: CascaderContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value !== 'boolean'}{value ?? ''}{/if}
-{/snippet}
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
   {#if displayRender}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
-  {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}{@render content(label)}{/each}{/if}
+  {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
 {#snippet empty()}
   {#snippet nativeEmpty()}<Empty image="simple" />{/snippet}
   <RenderEmpty componentName="Cascader" local={notFoundContent} fallback={nativeEmpty} />
 {/snippet}
 {#snippet menus()}
-  <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} searchRender={searchConfig.render}
+  <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} {searchCursor}
+    searchRender={searchConfig.render} {optionId}
     {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
     multiple={isMultiple} disabled={blocked} hover={expandTrigger === 'hover'} {rtl}
     expandIcon={expand} loadingIcon={loadingNode} {optionRender} id={listId}
@@ -793,13 +1479,13 @@
     onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onScroll={onPopupScroll} />
 {/snippet}
 
-{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`cascader-control-prefix:${selectPrefix}:${rootPrefix}`} />{/if}{#if cascaderPrefixCss}<ThemeScopeStyle css={cascaderPrefixCss} scope={`cascader-prefix:${cascaderPrefix}:${selectPrefix}:${rootPrefix}`} />{/if}{#if panel}
+{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`cascader-control-prefix:${selectPrefix}:${rootPrefix}`} />{/if}{#if cascaderPrefixCss}<ThemeScopeStyle css={cascaderPrefixCss} scope={`cascader-prefix:${cascaderPrefix}:${selectPrefix}:${rootPrefix}`} />{/if}{#if popupMotionCss}<ThemeScopeStyle css={popupMotionCss} scope={`cascader-popup-motion:${selectPrefix}:${rootPrefix}`} />{/if}{#if panel}
   <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-path-choice-panel
     data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined} {...attributes} bind:this={root} id={controlId} dir={resolvedDirection}
     class={[`${cascaderPrefix}-panel ant-cascader-css-var`, !options.length && `${cascaderPrefix}-panel-empty`,
       cascaderTheme.className, cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       className, rootClassName]}
-    style={[componentStyle, style].filter(Boolean).join(';') || undefined}>
+    style={inlineStyleText(componentStyle, style) || undefined}>
     {@render menus()}
   </div>
 {:else}
@@ -817,7 +1503,7 @@
       cascaderTheme.className,
       cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       !children && `${selectPrefix} ant-select-css-var`,
-      !children && (suffix !== null && suffix !== false || feedback.hasFeedback) && `${selectPrefix}-show-arrow`,
+      (authoredSuffix?.hasSuffix ?? fallbackHasSuffix) && !children && `${selectPrefix}-show-arrow`,
       !children && feedback.hasFeedback && `${selectPrefix}-has-feedback`,
       !children && feedback.isFormItemInput && `${selectPrefix}-in-form-item`,
       !children && canSearch && `${selectPrefix}-show-search`,
@@ -835,23 +1521,9 @@
       rtl && `${selectPrefix}-rtl`,
       compactClasses(selectPrefix, resolvedDirection, compact),
       context?.class, className, rootClassName, classes.root
-    ]} style={[componentStyle, css.root, style].filter(Boolean).join(';')}
-    onmousedown={event => {
-      onmousedown?.(event);
-      if (event.defaultPrevented || blocked || children) return;
-      if (event.target instanceof Element && !event.target.closest('button,input')) {
-        event.preventDefault();
-        focus();
-      }
-    }} onclick={event => {
-      onclick?.(event);
-      if (event.defaultPrevented || blocked || children) return;
-      if (event.target instanceof Element && !event.target.closest('button')) {
-        const keepOpen = visible && (!isMultiple && canSearch
-          || isMultiple && event.target === editor);
-        if (!keepOpen) requestOpen(!visible);
-      }
-    }} onfocusin={event => {
+    ]} style={inlineStyleText(componentStyle, css.root)}
+    {...selectComponentHydrationAttributes(Boolean(inputSlot))}
+    onmousedown={controlMouseDown} onclick={controlClick} onfocusin={event => {
       onfocusin?.(event);
       if (!blocked) focused = true;
     }} onfocusout={event => {
@@ -860,13 +1532,13 @@
     }}>
     {#if children}
       {@render children({
-        open: visible, disabled: blocked, onClick: () => requestOpen(!visible),
-        onKeyDown: handleKeyDown, onKeyUp: handleKeyUp,
+        open: visible, disabled: blocked, onClick: triggerClick,
+        onKeyDown: triggerKeyDown, onKeyUp: triggerKeyUp,
         'aria-expanded': visible, 'aria-controls': listId
       })}
     {:else}
       {#if prefix != null}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
-        style={css.prefix}>{@render content(prefix)}</span>{/if}
+        style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
         data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
         `${selectPrefix}-content`, display.length && `${selectPrefix}-content-has-value`,
@@ -893,7 +1565,7 @@
                 }}>
                 {#if tagRender}
                   {@render tagRender({
-                    label, value: item.key, disabled: item.disabled, closable: !blocked && !item.disabled,
+                    label, value: item.pathValue, disabled: item.disabled, closable: !blocked && !item.disabled,
                     index, isMaxTag: false, onClose: event => {
                       event?.stopPropagation();
                       if (!blocked && !item.disabled) removeTag(item.path);
@@ -906,14 +1578,14 @@
                     <button type="button" data-ant-path-choice-selection-item-remove
                       class={[`${selectPrefix}-selection-item-remove`, classes.itemRemove]}
                       style={css.itemRemove} tabindex="-1"
-                      aria-label={`${config.locale.removeText ?? 'Remove'} ${item.text ?? item.key}`}
+                      aria-label={`${config.locale.removeText ?? 'Remove'} ${item.text ?? item.pathValue}`}
                       onmousedown={event => event.preventDefault()}
                       onclick={event => {
                         event.stopPropagation();
                         removeTag(item.path);
                       }}>
                       {#if remove === undefined}<Icon name="close" />
-                      {:else}{@render content(remove)}{/if}
+                      {:else}<RenderContent value={remove} />{/if}
                     </button>
                   {/if}
                 {/if}
@@ -941,10 +1613,10 @@
                     {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(
                       omitted.map(item => ({
                         label: item.text ?? item.shown[0], labels: item.labels, options: item.options,
-                        value: item.key, disabled: item.disabled
+                        value: item.pathValue, disabled: item.disabled
                       }))
                     )}
-                  {:else if maxTagPlaceholder !== undefined}{@render content(maxTagPlaceholder)}
+                  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
                   {:else}+ {omitted.length} ...{/if}
                 {/snippet}
                 {#if tagRender}
@@ -956,18 +1628,22 @@
               </span>
             </div>
           {/if}
-        {:else if display[0] && !search}
-          <span class={['selected-label', classes.item]} style={css.item} title={display[0].text}>
+        {:else if display[0]}
+          <span class={['selected-label', classes.item]} title={display[0].text}
+            style={search ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
+            hidden={Boolean(search)}>
             {@render displayLabel(display[0])}
           </span>
         {/if}
-        {#if !display.length && !search}
+        {#if !display.length}
           <span class={[`placeholder ${selectPrefix}-placeholder`, classes.placeholder]}
-            style={css.placeholder}>{@render content(placeholder)}</span>
+            style={search ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
+            hidden={Boolean(search)}><RenderContent value={placeholder} /></span>
         {/if}
         <div class={['overflow-item', cascaderTheme.className && isMultiple
           && `${selectPrefix}-content-item ${selectPrefix}-content-item-suffix`]}>
-          <input bind:this={editor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
+          {#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />
+          {:else}<input bind:this={defaultEditor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
             data-ant-path-choice-input class={[`${selectPrefix}-input`, classes.input]} style={css.input}
             aria-haspopup="menu" aria-controls={visible ? listId : undefined}
             aria-expanded={visible} aria-activedescendant={visible ? activeId : undefined}
@@ -977,38 +1653,33 @@
             aria-required={attributes['aria-required'] ?? field?.required}
             aria-invalid={field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined}
             aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch}
-            {...{ autofocus: autoFocus || attributes.autofocus }}
+            {...{ autofocus: nativeAutofocus }} {...selectEditorAutofocusAttributes(editorAutoFocus)}
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
-            oninput={event => handleSearch(event.currentTarget.value)}
-            oncompositionend={event => handleSearch(event.currentTarget.value)}
+            oninput={handleSearch} oncompositionend={handleSearch}
+            oncompositionstart={startEditorComposition} onpaste={rememberEditorPaste}
             onkeydown={event => {
               onInputKeyDown?.(event);
               handleKeyDown(event);
-            }} onkeyup={handleKeyUp}
-            onfocus={event => {
-              if (blocked) return;
-              if (showAction.includes('focus')) requestOpen(true);
-              onfocus?.(event);
-            }}
-            onblur={event => {
-              enterHeld = false;
-              if (isMultiple) changeSearch('', false);
-              if (!blocked) onblur?.(event);
-            }} />
+            }} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
         </div>
       </div>
-      {#if hasClear}<button type="button" class={`clear ${selectPrefix}-clear`}
-        aria-label={config.locale.clearText} onmousedown={event => event.preventDefault()}
-        onclick={event => {
-          event.stopPropagation();
-          clear();
-        }}>
+      {#if authoredSuffix?.visible}
+        <div bind:this={authoredSuffixElement} class={['suffix', 'authored-suffix', `${selectPrefix}-suffix`,
+          loading && `${selectPrefix}-suffix-loading`, classes.suffix]} style={css.suffix}>
+          <RenderContent value={authoredSuffix.content} />
+        </div>
+      {/if}
+      {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
+        aria-label={clearLabel} onmousedown={event => event.preventDefault()}
+        onclick={clickClear}>
         {#if clearIcon === undefined}<Icon name="close-circle-filled" />
-        {:else}{@render content(clearIcon)}{/if}
+        {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
-      {#if suffix !== null && suffix !== false || feedback.hasFeedback}
-        <span class={[`suffix ${selectPrefix}-suffix`, classes.suffix]} style={css.suffix} aria-hidden="true">
-          {#if suffix !== undefined}{@render content(suffix)}{:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+      {#if !authoredSuffix && fallbackHasSuffix}
+        <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
+          style={css.suffix} aria-hidden="true">
+          {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
+          {:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     {/if}
@@ -1018,17 +1689,21 @@
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
-        bind:this={popup} popover="manual" hidden={!visible || !shown}
+        data-ant-cascader-motion
+        bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,
           cascaderTheme.className,
           cascaderTheme.className && `${cascaderPrefix}-source-theme`,
           rtl && `${cascaderPrefix}-dropdown-rtl`,
           alignedPopupPlacement && `${selectPrefix}-dropdown-placement-${alignedPopupPlacement}`,
+          popupMotionState.className,
+          !popupPresent && `${selectPrefix}-dropdown-hidden`,
           rootClassName, classes.popup.root
         ]} dir={resolvedDirection}
         style={initialPopupStyle}
         {@attach popupOverlay.attach}
+        {@attach popupMotion.attach}
         {@attach portal}
         onfocusout={blurWithin}>
         {#if popupRender}<CascaderPopupContent {popupRender} menu={menus} />

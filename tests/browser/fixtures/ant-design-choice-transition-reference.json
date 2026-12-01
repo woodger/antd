@@ -1,0 +1,211 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "browser": "158.0.8127.36",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "name": "cascader",
+      "frames": [
+        {
+          "frame": "mounted",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "first",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "renamed",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "edited",
+          "labels": [
+            "Alpha"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "restored",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "frames": [
+        {
+          "frame": "mounted",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "first",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "renamed",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "edited",
+          "labels": [
+            "Alpha"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "restored",
+          "labels": [
+            "Alpha",
+            "Beta"
+          ],
+          "firstRetained": true,
+          "input": "",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "name": "auto-complete",
+      "frames": [
+        {
+          "frame": "mounted",
+          "labels": [],
+          "firstRetained": null,
+          "input": "Alpha",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "first",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "renamed",
+          "labels": [],
+          "firstRetained": null,
+          "input": "Alpha",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "edited",
+          "labels": [],
+          "firstRetained": null,
+          "input": "Beta",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        },
+        {
+          "frame": "restored",
+          "labels": [],
+          "firstRetained": null,
+          "input": "Alpha",
+          "inputRetained": true,
+          "focused": true,
+          "attribute": null,
+          "classes": [],
+          "semantic": "next",
+          "animations": [],
+          "changes": []
+        }
+      ]
+    }
+  ]
+}

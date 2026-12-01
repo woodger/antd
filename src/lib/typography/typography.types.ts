@@ -2,16 +2,17 @@ import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 import type { TextAreaProps } from '../input/textarea.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 /** Scalar/array content preserves text boundaries for JS ellipsis; snippet is a whole node. */
 export type TypographyContent = string | number | bigint | boolean | null | undefined
   | Snippet | readonly TypographyContent[];
 export type TypographyType = 'secondary' | 'success' | 'warning' | 'danger';
 export type TypographySemanticName = 'root' | 'actions' | 'action' | 'textarea';
-export type TypographySlots = Partial<Record<TypographySemanticName, string>>;
-export type TypographySemantic = TypographySlots | ((info: {
+export type TypographySlots<Value = string> = Partial<Record<TypographySemanticName, Value>>;
+export type TypographySemantic<Value = string> = TypographySlots<Value> | ((info: {
   props: TypographySemanticProps;
-}) => TypographySlots);
+}) => TypographySlots<Value>);
 
 /** PrefixCls and direction are allowed before callback; the remaining props save input values. */
 export interface TypographySemanticProps {
@@ -25,9 +26,9 @@ export interface TypographySemanticProps {
 /** The settings of the entire Typography family; local semantic styles take precedence. */
 export interface TypographyConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TypographySemantic;
-  styles?: TypographySemantic;
+  styles?: TypographySemantic<CSSStyle>;
 }
 
 export interface TypographyLocale {
@@ -100,10 +101,10 @@ export interface TypographyProps extends Omit<
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */
   prefixCls?: string;
   classNames?: TypographySemantic;
-  styles?: TypographySemantic;
+  styles?: TypographySemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   onClick?: HTMLAttributes<HTMLElement>['onclick'];
   onMouseEnter?: HTMLAttributes<HTMLElement>['onmouseenter'];
   onMouseLeave?: HTMLAttributes<HTMLElement>['onmouseleave'];

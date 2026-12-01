@@ -2,8 +2,9 @@
 
 Button preserves its existing props and native onclick and adds href, color and
 variant, ghost, square shape, iconPlacement, classNames, styles, and rootClassName.
-Children and icon accept a snippet, text, number, or boolean. Zero is displayed,
-and true creates present but empty content. ButtonProps remains the native
+Children and icon accept nested readonly arrays of Snippets, text, numbers,
+booleans, and nullish values. Zero is displayed. A scalar true creates
+present but empty content. ButtonProps remains the native
 button interface at Button.svelte. ButtonLinkProps describes a link. Href
 determines the currentTarget type. Onclick without href gets HTMLButtonElement,
 and with href gets HTMLAnchorElement. OnClick is an alias, with native onclick
@@ -26,7 +27,8 @@ and sizes keep their behavior.
 
 Loading accepts a boolean or { delay, icon }. A positive delay postpones the
 spinner. Changing the delay, canceling loading, or unmounting clears the deadline.
-Loading.icon takes precedence over button.loadingIcon. SSR starts no timer and
+Loading.icon takes precedence over button.loadingIcon. Both accept Button
+content, including arrays. SSR starts no timer and
 skips a delayed spinner. The default spinner changes width, opacity, and margin
 on enter and exit when there is no regular or custom icon. An already visible
 indicator stays in place on first render and hydration. The exit removes the
@@ -53,16 +55,27 @@ slots. An omitted button record inherits config. An explicit object, including
 {}, replaces it in full as in upstream. The internal _skipSemantic prop lets
 FloatButton skip the config's semantic slots and is reserved for library use.
 
+`style` and each style slot accept `ButtonStyle`, which covers CSS text and
+camel-case CSS objects. Objects merge by property. An explicit `null` or
+`undefined` clears an earlier authored declaration for that property. CSS
+text keeps its declaration order and `!important` priority. The icon slot
+also styles the built-in and custom loading indicators.
+
 Button size resolves from local size, then Compact, then ConfigProvider.
 Use SpaceCompact for compact groups. Native Tab order is preserved.
 
 AutoInsertSpace defaults to true. Scalar children containing exactly two
 U+4E00–U+9FA5 characters get a space in SSR when there is no icon and the variant
-is neither text nor link. Svelte snippets are opaque to SSR. After hydration,
-Button checks the single rendered text or element and applies the upstream HOC
-letter-spacing class. A snippet keeps its original textContent and owned DOM.
-Scalar children use an ASCII space. Text observation is cleaned up on unmount.
-The registry records this adaptation as partial coverage.
+is neither text nor link. In an array, Button joins adjacent strings and
+numbers, preserving runs separated by a Snippet or an empty node such as null.
+Content styles apply to each text run and Snippet wrapper. Automatic spacing
+counts the original children, so `[['确定']]` renders `确 定` and
+`['确', ['定']]` renders `确定`. For a sole Snippet, Button keeps the
+original text and DOM. After hydration, it checks the single rendered text
+or element and applies the letter-spacing class. The text observer is
+cleaned up on unmount. The registry records Snippet spacing as partial
+coverage. [React reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json) ·
+[Browser tests](../../../tests/browser/button/button-content.spec.ts)
 
 Button supports local and shared prefixCls across the root, icon and loading,
 variants, sizes, shapes, and Compact. A nonempty local prefix takes precedence.

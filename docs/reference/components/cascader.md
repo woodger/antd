@@ -9,7 +9,7 @@ defaults. An embedded panel inherits its owner's layer.
 <script lang="ts">
   import { Cascader, CascaderPanel, type CascaderPath } from '@woodger/antd';
 
-  let path = $state<CascaderPath>([]);
+  let path = $state<CascaderPath<string>>([]);
   const options = [
     { value: 'asia', label: 'Asia', children: [
       { value: 'japan', label: 'Japan' }
@@ -21,8 +21,37 @@ defaults. An embedded panel inherits its owner's layer.
 <CascaderPanel {options} value={path} onChange={next => { path = next ?? []; }} />
 ```
 
-`value` and `defaultValue` are full paths of strings or numbers.
-`multiple` uses an array of paths. The owner controls `value` through
+`value` and `defaultValue` are full readonly paths. Cascader and both
+Panel exports infer the segment type from the option's `value` field
+or from a literal `fieldNames.value`. The same type reaches `onChange`.
+A nullable option field admits `null` as a path segment. For example,
+`[null]` can select an option with a null value.
+
+Path identity includes the type and position of each segment. For example,
+`[0]` and `['0']` can be selected independently, as can `null` and an empty
+string. A string that contains the internal `__RC_CASCADER_SPLIT__` separator
+keeps its full value. The pinned React release can report another option when
+these paths share the same joined string. Svelte keeps the authored paths in
+`onChange` and retains the existing joined string in tag Snippets.
+[React and Svelte baseline measurements](../../../tests/reference/ant-design-cascader-path-identity-reference.json)
+
+Use `CascaderProps<Option, false, 'code'>` or
+`CascaderPanelProps<Option, true, 'code'>` to specify a field in a
+typed configuration. `CascaderAutoProps<Option, 'code'>` and
+`CascaderPanelAutoProps<Option, 'code'>` infer single and multiple
+path shapes from `multiple`. `CascaderPath` without a type argument
+still accepts strings and numbers. Annotating options as
+`readonly CascaderOption[]` keeps this broad path type for stored
+values with mixed segments. A dynamic field name also keeps the
+broad type and admits null when the canonical option value is
+declared nullable. When rendering a typed search Snippet on the
+server, specialize the component to the Snippet's option type,
+for example `render(Cascader<CascaderOption>, { props })`.
+[Template fixture](../../../tests/browser/fixtures/CascaderFieldValues.svelte) ·
+[Package type checks](../../../tests/package/cascader/cascader-field-values.types.ts) ·
+[React value fields](../../../tests/browser/fixtures/ant-design-cascader-field-values-reference.json)
+
+`multiple` uses a readonly array of paths. The owner controls `value` through
 `onChange`. `defaultValue` is read at creation. Clearing a single
 selection calls `onChange(undefined, undefined)`. Clearing in multiple
 mode calls `onChange([], [])`. The second argument holds the original
@@ -40,6 +69,12 @@ the branch. By default, single mode displays the entire path joined
 by ` / `, and multiple mode displays the last label. `maxTagCount`,
 responsive tags, `maxTagTextLength`, `tagRender`, and
 `maxTagPlaceholder` change display while preserving selected paths.
+Option labels, placeholders, icons, empty content, and tag summaries accept
+nested arrays of text, numbers, and Snippets. A selected label stays mounted
+while search hides it, so an authored Snippet retains its DOM and local state.
+The Panel renders the same option labels and expandable and loading icons.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-cascader-content-reference.json)
+
 `maxTagTextLength` retains the original title and counts UTF-16 code
 units as rc-select does. It avoids leaving a dangling half of a valid
 surrogate pair when truncating. The shared reference records the
@@ -50,17 +85,43 @@ in the path. An object configures controlled `searchValue` and
 `onSearch`, `filter`, `sort`, `render`, `limit`,
 `matchInputWidth`, `searchIcon`, and `autoClearSearchValue`. The
 default limit is 50. `false` or a nonpositive number removes it.
+The React development build warns even for the documented `false` value.
+The development and production builds return the same search results.
+[Search diagnostic measurements](../../../tests/reference/ant-design-cascader-search-diagnostics-reference.json)
 Without `sort`, the limit stops traversal. With `sort`, it applies
 after sorting. `changeOnSelect` and `multiple` include intermediate
 paths in the results. A disabled parent disables its descendants in
-the results. Label Snippets are opaque to the default filter, like
-ReactNode. Supply a custom `filter` to search Snippet contents.
+the results. The default filter searches text and array entries using the
+source's string conversion, with each Snippet treated as an opaque element.
+Only scalar labels receive the default visual highlight. Supply a custom
+`filter` to search text from an authored Snippet.
 
 Selection clears the local search without a separate `onSearch`.
 Multiple mode with `autoClearSearchValue=false` retains the query
 until blur. Clearing all selections and closing in single mode can
 call `onSearch('')`. With controlled search, the owner decides whether
 to update the query.
+
+`tokenSeparators` accepts a list of delimiters or a splitter function.
+A split clears the query and requests that the popup close. Selected
+paths stay in place. Composition defers splitting until it ends.
+Newline separators can split pasted text whose line breaks were
+normalized by the editor. In single mode, a splitter also receives
+the empty query during the initial client search pass and when the
+popup closes. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-token-search-observation.json)
+
+In `multiple` mode, `maxCount` blocks new editor input at the count of
+selected paths after `showCheckedStrategy`, including missing paths.
+`maxTagCount` only changes how many tags are visible. Column selection
+and keyboard opening remain available at the limit. An explicit clear
+resets the local query even when the selection fills the limit.
+
+`maxLength` and `showScrollBar` are inherited selector settings. The
+editor uses its own native `maxlength` when supplied through
+`components.input`, and the columns use native scrolling for all
+`showScrollBar` values. The inherited `popupStyle` is available to
+semantic callbacks. `styles.popup.root` sets the actual popup style.
+[React measurements](../../../tests/reference/ant-design-cascader-settings-reference.json)
 
 `loadData` receives the original options of the active path when its
 last node is not a leaf. Its Promise is neither awaited nor used to
@@ -85,16 +146,98 @@ button with keyboard activation. FormItem supplies the label and ID,
 description, required state, and status. `bind:nativeElement`,
 `bind:inputElement`, and focus and blur are available after mount.
 
+`autoFocus` focuses the editor when it mounts, including a registered
+`components.input` replacement. In SSR, the browser handles the
+`autofocus` attribute and hydration respects the current focus.
+Updating `autoFocus` changes the attribute on the existing editor.
+`autoFocus={true}` and a supplied `tabIndex` take precedence over
+lowercase aliases on the selector. The editor's own props can override both. Custom
+`children` own their focus and tab order.
+
+`onFocus` and `onBlur` receive DOM focus events from the selector or
+the custom trigger. With `showAction={['focus']}`, an opening request
+precedes `onFocus`. Moving focus from the selector into its popup
+reports `onBlur`. Closing on blur is requested when focus leaves both
+the selector and the popup. The editor's native `onfocus` and `onblur`
+run before the corresponding trigger callback.
+[Mount comparison](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json) ·
+[Focus and blur measurements](../../../tests/reference/ant-design-cascader-focus-events-reference.json)
+
+`onMouseEnter` and `onMouseLeave` use the selector or custom trigger as
+their boundary. Moving into the options leaves that boundary, including
+for a popup mounted inside the trigger. Moving back enters it again.
+Lowercase handlers follow their own element's DOM boundary.
+[Mouse measurements](../../../tests/reference/ant-design-cascader-mouse-events-reference.json)
+
+`onKeyDown` and `onKeyUp` report events at the selector after editor
+processing. Escape reaches the selector's keydown callback before it
+requests close. The default editor retains native key cancellation,
+including prevention of caret movement on the handled opening arrow.
+The lowercase key hooks continue to receive editor events.
+
+`onMouseDown` observes a standard selector press after its opening
+logic and a popup press before selection, even if the popup is mounted
+inside the selector. Its popup `currentTarget` is the native popover.
+Mouse and touch selection preserve editor focus. A supplied native
+`onclick` can still cancel selector activation, so opening in that
+case waits for the click. `onClick` receives selector clicks and
+activation of the clear button.
+
+For custom `children`, bind the snippet's key and click handlers to
+the native trigger to forward those events. `info.onClick()` can
+also toggle the list programmatically without a DOM event. The
+forwarded key handlers keep the trigger's existing ArrowDown and
+Escape navigation. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-control-events-observation.json) ·
+[Browser comparisons](../../../tests/browser/cascader/cascader-control-events.spec.ts)
+
+Each choice decides whether to close using the selection mode at its
+start, even when `onChange` switches modes synchronously. When the field
+stays mounted, a close request uses the current `onOpenChange`. When the
+owner removes the field during selection, it uses the callback captured
+at the start. [Selection measurements](../../../tests/reference/ant-design-cascader-selection-owner-observation.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
-Root `style` follows `styles.root`, and popup, list, and list item use
-their own semantic slots. `allowClear=true` inherits
-`ConfigProvider.cascader.clearIcon` and defaults to the standard Ant
-icon. An `allowClear` object is passed through without inheritance. Its
-missing or falsy `clearIcon` falls back to `×`. Semantic callbacks
-receive the original props, including raw `multiple`, and resolved
-`disabled`, `size`, `variant`, and `status`. Panel inherits disabled
-state, direction, and expand and loading icons. Cascader's root
+The field accepts CSS text and CSS objects in `style` and `styles`.
+Control slots merge CSS objects by property. Local root `style` takes
+precedence over `styles.root`. An empty property value in an object
+clears the inherited declaration, and zero remains a value. A local
+CSS object for `styles.popup.root`, `list`, or `listItem` replaces that
+slot's inherited object. Omitted slots still inherit their styles.
+CSS text retains its declaration order.
+[Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
+
+`suffix` accepts content or a pure function receiving `searchValue`,
+`open`, `focused`, `showSearch`, and `loading`. The function can return
+a Svelte Snippet. A nullish prop restores the existing icon and Form
+feedback. A nullish return value removes the authored suffix. The
+function receives `open: false` on the server and the effective open
+state after mount. A pointer press on the authored suffix uses selector
+opening rules and keeps focus on the editor.
+
+`allowClear=true` inherits `ConfigProvider.cascader.clearIcon` and
+defaults to the standard Ant icon. The object form supplies its own
+`clearIcon`, with `×` as the fallback for a missing or falsy icon.
+`allowClear.label` names the clear button. `null` and `undefined` use
+the locale's clear label, while an explicit empty string is retained.
+Activating the button calls `onClear`, publishes the cleared value,
+resets the search, and closes the popup in single mode. The editor
+receives focus again.
+[React measurements](../../../tests/reference/ant-design-cascader-affix-reference.json) ·
+[Browser checks](../../../tests/browser/cascader/cascader-affixes.spec.ts)
+
+Semantic callbacks receive the original props and resolved `disabled`, `size`, `variant`,
+and `status`. Omitted props stay absent and an explicitly supplied
+`multiple` retains its value, including `undefined` and `false`.
+Local `classNames` and `styles` infer the option type, mapped value
+field, selection mode, and editor type from the Cascader props. Use
+`CascaderSemanticInfo` to type a reusable local callback.
+`ConfigProvider.cascader` callbacks keep the shared `CascaderSemantic`
+contract because a provider can serve several option types.
+[React observations](../../../tests/reference/ant-design-cascader-semantic-reference.json) ·
+[Package type checks](../../../tests/package/cascader/cascader-semantic.types.ts)
+
+Panel inherits disabled state, direction, and expand and loading icons. Cascader's root
 `class` and `style` and popup semantic configuration do not apply to
 Panel. Themes and compact mode use the library's current tokens, and
 the locale comes from the shared ConfigProvider.
@@ -125,6 +268,35 @@ label and original labels and options for each hidden path. A custom
 replacing React's `cloneElement`. `inputElement` is absent when it is
 used.
 
+The inherited `components.root` option is accepted. The trigger is the
+standard field or the element supplied through `children`, following the
+pinned Cascader wrapper.
+`components.input` replaces the editor inside the standard control. It
+accepts an HTML tag, a descriptor with its own props and ref, or a
+Snippet receiving `SelectInputContext`. Apply the context's attributes
+to the editor and use its `register` callback as an attachment. A handle
+can provide focus and blur for a composite editor. For a typed textarea,
+specialize the component as `Cascader<Place, false, 'value', HTMLTextAreaElement>`.
+`bind:inputElement` follows the registered editor and returns to an input
+when the replacement is removed. Descriptor props override generated
+attributes, and descriptor input and key handlers run before the field's
+handlers. A physical ref is released when its node is detached.
+
+A textarea retains the browser's arrow-key caret movement. When the menu
+is open, Up and Down also move through the rows. In a closed single-line
+editor, Down opens the menu. Open changes fire once per transition,
+including when pressing Enter or Space.
+
+With `multiple`, measuring a new search value can clear the authored
+inline width, as in rc-select. Single selection keeps that width. Custom
+`children` still replace the entire control. Ant Design also uses
+`children` as its root override, so `components.root` has no effect in
+Cascader.
+[React browser capture](../../../tests/browser/fixtures/ant-design-cascader-editor-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-cascader-editor-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/cascader/cascader-editor.spec.ts) ·
+[Package SSR](../../../tests/package/cascader/cascader-editor.ssr.test.ts)
+
 `getPopupContainer` receives the `.ant-select` root or, with custom
 `children`, the DOM trigger from the Snippet. `nativeElement` continues
 to refer to the wrapper `div`. The local getter overrides
@@ -132,15 +304,57 @@ to refer to the wrapper `div`. The local getter overrides
 provider. The getter runs in the browser after the first open.
 ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
-selection. The gap to the trigger remains 4px. CascaderPanel stays
+selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
+
+`builtinPlacements` replaces the default placement map, including when
+supplied as `{}`. `popupAlign` shallowly overrides the selected entry.
+Both accept `CascaderPopupAlign` settings, including points, pixel and
+percentage offsets, target offsets, and overflow options. When the map
+changes on an open popup, the placement class can change at the current
+coordinates. The next alignment trigger, such as a window resize, applies
+the new map to the geometry. If the map has no entry for the active
+placement, changing `popupAlign` schedules an immediate realignment.
+Search text, caret, focus, and popup identity survive these updates.
+[React capture](../../../tests/reference/ant-design-cascader-alignment-reference.json) ·
+[Browser](../../../tests/browser/cascader/cascader-alignment.spec.ts) ·
+[SSR](../../../tests/package/cascader/cascader-alignment.ssr.test.ts)
+
+`animation` and `transitionName` set the popup's CSS motion name. A nonempty
+`animation` takes precedence and uses `${selectPrefix}-dropdown-${animation}`.
+Omitting `transitionName` uses `${ConfigProvider.prefixCls}-slide-up`.
+An empty `transitionName` disables that default. Custom names use consumer CSS.
+The bundled slide and move styles are shared with TreeSelect. A custom local
+prefix names the popup and an inherited prefix names the default motion.
+
+The inherited `choiceTransitionName` is available to semantic callbacks.
+The Select control consumes it before forwarding DOM attributes. Changes
+to choices use the current immediate rendering.
+[React and browser checks](../../../tests/browser/select/choice-transition.spec.ts)
+
+The popup runs appear, enter, and leave phases. Closing updates `aria-expanded`
+and disables pointer interaction immediately. The panel stays visible through
+leave and then becomes hidden. Reopening during leave keeps the same panel
+and draft. End events from descendants leave the current phase running.
+With `theme.token.motion=false` before opening, the panel prepares its alignment
+and opens without an active animation. Closing when the trigger has no layout
+settles the hidden panel. Restoring the trigger keeps it closed.
+
+The fixed popover projects the measured CSS position onto the top layer. A
+transform transition on an axis owned by that projection uses a Web Animations
+API `Animation` on the same node. Initially open SSR renders a hidden shell for
+strict hydration. The React server capture records `aria-expanded=false` and
+an absent popup. The Svelte server exposes the configured open state and keeps
+the editor and shell through hydration.
+[React capture](../../../tests/reference/ant-design-cascader-motion-reference.json) ·
+[Browser](../../../tests/browser/cascader/cascader-motion.spec.ts) ·
+[SSR](../../../tests/package/cascader/cascader-motion.ssr.test.ts) ·
+[Hydration](../../../tests/browser/cascader/cascader-motion-hydration.spec.ts)
 
 Standalone Panel uses native row buttons with keyboard focus between
 them. This adapts the original pointer-only panel for accessibility.
-SSR avoids DOM access and `loadData` calls. An initially open popup
-renders hidden until mount. Arbitrary popup alignment and motion,
-React-specific components, refs and warnings, and inferring the value
-type from arbitrary generic `ValueField` remain outside this stage.
+SSR avoids DOM access and `loadData` calls.
+React development diagnostics are tracked in the porting registry.
 
 A nonempty `prefixCls` sets the namespace for the Select control and
 Cascader columns or Panel. An empty value inherits independent shared

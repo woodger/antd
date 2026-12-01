@@ -1,21 +1,29 @@
+import {
+  getBadgeStyleDeclarations, resolveBadgeStyleLayers, type BadgeStyleInput
+} from './badge-style.engine';
+
 /** Preserves the upstream style diff. A shorthand does not force an unchanged longhand to be written again. */
 export function connectBadgeRibbonStyle(node: HTMLElement) {
   const parser = node.ownerDocument.createElement('span').style;
   let previous = new Map<string, { value: string; priority: string; }>();
 
-  return (
-    layers: readonly (string | undefined)[],
-    color?: { property: 'background' | 'color'; value: string; }
-  ) => {
+  return applyLayers;
+
+  /** Drops invalid text values before applying any authored or generated CSS objects. */
+  function readText(layer: string) {
+    parser.cssText = layer;
+    return parser.cssText;
+  }
+
+  /** Writes only properties whose authored values changed across inputs. */
+  function applyLayers(input: readonly BadgeStyleInput[]) {
+    const layers = resolveBadgeStyleLayers(input, readText);
     const next = new Map<string, { value: string; priority: string; }>();
-    if (color) next.set(color.property, { value: color.value, priority: '' });
+
     for (const layer of layers) {
-      parser.cssText = layer ?? '';
-      for (const property of parser) {
-        next.set(property, {
-          value: parser.getPropertyValue(property),
-          priority: parser.getPropertyPriority(property)
-        });
+      const resolved = typeof layer === 'string' ? readText(layer) : layer;
+      for (const { property, value, priority } of getBadgeStyleDeclarations([resolved])) {
+        next.set(property, { value, priority });
       }
     }
 
@@ -29,5 +37,5 @@ export function connectBadgeRibbonStyle(node: HTMLElement) {
       }
     }
     previous = next;
-  };
+  }
 }

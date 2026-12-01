@@ -15,7 +15,7 @@ describe('Space family prefix stylesheets', () => {
     const css = getSpacePrefixCss('flow', 'suite')!;
 
     expect(spaceGap(['medium', 'small'], 'flow')).toEqual({
-      classes: ['flow-gap-col-medium', 'flow-gap-row-small'], style: ''
+      classes: ['flow-gap-col-medium', 'flow-gap-row-small'], style: {}
     });
     expect(css).toContain('.flow-item>.suite-badge-not-a-wrapper:only-child');
     expect(css).toContain('.flow-gap-row-medium:where(');

@@ -6,7 +6,21 @@ minlength, required, disabled, readonly, placeholder, autocomplete, and native
 textarea attributes. As upstream does, the browser enforces maxlength on user
 input. Programmatic values can exceed it. DefaultValue is captured on creation
 and value takes precedence. After an edit, value=undefined clears the field as
-in the local Input.
+in the local Input. When the owner omits value, the local draft survives
+updates to props supplied through spreads.
+
+In a native form, `form.reset()` uses the current text as the reset value,
+including line breaks. The Svelte `defaultvalue` prop sets an explicit reset
+value. `FormData` can read the result immediately. The reset leaves
+change callbacks idle. Ant Design `Form.resetFields()` uses the form model's
+initial value.
+[React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
+
+When the first displayed value also supplies the native reset value, the caret
+starts at the beginning. Tabbing into either the plain field or its affix wrapper
+and typing inserts text before the preset value. Hydration keeps this initial
+position and the same textarea element.
+[Pinned caret comparison](../../../tests/browser/fixtures/ant-design-textarea-initial-caret-reference.json)
 
 OnValueChange receives a string on each input before native oninput. Onchange
 is the native change event at commit. Onselect, onbeforeinput, composition,
@@ -16,7 +30,7 @@ callback calls preventDefault(). Bind:nativeElement exposes HTMLTextAreaElement
 for focus, blur, select, setSelectionRange, and reading selectionStart,
 selectionEnd, and selectionDirection.
 
-Size and status=error or warning, Compact, RTL, themes, Form and FormItem disabled,
+Size and status, Compact, RTL, themes, Form and FormItem disabled,
 name and id, required, aria-invalid, and error descriptions inherit existing
 contexts. Explicit props take priority. Form.resetFields restores the bound
 field through the form model. Without allowClear, showCount, or count.show,
@@ -84,7 +98,9 @@ clear, and count or a callback({ props }) with the current Svelte value.
 Context and local semantic styles merge. Root style follows the corresponding
 semantic root styles. Root resize passes to the textarea, and styles.textarea
 takes priority over it. Without a wrapper, root styles follow textarea styles
-as in upstream. ConfigProvider.textArea supports allowClear, autoComplete,
+as in upstream. `style` and the style slots accept CSS text and CSS objects.
+The authored declarations are restored after autoSize is disabled.
+ConfigProvider.textArea supports allowClear, autoComplete,
 variant, class, style, classNames, and styles. An explicit nested config replaces
 the parent.
 
@@ -102,5 +118,4 @@ events and forms, themes, and RTL.
 The agreed API keeps string bind:value and named Svelte bindings. React controlled
 rejection, broad value types, and the upstream resizableTextArea ref shape remain
 outside this contract. Local and shared prefixCls and the Input component token
-engine apply as for regular Input. The audit of the full Input family, including
-the remaining subcomponents, is still pending.
+engine apply as for regular Input.

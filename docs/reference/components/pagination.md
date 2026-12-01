@@ -55,8 +55,8 @@ as the displayed current page is unchanged. Selecting a size resets
 the draft to the displayed page. `showQuickJumper=true` adds a numeric
 input. Enter and blur outside the paging controls navigate to the
 entered page. `{ goButton: true }` adds confirmation and disables
-navigation on blur. `goButton` also accepts text or a Snippet. The quick
-jumper is available in simple mode. Its button commits the simple
+navigation on blur. `goButton` also accepts text, snippets, and nested arrays.
+The quick jumper is available in simple mode. Its button commits the simple
 input first and then the quick-jump value. Blurring the simple input
 retains its usual commit behavior. The quick jumper and its button
 are hidden for a single page. The nested React `li` in the jumper is
@@ -86,28 +86,65 @@ defaults and checks threshold order. [Browser tests](../../../tests/browser/conf
 native button. `info` holds `disabled`, `active`, `label`, `title`, and
 `onClick` for a custom native control. This replaces ReactNode and
 `cloneElement` or list item click handling. `prevIcon`, `nextIcon`,
-`jumpPrevIcon`, and `jumpNextIcon` accept text or a decorative Snippet.
+`jumpPrevIcon`, and `jumpNextIcon` accept text, decorative snippets, and nested
+arrays. Numbers inside arrays render as text, including zero.
 The default jump and ellipsis icons come from `@ant-design/icons-svg`
 4.6.0 under the existing license. [MIT license](../../../src/lib/vendor/LICENSE.ant-design-icons)
 
+The structured content checks cover icon text order and quick-jump updates in
+normal and simple modes. Updating the caption preserves the input, draft,
+selection, and focus until confirmation.
+[React measurements](../../../tests/browser/fixtures/ant-design-pagination-content-reference.json) · [Browser](../../../tests/browser/pagination/pagination-content.spec.ts)
+
 `showSizeChanger` accepts a boolean or supported Select props. Its
-custom `onChange` runs after `onShowSizeChange` and Pagination's main
-`onChange`. Pagination's size takes precedence over size in Select
-props. `components.sizeChanger` receives a Snippet with `value`,
-`disabled`, `class`, `options`, and `onChange`. Some advanced React
-Select props are still pending in Svelte Select.
+custom `onChange` runs when the selected option key changes and receives
+the selected option's fields, including grouped options and aliases
+from `fieldNames`. A string key such as `{ value: '20', label: 'Twenty' }`
+or a mapped record such as `{ size: '20', caption: 'Twenty' }` sets the
+numeric page size to `20`. The callbacks receive numeric sizes and the
+option record retains its original fields. Clearing or choosing an
+unusable string key leaves the page and size in place. Pagination calls
+`onShowSizeChange` first, then
+its main `onChange`, then the Select callbacks. The Svelte
+`onValueChange` also reports a repeated selection and runs before the
+Select `onChange`. Pagination's size takes precedence over size in
+Select props. `components.sizeChanger` receives a Snippet with `value`,
+`disabled`, `class`, `options`, and `onChange`.
+[React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
+[Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
+
+`showSizeChanger.labelInValue` gives the built-in Select a labeled value.
+Pagination reads the selected key before calculating the page range. The page
+size and callbacks still use numbers, and the callbacks receive the original
+option data. The React 6.6.8 built-in changer produces a `NaN` range for labeled
+values and for array selections in `multiple` or `tags` mode. The Svelte changer
+accepts one size at a time. The comparison uses a React `components.sizeChanger`
+that supplies a labeled value and converts the key before updating Pagination.
+On a choice made after searching, the Svelte selector reports closing before
+reporting the active option from the reset search. The measurements include
+the same order with a plain key before labeled values were added.
+[Labeled size measurements](../../../tests/reference/ant-design-pagination-labeled-size-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic
 `classNames` and `styles`, `showSizeChanger`, and
-`totalBoundaryShowSizeChanger`. Local settings take precedence.
+`totalBoundaryShowSizeChanger`. An omitted `showSizeChanger` inherits the
+provider setting. Local `true` enables the default Select, `false` hides it,
+and an object supplies a local Select configuration.
+The same object accepts `popupStyle` for the popup root and `autoFocus`
+and `tabIndex` for the built-in Select editor. It also accepts the Select
+boundary callbacks `onMouseEnter` and `onMouseLeave`.
+[Select popup styles](select.md#popup-styles) · [Editor focus and tab order](select.md#editor-focus-and-tab-order) · [Mouse boundary](select.md#mouse-boundary)
 Semantic callbacks receive the original props and explicit resolved
 size. Omitted original props stay omitted. The semantic root is the
 native `nav`, and the existing `class` stays on the `ul`. Root
-`style` overrides `styles.root`. `classNames.item` and `styles.item` apply
+`style` overrides `styles.root`. Both style slots and direct `style` accept
+CSS text and camel-case CSS objects. An explicit null or undefined property
+in an object clears the earlier authored declaration. `classNames.item` and `styles.item` apply
 to pages, previous and next, and the simple counter, excluding jump
 controls as upstream. `locale` accepts the original snake_case aliases.
 `locale.page` sets the quick jumper suffix.
 `config.locale.pagination.page` remains the accessible page name.
+[Pinned style comparison](../../../tests/browser/table/table-style.spec.ts)
 
 The existing Svelte API retains `bind:current` and `bind:pageSize`,
 number normalization, sorted and deduplicated sizes, and an accessible
@@ -131,10 +168,15 @@ separately from the public example using inherited font. The existing
 native typography, active colors, and wireframe style are preserved.
 [Public itemRender comparison with fontFamily:inherit](../../../tests/browser/fixtures/ant-design-pagination-prefix-reference.json)
 
-CSS generation for `selectPrefixCls`, React-specific components, and
-development warnings remain pending. `selectPrefixCls` is available
-in the custom size changer info. The default Select keeps its own
-classes. Regular disabled behavior, native button navigation, focus
+The built-in size changer takes its CSS prefix from
+`showSizeChanger.prefixCls` or `ConfigProvider.prefixCls`.
+Ant Design 6.6.8 passes the separate `selectPrefixCls` to rc-pagination,
+where it has no effect on the built-in Select or its stylesheet.
+Svelte includes the field in the custom size changer Snippet's info.
+[Size changer prefix reference](../../../tests/browser/fixtures/ant-design-pagination-select-prefix-reference.json)
+
+React development diagnostics are recorded in the comparison measurements.
+Regular disabled behavior, native button navigation, focus
 restoration when next becomes disabled, and SSR without DOM, media
 queries, or timers are preserved.
 

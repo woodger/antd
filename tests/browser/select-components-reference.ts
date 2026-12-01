@@ -6,6 +6,7 @@ import { selectComponentSamples as baseSamples } from './select-icons-cases.mjs'
 import { selectComponentSamples as flowSamples, type SelectComponentsSample, type SelectComponentsAction } from './select-components-flow-cases.mjs';
 import type { IconCase, IconOwner, IconSSRState } from './select-icons-reference';
 import type { SelectIconsDOM } from './select-icons-metrics.mjs';
+import editorLayout from './fixtures/ant-design-select-components-editor-layout-reference.json' with { type: 'json' };
 
 export type { SelectComponentsSample, SelectComponentsAction };
 export const selectComponentsSamples: SelectComponentsSample[] = [...baseSamples, ...flowSamples];
@@ -29,6 +30,7 @@ export interface ComponentsCase extends Omit<IconCase, 'initial' | 'steps' | 'cl
 export interface ComponentsSSRState extends IconSSRState {
   state: IconSSRState['state'] & { bodyActivity?: unknown[] };
 }
+export type SelectComponentsEditorLayout = typeof editorLayout.withContentMinHeight;
 interface Header {
   axis: string; mode: string; version: string; react: string; revision: string; protocolSha256: string;
   preservedReferences: number; errors: unknown[]; diagnostics: unknown[];
@@ -117,6 +119,31 @@ export function readSelectComponentsCase(id: string): ComponentsCase {
   assert(c);
   return c;
 }
+
+/** Reads the measured layout for the original custom editor with a one-line content minimum. */
+export function readSelectComponentsEditorLayout(
+  source: ComponentsCase
+): SelectComponentsEditorLayout | undefined {
+  if (source.id !== editorLayout.id) return undefined;
+
+  assert.equal(editorLayout.reference.version, '6.6.8');
+  assert.equal(editorLayout.reference.revision, '984592267de88fbf9cdaecc96a56629e721c709d');
+  assert.equal(editorLayout.reference.styles.content.minHeight, '1lh');
+  assert.deepEqual(source.steps.map(step => step.action), editorLayout.actions);
+
+  for (const point of [source.initial, ...source.steps]) {
+    const { editor, root } = point.icons.current;
+    assert(editor?.box && root?.box);
+    assert.deepEqual({
+      editorHeight: editor.css.height,
+      editorBox: editor.box,
+      rootBox: root.box
+    }, editorLayout.unstyled);
+  }
+
+  return editorLayout.withContentMinHeight;
+}
+
 export function selectComponentsStaticStates(sample: SelectComponentsSample) {
   const states = [{ name: 'initial', settings: { ...sample.settings } }];
   let settings = { ...sample.settings };

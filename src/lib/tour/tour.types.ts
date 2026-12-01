@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type TourContent = string | number | bigint | boolean | null | undefined
   | Snippet | readonly TourContent[];
@@ -9,11 +10,12 @@ export type TourPlacement = 'center' | 'top' | 'bottom' | 'left' | 'right'
 export type TourType = 'default' | 'primary';
 export type TourTarget = HTMLElement | null | (() => HTMLElement | null | undefined);
 export type TourArrow = boolean | { pointAtCenter: boolean; };
-export type TourMask = boolean | { style?: string; color?: string; };
+export type TourMask<Style = CSSStyle> = boolean | { style?: Style; color?: string; };
 export type TourSemanticName = 'root' | 'cover' | 'close' | 'mask' | 'section' | 'footer'
   | 'actions' | 'indicator' | 'indicators' | 'header' | 'title' | 'description';
-export type TourSlots = Partial<Record<TourSemanticName, string>>;
-export type TourSemantic = TourSlots | ((info: { props: TourProps; }) => TourSlots);
+export type TourSlots<Value = string> = Partial<Record<TourSemanticName, Value>>;
+export type TourSemantic<Value = string> = TourSlots<Value>
+  | ((info: { props: TourProps; }) => TourSlots<Value>);
 
 /** Illuminated area: X/Y offset, default 6px; radius by default 2px. */
 export interface TourGap {
@@ -30,15 +32,15 @@ export type TourClosable = boolean | {
 };
 
 /** Settings Previous/Next/Finish button; callback goes after the transition. */
-export interface TourButtonProps {
+export interface TourButtonProps<Style = CSSStyle> {
   children?: TourContent;
   onClick?: (event: MouseEvent & { currentTarget: HTMLButtonElement; }) => void;
   class?: string;
-  style?: string;
+  style?: Style;
 }
 
 /** Tour step; local arrow/mask/placement/type take precedence over the overall. */
-export interface TourStepProps {
+export interface TourStepProps<Style = CSSStyle> {
   title: TourContent;
   description?: TourContent;
   cover?: TourContent;
@@ -46,17 +48,17 @@ export interface TourStepProps {
   target?: TourTarget;
   placement?: TourPlacement;
   arrow?: TourArrow;
-  mask?: TourMask;
+  mask?: TourMask<Style>;
   type?: TourType;
   closeIcon?: TourContent;
   closable?: TourClosable;
   scrollIntoViewOptions?: boolean | ScrollIntoViewOptions;
-  nextButtonProps?: TourButtonProps;
-  prevButtonProps?: TourButtonProps;
+  nextButtonProps?: TourButtonProps<Style>;
+  prevButtonProps?: TourButtonProps<Style>;
   class?: string;
-  style?: string;
+  style?: Style;
   classNames?: TourSlots;
-  styles?: TourSlots;
+  styles?: TourSlots<Style>;
   /** Inherited fields rc-tour replace the regular panel callbacks/metadata. */
   current?: number;
   total?: number;
@@ -68,8 +70,8 @@ export interface TourStepProps {
   renderPanel?: Snippet<[step: TourPanelInfo, current: number]>;
 }
 
-/** Panel snippet data after combining the general and local pitch fields. */
-export interface TourPanelInfo extends Omit<TourStepProps, 'closable'> {
+/** Panel snippet data after merging Tour and step options. Styles default to CSS text. */
+export interface TourPanelInfo<Style = string> extends Omit<TourStepProps<Style>, 'closable'> {
   prefixCls: string;
   total: number;
   current: number;
@@ -132,10 +134,10 @@ export interface TourProps {
   indicatorsRender?: Snippet<[current: number, total: number]>;
   actionsRender?: Snippet<[original: Snippet, info: { current: number; total: number; }]>;
   classNames?: TourSemantic;
-  styles?: TourSemantic;
+  styles?: TourSemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Local CSS prefix; empty/undefined inherited ConfigProvider. */
   prefixCls?: string;
   /** Ant Design forcibly includes placeholder animation, as in upstream. */
@@ -150,9 +152,9 @@ export interface TourProps {
 export interface TourConfig {
   closeIcon?: TourContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TourSemantic;
-  styles?: TourSemantic;
+  styles?: TourSemantic<CSSStyle>;
 }
 
 export interface TourLocale {

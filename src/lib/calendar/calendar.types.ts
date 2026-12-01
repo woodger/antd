@@ -3,6 +3,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GenerateConfig } from '../picker/date-generate.types';
 import type { PickerLocale } from '../picker/picker-locale.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type CalendarMode = 'year' | 'month';
 export type CalendarSelectInfo = { source: 'year' | 'month' | 'date' | 'customize'; };
@@ -40,21 +41,21 @@ export interface CalendarHeaderRenderInfo<DateType = Dayjs> {
   onTypeChange: (mode: CalendarMode) => void;
 }
 
-export type CalendarSlots = Partial<Record<
+export type CalendarSlots<SlotValue = string> = Partial<Record<
   'root' | 'header' | 'body' | 'content' | 'item' | 'itemContent',
-  string
+  SlotValue
 >>;
 /** Props keep the caller's mode and showWeek. fullscreen defaults to true. */
-export type CalendarSemantic<DateType = Dayjs> = CalendarSlots
-  | ((info: { props: CalendarProps<DateType>; }) => CalendarSlots | undefined);
+export type CalendarSemantic<DateType = Dayjs, SlotValue = string> = CalendarSlots<SlotValue>
+  | ((info: { props: CalendarProps<DateType>; }) => CalendarSlots<SlotValue> | undefined);
 
 /** The nested calendar config is replaced in full. Root style follows the context styles.root. */
 export interface CalendarConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   // The shared ConfigProvider does not know the custom date adapter's type, as in upstream CalendarProps<any>.
   classNames?: CalendarSemantic<any>;
-  styles?: CalendarSemantic<any>;
+  styles?: CalendarSemantic<any, CSSStyle>;
 }
 
 /** Ant Design 6.6.8 Calendar. Props and callbacks control value and mode without bind:value. */
@@ -89,9 +90,9 @@ export interface CalendarProps<DateType = Dayjs> extends Omit<
   /** The local picker prefix overrides ConfigProvider. Calendar appends -calendar. */
   prefixCls?: string;
   /** Applied after context and semantic root styles. */
-  style?: string;
+  style?: CSSStyle;
   classNames?: CalendarSemantic<DateType>;
-  styles?: CalendarSemantic<DateType>;
+  styles?: CalendarSemantic<DateType, CSSStyle>;
   /** Root div in place of React CalendarRef.nativeElement. Cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

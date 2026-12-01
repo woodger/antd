@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type AlertType = 'success' | 'info' | 'warning' | 'error';
 export type AlertVariant = 'outlined' | 'filled';
@@ -23,14 +24,14 @@ export interface AlertClosable extends AlertCloseAttributes {
   /** Captured when dismissal is requested. Called after DOM removal and cancelled on unmount. */
   afterClose?: () => void;
 }
-export interface AlertSemanticSlots {
-  root?: string;
-  icon?: string;
-  section?: string;
-  title?: string;
-  description?: string;
-  actions?: string;
-  close?: string;
+export interface AlertSemanticSlots<Value = string> {
+  root?: Value;
+  icon?: Value;
+  section?: Value;
+  title?: Value;
+  description?: Value;
+  actions?: Value;
+  close?: Value;
 }
 export interface AlertSemanticInfo {
   props: Omit<AlertProps, 'closable'> & {
@@ -40,8 +41,8 @@ export interface AlertSemanticInfo {
     closable: boolean;
   };
 }
-export type AlertSemantic = AlertSemanticSlots
-  | ((info: AlertSemanticInfo) => AlertSemanticSlots | undefined);
+export type AlertSemantic<Value = string> = AlertSemanticSlots<Value>
+  | ((info: AlertSemanticInfo) => AlertSemanticSlots<Value> | undefined);
 export interface AlertRef {
   /** Captured after mount. After dismissal, the node stays detached until unmount. */
   readonly nativeElement: HTMLDivElement;
@@ -84,13 +85,13 @@ export interface AlertProps {
   'aria-atomic'?: HTMLAttributes<HTMLDivElement>['aria-atomic'];
   'aria-hidden'?: HTMLAttributes<HTMLDivElement>['aria-hidden'];
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Local CSS prefix. Omission and an empty string inherit ConfigProvider. */
   prefixCls?: string;
   rootClassName?: string;
   /** Callbacks receive resolved prefixCls, variant, type, showIcon, and boolean closable. */
   classNames?: AlertSemantic;
-  styles?: AlertSemantic;
+  styles?: AlertSemantic<CSSStyle>;
   onClick?: (event: MouseEvent) => void;
   onMouseEnter?: (event: MouseEvent) => void;
   onMouseLeave?: (event: MouseEvent) => void;

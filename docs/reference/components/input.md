@@ -17,10 +17,27 @@ the same components as the named imports `InputSearch`, `TextArea`,
 The string bind:value and defaultValue, onValueChange, native oninput, onchange,
 and onblur, attributes, and FormItem associations keep their contracts. External
 updates leave change callbacks untouched. DefaultValue is captured on creation.
+With an omitted value, the draft survives parent updates to props supplied
+through spreads. Function bindings follow the value accepted by their setter.
 Native name, required, maxlength, and readonly stay on the actual input. Class,
 style, and hidden apply to the outermost element. ReadOnly, maxLength, autoComplete,
 and autoFocus are additional camel-case aliases. Lowercase native attributes
 remain available. Size accepts medium, and htmlSize sets native size separately.
+
+`status` accepts `success`, `validating`, `warning`, `error`, and an
+empty string. Omit it to inherit FormItem. An empty status on Input,
+Password, Search, or TextArea clears its visual status class while keeping
+FormItem's error accessibility. OTP resolves an empty status from FormItem.
+[Pinned status comparison](../../../tests/browser/form/form-status.spec.ts)
+
+In a native form, Input and Input.Search use the current text as the browser's
+reset value. `form.reset()` keeps that text available to `FormData` in the same
+call. When a number input has focus, reset uses the last committed default.
+Blurring the number input records its displayed value for subsequent resets.
+The Svelte `defaultvalue` prop sets an explicit browser reset value.
+A hidden password removes its value attribute, so native reset clears the
+displayed password. These resets leave change and clear callbacks idle.
+[React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
 
 Prefix and suffix accept scalars or snippets. Without affixes, clear, and count,
 Input renders one input. Prefix, suffix, clear, and count add ant-input-affix-wrapper.
@@ -68,6 +85,16 @@ then outlined. ClassNames and styles support root, input, prefix, suffix, clear,
 and count as objects or a callback({ props }) with size and disabled resolved
 from context. Root priority is provider styles.root, provider style, local
 styles.root, then local style. Without a wrapper, root styles follow styles.input.
+`style` and each slot in `styles` accept `InputStyle`, which covers CSS text
+and camel-case CSS objects. Numeric lengths use pixels. Properties such as
+`fontWeight`, `lineHeight`, and `opacity` retain unitless numbers. CSS objects
+merge by property, and an explicit `null` or `undefined` clears the preceding
+declaration for that property. CSS text keeps declaration order, fallbacks,
+and `!important` priority.
+Each update applies the current declarations in order. When `padding` changes
+and an unchanged `paddingLeft` follows it, the left padding keeps the authored
+`paddingLeft`. Ant Design 6.6.8 on React applies that left padding on mount
+and overwrites it with the shorthand on update.
 ConfigProvider.input sets allowClear, autoComplete, variant, class, style,
 classNames, and styles. A nested provider inherits or explicitly replaces the
 entire record. Form and FormItem disabled, errors and reset, Compact, themes and
@@ -96,8 +123,12 @@ official UMD at `?fixture=input-prefix`. [Browser](../../../tests/browser/input/
 
 Input.Password, Input.Search, and Input.OTP are available as InputPassword,
 InputSearch, and InputOTP. Local and shared prefixCls and component tokens apply
-to all five exports. Deprecated internal classes and structures are outside the
-port. The agreed contract uses a string bind:value, native DOM events, and
-named Svelte bindings. React controlled rejection, broad value types,
-SyntheticEvent, and ref objects remain upstream-specific. The family-wide Input
-audit is still pending.
+to all five exports. SpaceCompact and the variant prop cover the deprecated
+Group, addon, and bordered patterns.
+
+The v1 audit spans native editing and reset, Form and Compact, focus,
+clear/count and IME, resizing, password visibility, search, and OTP. The
+reviewed Svelte contract uses a string bind:value where available, native DOM
+events, and named bindings. The registry records remaining React-specific
+value, event, and ref conventions.
+[Porting coverage](../ant-design-porting/status.md)

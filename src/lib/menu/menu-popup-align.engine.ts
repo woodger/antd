@@ -23,17 +23,13 @@ const rtlPlacements = {
   leftBottom: rightBottom
 };
 
-/** Retains the current Menu placement until the user supplies a map or offset. */
+/** Resolves the points and offsets for this branch in the Source placement map. */
 export function getMenuPopupAlignment(
   horizontal: boolean,
   rtl: boolean,
   builtinPlacements: MenuProps['builtinPlacements'],
   popupOffset: MenuSubMenu['popupOffset']
 ) {
-  if (builtinPlacements === undefined && popupOffset === undefined) {
-    return undefined;
-  }
-
   const defaults = rtl ? rtlPlacements : ltrPlacements;
   const placements: Readonly<Record<string, MenuPopupAlign>> = { ...defaults, ...builtinPlacements };
   const placement: 'bottomLeft' | 'rightTop' = horizontal ? 'bottomLeft' : 'rightTop';

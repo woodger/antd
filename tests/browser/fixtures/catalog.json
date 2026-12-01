@@ -310,6 +310,11 @@
     "root": "table-fixture"
   },
   {
+    "id": "table-column-declarations",
+    "module": "./TableColumnDeclarationFixtures.svelte",
+    "root": "table-column-declarations-fixture"
+  },
+  {
     "id": "table-filters",
     "module": "./TableFilterFixtures.svelte",
     "root": "table-filter-fixture"
@@ -388,6 +393,11 @@
     "id": "modal-content",
     "module": "./ModalContentFixtures.svelte",
     "root": "modal-content-fixture"
+  },
+  {
+    "id": "modal-arrays",
+    "module": "./ModalArrayFixtures.svelte",
+    "root": "modal-arrays-fixture"
   },
   {
     "id": "modal-controller",
@@ -470,6 +480,11 @@
     "root": "popover-lifecycle-fixture"
   },
   {
+    "id": "overlay-content",
+    "module": "./OverlayContentFixtures.svelte",
+    "root": "overlay-content-fixture"
+  },
+  {
     "id": "overlay-motion",
     "module": "./OverlayMotionFixtures.svelte",
     "root": "overlay-motion-fixture"
@@ -498,6 +513,16 @@
     "id": "tooltip-align",
     "module": "./TooltipAlignFixtures.svelte",
     "root": "tooltip-align-fixture"
+  },
+  {
+    "id": "overlay-portal-geometry",
+    "module": "./OverlayPortalGeometryFixtures.svelte",
+    "root": "overlay-portal-geometry-fixture"
+  },
+  {
+    "id": "menu-portal-geometry",
+    "module": "./MenuPortalGeometryFixtures.svelte",
+    "root": "menu-portal-geometry-fixture"
   },
   {
     "id": "overlay-point",
@@ -535,6 +560,11 @@
     "root": "dropdown-fixture"
   },
   {
+    "id": "dropdown-css-object",
+    "module": "./DropdownCssObjectFixtures.svelte",
+    "root": "dropdown-css-object-fixture"
+  },
+  {
     "id": "dropdown-menu",
     "module": "./DropdownMenuFixtures.svelte",
     "root": "dropdown-menu-fixture"
@@ -543,6 +573,11 @@
     "id": "dropdown-placement",
     "module": "./DropdownPlacementFixtures.svelte",
     "root": "dropdown-placement-fixture"
+  },
+  {
+    "id": "dropdown-portal-geometry",
+    "module": "./DropdownPortalGeometryFixtures.svelte",
+    "root": "dropdown-portal-geometry-fixture"
   },
   {
     "id": "dropdown-lifecycle",
@@ -580,6 +615,11 @@
     "root": "drawer-geometry-fixture"
   },
   {
+    "id": "drawer-portal",
+    "module": "./DrawerPortalFixtures.svelte",
+    "root": "drawer-portal-fixture"
+  },
+  {
     "id": "drawer-focus",
     "module": "./DrawerFocusFixtures.svelte",
     "root": "drawer-focus-fixture"
@@ -608,6 +648,11 @@
     "id": "message",
     "module": "./MessageFixtures.svelte",
     "root": "message-fixture"
+  },
+  {
+    "id": "notice-arrays",
+    "module": "./NoticeArrayFixtures.svelte",
+    "root": "notice-arrays-fixture"
   },
   {
     "id": "message-prefix",
@@ -740,6 +785,11 @@
     "root": "grid-fixture"
   },
   {
+    "id": "grid-style",
+    "module": "./GridStyleFixtures.svelte",
+    "root": "grid-style-fixture"
+  },
+  {
     "id": "layout-theme",
     "module": "./LayoutThemeFixtures.svelte",
     "root": "layout-theme-fixture"
@@ -790,9 +840,19 @@
     "root": "breadcrumb-fixture"
   },
   {
+    "id": "breadcrumb-menu",
+    "module": "./BreadcrumbMenuFixtures.svelte",
+    "root": "breadcrumb-menu-fixture"
+  },
+  {
     "id": "breadcrumb-config",
     "module": "./BreadcrumbConfigFixtures.svelte",
     "root": "breadcrumb-config-fixture"
+  },
+  {
+    "id": "breadcrumb-css-object",
+    "module": "./BreadcrumbCssObjectFixtures.svelte",
+    "root": "breadcrumb-css-object-fixture"
   },
   {
     "id": "theme",
@@ -828,6 +888,11 @@
     "id": "affix-config",
     "module": "./AffixConfigFixtures.svelte",
     "root": "affix-config-fixture"
+  },
+  {
+    "id": "affix-css-object",
+    "module": "./AffixCssObjectFixtures.svelte",
+    "root": "affix-css-object-fixture"
   },
   {
     "id": "target-container",
@@ -870,6 +935,16 @@
     "root": "button-fixture"
   },
   {
+    "id": "button-style",
+    "module": "./ButtonStyleFixtures.svelte",
+    "root": "button-style-fixture"
+  },
+  {
+    "id": "button-content",
+    "module": "./ButtonContentFixtures.svelte",
+    "root": "button-content-fixture"
+  },
+  {
     "id": "button-prefix",
     "module": "./ButtonPrefixFixtures.svelte",
     "root": "button-prefix-fixture"
@@ -909,6 +984,11 @@
     "id": "date-picker",
     "module": "./DatePickerFixtures.svelte",
     "root": "date-picker-fixture"
+  },
+  {
+    "id": "picker-style",
+    "module": "./PickerStyleFixtures.svelte",
+    "root": "picker-style-fixture"
   },
   {
     "id": "date-picker-provider",
@@ -961,6 +1041,11 @@
     "root": "date-picker-offgrid-scroll-fixture"
   },
   {
+    "id": "picker-reopen-scroll",
+    "module": "./PickerReopenScrollFixtures.svelte",
+    "root": "picker-reopen-scroll-fixture"
+  },
+  {
     "id": "range-picker",
     "module": "./RangePickerFixtures.svelte",
     "root": "range-picker-fixture"
@@ -994,6 +1079,11 @@
     "id": "tree-select",
     "module": "./TreeSelectFixtures.svelte",
     "root": "tree-select-fixture"
+  },
+  {
+    "id": "tree-select-style",
+    "module": "./TreeSelectStyleFixtures.svelte",
+    "root": "tree-select-style-fixture"
   },
   {
     "id": "menu-link-decoration",
@@ -1071,6 +1161,16 @@
     "root": "input-features-fixture"
   },
   {
+    "id": "input-native-reset",
+    "module": "./InputNativeResetFixtures.svelte",
+    "root": "input-native-reset-fixture"
+  },
+  {
+    "id": "input-style",
+    "module": "./InputStyleFixtures.svelte",
+    "root": "input-style-fixture"
+  },
+  {
     "id": "input-password",
     "module": "./InputPasswordFixtures.svelte",
     "root": "input-password-fixture"
@@ -1129,6 +1229,11 @@
     "id": "splitter",
     "module": "./SplitterFixtures.svelte",
     "root": "splitter-fixture"
+  },
+  {
+    "id": "splitter-panels",
+    "module": "./SplitterPanelFixtures.svelte",
+    "root": "splitter-panels-fixture"
   },
   {
     "id": "splitter-theme",
@@ -1196,9 +1301,39 @@
     "root": "cascader-fixture"
   },
   {
+    "id": "cascader-style",
+    "module": "./CascaderStyleFixtures.svelte",
+    "root": "cascader-style-fixture"
+  },
+  {
+    "id": "cascader-semantic",
+    "module": "./CascaderSemanticFixtures.svelte",
+    "root": "cascader-semantic-fixture"
+  },
+  {
+    "id": "cascader-alignment",
+    "module": "./CascaderAlignmentFixtures.svelte",
+    "root": "cascader-alignment-fixture"
+  },
+  {
+    "id": "cascader-field-values",
+    "module": "./CascaderFieldValues.svelte",
+    "root": "cascader-field-values-fixture"
+  },
+  {
+    "id": "cascader-motion",
+    "module": "./CascaderMotionFixtures.svelte",
+    "root": "cascader-motion-fixture"
+  },
+  {
     "id": "transfer",
     "module": "./TransferFixtures.svelte",
     "root": "transfer-fixture"
+  },
+  {
+    "id": "transfer-compound",
+    "module": "./TransferCompoundFixtures.svelte",
+    "root": "transfer-compound-fixture"
   },
   {
     "id": "transfer-prefix",
@@ -1214,6 +1349,16 @@
     "id": "pagination-features",
     "module": "./PaginationFeaturesFixtures.svelte",
     "root": "pagination-features-fixture"
+  },
+  {
+    "id": "pagination-size-changer",
+    "module": "./PaginationSizeChangerFixtures.svelte",
+    "root": "pagination-size-changer-fixture"
+  },
+  {
+    "id": "pagination-select-prefix",
+    "module": "./PaginationSelectPrefixFixtures.svelte",
+    "root": "pagination-select-prefix-fixture"
   },
   {
     "id": "list-links",
@@ -1276,10 +1421,25 @@
     "root": "color-picker-viewport-fixture"
   },
   {
+    "id": "color-picker-geometry",
+    "module": "./ColorPickerGeometryFixtures.svelte",
+    "root": "color-picker-geometry-fixture"
+  },
+  {
     "id": "color-picker-short-page",
     "module": "./ColorPickerViewportFixtures.svelte",
     "root": "color-picker-viewport-fixture",
     "kind": "short"
+  },
+  {
+    "id": "color-picker-motion",
+    "module": "./ColorPickerMotionFixtures.svelte",
+    "root": "color-picker-motion-fixture"
+  },
+  {
+    "id": "color-picker-popover",
+    "module": "./ColorPickerPopoverFixtures.svelte",
+    "root": "color-picker-popover-fixture"
   },
   {
     "id": "color-picker-fixed-popup",
@@ -1453,9 +1613,19 @@
     "root": "tabs-semantic-fixture"
   },
   {
+    "id": "tabs-css-object",
+    "module": "./TabsCssObjectFixtures.svelte",
+    "root": "tabs-css-object-fixture"
+  },
+  {
     "id": "tabs-motion",
     "module": "./TabsMotionFixtures.svelte",
     "root": "tabs-motion-fixture"
+  },
+  {
+    "id": "tabs-motion-css-object",
+    "module": "./TabsMotionCssObjectFixtures.svelte",
+    "root": "tabs-motion-css-object-fixture"
   },
   {
     "id": "tabs-render",
@@ -1471,6 +1641,11 @@
     "id": "tabs-more-position",
     "module": "./TabsMorePositionFixtures.svelte",
     "root": "tabs-more-position-fixture"
+  },
+  {
+    "id": "tabs-more-portal",
+    "module": "./TabsMorePortalFixtures.svelte",
+    "root": "tabs-more-portal-fixture"
   },
   {
     "id": "popup-container",
@@ -1498,9 +1673,19 @@
     "root": "mentions-popup-fixture"
   },
   {
+    "id": "mentions-portal",
+    "module": "./MentionsPortalFixtures.svelte",
+    "root": "mentions-portal-fixture"
+  },
+  {
     "id": "picker-container",
     "module": "./PickerContainerFixtures.svelte",
     "root": "picker-container-fixture"
+  },
+  {
+    "id": "picker-portal",
+    "module": "./PickerPortalFixtures.svelte",
+    "root": "picker-portal-fixture"
   },
   {
     "id": "menu-overflow",
@@ -1541,6 +1726,11 @@
     "id": "menu-config",
     "module": "./MenuConfigFixtures.svelte",
     "root": "menu-config-fixture"
+  },
+  {
+    "id": "menu-css-object",
+    "module": "./MenuCssObjectFixtures.svelte",
+    "root": "menu-css-object-fixture"
   },
   {
     "id": "menu-config-vertical",
@@ -1683,6 +1873,11 @@
     "root": "overlay-config-fixture"
   },
   {
+    "id": "overlay-style",
+    "module": "./OverlayStyleFixtures.svelte",
+    "root": "overlay-style-fixture"
+  },
+  {
     "id": "overlay-color",
     "module": "./OverlayColorFixtures.svelte",
     "root": "overlay-color-fixture"
@@ -1801,6 +1996,16 @@
     "id": "picker-alignment",
     "module": "./PickerAlignmentFixtures.svelte",
     "root": "picker-alignment-fixture"
+  },
+  {
+    "id": "picker-popup-motion",
+    "module": "./PickerPopupMotionFixtures.svelte",
+    "root": "picker-motion-fixture"
+  },
+  {
+    "id": "picker-leave-view",
+    "module": "./PickerLeaveViewFixtures.svelte",
+    "root": "picker-leave-view-fixture"
   },
   {
     "id": "picker-clock-options",
@@ -1948,6 +2153,11 @@
     "root": "input-select-fixture"
   },
   {
+    "id": "input-value-spread",
+    "module": "./InputValueSpreadFixtures.svelte",
+    "root": "input-value-spread-fixture"
+  },
+  {
     "id": "table-column-hidden",
     "module": "./TableColumnHiddenFixtures.svelte",
     "root": "table-column-hidden-fixture"
@@ -2056,6 +2266,16 @@
     "id": "table-semantic",
     "module": "./TableSemanticFixture.svelte",
     "root": "table-semantic-fixture"
+  },
+  {
+    "id": "table-style",
+    "module": "./TableStyleFixtures.svelte",
+    "root": "table-style-fixture"
+  },
+  {
+    "id": "table-callback-style",
+    "module": "./TableCallbackStyleFixtures.svelte",
+    "root": "table-callback-style-fixture"
   },
   {
     "id": "table-pagination",
@@ -2176,6 +2396,16 @@
     "id": "form-semantic",
     "module": "./FormSemanticFixtures.svelte",
     "root": "form-semantic-fixture"
+  },
+  {
+    "id": "form-style",
+    "module": "./FormStyleFixtures.svelte",
+    "root": "form-style-fixture"
+  },
+  {
+    "id": "form-item-reset",
+    "module": "./FormItemResetFixtures.svelte",
+    "root": "form-item-reset-fixture"
   },
   {
     "id": "form-required-mark",
@@ -2308,6 +2538,11 @@
     "root": "steps-config-fixture"
   },
   {
+    "id": "steps-css-object",
+    "module": "./StepsCssObjectFixtures.svelte",
+    "root": "steps-css-object-fixture"
+  },
+  {
     "id": "steps-prefix",
     "module": "./StepsPrefixFixtures.svelte",
     "root": "steps-prefix-fixture"
@@ -2331,6 +2566,21 @@
     "id": "select-open",
     "module": "./SelectOpenFixtures.svelte",
     "root": "select-open-fixture"
+  },
+  {
+    "id": "select-popup-motion",
+    "module": "./SelectPopupMotionFixtures.svelte",
+    "root": "select-popup-motion-fixture"
+  },
+  {
+    "id": "choice-transition",
+    "module": "./ChoiceTransitionFixtures.svelte",
+    "root": "choice-transition-fixture"
+  },
+  {
+    "id": "select-alignment",
+    "module": "./SelectAlignmentFixtures.svelte",
+    "root": "select-alignment-fixture"
   },
   {
     "id": "config-prefix",

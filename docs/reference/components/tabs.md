@@ -23,10 +23,11 @@
 />
 ```
 
-`items` accepts a readonly array of `TabsItem`: a string `key`,
-`label` (string, number, boolean, `null`, or passive Snippet),
-optional `children` (a Snippet), `icon`, `disabled`, `forceRender`,
-`destroyOnHidden`, `closable`, and `closeIcon`. Keys identify panels
+`items` accepts a readonly array of `TabsItem`. Each item has a string `key`
+and a `label`. Optional fields include `children`, `icon`, `disabled`,
+`forceRender`, `destroyOnHidden`, `closable`, and `closeIcon`. Labels, panel
+content, and icons accept strings, numbers, booleans, null, Snippets, and
+nested read-only arrays. Keys identify panels
 across reordering, preserving content and focus. The empty string
 is valid. The first occurrence of a duplicate key wins. Icons
 are decorative. Labels must give tabs accessible names and contain
@@ -34,9 +35,9 @@ no interactive elements. `aria-label` or `aria-labelledby` names the
 tab list. `id`, `class`, and `style` apply to the root.
 
 `items[].className` and `items[].style` apply to the corresponding
-tabpanel. Classes are appended after `classNames.content`. CSS
-strings apply in order: `styles.content`, `item.style`, and motion
-style. Each panel has its own overrides. For example,
+tabpanel. Classes are appended after `classNames.content`.
+Panel CSS applies in the order `styles.content`, `item.style`,
+then motion style. Each panel has its own overrides. For example,
 `{ key: 'profile', label: 'Profile', children: profile, className: 'profile-panel', style: 'padding-inline:12px' }`.
 Live style updates preserve DOM, local state, drafts, selection,
 and focus.
@@ -47,8 +48,11 @@ With a binding, set the initial value in the owner and omit
 `defaultActiveKey`. An unknown, removed, or disabled key displays
 the first available panel. The external value is retained, so
 restoring that key's tab selects it again. With no available tabs,
-no panel is selected and the tablist can receive focus. Empty
-`items` displays `ConfigProvider.locale.emptyText`.
+no panel is selected and the tablist can receive focus. Omitting
+`items`, passing `undefined`, and passing `[]` all display
+`ConfigProvider.locale.emptyText`. An empty editable card offers Add,
+and semantic callbacks still receive an array in `props.items`.
+[React browser and SSR capture](../../../tests/reference/ant-design-tabs-items-reference.json)
 
 `onTabClick(key, MouseEvent)` runs on click and native Enter or
 Space activation, including on the selected tab. `preventDefault`
@@ -133,18 +137,21 @@ names. It supports appear, enter, and leave flags, immediate
 leave, a deadline in milliseconds, `visible`, `forceRender`,
 and `removeOnLeave` overrides, `leavedClassName`, and lifecycle
 callbacks. `eventProps.className` and `eventProps.style` apply
-in steady state. CSS phases override them. Motion sets
+in steady state. The style accepts CSS text or a CSS object.
+CSS phases override both fields. Motion sets
 `display:none` for a hidden force-rendered panel. As upstream
 CSSMotion, `leavedClassName` overrides `eventProps.className` on
 a retained panel. A custom `motionName` needs transition CSS.
 Positive `motionDeadline` finishes it without a CSS end event.
 Prepare can return a Promise and also runs at
 `theme.token.motion=false`. Start and active receive a native
-`div` and `event=null` and return a CSS string applied after
-content styles. End receives a native event or
+`div` and `event=null` and return CSS text or a CSS object applied
+after content styles. Empty CSS object property values clear the
+corresponding panel declarations during that phase. End receives a native event or
 `{ deadline: true }`. Returning `false` from end keeps the
 transition active. Prepare and start read DOM with prepare
 classes. Active reads it with start classes.
+[CSS motion measurements](../../../tests/browser/fixtures/ant-design-tabs-motion-css-object-reference.json)
 
 During leave, the outgoing panel retains DOM, local state,
 and FormData. `aria-hidden` and `inert` immediately remove it
@@ -160,8 +167,9 @@ and item destruction precedence are retained.
 `classNames` and `styles` accept an object or pure function
 `({ props }) => slots`. Slots are `root`, `item`, `remove`,
 `indicator`, `body`, `content`, `header`, and `popup.root`.
-A `popup` string is shorthand for `popup.root`. Styles use CSS
-strings. `remove` applies to remove buttons in headers and More.
+A `popup` string is shorthand for `popup.root`. Plain and semantic
+styles accept CSS text or CSS objects. `remove` applies to remove
+buttons in headers and More.
 Callbacks receive upstream size semantics: `undefined` without
 a size on the component or provider, physical `tabPlacement`
 before mobile fallback, and items with normalized
@@ -172,10 +180,15 @@ and `bind:activeKey` stays live.
 add, remove, and more icons, and `indicator`. Omission inherits
 the record. An explicit object in a nested provider replaces
 it in full, as in Ant Design. Provider and component classes
-accumulate. Root CSS applies in order: provider `styles.root`,
+accumulate. Root CSS applies in the order provider `styles.root`,
 provider `style`, local `styles.root`, and local `style`.
 `tabBarStyle` follows `styles.header`. Semantic indicator
-styles follow calculated line geometry.
+styles follow calculated line geometry. An empty CSS object
+property clears the earlier declaration, including a calculated
+indicator width or tab gap. A local CSS object at `styles.popup.root`
+replaces the provider's entire root slot. CSS text retains its
+existing cascade.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-tabs-css-object-reference.json)
 
 ```svelte
 <ConfigProvider tabs={{
@@ -202,6 +215,18 @@ clears on unmount. It is unassigned in SSR. The binding
 returns the node directly. `aria-label` and `aria-labelledby`
 retain their role naming the tablist. Configuration and semantic
 style updates preserve DOM, drafts, and focus.
+
+`direction` controls navigation, RTL classes, and the More menu. The
+provider supplies an omitted value. An explicit `undefined` selects
+LTR. Logical `tabPlacement="start"` and `"end"` use the provider's
+direction to choose the physical side. `renderTabBar` receives the
+effective navigation `rtl` and physical `tabPosition`. Semantic
+callbacks receive the original `direction` field, including its
+presence when explicitly undefined. `Card.tabProps.direction` follows
+the same rules.
+[React browser capture](../../../tests/browser/fixtures/ant-design-tabs-direction-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-tabs-direction-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/tabs/tabs-direction.spec.ts)
 
 `indicator={{ size: 12.5, align: 'center' }}` sets indicator length
 and alignment. Size accepts a pure function such as
@@ -235,17 +260,21 @@ before all headers except the first and before Add when the
 list is nonempty. Zero removes the default gap. Fractions and
 negative values are kept. Horizontal uses `margin-inline-start`
 with RTL, while vertical uses `margin-top`. Moving to the top
-on mobile changes the gap axis. `tabBarStyle` accepts a CSS
-string for the entire header including extra content. Root
+on mobile changes the gap axis. `tabBarStyle` accepts CSS text or
+a CSS object for the entire header including extra content. Root
 `style` applies separately. For example,
 `<Tabs {items} centered tabBarGutter={12} tabBarStyle="margin-bottom:8px" />`.
 
-`tabBarExtraContent` sets the right slot or `{ left, right }`
-with a string, number, boolean, or Snippet. These slots sit
+`tabBarExtraContent` sets the right slot or `{ left, right }`.
+Pass arrays through `left` or `right` to render their contents.
+The source interprets a bare array as a side record with no slot fields.
+The slots sit
 outside the tablist and allow native interactive controls.
 Arrow navigation excludes them. As in `@rc-component/tabs`
 1.13.0, falsy extra content including 0 creates no wrapper.
-Numeric `label=0` still renders.
+Numeric `label=0` still renders. `icon=0` renders before the label without
+an icon wrapper. `icon={[0]}` renders zero in the decorative icon slot.
+[Structured content tests](../../../tests/browser/tabs/tabs-content.spec.ts)
 
 In editable-card mode, `onEdit(target, action)` requests a change
 from the owner. Add receives a native click event and remove
@@ -302,7 +331,7 @@ For a mobile user agent, More is hidden while scrolling and
 Add remain available.
 
 A nonempty `prefixCls` supplies classes for Tabs, navigation,
-panels, and More. An empty value inherits
+panels, and the default More popup. An empty value inherits
 `ConfigProvider.prefixCls`. Switch names use the local Tabs
 prefix, and default More slide uses the shared prefix
 independently of `cssVar.prefix`. Canonical theme markers and
@@ -314,6 +343,19 @@ including the remove button, so the active tab does not appear
 in More when only its text is visible. The fixture is
 `?fixture=tabs-prefix`. [Official prefix reference](../../../tests/browser/fixtures/ant-design-tabs-prefix-reference.json) ·
 [Browser tests](../../../tests/browser/tabs/tabs-prefix.spec.ts) · [SSR tests](../../../tests/package/tabs/tabs-prefix.ssr.test.ts)
+
+`more.prefixCls` names the popup shell, arrow, placement and hidden
+classes, and the default open class on the More button. Omitting it
+uses the Tabs prefix with `-dropdown`. An explicit `undefined` uses
+`rc-dropdown`. An empty string keeps suffix classes such as `-open`.
+The list, options, remove controls, and inherited RTL class use the
+Tabs dropdown namespace. Built-in dropdown CSS targets that Tabs class.
+Changing the local prefix keeps the popup, menu, focus, and editor
+selection. `Card` passes the same setting through `tabProps.more`.
+[React browser capture](../../../tests/browser/fixtures/ant-design-tabs-more-prefix-reference.json) ·
+[React SSR capture](../../../tests/reference/ant-design-tabs-more-prefix-ssr-reference.json) ·
+[Browser and hydration](../../../tests/browser/tabs/tabs-more-prefix.spec.ts) ·
+[Package SSR](../../../tests/package/tabs/tabs-more-prefix.ssr.test.ts)
 
 More opens by hover with 0.1s enter and leave delays.
 `more.trigger` also supports click, focus, context menu, and
@@ -346,7 +388,7 @@ An empty decorative button retains the native name
 `ellipsis`. More accepts `placement`, `mouseEnterDelay`,
 `mouseLeaveDelay`, `autoFocus`, `minOverlayWidthMatchTrigger`,
 `overlayClassName`, `overlayStyle`, `onOverlayClick`, and
-`getPopupContainer`. CSS styles are strings. Root
+`getPopupContainer`. The overlay style accepts CSS text or a CSS object. Root
 `getPopupContainer` is supported, with the More override
 taking precedence, including explicit `undefined`. The
 portal retains theme and the popup's own CSS variables.
@@ -402,11 +444,21 @@ Alignment and size updates in the same session preserve
 focus in a custom field. An updated `getPopupContainer` with
 the same DOM container preserves the portal and text
 selection. Flipping switches CSS insets even with identical
-coordinates. The native popover remains fixed in the top
-layer and tracks layout changes. Ancestor clipping contributes
+coordinates. The native popover tracks layout changes in the top
+layer. Ancestor clipping contributes
 to the available area. Measurement uses the real border box
 with custom `box-sizing:content-box`. The upstream logic's MIT
 licenses are included. [rc-dropdown](../../../src/lib/vendor/LICENSE.rc-dropdown) · [rc-trigger](../../../src/lib/vendor/LICENSE.rc-trigger)
+
+For a custom `getPopupContainer`, the panel uses the portal's
+containing block for wrapping, percentage sizes, and trigger-width
+stretch. Scale, zoom, rotation, and perspective affect the placement
+and arrow. `onPopupAlign` runs after the content renders and before
+the new position is applied. The built-in slides follow the selected
+edge after a flip. With motion enabled, a custom `transitionName`
+uses viewport positioning so its CSS controls the live transform.
+Reduced motion uses the portal geometry.
+[Portal geometry measurements](../../../tests/reference/ant-design-tabs-more-portal-reference.json)
 
 `more.visible` with `true` or `false` overrides internal
 requests and `onClose`. As in rc-tabs, `more.onVisibleChange`
@@ -434,7 +486,8 @@ or Modal.
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
 string disables motion. A nonempty `animation` takes
-precedence and gets the `ant-tabs-dropdown-` prefix. The
+precedence and uses the resolved popup prefix with a hyphen,
+for example `ant-tabs-dropdown-` or `project-more-`. The
 consumer supplies CSS for a custom name. Theme motion off
 and reduced motion finish transitions. `openClassName`
 replaces the open button's class, with an empty string
@@ -461,7 +514,9 @@ without content, unless `autoDestroy=true`.
 
 `renderTabBar` receives resolved navigation props and a
 Snippet for the default bar. It can wrap the bar, override
-its props, or build a custom header.
+its props, or build a custom header. The resolved `style` and
+`styles` props use CSS text. Passing their values back to the default
+bar retains the authored CSS object layers for unchanged slots.
 
 ```svelte
 <script lang="ts">
@@ -546,9 +601,11 @@ portal cleanup.
 `?fixture=tabs-more-position` compares 51 official UMD
 geometry references for placements, offsets, overflow
 and regions, point targeting, arrow, callback payload, and
-container. Live checks cover DOM, state, drafts, selection,
-focus, callback loops, scroll and resize, the anchor leaving
-the viewport, and cleanup. Existing Tour scenarios also
+container. The positioning fixtures use the 81px More button from
+the recorded geometry. Text metrics have a separate check in
+`?fixture=tabs-overflow`. Live checks cover DOM, state, drafts,
+selection, focus, callback loops, scroll and resize, the anchor
+leaving the viewport, and cleanup. Existing Tour scenarios also
 cover the shared numeric engine.
 
 `?fixture=tabs-indicator` compares 52 official UMD indicator
@@ -575,9 +632,11 @@ RTL, and an empty editable set. It also checks SSR, native
 keyboard and cancellation, attachments, and bar updates
 that preserve DOM, state, drafts, selection, focus, and
 open More.
+For text removal controls, the action reference measures width in whole CSS
+pixels. The automatic indicator's CSS width follows the measured active tab
+when that width depends on the glyphs. [Indicator width observations](../../../tests/browser/fixtures/ant-design-tab-indicator-width-reference.json)
 
-Panel destruction retains native v1 precedence. Remaining
-low-level Dropdown and Trigger options for More need a
-separate audit. The ported arrow, alignment and point
-alignment, placements, actions, callbacks, overlay, and
-motion are described above.
+Panel destruction retains native v1 precedence. The More settings
+above cover the option names declared by rc-tabs 1.13.0 and
+rc-dropdown 1.0.3. The published types adapt the callback and content
+boundaries to Svelte.

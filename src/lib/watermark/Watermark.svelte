@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createWatermarkRuntime } from './watermark.dom';
   import type { WatermarkContext } from './watermark-context';
   import type { WatermarkContent, WatermarkProps } from './watermark.types';
@@ -29,12 +30,13 @@
   const tokens = useDesignTokenContext();
   let panels = $state.raw<ReadonlySet<HTMLElement>>(new Set());
   let runtime = $state.raw<ReturnType<typeof createWatermarkRuntime>>();
-  let containerStyle = $derived(
-    ['position:relative;'
-      + 'overflow:hidden', config.watermark?.style, style].filter(Boolean).join(
-      ';'
-    )
-  );
+  let containerStyle = $derived.by(() => {
+    const layers = [config.watermark?.style, style];
+    const fixedStyle = layers.some(layer => typeof layer === 'object' && layer !== null)
+      ? { position: 'relative', overflow: 'hidden' }
+      : 'position:relative;overflow:hidden';
+    return inlineStyleText(fixedStyle, ...layers);
+  });
   const context: WatermarkContext = {
     add(element) {
       if (!panels.has(element))

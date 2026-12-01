@@ -1,0 +1,85 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36",
+    "archives": [
+      {
+        "archive": "react-18.3.1.tgz",
+        "archiveSha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "member": "package/umd/react.production.min.js",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "archive": "react-dom-18.3.1.tgz",
+        "archiveSha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "member": "package/umd/react-dom.production.min.js",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "archive": "antd-6.6.8.tgz",
+        "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "member": "package/dist/antd.js",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "styles": {
+      "content": {
+        "minHeight": "1lh"
+      }
+    },
+    "captures": 2,
+    "captureSha256": "bc7989317289c5a6b14d153aa3503de2192c29d9f45dd3b8914ee5c71cb8bb7f"
+  },
+  "id": "select-icons-ac-components-input",
+  "actions": [
+    {
+      "type": "focus-method"
+    },
+    {
+      "type": "component-key",
+      "key": "ArrowDown"
+    },
+    {
+      "type": "component-key",
+      "key": "Escape"
+    },
+    {
+      "type": "blur-method"
+    },
+    {
+      "type": "outside"
+    }
+  ],
+  "unstyled": {
+    "editorHeight": "0px",
+    "editorBox": {
+      "x": 312,
+      "y": 217,
+      "width": 250,
+      "height": 0
+    },
+    "rootBox": {
+      "x": 300,
+      "y": 212,
+      "width": 280,
+      "height": 10
+    }
+  },
+  "withContentMinHeight": {
+    "editorHeight": "22px",
+    "editorBox": {
+      "x": 312,
+      "y": 205,
+      "width": 250,
+      "height": 22
+    },
+    "rootBox": {
+      "x": 300,
+      "y": 200,
+      "width": 280,
+      "height": 32
+    }
+  }
+}

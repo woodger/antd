@@ -1,0 +1,1681 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36"
+  },
+  "cases": [
+    {
+      "name": "popover-mixed",
+      "family": "popover",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Review 0 [Nested]",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Summary step 2 finish",
+            "marks": [
+              [
+                "em",
+                "details",
+                "finish"
+              ]
+            ]
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popover-empty",
+      "family": "popover",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": "",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popover-empty-nodes",
+      "family": "popover",
+      "variant": "empty-nodes",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": " ",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popover-zero",
+      "family": "popover",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "0",
+            "marks": []
+          },
+          "content": {
+            "text": "0",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popover-retained",
+      "family": "popover",
+      "variant": "state",
+      "fresh": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popover-fresh",
+      "family": "popover",
+      "variant": "state",
+      "fresh": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popover-force",
+      "family": "popover",
+      "variant": "state",
+      "forceRender": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "edit-hidden",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "open",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 5 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 6",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-mixed",
+      "family": "popconfirm",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Review 0 [Nested]",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Summary step 2 finish",
+            "marks": [
+              [
+                "em",
+                "details",
+                "finish"
+              ]
+            ]
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-empty",
+      "family": "popconfirm",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": "",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-empty-nodes",
+      "family": "popconfirm",
+      "variant": "empty-nodes",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": " ",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-zero",
+      "family": "popconfirm",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "0",
+            "marks": []
+          },
+          "content": {
+            "text": "0",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-retained",
+      "family": "popconfirm",
+      "variant": "state",
+      "fresh": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-fresh",
+      "family": "popconfirm",
+      "variant": "state",
+      "fresh": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-force",
+      "family": "popconfirm",
+      "variant": "state",
+      "forceRender": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "edit-hidden",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "open",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 5 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 6",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-mixed",
+      "family": "avatar-group",
+      "variant": "mixed",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Review 0 [Nested]",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Summary step 2 finish",
+            "marks": [
+              [
+                "em",
+                "details",
+                "finish"
+              ]
+            ]
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-empty",
+      "family": "avatar-group",
+      "variant": "empty",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": "",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-empty-nodes",
+      "family": "avatar-group",
+      "variant": "empty-nodes",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "",
+            "marks": []
+          },
+          "content": {
+            "text": " ",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-zero",
+      "family": "avatar-group",
+      "variant": "zero",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "0",
+            "marks": []
+          },
+          "content": {
+            "text": "0",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-retained",
+      "family": "avatar-group",
+      "variant": "state",
+      "fresh": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-fresh",
+      "family": "avatar-group",
+      "variant": "state",
+      "fresh": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-force",
+      "family": "avatar-group",
+      "variant": "state",
+      "forceRender": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "edit-hidden",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "open",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 3 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 4",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 5 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 6",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "popover-body-only",
+      "family": "popover",
+      "variant": "body-only",
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": null,
+          "content": {
+            "text": "",
+            "marks": []
+          },
+          "draft": null,
+          "sameEditor": null
+        }
+      ]
+    },
+    {
+      "name": "popover-shared",
+      "family": "popover",
+      "variant": "mixed",
+      "unique": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Review 0 [Nested]",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Summary step 2 finish",
+            "marks": [
+              [
+                "em",
+                "details",
+                "finish"
+              ]
+            ]
+          },
+          "draft": null,
+          "sameEditor": null,
+          "shared": true
+        }
+      ]
+    },
+    {
+      "name": "popconfirm-shared",
+      "family": "popconfirm",
+      "variant": "mixed",
+      "unique": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Review 0 [Nested]",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Summary step 2 finish",
+            "marks": [
+              [
+                "em",
+                "details",
+                "finish"
+              ]
+            ]
+          },
+          "draft": null,
+          "sameEditor": null,
+          "shared": true
+        }
+      ]
+    },
+    {
+      "name": "popover-mutation",
+      "family": "popover",
+      "variant": "state",
+      "mutate": true,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": {
+            "text": "Body 2",
+            "marks": []
+          },
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    },
+    {
+      "name": "tooltip-retained",
+      "family": "tooltip",
+      "variant": "state",
+      "fresh": false,
+      "frames": [
+        {
+          "frame": "initial",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested / Body 2",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": null,
+          "draft": "Initial draft",
+          "sameEditor": null
+        },
+        {
+          "frame": "draft",
+          "visible": true,
+          "title": {
+            "text": "Title 1 Nested / Body 2",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": null,
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested / Body 2",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": null,
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "edit-after-close",
+          "visible": false,
+          "title": {
+            "text": "Title 1 Nested / Body 2",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": null,
+          "draft": "Owner draft",
+          "sameEditor": true
+        },
+        {
+          "frame": "reopen",
+          "visible": true,
+          "title": {
+            "text": "Title 3 Nested / Body 4",
+            "marks": [
+              [
+                "strong",
+                "heading",
+                "Nested"
+              ]
+            ]
+          },
+          "content": null,
+          "draft": "Owner draft",
+          "sameEditor": true
+        }
+      ]
+    }
+  ]
+}

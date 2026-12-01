@@ -8,9 +8,17 @@ describe('Tour public package', () => {
     'keeps portal layers and step content out of SSR with open=%s',
     open => {
       const steps: readonly TourStepProps[] = Object.freeze([
-        { title: 'Client title', description: 'Client description', target: null }
+        {
+          title: 'Client title',
+          description: 'Client description',
+          target: null,
+          style: { outlineOffset: 4 },
+          mask: { style: { opacity: 0.5 } },
+          styles: { title: { outlineOffset: 0 } },
+          nextButtonProps: { style: { marginInlineStart: 12 } }
+        }
       ]);
-      const props: TourProps = { steps, open };
+      const props: TourProps = { steps, open, style: { opacity: 0.75 } };
 
       const body = render(Tour, { props }).body;
 

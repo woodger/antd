@@ -1,0 +1,40 @@
+#picker-portal-fixture .picker-portal-stage {
+  position: fixed;
+  left: 490px;
+  top: 365px;
+  width: 288px;
+}
+
+#picker-portal-fixture .picker-portal-target {
+  position: fixed;
+  left: 190px;
+  top: 185px;
+  width: 645px;
+  height: 433px;
+  transform-origin: 0 0;
+}
+
+#picker-portal-fixture .picker-portal-content {
+  box-sizing: border-box;
+  width: 190px;
+  height: 128px;
+  padding: 7px;
+  font: 14px/20px Arial;
+}
+
+#picker-portal-fixture .picker-portal-content[data-wrap] {
+  width: auto;
+  height: auto;
+}
+
+#picker-portal-fixture .picker-portal-content p {
+  margin: 0;
+}
+
+#picker-portal-fixture .picker-portal-content input {
+  width: 115px;
+}
+
+#picker-portal-fixture .picker-portal-scroll-spacer {
+  height: 650px;
+}

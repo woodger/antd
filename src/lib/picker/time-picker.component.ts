@@ -64,7 +64,7 @@ export function createTimePickerComponent<DateType extends object>(
 }
 
 const TimePickerRoot = createTimePickerComponent(dayjsPickerDates, true);
-const TimePicker: TimePickerComponent<Dayjs> & {
+const TimePicker: GeneratedTimePickerComponent<Dayjs> & {
   RangePicker: typeof TimeRangePicker;
 } = Object.assign(TimePickerRoot, { RangePicker: TimeRangePicker });
 

@@ -79,5 +79,35 @@
       "focused": false,
       "draft": ""
     }
+  },
+  "holderLifecycle": {
+    "browser": "158.0.8127.36",
+    "repeat": 2,
+    "frames": [
+      {
+        "frame": "initial",
+        "messages": 1,
+        "notifications": 1,
+        "dialogs": 1,
+        "root": "main",
+        "api": true
+      },
+      {
+        "frame": "replaced",
+        "messages": 0,
+        "notifications": 0,
+        "dialogs": 0,
+        "root": "aside",
+        "api": true
+      },
+      {
+        "frame": "reopened",
+        "messages": 1,
+        "notifications": 1,
+        "dialogs": 1,
+        "root": "aside",
+        "api": true
+      }
+    ]
   }
 }

@@ -56,6 +56,8 @@ ConfigProvider.result sets class and style and supports object or function
 classNames and styles for root, title, subTitle, body, extra, and icon. Callbacks
 receive input props with resolved status='info'. Classes merge. Root style order
 is provider.styles.root, provider.style, local.styles.root, then local.style.
+The provider and Result accept CSS objects and CSS text. An empty or null
+property clears the inherited property.
 Undefined inherits the provider record. An explicit object, including {},
 replaces it in full. Local prefixCls and rootClassName and bind:nativeElement
 and ref are supported. Refs are assigned after mount and cleared on unmount.

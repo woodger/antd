@@ -1,21 +1,24 @@
-<script lang="ts" generics="OptionType extends CascaderOption = CascaderOption">
+<script lang="ts" generics="OptionType extends CascaderOptionData = CascaderOption">
   import { tick } from 'svelte';
   import type { Snippet } from 'svelte';
   import type {
     CascaderContent,
     CascaderFieldNames,
+    CascaderInternalPath,
     CascaderOption,
-    CascaderPath,
+    CascaderOptionData,
     CascaderProps
   } from './cascader.types';
   import { cascaderHighlight, cascaderPathKey, type CascaderRow } from './cascader.engine';
   import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
 
   let {
     prefixCls,
     columns,
     active,
     search,
+    searchCursor,
     searchRender,
     fields,
     checked,
@@ -28,6 +31,7 @@
     loadingIcon,
     rtl,
     optionRender,
+    optionId,
     id,
     label,
     classes,
@@ -43,8 +47,9 @@
   }: {
     prefixCls: string;
     columns: CascaderRow<OptionType>[][];
-    active: CascaderPath;
+    active: CascaderInternalPath;
     search: string;
+    searchCursor: string | null;
     searchRender?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
     fields: Required<CascaderFieldNames>;
     checked: readonly string[];
@@ -57,6 +62,7 @@
     loadingIcon?: CascaderContent;
     rtl: boolean;
     optionRender?: CascaderProps<OptionType>['optionRender'];
+    optionId: (row: CascaderRow<OptionType>) => string;
     id: string;
     label: string;
     classes: { list?: string; listItem?: string; };
@@ -74,6 +80,7 @@
 
   $effect(() => {
     void active;
+    void searchCursor;
     const root = host;
     let disposed = false;
     void tick().then(() => {
@@ -95,11 +102,6 @@
     });
     return () => { disposed = true; };
   });
-
-  function activeRow(row: CascaderRow<OptionType>, column: number) {
-    return search ? row.key === active[0] || row.option[fields.value] === active[0]
-      : row.key === cascaderPathKey(active.slice(0, column + 1));
-  }
 
   function optionAttributes(option: OptionType, prefix: 'aria-' | 'data-') {
     return Object.fromEntries(Object.entries(option).filter(
@@ -139,29 +141,24 @@
   }
 </style>
 
-{#snippet content(value: CascaderContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value !== 'boolean'}{value ?? ''}{/if}
+{#snippet searchSegment(label: CascaderContent | undefined)}
+  {#if typeof label === 'string' || typeof label === 'number'}
+    {#each cascaderHighlight(label, search) as part}{#if part.match}<span
+      class={`${prefixCls}-menu-item-keyword`}>{part.text}</span>{:else}{part.text}{/if}{/each}
+  {:else}<RenderContent value={label} />{/if}
 {/snippet}
 {#snippet rowLabel(row: CascaderRow<OptionType>)}
   {#if search && searchRender}
     {@render searchRender(search, row.options, prefixCls, fields)}
   {:else if search}
-    {#each row.options as option, index}
-      {#if index > 0}{' / '}{/if}
-      {@const label = option[fields.label] as CascaderContent | undefined}
-      {#if typeof label === 'string' || typeof label === 'number'}
-        {#each cascaderHighlight(label, search) as part}
-          {#if part.match}<span class={`${prefixCls}-menu-item-keyword`}>{part.text}</span>
-          {:else}{part.text}{/if}
-        {/each}
-      {:else}{@render content(label)}{/if}
-    {/each}
-  {:else}{@render content(row.option[fields.label] as CascaderContent | undefined)}{/if}
+    {#each row.options as option, index}{#if index > 0}{' / '}{/if}{@render
+      searchSegment(option[fields.label] as CascaderContent | undefined)}{/each}
+  {:else}<RenderContent value={row.option[fields.label] as CascaderContent | undefined} />{/if}
 {/snippet}
 
 <div bind:this={host} id={id} class={[`${prefixCls}-menus`, !columns.length && `${prefixCls}-menu-empty`]}>
   {#each columns as rows, column}
+    {@const activeKey = search ? searchCursor : cascaderPathKey(active.slice(0, column + 1))}
     <ul role="menu" aria-label={label} tabindex={panel && column === 0 ? 0 : -1}
       data-ant-cascader-menu class={[`${prefixCls}-menu`, classes.list]} style={styles.list}
       onkeydown={onKeyDown} onkeyup={onKeyUp} onscroll={onScroll}>
@@ -170,7 +167,8 @@
         {@const selected = checked.includes(row.key)}
         {@const indeterminate = half.includes(row.key)}
         {@const pending = loading.includes(row.key)}
-        {@const current = activeRow(row, column)}
+        {@const current = activeKey === null
+          ? row.option[fields.value] === active[0] : row.key === activeKey}
         {@const title = typeof row.option.title === 'string' ? row.option.title
           : typeof row.option[fields.label] === 'string' ? row.option[fields.label] as string
           : undefined}
@@ -182,7 +180,7 @@
           pending && `${prefixCls}-menu-item-loading`,
           classes.listItem
         ]} style={styles.listItem}
-          data-cascader-active={current} data-path-key={row.key}
+          data-cascader-active={current} data-path-key={row.pathValue}
           onmouseenter={() => {
             if (hover && !blocked) onActivate(row, true);
           }}
@@ -197,7 +195,7 @@
             button?.click();
           }}>
           <button {...optionAttributes(row.option, 'aria-')} type="button" role="menuitemcheckbox"
-            id={`${id}-${encodeURIComponent(row.key)}`} class="cascader-option" {title}
+            id={optionId(row)} class="cascader-option" {title}
             disabled={blocked} tabindex="-1" aria-checked={selected}
             aria-disabled={blocked || undefined} aria-busy={pending || undefined}
             onclick={event => {
@@ -227,12 +225,12 @@
             {#if pending && loadingIcon !== false}
               <span data-ant-cascader-loading-icon class={`${prefixCls}-menu-item-loading-icon`} aria-hidden="true">
                 {#if loadingIcon == null}<Icon name="loading" />
-                {:else}{@render content(loadingIcon)}{/if}
+                {:else}<RenderContent value={loadingIcon} />{/if}
               </span>
             {:else if !pending && !row.leaf && expandIcon !== false}
               <span data-ant-cascader-expand-icon class={`${prefixCls}-menu-item-expand-icon`} aria-hidden="true">
                 {#if expandIcon == null}<Icon name={rtl ? 'left' : 'right'} />
-                {:else}{@render content(expandIcon)}{/if}
+                {:else}<RenderContent value={expandIcon} />{/if}
               </span>
             {/if}
           </button>

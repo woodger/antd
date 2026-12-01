@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { connectFeedbackFocus } from '../feedback.dom';
@@ -67,16 +69,17 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: ResultSemanticSlots = {};
-    const slots: ResultSemanticSlots = {};
+    const slots: ResultSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'title', 'subTitle', 'body', 'extra', 'icon'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
+      const root = slot === 'root';
+      slots[slot] = mergeInlineStyleLayers(
         inheritedStyles?.[slot],
-        slot === 'root' && config.result?.style,
+        root ? config.result?.style : undefined,
         localStyles?.[slot],
-        slot === 'root' && style
-      ].filter(Boolean).join(';');
+        root ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -159,11 +162,11 @@
     'ant-result-css-var', prefix, `${prefix}-${kind}`,
     className, config.result?.class, rootClassName,
     config.direction === 'rtl' && `${prefix}-rtl`, componentTheme.className, semantics.classes.root
-  ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}>
   {#if exception || (icon !== false && icon !== null)}<div
     class={[`${prefix}-icon`, exception && `${prefix}-image`, semantics.classes.icon]}
     data-ant-result-part="icon" data-ant-result-image={exception ? '' : undefined}
-    style={semantics.styles.icon || undefined} aria-hidden="true" inert>
+    style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true" inert>
     {#if exception}<ResultImage status={exception} />
     {:else if isRenderable(icon)}<RenderContent value={icon} />
     {:else}<span class={['anticon', `anticon-${icons[kind as keyof typeof icons].replace('-filled', '')}`]}>
@@ -172,17 +175,17 @@
   </div>{/if}
   {#if isRenderable(title)}<svelte:element this={`h${headingLevel}`}
     class={[`${prefix}-title`, semantics.classes.title]} data-ant-result-part="title"
-    style={semantics.styles.title || undefined}><RenderContent value={title} /></svelte:element>{/if}
+    style={inlineStyleText(semantics.styles.title) || undefined}><RenderContent value={title} /></svelte:element>{/if}
   {#if isRenderable(subTitle)}<div class={[`${prefix}-subtitle`, semantics.classes.subTitle]}
-    data-ant-result-part="subTitle" style={semantics.styles.subTitle || undefined}>
+    data-ant-result-part="subTitle" style={inlineStyleText(semantics.styles.subTitle) || undefined}>
     <RenderContent value={subTitle} />
   </div>{/if}
   {#if isRenderable(extra)}<div class={[`${prefix}-extra`, semantics.classes.extra]}
-    data-ant-result-part="extra" style={semantics.styles.extra || undefined}>
+    data-ant-result-part="extra" style={inlineStyleText(semantics.styles.extra) || undefined}>
     <RenderContent value={extra} />
   </div>{/if}
   {#if isRenderable(children)}<div class={[`${prefix}-body`, semantics.classes.body]}
-    data-ant-result-part="body" style={semantics.styles.body || undefined}>
+    data-ant-result-part="body" style={inlineStyleText(semantics.styles.body) || undefined}>
     <RenderContent value={children} />
   </div>{/if}
 </div>

@@ -2,6 +2,7 @@
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
   import { flushSync, onDestroy, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { encodeDomIdKey } from '../dom-id';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
@@ -9,14 +10,12 @@
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
   import { getTabsMoreActions, getTabsMorePlacements } from './tabs-more.engine';
-  import {
-    getTabsMoreArea,
-    getTabsMorePosition,
-    getTabsMoreSize,
-    watchTabsMoreScroll
-  } from './tabs-more.dom';
+  import { watchTabsMoreScroll } from './tabs-more.dom';
+  import { createTabsMoreAlignment } from './tabs-more-alignment.dom';
   import { getTabsClickEvent } from './tabs.dom';
   import { createTabsPaneMotion, type TabsPaneMotionState } from './tabs-motion.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { useToken } from '../theme/theme-context.svelte';
   import { getTabsMoreNavigationKey, isTabsMobileDevice } from './tabs-overflow.engine';
   import { getTabsNavigationKey, isTabsItemRemovable } from './tabs.engine';
@@ -72,7 +71,7 @@
     removeClassName?: string;
     removeStyle?: string;
     popupClassName?: string;
-    popupStyle?: string;
+    popupStyle?: CSSStyle;
     getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
     tabBarGutter?: number;
     themeClassName?: string;
@@ -94,6 +93,7 @@
   let rendered = $state(false);
   let runtime = $state<ReturnType<typeof createTabsPaneMotion>>();
   let motionState = $state<TabsPaneMotionState>({ running: false });
+  const motionStyle = $derived(inlineStyleText(motionState.style) || undefined);
   let motionStarted = $state(false);
   let mobileDevice = $state(false);
   let mobile = $derived(mobileOverride ?? mobileDevice);
@@ -115,6 +115,10 @@
   let motionProperties: string[] = [];
   let alignmentFlips: PopupFlipCache = {};
   let popupId = $derived(`${rootId}-more-popup`);
+  let dropdownPrefix = $derived(`${prefixCls}-dropdown`);
+  // OperationNode supplies its menu prefix before spreading the raw Dropdown props.
+  let triggerPrefix = $derived(more && Object.hasOwn(more, 'prefixCls')
+    ? more.prefixCls ?? 'rc-dropdown' : dropdownPrefix);
   let available = $derived(items.length > 0 && !mobile);
   let dropdownVisible = $derived(more && Object.hasOwn(more, 'visible')
     ? more.visible : Boolean(items.length && open));
@@ -122,7 +126,7 @@
   let focusReady = $derived(visible && shown && dropdownVisible !== undefined);
   let actions = $derived(getTabsMoreActions(more ?? {}));
   let autoDestroy = $derived(more?.autoDestroy === true);
-  let motionName = $derived(more?.animation ? `${prefixCls}-dropdown-${more.animation}`
+  let motionName = $derived(more?.animation ? `${triggerPrefix}-${more.animation}`
     : more?.transitionName);
   let present = $derived(visible || motionState.running);
   let motionConfig = $derived({
@@ -152,8 +156,11 @@
     ? more.getPopupContainer : getPopupContainer);
   let customContainer = $derived(containerGetter !== undefined);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
-  let overlayStyle = $derived(more && Object.hasOwn(more, 'overlayStyle')
-    ? more.overlayStyle : popupStyle);
+  let overlayStyle = $derived.by(() => {
+    const style = more && Object.hasOwn(more, 'overlayStyle') ? more.overlayStyle : popupStyle;
+
+    return inlineStyleText(style) || undefined;
+  });
   let ownOverlayClass = $derived(Boolean(more && Object.hasOwn(more, 'overlayClassName')));
   let popupDirection = $derived(ownOverlayClass || rtl === undefined
     ? config.direction : rtl ? 'rtl' : 'ltr');
@@ -168,7 +175,8 @@
     mobileDevice = isTabsMobileDevice(window.navigator.userAgent);
   });
 
-  $effect(() => {
+  $effect.pre(() => {
+    // Alignment reads the rendered content and its portal on the first open.
     if (visible) rendered = true;
   });
 
@@ -333,7 +341,7 @@
 
   $effect(() => {
     const surface = popup;
-    const cssText = motionState.style;
+    const cssText = motionStyle;
     const authorStyle = overlayStyle;
     if (!surface) {
       return;
@@ -359,11 +367,11 @@
     const source = button;
     const show = present;
     void alignmentKey;
-    const { requestedPlacement, table, custom, usePoint } = untrack(() => ({
-      requestedPlacement: placement,
-      table: placements,
-      custom: popupAlign,
-      usePoint: alignPoint
+    const placementOptions = untrack(() => ({
+      placement,
+      placements,
+      align: popupAlign,
+      alignPoint
     }));
     const requestedPoint = point;
     const authorStyle = overlayStyle;
@@ -372,103 +380,54 @@
       return;
     }
 
-    return untrack(() => {
-      const author = surface.ownerDocument.createElement('span').style;
-      author.cssText = authorStyle ?? '';
-      let layout: ReturnType<typeof getTabsMorePosition> | undefined;
-      let signature = '';
-      let applied = '';
-      let revision = 0;
-      const stopWatch = watchTabsMoreScroll(surface, source, () => {
-        revision++;
-        if (visible && usePoint && (actions.hide.has('click') || actions.hide.has('contextMenu')))
-          requestVisible(false);
+    return untrack(() => connectMorePosition(surface, source));
+
+    function connectMorePosition(surface: HTMLDivElement, source: HTMLButtonElement) {
+      const alignment = createTabsMoreAlignment(surface, {
+        placement: placementOptions,
+        point: requestedPoint,
+        authorStyle,
+        matchWidth: match,
+        getStyleLayers: () => [themeStyle, overlayStyle, motionStyle],
+        getContainer: () => customContainer
+          ? portalTarget ?? surface.ownerDocument.body : undefined,
+        getFlips: () => alignmentFlips,
+        isVisible: () => visible,
+        getMotion() {
+          const name = motionName;
+          const slide = name === rootPrefixCls + '-slide-up' ? 'up'
+            : name === rootPrefixCls + '-slide-down' ? 'down' : undefined;
+          const custom = Boolean(name && !slide && tokens.token.motion);
+          return { className: motionState.className, slide, custom };
+        },
+        onAlign(result) {
+          alignmentFlips = result.flips;
+          more?.onPopupAlign?.(surface, result.align);
+          if (active) {
+            actualPlacement = result.placement;
+            aligned = true;
+          }
+        }
       });
+      let parent: ParentNode | null | undefined;
+      let stopWatch: (() => void) | undefined;
       const disconnect = connectPopup(surface, source, {
         placement: 'bottom',
         autoAdjustOverflow: false,
         maxWidth: false,
         preserveFocus: false,
         allowOffscreenAnchor: Boolean(requestedPoint),
-        getPosition: anchor => {
-          const moving = /-(?:appear|enter|leave)-(?:start|active)(?:\s|$)/
-            .test(surface.className);
-          if (!layout || visible && !moving) {
-            const stretch = match ? `${anchor.width}px` : '';
-            surface.style.minWidth = author.minWidth || stretch;
-            const areas = getTabsMoreArea(surface);
-            const target = requestedPoint
-              ? { ...requestedPoint, width: 0, height: 0 } : anchor;
-            const key = JSON.stringify({
-              target: [target.left, target.top, target.width, target.height],
-              size: getTabsMoreSize(surface),
-              areas,
-              revision,
-              preparing: /-(?:appear|enter)-prepare(?:\s|$)/.test(surface.className)
-            });
-            if (key !== signature) {
-              signature = key;
-              const result = getTabsMorePosition(
-                surface,
-                target,
-                {
-                  placement: requestedPlacement,
-                  placements: table,
-                  align: custom,
-                  alignPoint: usePoint
-                },
-                alignmentFlips,
-                areas
-              );
-              if (result) {
-                layout = result;
-                alignmentFlips = result.flips;
-                more?.onPopupAlign?.(surface, result.align);
-                if (active) {
-                  actualPlacement = result.placement;
-                  aligned = true;
-                }
-              }
-            }
+        getPosition(anchor) {
+          if (parent !== surface.parentNode) {
+            stopWatch?.();
+            parent = surface.parentNode;
+            stopWatch = watchTabsMoreScroll(surface, source, handleScroll);
+            alignment.invalidate();
           }
-          return {
-            left: layout?.x ?? -surface.ownerDocument.documentElement.clientWidth * 10,
-            top: layout?.y ?? -surface.ownerDocument.documentElement.clientHeight * 10,
-            arrowX: layout?.arrowX ?? 0,
-            arrowY: layout?.arrowY ?? 0,
-            placement: 'bottom'
-          };
+
+          return alignment.measure(anchor);
         },
-        applyPosition: position => {
-          const result = layout;
-          const sourcePoint = result?.align.points?.[0];
-          const inset = result?.align.dynamicInset || result?.align._experimental?.dynamicInset;
-          const right = inset && sourcePoint?.[1] === 'r';
-          const bottom = inset && sourcePoint?.[0] === 'b';
-          const key = [
-            position.left, position.top, position.arrowX, position.arrowY,
-            right, bottom, result?.right, result?.bottom
-          ].join(':');
-          if (applied === key) {
-            return;
-          }
-          applied = key;
-          const css = surface.ownerDocument.createElement('span').style;
-          css.left = right ? 'auto' : `${position.left}px`;
-          css.right = right ? `${result!.right}px` : 'auto';
-          css.top = bottom ? 'auto' : `${position.top}px`;
-          css.bottom = bottom ? `${result!.bottom}px` : 'auto';
-          css.setProperty('--arrow-x', `${position.arrowX || 0}px`);
-          css.setProperty('--arrow-y', `${position.arrowY || 0}px`);
-          for (const name of css) {
-            const source = author.getPropertyValue(name) ? author : css;
-            surface.style.setProperty(
-              name,
-              source.getPropertyValue(name),
-              source.getPropertyPriority(name)
-            );
-          }
-        },
+        applyPosition: alignment.apply,
         onPlacement: () => {},
         onDismiss: reason => {
           if (!visible) {
@@ -500,11 +459,21 @@
           shown = next;
         }
       });
+
       return () => {
-        stopWatch();
+        stopWatch?.();
+        alignment.clearProjection();
         disconnect();
       };
-    });
+
+      function handleScroll() {
+        alignment.invalidate();
+        if (visible && placementOptions.alignPoint
+          && (actions.hide.has('click') || actions.hide.has('contextMenu'))) {
+          requestVisible(false);
+        }
+      }
+    }
   });
 
   $effect(() => {
@@ -697,7 +666,7 @@
 <style>
   [data-ant-tabs-part="nav-more"][hidden] { display: none; }
   [data-ant-tabs-part="dropdown"] {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     inset: auto;
     border: 0;
     margin: 0;
@@ -736,32 +705,37 @@
 </style>
 
 {#snippet value(node: TabsContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet menu()}
   <ul bind:this={list} id={popupId} role="listbox" tabindex="-1"
     aria-label={locale?.dropdownAriaLabel !== undefined ? locale.dropdownAriaLabel : 'expanded dropdown'}
-    aria-activedescendant={selectedId} data-ant-tabs-part="dropdown-menu" class={`${prefixCls}-dropdown-menu ${prefixCls}-dropdown-menu-root ${prefixCls}-dropdown-menu-vertical`}
+    aria-activedescendant={selectedId} data-ant-tabs-part="dropdown-menu"
+    class={`${dropdownPrefix}-menu ${dropdownPrefix}-menu-root ${dropdownPrefix}-menu-vertical`}
     onkeydown={handleKeydown}>
     {#each items as item (item.key)}
       <li role="presentation" data-ant-tabs-part="dropdown-menu-item" class={[
-        `${prefixCls}-dropdown-menu-item`,
-        item.disabled && `${prefixCls}-dropdown-menu-item-disabled`,
-        selectedKey === item.key && `${prefixCls}-dropdown-menu-item-selected`
+        `${dropdownPrefix}-menu-item`,
+        item.disabled && `${dropdownPrefix}-menu-item-disabled`,
+        selectedKey === item.key && `${dropdownPrefix}-menu-item-selected`
       ]} onpointerenter={event => {
         if (!item.disabled && event.pointerType !== 'touch') menuKey = item.key;
       }}>
         <button type="button" role="option" id={optionId(item.key)}
           data-tabs-overflow-key={item.key} aria-controls={panelId(item.key)}
           aria-selected={selectedKey === item.key} aria-disabled={item.disabled || undefined}
-          disabled={item.disabled} tabindex="-1" data-ant-tabs-part="dropdown-menu-option" class={`${prefixCls}-dropdown-menu-option`}
+          disabled={item.disabled} tabindex="-1" data-ant-tabs-part="dropdown-menu-option"
+          class={`${dropdownPrefix}-menu-option`}
           onfocus={() => menuKey = item.key}
           onpointerdown={event => event.preventDefault()} onclick={event => select(item, event)}>
           {@render value(item.label)}
         </button>
         {#if isTabsItemRemovable(item, editable)}
-          <button type="button" data-ant-tabs-part="dropdown-menu-item-remove" class={[`${prefixCls}-dropdown-menu-item-remove`, removeClassName]}
+          <button type="button" data-ant-tabs-part="dropdown-menu-item-remove"
+            class={[`${dropdownPrefix}-menu-item-remove`, removeClassName]}
             style={removeStyle} data-tabs-overflow-key={item.key}
             aria-label={locale?.removeAriaLabel || 'remove'} tabindex="0"
             onclick={event => onRemove(item, event)}>
@@ -780,7 +754,7 @@
 ]}>
   <button data-ant-tabs-part="nav-more" bind:this={button} type="button" id={`${rootId}-more`} class={[
       `${prefixCls}-nav-more`,
-      dropdownVisible && (more?.openClassName ?? `${prefixCls}-dropdown-open`)
+      dropdownVisible && (more?.openClassName ?? `${triggerPrefix}-open`)
     ]} hidden={mobile}
     style={`${tabBarGutter === undefined ? '' : `margin-inline-start:${tabBarGutter}px;`}${items.length ? '' : 'visibility:hidden;'
       + 'order:1'}`}
@@ -823,21 +797,23 @@
       inert={!visible} aria-hidden={!visible}
       data-tabs-popup-owner={ownerId ?? rootId}
       dir={popupDirection} class={[
-        `${prefixCls}-dropdown`,
+        triggerPrefix,
         'ant-tabs-css-var',
         motionState.className,
-        rendered && !present && `${prefixCls}-dropdown-hidden`,
+        rendered && !present && `${triggerPrefix}-hidden`,
         themeClassName,
-        more?.arrow && `${prefixCls}-dropdown-show-arrow`,
+        more?.arrow && `${triggerPrefix}-show-arrow`,
         (aligned ? actualPlacement : initialPlacement)
-          && `${prefixCls}-dropdown-placement-${aligned ? actualPlacement : initialPlacement}`,
+          && `${triggerPrefix}-placement-${aligned ? actualPlacement : initialPlacement}`,
         !ownOverlayClass && (rtl ?? config.direction === 'rtl')
-          && `${prefixCls}-dropdown-rtl`,
+          && `${dropdownPrefix}-rtl`,
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
       onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
       onclick={event => more?.onOverlayClick?.(event)}>
-      {#if rendered && more?.arrow}<div data-ant-tabs-part="dropdown-arrow" class={`${prefixCls}-dropdown-arrow`}></div>{/if}
+      {#if rendered && more?.arrow}
+        <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
+      {/if}
       {#if rendered && more && Object.hasOwn(more, 'overlay')}
         {@render more.overlay?.()}
       {:else if rendered && more?.popupRender}

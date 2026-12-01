@@ -1,7 +1,8 @@
 <script lang="ts" generics="ValueType extends TreeSelectValue = TreeSelectValue, Data extends object = TreeSelectNode, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends TreeSelectEditorElement = HTMLInputElement">
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
-  import { flushSync, onMount, tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type {
     TreeSelectProps,
     TreeSelectSearchConfig,
@@ -37,16 +38,17 @@
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
   import { connectTreeSelectComponentOverflow } from './tree-select-component-overflow.dom';
   import { createTreeSelectComponentAnchor } from './tree-select-component-anchor.dom';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from './tree-select-align.dom';
   import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
-  import { treeSelectMotionName } from './tree-select-motion.engine';
-  import { treeSelectMotionCss } from './tree-select-motion-css.engine';
-  import {
-    createTreeSelectPopupMotion, type TreeSelectPopupMotionState
-  } from './tree-select-motion.dom';
+  import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import {
     getPopupPlacement, type PopupFlipCache, type PopupSourceAlign
   } from '../popup/popup-position.engine';
@@ -188,8 +190,8 @@
   const runtimeStyles = useRuntimeStyles();
   let selectPrefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
   let treePrefixCss = $derived(runtimeStyles && getTreeSelectPrefixCss(treePrefix, rootPrefix));
-  let popupMotionName = $derived(treeSelectMotionName(animation, transitionName, prefix, rootPrefix));
-  let popupMotionCss = $derived(runtimeStyles && treeSelectMotionCss(prefix, rootPrefix));
+  let popupMotionName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
+  let popupMotionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('treeSelect', () => ({ variant }));
   let appearance = $derived(variantContext.variant);
   const form = useForm();
@@ -273,6 +275,7 @@
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
   let pendingClose: MessageChannel | undefined;
   let selectorMouseDown: MessageChannel | undefined;
+  let componentDestroyed = false;
   let internalSearch = $state('');
   let composing = false;
   let pastedText: string | undefined;
@@ -297,7 +300,7 @@
     ...componentProps, classNames, styles, size: semanticSize, status: resolvedStatus,
     disabled: blocked, variant: appearance
   } });
-  let semantics = $derived(treeSelectSemantics(context, semanticInfo));
+  let semantics = $derived(treeSelectSemantics(context, semanticInfo, style));
   let classes = $derived(semantics.classes);
   let css = $derived(semantics.styles);
   let resolvedSwitcher = $derived(switcherIcon ?? context?.switcherIcon);
@@ -339,11 +342,22 @@
   let componentInputSuffix = $state<HTMLSpanElement>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && components?.input);
+  let inputOwnProps = $derived(typeof inputSlot === 'object' ? inputSlot.props : undefined);
   let renderRoot = $derived(typeof rootSlot === 'function' ? rootSlot : rootSlot?.render);
   let renderInput = $derived(typeof inputSlot === 'function' ? inputSlot : inputSlot && inputSlot.render);
   let root = $derived(rootSlot ? customRoot && rootNode(customRoot.registration) : defaultRoot);
   let editor = $derived(rootSlot ? undefined : inputSlot
     ? customInput && inputNode(customInput.registration) : defaultEditor);
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, attributes.autofocus != null, inputOwnProps
+  ));
+  const mountFocus = createSelectEditorAutofocus();
+  $effect(() => {
+    const target = editor;
+    const setting = editorAutoFocus;
+    const replacement = Boolean(rootSlot);
+    untrack(() => mountFocus.commit(target, setting, replacement));
+  });
   let editorContainer = $derived(inputSlot && customInput && 'inputElement' in customInput.registration
     ? customInput.registration.nativeElement ?? editor : editor);
   let rootContext = $derived.by(componentRootContext);
@@ -353,13 +367,37 @@
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !tagsReady
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
-  let popupMotionState = $state.raw<TreeSelectPopupMotionState>({
-    revision: 0, running: false, present: false, renderReady: true
+  const ownedPopups = new WeakSet<EventTarget>();
+  $effect(() => {
+    const surface = popup;
+    if (!surface) {
+      return;
+    }
+
+    ownedPopups.add(surface);
+    const preserveFocus = on(surface, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const releasePress = on(surface, 'mousedown', popupMouseDown);
+    return () => {
+      releasePress();
+      preserveFocus();
+    };
   });
-  let popupPresent = $derived(visible || popupMotionState.present);
-  let popupMotion: ReturnType<typeof createTreeSelectPopupMotion> | undefined;
+  $effect(() => {
+    const selector = root;
+    if (selector && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(selector, () => popup, onMouseEnter, onMouseLeave);
+    }
+  });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
+  const popupMotion = createPopupCssMotion({
+    get visible() { return visible; },
+    get name() { return popupMotionName; },
+    get enabled() { return tokens.token.motion; },
+    get alignment() { return popupAlignment; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  let popupPresent = $derived(visible || popupMotionState.present);
   let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion));
   let sourceAlignmentUsed = $state(untrack(() => popupAlign !== undefined
     || builtinPlacements !== undefined || config.popupOverflow !== undefined));
@@ -437,6 +475,7 @@
   let previousProps = untrack(() => ({ value, open, search: searchConfig.searchValue }));
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
+    componentDestroyed = true;
     cancelClose();
     selectorMouseDown?.port1.close();
     selectorMouseDown?.port2.close();
@@ -650,7 +689,7 @@
         renderReady: popupMotionState.renderReady,
         constrainX: !sourceAlignmentUsed,
         motion: popupMotionState,
-        onMotionTransitionEnd: event => popupMotion?.complete(event.revision),
+        onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
         container: getPopupContainer || config.getPopupContainer
           ? surface.parentNode as HTMLElement | ShadowRoot : surface.ownerDocument.body
       })),
@@ -689,7 +728,7 @@
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
       anchorWidthVariable,
-      preserveFocus: customPopup ? false : preserveEditorFocus,
+      preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
       applyPosition: value => untrack(() => {
         if (sourceMode()) {
           source.commitFrame(() => popupStyle.position(value, source.style));
@@ -727,41 +766,12 @@
       sourceAnchor?.destroy();
     };
   });
-  function attachPopupMotion(node: HTMLElement) {
-    const current = createTreeSelectPopupMotion(node, {
-      publish(state, commit) {
-        popupMotionState = state;
-        if (commit) flushSync();
-        // Phase classes can change the CSS plane inside this RAF; numeric alignment stays paused.
-        queueMicrotask(() => popupAlignment?.refreshFrame());
-      },
-      async prepare() {
-        await tick();
-        popupAlignment?.forceAlign();
-        await Promise.resolve();
-      },
-      visibleChanged(next) {
-        if (next) popupAlignment?.forceAlign();
-      }
-    });
-    popupMotion = current;
-    $effect(() => {
-      const next = visible;
-      const name = popupMotionName;
-      const enabled = tokens.token.motion;
-      untrack(() => current.sync(next, name, enabled));
-    });
-    return () => {
-      current.destroy();
-      if (popupMotion === current) popupMotion = undefined;
-    };
-  }
   $effect(() => {
     const state = popupMotionState;
     if (sourceAlignmentUsed || visible || shown || !state.running) {
       return;
     }
-    const motion = popupMotion;
+    const motion = popupMotion.current;
     let active = true;
     // Native hides offscreen triggers. Their cancelled CSS effects cannot finish a closed panel.
     queueMicrotask(() => {
@@ -830,7 +840,9 @@
     }
     focused = true;
     if (!blocked) {
-      if (showAction?.includes('focus')) requestOpen(true);
+      if (showAction?.includes('focus')) {
+        requestOpen(true, false, mountFocus.isInitialFocus(event.target) ? false : undefined);
+      }
       onFocus?.(event);
     }
   }
@@ -847,6 +859,10 @@
     blurWithin(event);
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+
     if (visible) {
       scheduleClose();
     }
@@ -893,9 +909,7 @@
       onkeyup: (event: KeyboardEvent & { currentTarget: EventTarget & RootElement; }) => {
         if (event.key === 'Enter') enterLocked = false;
         onKeyUp?.(event);
-      },
-      ...(Object.hasOwn(componentProps, 'onMouseEnter') ? { onmouseenter: onMouseEnter } : {}),
-      ...(Object.hasOwn(componentProps, 'onMouseLeave') ? { onmouseleave: onMouseLeave } : {})
+      }
     };
     return { attributes: mergeTreeSelectComponentAttributes(attrs, generated,
       own, 'root'), register: registerRoot };
@@ -922,7 +936,8 @@
       class: [`${prefix}-input`, classes.input].filter(Boolean).join(' '),
       style: serializeInlineStyleLayers([css.input, componentInputWidth === undefined ? undefined : `--select-input-width:${componentInputWidth}`]),
       type: 'text', role: 'combobox', tabindex: attributes.tabindex ?? tabIndex,
-      autofocus: attributes.autofocus ?? autoFocus, autocomplete: attributes.autocomplete || 'new-password',
+      autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
+      autocomplete: attributes.autocomplete || 'new-password',
       disabled: blocked, readonly: !canSearch, value: componentInputValue,
       'aria-haspopup': 'tree', 'aria-controls': !popupRender || menuElement ? `${controlId}-list` : undefined,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
@@ -945,16 +960,15 @@
         attributes.oncompositionend?.(event);
       }
     };
-    const own = typeof inputSlot === 'object' ? inputSlot.props : undefined;
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
-      attributes: mergeTreeSelectComponentAttributes(attrs, generated, own, 'input'),
+      attributes: mergeTreeSelectComponentAttributes(attrs, generated, inputOwnProps, 'input'),
       register: registerInput
     };
   }
-  function requestOpen(next: boolean, allowBlocked = false) {
+  function requestOpen(next: boolean, allowBlocked = false, previousVisible?: boolean) {
     cancelClose();
-    if (next && blocked && !allowBlocked || next === visible) {
+    if (next && blocked && !allowBlocked || next === (previousVisible ?? visible)) {
       return;
     }
     if (next && !blocked) {
@@ -1051,23 +1065,23 @@
       }
     }
 
-    const selected = source === 'selection' ? false : !isMultiple || !checks.checked.includes(raw);
-    const next = isMultiple
+    const multiple = isMultiple;
+    const selected = source === 'selection' ? false : !multiple || !checks.checked.includes(raw);
+    const notify = selected ? onSelect : onDeselect;
+    const notifyCloseOnRemoval = !multiple && !deferClose && visible ? onOpenChange : undefined;
+    const next = multiple
       ? toggleTreeSelect(raw, selected, items, checks, conduction, index)
       : [raw];
+
     publish(next, raw);
-    if (selected) {
-      onSelect?.(raw, node
-        ? { ...node }
-        : undefined);
+    notify?.(raw, node ? { ...node } : undefined);
+    if (componentDestroyed) {
+      // A mouse selection can complete its close notification without a mounted panel.
+      notifyCloseOnRemoval?.(false);
+      return;
     }
-    else {
-      onDeselect?.(
-        raw,
-        node ? { ...node } : undefined
-      );
-    }
-    if (!isMultiple) {
+
+    if (!multiple) {
       if (deferClose) {
         scheduleClose();
       }
@@ -1091,16 +1105,25 @@
     event.preventDefault();
     if (!isMultiple && visible) scheduleClose();
   }
-  function pointerOpen(event: PointerEvent | MouseEvent) {
+  function isPopupEvent(event: Event) {
+    // The dispatch path survives a synchronous detach during option selection.
+    return event.composedPath().some(target => ownedPopups.has(target));
+  }
+  function handleSelectorMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+
+    pointerOpen(event);
+    onMouseDown?.(event);
+    if (inputSlot) markSelectorMouseDown();
+  }
+  function pointerOpen(event: MouseEvent) {
     if (renderTag && event.target instanceof Element
       && event.target.closest('[data-tree-choice-custom-tag]')) {
       return;
     }
     if (blocked || !(event.target instanceof Node)) {
-      return;
-    }
-    if (popup?.contains(event.target)) {
-      requestOpen(true);
       return;
     }
     if (event.target instanceof Element
@@ -1196,7 +1219,7 @@
   function loadPanel(node: TreeEventNode) {
     return loadData?.(panelNode(node)) ?? Promise.resolve();
   }
-  function preserveEditorFocus(event: PointerEvent) {
+  function preserveEditorFocus(event: MouseEvent) {
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
       && !(treeElement ?? menuElement)?.contains(event.target)) {
@@ -1205,7 +1228,25 @@
     // The scrollbar itself retains focus while handling mousedown.
     return !(event.target instanceof Element && event.target.closest('.ant-tree-list-scrollbar'));
   }
-  function popupMouseDown() {
+  function preservePopupMouseFocus(event: MouseEvent) {
+    // With a press listener, cancel the mouse default inside the menu without suppressing
+    // native mouse events synthesized from pointer input. Authored popup content can take focus.
+    if (onMouseDown && menuElement && event.composedPath().includes(menuElement)
+      && preserveEditorFocus(event)) {
+      event.preventDefault();
+    }
+  }
+  function popupMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (!visible) {
+      return;
+    }
+
+    cancelClose();
+    onMouseDown?.(event);
+    if (popup !== event.currentTarget || !event.currentTarget.isConnected) {
+      return;
+    }
+
     clearTimeout(popupMouseDownTimer);
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
   }
@@ -1557,18 +1598,15 @@
   data-ant-tree-choice-component-responsive={componentResponsive || undefined}
   style:--ant-native-tree-choice-height={`var(--${privateNamespace}-select-height)`}
   style:--ant-native-tree-choice-multi-item-height={`var(--${privateNamespace}-select-multi-item-height)`}
-  bind:this={defaultRoot} role="presentation" onmousedown={event => {
-    pointerOpen(event);
-    onMouseDown?.(event);
-    if (inputSlot) markSelectorMouseDown();
-  }} onmouseenter={onMouseEnter} onmouseleave={onMouseLeave} onclick={event => {
-    if (!(event.target instanceof Node && popup?.contains(event.target))) onClick?.(event);
+  bind:this={defaultRoot} role="presentation" onmousedown={handleSelectorMouseDown}
+  onclick={event => {
+    if (!isPopupEvent(event)) onClick?.(event);
   }}
   onkeydown={keyboard} onkeyup={event => {
     if (event.key === 'Enter') enterLocked = false;
     onKeyUp?.(event);
   }} onfocusin={rootFocus} onfocusout={rootBlur} dir={config.direction}
-  style={serializeInlineStyleLayers([componentStyle, css.root, style ?? undefined])} class={[
+  style={serializeInlineStyleLayers([componentStyle, css.root])} class={[
       `${prefix} ant-select-css-var ant-tree-select-css-var`,
       selectTheme.className,
       selectTheme.className && `${prefix}-source-theme`,
@@ -1675,8 +1713,7 @@
       bind:this={componentInputSuffix}><TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope></span>
     {:else}<TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope>{/if}{:else}
     <input {...attributes} bind:this={defaultEditor} id={controlId} data-ant-tree-choice-input class={[`${prefix}-input`, classes.input]} style={css.input} type="text" role="combobox" tabindex={attributes.tabindex ?? tabIndex}
-      {...(attributes.autofocus !== undefined || autoFocus !== undefined
-        ? { autofocus: attributes.autofocus ?? autoFocus } : {})}
+      {...selectEditorAutofocusAttributes(editorAutoFocus)}
       aria-haspopup="tree" aria-controls={!popupRender || menuElement ? `${controlId}-list` : undefined} aria-expanded={visible} aria-autocomplete={canSearch ? 'list' : 'none'} aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined} aria-invalid={field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid']
         || undefined} aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
@@ -1750,12 +1787,12 @@
     rootClassName, classes.root, classes.popup.root
   ]} style={initialPopupStyle}
   {@attach popupStyle.attach}
-  {@attach attachPopupMotion}
+  {@attach popupMotion.attach}
   {@attach portal}
-  onfocusout={blurWithin} onmousedown={customPopup ? popupMouseDown : undefined}>
+  onfocusout={blurWithin}>
   {#snippet menu()}
   <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup ? event => {
+    onpointerdown={customPopup && !onMouseDown ? event => {
       if (preserveEditorFocus(event)) event.preventDefault();
     } : undefined}>
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}

@@ -53,13 +53,22 @@ mark, step, min, or max in the original tie-breaking order.
 `step=null` allows only marks and endpoints, even without
 marks. `dots` adds visual divisions without restricting the value.
 `included=false` hides the track and active marks and dots.
-`track=false` hides only the track. A mark label accepts text,
-a number, a Snippet, or `{ label, style }` with a CSS string.
+`track=false` hides only the track. A mark accepts text, a number,
+a Snippet, a nested read-only array of these values, or `{ label, style }`
+with any of those labels and CSS text or an object.
+Both `dotStyle` and `activeDotStyle` accept these style formats or
+a function of the dot value. The active layer follows the base dot style.
 Marks use native buttons for Tab, Enter, and Space, and are
 excluded when disabled. Mark changes normalize display and
 FormData without writing to the owner or calling callbacks.
+Marks with a boolean or a blank array label use their numeric
+position as the accessible name. Pointer selection keeps focus on
+the previously focused handle, so the next arrow key moves it.
 Marks and dots use the same native preset styling as range.
 A regular numeric Slider without divisions keeps its styling.
+
+[React mark measurements](../../../tests/browser/fixtures/ant-design-slider-mark-content-reference.json) ·
+[Mark browser tests](../../../tests/browser/slider/slider-mark-content.spec.ts)
 
 External value and bounds changes leave callbacks and owner
 state untouched. Display and FormData use the normalized
@@ -123,9 +132,14 @@ receives the original `defaultValue` normalized to the current
 bounds and step in the next task without callbacks. A canceled
 reset retains the current number.
 
-Tooltip displays the number on hover, focus, and drag by
-default, following the visible thumb.
+Tooltip follows the visible thumb and opens on thumb hover,
+focus, and drag. In single mode the hover boundary uses the
+thumb's themed hit area. It expands while hovered and follows
+owner updates even when the pointer stays in place.
+`alignPoint` uses the point where the pointer enters that area.
 `tooltip={{ formatter: (value) => value + '%' }}` sets the format.
+The formatter can return any [Tooltip title](./tooltip.md), including
+numeric zero, a Snippet, and nested arrays.
 `tooltip={false}`, `tooltip={{ open: false }}`, `formatter=null`,
 or a `null` formatter result hides the tooltip and description.
 `open: true` keeps it visible on an enabled Slider.
@@ -138,6 +152,8 @@ tooltip while preserving focus and value. The next interaction
 can reopen it. Disabled hides the tooltip. Text supplements
 the input's `aria-describedby` and preserves FormItem help or
 error. Tooltip display does not call numeric callbacks.
+[React measurements](../../../tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-formatted-tooltip.spec.ts)
 
 `tooltip.alignPoint` uses the pointer-entry position for single
 and pinned range tooltips. The point stays fixed as the pointer
@@ -217,11 +233,10 @@ TypeScript can specify the component as `Slider<true>`.
 Range uses rc-slider's alignment by step, marks, and bounds.
 `step=null` leaves only marks and endpoints, including `max`.
 `dots` adds divisions. Step and marks determine how a handle
-position is chosen. Marks accept text, numbers, Snippets,
-or label and style. Interactive labels are native buttons
-with keyboard access that do not submit the form. `included`
-and `track` control the tracks, and the extreme values set
-the start and end of the highlight.
+position is chosen. Marks accept the same labels and styles as single
+mode. The buttons provide keyboard access without submitting the form.
+`included` and `track` control the tracks, and the extreme values set the
+start and end of the highlight.
 
 `allowCross` defaults to `true`. `pushable` sets a minimum gap
 and pushes neighboring handles. `true` uses the step. `disabled`
@@ -277,17 +292,21 @@ local layers taking precedence. Slots are `root`, `tracks`,
 `track`, `rail`, and `handle`. Root styles apply as provider
 `styles.root`, provider `style`, local `styles.root`, and local
 `style`. Callbacks see input props and resolved `disabled`.
+Direct and semantic styles accept CSS text or CSS objects. A
+`null` property in an object clears that inline declaration.
 Check `props.range` before accessing the numeric or array
 value. An explicit nested record replaces the parent settings,
 and `undefined` inherits them. Root style follows theme variables
 and retains priority on theme updates.
 
-The current `SliderTooltipConfig` retains 12 placements, a text
+The current `SliderTooltipConfig` retains 12 placements, a
 formatter, native popover, and input description. The container
 resolves from `tooltip.getPopupContainer`, then
-`ConfigProvider.getPopupContainer`. Slider has no root
-`getPopupContainer`. The rest of `SliderTooltipProps` and the
-upstream focus release rules remain in the migration audit.
+`ConfigProvider.getPopupContainer`, then
+`tooltip.getTooltipContainer`. The local getters go inside
+`tooltip` for both single and range modes. The rest of
+`SliderTooltipProps` and the upstream focus release rules remain
+in the migration audit.
 [Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,
@@ -303,7 +322,8 @@ and callbacks.
 All tooltips get the original `classNames.root`
 `${prefix}-tooltip` with the resolved prefix, including active
 and pinned range tooltips. Custom `tooltip.prefixCls` is
-independent. With the default Tooltip prefix, the original
+independent. `tooltip.rootClassName` adds a class to the popup
+alongside the Slider's tooltip class. With the default Tooltip prefix, the original
 container min-width reset applies. Native disabled behavior
 hides tooltips even at `open=true`, while upstream retains the
 forced-open tooltip. RTL comparisons account for the inherited

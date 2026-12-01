@@ -1,10 +1,12 @@
 <script lang="ts">
   import reference from './ant-design-overlay-container-reference.json';
+  import tooltipReference from './ant-design-tooltip-container-reference.json';
   import OverlayContainerCase from './OverlayContainerCase.svelte';
   import type { OverlayContainerCase as ContainerCase } from './overlay-container-presets';
 
-  let name = $state(reference.cases[0].name);
-  let sample = $derived(reference.cases.find(item => item.name === name)! as ContainerCase);
+  const cases = [...reference.cases, ...tooltipReference.cases];
+  let name = $state(cases[0].name);
+  let sample = $derived(cases.find(item => item.name === name)! as ContainerCase);
   let opened = $state(false);
   let mounted = $state(true);
   let revision = $state(0);
@@ -18,7 +20,7 @@
 <section id="overlay-container-fixture">
   <h2>Overlay popup containers</h2>
   <label>Overlay reference <select aria-label="Overlay reference" bind:value={name}>
-    {#each reference.cases as item}<option value={item.name}>{item.name}</option>{/each}
+    {#each cases as item}<option value={item.name}>{item.name}</option>{/each}
   </select></label>
   <label><input type="checkbox" bind:checked={mounted} /> Mount overlay component</label>
   <label><input type="checkbox" bind:checked={tree} /> Mount overlay tree</label>

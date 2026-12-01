@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { isDeepStrictEqual } from 'node:util';
 import type { Page } from '@playwright/test';
 import { readSelectComponentsHydration, type ComponentsHydrationNode, type ComponentsHydrationPoint } from './select-components-hydration-metrics.mjs';
-import type { ComponentsHydrationSourceCase } from './select-components-hydration-reference';
+import { readAutoCompleteHydrationLayout,
+  type ComponentsHydrationSourceCase } from './select-components-hydration-reference';
 import type { SelectComponentsHydrationAction } from './fixtures/select-components-hydration-cases.mjs';
 
 export const selectComponentsHydrationSSRMarker = 'data-ant-native-select-component-ssr';
@@ -127,11 +128,17 @@ export function verifySelectComponentsHydrationPoint(
     && (!isDeepStrictEqual(entry.commit.editor?.value, entry.initial.editor?.value)
       || !isDeepStrictEqual(entry.commit.editor?.selection, entry.initial.editor?.selection));
   const parsedSSR = phase === 'parsed' || phase === 'dirty';
+  const layout = readAutoCompleteHydrationLayout(entry.id, label);
+  const caret = layout?.caret;
+  const expectedEditor: ComponentsHydrationNode | null = source.editor && caret
+    ? { ...source.editor, selection: [caret.start, caret.end, caret.direction] }
+    : source.editor;
+
   check(
     'editor',
     () => editor(
       actual.editor,
-      source.editor,
+      expectedEditor,
       commitTiming,
       parsedSSR && source.root?.tag === 'INPUT'
     )
@@ -153,7 +160,7 @@ export function verifySelectComponentsHydrationPoint(
     if (phase !== 'parsed' && phase !== 'dirty' && phase !== 'commit') {
       assert.deepEqual(
         actual.root.box,
-        source.root.box
+        layout?.box ?? source.root.box
       );
     }
   });
@@ -203,6 +210,7 @@ export function verifySelectComponentsHydrationPoint(
   return { failures, boundaries: [
     ...(parsedSSR ? ['private-SSR-component-marker-on-owner-only'] : []),
     ...(commitTiming ? ['react-layout-commit-vs-svelte-onMount/value-selection'] : []),
+    ...(layout ? ['auto-complete-editor-min-height'] : []),
     ...(source.owner?.events.some(event => !isDeepStrictEqual(
       sourceCallbackEvent(event),
       focusEvent(event)

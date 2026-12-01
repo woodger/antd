@@ -156,7 +156,8 @@ the table and pagers inside Spin become `inert`. `delay` defers the
 indicator. When loading ends, Spin restores editor focus if the user
 left focus on Spin. Pagers and the table remain siblings in the
 same Spin container in every loading mode. Table theme tokens and
-`styles.root` apply within the container. [Spin](./spin.md)
+`styles.root` apply within the container. CSS objects in `loading.styles.container`
+apply after the restored Table theme variables. [Spin](./spin.md)
 
 With object `loading` and omitted or `null` `dataSource`, the empty
 cell has no label until loading completes. An explicit empty array
@@ -569,6 +570,51 @@ Strict hydration checks that showing a group preserves the
 active editor and selection. [Browser tests](../../../tests/browser/table/table-columns.spec.ts) ·
 [SSR tests](../../../tests/package/table/table-columns.ssr.test.ts)
 
+## Declarative columns
+
+Use `Table.Column` and `Table.ColumnGroup` as children of `Table`.
+A group accepts nested declarations. Leaf props follow the column
+definitions used in `columns`, including the same rendering snippets,
+sort and filter options, and inferred keys. In Svelte, specialize a
+component in the script block to type its row callbacks.
+
+```svelte
+<script lang="ts">
+  import { Table } from '@woodger/antd';
+
+  interface Person { id: number; name: string; score: number; tasks: number; }
+  let { people }: { people: Person[]; } = $props();
+  const Column = Table.Column<Person>;
+  const ColumnGroup = Table.ColumnGroup<Person>;
+</script>
+
+<Table dataSource={people} rowKey="id">
+  <Column key="name" dataIndex="name" title="Name" />
+  <ColumnGroup key="metrics" title="Metrics">
+    <Column key="score" dataIndex="score" title="Score"
+      sorter={(left, right) => left.score - right.score} />
+    <Column key="tasks" dataIndex="tasks" title="Tasks" />
+  </ColumnGroup>
+</Table>
+```
+
+Declarations can use conditional blocks and keyed iterations. Give
+reordered columns stable keys to retain their sorting and filtering
+identity. The declaration order becomes the column order, including
+on the server. A hidden declaration container tracks changes in
+Svelte's keyed DOM order. `bind:nativeElement` gives the visible table
+wrapper.
+
+An explicit `columns` array takes precedence over the children.
+An empty array raises the column validation error. Semantic callbacks
+receive the selected column definitions through `props.columns`.
+`TableProps<Row>` and `ComponentProps<typeof Table<Row>>` describe the
+array API. Use `TableComponentProps<Row>` to type props for either form.
+[React reference](../../../tests/reference/ant-design-table-column-declarations-reference.json) ·
+[Browser tests](../../../tests/browser/table/table-column-declarations.spec.ts) ·
+[Hydration tests](../../../tests/browser/table/table-columns-hydration.spec.ts) ·
+[SSR tests](../../../tests/package/table/table-column-declarations.ssr.test.ts)
+
 ## Column keys
 
 `columns` accepts `TableColumnInput<Row>` definitions, including
@@ -755,8 +801,8 @@ the data column.
 Use `onCell(record, index)` for body cells. Its index refers
 to the current expanded page, including visible descendants.
 `column.render(record, index, value)` gets a sibling index.
-Both attribute callbacks can return `TableCellProps` with
-`class`, CSS string `style`, `data-*`, `aria-*`, and Svelte
+Both attribute callbacks can return `TableCellCallbackProps` with
+`class`, CSS text or object `style`, `data-*`, `aria-*`, and Svelte
 handlers such as `onclick`. The class supplements column
 classes. `render` controls content, and `scope` comes from
 the header or column `rowScope`.
@@ -835,7 +881,7 @@ current flat rows at `?fixture=table-row-options`.
 
 ## Row attributes
 
-`onRow(record, index)` returns `TableRowProps` for a data row.
+`onRow(record, index)` returns `TableRowCallbackProps` for a data row.
 The index starts at 0 on the expanded page after filtering,
 sorting, and pagination. The virtual window passes the same
 index. Empty, summary, and detail rows skip the callback.
@@ -846,12 +892,17 @@ and expansion positions. If the header has only an empty cell,
 the callback gets a definition with empty `key` and `title`.
 `showHeader={false}` skips the callback.
 
-The returned object can contain `class`, CSS string `style`,
+The returned object can contain `class`, CSS text or object `style`,
 `data-*`, `aria-*`, and native Svelte handlers. The data row class
 supplements `rowClassName`. Row-click expansion updates keys and
 calls `onExpand` and `onExpandedRowsChange` before `onRow`'s
 `onclick`. Built-in expand buttons handle their own clicks.
 `onRow` can receive an editor click without expanding the row.
+
+Semantic row and cell styles follow callback styles. An explicit null or
+undefined property clears an earlier declaration. Custom row and cell
+elements receive serialized CSS text through their native attributes.
+[Pinned CSS object comparison](../../../tests/browser/table/table-callback-style.spec.ts)
 
 Table owns `data-row-key` and computed virtual `aria-rowindex`.
 A custom ID on a nested row is used in the expansion button's
@@ -1001,7 +1052,7 @@ coverage limits, and the root style observation.
 `Table` and `ConfigProvider.table` accept `classNames` and
 `styles` as an object or function of `{ props }`. The function
 receives Table props with any explicit provider size. Styles
-are CSS strings.
+and direct `style` accept CSS text or camel-case CSS objects.
 
 | Slot | Element |
 | --- | --- |
@@ -1026,14 +1077,17 @@ from `onHeaderRow`, `onRow`, `onHeaderCell`, and `onCell` are
 preserved, and matching slots supplement their CSS. The root
 applies theme styles, `ConfigProvider.table.styles.root`,
 `ConfigProvider.table.style`, `Table.styles.root`, and
-`Table.style` in order.
+`Table.style` in order. CSS objects merge by property in the
+outer slots. An explicit null or undefined property clears
+an earlier authored declaration.
 
 In `header`, `body`, and `pagination`, an omitted instance slot
 inherits the provider slot. A supplied slot replaces it in
 full. Explicit `undefined` clears inherited group styling.
 Pagination classes from `Table.classNames.pagination` precede
 `pagination.classNames`. Table styles follow
-`pagination.styles`.
+`pagination.styles`. The pager's direct `style` applies last
+on its root. [Pinned style comparison](../../../tests/browser/table/table-style.spec.ts)
 
 Layer order and elements were compared against 17 states
 and 13 Ant Design 6.6.8 server snapshots. Hydration tests
@@ -1449,8 +1503,9 @@ stays in the header.
 
 `column.filterDropdownProps.getPopupContainer` takes precedence
 for that column's outer panel. Its nested menu uses Table or
-provider settings. Sort tooltip containers come from
-`showSorterTooltip.getPopupContainer` and ConfigProvider.
+provider settings. Sort tooltip containers resolve from
+`showSorterTooltip.getPopupContainer`, then
+`showSorterTooltip.getTooltipContainer`, then ConfigProvider.
 
 Container resolution takes place in the browser. Moving an
 open panel preserves the filter draft.

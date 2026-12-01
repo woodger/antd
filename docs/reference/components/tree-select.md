@@ -38,7 +38,8 @@ intact without the deprecated React wrapper.
 It is also exported as `TreeSelectTreeNode`, with props type
 `TreeSelectTreeNodeProps`. `TreeSelectNode` describes a data record.
 `treeData` takes precedence over declarations, including an empty
-array. Simple mode applies to `treeData`.
+array. Simple mode applies to `treeData`. Both forms of node
+accept CSS text or a CSS object in `style`.
 
 ```svelte
 <TreeSelect defaultValue={0} treeDefaultExpandAll treeIcon>
@@ -89,9 +90,15 @@ When the owner rejects `onSearch`, the field restores `searchValue`.
 `showAction={['focus']}` also opens on focus before `onFocus`.
 An empty array and `['click']` retain ordinary pointer opening.
 Changing `showAction` while focused does not open by itself.
-`autoFocus` and `tabIndex` set field autofocus and tabindex.
-Explicit native `autofocus` and `tabindex` take precedence. As in
-upstream TreeSelect, `maxLength` leaves search input unrestricted.
+`autoFocus` focuses the editor when it mounts, including a registered
+replacement editor. SSR emits `autofocus` and hydration respects the
+browser's current focus. Updating `autoFocus` changes the native
+attribute on the existing field. `tabIndex` sets the editor's tab order.
+Explicit native `autofocus` and `tabindex` take precedence. A replacement
+root defines its own focus settings.
+[React editor focus measurements](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json)
+
+As in upstream TreeSelect, `maxLength` leaves search input unrestricted.
 Native `maxlength` sets the browser limit.
 
 Clicking a readonly single control again closes the panel. Single
@@ -106,7 +113,7 @@ as in React, first on focus and then on mousedown.
 [Pointer API comparison](../../../tests/browser/tree-select/tree-select-pointer.spec.ts)
 
 `onInputKeyDown` receives the input event. `onKeyDown`, `onKeyUp`,
-`onFocus`, `onBlur`, `onMouseDown`, `onMouseEnter`, `onMouseLeave`,
+`onFocus`, `onBlur`, `onMouseEnter`, `onMouseLeave`,
 and `onClick` apply to the control's DOM root. Native lowercase
 handlers keep the input as `currentTarget`. Native `onkeydown`
 runs first, then `onInputKeyDown`, internal handling, and root
@@ -121,6 +128,32 @@ Enter and Space on clear trigger its click and bypass root
 popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
+
+The standard selector and the popup each deliver `onMouseDown` with their
+own DOM `currentTarget`. The popup delivers it before selection and preserves
+editor focus when pressing a tree option. Authored popup controls can take
+focus. A popup mounted inside the trigger still has its own public event
+boundary. Native handlers on a replacement root follow the physical DOM path.
+Selecting an option in single mode issues one close request even with an
+embedded popup. A controlled owner can keep it open.
+[Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
+
+`onMouseEnter` and `onMouseLeave` track the selector's boundary regardless of
+where the popup is mounted. Moving between the selector and an embedded
+popup produces the same callbacks as moving between the selector and a
+popup in the document body. The replacement root's native `mouseenter` and
+`mouseleave` follow its physical DOM boundary.
+[Hover comparison](../../../tests/browser/tree-select/tree-select-hover-events.spec.ts) ·
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-hover-events-observation.json)
+
+`onSelect` and `onDeselect` use the node and callback from the start of
+the choice, including when `onChange` replaces them synchronously. The
+mode at the start of the action determines whether it requests closure.
+If the owner removes the field during a single mouse selection, the
+close notification follows `onSelect`. Removing the field during keyboard
+selection cancels its deferred close.
+[Selection callback measurements](../../../tests/reference/ant-design-tree-select-selection-owner-observation.json)
 
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
@@ -313,8 +346,10 @@ part of the Form port. [UMD reference](../../../tests/browser/fixtures/ant-desig
 `classNames` and `styles` accept a slot object or function with
 `TreeSelectSemanticInfo<ValueType, Data>`. `info.props` contains
 the original props and resolved `size`, `disabled`, `status`,
-and `variant`. `open` reflects the owner's value. Styles use CSS
-strings. Field slots include `root`, `prefix`, `input`, `suffix`,
+and `variant`. `open` reflects the owner's value. `style` and
+`styles` accept CSS text and CSS objects. Field objects merge
+by property, and empty properties clear inherited declarations.
+Field slots include `root`, `prefix`, `input`, `suffix`,
 `clear`, `content`, `placeholder`, `item`, `itemContent`, and
 `itemRemove`. Tag slots apply to ordinary tags and the hidden
 tag count. `tagRender` supplies its own markup.
@@ -322,8 +357,11 @@ tag count. `tagRender` supplies its own markup.
 A string `classNames.popup` sets `popup.root`. `rootClassName`
 and `classNames.root` apply to field and panel. `popup.item`,
 `popup.itemTitle`, and `popup.itemSwitcher` style the tree node,
-its title, and its switcher. The panel receives `styles.root`,
-then `styles.popup.root`. The field's layer is separate. Panel
+its title, and its switcher. `styles.popup.item` applies after the
+node's own `style`. A property set to `null` clears that node's
+inline declaration. The panel receives `styles.root`,
+then `styles.popup.root`. Direct `style` applies to the field
+alone and takes precedence over its semantic root style. Panel
 `z-index` comes from `styles.popup.root` or the owner's context.
 Numeric `popupMatchSelectWidth` overrides style `width`. The panel
 defaults to field width. With `false`, it sizes to content with
@@ -335,10 +373,12 @@ field drafts. [Owner context](../theme-context.md#layering-nested-panels)
 `ConfigProvider.treeSelect` supplies `variant`, `classNames`,
 `styles`, and `switcherIcon`. A nested object replaces the
 nearest record in full and `{}` resets it. Slot classes combine
-with local classes. A local CSS string in `styles.popup` replaces
+with local classes. A local CSS string or object in `styles.popup` replaces
 the matching provider slot. Use provider `classNames` and
 `styles` for styling. The record accepts `class` and `style` for
 Ant Design 6.6.8 type compatibility.
+[Measured CSS objects](../../../tests/browser/tree-select/tree-select-style.spec.ts)
+· [Node style measurements](../../../tests/browser/fixtures/ant-design-tree-select-node-css-reference.json)
 
 `placeholder` accepts text, a number, array, or Snippet. A text
 placeholder is also available via the native field attribute.
@@ -669,8 +709,8 @@ off named transition. Local dropdown and shared motion
 namespaces are independent. The consumer supplies CSS for a
 custom name. The `tree-select-popup-motion` recipe ports 110
 rules and eight slide and move keyframes from the pinned
-bundle, scoped to TreeSelect popup and leaving adjacent
-Selects intact. Canonical CSS is in `styles.css`.
+bundle. Its selectors target TreeSelect and Cascader popup
+owners. Canonical CSS is in `styles.css`.
 `tree-select-popup-motion-prefix` generates a custom namespace
 template without new canonical SSR head scopes.
 

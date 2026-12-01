@@ -87,6 +87,7 @@ export type {
   MentionsSemantic,
   MentionsSemanticProps,
   MentionsSlots,
+  MentionsStyle,
   MentionsOption,
   MentionsConfig,
   MentionsEntity,
@@ -282,6 +283,9 @@ export type {
   DatePickerPopupSlots,
   DatePickerPopupAlign,
   DatePickerAllowClear,
+  DatePickerFocusEvent,
+  DatePickerFocusHandler,
+  DatePickerKeyboardEvent,
   DatePickerPicker,
   DatePickerPreset,
   DatePickerCellRenderInfo,
@@ -381,6 +385,8 @@ export type {
   BreadcrumbProps,
   BreadcrumbItem,
   BreadcrumbMenuItem,
+  BreadcrumbMenuEntry,
+  BreadcrumbMenuProps,
   BreadcrumbContent,
   BreadcrumbSlots,
   BreadcrumbSemantic,
@@ -424,6 +430,7 @@ export type {
   ButtonContent,
   ButtonLoading,
   ButtonSlots,
+  ButtonStyle,
   ButtonSemanticProps
 } from './button/button.types';
 export { default as Input } from './input/input.component';
@@ -595,6 +602,7 @@ export type {
   InputConfig,
   InputVariant,
   InputContent,
+  InputStyle,
   InputSemanticSlots,
   InputSemantic,
   InputChangeEvent,
@@ -980,11 +988,16 @@ export type {
 } from './pagination/pagination.types';
 export type {
   TableProps,
+  TableComponentProps,
   TableColumn,
   TableColumnInput,
   TableColumnProps,
+  TableColumnDeclarationProps,
+  TableColumnGroupProps,
   TableCellProps,
+  TableCellCallbackProps,
   TableRowProps,
+  TableRowCallbackProps,
   TableColumnType,
   TableColumnGroupType,
   TableColumnsType,
@@ -1072,6 +1085,7 @@ export type {
   SelectTagInfo,
   SelectCSSProperties,
   SelectStyle,
+  SelectPopupAlign,
   SelectPopupContent,
   SelectPopupRender,
   SelectPopupClassNames,
@@ -1089,7 +1103,8 @@ export type {
   FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormConfig, FormScrollOptions,
   FormRequiredMark, FormRequiredMarkInfo, FormLocale,
   FormProviderProps, FormProviderForms, FormProviderChangeInfo, FormProviderFinishInfo, FormValidateTrigger,
-  FormSemanticSlots, FormSemantic, FormTooltipProps, FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
+  FormSemanticSlots, FormSemantic, FormStyle, FormTooltipProps,
+  FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
 } from './form/form.types';
 export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
@@ -1189,7 +1204,7 @@ export type {
   MasonrySemantic,
   MasonrySemanticSlots
 } from './masonry/masonry.types';
-export { default as Splitter } from './splitter/Splitter.svelte';
+export { default as Splitter } from './splitter/splitter.component';
 export type {
   SplitterProps,
   SplitterPanelProps,
@@ -1226,12 +1241,16 @@ export type {
   CascaderTagInfo,
   CascaderOmittedTag,
   CascaderTriggerInfo,
+  CascaderPopupAlign,
   CascaderSlots,
   CascaderSemantic,
+  CascaderSemanticInfo,
   CascaderSemanticValue,
+  CascaderStyleSlots,
+  CascaderStyles,
   CascaderConfig
 } from './cascader/cascader.types';
-export { default as Transfer } from './transfer/Transfer.svelte';
+export { default as Transfer } from './transfer/transfer.component';
 export type {
   TransferProps,
   TransferItem,
@@ -1242,6 +1261,8 @@ export type {
   TransferConfig,
   TransferLocale,
   TransferSearchOption,
+  TransferSearchProps,
+  TransferOperationProps,
   TransferPagination,
   TransferAction,
   TransferActionInfo,
@@ -1249,6 +1270,7 @@ export type {
   TransferRenderResult,
   TransferRenderedItem,
   TransferListProps,
+  TransferListComponentProps,
   TransferListBodyProps,
   TransferSlots,
   TransferSectionSlots,

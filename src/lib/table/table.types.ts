@@ -12,6 +12,7 @@ import type { GridBreakpoint } from '../grid/grid.types';
 import type { PaginationSlots } from '../pagination/pagination.types';
 import type { RadioChangeEvent } from '../radio/radio.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize, RenderEmptyContent, TableLocale } from '../types';
 
 export type TableKey = string | number;
@@ -113,6 +114,12 @@ export interface TableCellProps extends Omit<HTMLTdAttributes, 'children' | 'col
 /** DOM attributes and Svelte events lines. Cells remain at Table. */
 export type TableRowProps = Omit<HTMLAttributes<HTMLTableRowElement>, 'children'>;
 
+/** Row callbacks can supply CSS objects before attributes reach the native element. */
+export type TableRowCallbackProps = Omit<TableRowProps, 'style'> & { style?: CSSStyle; };
+
+/** Cell callbacks can supply CSS objects along with native attributes and spans. */
+export type TableCellCallbackProps = Omit<TableCellProps, 'style'> & { style?: CSSStyle; };
+
 /** Column with permitted string key. The key is unique in the whole tree. */
 export interface TableColumn<Row extends object> {
   key: string;
@@ -173,9 +180,9 @@ export interface TableColumn<Row extends object> {
   /** Redefines the height of the header in strings. Zero hides the cell. */
   rowSpan?: number;
   /** Attributes and spans of the data cell. index is the position in the disclosed page. */
-  onCell?: (record: Row, index: number) => TableCellProps | void;
+  onCell?: (record: Row, index: number) => TableCellCallbackProps | void;
   /** Attributes of the header with priority over spans columns. */
-  onHeaderCell?: (column: TableColumn<Row>) => TableCellProps | void;
+  onHeaderCell?: (column: TableColumn<Row>) => TableCellCallbackProps | void;
   /** Removes the column from DOM, saving its sorting and data filters. @defaultValue false */
   hidden?: boolean;
   /** Subsidiary columns form the next level of the title. */
@@ -201,6 +208,16 @@ export interface TableColumnInput<Row extends object>
 
 /** Column definition as accepted in Table's columns array. */
 export type TableColumnProps<Row extends object = Record<string, unknown>> = TableColumnInput<Row>;
+
+/** Leaf definition supplied through Table.Column. */
+export type TableColumnDeclarationProps<Row extends object = Record<string, unknown>> =
+  Omit<TableColumnInput<Row>, 'children'>;
+
+/** A declarative group with nested Table.Column or Table.ColumnGroup components. */
+export interface TableColumnGroupProps<Row extends object = Record<string, unknown>>
+  extends TableColumnDeclarationProps<Row> {
+  children: Snippet;
+}
 
 /** Common properties of columns. Subsidiary Tree is set in columns. */
 export type TableColumnDefaults<Row extends object> = Partial<Omit<TableColumnInput<Row>, 'children'>>;
@@ -313,22 +330,22 @@ export interface TableExpandable<Row extends object> {
   fixed?: TableFixed;
 }
 
-interface TableSemanticGroup {
-  wrapper?: string;
-  row?: string;
-  cell?: string;
+interface TableSemanticGroup<Value = string> {
+  wrapper?: Value;
+  row?: Value;
+  cell?: Value;
 }
 
-/** Semantic areas of the table. The values of styles are written in rows CSS. */
-export interface TableSemanticSlots {
-  root?: string;
-  section?: string;
-  title?: string;
-  footer?: string;
-  content?: string;
-  header?: TableSemanticGroup;
-  body?: TableSemanticGroup;
-  pagination?: PaginationSlots;
+/** Semantic areas of the table, its header and body, and the delegated pager. */
+export interface TableSemanticSlots<Value = string> {
+  root?: Value;
+  section?: Value;
+  title?: Value;
+  footer?: Value;
+  content?: Value;
+  header?: TableSemanticGroup<Value>;
+  body?: TableSemanticGroup<Value>;
+  pagination?: PaginationSlots<Value>;
 }
 
 /** The string of the group draws up a wrapper of the hats or body or the root of pagination. */
@@ -339,12 +356,15 @@ export interface TableClassNameSlots
   pagination?: string | PaginationSlots;
 }
 
-export type TableSemantic<Row extends object, Slots extends TableClassNameSlots = TableSemanticSlots>
-  = Slots | ((info: { props: TableProps<Row>; }) => Slots | undefined);
+export type TableSemantic<
+  Row extends object,
+  Slots extends TableClassNameSlots | TableSemanticSlots<CSSStyle> = TableSemanticSlots
+> = Slots | ((info: { props: TableProps<Row>; }) => Slots | undefined);
 
 /** Provider settings are suitable for tables with different types of records. */
-export type TableConfigSemantic<Slots extends TableClassNameSlots = TableSemanticSlots>
-  = Slots | (<Row extends object>(info: { props: TableProps<Row>; }) => Slots | undefined);
+export type TableConfigSemantic<
+  Slots extends TableClassNameSlots | TableSemanticSlots<CSSStyle> = TableSemanticSlots
+> = Slots | (<Row extends object>(info: { props: TableProps<Row>; }) => Slots | undefined);
 
 /** General key settings, scrolling and registration of the provider's tables. */
 export interface TableConfig {
@@ -354,9 +374,9 @@ export interface TableConfig {
   scroll?: TableScrollOptions;
   expandable?: Pick<TableExpandable<object>, 'expandIcon'>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TableConfigSemantic<TableClassNameSlots>;
-  styles?: TableConfigSemantic;
+  styles?: TableConfigSemantic<TableSemanticSlots<CSSStyle>>;
 }
 
 /** Vertical side and logical alignment of the pager relative to the table. */
@@ -551,9 +571,9 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   /** Complements line classes. index — position on the page, indent — depth in the tree. */
   rowClassName?: string | ((record: Row, index: number, indent: number) => string);
   /** Attributes of the data line. index is the position in the entire opened page. */
-  onRow?: (record: Row, index: number) => TableRowProps | void;
+  onRow?: (record: Row, index: number) => TableRowCallbackProps | void;
   /** Attributes of the hat line. index - the level of the visible columns after their placement. */
-  onHeaderRow?: (columns: TableColumnsType<Row>, index: number) => TableRowProps | void;
+  onHeaderRow?: (columns: TableColumnsType<Row>, index: number) => TableRowCallbackProps | void;
   /** Illumination of strings when hovering; the change immediately updates the design. @defaultValue true */
   rowHoverable?: boolean;
   /** Displays column header, saving data, caption and panels. @defaultValue true */
@@ -616,9 +636,24 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   nativeElement?: HTMLDivElement;
   'aria-label'?: string;
   classNames?: TableSemantic<Row, TableClassNameSlots>;
-  styles?: TableSemantic<Row>;
+  styles?: TableSemantic<Row, TableSemanticSlots<CSSStyle>>;
   /** Complements the root class and filter panels. */
   rootClassName?: string;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
+}
+
+/** Table accepts either an explicit column array or a snippet with column declarations. */
+export type TableComponentProps<Row extends object> =
+  | (TableProps<Row> & { children?: Snippet; })
+  | (Omit<TableProps<Row>, 'columns'> & {
+    columns?: TableProps<Row>['columns'];
+    children: Snippet;
+  });
+
+/** External values before the component's bindable state is applied. */
+export interface TableProvidedValues {
+  readonly filters: TableFilters | undefined;
+  readonly current: number | undefined;
+  readonly pageSize: number | undefined;
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RenderContent from '../RenderContent.svelte';
   import { provideCompact } from './space-compact-context';
   import type { SpaceCompactContext } from './space-compact-context';
   import type { SpaceContent } from './space.types';
@@ -27,4 +28,6 @@
   });
 </script>
 
-{#if typeof children === 'function'}{@render children()}{:else if typeof children !== 'boolean'}{children ?? ''}{/if}
+{#if typeof children === 'function'}{@render children()}
+{:else if Array.isArray(children)}<RenderContent value={children} />
+{:else if typeof children !== 'boolean'}{children ?? ''}{/if}

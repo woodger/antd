@@ -1,0 +1,186 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "rcCascader": "1.22.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "fb018035b7067a3d148e8f2cc816396ea59ba055"
+  },
+  "scenario": "Run the pinned UMD and built package twice per profile. Observe search and selection after typing separators, starting and ending composition, recording clipboard text followed by normalized input, and opening with controlled search or full maxCount.",
+  "react": [
+    {
+      "kind": "single",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "split", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": []},
+        {"action": "only-separator", "value": "", "open": false, "focused": true, "events": [], "splits": []},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"], ["open", true]], "splits": []},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false], ["search", ""]], "splits": []}
+      ]
+    },
+    {
+      "kind": "multiple",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "split", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": []},
+        {"action": "only-separator", "value": "", "open": false, "focused": true, "events": [], "splits": []},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"], ["open", true]], "splits": []},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false]], "splits": []}
+      ]
+    },
+    {
+      "kind": "function",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": [""]},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": ["Al"]},
+        {"action": "split", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": ["Alpha,Beta", ""]},
+        {"action": "only-separator", "value": "", "open": false, "focused": true, "events": [], "splits": [","]},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"], ["open", true]], "splits": ["Bet"]},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false], ["search", ""]], "splits": [""]}
+      ]
+    },
+    {
+      "kind": "composition",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "composition-start", "value": "", "open": false, "focused": true, "events": [], "splits": []},
+        {"action": "composition-input", "value": "Alpha,Beta", "open": true, "focused": true, "events": [["search", "Alpha,Beta"], ["open", true]], "splits": []},
+        {"action": "composition-end", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": []}
+      ]
+    },
+    {
+      "kind": "paste-input",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "newline-paste", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": []},
+        {"action": "ordinary-after-paste", "value": "Beta", "open": true, "focused": true, "events": [["search", "Beta"], ["open", true]], "splits": []}
+      ]
+    },
+    {
+      "kind": "paste-textarea",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "newline-paste", "value": "", "open": false, "focused": true, "events": [["search", ""], ["open", false]], "splits": []},
+        {"action": "ordinary-after-paste", "value": "Beta", "open": true, "focused": true, "events": [["search", "Beta"], ["open", true]], "splits": []}
+      ]
+    },
+    {
+      "kind": "capped",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "open", "value": "", "open": true, "focused": true, "events": [["open", true]], "splits": []},
+        {"action": "split", "value": "", "open": true, "focused": true, "events": [], "splits": []}
+      ]
+    },
+    {
+      "kind": "controlled-query",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "Al", "open": true, "focused": false, "events": [["search", ""]], "splits": []},
+        {"action": "split", "value": "Al", "open": false, "focused": true, "events": [["search", ""], ["open", false], ["search", ""]], "splits": []},
+        {"action": "open", "value": "Al", "open": true, "focused": true, "events": [["open", true]], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Bet"]], "splits": []}
+      ]
+    }
+  ],
+  "svelte": [
+    {
+      "kind": "single",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "split", "value": "Alpha,Beta", "open": true, "focused": true, "events": [["search", "Alpha,Beta"]], "splits": []},
+        {"action": "only-separator", "value": ",", "open": true, "focused": true, "events": [["search", ","]], "splits": []},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"]], "splits": []},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false], ["search", ""]], "splits": []}
+      ]
+    },
+    {
+      "kind": "multiple",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "split", "value": "Alpha,Beta", "open": true, "focused": true, "events": [["search", "Alpha,Beta"]], "splits": []},
+        {"action": "only-separator", "value": ",", "open": true, "focused": true, "events": [["search", ","]], "splits": []},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"]], "splits": []},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false]], "splits": []}
+      ]
+    },
+    {
+      "kind": "function",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "split", "value": "Alpha,Beta", "open": true, "focused": true, "events": [["search", "Alpha,Beta"]], "splits": []},
+        {"action": "only-separator", "value": ",", "open": true, "focused": true, "events": [["search", ","]], "splits": []},
+        {"action": "ordinary-after-split", "value": "Bet", "open": true, "focused": true, "events": [["search", "Bet"]], "splits": []},
+        {"action": "outside", "value": "", "open": false, "focused": false, "events": [["open", false], ["search", ""]], "splits": []}
+      ]
+    },
+    {
+      "kind": "composition",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "composition-start", "value": "", "open": false, "focused": true, "events": [], "splits": []},
+        {"action": "composition-input", "value": "Alpha,Beta", "open": true, "focused": true, "events": [["search", "Alpha,Beta"], ["open", true]], "splits": []},
+        {"action": "composition-end", "value": "Alpha,Beta", "open": true, "focused": true, "events": [], "splits": []}
+      ]
+    },
+    {
+      "kind": "paste-input",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "newline-paste", "value": "Alpha Beta", "open": true, "focused": true, "events": [["search", "Alpha Beta"]], "splits": []},
+        {"action": "ordinary-after-paste", "value": "Beta", "open": true, "focused": true, "events": [["search", "Beta"]], "splits": []}
+      ]
+    },
+    {
+      "kind": "paste-textarea",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Al"], ["open", true]], "splits": []},
+        {"action": "newline-paste", "value": "Alpha\nBeta", "open": true, "focused": true, "events": [["search", "Alpha\nBeta"]], "splits": []},
+        {"action": "ordinary-after-paste", "value": "Beta", "open": true, "focused": true, "events": [["search", "Beta"]], "splits": []}
+      ]
+    },
+    {
+      "kind": "capped",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "", "open": false, "focused": false, "events": [], "splits": []},
+        {"action": "open", "value": "", "open": true, "focused": true, "events": [["open", true]], "splits": []},
+        {"action": "split", "value": "", "open": true, "focused": true, "events": [], "splits": []}
+      ]
+    },
+    {
+      "kind": "controlled-query",
+      "diagnostics": [],
+      "frames": [
+        {"action": "mount", "value": "Al", "open": true, "focused": false, "events": [], "splits": []},
+        {"action": "split", "value": "Al", "open": true, "focused": true, "events": [["search", "Alpha,Beta"]], "splits": []},
+        {"action": "open", "value": "Al", "open": true, "focused": true, "events": [], "splits": []},
+        {"action": "ordinary", "value": "Al", "open": true, "focused": true, "events": [["search", "Bet"]], "splits": []}
+      ]
+    }
+  ]
+}

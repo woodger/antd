@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { TourPanelInfo, TourProps, TourLocale } from './tour.types';
   import { pickCloseButtonAttributes } from '../close-button-attributes';
-  import { hasTourContent } from './tour.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
+  import { hasTourContent, tourStyleText } from './tour.engine';
   import Button from '../button/Button.svelte';
   import TourContent from './TourContent.svelte';
   import TourCloseIcon from './TourCloseIcon.svelte';
@@ -14,7 +15,7 @@
     indicatorsRender,
     actionsRender
   }: {
-    info: TourPanelInfo;
+    info: TourPanelInfo<CSSStyle>;
     type: TourProps['type'];
     locale: TourLocale;
     closeLabel: string;
@@ -71,40 +72,40 @@
 {/snippet}
 
 <div class={`${prefixCls}-panel`}>
-  <div class={[`${prefixCls}-section`, classNames.section]} style={styles.section}>
+  <div class={[`${prefixCls}-section`, classNames.section]} style={tourStyleText(styles.section)}>
     {#if closable}
       <button type="button" onclick={() => info.onClose?.()}
-        class={[`${prefixCls}-close`, classNames.close]} style={styles.close}
+        class={[`${prefixCls}-close`, classNames.close]} style={tourStyleText(styles.close)}
         aria-label={closeLabel} {...pickCloseButtonAttributes(closable)}>{#if closable.closeIcon}<TourContent value={closable.closeIcon} />{:else}<TourCloseIcon class={`${prefixCls}-close-icon`} />{/if}</button>
     {/if}
     {#if hasTourContent(cover)}
-      <div class={[`${prefixCls}-cover`, classNames.cover]} style={styles.cover}>
+      <div class={[`${prefixCls}-cover`, classNames.cover]} style={tourStyleText(styles.cover)}>
         <TourContent value={cover} />
       </div>
     {/if}
     {#if hasTourContent(title)}
-      <div class={[`${prefixCls}-header`, classNames.header]} style={styles.header}>
-        <div class={[`${prefixCls}-title`, classNames.title]} style={styles.title}>
+      <div class={[`${prefixCls}-header`, classNames.header]} style={tourStyleText(styles.header)}>
+        <div class={[`${prefixCls}-title`, classNames.title]} style={tourStyleText(styles.title)}>
           <TourContent value={title} />
         </div>
       </div>
     {/if}
     {#if hasTourContent(description)}
-      <div class={[`${prefixCls}-description`, classNames.description]} style={styles.description}>
+      <div class={[`${prefixCls}-description`, classNames.description]} style={tourStyleText(styles.description)}>
         <TourContent value={description} />
       </div>
     {/if}
-    <div class={[`${prefixCls}-footer`, classNames.footer]} style={styles.footer}>
+    <div class={[`${prefixCls}-footer`, classNames.footer]} style={tourStyleText(styles.footer)}>
       {#if total > 1}
-        <div class={[`${prefixCls}-indicators`, classNames.indicators]} style={styles.indicators}>
+        <div class={[`${prefixCls}-indicators`, classNames.indicators]} style={tourStyleText(styles.indicators)}>
           {#if indicatorsRender}{@render indicatorsRender(current, total)}
           {:else}{#each Array.from({ length: total }, (_, index) => index) as index}
             <span class={[`${prefixCls}-indicator`, index === current && `${prefixCls}-indicator-active`,
-              classNames.indicator]} style={styles.indicator}></span>
+              classNames.indicator]} style={tourStyleText(styles.indicator)}></span>
           {/each}{/if}
         </div>
       {/if}
-      <div class={[`${prefixCls}-actions`, classNames.actions]} style={styles.actions}>
+      <div class={[`${prefixCls}-actions`, classNames.actions]} style={tourStyleText(styles.actions)}>
         {#if actionsRender}{@render actionsRender(actions, { current, total })}
         {:else}{@render actions()}{/if}
       </div>

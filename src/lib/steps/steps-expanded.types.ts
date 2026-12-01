@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type StepIcon from './StepIcon.svelte';
 import type { StepsStatus } from './steps.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   NormalizedStepsDataItem,
   StepsDataItem,
@@ -28,7 +29,7 @@ export interface StepItemViewProps {
   statusText?: string;
   composed?: boolean;
   classes: StepsSemanticSlots;
-  slots: StepsSemanticSlots;
+  slots: StepsSemanticSlots<CSSStyle>;
   dot?: boolean;
   panel?: boolean;
   inline?: boolean;

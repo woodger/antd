@@ -1,0 +1,4060 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "213b4c4ba201c15ab6c3bf82e636816467be065af42f9677129f91f07bc66abb"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "single",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "focus",
+          "type",
+          "choose",
+          "styles",
+          "replace",
+          "clear",
+          "disable"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "focus",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "type",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOri",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Ori"
+            ]
+          ],
+          "events": [
+            [
+              "own-input",
+              "Ori"
+            ],
+            [
+              "search",
+              "Ori"
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Origin",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "change",
+              [
+                0
+              ],
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "styles",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 125px; color: rgb(49, 90, 124);"
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Origin",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "replace",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 125px; color: rgb(49, 90, 124);"
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            false
+          ],
+          "text": "Origin",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 125px; color: rgb(49, 90, 124);"
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            false
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              null,
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "125px"
+            ],
+            null,
+            [
+              "INPUT",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "disable",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 125px; color: rgb(49, 90, 124);",
+              "disabled": ""
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            false
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "125px"
+            ],
+            null,
+            [
+              "INPUT",
+              "125px"
+            ],
+            null,
+            [
+              "INPUT",
+              "125px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "multiple",
+        "direction": "rtl",
+        "actions": [
+          "initial",
+          "focus",
+          "type",
+          "choose",
+          "styles",
+          "escape",
+          "disable"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 4,
+              "height": 56,
+              "position": "static",
+              "rootHeight": 62
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Other",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "focus",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 4,
+              "height": 56,
+              "position": "static",
+              "rootHeight": 62
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Other",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "type",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 4,
+              "height": 56,
+              "position": "static",
+              "rootHeight": 62
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "OtherOri",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Ori"
+            ]
+          ],
+          "events": [
+            [
+              "own-input",
+              "Ori"
+            ],
+            [
+              "search",
+              "Ori"
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 4,
+              "height": 56,
+              "position": "static",
+              "rootHeight": 62
+            }
+          },
+          "open": true,
+          "active": "Origin",
+          "same": [
+            true,
+            true
+          ],
+          "text": "OtherOriginOri",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Ori"
+            ]
+          ],
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "other"
+                ],
+                [
+                  0
+                ]
+              ],
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "styles",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(49, 90, 124); width: 125px;",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ],
+              [
+                "width",
+                "125px",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 84,
+              "position": "static",
+              "rootHeight": 118
+            }
+          },
+          "open": true,
+          "active": "Origin",
+          "same": [
+            true,
+            true
+          ],
+          "text": "OtherOriginOri",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Ori"
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "escape",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(49, 90, 124); width: 125px;"
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ],
+              [
+                "width",
+                "125px",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 84,
+              "position": "static",
+              "rootHeight": 118
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "OtherOriginOri",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Ori"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Escape"
+            ],
+            [
+              "key",
+              "Escape"
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "disable",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "color: rgb(49, 90, 124);",
+              "disabled": ""
+            },
+            "inline": [
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 4,
+              "height": 84,
+              "position": "static",
+              "rootHeight": 90
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "OtherOrigin",
+          "options": [],
+          "form": [],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "controlled",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "type-rejected",
+          "styles",
+          "escape"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Or",
+            "defaultValue": "Or",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOr",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Or"
+            ]
+          ],
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ],
+          "refs": [
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "type-rejected",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Or",
+            "defaultValue": "Or",
+            "focused": true,
+            "selection": [
+              2,
+              2
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOr",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Or"
+            ]
+          ],
+          "events": [
+            [
+              "own-input",
+              "Other"
+            ],
+            [
+              "search",
+              "Other"
+            ],
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "styles",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Or",
+            "defaultValue": "Or",
+            "focused": true,
+            "selection": [
+              2,
+              2
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 125px; color: rgb(49, 90, 124);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOr",
+          "options": [
+            "Origin"
+          ],
+          "form": [
+            [
+              "query",
+              "Or"
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ]
+          ]
+        },
+        {
+          "action": "escape",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Or",
+            "defaultValue": "Or",
+            "focused": true,
+            "selection": [
+              2,
+              2
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "3",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 125px; color: rgb(49, 90, 124);"
+            },
+            "inline": [
+              [
+                "width",
+                "125px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(49, 90, 124)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 125,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOr",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Or"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Escape"
+            ],
+            [
+              "key",
+              "Escape"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "125px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "keys-textarea",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "focus-closed",
+          "ArrowDown",
+          "ArrowRight",
+          "ArrowLeft",
+          "ArrowUp",
+          "Enter",
+          "ArrowDown",
+          "ArrowUp",
+          "Escape"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [],
+          "refs": [
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "focus-closed",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowDown",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowDown"
+            ],
+            [
+              "key",
+              "ArrowDown",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowRight",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              5,
+              5
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowRight"
+            ],
+            [
+              "key",
+              "ArrowRight",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowLeft",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowLeft"
+            ],
+            [
+              "key",
+              "ArrowLeft",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowUp",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowUp"
+            ],
+            [
+              "key",
+              "ArrowUp",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "Enter",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Enter"
+            ],
+            [
+              "key",
+              "Enter",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowDown",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": "Origin",
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowDown"
+            ],
+            [
+              "key",
+              "ArrowDown",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowUp",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": "Other",
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowUp"
+            ],
+            [
+              "key",
+              "ArrowUp",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "Escape",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Top\nBottom",
+            "defaultValue": "Top\nBottom",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "rows": "2",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathTop\nBottom",
+          "options": [],
+          "form": [
+            [
+              "query",
+              "Top\nBottom"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Escape"
+            ],
+            [
+              "key",
+              "Escape",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ],
+            null,
+            [
+              "TEXTAREA",
+              "96px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "keys-input",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "focus-closed",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "Control+ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "Escape",
+          "O",
+          "Escape",
+          "Space"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "focus-closed",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowLeft"
+            ],
+            [
+              "key",
+              "ArrowLeft",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowRight",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowRight"
+            ],
+            [
+              "key",
+              "ArrowRight",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowUp",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowUp"
+            ],
+            [
+              "key",
+              "ArrowUp",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "Control+ArrowDown",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Control"
+            ],
+            [
+              "key",
+              "Control",
+              false
+            ],
+            [
+              "own-key",
+              "ArrowDown"
+            ],
+            [
+              "key",
+              "ArrowDown",
+              false
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "ArrowDown",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowDown"
+            ],
+            [
+              "key",
+              "ArrowDown",
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowDown",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": "Origin",
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "ArrowDown"
+            ],
+            [
+              "key",
+              "ArrowDown",
+              true
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "Escape",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Escape"
+            ],
+            [
+              "key",
+              "Escape",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "O",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "O",
+            "defaultValue": "O",
+            "focused": true,
+            "selection": [
+              1,
+              1
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "O",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [
+            [
+              "query",
+              "O"
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "O"
+            ],
+            [
+              "key",
+              "O",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "own-input",
+              "O"
+            ],
+            [
+              "search",
+              "O"
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "Escape",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": "",
+              "style": "width: 96px; color: rgb(20, 65, 90);"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [
+            [
+              "query",
+              ""
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              "Escape"
+            ],
+            [
+              "key",
+              "Escape",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        },
+        {
+          "action": "Space",
+          "root": "DIV",
+          "editor": {
+            "tag": "INPUT",
+            "value": " ",
+            "defaultValue": " ",
+            "focused": true,
+            "selection": [
+              1,
+              1
+            ],
+            "attributes": {
+              "name": "query",
+              "data-authored-editor": "",
+              "placeholder": "Authored filter",
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "value": " ",
+              "style": "width: 96px; color: rgb(20, 65, 90);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "width",
+                "96px",
+                ""
+              ],
+              [
+                "color",
+                "rgb(20, 65, 90)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 96,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [
+            "No dataNo data"
+          ],
+          "form": [
+            [
+              "query",
+              " "
+            ]
+          ],
+          "events": [
+            [
+              "own-key",
+              " "
+            ],
+            [
+              "key",
+              " ",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "own-input",
+              " "
+            ],
+            [
+              "search",
+              " "
+            ]
+          ],
+          "refs": [
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ],
+            null,
+            [
+              "INPUT",
+              "96px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "tag",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "type",
+          "choose"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "border-color: rgb(210, 30, 40);"
+            },
+            "inline": [
+              [
+                "border-top-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-right-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-bottom-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-left-color",
+                "rgb(210, 30, 40)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 238,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find path",
+          "options": [],
+          "form": [],
+          "events": [],
+          "refs": []
+        },
+        {
+          "action": "type",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "Ori",
+            "defaultValue": "Ori",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "attributes": {
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "true",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "border-color: rgb(210, 30, 40);",
+              "aria-owns": "probe-path_list",
+              "aria-controls": "probe-path_list"
+            },
+            "inline": [
+              [
+                "border-top-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-right-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-bottom-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-left-color",
+                "rgb(210, 30, 40)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 238,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Find pathOri",
+          "options": [
+            "Origin"
+          ],
+          "form": [],
+          "events": [
+            [
+              "search",
+              "Ori"
+            ],
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "choose",
+          "root": "DIV",
+          "editor": {
+            "tag": "TEXTAREA",
+            "value": "",
+            "defaultValue": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "attributes": {
+              "id": "probe-path",
+              "type": "text",
+              "aria-label": "Select path",
+              "autocomplete": "new-password",
+              "class": "ant-select-input probe-semantic",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-haspopup": "listbox",
+              "aria-autocomplete": "list",
+              "style": "border-color: rgb(210, 30, 40);"
+            },
+            "inline": [
+              [
+                "border-top-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-right-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-bottom-color",
+                "rgb(210, 30, 40)",
+                ""
+              ],
+              [
+                "border-left-color",
+                "rgb(210, 30, 40)",
+                ""
+              ]
+            ],
+            "box": {
+              "width": 238,
+              "height": 22,
+              "position": "absolute",
+              "rootHeight": 32
+            }
+          },
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Origin",
+          "options": [],
+          "form": [],
+          "events": [
+            [
+              "change",
+              [
+                0
+              ],
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "trigger",
+        "direction": "rtl",
+        "actions": [
+          "initial",
+          "trigger",
+          "choose"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "root": "BUTTON",
+          "editor": null,
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Choose with trigger",
+          "options": [],
+          "form": [],
+          "events": [],
+          "refs": []
+        },
+        {
+          "action": "trigger",
+          "root": "BUTTON",
+          "editor": null,
+          "open": true,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Choose with trigger",
+          "options": [
+            "Origin",
+            "Other"
+          ],
+          "form": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "refs": []
+        },
+        {
+          "action": "choose",
+          "root": "BUTTON",
+          "editor": null,
+          "open": false,
+          "active": null,
+          "same": [
+            true,
+            true
+          ],
+          "text": "Choose with trigger",
+          "options": [],
+          "form": [],
+          "events": [
+            [
+              "change",
+              [
+                0
+              ],
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "refs": []
+        }
+      ]
+    }
+  ]
+}

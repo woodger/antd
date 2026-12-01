@@ -1,11 +1,20 @@
+// Resolves step-local options and the provider and instance semantic layers.
+// The mask uses Tour-level styles, while a step can replace the panel slots.
+import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   TourClosable,
   TourConfig,
   TourContent,
   TourGap,
+  TourPanelInfo,
   TourProps,
+  TourSemantic,
   TourSlots
 } from './tour.types';
+
+const tourSlots = ['root', 'cover', 'close', 'mask', 'section', 'footer', 'actions',
+  'indicator', 'indicators', 'header', 'title', 'description'] as const;
 
 export interface TourRect {
   left: number;
@@ -62,28 +71,88 @@ export function hasTourContent(value: TourContent) {
 }
 
 export function getTourSemantics(context: TourConfig | undefined, props: TourProps) {
-  const resolve = (value: TourProps['styles']) =>
+  const resolve = <Value>(value: TourSemantic<Value> | undefined) =>
     (typeof value === 'function' ? value({ props }) : value) ?? {};
   const contextClasses = resolve(context?.classNames);
   const localClasses = resolve(props.classNames);
   const contextStyles = resolve(context?.styles);
   const localStyles = resolve(props.styles);
   const classes: TourSlots = {};
-  const styles: TourSlots = {};
-  const names = ['root', 'cover', 'close', 'mask', 'section', 'footer', 'actions',
-    'indicator', 'indicators', 'header', 'title', 'description'] as const;
+  const styles: TourSlots<CSSStyle> = {};
 
-  for (const name of names) {
+  for (const name of tourSlots) {
     classes[name] = [contextClasses[name], localClasses[name]]
       .filter(Boolean).join(' ') || undefined;
-    styles[name] = [
-      name === 'mask' && contextStyles.root,
+    const mask = name === 'mask';
+    styles[name] = mergeInlineStyleLayers(
+      mask ? contextStyles.root : undefined,
       contextStyles[name],
-      name === 'mask' && context?.style,
-      name === 'mask' && localStyles.root,
+      mask ? context?.style : undefined,
+      mask ? localStyles.root : undefined,
       localStyles[name],
-      name === 'mask' && props.style
-    ].filter(Boolean).join(';') || undefined;
+      mask ? props.style : undefined
+    ) || undefined;
   }
+
   return { classes, styles };
+}
+
+function isTextStyle(style: CSSStyle | undefined): style is string | undefined {
+  return style === undefined || typeof style === 'string';
+}
+
+/** Serializes a panel style while preserving an omitted DOM style attribute. */
+export function tourStyleText(style: CSSStyle | undefined): string | undefined {
+  return isTextStyle(style) ? style : inlineStyleText(style);
+}
+
+function hasTextSlots(styles: TourSlots<CSSStyle>): styles is TourSlots {
+  return Object.values(styles).every(isTextStyle);
+}
+
+function hasTextStyle<Options extends { style?: CSSStyle; }>(
+  options: Options
+): options is Options & { style?: string; } {
+  return isTextStyle(options.style);
+}
+
+function serializeStyleOptions<Options extends { style?: CSSStyle; }>(options: Options) {
+  return hasTextStyle(options) ? options : { ...options, style: tourStyleText(options.style) };
+}
+
+function hasTextPanelStyles(panel: TourPanelInfo<CSSStyle>): panel is TourPanelInfo {
+  const { styles, mask, nextButtonProps, prevButtonProps } = panel;
+  return hasTextStyle(panel)
+    && (styles === undefined || hasTextSlots(styles))
+    && (typeof mask !== 'object' || hasTextStyle(mask))
+    && (nextButtonProps === undefined || hasTextStyle(nextButtonProps))
+    && (prevButtonProps === undefined || hasTextStyle(prevButtonProps));
+}
+
+/** Custom panels continue to receive CSS text suitable for native Svelte style attributes. */
+export function getTourPanelSnippetInfo(panel: TourPanelInfo<CSSStyle>): TourPanelInfo {
+  if (hasTextPanelStyles(panel)) {
+    return panel;
+  }
+
+  const { styles, mask, nextButtonProps, prevButtonProps } = panel;
+  let textSlots: TourSlots | undefined;
+  if (styles && hasTextSlots(styles)) {
+    textSlots = styles;
+  }
+  else if (styles) {
+    textSlots = {};
+    for (const name of tourSlots) {
+      if (name in styles) textSlots[name] = tourStyleText(styles[name]);
+    }
+  }
+
+  return {
+    ...panel,
+    style: tourStyleText(panel.style),
+    styles: textSlots,
+    mask: typeof mask === 'object' ? serializeStyleOptions(mask) : mask,
+    nextButtonProps: nextButtonProps && serializeStyleOptions(nextButtonProps),
+    prevButtonProps: prevButtonProps && serializeStyleOptions(prevButtonProps)
+  };
 }

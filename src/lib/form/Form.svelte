@@ -19,6 +19,7 @@
   } from './form.model.svelte';
   import { resolveValidationRules, type FormValues } from './validation.engine';
   import { mergeComponentSemantics } from '../style/semantic-style.engine';
+  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { mergeValidationMessages } from './validation-message.engine';
 
   let { ref = $bindable(), ...props }: FormComponentProps<Values> = $props();
@@ -388,6 +389,10 @@
     onreset?.(event);
   }
 
+  const rootStyle = $derived(
+    serializeInlineStyleLayers([componentTheme.style, semantic.styles.root])
+      ?? (style === '' || style === null ? style : undefined)
+  );
   const rootProps = $derived({
     id: formName,
     ...attributes,
@@ -401,8 +406,7 @@
       config.direction === 'rtl' && `${componentPrefix}-rtl`, componentTheme.className,
       config.form?.class, className, rootClassName, semantic.classes.root
     ].filter(Boolean).join(' '),
-    style: componentTheme.style || semantic.styles.root
-      ? [componentTheme.style, semantic.styles.root].filter(Boolean).join(';') : style,
+    style: rootStyle,
     'aria-busy': form.isSubmitting || undefined,
     onsubmit: handleSubmit,
     onreset: handleReset

@@ -1,0 +1,474 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 700
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "ec5a388cbd2ad0aa91abeedc155f0910d9fd231e54f9f0ff8054c91aaa71e7d7"
+  },
+  "settings": {
+    "provider": {
+      "style": {
+        "marginBlockStart": 6,
+        "--menu-root": "provider-direct"
+      },
+      "styles": {
+        "root": {
+          "paddingBlockEnd": 5,
+          "--menu-root": "provider-slot",
+          "--menu-saved": "slot"
+        },
+        "item": {
+          "backgroundColor": "rgb(210,220,230)",
+          "fontWeight": 500,
+          "--menu-row": "provider"
+        },
+        "itemIcon": {
+          "opacity": 0.55
+        },
+        "itemContent": {
+          "letterSpacing": 1,
+          "fontWeight": 450
+        },
+        "itemTitle": {
+          "color": "rgb(31,32,33)"
+        },
+        "list": {
+          "paddingBlock": 4
+        },
+        "subMenu": {
+          "item": {
+            "backgroundColor": "rgb(220,230,240)",
+            "paddingBlockStart": 4
+          },
+          "itemIcon": {
+            "opacity": 0.65
+          },
+          "itemContent": {
+            "color": "rgb(44,45,46)",
+            "fontWeight": 600
+          }
+        },
+        "popup": {
+          "root": {
+            "opacity": 0.85,
+            "zIndex": 1433,
+            "--menu-provider-popup": "provider"
+          }
+        }
+      }
+    },
+    "direct": {
+      "group": {
+        "marginBlockStart": 3
+      },
+      "divider": {
+        "borderBlockStartWidth": 2
+      },
+      "branch": {
+        "marginBlockEnd": 5
+      },
+      "popup": {
+        "borderRadius": 6,
+        "opacity": 0.8,
+        "zIndex": 1431,
+        "maxWidth": 250
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "--menu-root": "local-direct",
+          "paddingBlockEnd": 10
+        },
+        "leaf": {
+          "fontWeight": 640,
+          "paddingInlineStart": 23,
+          "--menu-row": "own"
+        },
+        "styles": {
+          "root": {
+            "marginBlockStart": 8,
+            "--menu-root": "local-slot"
+          },
+          "item": {
+            "fontWeight": 600,
+            "paddingInlineStart": 19
+          },
+          "itemIcon": {
+            "opacity": 0.7
+          },
+          "itemContent": {
+            "letterSpacing": 2
+          },
+          "itemTitle": {
+            "fontWeight": 520
+          },
+          "subMenu": {
+            "item": {
+              "paddingBlockStart": 3
+            },
+            "itemContent": {
+              "color": "rgb(71,72,73)"
+            }
+          },
+          "popup": {
+            "root": {
+              "opacity": 0.9,
+              "zIndex": 1435,
+              "maxWidth": 210
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "--menu-root": null,
+          "paddingBlockEnd": 0
+        },
+        "leaf": {
+          "fontWeight": null,
+          "--menu-row": null
+        },
+        "styles": {
+          "root": {
+            "marginBlockStart": 0,
+            "--menu-saved": null
+          },
+          "item": {
+            "backgroundColor": null,
+            "paddingInlineStart": 0
+          },
+          "itemIcon": {
+            "opacity": 0
+          },
+          "itemContent": {
+            "letterSpacing": 0,
+            "fontWeight": null
+          },
+          "list": {
+            "paddingBlock": 0
+          },
+          "subMenu": {
+            "itemContent": null,
+            "item": {
+              "paddingBlockStart": 0
+            }
+          },
+          "popup": {
+            "root": {
+              "opacity": null,
+              "maxWidth": null,
+              "zIndex": 0
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "--menu-root": "final",
+          "paddingBlockEnd": 12
+        },
+        "leaf": {
+          "fontWeight": 680
+        },
+        "styles": {
+          "itemContent": {
+            "letterSpacing": 3
+          },
+          "popup": {
+            "opacity": 0.1,
+            "zIndex": 1999,
+            "--menu-flat-popup": "flat"
+          }
+        }
+      }
+    ]
+  },
+  "slots": {
+    "root": {
+      "selector": ".menu-style-root",
+      "properties": [
+        "margin-block-start",
+        "padding-block-end",
+        "--menu-root",
+        "--menu-saved"
+      ]
+    },
+    "leaf": {
+      "selector": ".menu-style-leaf",
+      "properties": [
+        "background-color",
+        "font-weight",
+        "padding-inline-start",
+        "--menu-row"
+      ]
+    },
+    "leafIcon": {
+      "selector": ".menu-style-leaf .ant-menu-item-icon",
+      "properties": [
+        "opacity"
+      ]
+    },
+    "leafContent": {
+      "selector": ".menu-style-leaf .ant-menu-title-content",
+      "properties": [
+        "letter-spacing",
+        "font-weight"
+      ]
+    },
+    "group": {
+      "selector": ".menu-style-group",
+      "properties": [
+        "margin-block-start"
+      ]
+    },
+    "groupTitle": {
+      "selector": ".menu-style-group .ant-menu-item-group-title",
+      "properties": [
+        "color",
+        "font-weight"
+      ]
+    },
+    "groupList": {
+      "selector": ".menu-style-group .ant-menu-item-group-list",
+      "properties": [
+        "padding-block"
+      ]
+    },
+    "divider": {
+      "selector": ".menu-style-divider",
+      "properties": [
+        "border-block-start-width"
+      ]
+    },
+    "branch": {
+      "selector": ".menu-style-branch",
+      "properties": [
+        "margin-block-end"
+      ]
+    },
+    "child": {
+      "selector": ".menu-style-child",
+      "properties": [
+        "background-color",
+        "padding-block-start"
+      ]
+    },
+    "childIcon": {
+      "selector": ".menu-style-child .ant-menu-item-icon",
+      "properties": [
+        "opacity"
+      ]
+    },
+    "childContent": {
+      "selector": ".menu-style-child .ant-menu-title-content",
+      "properties": [
+        "color",
+        "font-weight"
+      ]
+    },
+    "popup": {
+      "selector": ".menu-style-popup",
+      "properties": [
+        "border-radius",
+        "opacity",
+        "z-index",
+        "max-width",
+        "--menu-provider-popup",
+        "--menu-flat-popup"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "8px",
+          "padding-block-end": "10px",
+          "--menu-root": "local-direct",
+          "--menu-saved": "slot"
+        },
+        "leaf": {
+          "background-color": "rgb(210, 220, 230)",
+          "font-weight": "640",
+          "padding-inline-start": "23px",
+          "--menu-row": "own"
+        },
+        "leafIcon": {
+          "opacity": "0.7"
+        },
+        "leafContent": {
+          "letter-spacing": "2px",
+          "font-weight": "450"
+        },
+        "group": {
+          "margin-block-start": "3px"
+        },
+        "groupTitle": {
+          "color": "rgb(31, 32, 33)",
+          "font-weight": "520"
+        },
+        "groupList": {
+          "padding-block": "4px"
+        },
+        "divider": {
+          "border-block-start-width": "2px"
+        },
+        "branch": {
+          "margin-block-end": "5px"
+        },
+        "child": {
+          "padding-block-start": "3px"
+        },
+        "childIcon": {
+          "opacity": "0.65"
+        },
+        "childContent": {
+          "color": "rgb(71, 72, 73)"
+        },
+        "popup": {
+          "border-radius": "6px",
+          "opacity": "0.9",
+          "z-index": "1435",
+          "max-width": "210px"
+        }
+      },
+      "focused": true,
+      "selected": true,
+      "sameChild": true,
+      "samePopup": true
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "0px",
+          "padding-block-end": "0px"
+        },
+        "leaf": {
+          "padding-inline-start": "0px"
+        },
+        "leafIcon": {
+          "opacity": "0"
+        },
+        "leafContent": {
+          "letter-spacing": "0px"
+        },
+        "group": {
+          "margin-block-start": "3px"
+        },
+        "groupTitle": {
+          "color": "rgb(31, 32, 33)"
+        },
+        "groupList": {
+          "padding-block": "0px"
+        },
+        "divider": {
+          "border-block-start-width": "2px"
+        },
+        "branch": {
+          "margin-block-end": "5px"
+        },
+        "child": {
+          "padding-block-start": "0px"
+        },
+        "childIcon": {
+          "opacity": "0.65"
+        },
+        "childContent": {},
+        "popup": {
+          "border-radius": "6px",
+          "z-index": "0"
+        }
+      },
+      "focused": true,
+      "selected": true,
+      "sameChild": true,
+      "samePopup": true
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "6px",
+          "padding-block-end": "12px",
+          "--menu-root": "final",
+          "--menu-saved": "slot"
+        },
+        "leaf": {
+          "background-color": "rgb(210, 220, 230)",
+          "font-weight": "680",
+          "--menu-row": "provider"
+        },
+        "leafIcon": {
+          "opacity": "0.55"
+        },
+        "leafContent": {
+          "letter-spacing": "3px",
+          "font-weight": "450"
+        },
+        "group": {
+          "margin-block-start": "3px"
+        },
+        "groupTitle": {
+          "color": "rgb(31, 32, 33)"
+        },
+        "groupList": {
+          "padding-block": "4px"
+        },
+        "divider": {
+          "border-block-start-width": "2px"
+        },
+        "branch": {
+          "margin-block-end": "5px"
+        },
+        "child": {
+          "background-color": "rgb(220, 230, 240)",
+          "padding-block-start": "4px"
+        },
+        "childIcon": {
+          "opacity": "0.65"
+        },
+        "childContent": {
+          "color": "rgb(44, 45, 46)",
+          "font-weight": "600"
+        },
+        "popup": {
+          "border-radius": "6px",
+          "opacity": "0.85",
+          "z-index": "1433",
+          "max-width": "250px",
+          "--menu-provider-popup": "provider"
+        }
+      },
+      "focused": true,
+      "selected": true,
+      "sameChild": true,
+      "samePopup": true
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import ProgressCircle from './ProgressCircle.svelte';
   import { progressCircleIcons } from './progress-circle-icons';
   import { statusIcons } from '../icon/status-icons';
@@ -7,6 +8,8 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getProgressPrefixCss } from './progress-prefix.engine';
   import {
     getProgressCircleGeometry,
@@ -90,6 +93,7 @@
   let lineColor = $derived(Array.isArray(strokeColor) ? strokeColor[0] : strokeColor);
   let background = $derived(typeof lineColor === 'object'
     ? progressGradient(lineColor, config.direction === 'rtl') : lineColor);
+  let squareCorners = $derived(strokeLinecap !== 'round' ? 'border-radius: 0px;' : '');
   let bright = $derived(isProgressColorBright(strokeColor));
   let strings = $derived({ ...ruRU.progress, ...config.locale.progress });
   // The legacy single-parameter callback keeps the same invocation count and arguments.
@@ -145,15 +149,43 @@
     const localClasses = typeof classNames === 'function' ? classNames(semanticInfo) : classNames;
     const localStyles = typeof styles === 'function' ? styles(semanticInfo) : styles;
     const classes: ProgressSemanticSlots = {};
-    const slots: ProgressSemanticSlots = {};
+    const slots: ProgressSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'body', 'rail', 'track', 'indicator'] as const) {
       classes[slot] = [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [contextStyles?.[slot], slot === 'root' && config.progress?.style,
-        localStyles?.[slot], slot === 'root' && style].filter(Boolean).join(';');
+      slots[slot] = mergeInlineStyleLayers(
+        contextStyles?.[slot],
+        slot === 'root' ? config.progress?.style : undefined,
+        localStyles?.[slot],
+        slot === 'root' ? style : undefined
+      );
     }
     return { classes, styles: slots };
   });
+
+  let lineRailStyle = $derived(inlineStyleText(
+    `height: ${lineSize.height}px;`
+      + (railColor ? `background: ${railColor};` : '')
+      + squareCorners,
+    semantics.styles.rail
+  ));
+  let lineTrackStyle = $derived(inlineStyleText(
+    `width: ${value}%;`
+      + `height: ${lineSize.height}px;`
+      + (background
+        ? `background: ${background};`
+          + `--progress-line-stroke-color: ${background};`
+        : '')
+      + squareCorners,
+    semantics.styles.track
+  ));
+  let lineSuccessStyle = $derived(inlineStyleText(
+    `width: ${successValue}%;`
+      + `height: ${lineSize.height}px;`
+      + (success?.strokeColor ? `background-color: ${success.strokeColor};` : '')
+      + squareCorners,
+    semantics.styles.track
+  ));
 
   function stepColor(active: boolean, index: number): string {
     if (!active) {
@@ -222,9 +254,11 @@
     semantics.classes.indicator
   ]} data-ant-progress-part="indicator" data-ant-progress-position={pureLine ? infoPosition : undefined}
     data-ant-progress-icon={Boolean(statusIcon) || undefined}
-    style={semantics.styles.indicator}
-    title={typeof text === 'function' ? undefined : valueText}
-    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}<span class="anticon" role="img" aria-label={statusIcon}><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" fill-rule={type === 'line' && resolvedStatus === 'exception' ? 'evenodd' : undefined} aria-hidden="true" focusable="false"><path d={type === 'line' ? statusIcons[resolvedStatus === 'success' ? 'check-circle-filled' : 'close-circle-filled'] : progressCircleIcons[resolvedStatus === 'success' ? 'success' : 'exception']} /></svg></span>{:else if typeof text === 'function'}{@render text()}{:else if typeof text !== 'boolean'}{text}{/if}</span>
+    style={inlineStyleText(semantics.styles.indicator)}
+    title={typeof text === 'function' || Array.isArray(text) ? undefined : valueText}
+    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}<span class="anticon" role="img" aria-label={statusIcon}><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" fill-rule={type === 'line' && resolvedStatus === 'exception' ? 'evenodd' : undefined} aria-hidden="true" focusable="false"><path d={type === 'line' ? statusIcons[resolvedStatus === 'success' ? 'check-circle-filled' : 'close-circle-filled'] : progressCircleIcons[resolvedStatus === 'success' ? 'success' : 'exception']} /></svg></span>{:else if typeof text === 'function'}{@render text()}
+    {:else if Array.isArray(text)}<RenderContent value={text} />
+    {:else if typeof text !== 'boolean'}{text}{/if}</span>
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`progress-prefix:${prefix}`} />{/if}<div
@@ -247,7 +281,7 @@
     steps && `${prefix}-steps`, showInfo && `${prefix}-show-info`,
     size === 'small' && `${prefix}-small`, config.direction === 'rtl' && `${prefix}-rtl`,
     config.progress?.class, className, rootClassName, semantics.classes.root
-  ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}
+  ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}
   {...rest}>
   {#if type !== 'line'}
     <ProgressCircle {prefix} {type} percent={value} {diameter} strokeWidth={circle.strokeWidth}
@@ -255,42 +289,35 @@
       {gapDegree} {gapPlacement} classes={semantics.classes}
       styles={semantics.styles} indicator={showInfo ? indicator : undefined} />
   {:else if steps && stepLayout}
-    <div class={[`${prefix}-steps-body`, semantics.classes.body]} style={semantics.styles.body}
+    <div class={[`${prefix}-steps-body`, semantics.classes.body]}
+      style={inlineStyleText(semantics.styles.body)}
       data-ant-progress-part="body">
       {#each stepLayout.items as active, index}
         <div class={[`${prefix}-steps-item`, active && `${prefix}-steps-item-active`,
           semantics.classes.track]} data-ant-progress-part="step"
-          style={`background-color: ${stepColor(active, index)};`
-            + `width: ${stepLayout.width}px;`
-            + `height: ${stepLayout.height}px;${semantics.styles.track ?? ''}`}></div>
+          style={inlineStyleText(
+            `background-color: ${stepColor(active, index)};`
+              + `width: ${stepLayout.width}px;`
+              + `height: ${stepLayout.height}px;`,
+            semantics.styles.track
+          )}></div>
       {/each}
       {#if showInfo}{@render indicator()}{/if}
     </div>
   {:else}
     <div class={[`${prefix}-body`, infoAlign === 'center' && infoPosition === 'outer'
       && `${prefix}-body-layout-bottom`, semantics.classes.body]} data-ant-progress-part="body"
-      style={`width: ${lineSize.width};${semantics.styles.body ?? ''}`}>
+      style={inlineStyleText(`width: ${lineSize.width};`, semantics.styles.body)}>
       <div class={[`${prefix}-rail`, semantics.classes.rail]} data-ant-progress-part="rail"
-        style={`height: ${lineSize.height}px;`
-          + `${railColor ? `background: ${railColor};` : ''}`
-          + `${strokeLinecap !== 'round' ? 'border-radius: 0px;' : ''}${semantics.styles.rail ?? ''}`}>
+        style={lineRailStyle}>
         <div class={[`${prefix}-track`, semantics.classes.track]} data-ant-progress-part="track"
-          style={`width: ${value}%;`
-            + `height: ${lineSize.height}px;`
-            + `${background
-              ? `background: ${background};`
-                + `--progress-line-stroke-color: ${background};`
-              : ''}`
-            + `${strokeLinecap !== 'round' ? 'border-radius: 0px;' : ''}${semantics.styles.track ?? ''}`}>
+          style={lineTrackStyle}>
           {#if showInfo && infoPosition === 'inner'}{@render indicator()}{/if}
         </div>
         {#if success?.percent !== undefined}
           <div class={[`${prefix}-track ${prefix}-track-success`, semantics.classes.track]}
             data-ant-progress-part="track"
-            style={`width: ${successValue}%;`
-              + `height: ${lineSize.height}px;`
-              + `${success.strokeColor ? `background-color: ${success.strokeColor};` : ''}`
-              + `${strokeLinecap !== 'round' ? 'border-radius: 0px;' : ''}${semantics.styles.track ?? ''}`}></div>
+            style={lineSuccessStyle}></div>
         {/if}
       </div>
       {#if showInfo && infoPosition === 'outer'}{@render indicator()}{/if}

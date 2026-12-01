@@ -19,7 +19,9 @@ Without value or open, use defaultValue and defaultOpen. An empty value stays
 empty. The panel starts at the current day with zero time. DefaultOpenValue
 sets the panel and the OK candidate and leaves input and onCalendarChange
 untouched until selection. DefaultPickerValue sets panel time on open.
-PickerValue is independent of value.
+`pickerValue` is independent of `value`. Passing `null` as `pickerValue` or
+`defaultPickerValue` uses the same panel date as omitting that option.
+[Panel date rules](date-picker.md)
 
 Format defaults to HH:mm:ss. Use12Hours selects hh:mm:ss A. Format accepts a
 string, an array of formats, or a display callback. A callback makes the input
@@ -38,6 +40,21 @@ Application serialization stays with the owner.
 NeedConfirm defaults to true. Column selection updates only the calendar draft.
 OK calls onOk before onChange. If onOk accepts the selected time or closes the
 panel through open, the picker still reports the change and close request.
+In single selection, replacing callbacks in `onOk` updates the remaining
+handlers while the editor stays mounted. Removing it during `onOk` or
+`onChange` completes the confirmation and close request through the
+callbacks retained by the action.
+[Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
+
+Selecting an option in a built-in time column retains the initiating
+`onPickerValueChange` handler for the `panel` event. If `onCalendarChange`
+synchronously replaces the handlers, the mounted field can report a `reset`
+through the current handler before the `panel` event. The current
+`pickerValue` determines whether a reset is needed. Removing the field
+during `onCalendarChange` still reports the panel date through the initiating
+handler.
+[Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)
+
 For ranges, closing belongs to the last confirmation. Enter and Tab accept
 valid input without onOk. Double click confirms the first selected option
 without onOk. If autoscroll moves the target between the second down and up,
@@ -47,14 +64,22 @@ hour when autoscroll moves between clicks. The port keeps the first selection.
 With needConfirm={false}, onChange runs when input finishes or the panel
 closes. Escape cancels the draft, and outside close also cancels it when
 needConfirm=true. Now and presets apply immediately. OnCalendarChange gets
-an empty info object. Complete clear gives onChange(null, null) and
-onCalendarChange(null, '', {}), as in SinglePicker. [Pinned upstream](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
+an empty info object. Complete clear gives `onChange(null, null)` and
+`onCalendarChange(null, '', {})`. The final `onClear` belongs to the click
+that initiated clearing, including when `onChange` removes the editor.
+[Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
 selects the nearest allowed unit 300 ms after scrolling. Programmatic
 alignment leaves user input untouched. Selection changes and panel removal
 clear animation frames, scroll listeners, and delayed callbacks.
+
+Reopening a built-in time column restores its manual scroll when the selected
+time unit, template unit, and options match. A changed column with a matching
+row aligns to that row. If no row matches, the manual offset is retained.
+Restoration leaves the time value unchanged with `changeOnScroll` enabled.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
 
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS
@@ -63,14 +88,28 @@ clear, and semantic configuration. A nested object replaces the parent.
 ClassNames and styles support root, prefix, input, suffix, and popup root,
 content, item, footer, and container. A local callback receives raw props with
 resolved variant. Context follows both upstream TimePicker and SinglePicker
-layers. Local style applies last to the root.
+layers. Local style applies last to the root. `style` and `styles` accept CSS
+text and CSS objects. Control slots merge CSS objects by property. A local
+CSS object replaces its popup slot and leaves the other slots inherited.
+[Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-renderExtraFooter, and presets accept Svelte snippets. Cell info.originNode
-is the native button snippet. Bind:nativeElement exposes the root div, and
+and renderExtraFooter accept Svelte snippets. Preset labels in TimePicker
+and TimeRangePicker accept text, numbers, snippets, and nested read-only arrays.
+Cell info.originNode is the native button snippet. Bind:nativeElement exposes the root div, and
 bind:this exposes focus({ cursor, preventScroll }) and blur(). Native name,
 id, required, and FormItem work without a hidden ISO input. FormData contains
 the display string and the form model keeps Dayjs directly. [Types](../../../src/lib/picker/time-picker.types.ts)
+
+Authored popup controls receive native pointer focus. The standalone
+`onFocus` and `onBlur` aliases report the HTML input's events.
+[Custom panels](date-picker.md#custom-panels)
+
+The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave` as native
+events. The click callback follows focus and the open request. The `onclick`
+alias on TimePicker takes precedence over `onClick` and receives the selector
+as `currentTarget`.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
 
 `components.input` replaces the time editor. `components.button` gets the OK
 label and normal confirmation attributes. [Editor and button context](date-picker.md#editor-and-confirmation-button)
@@ -80,11 +119,19 @@ confirmation. A panel can request a calendar mode through onModeChange.
 Use TimePickerProps<DatePickerMode> for an owner with those transitions.
 The default TimePickerProps mode type is 'time'. [Panel context](date-picker.md#custom-panels)
 
+When a replacement time panel selects a value, the `panel` date request
+uses its initiating handler even if `onCalendarChange` replaces the handlers
+or removes the field.
+[Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
+When the replacement navigates, replacing callbacks in `onPickerValueChange`
+preserves the viewed time. The following `onPanelChange` uses the current
+handler while mounted and the last mounted handler if the picker was removed.
+
 The accessibility adaptation uses native unit buttons, arrows, Home and End,
 ArrowDown from input, Enter and Tab, and Escape with focus restoration.
 Popup uses the library's native popover lifecycle. All four picker components
-use classNames.popup.root for popup class. Other DatePicker and RangePicker
-semantic slots are still outside the port. ShowNow controls Today and Now.
+use classNames.popup.root for popup class. ShowNow controls Today and Now.
 DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
 icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,
@@ -98,13 +145,18 @@ covers token updates while the panel is open and the adapter for custom dates.
 Use DatePicker.generatePicker(adapter).TimePicker for a custom date type.
 [DatePicker reference](./date-picker.md#custom-date-type)
 
-Multiple is available on DatePicker.TimePicker and Picker.TimePicker from
-generatePicker. They take arrays of dates and confirm the set using the
-multiple selection rules. [Multiple selection](./date-picker.md#multiple-selection)
+`TimePicker multiple` takes arrays of dates in `value` and `defaultValue`.
+Use `TimePickerMultipleProps` to type these options and their callbacks.
+It shares the selection rules of `DatePicker.TimePicker` and generated
+`Picker.TimePicker`. Standalone semantic styles use the same provider and
+wrapper layers in both single and multiple mode. A named field submits the
+comma-separated formatted times. Clearing reports an empty calendar selection
+and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)
 
-Mask format, React diagnostics, and the full rc-trigger and motion API remain
-outside the port. Date and time pickers share popupAlign and builtinPlacements.
-[Panel placement](./date-picker.md#panel-placement)
+Mask format, React diagnostics, and the full rc-trigger API remain outside
+the port. Date and time pickers share `popupAlign`, `builtinPlacements`,
+and `transitionName`. TimePicker and TimeRangePicker use the custom
+container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

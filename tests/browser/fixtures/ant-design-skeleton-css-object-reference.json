@@ -1,0 +1,727 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "d4a9e25e6df53c229b4eef75caa4a6545f42ef27745c5f97d5a72f5a650bcd2b"
+  },
+  "settings": {
+    "elementKinds": [
+      "avatar",
+      "button",
+      "input",
+      "image",
+      "node"
+    ],
+    "mainClasses": {
+      "root": "probe-main-root",
+      "header": "probe-main-header",
+      "section": "probe-main-section",
+      "avatar": "probe-main-avatar",
+      "title": "probe-main-title",
+      "paragraph": "probe-main-paragraph"
+    },
+    "main": {
+      "avatar": {
+        "size": 34,
+        "style": {
+          "--probe-nested-style": "ignored"
+        }
+      },
+      "title": {
+        "width": 135,
+        "style": {
+          "--probe-nested-style": "ignored"
+        }
+      },
+      "paragraph": {
+        "rows": 2,
+        "width": [
+          120,
+          "40%"
+        ],
+        "style": {
+          "--probe-nested-style": "ignored"
+        }
+      }
+    },
+    "provider": {
+      "style": {
+        "outlineOffset": 4,
+        "--probe-context": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 3,
+          "--probe-root": "yes"
+        },
+        "header": {
+          "outlineOffset": 8
+        },
+        "section": {
+          "opacity": 0.75
+        },
+        "avatar": {
+          "width": 46,
+          "opacity": 0.7
+        },
+        "title": {
+          "width": "50%",
+          "opacity": 0.7
+        },
+        "paragraph": {
+          "marginBlockEnd": 6
+        }
+      }
+    },
+    "baseElement": {
+      "root": {
+        "outlineOffset": 4,
+        "--probe-element": "root"
+      },
+      "content": {
+        "width": 41,
+        "outlineOffset": 4,
+        "opacity": 0.7
+      }
+    },
+    "phases": [
+      {
+        "host": {
+          "outlineOffset": 11,
+          "--probe-host": "local"
+        },
+        "main": {
+          "root": {
+            "outlineOffset": 0
+          },
+          "header": {
+            "outlineOffset": 0
+          },
+          "section": {
+            "opacity": 1
+          },
+          "avatar": {
+            "width": 0
+          },
+          "title": {
+            "width": 80
+          },
+          "paragraph": {
+            "marginBlockEnd": 0
+          }
+        },
+        "element": {
+          "width": 0,
+          "outlineOffset": 0,
+          "opacity": 0.5
+        }
+      },
+      {
+        "host": {
+          "outlineOffset": null,
+          "--probe-host": ""
+        },
+        "main": {
+          "root": {
+            "outlineOffset": null
+          },
+          "header": {
+            "outlineOffset": null
+          },
+          "section": {
+            "opacity": ""
+          },
+          "avatar": {
+            "width": null
+          },
+          "title": {
+            "width": null
+          },
+          "paragraph": {
+            "marginBlockEnd": ""
+          }
+        },
+        "element": {
+          "width": null,
+          "outlineOffset": null,
+          "opacity": ""
+        }
+      },
+      {
+        "host": {},
+        "main": {},
+        "element": {}
+      }
+    ],
+    "parts": {
+      "main-host": [
+        "outline-offset",
+        "--probe-host"
+      ],
+      "main-root": [
+        "outline-offset",
+        "--probe-context",
+        "--probe-root",
+        "--probe-host"
+      ],
+      "main-header": [
+        "outline-offset"
+      ],
+      "main-section": [
+        "opacity"
+      ],
+      "main-avatar": [
+        "width",
+        "line-height",
+        "opacity",
+        "--probe-nested-style"
+      ],
+      "main-title": [
+        "width",
+        "opacity",
+        "--probe-nested-style"
+      ],
+      "main-paragraph": [
+        "margin-block-end",
+        "--probe-nested-style"
+      ],
+      "avatar-root": [
+        "outline-offset",
+        "--probe-element"
+      ],
+      "avatar-content": [
+        "width",
+        "height",
+        "line-height",
+        "outline-offset",
+        "opacity"
+      ],
+      "button-root": [
+        "outline-offset",
+        "--probe-element"
+      ],
+      "button-content": [
+        "width",
+        "height",
+        "line-height",
+        "outline-offset",
+        "opacity"
+      ],
+      "input-root": [
+        "outline-offset",
+        "--probe-element"
+      ],
+      "input-content": [
+        "width",
+        "height",
+        "line-height",
+        "outline-offset",
+        "opacity"
+      ],
+      "image-root": [
+        "outline-offset",
+        "--probe-element"
+      ],
+      "image-content": [
+        "width",
+        "height",
+        "line-height",
+        "outline-offset",
+        "opacity"
+      ],
+      "node-root": [
+        "outline-offset",
+        "--probe-element"
+      ],
+      "node-content": [
+        "width",
+        "height",
+        "line-height",
+        "outline-offset",
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "parts": {
+        "main-host": {
+          "style": {
+            "outline-offset": "11px",
+            "--probe-host": "local"
+          },
+          "same": true
+        },
+        "main-root": {
+          "style": {
+            "outline-offset": "0px",
+            "--probe-context": "yes",
+            "--probe-root": "yes",
+            "--probe-host": ""
+          },
+          "same": true
+        },
+        "main-header": {
+          "style": {
+            "outline-offset": "0px"
+          },
+          "same": true
+        },
+        "main-section": {
+          "style": {
+            "opacity": "1"
+          },
+          "same": true
+        },
+        "main-avatar": {
+          "style": {
+            "width": "0px",
+            "line-height": "34px",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-title": {
+          "style": {
+            "width": "80px",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-paragraph": {
+          "style": {
+            "margin-block-end": "0px",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "avatar-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "avatar-content": {
+          "style": {
+            "width": "0px",
+            "height": "34px",
+            "line-height": "34px",
+            "outline-offset": "0px",
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "button-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "button-content": {
+          "style": {
+            "width": "0px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "0px",
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "input-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "input-content": {
+          "style": {
+            "width": "0px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "0px",
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "image-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "image-content": {
+          "style": {
+            "width": "0px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "0px",
+            "opacity": "0.5"
+          },
+          "same": true
+        },
+        "node-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "node-content": {
+          "style": {
+            "width": "0px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "0px",
+            "opacity": "0.5"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {}
+    },
+    {
+      "parts": {
+        "main-host": {
+          "style": {
+            "outline-offset": "",
+            "--probe-host": ""
+          },
+          "same": true
+        },
+        "main-root": {
+          "style": {
+            "outline-offset": "",
+            "--probe-context": "yes",
+            "--probe-root": "yes",
+            "--probe-host": ""
+          },
+          "same": true
+        },
+        "main-header": {
+          "style": {
+            "outline-offset": ""
+          },
+          "same": true
+        },
+        "main-section": {
+          "style": {
+            "opacity": ""
+          },
+          "same": true
+        },
+        "main-avatar": {
+          "style": {
+            "width": "",
+            "line-height": "34px",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-title": {
+          "style": {
+            "width": "",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-paragraph": {
+          "style": {
+            "margin-block-end": "",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "avatar-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "avatar-content": {
+          "style": {
+            "width": "",
+            "height": "34px",
+            "line-height": "34px",
+            "outline-offset": "",
+            "opacity": ""
+          },
+          "same": true
+        },
+        "button-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "button-content": {
+          "style": {
+            "width": "",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "",
+            "opacity": ""
+          },
+          "same": true
+        },
+        "input-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "input-content": {
+          "style": {
+            "width": "",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "",
+            "opacity": ""
+          },
+          "same": true
+        },
+        "image-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "image-content": {
+          "style": {
+            "width": "",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "",
+            "opacity": ""
+          },
+          "same": true
+        },
+        "node-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "node-content": {
+          "style": {
+            "width": "",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "",
+            "opacity": ""
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {}
+    },
+    {
+      "parts": {
+        "main-host": {
+          "style": {
+            "outline-offset": "",
+            "--probe-host": ""
+          },
+          "same": true
+        },
+        "main-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-context": "yes",
+            "--probe-root": "yes",
+            "--probe-host": ""
+          },
+          "same": true
+        },
+        "main-header": {
+          "style": {
+            "outline-offset": "8px"
+          },
+          "same": true
+        },
+        "main-section": {
+          "style": {
+            "opacity": "0.75"
+          },
+          "same": true
+        },
+        "main-avatar": {
+          "style": {
+            "width": "46px",
+            "line-height": "34px",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-title": {
+          "style": {
+            "width": "50%",
+            "opacity": "0.7",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "main-paragraph": {
+          "style": {
+            "margin-block-end": "6px",
+            "--probe-nested-style": ""
+          },
+          "same": true
+        },
+        "avatar-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "avatar-content": {
+          "style": {
+            "width": "41px",
+            "height": "34px",
+            "line-height": "34px",
+            "outline-offset": "4px",
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "button-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "button-content": {
+          "style": {
+            "width": "41px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "4px",
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "input-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "input-content": {
+          "style": {
+            "width": "41px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "4px",
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "image-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "image-content": {
+          "style": {
+            "width": "41px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "4px",
+            "opacity": "0.7"
+          },
+          "same": true
+        },
+        "node-root": {
+          "style": {
+            "outline-offset": "4px",
+            "--probe-element": "root"
+          },
+          "same": true
+        },
+        "node-content": {
+          "style": {
+            "width": "41px",
+            "height": "",
+            "line-height": "",
+            "outline-offset": "4px",
+            "opacity": "0.7"
+          },
+          "same": true
+        }
+      },
+      "editor": {
+        "same": true,
+        "focus": true,
+        "value": "Edited",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "snapshot": {}
+    }
+  ]
+}

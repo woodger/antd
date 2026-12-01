@@ -1,0 +1,519 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+  },
+  "scenario": "Two identical Chromium captures of presses on selector affixes, clear, popup content, and an authored root, with one touch profile.",
+  "eventFields": [
+    "listener",
+    "currentTarget region",
+    "defaultPrevented",
+    "target"
+  ],
+  "react": [
+    {
+      "profile": "prefix",
+      "steps": [
+        {
+          "action": "prefix press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              true,
+              "leading"
+            ]
+          ]
+        },
+        {
+          "action": "prefix release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "leading"
+            ]
+          ]
+        },
+        {
+          "action": "second prefix press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "selector",
+              true,
+              "leading"
+            ]
+          ]
+        },
+        {
+          "action": "second prefix release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "leading"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "multiple",
+      "steps": [
+        {
+          "action": "prefix press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              true,
+              "leading"
+            ]
+          ]
+        },
+        {
+          "action": "prefix release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "leading"
+            ]
+          ]
+        },
+        {
+          "action": "second prefix press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "down",
+              "selector",
+              true,
+              "leading"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "second prefix release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "leading"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "suffix",
+      "steps": [
+        {
+          "action": "suffix press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              true,
+              "trailing"
+            ]
+          ]
+        },
+        {
+          "action": "suffix release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "trailing"
+            ]
+          ]
+        },
+        {
+          "action": "second suffix press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "down",
+              "selector",
+              true,
+              "trailing"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "second suffix release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "trailing"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "clear",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "clear press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "down",
+              "selector",
+              true,
+              "clear-icon"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "clear release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              null
+            ],
+            [
+              "click",
+              "selector",
+              false,
+              "clear-icon"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "footer",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "footer press",
+          "focused": "footer-action",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              false,
+              "footer-action"
+            ]
+          ]
+        },
+        {
+          "action": "footer release",
+          "focused": "footer-action",
+          "expanded": true,
+          "events": [
+            [
+              "footer"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "empty",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "empty press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "ellipse"
+            ]
+          ]
+        },
+        {
+          "action": "empty release",
+          "focused": "editor",
+          "expanded": true,
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "raw",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "own-down",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "replacement",
+              false,
+              "replacement"
+            ],
+            [
+              "own-click",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "div"
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "touch",
+      "steps": [
+        {
+          "action": "editor tap",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ],
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option tap",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "div"
+            ],
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

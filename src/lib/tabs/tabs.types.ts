@@ -1,14 +1,15 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
 import type { TabsRenderTabBar } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type TabsType = 'line' | 'card' | 'editable-card';
 export type TabsPlacement = 'top' | 'bottom' | 'start' | 'end';
 export type TabsPosition = 'top' | 'right' | 'bottom' | 'left';
-export type TabsContent = string | number | boolean | null | Snippet;
+export type TabsContent = RenderEmptyContent;
 export type TabsExtraContent = TabsContent | { left?: TabsContent; right?: TabsContent; };
 export type TabsIndicatorSize = number | ((origin: number) => number);
 
@@ -42,13 +43,15 @@ export interface TabsMoreRenderInfo {
 export interface TabsMoreProps {
   icon?: TabsContent;
   popupRender?: Snippet<[Snippet, TabsMoreRenderInfo]>;
+  /** Names the popup shell and its states. Omitted uses the Tabs prefix, own undefined uses rc-dropdown. */
+  prefixCls?: string;
   /** @defaultValue 'hover' */
   trigger?: TabsMoreTrigger | readonly TabsMoreTrigger[];
   /** Overlaps trigger actions only for opening; an empty array disables them. */
   showAction?: readonly TabsMoreTrigger[];
   /** Overlaps the closing actions; contextMenu default — ['click'], focus blur closes at the button. */
   hideAction?: readonly TabsMoreTrigger[];
-  /** Own class of open More; undefined uses the current Tabs prefix + dropdown-open. */
+  /** Own class of open More; undefined uses the popup shell prefix with the -open suffix. */
   openClassName?: string;
   /** Replaces the standard menu and popupRender; content is lazy. */
   overlay?: Snippet;
@@ -56,7 +59,7 @@ export interface TabsMoreProps {
   autoDestroy?: boolean;
   /** Motion class prefix; default - total ConfigProvider prefix + slide-up; '' disables CSS motion. */
   transitionName?: string;
-  /** overrides transitionName with current Tabs prefix + dropdown-; '' does not overlap. */
+  /** A nonempty animation uses the popup shell prefix and takes precedence over transitionName. */
   animation?: string;
   /** @defaultValue 'bottomLeft' */
   placement?: TabsMorePlacement;
@@ -83,7 +86,7 @@ export interface TabsMoreProps {
   /** Like more in rc-tabs, replaces the internal pointer or dismiss callback. Supply visible for controlled operation. */
   onVisibleChange?: (visible: boolean) => void;
   overlayClassName?: string;
-  overlayStyle?: string;
+  overlayStyle?: CSSStyle;
   /** Overrides the root or provider function, including with an own undefined value. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   autoFocus?: boolean;
@@ -94,12 +97,12 @@ export interface TabsMoreProps {
 export interface TabsItem {
   key: string;
   label: TabsContent;
-  children?: Snippet;
-  icon?: Snippet;
+  children?: TabsContent;
+  icon?: TabsContent;
   /** Detailed panel class after classNames.content; does not change tab title. */
   className?: string;
-  /** CSS-bar panel after styles.content and before motion styles. */
-  style?: string;
+  /** Panel styles after styles.content and before motion styles. */
+  style?: CSSStyle;
   disabled?: boolean;
   /** In editable-card prohibits deletion; disabled also hides the button. */
   closable?: boolean;
@@ -118,16 +121,16 @@ export interface TabsLocale {
   dropdownAriaLabel?: string;
 }
 
-/** Class names or CSS lines; popup string reduces record popup.root. */
-export interface TabsSlots {
-  root?: string;
-  item?: string;
-  remove?: string;
-  indicator?: string;
-  body?: string;
-  content?: string;
-  header?: string;
-  popup?: string | { root?: string; };
+/** Semantic slots with a string shorthand for popup.root. */
+export interface TabsSlots<Value = string> {
+  root?: Value;
+  item?: Value;
+  remove?: Value;
+  indicator?: Value;
+  body?: Value;
+  content?: Value;
+  header?: Value;
+  popup?: string | { root?: Value; };
 }
 
 /** Props with source size (undefined without explicit size), physical placement and normalized items. */
@@ -137,14 +140,15 @@ export type TabsSemanticProps = Omit<TabsProps, 'items' | 'size' | 'tabPlacement
   tabPlacement?: TabsPosition;
 };
 
-export type TabsSemantic = TabsSlots | ((info: { props: TabsSemanticProps; }) => TabsSlots);
+export type TabsSemantic<Value = string> = TabsSlots<Value>
+  | ((info: { props: TabsSemanticProps; }) => TabsSlots<Value>);
 
 /** Settings ConfigProvider.tabs; nested provider replaces the entire record. */
 export interface TabsConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: TabsSemantic;
-  styles?: TabsSemantic;
+  styles?: TabsSemantic<CSSStyle>;
   indicator?: TabsIndicator;
   addIcon?: TabsContent;
   removeIcon?: TabsContent;
@@ -157,7 +161,10 @@ export interface TabsConfig {
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'> {
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */
   prefixCls?: string;
-  items: readonly TabsItem[];
+  /** Navigation direction. Omitted inherits the provider; an explicit undefined uses LTR. */
+  direction?: 'ltr' | 'rtl';
+  /** The tab and panel records. An omitted or undefined value starts with an empty set. */
+  items?: readonly TabsItem[];
   /** Maintenances bind:activeKey. */
   activeKey?: string | undefined;
   /** Initial local value. Later prop changes do not reinitialize state. */
@@ -200,8 +207,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   centered?: boolean;
   /** Space in px before every header except the first and before the add button. */
   tabBarGutter?: number;
-  /** CSS-string for the header panel; style still refers to the root of Tabs. */
-  tabBarStyle?: string;
+  /** Header styles. The style prop applies to the Tabs root. */
+  tabBarStyle?: CSSStyle;
   /** In the absence, ConfigProvider.componentSize is used. */
   size?: ComponentSize | 'medium';
   /** @defaultValue false */
@@ -214,11 +221,11 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   'aria-labelledby'?: string;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** Provider and local classes accumulate; callback receives the allowed props. */
   classNames?: TabsSemantic;
-  /** CSS-lines; root style overlaps styles.root, tabBarStyle overlaps styles.header. */
-  styles?: TabsSemantic;
+  /** Root style follows styles.root. TabBarStyle follows styles.header. */
+  styles?: TabsSemantic<CSSStyle>;
   /** bind:nativeElement provides root HTMLDivElement after mount; SSR refs are not filled. */
   nativeElement?: HTMLDivElement;
 }

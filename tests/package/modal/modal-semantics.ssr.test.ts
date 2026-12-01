@@ -5,6 +5,7 @@ import {
   type ModalSurfaceProps, type ModalWrapProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
+import cssObjectReference from '../../browser/fixtures/ant-design-modal-css-object-reference.json';
 import reference from '../../browser/fixtures/ant-design-modal-semantics-reference.json';
 import { renderModalSemantics } from '../../browser/fixtures/modal-semantics.server';
 
@@ -56,4 +57,24 @@ it('replaces only the requested parts and keeps native dialog attrs on SSR', () 
   expect(shell).toMatch(/--winner:wrapProps;\s*z-index:1200/);
   expect(body).toMatch(/<div[^>]*data-extra="mask"[^>]*replacement-mask/);
   expect(body).toMatch(/<div[^>]*data-extra="body"[^>]*aria-label="body props"[^>]*replacement-body/);
+});
+
+it('serializes CSS objects on the panel, shell, and replaced native parts', () => {
+  expect(cssObjectReference.reference).toMatchObject({
+    version: registry.upstream.version,
+    revision: registry.upstream.revision,
+    captures: 2
+  });
+  const { body } = renderModalSemantics('css-object-native');
+
+  const dialog = body.match(/<dialog[^>]+>/)?.[0];
+  expect(dialog).toContain('--probe-native-root:root');
+  expect(dialog).toContain('--probe-keep-root:keep');
+  expect(dialog).toContain('--probe-native-wrapper:wrapper');
+  expect(dialog).not.toContain('--probe-keep-wrapper');
+  expect(body).toMatch(/<div[^>]+data-ant-modal-panel[^>]+outline-offset:0/);
+  expect(body).toMatch(/<div[^>]+data-ant-modal-body[^>]+padding-block-start:7px/);
+  expect(body).toMatch(/<div[^>]+data-ant-modal-backdrop[^>]+opacity:0\.4/);
+  expect(body).not.toContain('--probe-keep-body');
+  expect(body).not.toContain('--probe-keep-mask');
 });

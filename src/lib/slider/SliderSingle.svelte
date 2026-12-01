@@ -17,14 +17,17 @@
   } from './slider.engine';
   import {
     createSliderRangeOffset,
+    sliderMarkAccessibleName,
     sliderRangeKey,
     sliderRangeMarks,
     sliderRangePosition
   } from './slider-range.engine';
   import { sliderSemantics } from './slider-semantic.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getSliderPrefixCss } from './slider-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import SliderTooltip from './SliderTooltip.svelte';
 
   interface Interaction {
@@ -117,7 +120,7 @@
   let control = $state<HTMLInputElement>();
   let handle = $state<HTMLDivElement>();
   let dragging = $state(false);
-  let tooltipHovered = $state(false);
+  let handleHovered = $state(false);
   let tooltipFocused = $state(false);
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
@@ -168,28 +171,33 @@
     ? 100 - percentage
     : percentage);
   let trackStart = $derived(direction === 'rtl' || direction === 'btt' ? 100 - percentage : 0);
+  let trackGeometry = $derived(orientation === 'horizontal'
+    ? `left:${trackStart}%;`
+      + `width:${percentage}%`
+    : `top:${trackStart}%;`
+      + `height:${percentage}%`);
   let labelledBy = $derived(indexed(ariaLabelledByForHandle) ?? attributes['aria-labelledby']
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));
   let configuredTooltipOpen = $derived(tooltip === false ? false : tooltip?.open);
-  const hasTooltipRequests = $derived(tooltip !== false && Boolean(tooltip?.onOpenChange));
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipText = $derived(
+  let tooltipContent = $derived(
     tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
       ? ''
       : tooltip?.formatter === null
         ? ''
         : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
   );
-  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false ? '' : tooltipText);
+  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false
+    ? '' : tooltipContent);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed
     && configuredTooltipOpen !== false
     && (configuredTooltipOpen === true
-      || tooltipHovered
+      || handleHovered
       || tooltipFocused
       || popupHovered
       || dragging)
@@ -367,34 +375,9 @@
       cancelInteraction(true);
   }
 
-  function handlePointerenter(
-    event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
-  ) {
-    if (!hasTooltipRequests && event.pointerType !== 'touch') beginTooltipHover();
-    onpointerenter?.(event);
-  }
-
-  function handlePointerleave(
-    event: PointerEvent & { currentTarget: EventTarget & HTMLInputElement; }
-  ) {
-    if (!hasTooltipRequests) tooltipHovered = false;
-    onpointerleave?.(event);
-  }
-
-  function beginTooltipHover() {
-    tooltipHovered = true;
-    tooltipState = { ...tooltipState, dismissed: false };
-  }
-
-  function handleMouseEnter(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
-    // Tooltip runs the pointer and compatibility mouse requests before Slider accepts hover.
-    if (hasTooltipRequests) beginTooltipHover();
-    onmouseenter?.(event);
-  }
-
-  function handleMouseLeave(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
-    if (hasTooltipRequests) tooltipHovered = false;
-    onmouseleave?.(event);
+  function setHandleHover(hovered: boolean) {
+    handleHovered = hovered;
+    if (hovered) tooltipState = { ...tooltipState, dismissed: false };
   }
 
   function handleKeydown(
@@ -493,12 +476,13 @@
   }
 
   function decorationStyle(point: number) {
-    return [
-      sliderRangePosition(direction, point, options.min, options.max),
-      typeof dotStyle === 'function' ? dotStyle(point) : dotStyle,
-      isIncluded(point) && (typeof activeDotStyle === 'function'
-        ? activeDotStyle(point) : activeDotStyle)
-    ].filter(Boolean).join(';');
+    const position = sliderRangePosition(direction, point, options.min, options.max);
+    const dot = typeof dotStyle === 'function' ? dotStyle(point) : dotStyle;
+    const active = isIncluded(point)
+      ? (typeof activeDotStyle === 'function' ? activeDotStyle(point) : activeDotStyle)
+      : undefined;
+
+    return inlineStyleText(position, dot, active);
   }
 
   function handleMark(point: number) {
@@ -561,13 +545,15 @@
     outline: 6px solid var(--ant-slider-handle-active-outline-color);
     box-shadow: 0 0 0 var(--ant-slider-handle-line-width-hover) var(--ant-slider-handle-active-color);
   }
-  /* Upstream focuses the handle div. The native adapter focuses the input. */
+  /* The native input covers the track. Forward handle hover and native focus to the visible div. */
+  [data-ant-slider-single]:has(.slider-input:hover) [data-ant-slider-handle-hover]::before,
   [data-ant-slider-single].ant-slider-css-var:has(.slider-input:focus) [data-ant-slider-part="handle"]::before {
     inset-inline-start: calc(((var(--ant-slider-handle-size-hover) - var(--ant-slider-handle-size)) / 2 + var(--ant-slider-handle-line-width-hover)) * -1);
     inset-block-start: calc(((var(--ant-slider-handle-size-hover) - var(--ant-slider-handle-size)) / 2 + var(--ant-slider-handle-line-width-hover)) * -1);
     width: calc(var(--ant-slider-handle-size-hover) + var(--ant-slider-handle-line-width-hover) * 2);
     height: calc(var(--ant-slider-handle-size-hover) + var(--ant-slider-handle-line-width-hover) * 2);
   }
+  [data-ant-slider-single]:has(.slider-input:hover) [data-ant-slider-handle-hover]::after,
   [data-ant-slider-single].ant-slider-css-var:has(.slider-input:focus) [data-ant-slider-part="handle"]::after {
     width: var(--ant-slider-handle-size-hover);
     height: var(--ant-slider-handle-size-hover);
@@ -594,7 +580,7 @@
     dragging && `${prefix}-lock`,
     config.direction === 'rtl' && `${prefix}-rtl`,
     className, config.slider?.class, rootClassName, classes.root
-  ]} style={[componentTheme.style, styles.root].filter(Boolean).join(';') || undefined}
+  ]} style={inlineStyleText(componentTheme.style, styles.root) || undefined}
   data-ant-slider-single={orientation}
   data-ant-slider-prefix={customPrefix ? prefix : undefined}
   data-ant-slider-native={customPrefix && !componentTheme.className || undefined}
@@ -603,24 +589,14 @@
   data-ant-slider-primary={(hasDecorations || customPrefix) && !componentTheme.className
     ? config.theme.primary : undefined}>
   <div class={[`${prefix}-rail`, classes.rail]} data-ant-slider-part="rail" aria-hidden="true"
-    style={styles.rail || undefined}></div>
+    style={inlineStyleText(styles.rail) || undefined}></div>
   {#if included && track !== false}
     {#if classes.tracks || styles.tracks}
       <div class={[`${prefix}-tracks`, classes.tracks]} aria-hidden="true"
-        style={[orientation === 'horizontal'
-          ? `left:${trackStart}%;`
-            + `width:${percentage}%`
-          : `top:${trackStart}%;`
-            + `height:${percentage}%`, styles.tracks].filter(Boolean).join(';')}></div>
+        style={inlineStyleText(trackGeometry, styles.tracks)}></div>
     {/if}
     <div class={[`${prefix}-track`, `${prefix}-track-1`, classes.track]} data-ant-slider-part="track"
-      aria-hidden="true" style={[
-      orientation === 'horizontal'
-      ? `left:${trackStart}%;`
-        + `width:${percentage}%`
-      : `top:${trackStart}%;`
-        + `height:${percentage}%`, styles.track
-    ].filter(Boolean).join(';')}></div>
+      aria-hidden="true" style={inlineStyleText(trackGeometry, styles.track)}></div>
   {/if}
   {#if stepDots.length}
     <div class={`${prefix}-step`} aria-hidden="true">
@@ -631,11 +607,11 @@
     </div>
   {/if}
   <div bind:this={handle} class={[`${prefix}-handle`, `${prefix}-handle-1`,
-      resolvedDisabled && `${prefix}-handle-disabled`, classes.handle]} data-ant-slider-part="handle" aria-hidden="true" style={[
-        orientation === 'horizontal'
-          ? `left:${position}%`
-          : `top:${position}%`, styles.handle
-      ].filter(Boolean).join(';')}></div>
+      resolvedDisabled && `${prefix}-handle-disabled`, classes.handle]}
+    data-ant-slider-part="handle" data-ant-slider-handle-hover={handleHovered && !resolvedDisabled
+      || undefined} aria-hidden="true"
+    style={inlineStyleText(orientation === 'horizontal' ? `left:${position}%` : `top:${position}%`,
+      styles.handle)}></div>
   <!-- svelte-ignore a11y_role_supports_aria_props_implicit (AriaRequired preserves the upstream Slider prop. Native required is passed separately.) -->
   <input
     {...attributes}
@@ -674,10 +650,10 @@
     oninput={handleInput}
     onchange={handleChange}
     onpointerdown={handlePointerdown}
-    onpointerenter={handlePointerenter}
-    onpointerleave={handlePointerleave}
-    onmouseenter={handleMouseEnter}
-    onmouseleave={handleMouseLeave}
+    {onpointerenter}
+    {onpointerleave}
+    {onmouseenter}
+    {onmouseleave}
     onlostpointercapture={handleLostCapture}
     onkeydown={handleKeydown}
     onkeyup={handleKeyup}
@@ -689,19 +665,23 @@
       {#each markEntries as mark}
         <button type="button" class={[`${prefix}-mark-text`, 'slider-mark',
           isIncluded(mark.value) && `${prefix}-mark-text-active`]}
-          aria-label={typeof mark.label === 'boolean' ? String(mark.value) : undefined}
-          style={`${sliderRangePosition(direction, mark.value, options.min, options.max)};${mark.style ?? ''}`}
+          aria-label={sliderMarkAccessibleName(mark.label, mark.value)}
+          style={inlineStyleText(
+            sliderRangePosition(direction, mark.value, options.min, options.max),
+            mark.style
+          )}
           disabled={resolvedDisabled} onpointerdown={event => event.preventDefault()}
           onclick={() => handleMark(mark.value)}>
-          {#if typeof mark.label === 'function'}{@render mark.label()}{:else if typeof mark.label !== 'boolean'}{mark.label}{/if}
+          <RenderContent value={mark.label} />
         </button>
       {/each}
     </div>
   {/if}
-  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipText}
+  <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipContent}
     open={tooltipOpen}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput
+    onAnchorHoverChange={setHandleHover}
     onDismiss={() => {
       tooltipState = { ...tooltipState, dismissed: true };
     }} onHoverChange={next => { popupHovered = next; }} />

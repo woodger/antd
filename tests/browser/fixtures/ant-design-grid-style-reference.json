@@ -1,0 +1,299 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1180,
+      "height": 680
+    },
+    "browser": "158.0.8127.36",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "captures": 2,
+    "captureSha256": "3bd49bd9a5b90f02b9a78db07462bd995a5f20415a6ff0fba77a4f16bd2d7386"
+  },
+  "settings": {
+    "gutter": [
+      24,
+      14
+    ],
+    "formPrefix": "columns",
+    "draft": "Edited column",
+    "selection": [
+      1,
+      4
+    ],
+    "phases": [
+      {
+        "row": {
+          "marginInline": 4,
+          "rowGap": 7,
+          "paddingBlockStart": 6,
+          "opacity": 0.8,
+          "--grid-author": 4
+        },
+        "col": {
+          "paddingInline": 10,
+          "flex": "2 2 auto",
+          "minWidth": 18,
+          "opacity": 0.65,
+          "--ant-col-md-flex": "1 0 99px"
+        },
+        "label": {
+          "backgroundColor": "rgb(11, 22, 33)",
+          "paddingInline": 3,
+          "order": 1,
+          "--column-case": "form"
+        },
+        "wrapper": {
+          "minWidth": 61,
+          "paddingInline": 5,
+          "order": 2
+        },
+        "localLabel": {
+          "color": "rgb(44, 55, 66)",
+          "marginInlineStart": 6
+        },
+        "localWrapper": {
+          "minWidth": 73,
+          "paddingInline": 9,
+          "opacity": 0.75
+        }
+      },
+      {
+        "row": {
+          "marginInline": null,
+          "rowGap": 0,
+          "opacity": 0,
+          "--grid-author": null
+        },
+        "col": {
+          "paddingInline": null,
+          "flex": null,
+          "minWidth": 0,
+          "opacity": 0,
+          "--ant-col-md-flex": null
+        },
+        "label": {
+          "backgroundColor": null,
+          "paddingInline": 0,
+          "order": 0
+        },
+        "wrapper": {
+          "minWidth": 0,
+          "paddingInline": 0
+        },
+        "localLabel": {},
+        "localWrapper": {}
+      },
+      {
+        "label": {
+          "backgroundColor": "rgb(100, 110, 120)",
+          "paddingInline": 4
+        },
+        "wrapper": {
+          "minWidth": 45,
+          "paddingInline": 2
+        }
+      }
+    ]
+  },
+  "measurements": {
+    "row": {
+      "selector": "#grid-style-row",
+      "keys": [
+        "margin-inline",
+        "row-gap",
+        "padding-block-start",
+        "opacity",
+        "--grid-author"
+      ]
+    },
+    "col": {
+      "selector": "#grid-style-col",
+      "keys": [
+        "padding-inline",
+        "flex",
+        "min-width",
+        "opacity",
+        "--ant-col-md-flex"
+      ]
+    },
+    "formLabel": {
+      "selector": "#grid-style-inherited .columns-form-item-label",
+      "keys": [
+        "background-color",
+        "padding-inline",
+        "order",
+        "--column-case"
+      ]
+    },
+    "formWrapper": {
+      "selector": "#grid-style-inherited .columns-form-item-control",
+      "keys": [
+        "min-width",
+        "padding-inline",
+        "order"
+      ]
+    },
+    "itemLabel": {
+      "selector": "#grid-style-local .columns-form-item-label",
+      "keys": [
+        "background-color",
+        "padding-inline",
+        "order",
+        "color",
+        "margin-inline-start"
+      ]
+    },
+    "itemWrapper": {
+      "selector": "#grid-style-local .columns-form-item-control",
+      "keys": [
+        "min-width",
+        "padding-inline",
+        "order",
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "declarations": {
+        "row": {
+          "margin-inline": "4px",
+          "row-gap": "7px",
+          "padding-block-start": "6px",
+          "opacity": "0.8",
+          "--grid-author": "4"
+        },
+        "col": {
+          "padding-inline": "10px",
+          "flex": "2 2 auto",
+          "min-width": "18px",
+          "opacity": "0.65",
+          "--ant-col-md-flex": "0 0 32px"
+        },
+        "formLabel": {
+          "background-color": "rgb(11, 22, 33)",
+          "padding-inline": "3px",
+          "order": "1",
+          "--column-case": "form"
+        },
+        "formWrapper": {
+          "min-width": "61px",
+          "padding-inline": "5px",
+          "order": "2"
+        },
+        "itemLabel": {
+          "color": "rgb(44, 55, 66)",
+          "margin-inline-start": "6px"
+        },
+        "itemWrapper": {
+          "min-width": "73px",
+          "padding-inline": "9px",
+          "opacity": "0.75"
+        }
+      },
+      "editor": {
+        "value": "Edited column",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      }
+    },
+    {
+      "declarations": {
+        "row": {
+          "row-gap": "0px",
+          "opacity": "0"
+        },
+        "col": {
+          "min-width": "0px",
+          "opacity": "0",
+          "--ant-col-md-flex": "0 0 32px"
+        },
+        "formLabel": {
+          "padding-inline": "0px",
+          "order": "0"
+        },
+        "formWrapper": {
+          "min-width": "0px",
+          "padding-inline": "0px"
+        },
+        "itemLabel": {},
+        "itemWrapper": {}
+      },
+      "editor": {
+        "value": "Edited column",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      }
+    },
+    {
+      "declarations": {
+        "row": {
+          "margin-inline": "-12px",
+          "row-gap": "14px"
+        },
+        "col": {
+          "padding-inline": "12px",
+          "flex": "1 1 auto",
+          "min-width": "0px",
+          "--ant-col-md-flex": "0 0 32px"
+        },
+        "formLabel": {
+          "background-color": "rgb(100, 110, 120)",
+          "padding-inline": "4px"
+        },
+        "formWrapper": {
+          "min-width": "45px",
+          "padding-inline": "2px"
+        },
+        "itemLabel": {
+          "background-color": "rgb(100, 110, 120)",
+          "padding-inline": "4px"
+        },
+        "itemWrapper": {
+          "min-width": "45px",
+          "padding-inline": "2px"
+        }
+      },
+      "editor": {
+        "value": "Edited column",
+        "focused": true,
+        "selection": [
+          1,
+          4
+        ],
+        "sameNode": true
+      }
+    }
+  ]
+}

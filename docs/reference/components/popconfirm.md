@@ -1,8 +1,10 @@
 # Popconfirm
 
-`getPopupContainer` passes to Popover with the same precedence.
+`getPopupContainer` and `getTooltipContainer` pass to Popover
+with the same precedence.
 Theme context and the action Promise survive moving the popup into the
-container. Trigger and hover delays inherit from
+container. Placement accounts for that portal's clipping and transforms.
+Trigger and hover delays inherit from
 `ConfigProvider.popconfirm`. Local props take precedence. The default
 trigger remains `click`. `showAction`, `hideAction`, `focusDelay`, and
 `blurDelay` pass to Popover with the same precedence and native limits.
@@ -18,7 +20,7 @@ parked focus. `id`, `forceRender`, `fresh`, and `zIndex` also pass through.
 Changing the ID or layer preserves the pending Promise, current content,
 and parked focus. The result still follows controlled ownership and
 stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer) ·
-[Nested popup layers](../theme-context.md#layering-nested-panels)
+[Nested popup layers](../theme-context.md#layering-nested-panels) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
 
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.
@@ -32,6 +34,10 @@ nearest Tooltip.UniqueProvider group. Each confirmation keeps its own
 Promise and pending state. If the group moved the panel to another
 trigger, completing the previous action updates its owner. The current
 card retains its state. [Popover](./popover.md)
+
+Fields rendered in the confirmation body use the same popup context.
+They retain the owner's Form defaults and use their own field metadata.
+[Popup context](./tooltip.md)
 
 ```svelte
 <script lang="ts">
@@ -56,11 +62,14 @@ card retains its state. [Popover](./popover.md)
 </Popconfirm>
 ```
 
-`title` is required. `title` and `description` accept a string, number, or
-Svelte Snippet. Zero renders and strings are escaped. An empty title
-string disables the card. A Snippet must supply an accessible title.
-`icon` accepts decorative Button content, including a string, number,
-or Svelte Snippet. `undefined` keeps the warning sign. `null`, `false`, and
+`title` is required. `title` and `description` accept strings, numbers,
+Svelte Snippets, and nested readonly arrays. An empty title string
+disables the card. The title supplies the dialog name and the
+description supplies its accessible description.
+[Rendering arrays and retaining content](popover.md#title-and-content)
+`icon` accepts decorative Button content, including nested readonly arrays
+of strings, numbers, and Svelte Snippets. `undefined` keeps the warning sign.
+`null`, `false`, and
 the empty string remove the slot. `children` contains one main DOM node,
 usually a Button. Its attributes and handlers are preserved.
 
@@ -108,8 +117,14 @@ a safe message with `role=alert`. `onError(error)` receives the original
 error as `unknown`. Technical details are withheld from the message.
 Retrying clears it. Set the message with `locale.confirmErrorText`.
 
-`okText` and `cancelText` accept Button content, including numbers and
-Svelte Snippets. For `null` or `undefined`, labels come from
+`okText` and `cancelText` accept Button content, including nested arrays.
+The same applies to the icons in `okButtonProps` and `cancelButtonProps`.
+With `fresh={false}`, a closed panel retains the last values of the array
+entries, including nested entries. Captures inside mounted Snippets remain
+reactive. With `fresh`, hidden arrays update immediately.
+[React reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json)
+
+For `null` or `undefined`, labels come from
 `locale.popconfirm` and then the shared locale. Empty strings and
 `false` leave labels empty. `0` renders as a number. React 6.6.8 uses
 the locale label for those three values. `ruRU` and `enUS` are supported,
@@ -163,6 +178,9 @@ pending, the card gets `aria-busy`. Focus from disabling buttons
 stays on its content. `class` and `style` apply to the trigger
 wrapper, as in Popover. Closed card content remains mounted. The
 error state resets on a new open.
+Popup `styles` and provider `style` accept CSS text and CSS objects,
+including the confirmation title, description, and icon slots.
+[Semantic slots](tooltip.md#configprovider-and-semantic-slots)
 
 Popconfirm supports click opening and all 12 Tooltip placements,
 as well as hover, focus, context menu, and independent action props.

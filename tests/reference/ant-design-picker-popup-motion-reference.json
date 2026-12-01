@@ -1,0 +1,4263 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1120,
+    "height": 900
+  },
+  "cases": [
+    {
+      "name": "date-default",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "2024-06-15",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "2024-06-15",
+          "selection": [
+            10,
+            10
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.945,
+          "scaleY": 0.989,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-enter",
+            "ant-slide-up-enter-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-enter",
+            "ant-slide-up-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [
+            false
+          ],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "range-top",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "2024-06-15",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "2024-06-15",
+          "selection": [
+            10,
+            10
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-start"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 0,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 0.801,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0,
+          "scaleY": 0.801,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0.966,
+          "scaleY": 0.994,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-appear",
+            "ant-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0.966,
+          "scaleY": 0.994,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-start"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "ant-slide-up-leave",
+            "ant-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": "55px",
+          "opacity": 0.945,
+          "scaleY": 0.99,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-1y106cm-antSlideDownOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "topLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "time-custom-reverse",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "13:21:35",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "13:21:35",
+          "selection": [
+            8,
+            8
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-leave",
+            "audit-custom-leave-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-leave",
+            "audit-custom-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-leave",
+            "audit-custom-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-enter",
+            "audit-custom-enter-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-enter",
+            "audit-custom-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-enter",
+            "audit-custom-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-enter",
+            "audit-replaced-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-enter",
+            "audit-replaced-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-enter",
+            "audit-replaced-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-leave",
+            "audit-replaced-leave-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-leave",
+            "audit-replaced-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-leave",
+            "audit-replaced-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.7,
+          "scaleY": 0.875,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionOut",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-enter",
+            "audit-replaced-enter-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-replaced-enter",
+            "audit-replaced-enter-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 0.4,
+          "scaleY": 0.75,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "auditMotionIn",
+              "property": null,
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "366px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": {
+            "value": "Saved draft",
+            "selection": [
+              1,
+              5
+            ]
+          },
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "time-range-transition",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "13:21:35",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "13:21:35",
+          "selection": [
+            8,
+            8
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-start"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.751,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.751,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.751,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.876,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-appear",
+            "audit-transition-appear-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.876,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-leave",
+            "audit-transition-leave-start"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-leave",
+            "audit-transition-leave-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-transition-leave",
+            "audit-transition-leave-active"
+          ],
+          "visible": true,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": "93px",
+          "opacity": 1,
+          "scaleY": 0.876,
+          "effects": [
+            {
+              "kind": "CSSTransition",
+              "name": null,
+              "property": "transform",
+              "duration": 1000
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "topRight",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "date-root-prefix",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "2024-06-15",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "2024-06-15",
+          "selection": [
+            10,
+            10
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0,
+          "scaleY": 0.8,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-appear",
+            "orbit-slide-up-appear-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.966,
+          "scaleY": 0.993,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpIn",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-start"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "orbit-slide-up-leave",
+            "orbit-slide-up-leave-active"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 0.945,
+          "scaleY": 0.989,
+          "effects": [
+            {
+              "kind": "CSSAnimation",
+              "name": "css-nl2uqp-antSlideUpOut",
+              "property": null,
+              "duration": 200
+            }
+          ],
+          "panelPointerEvents": "none",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "range-own-undefined",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "2024-06-15",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "2024-06-15",
+          "selection": [
+            10,
+            10
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1.001,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "date-motion-disabled",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "2024-06-15",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": [
+          "audit-custom-appear",
+          "audit-custom-appear-prepare"
+        ],
+        "visible": true,
+        "placement": "bottomLeft",
+        "position": "absolute",
+        "top": "426px",
+        "opacity": 1,
+        "scaleY": 1,
+        "effects": [],
+        "panelPointerEvents": "auto",
+        "inert": false,
+        "editor": {
+          "focused": false,
+          "value": "2024-06-15",
+          "selection": [
+            10,
+            10
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": true
+      },
+      "steps": [
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              10,
+              10
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [
+            "audit-custom-appear",
+            "audit-custom-appear-prepare"
+          ],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "2024-06-15",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    },
+    {
+      "name": "time-empty-transition",
+      "ssr": {
+        "popup": false,
+        "editor": {
+          "value": "13:21:35",
+          "expanded": null
+        },
+        "leaks": 0,
+        "domFree": true
+      },
+      "initial": {
+        "phases": null,
+        "visible": false,
+        "placement": null,
+        "position": null,
+        "top": null,
+        "opacity": null,
+        "scaleY": null,
+        "effects": [],
+        "panelPointerEvents": null,
+        "inert": null,
+        "editor": {
+          "focused": false,
+          "value": "13:21:35",
+          "selection": [
+            8,
+            8
+          ],
+          "expanded": null
+        },
+        "draft": null,
+        "requests": [],
+        "leaks": 0,
+        "samePopup": null
+      },
+      "steps": [
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": false,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              8,
+              8
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": true,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": "426px",
+          "opacity": 1,
+          "scaleY": 1,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        },
+        {
+          "phases": [],
+          "visible": false,
+          "placement": "bottomLeft",
+          "position": "absolute",
+          "top": null,
+          "opacity": null,
+          "scaleY": null,
+          "effects": [],
+          "panelPointerEvents": "auto",
+          "inert": false,
+          "editor": {
+            "focused": true,
+            "value": "13:21:35",
+            "selection": [
+              1,
+              4
+            ],
+            "expanded": null
+          },
+          "draft": null,
+          "requests": [],
+          "leaks": 0,
+          "samePopup": true
+        }
+      ]
+    }
+  ]
+}

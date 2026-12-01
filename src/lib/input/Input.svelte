@@ -5,7 +5,7 @@
 <script lang="ts">
   // Coordinates the native editor with value, clearing, the counter, and FormItem. The public ref
   // delegates to the same input.
-  import { onDestroy, onMount, tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -17,7 +17,9 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from './input-count.engine';
   import { inputChangeEvent } from './input-event.dom';
+  import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputProps, InputContent } from './input.types';
@@ -25,6 +27,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     defaultValue,
     size,
     htmlSize,
@@ -92,15 +95,25 @@
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const initialDefault = untrack(() => defaultValue);
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let useDefault = $state(true);
   let focused = $state(false);
   let composing = false;
   let keyLock = false;
   let alive = true;
   let affix = $state<HTMLSpanElement>();
+  let numberResetValue = $state<string>();
   const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  let text = $derived(String(value ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
+  let nativeType = $derived(type?.toLowerCase());
+  let explicitResetValue = $derived(attributes.defaultvalue);
+  let resetValue = $derived.by(() => {
+    if (nativeType === 'password') return '';
+    if (explicitResetValue !== undefined) return explicitResetValue;
+
+    return nativeType === 'number' ? numberResetValue ?? text : text;
+  });
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let blocked = $derived(
@@ -174,15 +187,13 @@
     typeof config.input?.styles === 'function' ? config.input.styles(info) : config.input?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(info) : styles);
-  let rootStyle = $derived(
-    [
-      componentTheme.style,
-      contextStyles?.root,
-      config.input?.style,
-      localStyles?.root,
-      style
-    ].filter(Boolean).join(';')
-  );
+  let rootStyleLayers = $derived([
+    componentTheme.style, contextStyles?.root, config.input?.style, localStyles?.root, style
+  ]);
+  let rootStyle = $derived(inlineStyleText(...rootStyleLayers));
+  let editorStyle = $derived(wrapped
+    ? inlineStyleText(componentTheme.style, contextStyles?.input, localStyles?.input)
+    : inlineStyleText(contextStyles?.input, localStyles?.input, ...rootStyleLayers));
   let variantClasses = $derived([
     `${componentPrefix}-${appearance}`,
     resolvedStatus && `${componentPrefix}-status-${resolvedStatus}`
@@ -210,7 +221,28 @@
     }
   });
 
-  onMount(removePasswordAttribute);
+  $effect.pre(() => {
+    if (nativeType !== 'number' || explicitResetValue !== undefined) {
+      numberResetValue = undefined;
+      return;
+    }
+
+    const element = inputElement;
+    const next = text;
+    if (element?.matches(':focus')) {
+      // As in React, changing the default while editing a number can change its native draft.
+      if (untrack(() => numberResetValue === undefined)) {
+        numberResetValue = element.defaultValue;
+      }
+      return;
+    }
+
+    numberResetValue = next;
+  });
+
+  $effect(() => {
+    if (nativeType === 'password' && inputElement) removePasswordAttribute();
+  });
 
   onDestroy(() => {
     alive = false;
@@ -246,7 +278,7 @@
       ? [element.selectionStart, element.selectionEnd]
       : undefined;
     useDefault = false;
-    value = next;
+    fieldValue.update(next);
 
     onValueChange?.(next);
     removePasswordAttribute();
@@ -270,13 +302,30 @@
     }
 
     useDefault = false;
-    value = '';
+    fieldValue.update('');
 
     focus();
     onValueChange?.('');
     removePasswordAttribute();
     onChange?.(inputChangeEvent(event, element, ''));
     onClear?.();
+  }
+
+  function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement; }) {
+    focused = false;
+    keyLock = false;
+
+    if (nativeType === 'number' && explicitResetValue === undefined) {
+      const element = event.currentTarget;
+      const next = element.value;
+      numberResetValue = next;
+      if (element.defaultValue !== next) element.defaultValue = next;
+    }
+
+    removePasswordAttribute();
+    field?.onBlur();
+    onBlur?.(event);
+    onblur?.(event);
   }
 
   function focusOnClick(element: HTMLSpanElement) {
@@ -342,6 +391,7 @@
     name={name ?? field?.name}
     {type}
     value={text}
+    defaultValue={resetValue}
     size={htmlSize}
     required={attributes.required ?? field?.required}
     disabled={blocked}
@@ -390,14 +440,7 @@
         onFocus?.(event);
         onfocus?.(event);
       }}
-    onblur={event => {
-        focused = false;
-        keyLock = false;
-        removePasswordAttribute();
-        field?.onBlur();
-        onBlur?.(event);
-        onblur?.(event);
-      }}
+    onblur={handleBlur}
     oncompositionstart={event => {
         composing = true;
         onCompositionStart?.(event);
@@ -420,12 +463,7 @@
         !wrapped && variantClasses,
         !wrapped && rootClasses
       ]}
-    style={[
-        wrapped && componentTheme.style,
-        contextStyles?.input,
-        localStyles?.input,
-        !wrapped && rootStyle
-      ].filter(Boolean).join(';')} />
+    style={editorStyle} />
 {/snippet}
 {#snippet fieldControl()}
   {#if wrapped}
@@ -458,9 +496,7 @@
             contextClasses?.prefix,
             localClasses?.prefix
           ]}
-        style={[contextStyles?.prefix, localStyles?.prefix].filter(Boolean).join(
-            ';'
-          )}
+        style={inlineStyleText(contextStyles?.prefix, localStyles?.prefix)}
       >{@render content(prefix)}</span>{/if}
       {@render control()}
       {#if suffix || counter.show || clear || feedback.hasFeedback}
@@ -470,13 +506,7 @@
               contextClasses?.suffix,
               localClasses?.suffix
             ]}
-          style={[contextStyles
-              ?.suffix, localStyles
-              ?.suffix]
-              .filter(Boolean)
-              .join(
-                ';'
-              )}>
+          style={inlineStyleText(contextStyles?.suffix, localStyles?.suffix)}>
           {#if clear}<button
             type="button"
             aria-label={config.locale.clearText}
@@ -487,13 +517,7 @@
                 contextClasses?.clear,
                 localClasses?.clear
               ]}
-            style={[contextStyles
-                ?.clear, localStyles
-                ?.clear]
-                .filter(Boolean)
-                .join(
-                  ';'
-                )}
+            style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
             {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
@@ -504,13 +528,7 @@
                 contextClasses?.count,
                 localClasses?.count
               ]}
-            style={[contextStyles
-                ?.count, localStyles
-                ?.count]
-                .filter(Boolean)
-                .join(
-                  ';'
-                )}>
+            style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
             {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
           </span>{/if}{@render content(suffix)}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>

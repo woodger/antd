@@ -6,11 +6,13 @@
 ```
 
 Divider preserves the Ant Design 6.6.8 structure. The root is a div with
-role=separator, two rails, and inner-text for a horizontal label. Children accepts
-a string, number, or snippet. Zero renders as text. Null, false, and an empty
-string give an unlabeled line. A passed snippet counts as a label even if it
-renders empty content. Vertical Divider leaves the label unmounted. Aria-orientation
-reports direction. Divider adds no tabindex and leaves focus alone.
+`role=separator`, two rails, and inner text for a horizontal label. `children`
+accepts strings, numbers, booleans, null, Snippets, and nested read-only arrays.
+Zero renders as text. Null, false, and an empty string give an unlabeled line.
+A Snippet, an empty array, and true keep the two rails and label slot even when
+they render no content. Vertical Divider leaves the label unmounted.
+`aria-orientation` reports direction. Divider adds no tabindex and leaves focus alone.
+[Structured label tests](../../../tests/browser/divider/divider-content.spec.ts)
 
 Orientation=horizontal or vertical takes priority over the vertical boolean.
 TitlePlacement positions the label. Start and end follow RTL, left and right
@@ -27,9 +29,10 @@ horizontally. Themes, compact mode, RTL, and componentDisabled leave Divider vis
 Class, style, and native attributes and events pass to the root. Bind:nativeElement
 exposes the HTMLDivElement after mount. RootClassName adds a root class. ClassNames
 and styles accept objects with root, rail, and content slots or a `({ props })`
-callback with normalized orientation, titlePlacement, and size. Styles are CSS
-strings like other Svelte component styles. Root style takes precedence over
-styles.root. Without a label, styles.rail also applies to the root.
+callback with normalized orientation, titlePlacement, and size. Styles accept CSS
+objects and CSS text. An empty or null property clears the inherited property.
+Root style takes precedence over styles.root. Without a label, styles.rail
+also applies to the root.
 
 SSR and Chromium checks for `?fixture=divider` cover aliases, zero, snippets,
 variants, sizes, semantic slots, placement geometry, themes, RTL, and narrow

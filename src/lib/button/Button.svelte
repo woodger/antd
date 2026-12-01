@@ -3,7 +3,9 @@
 </script>
 
 <script lang="ts" generics="Href extends string | undefined = undefined">
+  // Shares semantic styles across native action and link roots, including loading content.
   import { onMount, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useWave } from '../wave/wave.svelte';
@@ -13,7 +15,9 @@
   import { buttonAppearance, buttonHasContent, buttonLoading, buttonText } from './button.engine';
   import { connectButtonText } from './button.dom';
   import { getButtonPrefixCss } from './button-prefix.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import ButtonLoadingIcon from './ButtonLoadingIcon.svelte';
+  import ButtonLabel from './ButtonLabel.svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -146,7 +150,9 @@
   );
   let slots = $derived(typeof styles === 'function' ? styles(info) ?? {} : styles ?? {});
   let iconClassNames = $derived([contextClasses.icon, classes.icon]);
-  let iconStyle = $derived([contextStyles.icon, slots.icon].filter(Boolean).join(';'));
+  let iconStyle = $derived(inlineStyleText(contextStyles.icon, slots.icon));
+  let contentClasses = $derived([contextClasses.content, classes.content]);
+  let contentStyle = $derived(inlineStyleText(contextStyles.content, slots.content));
   let rootClasses = $derived(
     [
       prefixCls,
@@ -178,9 +184,11 @@
       classes.root
     ]
   );
+  let authoredStyle = $derived(
+    inlineStyleText(contextStyles.root, config.button?.style, slots.root, style)
+  );
   let rootStyle = $derived(
-    [componentTheme.style, _themeStyle, contextStyles.root, config.button?.style, slots.root, style]
-      .filter(Boolean).join(';')
+    [componentTheme.style, _themeStyle, authoredStyle].filter(Boolean).join(';')
   );
   // The native branches share attributes. During hydration, a dynamic Svelte tag reinserts the
   // existing node and drops focus.
@@ -208,7 +216,7 @@
     delayedLoading = immediateLoading;
   });
   $effect(() => {
-    if (!content || typeof children !== 'function') {
+    if (!content || (typeof children !== 'function' && !Array.isArray(children))) {
       twoCN = false;
       return;
     }
@@ -232,6 +240,16 @@
       nativeElement?.focus();
   });
 
+  // Measures an opaque Snippet only when it is the sole authored child in an array.
+  function measureLabel(node: HTMLSpanElement) {
+    content = node;
+    return () => {
+      if (content === node) {
+        content = undefined;
+      }
+    };
+  }
+
   function click(event: MouseEvent) {
     if (blocked || innerLoading) {
       event.preventDefault();
@@ -243,7 +261,7 @@
 </script>
 
 {#snippet value(node: ButtonContent, spacing = false)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{typeof node === 'string' ? buttonText(node, spacing) : node ?? ''}{/if}
+  {#if typeof node === 'string'}{buttonText(node, spacing)}{:else}<RenderContent value={node} />{/if}
 {/snippet}
 {#snippet body()}
   {#if icon || innerLoading && loadingIcon}
@@ -264,7 +282,11 @@
       style={iconStyle}
     />
   {/if}
-  {#if _skipContentWrapper && typeof children === 'function'}{@render children()}{:else if buttonHasContent(children)}<span bind:this={content} class={[contextClasses.content, classes.content]} style={[contextStyles.content, slots.content].filter(Boolean).join(';')}>{@render value(children, insert)}</span>{/if}
+  {#if _skipContentWrapper && typeof children === 'function'}{@render children()}
+  {:else if Array.isArray(children)}<ButtonLabel value={children} {insert}
+    class={contentClasses} style={contentStyle} snippetRef={measureLabel} />
+  {:else if buttonHasContent(children)}<span bind:this={content} class={contentClasses}
+    style={contentStyle}>{@render value(children, insert)}</span>{/if}
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`button-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}{#if href === undefined}<button
   {...attributes}

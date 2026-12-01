@@ -17,11 +17,23 @@ import {
   verifyDatePickerPresetsValidationOrder
 } from '../../browser/date-picker-presets-assertions';
 import type {
-  DatePickerPresetsPhysical, DatePickerPresetsRemovalBefore
+  DatePickerPresetsPhysical, DatePickerPresetsRemovalBefore, DatePickerPresetsRenderer
 } from '../../browser/date-picker-presets-assertions';
 
 const physical = proof.physical as unknown as DatePickerPresetsPhysical;
 const sourcePhysical = () => readDatePickerPresetsStep('custom-label-prefix', 0).actual;
+const recordedScope = 's-GskOj-VeaTxB';
+
+// The archived sample records the rows and buttons without their preset container.
+function verifyRecordedPhysical(
+  native: DatePickerPresetsPhysical,
+  source: DatePickerPresetsPhysical,
+  label: string,
+  renderer: DatePickerPresetsRenderer = 'vite-hmr'
+) {
+  verifyDatePickerPresetsPhysical(native, source, label, renderer, recordedScope);
+}
+
 const nativeReturn = proof.lazyResult as unknown as DatePickerPresetValue;
 function sourceReturn() {
   const point = readDatePickerPresetsStep('lazy-hover-click', 1).actual;
@@ -38,7 +50,7 @@ function sourceRemoval() {
   };
 }
 it('accepts actual Native row/label CSS and boxes against the full independent Source part', () => {
-  expect(() => verifyDatePickerPresetsPhysical(physical, sourcePhysical(), 'recorded', 'vite-hmr'))
+  expect(() => verifyRecordedPhysical(physical, sourcePhysical(), 'recorded'))
     .not.toThrow();
 });
 it('rejects a changed measured width, color, padding side or physical box', () => {
@@ -46,34 +58,34 @@ it('rejects a changed measured width, color, padding side or physical box', () =
   for (const field of ['width', 'color', 'paddingLeft']) {
     const changed = structuredClone(physical);
     changed.presets[0].css.find(([name]) => name === field)![1] = 'changed';
-    expect(() => verifyDatePickerPresetsPhysical(changed, source, field, 'vite-hmr')).toThrow();
+    expect(() => verifyRecordedPhysical(changed, source, field)).toThrow();
   }
   const changed = structuredClone(physical);
   changed.presets[0].box.width += 1;
 
-  expect(() => verifyDatePickerPresetsPhysical(changed, source, 'box', 'vite-hmr')).toThrow();
+  expect(() => verifyRecordedPhysical(changed, source, 'box')).toThrow();
 });
 it('rejects an arbitrary scope class, wrong renderer or extra literal child', () => {
   const source = sourcePhysical(), changed = structuredClone(physical);
   changed.presets[0].attributes = [['class', 'unexpected']];
 
-  expect(() => verifyDatePickerPresetsPhysical(changed, source, 'scope', 'vite-hmr')).toThrow();
-  expect(() => verifyDatePickerPresetsPhysical(physical, source, 'renderer', 'no-hmr')).toThrow();
+  expect(() => verifyRecordedPhysical(changed, source, 'scope')).toThrow();
+  expect(() => verifyRecordedPhysical(physical, source, 'renderer', 'no-hmr')).toThrow();
   const literal = structuredClone(physical);
   literal.presets[0].children!.push({ identity: -1, type: 3, name: '#text', text: 'extra' });
 
-  expect(() => verifyDatePickerPresetsPhysical(literal, source, 'literal', 'vite-hmr')).toThrow();
+  expect(() => verifyRecordedPhysical(literal, source, 'literal')).toThrow();
 });
 it('rejects altered custom label HTML and unknown compiler anchors', () => {
   const source = sourcePhysical(), changed = structuredClone(physical);
   changed.authoredLabels[0].html += '<i>extra</i>';
 
-  expect(() => verifyDatePickerPresetsPhysical(changed, source, 'label', 'vite-hmr')).toThrow();
+  expect(() => verifyRecordedPhysical(changed, source, 'label')).toThrow();
   const anchor = structuredClone(physical);
   anchor.popups[0].allElements[0].html = anchor.popups[0].allElements[0].html!
     .replace('<!---->', '<!--unknown-->');
 
-  expect(() => verifyDatePickerPresetsPhysical(anchor, source, 'anchor', 'vite-hmr')).toThrow();
+  expect(() => verifyRecordedPhysical(anchor, source, 'anchor')).toThrow();
 });
 it('accepts the actual returned Dayjs object and rejects a substituted alias', () => {
   const source = sourceReturn(), identities = createDatePickerPresetsIdentityProof();

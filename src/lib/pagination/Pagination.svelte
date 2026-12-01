@@ -13,6 +13,8 @@
   import { provideFormField, useFormField } from '../form/form-context';
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte.js';
   import { getGridMediaQueries } from '../grid/grid.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { SelectLabelValue, SelectProps } from '../select/select.types';
   import { getPaginationItems, getPaginationState, getPageSizeOptions } from './pagination.engine';
   import { ruRU } from '../types';
   import type {
@@ -20,12 +22,18 @@
     PaginationContent,
     PaginationSemantic,
     PaginationSizeChangerInfo,
+    PaginationSizeChangerOption,
     PaginationSizeChangerProps
   } from './pagination.types';
   import PaginationControl from './PaginationControl.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import Select from '../select/Select.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getPaginationPrefixCss } from './pagination-prefix.engine';
+
+  type SizeSelection = number | string | SelectLabelValue<number | string>;
+  type SizeChangerSelectProps = SelectProps<number, undefined, PaginationSizeChangerOption, boolean>;
+  const SizeChangerSelect = Select<number, undefined, PaginationSizeChangerOption, boolean>;
 
   let { current = $bindable(), pageSize = $bindable(), ...rawProps }: PaginationProps = $props();
   let {
@@ -138,6 +146,51 @@
   let selectConfig: PaginationSizeChangerProps = $derived(
     typeof showChanger === 'object' ? showChanger : {}
   );
+  let labeledPageSize = $derived({ value: pagination.pageSize });
+  let selectPageSize = $derived(selectConfig.labelInValue ? labeledPageSize : pagination.pageSize);
+  let sizeSelectProps: SizeChangerSelectProps = $derived.by(() => {
+    // Select snapshots onChange before updating the bound size and calling onValueChange.
+    const props = selectConfig;
+    const { onSelect, onDeselect, onValueChange: _onValueChange, ...selectProps } = props;
+    const { onActive } = props;
+
+    /** Gives the owner a numeric size with the original Select option data. */
+    function reportSizeChange(
+      value: SizeSelection | undefined, option?: PaginationSizeChangerOption
+    ) {
+      const key = readSizeKey(value);
+      const size = readSizeOption(key);
+      if (size !== undefined) {
+        props.onChange?.(size, option);
+      }
+    }
+
+    /** The delegated callbacks retain the original option and receive the numeric size. */
+    function forwardSelection(callback: NonNullable<PaginationSizeChangerProps['onSelect']>) {
+      return function report(value: SizeSelection, option: PaginationSizeChangerOption) {
+        const key = readSizeKey(value);
+        const size = readSizeOption(key);
+        if (size !== undefined) {
+          callback(size, option);
+        }
+      };
+    }
+
+    /** An active option that carries no usable size has no numeric counterpart. */
+    function reportActive(value: number | string | null) {
+      onActive?.(readSizeOption(value) ?? null);
+    }
+
+    return {
+      ...selectProps,
+      onChange: reportSizeChange,
+      ...(onSelect || Object.hasOwn(props, 'onSelect')
+        ? { onSelect: onSelect && forwardSelection(onSelect) } : {}),
+      ...(onDeselect || Object.hasOwn(props, 'onDeselect')
+        ? { onDeselect: onDeselect && forwardSelection(onDeselect) } : {}),
+      ...(onActive && { onActive: reportActive })
+    };
+  });
   let sizeDisabled = $derived(selectConfig.disabled ?? blocked);
   let sizeOptions = $derived(getPageSizeOptions(pageSizeOptions.map(Number), pagination.pageSize)
     .map(value => ({ value, label: `${value} ${strings.itemsPerPage}` })));
@@ -160,15 +213,15 @@
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.pagination?.styles));
   let localStyles = $derived(resolve(styles));
-  let rootStyle = $derived(join([
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles.root,
     config.pagination?.style,
     localStyles.root,
     style
-  ], ';'));
+  ) || undefined);
   let itemClass = $derived(join([contextClasses.item, localClasses.item], ' '));
-  let itemStyle = $derived(join([contextStyles.item, localStyles.item], ';'));
+  let itemStyle = $derived(inlineStyleText(contextStyles.item, localStyles.item) || undefined);
   let simpleText = $state<string | number>(untrack(() => pagination.current));
   let quickText = $state('');
   let goButton = $derived(
@@ -200,7 +253,8 @@
     return values.filter(Boolean).join(separator) || undefined;
   }
 
-  function resolve(value: PaginationSemantic | undefined) {
+  /** Uses the same normalized owner props for class and style callbacks. */
+  function resolve<Value>(value: PaginationSemantic<Value> | undefined) {
     return (typeof value === 'function' ? value({ props: semanticProps }) : value) ?? {};
   }
 
@@ -239,12 +293,31 @@
     onChange?.(next.current, next.pageSize);
   }
 
-  function chooseSelectSize(value: number, allowSame = false) {
+  /** A labeled Select value wraps the same option key used by the plain selector. */
+  function readSizeKey(value: SizeSelection | undefined) {
+    return typeof value === 'object' && value !== null ? value.value : value;
+  }
+
+  /** fieldNames can map the size to a string in a custom option record. */
+  function readSizeOption(value: unknown) {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string' || value.trim() === '') return undefined;
+
+    const size = Number(value);
+    return Number.isFinite(size) ? size : undefined;
+  }
+
+  function chooseSelectSize(value: SizeSelection | undefined) {
+    const key = readSizeKey(value);
+    const size = readSizeOption(key);
+    if (size === undefined) {
+      return;
+    }
+
     const props = selectConfig;
-    const options = props.options ?? sizeOptions;
-    chooseSize(value, allowSame);
-    props.onValueChange?.(value);
-    props.onChange?.(value, options.find(option => option.value === value));
+    // Select treats a string key as distinct from the numeric bound value, even on repetition.
+    chooseSize(size, typeof key === 'string');
+    props.onValueChange?.(size);
   }
 
   function readSimple(input: HTMLInputElement): string | number {
@@ -385,6 +458,7 @@
 
 {#snippet content(node: PaginationContent | undefined)}
   {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
 
@@ -485,22 +559,19 @@
         <li data-ant-pagination-options class={[`${prefixCls}-options`, !showChanger && 'quick-options-only']}>
           {#if showChanger}
             {#if sizeRenderer}{@render sizeRenderer(sizeInfo)}
-            {:else}<Select
+            {:else}<SizeChangerSelect
               showSearch
               title={showTitle ? undefined : null}
               popupMatchSelectWidth={false}
               getPopupContainer={trigger => trigger.parentElement ?? trigger.ownerDocument.body}
-              {...selectConfig} options={selectConfig.options ?? sizeOptions}
+              {...sizeSelectProps} options={selectConfig.options ?? sizeOptions}
               size={resolvedSize}
               disabled={sizeDisabled} aria-label={selectConfig['aria-label'] ?? strings.pageSize}
               class={[`${prefixCls}-options-size-changer`,
                   `${prefixCls}-options-size-changer-select`, selectConfig.class].filter(Boolean)
                 .join(' ')}
-              onChange={undefined}
-              bind:value={() => pagination.pageSize, () => {}}
-              onValueChange={value => {
-                if (value !== undefined) chooseSelectSize(value);
-              }}
+              bind:value={() => selectPageSize, () => {}}
+              onValueChange={chooseSelectSize}
             />{/if}
           {/if}
           {#if quickGo}<div data-ant-pagination-quick class={`${prefixCls}-options-quick-jumper`}>

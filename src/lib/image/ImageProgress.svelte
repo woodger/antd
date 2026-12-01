@@ -1,5 +1,7 @@
 <script lang="ts">
   // Renders the Image progress surface while its owner holds back the thumbnail request.
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type {
     ImageProgressClassNames,
     ImageProgressConfig,
@@ -18,7 +20,7 @@
     prefix: string;
     config?: ImageProgressConfig;
     class?: string;
-    style?: string;
+    style?: CSSStyle;
     classNames?: ImageProgressClassNames;
     styles?: ImageProgressStyles;
     nativeElement?: HTMLElement;
@@ -38,13 +40,13 @@
 {#snippet rail()}
   {#if progressLabel !== undefined}
     <div class={[`${prefix}-progress-rail`, classNames?.rail]}
-      style={[styles?.rail, `--progress-percent:${progressLabel}`].filter(Boolean).join(';')}></div>
+      style={inlineStyleText(styles?.rail, `--progress-percent:${progressLabel}`)}></div>
   {/if}
 {/snippet}
 
 <div bind:this={nativeElement} data-ant-image-prefix={prefix}
   class={[prefix, `${prefix}-progress-wrapper`, 'ant-image-css-var', classNames?.root, className]}
-  style={[style, styles?.root].filter(Boolean).join(';')}
+  style={inlineStyleText(style, styles?.root)}
   role={percent === undefined ? undefined : 'progressbar'}
   aria-busy={percent === undefined ? true : undefined}
   aria-label={progressLabel}
@@ -56,14 +58,15 @@
   {/if}
   <div class={`${prefix}-progress-ink-1`}></div>
   <div class={`${prefix}-progress-ink-2`}></div>
-  <div class={[`${prefix}-progress-content`, classNames?.content]} style={styles?.content}>
+  <div class={[`${prefix}-progress-content`, classNames?.content]}
+    style={inlineStyleText(styles?.content) || undefined}>
     {#if config?.render}
       {@render config.render(rail, percent ?? 0)}
     {:else}
       {@render rail()}
       {#if progressLabel !== undefined}
         <div class={[`${prefix}-progress-indicator`, classNames?.indicator]}
-          style={styles?.indicator}>{progressLabel}</div>
+          style={inlineStyleText(styles?.indicator) || undefined}>{progressLabel}</div>
       {/if}
     {/if}
   </div>

@@ -2,20 +2,23 @@
   // Routes tab focus and actions by key. Custom cells register for the same keyboard navigation.
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import TabsOverflow from './TabsOverflow.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { connectTabsNav, connectTabsScroll, revealTab } from './tabs.dom';
   import { getTabsIndicatorStyle, isTabsIndicatorStyleEqual } from './tabs-indicator.engine';
   import type { TabsIndicatorOffset, TabsIndicatorStyle } from './tabs-indicator.engine';
   import { connectTabsOverflow } from './tabs-overflow.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import {
     getTabsActiveKey,
     getTabsItemId,
     getTabsNavigationKey,
     isTabsItemRemovable
   } from './tabs.engine';
-  import type { TabsContent, TabsItem } from './tabs.types';
+  import type { TabsContent, TabsExtraContent, TabsItem } from './tabs.types';
   import type { TabsNavContext, TabsTabAttributes, TabsTabBarProps } from './tabs-nav.types';
 
-  let { bar, context }: { bar: TabsTabBarProps; context: TabsNavContext; } = $props();
+  let { bar, context }: { bar: TabsTabBarProps<CSSStyle>; context: TabsNavContext; } = $props();
   let prefixCls = $derived(context.prefixCls);
   let element = $state<HTMLDivElement>();
   let navRef = $derived(bar.ref);
@@ -50,12 +53,17 @@
     .join(';'));
   let gutterStyle = $derived(bar.tabBarGutter === undefined ? undefined
     : `${vertical ? 'margin-top' : 'margin-inline-start'}:${bar.tabBarGutter}px`);
-  let extraLeft = $derived(
-    bar.extra && typeof bar.extra === 'object' ? bar.extra.left : undefined
-  );
-  let extraRight = $derived(
-    bar.extra && typeof bar.extra === 'object' ? bar.extra.right : bar.extra
-  );
+  let headerStyle = $derived(inlineStyleText(slots.header, bar.style) || undefined);
+  let indicatorStyle = $derived(inlineStyleText(inkBarStyle, slots.indicator) || undefined);
+  let removeStyle = $derived(inlineStyleText(slots.remove) || undefined);
+  let extra = $derived(bar.extra);
+  let extraLeft = $derived(isExtraSlots(extra) ? extra.left : undefined);
+  let extraRight = $derived(isExtraSlots(extra) ? extra.right : extra);
+
+  /** The source treats objects as side slots. A bare array has no left or right field. */
+  function isExtraSlots(content: TabsExtraContent): content is Exclude<TabsExtraContent, TabsContent> {
+    return content !== null && typeof content === 'object';
+  }
 
   onMount(() => context.register({
     get element() { return element; },
@@ -351,8 +359,8 @@
       'aria-selected': selectedKey === item.key,
       disabled: item.disabled,
       tabindex: tabStop === item.key ? 0 : -1,
-      style: editing ? undefined :
-        [first ? undefined : gutterStyle, slots.item].filter(Boolean).join(';') || undefined,
+      style: editing ? undefined : inlineStyleText(first ? undefined : gutterStyle, slots.item)
+        || undefined,
       class: editing ? `${prefixCls}-tab-btn` : [
         `${prefixCls}-tab`,
         classes.item,
@@ -372,7 +380,7 @@
       role: 'presentation',
       'data-tabs-cell': item.key,
       'data-ant-tabs-part': 'tab',
-      style: [first ? undefined : gutterStyle, slots.item].filter(Boolean).join(';') || undefined,
+      style: inlineStyleText(first ? undefined : gutterStyle, slots.item) || undefined,
       class: [
         `${prefixCls}-tab`,
         classes.item,
@@ -452,7 +460,14 @@
 </style>
 
 {#snippet value(node: TabsContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
+  {#if typeof node === 'function'}{@render node()}
+  {:else if Array.isArray(node)}<RenderContent value={node} />
+  {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
+{/snippet}
+
+{#snippet tabLabel(item: TabsItem)}
+  {#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render value(item.icon)}</span>
+  {:else if typeof item.icon === 'number'}{item.icon}{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span>
 {/snippet}
 
 {#snippet tabButton(
@@ -463,9 +478,9 @@
 )}
   <button {...attributes} {...overrides}>
     {#if editing}
-      {#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render item.icon()}</span>{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span>
+      {@render tabLabel(item)}
     {:else}
-      <span data-ant-tabs-part="tab-btn" class={`${prefixCls}-tab-btn`}>{#if item.icon}<span data-ant-tabs-part="tab-icon" class={`${prefixCls}-tab-icon`} aria-hidden="true">{@render item.icon()}</span>{/if}<span data-ant-tabs-part="tab-label" class={`${prefixCls}-tab-label`}>{@render value(item.label)}</span></span>
+      <span data-ant-tabs-part="tab-btn" class={`${prefixCls}-tab-btn`}>{@render tabLabel(item)}</span>
     {/if}
   </button>
 {/snippet}
@@ -474,7 +489,7 @@
   data-tabs-source-theme={context.themeClassName ? '' : undefined}
   data-tabs-root-placement={context.rootPlacement}
   data-tabs-centered-vertical={context.centered && (context.rootPlacement === 'left' || context.rootPlacement === 'right') ? '' : undefined}
-  style={[slots.header, bar.style].filter(Boolean).join(';') || undefined}>
+  style={headerStyle}>
   {#if extraLeft}<div data-ant-tabs-part="extra-content" class={`${prefixCls}-extra-content`}>{@render value(extraLeft)}</div>{/if}
   <div bind:this={viewport} data-ant-tabs-part="nav-wrap" class={`${prefixCls}-nav-wrap`}>
     <div bind:this={list} role="tablist" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-orientation={vertical ? 'vertical' : 'horizontal'} tabindex={tabStop === undefined ? 0 : undefined} data-ant-tabs-part="nav-list" class={`${prefixCls}-nav-list`} data-tabs-editable={editable ? '' : undefined} data-tabs-nested={nestedNavigation ? '' : undefined} onkeydown={handleKeydown} onfocusout={handleFocusout}>
@@ -487,7 +502,7 @@
             {@render tabButton(item, true, tabAttributes(item, true, index === 0))}
             {#if isTabsItemRemovable(item, editable)}
               <button type="button" data-ant-tabs-part="tab-remove" class={[`${prefixCls}-tab-remove`, classes.remove]}
-                style={slots.remove} data-tabs-key={item.key}
+                style={removeStyle} data-tabs-key={item.key}
                 aria-label={locale?.removeAriaLabel || 'remove'}
                 tabindex={selectedKey === item.key ? 0 : -1}
                 onclick={event => { void removeTab(item, event); }}>
@@ -507,7 +522,7 @@
         </button>
       {/if}
       <div data-ant-tabs-part="ink-bar" class={[`${prefixCls}-ink-bar`, animation.inkBar && `${prefixCls}-ink-bar-animated`, classes.indicator]} aria-hidden="true"
-        style={[inkBarStyle, slots.indicator].filter(Boolean).join(';') || undefined}
+        style={indicatorStyle}
         hidden={!activeOffset || context.card}></div>
     </div>
   </div>
@@ -515,7 +530,7 @@
     {editable} {locale} more={bar.more} mobile={bar.mobile} rtl={bar.rtl}
       defaultMoreIcon={context.defaultMoreIcon}
     removeIcon={bar.editable?.removeIcon ?? '×'}
-    removeClassName={classes.remove} removeStyle={slots.remove} popupStyle={slots.popup}
+    removeClassName={classes.remove} {removeStyle} popupStyle={slots.popup}
     themeClassName={context.themeClassName} themeStyle={context.themeStyle}
     popupClassName={bar.popupClassName} getPopupContainer={bar.getPopupContainer}
     tabBarGutter={bar.tabBarGutter}

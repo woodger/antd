@@ -1,6 +1,7 @@
 // Builds CSS for the decorative BorderBeam layers. Variable names depend on the prefix, and delays
 // depend on layer order.
-import type { BorderBeamColor, BorderBeamProps } from './border-beam.types';
+import { inlineStyleText } from '../style/inline-style-layers.engine';
+import type { BorderBeamColor, BorderBeamConfig, BorderBeamProps } from './border-beam.types';
 
 export type BorderBeamBorderWidth = readonly [number, number, number, number];
 
@@ -13,7 +14,7 @@ export interface BorderBeamRuntimeOptions extends Pick<
   rootPrefix?: string;
   themeStyle?: string;
   themeOrigin?: HTMLElement;
-  contextStyle?: string;
+  contextStyle?: BorderBeamConfig['style'];
 }
 
 // Uses the integer part of a finite count ≥ 1. Other values produce one layer.
@@ -62,17 +63,19 @@ export function getBorderBeamStyle(
   const insetOffset = outset !== undefined && outset !== null
     ? inset(outset)
     : borderWidth.map(inset).join(' ');
+  const delay = index > 0
+    ? (-(validDuration ? duration : 6) * index) / getBorderBeamCount(options.count)
+    : undefined;
 
-  return [
+  return inlineStyleText(
     options.themeStyle,
     options.contextStyle,
     options.style,
-    gradient && `${variablePrefix}beam-gradient:${gradient}`,
-    validDuration && `${variablePrefix}duration:${duration}s`,
-    lineWidth !== undefined && lineWidth !== null && `${variablePrefix}line-width:${unit(lineWidth)}`,
-    size !== undefined && size !== null && `${variablePrefix}size:${unit(size)}`,
-    index > 0
-      && `${variablePrefix}delay:${(-(validDuration ? duration : 6) * index) / getBorderBeamCount(options.count)}s`,
+    gradient ? `${variablePrefix}beam-gradient:${gradient}` : undefined,
+    validDuration ? `${variablePrefix}duration:${duration}s` : undefined,
+    lineWidth == null ? undefined : `${variablePrefix}line-width:${unit(lineWidth)}`,
+    size == null ? undefined : `${variablePrefix}size:${unit(size)}`,
+    delay === undefined ? undefined : `${variablePrefix}delay:${delay}s`,
     `${variablePrefix}inset-offset:${insetOffset}`
-  ].filter(Boolean).join(';');
+  );
 }

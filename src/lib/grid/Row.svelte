@@ -8,7 +8,7 @@
   import { createBreakpoint } from './grid-breakpoint.model.svelte.js';
   import { provideGridRow } from './grid-context';
   import {
-    getGridMediaQueries, gridGutters, gridHalfGutter, gridResponsiveValue
+    getGridMediaQueries, gridGutters, gridHalfGutter, gridInlineStyle, gridResponsiveValue
   } from './grid.engine';
   import type { RowProps } from './grid.types';
 
@@ -43,6 +43,10 @@
   let justification = $derived(gridResponsiveValue(justify, screens));
   let margin = $derived(gridHalfGutter(gutters[0], true));
   let rowGap = $derived(typeof gutters[1] === 'number' ? `${gutters[1]}px` : gutters[1]);
+  const rowStyle = $derived.by(() => {
+    const layout = margin === undefined ? { rowGap } : { marginInline: margin, rowGap };
+    return gridInlineStyle(componentTheme.style, layout, style);
+  });
   provideGridRow({
     get gutter() {
       return gutters;
@@ -65,15 +69,6 @@
       config.direction === 'rtl' && `${componentPrefix}-rtl`,
       className
     ]}
-  style={[
-      componentTheme.style,
-      margin && `margin-inline:${margin}`,
-      rowGap !== undefined && `row-gap:${rowGap}`,
-      style
-    ].filter(
-      Boolean
-    ).join(
-      ';'
-    )}>
+  style={rowStyle}>
   {@render children?.()}
 </div>

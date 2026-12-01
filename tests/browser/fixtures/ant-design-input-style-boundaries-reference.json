@@ -1,0 +1,28 @@
+{
+  "reference": "./ant-design-input-style-reference.json",
+  "captures": 2,
+  "captureSha256": "0f407a8ccb4de9931275d1fec753d384d70ae1895997d74a27e4465e9cdd291c",
+  "svelteBaselineRevision": "b445d81b",
+  "settings": {
+    "inputStyle": [
+      { "padding": "4px", "paddingLeft": 12 },
+      { "padding": "6px", "paddingLeft": 12 }
+    ],
+    "providerButtonRoot": { "color": "rgb(5, 6, 7)" },
+    "searchButtonRoot": [
+      { "borderRadius": 6 },
+      { "borderRadius": 6, "color": null }
+    ]
+  },
+  "steps": ["initial", "update", "remount-input"],
+  "react": [
+    { "paddingLeft": "12px", "searchButtonColor": "rgb(5, 6, 7)" },
+    { "paddingLeft": "6px", "searchButtonColor": "" },
+    { "paddingLeft": "12px", "searchButtonColor": "" }
+  ],
+  "svelte": [
+    { "paddingLeft": "12px", "searchButtonColor": "rgb(5, 6, 7)" },
+    { "paddingLeft": "12px", "searchButtonColor": "rgb(5, 6, 7)" },
+    { "paddingLeft": "12px", "searchButtonColor": "rgb(5, 6, 7)" }
+  ]
+}

@@ -2,7 +2,8 @@
   import { useStepsComposition } from './steps-composition-context';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { mergeComponentSemantics } from '../style/semantic-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { mergeComponentSemanticLayers } from '../style/semantic-style.engine';
   import { getStepsPrefixCss } from './steps-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -108,7 +109,7 @@
   // Timeline's upstream InternalContext removes Steps semantics while retaining plain root style and class.
   let componentConfig = $derived(composition?.timeline
     ? { style: config.steps?.style } : config.steps);
-  let semantic = $derived(mergeComponentSemantics<keyof StepsSemanticSlots, StepsProps>(
+  let semantic = $derived(mergeComponentSemanticLayers<keyof StepsSemanticSlots, StepsProps>(
     componentConfig,
     info.props,
     ['root', 'item', 'itemWrapper', 'itemIcon', 'itemSection', 'itemHeader',
@@ -211,11 +212,7 @@
       rootClassName,
       classes.root
     ]}
-  style={[componentTheme.style, `--ant-cmp-steps-items-offset:${offset}`, slots.root].filter(
-      Boolean
-    ).join(
-      ';'
-    )}>
+  style={inlineStyleText(componentTheme.style, `--ant-cmp-steps-items-offset:${offset}`, slots.root)}>
   {#each displayed as step, index (step.key)}
     <StepItem prefixCls={componentPrefix} item={step.item} index={step.originIndex >= 0 ? initial + step.originIndex : index} status={statuses[index]} active={index === display.current}
       waveDisabled={!onChange} waveColorSource={variant === 'filled' ? 'color' : null}

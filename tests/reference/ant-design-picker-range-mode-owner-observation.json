@@ -1,0 +1,343 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "now": "2024-06-19T16:20:30Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "repeat": 2,
+    "svelteBaseline": "6508378ce179b2b3e85f61c5fa39547fe8e2cc05"
+  },
+  "scenario": "Select a month in a DatePicker range with mode controlled as [month, month]. The owner synchronously replaces handlers or removes the range from onCalendarChange. Both endpoints are measured. The two panel events use the initiating handler. The mode request uses the currently mounted handler or the last handler if removed.",
+  "react": [
+    {
+      "profile": "range:calendar-month:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-07-19",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "reset",
+          [
+            "month",
+            "month"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "start"
+        ],
+        [
+          "mode",
+          1,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "date",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-07-19"
+        ],
+        [
+          "end",
+          "2024-06-24"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "month 2024-07"
+      ]
+    },
+    {
+      "profile": "range:calendar-month:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-07-19",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "start"
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-07-19 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "date",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "month 2024-07"
+      ]
+    },
+    {
+      "profile": "range:calendar-month:replace-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          [
+            "2024-06-19",
+            "2024-08-24"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          "reset",
+          [
+            "month",
+            "month"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          1,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          [
+            "month",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-19"
+        ],
+        [
+          "end",
+          "2024-08-24"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {},
+      "actions": [
+        "open-end",
+        "month 2024-08"
+      ]
+    },
+    {
+      "profile": "range:calendar-month:unmount-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          [
+            "2024-06-19",
+            "2024-08-24"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          "panel",
+          [
+            "month",
+            "month"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-24 00:00:00"
+          ],
+          [
+            "month",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open-end",
+        "month 2024-08"
+      ]
+    }
+  ],
+  "baselineObservation": "Both replacement profiles deliver the two panel events to revision 1 instead of 0. Both removal profiles read disposed reactive state and emit Svelte derived_inert warnings."
+}

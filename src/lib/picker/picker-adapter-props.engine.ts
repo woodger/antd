@@ -14,3 +14,8 @@ export function pickerAdapterProps<Props extends object, Options extends object>
     }
   }) as Props & Options;
 }
+
+/** Reads the same props receiver used by the picker's normal callback calls. */
+export function pickerCallbackOwner(this: object) {
+  return this;
+}

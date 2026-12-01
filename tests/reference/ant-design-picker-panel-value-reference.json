@@ -1,0 +1,3309 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "serverRecord": {
+      "name": "react-dom-18.3.1.tgz",
+      "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+    },
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1150,
+      "height": 900
+    },
+    "time": "2024-07-08T10:35:52Z",
+    "locale": "en-US",
+    "timezone": "UTC",
+    "captureSha256": "f6171cdece6fd28c7048b5d9052ed672723f695e9aaf361e0d3d0e68327da12c"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "range-scalar-default",
+        "kind": "range",
+        "initialPanel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-03-14",
+            "2024-04-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-06-23"
+              ],
+              "panel",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-03-14",
+            "2024-04-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-03-14"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            1
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-04-14",
+            "2024-05-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-04-14"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-05-23",
+            "2024-06-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-06-23",
+            "2024-07-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-06-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-scalar-default-end-first",
+        "kind": "range",
+        "initialPanel": "scalar",
+        "builtin": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [
+            "May2024",
+            "Jun2024"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "panel",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [
+            "Jun2024",
+            "Jul2024"
+          ],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-06-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [
+            "Feb2024",
+            "Mar2024"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-scalar-default-adjacent",
+        "kind": "range",
+        "initialPanel": "scalar",
+        "adjacent": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-05-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-05-23"
+          ],
+          "cursors": [
+            "2024-04-10",
+            "2024-05-10"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-04-10"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-05-23"
+          ],
+          "cursors": [
+            "2024-05-10",
+            "2024-06-10"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-10"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-05-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-04-10"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-scalar-control",
+        "kind": "range",
+        "panel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-04-10",
+                "2024-06-23"
+              ],
+              "reset",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-06-23"
+              ],
+              "panel",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-02-14"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            1
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-03-14",
+            "2024-04-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-03-14"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-04-14",
+            "2024-05-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-04-14"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-05-23",
+            "2024-06-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-06-23",
+            "2024-07-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-06-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "replace"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-10-26",
+            "2024-11-26"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-10-26",
+            "2024-11-26"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-19",
+                "2024-11-26"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-pair-control",
+        "kind": "range",
+        "panel": "pair"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-04-10",
+                "2024-08-22"
+              ],
+              "reset",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-08-22"
+              ],
+              "panel",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-02-14"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            1
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-09-22"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "replace"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-10-26",
+            "2024-11-26"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-10-26",
+            "2024-11-26"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-19",
+                "2024-11-26"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-19",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-pair-default",
+        "kind": "range",
+        "initialPanel": "pair"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-09-22",
+            "2024-10-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-09-22"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-08-22"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-02-14",
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            1
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-03-14",
+            "2024-04-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-03-14",
+                "2024-08-22"
+              ],
+              "panel",
+              "start",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "datetime-range-scalar-control",
+        "kind": "range",
+        "showTime": true,
+        "panel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-07-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-07-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-07-23"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-08-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-08-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-08-23"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [
+            "2024-09-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-09-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-04-10 07:15:31",
+            "2024-06-23 19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-06-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-range-scalar-default",
+        "kind": "time-range",
+        "initialPanel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 19:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 20:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 11:24:33",
+                "2024-06-23 20:42:54"
+              ],
+              "panel",
+              "end",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 20:42:54"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 21:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 11:24:33",
+                "2024-06-23 21:42:54"
+              ],
+              "panel",
+              "end",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 21:42:54"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 22:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 11:24:33",
+                "2024-06-23 22:42:54"
+              ],
+              "panel",
+              "end",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 11:24:33",
+                "2024-06-23 19:42:54"
+              ],
+              "reset",
+              "end",
+              [
+                "time",
+                "time"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-range-scalar-control",
+        "kind": "time-range",
+        "panel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-02-14 11:24:33"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-04-10 07:15:31",
+                "2024-06-23 19:42:54"
+              ],
+              "reset",
+              "start",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-02-14 11:24:33"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 12:24:33",
+                "2024-06-23 19:42:54"
+              ],
+              "panel",
+              "start",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-02-14 11:24:33"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-02-14 11:24:33"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 12:24:33",
+                "2024-06-23 19:42:54"
+              ],
+              "panel",
+              "start",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-02-14 11:24:33"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14 12:24:33",
+                "2024-06-23 19:42:54"
+              ],
+              "panel",
+              "start",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-04-10 07:15:31",
+                "2024-06-23 19:42:54"
+              ],
+              "reset",
+              "start",
+              [
+                "time",
+                "time"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 19:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "replace"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-10-26 21:41:57"
+          ],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-null-default-selection",
+        "kind": "date",
+        "empty": true,
+        "initialPanel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "cursors": [
+            "2024-02-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "cursors": [
+            "2024-03-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              "2024-03-14",
+              "panel",
+              null,
+              "date"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "outside"
+          ],
+          "focus": "probe-outside",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "cursors": [
+            "2024-02-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              "2024-02-14",
+              "reset",
+              null,
+              "date"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-omitted",
+        "kind": "date"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [
+            "2024-04-10"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [
+            "2024-05-10"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              "2024-05-10",
+              "panel",
+              null,
+              "date"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-omitted",
+        "kind": "range"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-05-23",
+            "2024-06-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-04-10",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-06-23",
+            "2024-07-23"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-04-10",
+                "2024-06-23"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-omitted",
+        "kind": "time"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "07:15:31"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31"
+          ],
+          "cursors": [
+            "2024-04-10 07:15:31"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "07:15:31"
+          ],
+          "cursors": [
+            "2024-04-10 08:15:31"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              "2024-04-10 08:15:31",
+              "panel",
+              null,
+              "time"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-omitted",
+        "kind": "time-range"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 19:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "07:15:31",
+            "19:42:54"
+          ],
+          "cursors": [
+            "2024-06-23 20:42:54"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-04-10 07:15:31",
+                "2024-06-23 20:42:54"
+              ],
+              "panel",
+              "end",
+              [
+                "time",
+                "time"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "profile": {
+        "id": "date-null-default-panel",
+        "kind": "date",
+        "initialPanel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of null (reading '0')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-null-controlled-panel",
+        "kind": "date",
+        "panel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "pickerValue is not iterable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-null-default-panel",
+        "kind": "range",
+        "initialPanel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of null (reading '0')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-null-controlled-panel",
+        "kind": "range",
+        "panel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "pickerValue is not iterable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-null-default-panel",
+        "kind": "time",
+        "initialPanel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of null (reading '0')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-null-controlled-panel",
+        "kind": "time",
+        "panel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "pickerValue is not iterable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-null-default-panel",
+        "kind": "time-range",
+        "initialPanel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of null (reading '0')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-null-controlled-panel",
+        "kind": "time-range",
+        "panel": "null"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "pickerValue is not iterable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-release",
+        "kind": "date",
+        "panel": "scalar"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [
+            "2024-02-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              "2024-04-10",
+              "reset",
+              null,
+              "date"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-start",
+          "open": true,
+          "values": [
+            "2024-04-10"
+          ],
+          "cursors": [
+            "2024-02-14"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              "2024-03-14",
+              "panel",
+              null,
+              "date"
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "release"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of undefined (reading 'hour')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-release",
+        "kind": "range",
+        "panel": "pair"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-09-22"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "release"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of undefined (reading 'hour')"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-release-end",
+        "kind": "range",
+        "panel": "pair"
+      },
+      "frames": [
+        {
+          "step": [
+            "initial"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-05-23"
+              ],
+              "reset",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "next",
+            0
+          ],
+          "focus": "probe-end",
+          "open": true,
+          "values": [
+            "2024-04-10",
+            "2024-06-23"
+          ],
+          "cursors": [
+            "2024-08-22",
+            "2024-09-22"
+          ],
+          "headers": [],
+          "events": [
+            [
+              "picker",
+              [
+                "2024-02-14",
+                "2024-09-22"
+              ],
+              "panel",
+              "end",
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ],
+          "mounted": true,
+          "errors": []
+        },
+        {
+          "step": [
+            "owner",
+            "scalar"
+          ],
+          "focus": "body",
+          "open": false,
+          "values": [],
+          "cursors": [],
+          "headers": [],
+          "events": [],
+          "mounted": false,
+          "errors": [
+            [
+              "TypeError",
+              "Cannot read properties of undefined (reading 'hour')"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ssr": [
+    {
+      "id": "range-scalar-default",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "range-scalar-default-end-first",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "range-scalar-default-adjacent",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "range-scalar-control",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "range-pair-control",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "range-pair-default",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "datetime-range-scalar-control",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "clock-range-scalar-default",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "clock-range-scalar-control",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "single-null-default-selection",
+      "errors": [],
+      "editors": 1
+    },
+    {
+      "id": "date-omitted",
+      "errors": [],
+      "editors": 1
+    },
+    {
+      "id": "range-omitted",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "time-omitted",
+      "errors": [],
+      "editors": 1
+    },
+    {
+      "id": "time-range-omitted",
+      "errors": [],
+      "editors": 2
+    },
+    {
+      "id": "date-null-default-panel",
+      "errors": [
+        [
+          "TypeError",
+          "Cannot read properties of null (reading '0')"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "date-null-controlled-panel",
+      "errors": [
+        [
+          "TypeError",
+          "pickerValue is not iterable"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "range-null-default-panel",
+      "errors": [
+        [
+          "TypeError",
+          "Cannot read properties of null (reading '0')"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "range-null-controlled-panel",
+      "errors": [
+        [
+          "TypeError",
+          "pickerValue is not iterable"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "time-null-default-panel",
+      "errors": [
+        [
+          "TypeError",
+          "Cannot read properties of null (reading '0')"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "time-null-controlled-panel",
+      "errors": [
+        [
+          "TypeError",
+          "pickerValue is not iterable"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "time-range-null-default-panel",
+      "errors": [
+        [
+          "TypeError",
+          "Cannot read properties of null (reading '0')"
+        ]
+      ],
+      "editors": 0
+    },
+    {
+      "id": "time-range-null-controlled-panel",
+      "errors": [
+        [
+          "TypeError",
+          "pickerValue is not iterable"
+        ]
+      ],
+      "editors": 0
+    }
+  ]
+}

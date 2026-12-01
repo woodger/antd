@@ -1,13 +1,16 @@
 import type { Dayjs } from 'dayjs';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
-import type { HTMLInputAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import type { InputContent } from '../input/input.types';
-import type { ComponentSize } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { PickerLocale } from './picker-locale.types';
 import type { RangePickerProps } from './range-picker.types';
 import type { TimePickerColumnType } from './time-picker.types';
-import type { DatePickerComponents, DatePickerPanelNavigation } from './picker-components.types';
+import type {
+  DatePickerComponents, DatePickerEditorElement, DatePickerPanelNavigation
+} from './picker-components.types';
 export type DatePickerLocale = {
   lang: Partial<PickerLocale>;
   timePickerLocale?: { placeholder?: string; rangePlaceholder?: [string, string]; };
@@ -24,7 +27,7 @@ export type DatePickerFormat<DateType extends object = Dayjs> = string | ((value
 export interface DatePickerFormatConfig { format: string; type?: 'mask'; }
 /** Shortcut for selecting one date from a supplied or lazy value. */
 export interface DatePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: DateType | (() => DateType);
 }
 /** OriginNode keeps the standard native button. A renderer replaces it entirely. */
@@ -66,38 +69,48 @@ export interface DatePickerTimeConfig<DateType extends object = Dayjs> {
   /** Value for the panel. The field's Now prop governs visibility. */
   showNow?: boolean;
 }
-export interface DatePickerPopupSlots {
-  root?: string;
-  header?: string;
-  body?: string;
-  content?: string;
-  item?: string;
-  footer?: string;
-  container?: string;
+export interface DatePickerPopupSlots<Value = string> {
+  root?: Value;
+  header?: Value;
+  body?: Value;
+  content?: Value;
+  item?: Value;
+  footer?: Value;
+  container?: Value;
 }
 
-export interface DatePickerSlots {
-  root?: string;
-  prefix?: string;
-  input?: string;
-  suffix?: string;
+export interface DatePickerSlots<Value = string> {
+  root?: Value;
+  prefix?: Value;
+  input?: Value;
+  suffix?: Value;
   /** A string sets popup.root. */
-  popup?: string | DatePickerPopupSlots;
+  popup?: string | DatePickerPopupSlots<Value>;
 }
 
 /** Custom slot class or CSS. The callback receives the actual field props. */
-export type DatePickerSemantic<Props extends object = DatePickerProps> = DatePickerSlots
-  | ((info: { props: Props; }) => DatePickerSlots | undefined);
+export type DatePickerSemantic<Props extends object = DatePickerProps, Value = string> =
+  DatePickerSlots<Value> | ((info: { props: Props; }) => DatePickerSlots<Value> | undefined);
 
 export type DatePickerAllowClear = boolean | { clearIcon?: InputContent; };
+
+/** Focus in the picker editor or within its popup panel. */
+export type DatePickerFocusEvent = FocusEvent & { currentTarget: EventTarget & HTMLElement; };
+/** Single and multiple pickers pass empty info. RangePicker supplies the boundary. */
+export type DatePickerFocusHandler<Info = Record<string, never>> =
+  (event: DatePickerFocusEvent, info: Info) => void;
+/** A native keyboard event from the picker input or replacement textarea. */
+export type DatePickerKeyboardEvent = KeyboardEvent & {
+  currentTarget: EventTarget & DatePickerEditorElement;
+};
 
 /** Shared DatePicker and RangePicker semantics. A nested provider replaces the object. */
 export interface DatePickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: DatePickerProps['variant'];
   classNames?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps>;
-  styles?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps>;
+  styles?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps, CSSStyle>;
   suffixIcon?: InputContent;
   allowClear?: DatePickerAllowClear;
 }
@@ -105,8 +118,9 @@ export interface DatePickerConfig {
 export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   HTMLInputAttributes,
   'value' | 'defaultValue' | 'size' | 'type' | 'children' | 'prefix' | 'multiple'
-    | 'onchange' | 'oninput' | 'onselect'
+    | 'onchange' | 'oninput' | 'onselect' | 'style'
 >, DatePickerPanelNavigation, Omit<DatePickerTimeConfig<DateType>, 'format'> {
+  style?: CSSStyle;
   multiple?: false;
   /** Calendar period or time selection. @defaultValue 'date' */
   picker?: DatePickerPicker | 'time';
@@ -115,7 +129,7 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   /** Controlled date or null. The component leaves application UTC serialization to the owner. */
   value?: DateType | null;
   /** Initial local date when value is omitted. */
-  defaultValue?: DateType;
+  defaultValue?: DateType | null;
   /** The local picker owner overrides ConfigProvider.prefixCls for both the field and panel. */
   prefixCls?: string;
   /** Time columns for picker=date. The week, month, year, and quarter modes ignore this option. @defaultValue false */
@@ -124,10 +138,10 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   showWeek?: boolean;
   /** The first format determines display. Additional string formats are accepted for parsing. A type=mask object enables numeric sections. */
   format?: DatePickerFormat<DateType> | DatePickerFormat<DateType>[] | DatePickerFormatConfig;
-  /** Initial panel date, reapplied whenever the popup opens. */
-  defaultPickerValue?: DateType;
-  /** Controlled panel date, independent of the selected value. */
-  pickerValue?: DateType;
+  /** Initial panel date, reapplied whenever the popup opens. Null uses the normal fallback. */
+  defaultPickerValue?: DateType | null;
+  /** Controlled panel date, independent of the selected value. Null uses the local panel date. */
+  pickerValue?: DateType | null;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
@@ -166,6 +180,20 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   ) => void;
   onOpenChange?: (open: boolean) => void;
   onPanelChange?: (value: DateType, mode: DatePickerMode) => void;
+  /** Reports editor and panel focus, including moves within the picker. */
+  onFocus?: DatePickerFocusHandler;
+  /** Reports editor and panel blur, including moves within the picker. */
+  onBlur?: DatePickerFocusHandler;
+  /** Reports a native keyboard event from the editor. */
+  onKeyDown?: (event: DatePickerKeyboardEvent) => void;
+  /** Reports a selector click after focus and the open request. */
+  onClick?: HTMLAttributes<HTMLDivElement>['onclick'];
+  /** Reports a selector mouse press. Adornments preserve the current focus. */
+  onMouseDown?: HTMLAttributes<HTMLDivElement>['onmousedown'];
+  /** Reports when the pointer enters the selector. */
+  onMouseEnter?: HTMLAttributes<HTMLDivElement>['onmouseenter'];
+  /** Reports when the pointer leaves the selector. */
+  onMouseLeave?: HTMLAttributes<HTMLDivElement>['onmouseleave'];
   /** Date shortcut with a string or Snippet label. */
   presets?: readonly DatePickerPreset<DateType>[];
   /** Temporarily displays a date on hover without changing the selected value. @defaultValue 'hover' */
@@ -178,6 +206,8 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   renderExtraFooter?: Snippet<[DatePickerMode]>;
   /** Defaults to bottomLeft in LTR and bottomRight in RTL, matching rc-picker. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
+  /** Defaults to the provider's slide-up. An explicit undefined or empty name disables it. */
+  transitionName?: string;
   /** Overlays settings on the selected placement entry and replaces its nested overflow object. */
   popupAlign?: DatePickerPopupAlign;
   /** Replaces the built-in placements map, including when passed an empty object. */
@@ -187,7 +217,7 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   class?: string;
   rootClassName?: string;
   classNames?: DatePickerSemantic<DatePickerProps<DateType>>;
-  styles?: DatePickerSemantic<DatePickerProps<DateType>>;
+  styles?: DatePickerSemantic<DatePickerProps<DateType>, CSSStyle>;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -228,7 +258,7 @@ export interface DatePickerMultipleProps<DateType extends object = Dayjs> extend
   ): void;
   onOk?: (value: DateType[]) => void;
   classNames?: DatePickerSemantic<DatePickerMultipleProps<DateType>>;
-  styles?: DatePickerSemantic<DatePickerMultipleProps<DateType>>;
+  styles?: DatePickerSemantic<DatePickerMultipleProps<DateType>, CSSStyle>;
 }
 
 type SelectionField = 'value' | 'defaultValue' | 'showTime' | 'onChange'

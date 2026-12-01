@@ -1,0 +1,314 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "rcCascader": "1.22.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "eaba959bee992cdba57703924aa3a9644b08bc1c"
+  },
+  "scenario": "Move through the editor or custom trigger, its own popup options and back. The nested profile places the popup DOM within the field. The disabled profile moves across the native selector.",
+  "react": [
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "popup": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "within-popup": [],
+        "return": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": false,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "editor"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "popup": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "within-popup": [],
+        "return": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": false,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "nested"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "popup": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "within-popup": [],
+        "return": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": true,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "root"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "root-own"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          },
+          {
+            "listener": "native",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          },
+          {
+            "listener": "native",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "disabled"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "owner",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "owner",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ]
+      },
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default"
+      },
+      "steps": {
+        "enter": [],
+        "popup": [],
+        "within-popup": [],
+        "return": [],
+        "outside": [],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": false,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "editor"
+      },
+      "steps": {
+        "enter": [],
+        "popup": [],
+        "within-popup": [],
+        "return": [],
+        "outside": [],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": false,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "nested"
+      },
+      "steps": {
+        "enter": [],
+        "popup": [],
+        "within-popup": [],
+        "return": [],
+        "outside": [],
+        "direct-popup": [],
+        "exit-popup": []
+      },
+      "popupInside": true,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "root"
+      },
+      "steps": {
+        "enter": [],
+        "outside": []
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "root-own"
+      },
+      "steps": {
+        "enter": [
+          {
+            "listener": "native",
+            "type": "mouseenter",
+            "owner": true
+          }
+        ],
+        "outside": [
+          {
+            "listener": "native",
+            "type": "mouseleave",
+            "owner": true
+          }
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "disabled"
+      },
+      "steps": {
+        "enter": [],
+        "outside": []
+      },
+      "diagnostics": []
+    }
+  ]
+}

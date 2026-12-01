@@ -4,7 +4,8 @@
   import { getSplitterPrefixCss } from './splitter-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { getSplitterAria, splitterDraggerClasses } from './splitter.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { getSplitterAria, splitterDraggerClasses, splitterDraggerStyles } from './splitter.engine';
   import { observeSplitterSize } from './splitter.dom';
   import { createSplitterModel } from './splitter.model.svelte.js';
   import { spaceOrientation } from '../space/space.engine';
@@ -15,6 +16,7 @@
   let {
     prefixCls,
     items = [],
+    children,
     orientation,
     vertical,
     lazy = false,
@@ -52,6 +54,7 @@
     props: {
       prefixCls,
       items,
+      ...(children === undefined ? {} : { children }),
       orientation: actualOrientation,
       vertical: isVertical,
       lazy,
@@ -79,6 +82,7 @@
   let localClasses = $derived(resolve(classNames) ?? {});
   let contextStyles = $derived(resolve(config.splitter?.styles) ?? {});
   let localStyles = $derived(resolve(styles) ?? {});
+  let panelStyle = $derived(mergeInlineStyleLayers(contextStyles.panel, localStyles.panel));
   let draggerClass = $derived({
     default: [
       splitterDraggerClasses(contextClasses.dragger).default,
@@ -89,13 +93,7 @@
       splitterDraggerClasses(localClasses.dragger).active
     ].filter(Boolean).join(' ')
   });
-  let draggerStyle = $derived({
-    default: [
-      contextStyles.dragger?.default,
-      localStyles.dragger?.default
-    ].filter(Boolean).join(';'),
-    active: [contextStyles.dragger?.active, localStyles.dragger?.active].filter(Boolean).join(';')
-  });
+  let draggerStyle = $derived(splitterDraggerStyles(contextStyles.dragger, localStyles.dragger));
 
   $effect(() => {
     if (!nativeElement) {
@@ -123,9 +121,9 @@
     config.splitter?.class,
     'ant-splitter-css-var'
   ]}
-  style={[
+  style={inlineStyleText(
     componentTheme.style, contextStyles.root, config.splitter?.style, localStyles.root, style
-  ].filter(Boolean).join(';')}
+  )}
 >
   {#each model.items as panel, index}
     <SplitterPanel
@@ -133,7 +131,7 @@
       {panel}
       size={model.sizes.panels[index]}
       class={[contextClasses.panel, localClasses.panel].filter(Boolean).join(' ')}
-      style={[contextStyles.panel, localStyles.panel].filter(Boolean).join(';')}
+      style={panelStyle}
       motion={Boolean(collapsible?.motion && model.movingIndex === undefined)}
       destroyOnHidden={panel.destroyOnHidden ?? destroyOnHidden}
     />

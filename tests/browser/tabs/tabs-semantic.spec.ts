@@ -1,6 +1,21 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tabs-semantic-reference.json' with { type: 'json' };
+import indicatorReference from '../fixtures/ant-design-tab-indicator-width-reference.json'
+  with { type: 'json' };
+
+type Metrics = (typeof reference.cases)[number]['metrics'];
+type IndicatorFrame = (typeof indicatorReference.cases)[number]['frames'][number];
+
+/** Compares automatic indicator width with the rendered active tab. */
+function expectedLayout(metrics: Metrics, frame: IndicatorFrame | undefined) {
+  if (!frame || !metrics.indicator) {
+    return metrics;
+  }
+
+  const { width: _width, ...indicator } = metrics.indicator;
+  return { ...metrics, indicator: { ...indicator, widthDelta: frame.indicator - frame.active } };
+}
 
 async function check(page: Page, name: string, value = true) {
   await page.getByLabel(name, { exact: true }).evaluate((element, checked) => {
@@ -18,6 +33,8 @@ test.beforeEach(async ({ page }) => {
 for (const sample of reference.cases) {
   test(`semantic slots and global settings match the official source for ${sample.name}`,
     async ({ page }) => {
+      const geometry = indicatorReference.cases.find(entry => entry.name === sample.name);
+      const indicatorFrame = geometry?.frames[0];
       await check(page, 'Mount semantic Tabs', false);
       await page.getByLabel('Tabs semantic reference', { exact: true }).selectOption(sample.name);
       await check(page, 'Mount semantic Tabs');
@@ -26,7 +43,7 @@ for (const sample of reference.cases) {
       await more.press('ArrowDown');
 
       await expect(page.getByRole('listbox', { name: 'expanded dropdown', exact: true })).toBeVisible();
-      const capture = () => page.evaluate(() => {
+      const capture = () => page.evaluate(measureWidthDelta => {
         const root = document.getElementById('tabs-semantic-main')!;
         const surface = Array.from(document.querySelectorAll<HTMLElement>('.ant-tabs-dropdown'))
           .find(element => element.getClientRects().length)!;
@@ -61,8 +78,20 @@ for (const sample of reference.cases) {
             getComputedStyle(element)[name as keyof CSSStyleDeclaration]
           ])) : null
         ]));
-        if (metrics.indicator && nodes.indicator instanceof HTMLElement)
+        if (metrics.indicator && nodes.indicator instanceof HTMLElement) {
           metrics.indicator.transform = nodes.indicator.style.transform;
+          if (measureWidthDelta) {
+            const active = root.querySelector('.ant-tabs-tab-active');
+            delete metrics.indicator.width;
+            const cellStyle = document.createElement('span').style;
+            if (active) {
+              cellStyle.width = `${active.getBoundingClientRect().width}px`;
+            }
+            const width = nodes.indicator.style.width;
+            metrics.indicator.widthDelta = width && cellStyle.width
+              ? Number.parseFloat(width) - Number.parseFloat(cellStyle.width) : null;
+          }
+        }
         const icon = (element: Element | null) => element ? {
           text: element.textContent,
           paths: Array.from(element.querySelectorAll('path'), path => path.getAttribute('d'))
@@ -77,11 +106,11 @@ for (const sample of reference.cases) {
           },
           info: (Reflect.get(window, 'tabsSemanticInfo') ?? []).slice(-4)
         };
-      });
+      }, indicatorFrame !== undefined);
 
       await expect.poll(capture).toEqual({
         classes: sample.classes,
-        metrics: sample.metrics,
+        metrics: expectedLayout(sample.metrics, indicatorFrame),
         icons: sample.icons,
         info: sample.info
       });

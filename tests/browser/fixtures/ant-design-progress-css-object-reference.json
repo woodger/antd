@@ -1,0 +1,1675 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "8fd3109f1fe05aacc0448a4522cd4b8e20b48ecd697062637b158ea3a95952e9"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "name": "line",
+        "props": {
+          "size": [
+            260,
+            12
+          ],
+          "percent": 65,
+          "strokeColor": "#2869ab",
+          "railColor": "#c6d8e1",
+          "success": {
+            "percent": 24,
+            "strokeColor": "#39784b"
+          }
+        }
+      },
+      {
+        "name": "steps",
+        "props": {
+          "steps": 5,
+          "size": [
+            260,
+            12
+          ],
+          "percent": 60,
+          "strokeColor": [
+            "#2869ab",
+            "#39784b",
+            "#7982af"
+          ],
+          "railColor": "#c6d8e1"
+        }
+      },
+      {
+        "name": "circle",
+        "props": {
+          "type": "circle",
+          "size": 92,
+          "percent": 70,
+          "strokeColor": "#2869ab",
+          "railColor": "#c6d8e1",
+          "success": {
+            "percent": 21,
+            "strokeColor": "#39784b"
+          }
+        }
+      },
+      {
+        "name": "dashboard",
+        "props": {
+          "type": "dashboard",
+          "size": 92,
+          "percent": 70,
+          "strokeColor": {
+            "0%": "#2869ab",
+            "100%": "#39784b"
+          }
+        }
+      },
+      {
+        "name": "circle-steps",
+        "props": {
+          "type": "circle",
+          "steps": {
+            "count": 5,
+            "gap": 4
+          },
+          "size": 92,
+          "percent": 60,
+          "strokeColor": "#2869ab",
+          "railColor": "#c6d8e1"
+        }
+      },
+      {
+        "name": "mini",
+        "props": {
+          "type": "circle",
+          "size": 18,
+          "percent": 30
+        }
+      }
+    ],
+    "provider": {
+      "style": {
+        "outlineOffset": 4,
+        "--probe-context": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 2,
+          "--probe-root": "yes"
+        },
+        "body": {
+          "outlineOffset": 4,
+          "opacity": 0.93
+        },
+        "rail": {
+          "outlineOffset": 4,
+          "opacity": 0.7
+        },
+        "track": {
+          "outlineOffset": 4,
+          "opacity": 0.8
+        },
+        "indicator": {
+          "outlineOffset": 4,
+          "fontWeight": 500
+        }
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "--probe-owner": "local"
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 6
+          },
+          "body": {
+            "outlineOffset": 0,
+            "--probe-owner": "body"
+          },
+          "rail": {
+            "opacity": 0.5,
+            "strokeOpacity": 0.7
+          },
+          "track": {
+            "opacity": 0.9,
+            "outlineOffset": 0,
+            "strokeOpacity": 0.6
+          },
+          "indicator": {
+            "fontWeight": 600,
+            "outlineOffset": 0
+          }
+        },
+        "line": {
+          "body": {
+            "width": 240
+          },
+          "rail": {
+            "height": 0
+          },
+          "track": {
+            "height": 0
+          }
+        },
+        "circle": {
+          "body": {
+            "width": 84
+          },
+          "rail": {
+            "fillOpacity": 0.25
+          },
+          "track": {
+            "fillOpacity": 0.25
+          }
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "--probe-owner": ""
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 6
+          },
+          "body": {
+            "outlineOffset": null,
+            "--probe-owner": ""
+          },
+          "rail": {
+            "opacity": null,
+            "strokeOpacity": null
+          },
+          "track": {
+            "opacity": null,
+            "outlineOffset": null,
+            "strokeOpacity": null
+          },
+          "indicator": {
+            "fontWeight": null,
+            "outlineOffset": null
+          }
+        },
+        "line": {
+          "body": {
+            "width": null
+          },
+          "rail": {
+            "height": null
+          },
+          "track": {
+            "height": null
+          }
+        },
+        "circle": {
+          "body": {
+            "width": null
+          },
+          "rail": {
+            "fillOpacity": null
+          },
+          "track": {
+            "fillOpacity": null
+          }
+        }
+      },
+      {
+        "direct": {},
+        "slots": {},
+        "circle": {},
+        "line": {}
+      }
+    ],
+    "parts": {
+      "#probe-line .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-line .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-line .probe-rail": [
+        "height",
+        "opacity",
+        "outline-offset"
+      ],
+      "#probe-line .probe-track": [
+        "height",
+        "opacity",
+        "outline-offset"
+      ],
+      ".probe-indicator-line": [
+        "font-weight",
+        "outline-offset"
+      ],
+      "#probe-steps .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-steps .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-steps .probe-rail": [
+        "height",
+        "opacity",
+        "outline-offset"
+      ],
+      "#probe-steps .probe-track": [
+        "height",
+        "opacity",
+        "outline-offset"
+      ],
+      ".probe-indicator-steps": [
+        "font-weight",
+        "outline-offset"
+      ],
+      "#probe-circle .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-circle .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-circle .probe-rail": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      "#probe-circle .probe-track": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      ".probe-indicator-circle": [
+        "font-weight",
+        "outline-offset"
+      ],
+      "#probe-dashboard .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-dashboard .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-dashboard .probe-rail": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      "#probe-dashboard .probe-track": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      ".probe-indicator-dashboard": [
+        "font-weight",
+        "outline-offset"
+      ],
+      "#probe-circle-steps .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-circle-steps .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-circle-steps .probe-rail": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      "#probe-circle-steps .probe-track": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset",
+        "fill-opacity"
+      ],
+      ".probe-indicator-circle-steps": [
+        "font-weight",
+        "outline-offset"
+      ],
+      "#probe-mini .probe-root": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-context",
+        "--probe-owner"
+      ],
+      "#probe-mini .probe-body": [
+        "width",
+        "outline-offset",
+        "opacity",
+        "--probe-owner"
+      ],
+      "#probe-mini .probe-rail": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset"
+      ],
+      "#probe-mini .probe-track": [
+        "opacity",
+        "stroke-opacity",
+        "outline-offset"
+      ],
+      ".probe-indicator-mini": [
+        "font-weight",
+        "outline-offset"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        "#probe-line .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-body": [
+          {
+            "own": {
+              "width": "240px",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-rail": [
+          {
+            "own": {
+              "height": "0px",
+              "opacity": "0.5",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-track": [
+          {
+            "own": {
+              "height": "0px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "0px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-line": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-rail": [],
+        "#probe-steps .probe-track": [
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.9",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-steps": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-body": [
+          {
+            "own": {
+              "width": "84px",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.5",
+              "stroke-opacity": "0.7",
+              "outline-offset": "4px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-track": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-body": [
+          {
+            "own": {
+              "width": "84px",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.5",
+              "stroke-opacity": "0.7",
+              "outline-offset": "4px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-track": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-dashboard": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-body": [
+          {
+            "own": {
+              "width": "84px",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-rail": [],
+        "#probe-circle-steps .probe-track": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px",
+              "fill-opacity": "0.25"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle-steps": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-root": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-body": [
+          {
+            "own": {
+              "width": "18px",
+              "outline-offset": "0px",
+              "opacity": "0.93",
+              "--probe-owner": "body"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.5",
+              "stroke-opacity": "0.7",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-track": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "stroke-opacity": "0.6",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-mini": [
+          {
+            "own": {
+              "font-weight": "600",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "editor": {
+          "same": true,
+          "focus": true,
+          "value": "Edited",
+          "selection": [
+            1,
+            4
+          ]
+        },
+        "labels": [
+          "65%",
+          "60%",
+          "70%",
+          "70%",
+          "60%",
+          "30%"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-line .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-rail": [
+          {
+            "own": {
+              "height": "",
+              "opacity": "",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-track": [
+          {
+            "own": {
+              "height": "",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-line": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-rail": [],
+        "#probe-steps .probe-track": [
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-steps": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-rail": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-track": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-rail": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-track": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-dashboard": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-rail": [],
+        "#probe-circle-steps .probe-track": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "",
+              "fill-opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle-steps": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-root": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-body": [
+          {
+            "own": {
+              "width": "18px",
+              "outline-offset": "",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-rail": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-track": [
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "stroke-opacity": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-mini": [
+          {
+            "own": {
+              "font-weight": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "editor": {
+          "same": true,
+          "focus": true,
+          "value": "Edited",
+          "selection": [
+            1,
+            4
+          ]
+        },
+        "labels": [
+          "65%",
+          "60%",
+          "70%",
+          "70%",
+          "60%",
+          "30%"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-line .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-body": [
+          {
+            "own": {
+              "width": "260px",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-rail": [
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.7",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-line .probe-track": [
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-line": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-body": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-steps .probe-rail": [],
+        "#probe-steps .probe-track": [
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "12px",
+              "opacity": "0.8",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-steps": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-body": [
+          {
+            "own": {
+              "width": "92px",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.7",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle .probe-track": [
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-body": [
+          {
+            "own": {
+              "width": "92px",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.7",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        "#probe-dashboard .probe-track": [
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-dashboard": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-body": [
+          {
+            "own": {
+              "width": "92px",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-circle-steps .probe-rail": [],
+        "#probe-circle-steps .probe-track": [
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px",
+              "fill-opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-circle-steps": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-root": [
+          {
+            "own": {
+              "outline-offset": "4px",
+              "--probe-root": "yes",
+              "--probe-context": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-body": [
+          {
+            "own": {
+              "width": "18px",
+              "outline-offset": "4px",
+              "opacity": "0.93",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-rail": [
+          {
+            "own": {
+              "opacity": "0.7",
+              "stroke-opacity": "",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        "#probe-mini .probe-track": [
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.8",
+              "stroke-opacity": "",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-indicator-mini": [
+          {
+            "own": {
+              "font-weight": "500",
+              "outline-offset": "4px"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "editor": {
+          "same": true,
+          "focus": true,
+          "value": "Edited",
+          "selection": [
+            1,
+            4
+          ]
+        },
+        "labels": [
+          "65%",
+          "60%",
+          "70%",
+          "70%",
+          "60%",
+          "30%"
+        ]
+      }
+    }
+  ]
+}

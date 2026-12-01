@@ -4,8 +4,8 @@ import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 import type { SelectComponents } from '../select/select-components.types';
 import type {
-  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupRender, SelectRef,
-  SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
+  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupAlign,
+  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
 } from '../select/select.types';
 
 /** Shared Select methods. nativeElement and inputElement remain separate bindable props. */
@@ -34,7 +34,8 @@ export interface AutoCompleteOption {
   disabled?: boolean;
   title?: string;
   class?: string;
-  style?: string;
+  /** Inline CSS for the option. Authored properties take precedence over styles.popup.listItem. */
+  style?: SelectStyle;
 }
 export interface AutoCompleteGroup {
   label?: string | number | Snippet;
@@ -56,6 +57,9 @@ export interface AutoCompleteInput {
     | 'value'
     | 'name'
     | 'placeholder'
+    | 'maxlength'
+    | 'autofocus'
+    | 'tabindex'
     | 'disabled'
     | 'required'
     | 'readonly'
@@ -130,6 +134,26 @@ export interface AutoCompleteProps<
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
+  /** Include focus to request opening whenever the control receives focus. */
+  showAction?: SelectProps['showAction'];
+  /** Focus the editor when it mounts. A native autofocus attribute takes precedence. */
+  autoFocus?: SelectProps['autoFocus'];
+  /** Tab order of the editor. A native tabindex attribute takes precedence. */
+  tabIndex?: SelectProps['tabIndex'];
+  /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
+  animation?: string;
+  /** Undefined uses the shared slide-up name. An empty string disables named motion. */
+  transitionName?: string;
+  /** Inherited option consumed by rc-select 1.10.1 without starting choice motion. */
+  choiceTransitionName?: SelectProps['choiceTransitionName'];
+  /** Physical popup corner. Defaults to bottomLeft or bottomRight in RTL. */
+  placement?: SelectProps['placement'];
+  /** Shallow overrides for the alignment entry selected by placement. */
+  popupAlign?: SelectPopupAlign;
+  /** Replaces the built-in placement map, including when supplied as an empty object. */
+  builtinPlacements?: Readonly<Record<string, SelectPopupAlign>>;
+  /** Local writing direction. Undefined inherits ConfigProvider. */
+  direction?: SelectProps['direction'];
   /** Inherits ConfigProvider.select. The combobox stays editable when false. */
   showSearch?: boolean | AutoCompleteSearchConfig<OptionType>;
   /** Free typing and selection. Clearing can emit undefined followed by an empty string. */
@@ -142,8 +166,14 @@ export interface AutoCompleteProps<
   onInputKeyDown?: (event: KeyboardEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
   onKeyUp?: (event: KeyboardEvent) => void;
+  /** Receives native clicks on the selector or authored root. */
   onClick?: (event: MouseEvent) => void;
+  /** Receives native presses on the standard selector and in the popup. */
   onMouseDown?: (event: MouseEvent) => void;
+  /** Entering the selector root from outside the field, including from its popup. */
+  onMouseEnter?: SelectProps['onMouseEnter'];
+  /** Leaving the selector root, including when moving into its popup. */
+  onMouseLeave?: SelectProps['onMouseLeave'];
   onFocus?: (event: FocusEvent) => void;
   onBlur?: (event: FocusEvent) => void;
   onPopupScroll?: HTMLAttributes<HTMLDivElement>['onscroll'];
@@ -168,6 +198,8 @@ export interface AutoCompleteProps<
   /** Estimated height before measurement. Defaults to token.controlHeight, and 0 disables windowing. */
   listItemHeight?: number;
   showScrollBar?: boolean | 'optional';
+  /** Native editor length limit. An explicit maxlength or authored editor attribute takes precedence. */
+  maxLength?: number;
   /** Most recent active value in a microtask. null means no active row. */
   onActive?: (value: string | null) => void;
   size?: ComponentSize;
@@ -189,6 +221,8 @@ export interface AutoCompleteProps<
   style?: SelectStyle | null;
   /** The pure producer also runs while closed and during SSR. A nullish result leaves the popup empty. */
   popupRender?: SelectPopupRender;
+  /** Direct popup-root style. A zIndex from styles.popup.root takes priority. */
+  popupStyle?: SelectStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: NoInfer<RootElement> | HTMLDivElement;
   /** The native ref is available after mount and cleared on unmount. */

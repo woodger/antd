@@ -3,6 +3,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { connectTagStyle } from './tag-style.dom';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -36,15 +37,16 @@
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(runtimeStyles && getTagPrefixCss(prefix));
   let blocked = $derived(disabled ?? config.componentDisabled);
-  let rootStyle = $derived([
+  let rootLayers = $derived([
     componentTheme.style,
     config.tag?.style,
     style
-  ].filter(Boolean).join(';') || undefined);
+  ]);
+  let rootStyle = $derived(inlineStyleText(...rootLayers) || undefined);
 
   function rootStyles(node: HTMLButtonElement) {
     const update = connectTagStyle(node);
-    $effect(() => update([componentTheme.style, config.tag?.style, style]));
+    $effect(() => update(rootLayers));
   }
 
   $effect(() => {

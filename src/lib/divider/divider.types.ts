@@ -1,10 +1,11 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
 export type DividerTitlePlacement = 'start' | 'end' | 'center' | 'left' | 'right';
 export type DividerSize = 'small' | 'medium' | 'large';
-export type DividerSemanticSlots = Partial<Record<'root' | 'rail' | 'content', string>>;
+export type DividerSemanticSlots<Value = string> = Partial<Record<'root' | 'rail' | 'content', Value>>;
 export interface DividerSemanticInfo {
   props: DividerProps & {
     orientation: DividerOrientation;
@@ -20,7 +21,7 @@ export interface DividerProps extends Omit<
 > {
   /** Local BEM prefix. An empty string inherits the ConfigProvider prefix. */
   prefixCls?: string;
-  children?: Snippet | string | number | null | false;
+  children?: RenderEmptyContent;
   orientation?: DividerOrientation;
   vertical?: boolean;
   titlePlacement?: DividerTitlePlacement;
@@ -33,11 +34,11 @@ export interface DividerProps extends Omit<
   plain?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: DividerSemanticSlots
     | ((info: DividerSemanticInfo) => DividerSemanticSlots | undefined);
-  styles?: DividerSemanticSlots
-    | ((info: DividerSemanticInfo) => DividerSemanticSlots | undefined);
+  styles?: DividerSemanticSlots<CSSStyle>
+    | ((info: DividerSemanticInfo) => DividerSemanticSlots<CSSStyle> | undefined);
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

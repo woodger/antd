@@ -15,6 +15,7 @@ import { datePickerEnUS, datePickerRuRU } from './picker/date-picker.locale';
 import type { QRCodeLocale } from './qr-code/qrcode.types';
 import type { CalendarLocale } from './calendar/calendar.types';
 import type { TransferLocale } from './transfer/transfer.types';
+import type { CSSStyle } from './style/inline-style.types';
 import { transferEnUS, transferRuRU } from './transfer/transfer.locale';
 import { qrCodeEnUS, qrCodeRuRU } from './qr-code/qrcode.locale';
 export type ComponentSize = 'small' | 'medium' | 'large';
@@ -222,6 +223,8 @@ export interface SelectOption<Value extends string | number = string> {
   value: Value;
   label: string;
   disabled?: boolean;
+  /** Inline CSS for the option. Authored properties take precedence over styles.popup.listItem. */
+  style?: CSSStyle;
   /** Obligatory key optionRender; without it used value. */
   key?: string | number | bigint | null;
 }

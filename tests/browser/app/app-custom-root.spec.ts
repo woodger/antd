@@ -101,36 +101,46 @@ test('App hydrates and updates a custom root before replacing it', async ({ page
   }
 });
 
+/** Captures mounted surfaces in the custom container and the exposed App identity. */
+function readHolders(page: Page) {
+  return page.evaluate(() => {
+    const container = document.getElementById('app-notice-container');
+    return {
+      messages: container?.querySelectorAll('.brand-message-notice').length ?? 0,
+      notifications: container?.querySelectorAll('.brand-notification-notice').length ?? 0,
+      dialogs: document.querySelectorAll('dialog.modal-confirm-dialog').length,
+      root: document.getElementById('custom-root')?.localName,
+      api: document.getElementById('custom-app-api')?.textContent === 'true'
+    };
+  });
+}
+
 test('App reattaches notice and modal holders after replacing its custom root', async ({ page }) => {
   await openFixture(page);
   const message = page.getByRole('button', { name: 'primary message' });
   const notification = page.getByRole('button', { name: 'primary notification' });
   const modal = page.getByRole('button', { name: 'primary modal' });
-  const messages = page.locator('#app-notice-container .brand-message-notice');
-  const notifications = page.locator('#app-notice-container .brand-notification-notice');
   const dialog = page.getByRole('dialog', { name: 'primary confirmation' });
+  const [initial, replaced, reopened] = reference.holderLifecycle.frames.map(
+    ({ frame: _frame, ...snapshot }) => snapshot
+  );
 
   await message.click();
   await notification.click();
   await modal.click();
-  await expect(messages).toHaveCount(1);
-  await expect(notifications).toHaveCount(1);
+  await expect.poll(() => readHolders(page)).toEqual(initial);
   await expect(dialog).toBeVisible();
 
   await page.getByRole('button', { name: 'Replace App root', includeHidden: true })
     .dispatchEvent('click');
 
-  await expect(dialog).toHaveCount(0);
-  await expect(messages).toHaveCount(0);
-  await expect(notifications).toHaveCount(0);
-  await expect(page.locator('#custom-app-api')).toHaveText('true');
+  await expect.poll(() => readHolders(page)).toEqual(replaced);
   await message.click();
   await notification.click();
   await modal.click();
 
   await expect(dialog).toBeVisible();
-  await expect(messages).toHaveCount(1);
-  await expect(notifications).toHaveCount(1);
+  await expect.poll(() => readHolders(page)).toEqual(reopened);
   await page.keyboard.press('Escape');
   await expect(modal).toBeFocused();
 });

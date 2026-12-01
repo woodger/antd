@@ -8,6 +8,8 @@
   import { getLayoutPrefixCss } from './layout-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { serializeCssProperties } from '../style/inline-style.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { focusAfterNotice } from '../notice/notice.dom';
   import Icon from '../icon/Icon.svelte';
@@ -89,6 +91,20 @@
   );
   let classes = $derived(typeof classNames === 'function' ? classNames(info) : classNames ?? {});
   let slots = $derived(typeof styles === 'function' ? styles(info) : styles ?? {});
+  let siderStyle = $derived.by(() => {
+    const width = actualWidth;
+    const layoutStyle = { flex: `0 0 ${width}`, maxWidth: width, minWidth: width, width };
+    const layers = [componentTheme.style, slots.root, style];
+
+    // Calculated properties replace matching object keys in their original order.
+    const layoutLayer = layers.some(layer => typeof layer === 'object' && layer !== null)
+      ? layoutStyle : serializeCssProperties(layoutStyle);
+    return inlineStyleText(...layers, layoutLayer);
+  });
+  let bodyStyle = $derived(slots.body == null ? undefined : inlineStyleText(slots.body));
+  let triggerStyle = $derived(
+    zeroWidthTriggerStyle == null ? undefined : inlineStyleText(zeroWidthTriggerStyle)
+  );
   provideSider({
     get collapsed() {
       return selected;
@@ -185,20 +201,10 @@
       rootClassName,
       classes.root
     ]}
-  style={[
-      componentTheme.style,
-      slots.root,
-      style,
-      `flex:0 0 ${actualWidth};`
-        + `max-width:${actualWidth};`
-        + `min-width:${actualWidth};`
-        + `width:${actualWidth}`
-    ].filter(
-      Boolean
-    ).join(
-      ';'
-    )}>
-  <div id={`ant-layout-sider-body-${id}`} bind:this={body} class={[`${componentPrefix}-children`, classes.body]} style={slots.body} inert={zero || undefined}>{@render children?.()}</div>
+  style={siderStyle}>
+  <div id={`ant-layout-sider-body-${id}`} bind:this={body}
+    class={[`${componentPrefix}-children`, classes.body]}
+    style={bodyStyle} inert={zero || undefined}>{@render children?.()}</div>
   {#if showTrigger}
     <button bind:this={button} type="button" aria-controls={`ant-layout-sider-body-${id}`} aria-expanded={!selected} aria-label={selected
         ? expandLabel ?? strings.expand
@@ -209,7 +215,8 @@
             ? 'right'
             : 'left'}`
           : `${componentPrefix}-trigger`}
-      style={zeroTrigger ? zeroWidthTriggerStyle : `width:${actualWidth}`} onclick={() => collapse(!selected, 'clickTrigger')}>
+      style={zeroTrigger ? triggerStyle : `width:${actualWidth}`}
+      onclick={() => collapse(!selected, 'clickTrigger')}>
       {#if typeof trigger === 'function'}{@render trigger()}{:else if trigger}{trigger}
       {:else if zeroTrigger}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>
       {:else}<Icon name={selected

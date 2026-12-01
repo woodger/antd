@@ -1,0 +1,372 @@
+{
+  "source": {
+    "release": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "viewport": {
+      "width": 1320,
+      "height": 900
+    }
+  },
+  "cases": [
+    {
+      "name": "plain",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          540,
+          370,
+          108,
+          104
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "scale",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          540.47,
+          370,
+          86.4,
+          130
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "bottomRight"
+      },
+      "changed": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          540,
+          370,
+          108,
+          104
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "rotate-top",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          503.68,
+          242.42,
+          197.23,
+          144.86
+        ],
+        "size": [
+          181,
+          118
+        ],
+        "placement": "topRight"
+      }
+    },
+    {
+      "name": "zoom-and-scale",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          540.48,
+          369.99,
+          116.63,
+          140.99
+        ],
+        "size": [
+          107.995,
+          103.971
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "perspective",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          510.18,
+          369.09,
+          148.45,
+          101.5
+        ],
+        "size": [
+          181,
+          118
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "clipping-and-scroll",
+      "initial": {
+        "editor": [
+          533,
+          355,
+          263,
+          68
+        ],
+        "prefix": [
+          631.55,
+          359,
+          12.59,
+          20
+        ],
+        "popup": [
+          531.09,
+          242.67,
+          100.44,
+          112.32
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "topLeft"
+      },
+      "scrolled": {
+        "editor": [
+          533,
+          355,
+          263,
+          68
+        ],
+        "prefix": [
+          631.55,
+          359,
+          12.59,
+          20
+        ],
+        "popup": [
+          531.09,
+          242.67,
+          100.44,
+          112.32
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "topLeft"
+      }
+    },
+    {
+      "name": "wrapped-prefix",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          189,
+          68
+        ],
+        "prefix": [
+          621.97,
+          391,
+          25.19,
+          20
+        ],
+        "popup": [
+          647.15,
+          414.99,
+          93.96,
+          79.92
+        ],
+        "size": [
+          108,
+          72
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "inherited-rtl",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          679.77,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          591.19,
+          369.99,
+          88.56,
+          114.4
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "explicit-rtl",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          413.77,
+          326.28,
+          112.18,
+          122.56
+        ],
+        "size": [
+          108,
+          104
+        ],
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "relative-size",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          540,
+          370,
+          305,
+          88
+        ],
+        "size": [
+          305,
+          88
+        ],
+        "placement": "bottomRight"
+      }
+    },
+    {
+      "name": "authored-fixed",
+      "initial": {
+        "editor": [
+          481,
+          342,
+          268,
+          68
+        ],
+        "prefix": [
+          527.89,
+          346,
+          12.59,
+          20
+        ],
+        "popup": [
+          383.18,
+          360.85,
+          353.83,
+          214.32
+        ],
+        "size": [
+          329.391,
+          173.875
+        ],
+        "placement": "bottomRight"
+      }
+    }
+  ]
+}

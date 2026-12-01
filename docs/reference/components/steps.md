@@ -108,9 +108,15 @@ The MIT license is included in `vendor/LICENSE.ant-design-icons`.
 `classNames` and `styles` accept an object or a function of `{ props }`.
 Root and `item*` slots match upstream. Item `classNames` and `styles`
 use `root`, `wrapper`, `icon`, `section`, `header`, `title`,
-`subtitle`, `content`, and `rail`. Local layers override shared
-layers, and `item.style` overrides `styles.root`. Root `style` takes
-precedence over `styles.root`. Navigation arrows inherit
+`subtitle`, `content`, and `rail`. Plain and semantic styles accept
+CSS text and CSS objects. Local layers override shared layers by
+property, and `item.style` overrides `item.styles.root`. Root `style`
+takes precedence over `styles.root`. An empty CSS object property
+clears the corresponding declaration from an earlier layer.
+`components.Icon` accepts its own style after the item icon layers.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-steps-css-object-reference.json)
+
+Navigation arrows inherit
 `colorTextDisabled` from the active theme. A direct
 `--ant-steps-nav-arrow-color` takes precedence. `item.onClick` runs
 before `onChange`, including when the current step is selected

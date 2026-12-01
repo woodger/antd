@@ -4,6 +4,7 @@
   import { getFlexPrefixCss } from './flex-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { FlexComponentProps, FlexRootProps } from './flex.types';
 
   let {
@@ -36,13 +37,26 @@
   let presetGap = $derived(
     typeof gap === 'string' && ['small', 'medium', 'large'].includes(gap)
   );
-  let rootStyle = $derived([
-    componentTheme.style,
-    config.flex?.style,
-    style,
-    flex != null && `flex:${flex}`,
-    gap != null && !presetGap && `gap:${typeof gap === 'number' ? `${gap}px` : gap}`
-  ].filter(value => value !== undefined && value !== null && value !== false).join(';'));
+  let rootStyle = $derived.by(() => {
+    const layers = [componentTheme.style, config.flex?.style, style];
+    const customGap = presetGap || gap == null ? undefined
+      : typeof gap === 'number' ? `${gap}px` : gap;
+
+    if (layers.some(layer => typeof layer === 'object' && layer !== null)) {
+      // Overwriting flex or gap keeps its position relative to authored longhands.
+      const layoutStyle = {
+        ...(flex == null ? undefined : { flex }),
+        ...(customGap === undefined ? undefined : { gap: customGap })
+      };
+      return inlineStyleText(...layers, layoutStyle);
+    }
+
+    return [
+      ...layers,
+      flex == null ? undefined : `flex:${flex}`,
+      customGap === undefined ? undefined : `gap:${customGap}`
+    ].filter(value => value != null).join(';');
+  });
   let rootProps = $derived({
     ...rest,
     dir: config.direction,

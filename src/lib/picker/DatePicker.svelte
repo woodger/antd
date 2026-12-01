@@ -3,6 +3,7 @@
   // events when clock settings are present.
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import SinglePicker from './SinglePicker.svelte';
+  import { pickerCallbackOwner } from './picker-adapter-props.engine';
   import { mergeShowTime, splitPickerClock, timePickerSharedProps } from './time-picker-props.engine';
   import type { TimePickerRuntimeProps } from './time-picker.types';
   import type {
@@ -34,6 +35,11 @@
         showNow: rootTimeProps.showNow,
         mode: rootTimeProps.mode,
         cellRender: rootTimeProps.cellRender,
+        onFocus: rootTimeProps.onFocus,
+        onBlur: rootTimeProps.onBlur,
+        onKeyDown: rootTimeProps.onKeyDown,
+        onClick: rootTimeProps.onClick,
+        onclick: rootTimeProps.onclick,
         onChange: rootTimeProps.onChange,
         onCalendarChange: rootTimeProps.onCalendarChange
       };
@@ -73,7 +79,8 @@
   /** Clock settings come from props and showTime. DatePicker owns the slots and events. */
   function timeOptions(props: DatePickerProps<DateType>): TimePickerRuntimeProps<DateType> {
     const {
-      picker, mode, classNames, styles, showTime, onChange, onCalendarChange, cellRender, onclick,
+      picker, mode, classNames, styles, showTime, onChange, onCalendarChange,
+      onFocus, onBlur, onKeyDown, onClick, cellRender, onclick,
       ...options
     } = props;
 
@@ -97,6 +104,7 @@
 <SinglePicker
   {...shared}
   {dateOperations}
+  {pickerCallbackOwner}
   picker={calendarPicker}
   {dateProps}
   {rootTimeProps}

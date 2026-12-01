@@ -1,0 +1,583 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rcForm": {
+      "version": "1.8.6",
+      "integrity": "sha512-1EXVsSKPZC6kGrIqxVck7kAWM6T65b6et/n5wIcyiaIa41VrDshD0nVLHoBDEIZr2ATQsOP6icb4XQkNFMLBAw=="
+    },
+    "captures": 2,
+    "captureSha256": "56df2d84947aa41f648a534f94655518d5dba545a20e09875c535cb9b76544f3",
+    "archives": "./ant-design-form-style-reference.json",
+    "nestedCaptureSha256": "4882258ebb70b175361bd5fd1e33fa6ab8755f4e3375ff0a1fd9f52e7e3cc67b"
+  },
+  "settings": {
+    "initialValues": {
+      "alpha": "Alpha",
+      "beta": "Beta",
+      "group": {
+        "child": "Child"
+      }
+    },
+    "edited": [
+      "Edited Alpha",
+      "Edited Beta",
+      "Edited Child"
+    ],
+    "paths": [
+      "alpha",
+      "beta",
+      [
+        "group",
+        "child"
+      ]
+    ],
+    "controls": [
+      "alpha",
+      "observer",
+      "beta",
+      "child",
+      "decorative"
+    ],
+    "steps": [
+      {
+        "id": "paths",
+        "names": [
+          "beta",
+          "alpha",
+          "beta"
+        ]
+      },
+      {
+        "id": "parent-value",
+        "names": [
+          "group"
+        ]
+      },
+      {
+        "id": "root-value",
+        "names": [
+          []
+        ]
+      },
+      {
+        "id": "empty",
+        "names": []
+      },
+      {
+        "id": "all"
+      },
+      {
+        "id": "native",
+        "native": true
+      }
+    ]
+  },
+  "frames": [
+    {
+      "id": "paths",
+      "events": [
+        {
+          "id": "alpha",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Edited Child"
+          ],
+          "errorCounts": [
+            0,
+            1,
+            1
+          ],
+          "touched": [
+            false,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "beta",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Edited Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            1
+          ],
+          "touched": [
+            false,
+            false,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "values": [
+          "Alpha",
+          "Beta",
+          "Edited Child"
+        ],
+        "errorCounts": [
+          0,
+          0,
+          1
+        ],
+        "touched": [
+          false,
+          false,
+          true
+        ],
+        "sameNodes": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "parent-value",
+      "events": [],
+      "after": {
+        "values": [
+          "Edited Alpha",
+          "Edited Beta",
+          "Child"
+        ],
+        "errorCounts": [
+          1,
+          1,
+          1
+        ],
+        "touched": [
+          true,
+          true,
+          true
+        ],
+        "sameNodes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "root-value",
+      "events": [
+        {
+          "id": "observer",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            1,
+            1,
+            1
+          ],
+          "touched": [
+            true,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "values": [
+          "Alpha",
+          "Beta",
+          "Child"
+        ],
+        "errorCounts": [
+          1,
+          1,
+          1
+        ],
+        "touched": [
+          true,
+          true,
+          true
+        ],
+        "sameNodes": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "events": [],
+      "after": {
+        "values": [
+          "Edited Alpha",
+          "Edited Beta",
+          "Edited Child"
+        ],
+        "errorCounts": [
+          1,
+          1,
+          1
+        ],
+        "touched": [
+          true,
+          true,
+          true
+        ],
+        "sameNodes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "all",
+      "events": [
+        {
+          "id": "alpha",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            1,
+            1
+          ],
+          "touched": [
+            false,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "observer",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            1,
+            1
+          ],
+          "touched": [
+            false,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "beta",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            1
+          ],
+          "touched": [
+            false,
+            false,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "child",
+          "kind": "first",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            0
+          ],
+          "touched": [
+            false,
+            false,
+            false
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "values": [
+          "Alpha",
+          "Beta",
+          "Child"
+        ],
+        "errorCounts": [
+          0,
+          0,
+          0
+        ],
+        "touched": [
+          false,
+          false,
+          false
+        ],
+        "sameNodes": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "native",
+      "events": [
+        {
+          "id": "alpha",
+          "kind": "updated",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            1,
+            1
+          ],
+          "touched": [
+            false,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "observer",
+          "kind": "updated",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            1,
+            1
+          ],
+          "touched": [
+            false,
+            true,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "beta",
+          "kind": "updated",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            1
+          ],
+          "touched": [
+            false,
+            false,
+            true
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "child",
+          "kind": "updated",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            0
+          ],
+          "touched": [
+            false,
+            false,
+            false
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "updated",
+          "values": [
+            "Alpha",
+            "Beta",
+            "Child"
+          ],
+          "errorCounts": [
+            0,
+            0,
+            0
+          ],
+          "touched": [
+            false,
+            false,
+            false
+          ],
+          "sameNodes": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "prevented": true
+        }
+      ],
+      "after": {
+        "values": [
+          "Alpha",
+          "Beta",
+          "Child"
+        ],
+        "errorCounts": [
+          0,
+          0,
+          0
+        ],
+        "touched": [
+          false,
+          false,
+          false
+        ],
+        "sameNodes": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    }
+  ],
+  "nestedOrder": [
+    [
+      "inner",
+      "outer",
+      "watched",
+      "observer"
+    ],
+    [
+      "outer",
+      "observer",
+      "inner",
+      "watched"
+    ]
+  ]
+}

@@ -6,24 +6,10 @@ import type { SelectTokenSeparators } from '../select/select.types';
 /** TreeSelect tokenization affects search and visibility; it does not select nodes. */
 export type TreeSelectTokenSeparators = SelectTokenSeparators;
 
-// Recognizes a string separator or custom function to which Enter is transferred.
-export function treeSelectTokenWithEnter(separators?: TreeSelectTokenSeparators) {
-  return typeof separators === 'function'
-    || Boolean(separators?.some(token => token === '\n' || token === '\r\n'));
-}
-
-/** Restores the browser-normalized pasted substring for newline tokenization. */
-export function treeSelectPastedSearch(
-  text: string,
-  pasted: string | undefined,
-  separators?: TreeSelectTokenSeparators
-) {
-  if (!pasted || !treeSelectTokenWithEnter(separators) || !/[\r\n]/.test(pasted)) {
-    return text;
-  }
-  const normalized = pasted.replace(/[\r\n]+$/, '').replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
-  return text.replace(normalized, pasted);
-}
+export {
+  restoreSelectPastedText as treeSelectPastedSearch,
+  selectUsesNewlineTokens as treeSelectTokenWithEnter
+} from '../select/select-token.engine';
 
 // Cleans the result when partitioned and informs whether a onSearch notification is required.
 export function treeSelectTokenSearch(text: string, options: {

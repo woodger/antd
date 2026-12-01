@@ -2,6 +2,8 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { resolveSkeletonLayout } from './skeleton.engine';
   import { createSkeletonFocus } from './skeleton.dom';
   import { getSkeletonPrefixCss } from './skeleton-prefix.engine';
@@ -46,6 +48,7 @@
   const hasCustomPrefix = $derived(prefix !== 'ant-skeleton');
   let prefixCss = $derived(runtimeStyles && getSkeletonPrefixCss(prefix));
   let layout = $derived(resolveSkeletonLayout({ avatar, title, paragraph }));
+  let hostStyle = $derived(typeof style === 'string' ? style : inlineStyleText(style) || undefined);
   let strings = $derived({ ...ruRU.skeleton, ...config.locale.skeleton });
   let label = $derived(ariaLabel ?? (ariaLabelledby ? undefined : strings.loadingText));
   let semanticInfo = $derived<SkeletonSemanticInfo>({ props: { ...props, avatar, title, paragraph } });
@@ -59,12 +62,15 @@
     const localClasses = typeof classNames === 'function' ? classNames(semanticInfo) : classNames;
     const localStyles = typeof styles === 'function' ? styles(semanticInfo) : styles;
     const classes: SkeletonSemanticSlots = {};
-    const slots: SkeletonSemanticSlots = {};
+    const slots: SkeletonSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'header', 'section', 'avatar', 'title', 'paragraph'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [inheritedStyles?.[slot], slot === 'root' && config.skeleton?.style,
-        localStyles?.[slot]].filter(Boolean).join(';');
+      slots[slot] = mergeInlineStyleLayers(
+        inheritedStyles?.[slot],
+        slot === 'root' ? config.skeleton?.style : undefined,
+        localStyles?.[slot]
+      );
     }
     return { classes, styles: slots };
   });
@@ -160,7 +166,7 @@
 </style>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (The negative tabindex allows focus while Skeleton replaces children.) -->
-<div bind:this={host} {id} role={ariaHidden ? undefined : 'group'} aria-label={label} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} aria-hidden={ariaHidden || undefined} tabindex={children ? -1 : undefined} dir={config.direction} class={['ant-skeleton-host', className]} {style}>
+<div bind:this={host} {id} role={ariaHidden ? undefined : 'group'} aria-label={label} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} aria-hidden={ariaHidden || undefined} tabindex={children ? -1 : undefined} dir={config.direction} class={['ant-skeleton-host', className]} style={hostStyle}>
   {#if loading && !ariaHidden}<span class="loading-status" role="status" aria-live="polite" aria-atomic="true">{strings.loadingText}</span>{/if}
   <div bind:this={content} class="ant-skeleton-content" aria-busy={loading}>
     {#if loading}
@@ -174,10 +180,10 @@
           round && `${prefix}-round`,
           config.direction === 'rtl' && `${prefix}-rtl`,
           semantics.classes.root, config.skeleton?.class, rootClassName
-        ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}
+        ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}
         aria-hidden="true">
         {#if layout.avatar}<div class={[semantics.classes.header, `${prefix}-header`]}
-          data-ant-skeleton-part="header" style={semantics.styles.header}>
+          data-ant-skeleton-part="header" style={inlineStyleText(semantics.styles.header)}>
           <span class={[
             parts.avatar.prefix,
             `${parts.avatar.prefix}-${layout.avatar.shape}`,
@@ -185,19 +191,20 @@
             !layout.avatar.width && layout.avatar.size === 'large' && `${parts.avatar.prefix}-lg`,
             parts.avatar.class
           ]} data-ant-skeleton-part="avatar"
-            style={[layout.avatar.width && (
+            style={inlineStyleText(layout.avatar.width && (
               `width: ${layout.avatar.width};`
               + `line-height: ${layout.avatar.width}`
-            ),
-              semantics.styles.avatar].filter(Boolean).join(';') || undefined}></span>
+            ), semantics.styles.avatar) || undefined}></span>
         </div>{/if}
         {#if layout.title || layout.paragraph}<div class={[`${prefix}-section`, semantics.classes.section]}
-          data-ant-skeleton-part="section" style={semantics.styles.section}>
+          data-ant-skeleton-part="section" style={inlineStyleText(semantics.styles.section)}>
           {#if layout.title}<div class={[parts.title.prefix, parts.title.class]}
-            data-ant-skeleton-part="title" style={[layout.title.width && `width: ${layout.title.width}`,
-              semantics.styles.title].filter(Boolean).join(';') || undefined}></div>{/if}{#if layout.paragraph}<ul
+            data-ant-skeleton-part="title" style={inlineStyleText(
+              layout.title.width && `width: ${layout.title.width}`,
+              semantics.styles.title
+            ) || undefined}></div>{/if}{#if layout.paragraph}<ul
             class={[parts.paragraph.prefix, parts.paragraph.class]} data-ant-skeleton-part="paragraph"
-            style={semantics.styles.paragraph}>{#each layout.paragraph.widths as width, index (index)}<li
+            style={inlineStyleText(semantics.styles.paragraph)}>{#each layout.paragraph.widths as width, index (index)}<li
               style:width></li>{/each}</ul>{/if}
         </div>{/if}
       </div>

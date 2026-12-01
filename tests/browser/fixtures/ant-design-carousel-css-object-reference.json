@@ -1,0 +1,560 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "8fa365e04c0f1c0b0daafa2bc7ff1b6c2409b9aced32e5d960baf75c16f3d086"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "name": "normal",
+        "children": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ]
+      },
+      {
+        "name": "solo",
+        "children": [
+          "Only"
+        ]
+      },
+      {
+        "name": "regular",
+        "children": [
+          "Alpha",
+          "Beta"
+        ]
+      }
+    ],
+    "responsive": [
+      {
+        "breakpoint": 1600,
+        "settings": "unslick"
+      }
+    ],
+    "providerStyle": {
+      "outlineOffset": 5,
+      "paddingInlineStart": 5,
+      "--probe-provider": "yes"
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "paddingInlineStart": 0,
+          "--probe-owner": "local"
+        },
+        "child": {
+          "width": 90,
+          "borderWidth": 0,
+          "opacity": 0.7
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "paddingInlineStart": null,
+          "--probe-owner": ""
+        },
+        "child": {
+          "width": null,
+          "borderWidth": null,
+          "opacity": ""
+        }
+      },
+      {
+        "direct": {},
+        "child": {}
+      }
+    ],
+    "parts": {
+      "#probe-normal .probe-outer": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider"
+      ],
+      "#probe-normal .probe-slider": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider",
+        "--probe-owner"
+      ],
+      "#probe-normal .probe-slide": [
+        "width",
+        "display",
+        "border-top-width",
+        "opacity"
+      ],
+      "#probe-solo .probe-outer": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider"
+      ],
+      "#probe-solo .probe-slider": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider",
+        "--probe-owner"
+      ],
+      "#probe-solo .probe-slide": [
+        "width",
+        "display",
+        "border-top-width",
+        "opacity"
+      ],
+      "#probe-regular .probe-outer": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider"
+      ],
+      "#probe-regular .probe-slider": [
+        "outline-offset",
+        "padding-inline-start",
+        "--probe-provider",
+        "--probe-owner"
+      ],
+      "#probe-regular .probe-slide": [
+        "width",
+        "display",
+        "border-top-width",
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        "#probe-normal .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "padding-inline-start": "0px",
+              "--probe-provider": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "padding-inline-start": "0px",
+              "--probe-provider": "yes",
+              "--probe-owner": "local"
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": "",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slide": [
+          {
+            "own": {
+              "width": "90px",
+              "display": "",
+              "border-top-width": "0px",
+              "opacity": "0.7"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "90px",
+              "display": "",
+              "border-top-width": "0px",
+              "opacity": "0.7"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "active": "Beta",
+        "focused": true,
+        "events": [
+          "before:0:1",
+          "after:1"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-normal .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": "",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slide": [
+          {
+            "own": {
+              "width": "",
+              "display": "",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "",
+              "display": "",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "active": "Beta",
+        "focused": true,
+        "events": [
+          "before:0:1",
+          "after:1"
+        ]
+      }
+    },
+    {
+      "slots": {
+        "#probe-normal .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "5px",
+              "padding-inline-start": "5px",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-normal .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "5px",
+              "padding-inline-start": "5px",
+              "--probe-provider": "yes",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-solo .probe-slide": [
+          {
+            "own": {
+              "width": "100%",
+              "display": "inline-block",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-outer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slider": [
+          {
+            "own": {
+              "outline-offset": "",
+              "padding-inline-start": "",
+              "--probe-provider": "",
+              "--probe-owner": ""
+            },
+            "same": true
+          }
+        ],
+        "#probe-regular .probe-slide": [
+          {
+            "own": {
+              "width": "",
+              "display": "",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "width": "",
+              "display": "",
+              "border-top-width": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "active": "Beta",
+        "focused": true,
+        "events": [
+          "before:0:1",
+          "after:1"
+        ]
+      }
+    }
+  ]
+}

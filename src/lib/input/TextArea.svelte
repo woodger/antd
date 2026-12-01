@@ -18,7 +18,9 @@
     textAreaResizeStyle
   } from './textarea.engine';
   import { createTextAreaMeasure, textAreaChangeEvent } from './textarea.dom';
+  import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { TextAreaProps } from './textarea.types';
@@ -26,6 +28,7 @@
 
   let {
     value = $bindable(),
+    value: providedValue,
     defaultValue,
     size,
     status,
@@ -90,6 +93,7 @@
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const initialDefault = untrack(() => defaultValue);
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let useDefault = $state(true);
   let focused = $state(false);
   let mouseDown = $state(false);
@@ -100,7 +104,10 @@
   let wrapper = $state<HTMLSpanElement>();
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
-  let text = $derived(String(value ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
+  let explicitResetValue = $derived(attributes.defaultvalue);
+  // The native default must populate the editor before its first live value assignment.
+  let resetValue = $derived(explicitResetValue === undefined ? text : explicitResetValue);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
 
@@ -179,28 +186,18 @@
       : config.textArea?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(semanticInfo) : styles);
-  let rootStyle = $derived(
-    [
+  let rootStyleLayers = $derived([
+    componentTheme.style, contextStyles?.root, config.textArea?.style, localStyles?.root, style
+  ]);
+  let rootStyle = $derived(inlineStyleText(...rootStyleLayers));
+  let leafStyle = $derived(wrapped
+    ? inlineStyleText(
       componentTheme.style,
-      contextStyles?.root,
-      config.textArea?.style,
-      localStyles?.root,
-      style
-    ].filter(Boolean).join(';')
-  );
-  let leafStyle = $derived(
-    [
-      wrapped && componentTheme.style,
-      wrapped && textAreaResizeStyle(rootStyle),
+      textAreaResizeStyle(rootStyle),
       contextStyles?.textarea,
-      localStyles?.textarea,
-      !wrapped && rootStyle
-    ].filter(
-      Boolean
-    ).join(
-      ';'
+      localStyles?.textarea
     )
-  );
+    : inlineStyleText(contextStyles?.textarea, localStyles?.textarea, ...rootStyleLayers));
   let variantClasses = $derived(
     [`${componentPrefix}-${appearance}`, resolvedStatus && `${componentPrefix}-status-${resolvedStatus}`]
   );
@@ -276,7 +273,7 @@
     const notifyLegacy = legacy || event.type === 'compositionend' && raw !== next && next !== text;
     const selection = raw !== next ? [element.selectionStart, element.selectionEnd] : undefined;
     useDefault = false;
-    value = next;
+    fieldValue.update(next);
     if (notifyLegacy)
       onValueChange?.(next);
     onChange?.(textAreaChangeEvent(event, element, next));
@@ -301,7 +298,7 @@
       return;
     }
     useDefault = false;
-    value = '';
+    fieldValue.update('');
     focus();
     onValueChange?.('');
     onChange?.(textAreaChangeEvent(event, element, ''));
@@ -345,7 +342,8 @@
 </style>
 
 {#snippet control()}
-  <textarea {...attributes} bind:this={nativeElement} id={id ?? field?.id} name={name ?? field?.name} value={text}
+  <textarea {...attributes} bind:this={nativeElement} id={id ?? field?.id} name={name ?? field?.name}
+    defaultValue={resetValue} value={text}
     data-ant-input-node data-ant-input-prefix={hasCustomPrefix ? componentPrefix : undefined}
     data-ant-input-mouse-active={mouseDown || undefined}
     required={attributes.required ?? field?.required} disabled={blocked} readonly={read} maxlength={maximum} hidden={wrapped ? undefined : hidden}
@@ -439,17 +437,14 @@
           (counter.show || feedback.hasFeedback) && `${componentPrefix}-clear-icon-has-suffix`,
           contextClasses?.clear,
           localClasses?.clear
-        ]} style={[contextStyles?.clear, localStyles?.clear].filter(Boolean).join(
-            ';'
-          )} onpointerdown={event => event.preventDefault()} onclick={handleClear}>
+        ]} style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
+        onpointerdown={event => event.preventDefault()} onclick={handleClear}>
         {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
       </button>{/if}{#if feedback.hasFeedback}<span class={`${componentPrefix}-textarea-suffix`}>{#if feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if counter.show}<span class={[
           `${componentPrefix}-data-count`,
           contextClasses?.count,
           localClasses?.count
-        ]} style={[contextStyles?.count, localStyles?.count].filter(Boolean).join(
-          ';'
-        )}>
+        ]} style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
         {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
       </span>{/if}
     </span>

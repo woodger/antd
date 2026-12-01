@@ -1,11 +1,14 @@
 import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type {
   DatePickerProps,
   DatePickerTimeConfig,
   DatePickerDisabledTime,
   DatePickerCalendarMode,
+  DatePickerFocusHandler,
   DatePickerMode,
   DatePickerPicker,
   DatePickerSemantic
@@ -31,13 +34,13 @@ export interface RangePickerTimeConfig<DateType extends object = Dayjs> extends 
   ) => DatePickerDisabledTime;
 }
 export interface RangePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: RangePickerInputValue<DateType> | (() => RangePickerInputValue<DateType>);
 }
 /** Settings of the general range-wrapper; nested ConfigProvider replaces the whole object. */
 export interface RangePickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: DatePickerProps['variant'];
   separator?: string | Snippet;
 }
@@ -63,6 +66,8 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   | 'defaultPickerValue'
   | 'onPickerValueChange'
   | 'onPanelChange'
+  | 'onFocus'
+  | 'onBlur'
   | 'presets'
   | 'classNames'
   | 'styles'
@@ -88,8 +93,9 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   defaultOpenValue?: DateType | [DateType, DateType];
   disabledDate?: (date: DateType, info: { type: DatePickerCalendarMode; from?: DateType; }) => boolean;
   disabledTime?: RangePickerTimeConfig<DateType>['disabledTime'];
-  /** Initial panel dates; used when opened without a controlled pickerValue. */
+  /** Initial panel dates. A single date sets the default for the start endpoint. */
   defaultPickerValue?: [DateType, DateType] | DateType | null;
+  /** A single date controls the start endpoint. Null uses local dates for both views. */
   pickerValue?: [DateType, DateType] | DateType | null;
   onChange?: (value: RangePickerValue<DateType> | null, dateStrings: [string, string] | null) => void;
   onCalendarChange?: (
@@ -104,9 +110,13 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
     info: RangePickerInfo & { source: 'reset' | 'panel'; mode: RangePickerMode; }
   ) => void;
   onPanelChange?: (value: RangePickerValue<DateType>, modes: RangePickerMode) => void;
+  /** Reports focus with the editor's boundary or the panel's active boundary. */
+  onFocus?: DatePickerFocusHandler<RangePickerInfo>;
+  /** Reports blur with the editor's boundary or the panel's active boundary. */
+  onBlur?: DatePickerFocusHandler<RangePickerInfo>;
   separator?: string | Snippet;
   classNames?: DatePickerSemantic<RangePickerProps<DateType>>;
-  styles?: DatePickerSemantic<RangePickerProps<DateType>>;
+  styles?: DatePickerSemantic<RangePickerProps<DateType>, CSSStyle>;
   presets?: readonly RangePickerPreset<DateType>[];
   /** @defaultValue 'hover' */
   previewValue?: false | 'hover';

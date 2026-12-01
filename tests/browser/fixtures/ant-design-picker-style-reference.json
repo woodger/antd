@@ -1,0 +1,681 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1100,
+      "height": 700
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "22a4303eae12b3c517d9df3ec120ff13fe3c11f3f8714bdb540ea7b68db38b2e"
+  },
+  "settings": {
+    "datePicker": {
+      "style": {
+        "minHeight": 32,
+        "--picker-owner": "date"
+      },
+      "styles": {
+        "root": {
+          "minHeight": 31,
+          "paddingInlineStart": 2,
+          "--picker-owner": "date-slot"
+        },
+        "prefix": {
+          "opacity": 0.6
+        },
+        "input": {
+          "fontWeight": 500,
+          "paddingInlineStart": 4
+        },
+        "suffix": {
+          "opacity": 0.8
+        },
+        "popup": {
+          "root": {
+            "paddingBlock": 2,
+            "--picker-surface": "date"
+          },
+          "container": {
+            "--picker-container": "date"
+          },
+          "header": {
+            "paddingBlock": 1
+          },
+          "body": {
+            "paddingBlock": 2
+          },
+          "content": {
+            "--picker-content": "date"
+          },
+          "item": {
+            "minWidth": 25
+          },
+          "footer": {
+            "paddingInline": 2,
+            "--picker-footer": "date"
+          }
+        }
+      }
+    },
+    "timePicker": {
+      "style": {
+        "minHeight": 34,
+        "--picker-owner": "clock"
+      },
+      "styles": {
+        "root": {
+          "minHeight": 33,
+          "paddingInlineStart": 3,
+          "--picker-owner": "clock-slot"
+        },
+        "prefix": {
+          "opacity": 0.5
+        },
+        "input": {
+          "fontWeight": 550,
+          "paddingInlineStart": 5
+        },
+        "suffix": {
+          "opacity": 0.85
+        },
+        "popup": {
+          "root": {
+            "paddingBlock": 3,
+            "--picker-surface": "clock"
+          },
+          "container": {
+            "--picker-container": "clock"
+          },
+          "content": {
+            "--picker-content": "clock"
+          },
+          "item": {
+            "minWidth": 30
+          },
+          "footer": {
+            "paddingInline": 3,
+            "--picker-footer": "clock"
+          }
+        }
+      }
+    },
+    "rangePicker": {
+      "style": {
+        "minHeight": 36,
+        "--picker-owner": "range"
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "minHeight": 39,
+          "--picker-local": "direct"
+        },
+        "styles": {
+          "root": {
+            "paddingBlockStart": 1,
+            "--picker-local": "slot"
+          },
+          "input": {
+            "fontWeight": 650
+          },
+          "prefix": {
+            "marginInlineEnd": 2
+          },
+          "popup": {
+            "root": {
+              "marginBlockStart": 2
+            },
+            "item": {
+              "opacity": 0.7
+            },
+            "footer": {
+              "paddingInline": 4
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "--picker-owner": null,
+          "--picker-local": null
+        },
+        "styles": {
+          "root": {
+            "paddingBlockStart": 0
+          },
+          "input": {
+            "paddingInlineStart": 0,
+            "fontWeight": null
+          },
+          "suffix": {
+            "opacity": 0
+          },
+          "popup": {
+            "container": {
+              "--picker-container": null
+            },
+            "content": {
+              "--picker-content": "updated"
+            },
+            "footer": {
+              "paddingInline": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "keys": {
+    "root": [
+      "min-height",
+      "padding-inline-start",
+      "padding-block-start",
+      "--picker-owner",
+      "--picker-local"
+    ],
+    "prefix": [
+      "opacity",
+      "margin-inline-end"
+    ],
+    "input": [
+      "font-weight",
+      "padding-inline-start"
+    ],
+    "suffix": [
+      "opacity"
+    ],
+    "popup": [
+      "padding-block",
+      "margin-block-start",
+      "--picker-surface"
+    ],
+    "container": [
+      "--picker-container"
+    ],
+    "header": [
+      "padding-block"
+    ],
+    "body": [
+      "padding-block"
+    ],
+    "content": [
+      "--picker-content"
+    ],
+    "item": [
+      "min-width",
+      "opacity"
+    ],
+    "footer": [
+      "padding-inline",
+      "--picker-footer"
+    ]
+  },
+  "frames": {
+    "date": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "1px",
+          "--picker-owner": "date",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.6",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "4px"
+        },
+        "suffix": {
+          "opacity": "0.8"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "date"
+        },
+        "header": {
+          "padding-block": "1px"
+        },
+        "body": {
+          "padding-block": "2px"
+        },
+        "content": {
+          "--picker-content": "date"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "32px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.6"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "2px",
+          "--picker-surface": "date"
+        },
+        "container": {},
+        "header": {
+          "padding-block": "1px"
+        },
+        "body": {
+          "padding-block": "2px"
+        },
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "25px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ],
+    "date-range": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "1px",
+          "--picker-owner": "range",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.6",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "4px"
+        },
+        "suffix": {
+          "opacity": "0.8"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "date"
+        },
+        "header": {
+          "padding-block": "1px"
+        },
+        "body": {
+          "padding-block": "2px"
+        },
+        "content": {
+          "--picker-content": "date"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "36px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.6"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "2px",
+          "--picker-surface": "date"
+        },
+        "container": {},
+        "header": {
+          "padding-block": "1px"
+        },
+        "body": {
+          "padding-block": "2px"
+        },
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "25px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ],
+    "time": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "1px",
+          "--picker-owner": "clock",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.5",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "5px"
+        },
+        "suffix": {
+          "opacity": "0.85"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "clock"
+        },
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "clock"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "34px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.5"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "3px",
+          "--picker-surface": "clock"
+        },
+        "container": {},
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "30px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ],
+    "time-range": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "1px",
+          "--picker-owner": "range",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.5",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "5px"
+        },
+        "suffix": {
+          "opacity": "0.85"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "clock"
+        },
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "clock"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "36px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.5"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "3px",
+          "--picker-surface": "clock"
+        },
+        "container": {},
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "30px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ],
+    "generated-time": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "1px",
+          "--picker-owner": "clock",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.5",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "5px"
+        },
+        "suffix": {
+          "opacity": "0.85"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "clock"
+        },
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "clock"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "34px",
+          "padding-inline-start": "3px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.5"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "3px",
+          "--picker-surface": "clock"
+        },
+        "container": {},
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "30px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ],
+    "date-clock": [
+      {
+        "root": {
+          "min-height": "39px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "1px",
+          "--picker-owner": "date",
+          "--picker-local": "direct"
+        },
+        "prefix": {
+          "opacity": "0.6",
+          "margin-inline-end": "2px"
+        },
+        "input": {
+          "font-weight": "650",
+          "padding-inline-start": "4px"
+        },
+        "suffix": {
+          "opacity": "0.8"
+        },
+        "popup": {
+          "margin-block-start": "2px"
+        },
+        "container": {
+          "--picker-container": "date"
+        },
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "date"
+        },
+        "item": {
+          "opacity": "0.7"
+        },
+        "footer": {
+          "padding-inline": "4px"
+        }
+      },
+      {
+        "root": {
+          "min-height": "32px",
+          "padding-inline-start": "2px",
+          "padding-block-start": "0px"
+        },
+        "prefix": {
+          "opacity": "0.6"
+        },
+        "input": {
+          "padding-inline-start": "0px"
+        },
+        "suffix": {
+          "opacity": "0"
+        },
+        "popup": {
+          "padding-block": "2px",
+          "--picker-surface": "date"
+        },
+        "container": {},
+        "header": null,
+        "body": null,
+        "content": {
+          "--picker-content": "updated"
+        },
+        "item": {
+          "min-width": "25px"
+        },
+        "footer": {
+          "padding-inline": "0px"
+        }
+      }
+    ]
+  }
+}

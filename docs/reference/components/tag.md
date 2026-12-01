@@ -72,7 +72,9 @@ then `filled`.
 including `{}`, replaces the parent record. It supports `class`,
 `style`, `variant`, `classNames`, `styles`, `closable`, and
 `closeIcon`. `TagSlots` and `TagSemantic` define `root`, `icon`,
-`content`, and `close` as CSS or class strings. Callbacks see
+`content`, and `close`. The `style` prop and semantic styles accept CSS
+text or CSS objects. An object property set to `null` clears the
+corresponding inline declaration, including a calculated color. Callbacks see
 resolved `color`, `variant`, and `disabled`. Root style order is
 calculated CSS color, context `styles.root`, context `style`,
 local `styles.root`, and local `style`. `rootClassName` supplements
@@ -169,8 +171,9 @@ keys. Without options, the group is empty regardless of children.
   value={selected} onChange={next => { selected = next; }} />
 ```
 
-Without `multiple`, clicking a selected tag again returns `null`.
-In multiple mode, the callback receives an array. Adding keeps
+Omitting `multiple` infers the Svelte template callback value as `Value | null`.
+In single mode, clicking a selected tag again returns `null`. In multiple mode, the callback
+receives `Value[]`. Adding keeps
 existing value order, and removing keeps the remaining values,
 including values outside `options`. The owner controls `value` and
 can reject the callback to keep `checked`. Without `value`, state is
@@ -182,7 +185,8 @@ External updates do not call the callback. `bind:value` is unsupported.
 callback receiving raw group props. Root style order is context
 `styles.root`, context `style`, local `styles.root`, and local
 `style`. Each item receives context CheckableTag `style`, context
-`styles.item`, local `styles.item`, and `option.style`. Context
+`styles.item`, local `styles.item`, and `option.style`. These layers
+accept CSS text or CSS objects. Context
 `class` applies to the group and tags. Local `class` and
 `rootClassName` apply to the group, and `option.className` applies to
 the tag. Shared `ConfigProvider.tag` callbacks receive the current

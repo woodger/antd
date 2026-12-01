@@ -76,6 +76,8 @@ A local image takes priority. Null and undefined fall back to context image and
 then default. Semantic root, image, description, and footer receive raw props
 before defaults. Root style order is context styles.root, context style,
 local styles.root, then local style. Styles.image styles the illustration.
+The provider and Empty accept CSS objects and CSS text. An empty or null
+property clears the inherited property.
 PrefixCls sets BEM classes and otherwise inherits ConfigProvider, giving
 ant-empty by default. RootClassName applies to the root. Bind:nativeElement
 and nativeElement on bind:ref expose the root div after mount and clear to

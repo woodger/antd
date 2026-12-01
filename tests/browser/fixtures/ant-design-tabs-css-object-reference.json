@@ -1,0 +1,629 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "d915587b274f832c916374f7d005deb500a75c5c47a074759cb6451ba8f461d0"
+  },
+  "settings": {
+    "provider": {
+      "style": {
+        "marginBlockStart": 6,
+        "--tabs-root": "provider-direct"
+      },
+      "styles": {
+        "root": {
+          "marginBlockStart": 4,
+          "--tabs-root": "provider-root",
+          "--tabs-keep": "root"
+        },
+        "header": {
+          "marginBottom": 9,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "paddingBlockStart": 5,
+          "marginInlineStart": 18,
+          "--tabs-item": "provider"
+        },
+        "remove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": 0.74
+        },
+        "indicator": {
+          "backgroundColor": "rgb(31, 32, 33)",
+          "opacity": 0.8
+        },
+        "body": {
+          "marginBlockStart": 3,
+          "--tabs-body": "provider"
+        },
+        "content": {
+          "paddingInlineStart": 10,
+          "fontWeight": 530,
+          "--tabs-content": "provider"
+        },
+        "popup": {
+          "root": {
+            "backgroundColor": "rgb(41, 42, 43)",
+            "--tabs-popup-provider": "kept"
+          }
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "marginBlockStart": 12,
+          "--tabs-root": "local-direct"
+        },
+        "tabBarStyle": {
+          "marginBottom": 5,
+          "paddingTop": 8
+        },
+        "styles": {
+          "root": {
+            "marginBlockStart": 8,
+            "--tabs-root": "local-root"
+          },
+          "header": {
+            "marginBottom": 7
+          },
+          "item": {
+            "paddingBlockStart": 9
+          },
+          "remove": {
+            "opacity": 0.6
+          },
+          "indicator": {
+            "width": 9,
+            "transform": "none"
+          },
+          "content": {
+            "paddingInlineStart": 14,
+            "fontWeight": 610
+          },
+          "popup": {
+            "root": {
+              "borderRadius": 7,
+              "zIndex": 1431,
+              "opacity": 0.83
+            }
+          }
+        },
+        "itemStyle": {
+          "paddingInlineStart": 16,
+          "color": "rgb(51, 52, 53)"
+        }
+      },
+      {
+        "style": {
+          "marginBlockStart": 0,
+          "--tabs-root": null
+        },
+        "tabBarStyle": {
+          "marginBottom": null,
+          "paddingTop": 0
+        },
+        "styles": {
+          "root": {
+            "--tabs-keep": null
+          },
+          "item": {
+            "paddingBlockStart": 0,
+            "marginInlineStart": null,
+            "--tabs-item": null
+          },
+          "remove": {
+            "color": null,
+            "opacity": 0
+          },
+          "indicator": {
+            "width": null,
+            "opacity": 0
+          },
+          "body": {
+            "marginBlockStart": 0,
+            "--tabs-body": null
+          },
+          "content": {
+            "fontWeight": 680,
+            "--tabs-content": null
+          },
+          "popup": {
+            "root": {
+              "opacity": null,
+              "zIndex": 0
+            }
+          }
+        },
+        "itemStyle": {
+          "paddingInlineStart": null,
+          "color": null
+        }
+      },
+      {
+        "styles": {
+          "popup": {}
+        }
+      },
+      {
+        "styles": {
+          "popup": {
+            "root": {
+              "opacity": 0.64,
+              "zIndex": 1432
+            }
+          }
+        },
+        "overlayStyle": {
+          "borderRadius": 5,
+          "--tabs-overlay": "own",
+          "zIndex": 0
+        }
+      },
+      {
+        "styles": {
+          "popup": {
+            "root": {
+              "opacity": 0.55,
+              "zIndex": 1433
+            }
+          }
+        },
+        "explicitUndefinedOverlay": true
+      }
+    ]
+  },
+  "slots": {
+    "root": {
+      "selector": "#tabs-css-object",
+      "properties": [
+        "margin-block-start",
+        "--tabs-root",
+        "--tabs-keep"
+      ]
+    },
+    "header": {
+      "selector": "#tabs-css-object .ant-tabs-nav",
+      "properties": [
+        "margin-bottom",
+        "padding-top",
+        "--tabs-header"
+      ]
+    },
+    "item": {
+      "selector": "#tabs-css-object .ant-tabs-tab:nth-child(2)",
+      "properties": [
+        "padding-block-start",
+        "margin-inline-start",
+        "--tabs-item"
+      ]
+    },
+    "remove": {
+      "selector": "#tabs-css-object .ant-tabs-tab-remove",
+      "properties": [
+        "color",
+        "opacity"
+      ]
+    },
+    "indicator": {
+      "selector": "#tabs-css-object .ant-tabs-ink-bar",
+      "properties": [
+        "width",
+        "opacity",
+        "background-color",
+        "transform"
+      ]
+    },
+    "body": {
+      "selector": "#tabs-css-object .ant-tabs-body",
+      "properties": [
+        "margin-block-start",
+        "--tabs-body"
+      ]
+    },
+    "panel": {
+      "selector": "#tabs-css-object [role=tabpanel]",
+      "properties": [
+        "padding-inline-start",
+        "font-weight",
+        "--tabs-content",
+        "color"
+      ]
+    },
+    "popup": {
+      "selector": ".tabs-css-object-popup",
+      "properties": [
+        "border-radius",
+        "opacity",
+        "z-index",
+        "background-color",
+        "--tabs-popup-provider",
+        "--tabs-overlay"
+      ]
+    },
+    "popupRemove": {
+      "selector": ".tabs-css-object-popup .ant-tabs-dropdown-menu-item-remove",
+      "properties": [
+        "color",
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "12px",
+          "--tabs-root": "local-direct",
+          "--tabs-keep": "root"
+        },
+        "header": {
+          "margin-bottom": "5px",
+          "padding-top": "8px",
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "padding-block-start": "9px",
+          "margin-inline-start": "18px",
+          "--tabs-item": "provider"
+        },
+        "remove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.6"
+        },
+        "indicator": {
+          "width": "9px",
+          "opacity": "0.8",
+          "background-color": "rgb(31, 32, 33)",
+          "transform": "none"
+        },
+        "body": {
+          "margin-block-start": "3px",
+          "--tabs-body": "provider"
+        },
+        "panel": {
+          "padding-inline-start": "16px",
+          "font-weight": "610",
+          "--tabs-content": "provider",
+          "color": "rgb(51, 52, 53)"
+        },
+        "popup": {
+          "border-radius": "7px",
+          "opacity": "0.83",
+          "z-index": "1431"
+        },
+        "popupRemove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.6"
+        }
+      },
+      "customBar": {
+        "style": {
+          "marginBottom": 5,
+          "paddingTop": 8
+        },
+        "header": {
+          "marginBottom": 7,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "popup": {
+          "borderRadius": 7,
+          "zIndex": 1431,
+          "opacity": 0.83
+        }
+      },
+      "sameRoot": true,
+      "sameHeader": true,
+      "samePanel": true,
+      "samePopup": true,
+      "sameDraft": true,
+      "focused": true,
+      "draft": "Retained draft",
+      "selection": [
+        2,
+        7
+      ],
+      "active": "Tab 1",
+      "changes": []
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "0px"
+        },
+        "header": {
+          "padding-top": "0px",
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "padding-block-start": "0px"
+        },
+        "remove": {
+          "opacity": "0"
+        },
+        "indicator": {
+          "opacity": "0",
+          "background-color": "rgb(31, 32, 33)"
+        },
+        "body": {
+          "margin-block-start": "0px"
+        },
+        "panel": {
+          "font-weight": "680"
+        },
+        "popup": {
+          "z-index": "0"
+        },
+        "popupRemove": {
+          "opacity": "0"
+        }
+      },
+      "customBar": {
+        "style": {
+          "marginBottom": null,
+          "paddingTop": 0
+        },
+        "header": {
+          "marginBottom": 9,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "popup": {
+          "opacity": null,
+          "zIndex": 0
+        }
+      },
+      "sameRoot": true,
+      "sameHeader": true,
+      "samePanel": true,
+      "samePopup": true,
+      "sameDraft": true,
+      "focused": true,
+      "draft": "Retained draft",
+      "selection": [
+        2,
+        7
+      ],
+      "active": "Tab 1",
+      "changes": []
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "6px",
+          "--tabs-root": "provider-direct",
+          "--tabs-keep": "root"
+        },
+        "header": {
+          "margin-bottom": "9px",
+          "padding-top": "5px",
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "padding-block-start": "5px",
+          "margin-inline-start": "18px",
+          "--tabs-item": "provider"
+        },
+        "remove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        },
+        "indicator": {
+          "width": "38px",
+          "opacity": "0.8",
+          "background-color": "rgb(31, 32, 33)"
+        },
+        "body": {
+          "margin-block-start": "3px",
+          "--tabs-body": "provider"
+        },
+        "panel": {
+          "padding-inline-start": "10px",
+          "font-weight": "530",
+          "--tabs-content": "provider"
+        },
+        "popup": {
+          "background-color": "rgb(41, 42, 43)",
+          "--tabs-popup-provider": "kept"
+        },
+        "popupRemove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        }
+      },
+      "customBar": {
+        "style": null,
+        "header": {
+          "marginBottom": 9,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "popup": {
+          "backgroundColor": "rgb(41, 42, 43)",
+          "--tabs-popup-provider": "kept"
+        }
+      },
+      "sameRoot": true,
+      "sameHeader": true,
+      "samePanel": true,
+      "samePopup": true,
+      "sameDraft": true,
+      "focused": true,
+      "draft": "Retained draft",
+      "selection": [
+        2,
+        7
+      ],
+      "active": "Tab 1",
+      "changes": []
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "6px",
+          "--tabs-root": "provider-direct",
+          "--tabs-keep": "root"
+        },
+        "header": {
+          "margin-bottom": "9px",
+          "padding-top": "5px",
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "padding-block-start": "5px",
+          "margin-inline-start": "18px",
+          "--tabs-item": "provider"
+        },
+        "remove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        },
+        "indicator": {
+          "width": "38px",
+          "opacity": "0.8",
+          "background-color": "rgb(31, 32, 33)"
+        },
+        "body": {
+          "margin-block-start": "3px",
+          "--tabs-body": "provider"
+        },
+        "panel": {
+          "padding-inline-start": "10px",
+          "font-weight": "530",
+          "--tabs-content": "provider"
+        },
+        "popup": {
+          "border-radius": "5px",
+          "z-index": "0",
+          "--tabs-overlay": "own"
+        },
+        "popupRemove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        }
+      },
+      "customBar": {
+        "style": null,
+        "header": {
+          "marginBottom": 9,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "popup": {
+          "opacity": 0.64,
+          "zIndex": 1432
+        }
+      },
+      "sameRoot": true,
+      "sameHeader": true,
+      "samePanel": true,
+      "samePopup": true,
+      "sameDraft": true,
+      "focused": true,
+      "draft": "Retained draft",
+      "selection": [
+        2,
+        7
+      ],
+      "active": "Tab 1",
+      "changes": []
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "6px",
+          "--tabs-root": "provider-direct",
+          "--tabs-keep": "root"
+        },
+        "header": {
+          "margin-bottom": "9px",
+          "padding-top": "5px",
+          "--tabs-header": "provider"
+        },
+        "item": {
+          "padding-block-start": "5px",
+          "margin-inline-start": "18px",
+          "--tabs-item": "provider"
+        },
+        "remove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        },
+        "indicator": {
+          "width": "38px",
+          "opacity": "0.8",
+          "background-color": "rgb(31, 32, 33)"
+        },
+        "body": {
+          "margin-block-start": "3px",
+          "--tabs-body": "provider"
+        },
+        "panel": {
+          "padding-inline-start": "10px",
+          "font-weight": "530",
+          "--tabs-content": "provider"
+        },
+        "popup": {},
+        "popupRemove": {
+          "color": "rgb(21, 22, 23)",
+          "opacity": "0.74"
+        }
+      },
+      "customBar": {
+        "style": null,
+        "header": {
+          "marginBottom": 9,
+          "paddingTop": 5,
+          "--tabs-header": "provider"
+        },
+        "popup": {
+          "opacity": 0.55,
+          "zIndex": 1433
+        }
+      },
+      "sameRoot": true,
+      "sameHeader": true,
+      "samePanel": true,
+      "samePopup": true,
+      "sameDraft": true,
+      "focused": true,
+      "draft": "Retained draft",
+      "selection": [
+        2,
+        7
+      ],
+      "active": "Tab 1",
+      "changes": []
+    }
+  ]
+}

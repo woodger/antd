@@ -2,6 +2,7 @@
   import { untrack, type Snippet } from 'svelte';
   import { connectTimePickerColumn } from './time-picker-column.dom';
   import type { TimePickerOption } from './time-picker.engine';
+  import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
   import type { PickerLocale } from './picker-locale.types';
   import type {
     TimePickerCellRenderInfo,
@@ -15,6 +16,8 @@
     options,
     value,
     optionalValue,
+    scrollMemory,
+    scrollActive,
     changeOnScroll,
     onChange,
     onHover,
@@ -31,6 +34,8 @@
     options: readonly TimePickerOption[];
     value: TimePickerOption['value'] | null;
     optionalValue: TimePickerOption['value'] | null;
+    scrollMemory?: PickerTimeScrollMemory;
+    scrollActive: boolean;
     changeOnScroll?: boolean;
     onChange: (value: TimePickerOption['value']) => void;
     onHover?: (value: TimePickerOption['value'] | null) => void;
@@ -49,21 +54,30 @@
     `${option.value},${option.label},${option.disabled}`).join(';'));
 
   $effect(() => {
-    void signature;
-    void value;
-    void optionalValue;
-    if (!element) {
+    const column = element;
+    const columnKey = JSON.stringify([value, optionalValue, signature]);
+    const memory = scrollMemory;
+    if (!column) {
       return;
     }
 
-    const column = element;
-    return untrack(() => connectTimePickerColumn(
-      column,
-      value ?? optionalValue,
-      options,
-      () => changeOnScroll,
-      next => onChange(next)
-    ));
+    return untrack(() => {
+      const selected = value ?? optionalValue;
+      const saved = memory?.get(type);
+      // A value outside the column's step has no row to align after the options change.
+      const useSaved = saved && (saved.signature === columnKey
+        || !options.some(option => option.value === selected));
+      const scroll = memory && {
+        top: useSaved ? saved.top : undefined,
+        /** Stores physical pixels for the same rendered column while the popup is open. */
+        remember(top: number) {
+          if (scrollActive) memory.set(type, { signature: columnKey, top });
+        }
+      };
+      return connectTimePickerColumn(
+        column, selected, options, () => changeOnScroll, next => onChange(next), scroll
+      );
+    });
   });
 
   $effect(() => {
@@ -141,6 +155,7 @@
     <li
       role="presentation"
       data-value={option.value}
+      data-picker-authored-content={cellRender ? true : undefined}
       data-picker-time-cell-selected={value === option.value || undefined}
       class={[
         `${prefixCls}-time-panel-cell`,

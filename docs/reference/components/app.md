@@ -51,13 +51,16 @@ changes. The registry records this difference in context handling.
 The default root is a div with upstream Ant Design typography. Component accepts
 an HTML tag, a Svelte component, or false. False renders children and holders as a
 fragment and exposes `nativeElement` as `undefined`. Changing the root remounts
-the child DOM tree and clears the holders. The same APIs work after reconnection.
+the child DOM tree and clears the holders, including notices in an external
+container. The same APIs work after reconnection.
 `bind:nativeElement` exposes the current HTML root and clears when it is removed.
 
 Local prefixCls sets the root classes. Its fallback is ConfigProvider.prefixCls
 plus app. ConfigProvider.app inherits the class and style record as a whole.
 Local class, rootClassName, and style extend it, with local style taking precedence.
-Ordinary HTML attributes pass through to the root.
+Style accepts CSS text or a CSS object in both layers. A property set to
+`null` or `''` clears an earlier declaration. Ordinary HTML attributes pass
+through to the root.
 
 A custom root receives children with all holders, string class and style, dir,
 HTML attributes, and its own typed props. `AppRootProps` describes the shared
@@ -65,6 +68,7 @@ parameters. To forward the DOM ref, declare `nativeElement` with `$bindable()`
 and use `bind:this` on the root element. The root can call `App.useApp()`.
 Hydration and prefix updates preserve nodes, focus, and drafts.
 [Ant Design 6.6.8 comparison](../../../tests/browser/app/app-custom-root.spec.ts)
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-app-css-object-reference.json) · [Browser test](../../../tests/browser/app/app-watermark-css-object.spec.ts)
 
 SSR leaves dialogs and popovers closed and timers inactive. Removing App closes
 its surfaces, clears inert and scroll locking, and settles pending Modal handles

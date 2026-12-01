@@ -1,21 +1,20 @@
 <script lang="ts">
   import Button from '../button/Button.svelte';
   import Icon from '../icon/Icon.svelte';
-  import { useConfig } from '../config-provider/config-context';
   import type { TransferAction, TransferActionInfo, TransferDirection } from './transfer.types';
 
-  let { action, direction, disabled, onMove, extra = false }: {
+  let { action, direction, rtl, disabled = false, onMove, extra = false }: {
     action?: TransferAction;
     direction: TransferDirection;
-    disabled: boolean;
-    onMove: () => void;
+    rtl: boolean;
+    disabled?: boolean;
+    onMove?: (event: MouseEvent) => void;
     extra?: boolean;
   } = $props();
-  const config = useConfig();
   let descriptor = $derived(typeof action === 'object' && action !== null ? action : undefined);
   let content = $derived(descriptor?.children ?? action);
   let blocked = $derived(Boolean(descriptor?.disabled) || (!extra && disabled));
-  let arrow = $derived(config.direction === 'rtl'
+  let arrow = $derived(rtl
     ? direction === 'left' ? 'right' : 'left'
     : direction);
   let info: TransferActionInfo = $derived({
@@ -29,7 +28,7 @@
     }
 
     descriptor?.onClick?.(event);
-    if (!extra) onMove();
+    if (!extra) onMove?.(event);
   }
 </script>
 

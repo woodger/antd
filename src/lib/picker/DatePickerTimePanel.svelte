@@ -1,5 +1,7 @@
 <script module lang="ts">
-  export type DatePickerTimeScrollMemory = Map<string, { signature: string; top: number }>;
+  import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
+
+  export type DatePickerTimeScrollMemory = PickerTimeScrollMemory;
 </script>
 
 <script lang="ts" generics="DateType extends object">
@@ -319,6 +321,7 @@
           {@const label = cellLabel(column.unit, item)}
           {#if !config.hideDisabledOptions || !unavailable}
             <li role={cellRender ? 'presentation' : undefined}
+              data-picker-authored-content={cellRender ? true : undefined}
               data-picker-time-value={item} data-picker-time-label={label}
               data-picker-time-disabled={unavailable}
               onclick={cellRender ? () => {
@@ -354,6 +357,7 @@
           {@const unavailable = timePickerOptions(24, config.hourStep, restrictions.disabledHours?.())
             .every(option => option.disabled || (option.value < 12) !== (hour === 0))}
           <li role={cellRender ? 'presentation' : undefined}
+            data-picker-authored-content={cellRender ? true : undefined}
             data-picker-time-value={hour ? 'pm' : 'am'} data-picker-time-label={meridiemLabel(hour)}
             data-picker-time-disabled={unavailable}
             onclick={cellRender ? () => {

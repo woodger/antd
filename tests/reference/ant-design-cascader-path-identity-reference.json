@@ -1,0 +1,143 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "8c62412f",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "react": {
+    "mixed": {
+      "before": [
+        "Numeric zero",
+        "Text zero"
+      ],
+      "after": [
+        "Numeric zero",
+        "Text zero"
+      ],
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          [
+            [
+              "0"
+            ]
+          ],
+          [
+            [
+              "Text zero"
+            ]
+          ]
+        ]
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    "empty": {
+      "before": [
+        "Null value",
+        "Empty value"
+      ],
+      "after": [
+        "Null value",
+        "Empty value"
+      ],
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          [
+            [
+              ""
+            ]
+          ],
+          [
+            [
+              "Empty value"
+            ]
+          ]
+        ]
+      ],
+      "errors": [],
+      "warnings": [
+        "Warning: `value` in Cascader options should not be `null`."
+      ]
+    },
+    "separator": {
+      "before": [
+        "Joined Ridge",
+        "North / Ridge"
+      ],
+      "after": [
+        "Joined Ridge",
+        "North"
+      ],
+      "events": [
+        [
+          "search",
+          "Ridge"
+        ],
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          [
+            [
+              "north"
+            ]
+          ],
+          [
+            [
+              "North"
+            ]
+          ]
+        ]
+      ],
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "svelteBaseline": {
+    "mixed": {
+      "before": [],
+      "after": [],
+      "events": [],
+      "errors": [
+        "each_key_duplicate\nKeyed each block has duplicate key `0` at indexes 0 and 1"
+      ],
+      "warnings": []
+    },
+    "empty": {
+      "before": [],
+      "after": [],
+      "events": [],
+      "errors": [
+        "each_key_duplicate\nKeyed each block has duplicate key at indexes 0 and 1"
+      ],
+      "warnings": []
+    },
+    "separator": {
+      "before": [],
+      "after": [],
+      "events": [],
+      "errors": [
+        "each_key_duplicate\nKeyed each block has duplicate key `north__RC_CASCADER_SPLIT__ridge` at indexes 0 and 1"
+      ],
+      "warnings": []
+    }
+  }
+}

@@ -5,8 +5,10 @@ import {
   ConfigProvider, Drawer, type DrawerClosable, type DrawerConfig, type DrawerSemantic
 } from '@woodger/antd';
 import registry from '../../porting-registry';
+import cssObjectReference from '../../browser/fixtures/ant-design-drawer-css-object-reference.json';
 import Fixture from '../../browser/fixtures/DrawerPanelFixtures.svelte';
 import reference from '../../browser/fixtures/ant-design-drawer-panel-reference.json';
+import { renderDrawerPanel } from '../../browser/fixtures/drawer-panel-hydration.server';
 
 it('exports the verified Drawer close and semantic panel types', () => {
   expect(reference.reference).toMatchObject({
@@ -62,4 +64,23 @@ it('renders a replacement without the original section or its contents', () => {
   expect(body).toContain('id="replacement"');
   expect(body).not.toContain('data-ant-drawer-section');
   expect(body).not.toContain('id="body-input"');
+});
+
+it('renders root and panel CSS objects in their own style layers', () => {
+  expect(cssObjectReference.reference).toMatchObject({
+    version: registry.upstream.version,
+    revision: registry.upstream.revision,
+    captures: 2
+  });
+  const { body } = renderDrawerPanel('css-object');
+  const dialog = body.match(/<dialog[^>]+>/)?.[0];
+  const section = body.match(/<div[^>]*data-ant-drawer-section[^>]+>/)?.[0];
+
+  expect(dialog).toContain('--probe-shell-style:shell');
+  expect(dialog).toContain('--probe-root-order:rootStyle');
+  expect(dialog).not.toContain('--probe-provider-style:section');
+  expect(section).toContain('outline-offset:0');
+  expect(section).toContain('--probe-provider-style:section');
+  expect(section).not.toContain('--probe-shell-style');
+  expect(body).not.toContain('[object Object]');
 });

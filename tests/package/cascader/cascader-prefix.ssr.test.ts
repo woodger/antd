@@ -70,7 +70,7 @@ describe('Cascader/Panel local/shared prefixes', () => {
     ]>((query, _path, prefix) => ({
       render: () => `<span data-render-prefix="${prefix()}">${query()}</span>`
     }));
-    const rendered = render(Cascader, { props: {
+    const rendered = render(Cascader<CascaderOption>, { props: {
       prefixCls: 'paths', options: [{ value: 'a', label: 'Alpha' }], defaultOpen: true,
       showSearch: { searchValue: 'a', render: searchRender }
     } });

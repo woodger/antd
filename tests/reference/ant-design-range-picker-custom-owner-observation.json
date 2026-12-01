@@ -1,0 +1,450 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "now": "2024-06-19T16:20:30Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "repeat": 2,
+    "captureSha256": "b7ce1be1a2723d23e6d45ccafd8ee318cf4891e4bda3f320e8ce795e59a68fae",
+    "svelteBaseline": "ef64c5e81cd073c092943ffd9d0d1d8dc1a395c6"
+  },
+  "scenario": "Mount an uncontrolled date RangePicker with a replacement date panel. Its button calls the panel onSelect with June 22 for the start and June 26 for the end, using the displayed panel date. In onCalendarChange the owner replaces the handlers, removes the range on its first draft, or removes it on the final draft with automatic confirmation. Read the editor values, callback revisions, and diagnostics after two animation frames.",
+  "props": {
+    "defaultValue": [
+      "2024-06-19T08:09:10",
+      "2024-06-24T18:19:20"
+    ],
+    "previewValue": false,
+    "needConfirm": "false for automatic-end, otherwise true"
+  },
+  "environment": {
+    "timezone": "UTC",
+    "locale": "en-US",
+    "viewport": [
+      1000,
+      720
+    ]
+  },
+  "observations": [
+    {
+      "implementation": "react",
+      "action": "replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "reset",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ],
+        [
+          "end",
+          "2024-06-24"
+        ]
+      ],
+      "diagnostics": {}
+    },
+    {
+      "implementation": "react",
+      "action": "unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "diagnostics": {}
+    },
+    {
+      "implementation": "react",
+      "action": "automatic-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "reset",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-22 00:00:00"
+          ],
+          "reset",
+          "end",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "calendar",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-26 00:00:00"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-26"
+          ],
+          "end"
+        ],
+        [
+          "change",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-26 00:00:00"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-26"
+          ]
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-26 00:00:00"
+          ],
+          "panel",
+          "end",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "diagnostics": {}
+    },
+    {
+      "implementation": "svelte",
+      "action": "replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "reset",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ],
+        [
+          "end",
+          "2024-06-24"
+        ]
+      ],
+      "diagnostics": {}
+    },
+    {
+      "implementation": "svelte",
+      "action": "unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "diagnostics": {
+        "[svelte] derived_inert": 20
+      }
+    },
+    {
+      "implementation": "svelte",
+      "action": "automatic-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "reset",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          "panel",
+          "start",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-22 00:00:00"
+          ],
+          "reset",
+          "end",
+          [
+            "date",
+            "date"
+          ]
+        ],
+        [
+          "calendar",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-26 00:00:00"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-26"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          1,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-26 00:00:00"
+          ],
+          "panel",
+          "end",
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "diagnostics": {
+        "[svelte] derived_inert": 30
+      }
+    }
+  ]
+}

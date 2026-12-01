@@ -125,8 +125,8 @@ export function createDialogContainer(getOptions: () => DialogContainerOptions) 
         explicitPortal = attachPortal(container);
       }
       else if (container === undefined && component === 'image') {
-        // Move the preview before showModal and keep nested viewers in their host dialog.
-        const destination = origin.closest('dialog') ?? document.body;
+        // Keep nested previews in their open popup or dialog before showModal moves focus.
+        const destination = origin.closest('dialog, :popover-open') ?? document.body;
         explicitPortal = attachPortal(destination);
       }
       else if (container === undefined) {

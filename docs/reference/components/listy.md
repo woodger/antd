@@ -52,11 +52,15 @@ shows the virtual scrollbar. When both keys are supplied, raw mode chooses
 the item and virtual mode the group. Horizontal virtualization is outside
 the Listy API.
 
-ConfigProvider.listy sets class, style, and root, item, and groupHeader semantic
-slots. Local slots extend classes and override styles. Style overrides styles.root.
+`ConfigProvider.listy` sets class, style, and the `root`, `item`, and
+`groupHeader` slots. Direct and slot styles accept CSS text or objects.
+Provider slots apply first, followed by provider `style`, local slots,
+and local `style`. A property set to `null` clears the prior inline
+declaration, including raw root defaults. Local slots extend classes.
 The callback gets raw props before defaults and context. Generic metadata
-callbacks are typed unknown. The virtual root enforces position:relative,
-and the sticky clone's top overrides a user-supplied top.
+callbacks are typed unknown. The virtual root enforces `position: relative`,
+and the sticky clone's computed top overrides its slot's `top`.
+[React measurements](../../../tests/browser/fixtures/ant-design-listy-css-object-reference.json) · [Browser tests](../../../tests/browser/style/listy-css-object.spec.ts)
 
 A nonempty prefixCls sets local classes. Empty and undefined inherit
 ConfigProvider.prefixCls. Raw and virtual roots, items, groups, sticky headers,

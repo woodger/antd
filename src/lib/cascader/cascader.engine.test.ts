@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRawSnippet } from 'svelte';
 import {
   cascaderChecks,
+  cascaderCheckedPaths,
   cascaderClearIcon,
   cascaderColumns,
   cascaderDisplay,
@@ -18,7 +19,7 @@ import {
   searchCascader,
   toggleCascader
 } from './cascader.engine';
-import type { CascaderOption, CascaderPath } from './cascader.types';
+import type { CascaderInternalPath, CascaderOption, CascaderPath } from './cascader.types';
 
 const options: CascaderOption[] = [
   { value: 'p', label: 'Parent', children: [
@@ -35,7 +36,7 @@ const options: CascaderOption[] = [
 const fields = cascaderFields();
 const index = cascaderIndex(options, fields);
 const key = (path: CascaderPath) => cascaderPathKey(path);
-const checks = (paths: CascaderPath[], multiple = true) =>
+const checks = (paths: CascaderInternalPath[], multiple = true) =>
   cascaderChecks(paths, multiple, options, fields, index);
 
 describe('Cascader paths and checks', () => {
@@ -96,16 +97,16 @@ describe('Cascader paths and checks', () => {
     expect(result.checked).toEqual([key(['p']), key(['p', 'a']), key(['p', 'b'])]);
     expect(result.half).toEqual([]);
     expect(result.missing).toEqual([['missing', 0]]);
-    expect(checks([['p']], false).checked).toEqual(['p']);
+    expect(checks([['p']], false).checked).toEqual([key(['p'])]);
   });
 
   it('marks partial ancestors and rolls up only when all enabled children are checked', () => {
     const partial = checks([['p', 'a']]);
     const complete = checks([['p', 'a'], ['p', 'b']]);
 
-    expect(partial.half).toEqual(['p']);
+    expect(partial.half).toEqual([key(['p'])]);
     expect(cascaderStrategy(partial.checked, 'SHOW_PARENT', index)).toEqual([key(['p', 'a'])]);
-    expect(cascaderStrategy(complete.checked, 'SHOW_PARENT', index)).toEqual(['p']);
+    expect(cascaderStrategy(complete.checked, 'SHOW_PARENT', index)).toEqual([key(['p'])]);
     expect(cascaderStrategy(complete.checked, 'SHOW_CHILD', index)).toEqual([
       key(['p', 'a']), key(['p', 'b'])
     ]);
@@ -117,7 +118,7 @@ describe('Cascader paths and checks', () => {
     );
 
     expect(result).toEqual([['p', 'locked'], ['p', 'checkbox'], ['p', 'b']]);
-    expect(checks(result).half).toEqual(['p']);
+    expect(checks(result).half).toEqual([key(['p'])]);
   });
 
   it('removes missing values without changing remaining checks or publishing unknown nodes', () => {
@@ -130,11 +131,48 @@ describe('Cascader paths and checks', () => {
   });
 
   it('keeps disabled nodes in both strategies and uses any checked child for SHOW_CHILD', () => {
-    const keys = ['p', key(['p', 'a']), 'q', key(['q', 'a'])];
+    const keys = [['p'], ['p', 'a'], ['q'], ['q', 'a']].map(key);
 
-    expect(cascaderStrategy(keys, 'SHOW_PARENT', index)).toEqual(['p', 'q', key(['q', 'a'])]);
+    expect(cascaderStrategy(keys, 'SHOW_PARENT', index)).toEqual([
+      key(['p']), key(['q']), key(['q', 'a'])
+    ]);
     expect(cascaderStrategy(keys, 'SHOW_CHILD', index)).toEqual([
-      key(['p', 'a']), 'q', key(['q', 'a'])
+      key(['p', 'a']), key(['q']), key(['q', 'a'])
+    ]);
+  });
+
+  it('conducts a numeric root without checking a sibling with its string value', () => {
+    const options = [
+      { value: 0, children: [{ value: 'one' }, { value: 'two' }] },
+      { value: '0', children: [{ value: 'one' }] }
+    ];
+    const index = cascaderIndex(options, fields);
+    const checked = cascaderChecks([[0]], true, options, fields, index);
+
+    expect(cascaderCheckedPaths(checked.checked, 'SHOW_CHILD', index)).toEqual([
+      [0, 'one'], [0, 'two']
+    ]);
+    expect(toggleCascader(['0', 'one'], checked, 'SHOW_PARENT', index)).toEqual([[0], ['0']]);
+  });
+
+  it('retains a missing numeric path when its string variant is toggled', () => {
+    const options = [{ value: '0' }];
+    const index = cascaderIndex(options, fields);
+    const checked = cascaderChecks([[0]], true, options, fields, index);
+
+    expect(toggleCascader(['0'], checked, 'SHOW_PARENT', index)).toEqual([[0], ['0']]);
+  });
+
+  it('keeps object-key order when conducting integer root paths', () => {
+    const options = [
+      { value: 10, children: [{ value: 'ten' }] },
+      { value: 2, children: [{ value: 'two' }] }
+    ];
+    const index = cascaderIndex(options, fields);
+    const checked = cascaderChecks([[10], [2]], true, options, fields, index);
+
+    expect(cascaderCheckedPaths(checked.checked, 'SHOW_CHILD', index)).toEqual([
+      [2, 'two'], [10, 'ten']
     ]);
   });
 
@@ -268,10 +306,10 @@ describe('Cascader keyboard columns', () => {
     const rows = searchCascader('Alpha', options, fields, {}, false);
 
     expect(navigateCascader([rows], [], 'ArrowDown', false, null)).toEqual({
-      searchKey: key(['p', 'a'])
+      searchRow: rows[0]
     });
     expect(navigateCascader([rows], [], 'ArrowDown', false, rows[0].key)).toEqual({
-      searchKey: rows[0].key
+      searchRow: rows[0]
     });
     expect(navigateCascader([rows], [], 'Backspace', false, rows[0].key)).toEqual({});
     expect(navigateCascader([rows], [], 'ArrowRight', false, rows[0].key)).toEqual({});

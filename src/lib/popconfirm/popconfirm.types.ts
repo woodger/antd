@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { ButtonContent, ButtonElementProps, ButtonLinkProps, ButtonType } from '../button/button.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   PopoverContent,
   PopoverPlacement,
@@ -8,17 +9,19 @@ import type {
 } from '../popover/popover.types';
 import type { AdjustOverflow, TooltipArrow, TooltipColor, TooltipProps } from '../tooltip/tooltip.types';
 
-export interface PopconfirmSlots extends PopoverSlots {
-  icon?: string;
+export interface PopconfirmSlots<Value = string> extends PopoverSlots<Value> {
+  icon?: Value;
 }
 
-type Semantic<Props> = PopconfirmSlots | ((info: { props: Props }) => PopconfirmSlots);
+type Semantic<Props, Value = string> = PopconfirmSlots<Value>
+  | ((info: { props: Props }) => PopconfirmSlots<Value>);
 
-/** Title/content refers to the text of the confirmation and the description, the icon - to the wrapper of the icon. */
+/** Title and content style the confirmation text. Icon styles its wrapper. */
 export type PopconfirmSemantic<
   OkHref extends string | undefined = undefined,
-  CancelHref extends string | undefined = undefined
-> = Semantic<PopconfirmSemanticProps<OkHref, CancelHref>>;
+  CancelHref extends string | undefined = undefined,
+  Value = string
+> = Semantic<PopconfirmSemanticProps<OkHref, CancelHref>, Value>;
 
 export interface PopconfirmSemanticProps<
   OkHref extends string | undefined = undefined,
@@ -40,15 +43,16 @@ interface PopconfirmContextProps extends Omit<
   cancelButtonProps?: PopconfirmActionOptions;
   /** Local callbacks are designed for specific props copies. */
   classNames?: Semantic<never>;
-  styles?: Semantic<never>;
+  styles?: Semantic<never, CSSStyle>;
 }
 
 /** Popconfirm's own defaults. Local props take precedence over context. */
 export interface PopconfirmConfig {
   class?: string;
-  style?: string;
+  /** CSS text or a CSS object on the popup root. */
+  style?: CSSStyle;
   classNames?: Semantic<PopconfirmContextProps>;
-  styles?: Semantic<PopconfirmContextProps>;
+  styles?: Semantic<PopconfirmContextProps, CSSStyle>;
   arrow?: TooltipArrow;
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
   mouseEnterDelay?: number;
@@ -138,8 +142,10 @@ export interface PopconfirmProps<
   mouseLeaveDelay?: number;
   /** @defaultValue true */
   autoAdjustOverflow?: boolean | AdjustOverflow;
-  /** Forwarded to Popover. The local function takes precedence over ConfigProvider. */
+  /** Forwarded to Popover and takes precedence over getTooltipContainer and ConfigProvider. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Forwarded to Popover when getPopupContainer is absent, before ConfigProvider. */
+  getTooltipContainer?: TooltipProps['getTooltipContainer'];
   onOpenChange?: (open: boolean) => void;
   /** Is called after the completion of the change in the visibility of external Popover. */
   afterOpenChange?: TooltipProps['afterOpenChange'];
@@ -157,5 +163,5 @@ export interface PopconfirmProps<
   style?: string;
   rootClassName?: string;
   classNames?: PopconfirmSemantic<OkHref, CancelHref>;
-  styles?: PopconfirmSemantic<OkHref, CancelHref>;
+  styles?: PopconfirmSemantic<OkHref, CancelHref, CSSStyle>;
 }

@@ -165,3 +165,25 @@ for (const customPrefix of [false, true]) {
     await expect(cell).toHaveCSS('border-bottom-width', '2px');
   });
 }
+
+test('Table forwards loading container CSS objects alongside the restored theme', async ({
+  page
+}) => {
+  await page.goto(fixture + 'object-editor&idle&themed&css-object');
+  const spin = page.locator(spinHost);
+  const container = spin.locator('[data-ant-spin-part="container"]');
+  const row = spin.getByRole('textbox', { name: 'Row draft' });
+  await row.fill('Edited');
+
+  await page.getByRole('button', { name: 'Apply loading options' }).dispatchEvent('click');
+  await expect(container).toHaveAttribute('inert', '');
+  await expect(container).toHaveCSS('padding-inline-start', '3px');
+  await expect(container).toHaveCSS('--probe-table-spin', 'active');
+  await expect(spin.locator('tbody tr[data-row-key] td')).toHaveCSS('color', 'rgb(114, 46, 209)');
+
+  await page.getByRole('button', { name: 'Finish table loading' }).dispatchEvent('click');
+  await expect(container).not.toHaveAttribute('inert');
+  await expect(container).toHaveCSS('--probe-table-spin', '');
+  await expect(row).toBeFocused();
+  await expect(row).toHaveValue('Edited');
+});

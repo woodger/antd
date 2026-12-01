@@ -7,6 +7,8 @@ import type {
 import type { PickerModeFooter } from './picker-components.types';
 import type { PickerLocale } from './picker-locale.types';
 import type { InputContent } from '../input/input.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { TimeRangePickerProps } from './time-range-picker.types';
 
 export type TimePickerUnit = 'hour' | 'minute' | 'second' | 'millisecond';
@@ -32,30 +34,32 @@ export interface TimePickerCellRenderInfo<DateType extends object = Dayjs> {
 }
 
 export interface TimePickerPreset<DateType extends object = Dayjs> {
-  label: string | Snippet;
+  label: RenderEmptyContent;
   value: DateType | (() => DateType);
 }
 
-export interface TimePickerPopupSlots {
-  root?: string;
-  content?: string;
-  item?: string;
-  footer?: string;
-  container?: string;
+export interface TimePickerPopupSlots<Value = string> {
+  root?: Value;
+  content?: Value;
+  item?: Value;
+  footer?: Value;
+  container?: Value;
 }
 
-export interface TimePickerSlots {
-  root?: string;
-  prefix?: string;
-  input?: string;
-  suffix?: string;
+export interface TimePickerSlots<Value = string> {
+  root?: Value;
+  prefix?: Value;
+  input?: Value;
+  suffix?: Value;
   /** The string for classNames is equivalent to popup.root. */
-  popup?: string | TimePickerPopupSlots;
+  popup?: string | TimePickerPopupSlots<Value>;
 }
 
 /** As outer TimePicker: the local callback receives the original props with the authorized variant. */
-export type TimePickerSemantic<DateType extends object = Dayjs> = TimePickerSlots
-  | ((info: { props: TimePickerProps<'time', DateType>; }) => TimePickerSlots | undefined);
+export type TimePickerSemantic<DateType extends object = Dayjs, Value = string> =
+  TimePickerSlots<Value> | ((
+    info: { props: TimePickerProps<'time', DateType>; }
+  ) => TimePickerSlots<Value> | undefined);
 
 type TimePickerOwnerProps<DateType extends object> =
   | TimePickerProps<'time', DateType>
@@ -63,17 +67,17 @@ type TimePickerOwnerProps<DateType extends object> =
   | TimeRangePickerProps<'time', DateType>;
 
 /** A provider can serve single, multiple and range pickers using different date adapters. */
-type TimePickerConfigSemantic = TimePickerSlots | (<DateType extends object>(
+type TimePickerConfigSemantic<Value = string> = TimePickerSlots<Value> | (<DateType extends object>(
   info: { props: TimePickerOwnerProps<DateType> }
-) => TimePickerSlots | undefined);
+) => TimePickerSlots<Value> | undefined);
 
 /** A nested ConfigProvider replaces this object. Each picker passes its own props to callbacks. */
 export interface TimePickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   variant?: DatePickerProps['variant'];
   classNames?: TimePickerConfigSemantic;
-  styles?: TimePickerConfigSemantic;
+  styles?: TimePickerConfigSemantic<CSSStyle>;
   suffixIcon?: TimePickerContent | true;
   allowClear?: boolean | { clearIcon?: TimePickerContent; };
 }
@@ -86,8 +90,9 @@ export interface TimePickerProps<
   'showTime' | 'allowClear' | 'status' | 'onCalendarChange' | 'classNames' | 'styles'
     | 'onPanelChange' | 'onPickerValueChange' | 'disabledDate' | 'onChange'
     | 'prefix' | 'onclick' | 'mode' | 'multiple' | 'cellRender' | 'picker' | 'renderExtraFooter'
+    | 'onFocus' | 'onBlur'
 >, Omit<DatePickerTimeConfig<DateType>, 'format'> {
-  /** Independent TimePicker selects one value. */
+  /** Use TimePickerMultipleProps for an array of times. */
   multiple?: false;
   /** By default true, as at rc-picker for picker=time. */
   needConfirm?: boolean;
@@ -101,7 +106,7 @@ export interface TimePickerProps<
   prefix?: TimePickerContent;
   status?: 'error' | 'warning' | 'success' | 'validating';
   classNames?: TimePickerSemantic<DateType>;
-  styles?: TimePickerSemantic<DateType>;
+  styles?: TimePickerSemantic<DateType, CSSStyle>;
   cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
   /** Receives snippet the standard management panel, saving an external popup lifecycle. */
   panelRender?: Snippet<[Snippet]>;
@@ -123,7 +128,7 @@ export interface TimePickerProps<
   onPickerValueChange?(value: DateType, info: { source: 'reset' | 'panel'; mode: Mode; }): void;
 }
 
-/** Time set for DatePicker.TimePicker and factory Picker.TimePicker. */
+/** Time set for TimePicker, DatePicker.TimePicker, and the factory Picker.TimePicker. */
 export interface TimePickerMultipleProps<DateType extends object = Dayjs> extends Omit<
   TimePickerProps<DatePickerMode, DateType>,
   'multiple' | 'value' | 'defaultValue' | 'onChange' | 'onCalendarChange' | 'onOk'
@@ -137,7 +142,9 @@ export interface TimePickerMultipleProps<DateType extends object = Dayjs> extend
   onCalendarChange?: (value: DateType[], text: string[], info: Record<string, never>) => void;
   classNames?: TimePickerSlots
     | ((info: { props: TimePickerMultipleProps<DateType>; }) => TimePickerSlots | undefined);
-  styles?: TimePickerMultipleProps<DateType>['classNames'];
+  styles?: TimePickerSlots<CSSStyle> | ((
+    info: { props: TimePickerMultipleProps<DateType>; }
+  ) => TimePickerSlots<CSSStyle> | undefined);
 }
 
 /** The implementation takes the footer of both public signatures. */

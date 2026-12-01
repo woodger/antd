@@ -94,11 +94,11 @@ describe('Space orientation and gap', () => {
     expect(spaceOrientation()).toBe('horizontal');
   });
   it('uses numeric styles only for nonzero numbers and separate preset axes for tuples', () => {
-    expect(spaceGap(0)).toEqual({ classes: [], style: '' });
-    expect(spaceGap(Number.NaN)).toEqual({ classes: [], style: '' });
-    expect(spaceGap([8, 24])).toEqual({ classes: [], style: 'column-gap:8px;row-gap:24px' });
+    expect(spaceGap(0)).toEqual({ classes: [], style: {} });
+    expect(spaceGap(Number.NaN)).toEqual({ classes: [], style: {} });
+    expect(spaceGap([8, 24])).toEqual({ classes: [], style: { columnGap: 8, rowGap: 24 } });
     expect(spaceGap(['medium', 'small'])).toEqual(
-      { classes: ['ant-space-gap-col-medium', 'ant-space-gap-row-small'], style: '' }
+      { classes: ['ant-space-gap-col-medium', 'ant-space-gap-row-small'], style: {} }
     );
   });
 });

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '../button/Button.svelte';
+  import ButtonLabel from '../button/ButtonLabel.svelte';
   import Badge from '../badge/Badge.svelte';
   import Tooltip from '../tooltip/Tooltip.svelte';
   import FloatButtonIcon from './FloatButtonIcon.svelte';
@@ -12,9 +13,10 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { connectFeedbackFocus } from '../feedback.dom';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { BadgeProps } from '../badge/badge.types';
   import type { TooltipProps } from '../tooltip/tooltip.types';
-  import type { FloatButtonContent, FloatButtonProps } from './float-button.types';
+  import type { FloatButtonProps } from './float-button.types';
   let {
     type = 'default',
     shape = 'circle',
@@ -86,11 +88,12 @@
   );
   let combinedStyles = $derived(
     {
-      root: [group?.styles.root, slots.root].filter(Boolean).join(';'),
-      icon: [group?.styles.icon, slots.icon].filter(Boolean).join(';'),
-      content: [group?.styles.content, slots.content].filter(Boolean).join(';')
+      root: mergeInlineStyleLayers(group?.styles.root, slots.root),
+      icon: mergeInlineStyleLayers(group?.styles.icon, slots.icon),
+      content: mergeInlineStyleLayers(group?.styles.content, slots.content)
     }
   );
+  let contentStyle = $derived(inlineStyleText(combinedStyles.content));
   let cleanBadge = $derived.by(() => {
     const source: Partial<BadgeProps> = badge ?? {};
     const {
@@ -105,7 +108,7 @@
   let tooltipProps = $derived<Omit<TooltipProps, 'children'> | undefined>(
     tooltip === undefined || tooltip === null || tooltip === false || tooltip === ''
       ? undefined
-      : typeof tooltip === 'object' ? tooltip : {
+      : isTooltipOptions(tooltip) ? tooltip : {
         title: tooltip === true ? emptyTooltip : tooltip
       }
   );
@@ -117,14 +120,21 @@
       return connectFeedbackFocus(nativeElement);
     }
   });
+
+  /** A FloatButton tooltip array is content. An options record supplies Tooltip props. */
+  function isTooltipOptions(value: FloatButtonProps['tooltip']): value is Omit<TooltipProps, 'children'> {
+    return value != null && typeof value === 'object' && !Array.isArray(value);
+  }
 </script>
 
 {#snippet defaultIcon()}<FloatButtonIcon name="file-text" />{/snippet}
 {#snippet emptyTooltip()}{/snippet}
 {#snippet contentNode()}
-  {#if typeof content === 'number'}{content}
+  {#if Array.isArray(content)}<ButtonLabel value={content} {insert}
+    class={combinedClasses.content} style={contentStyle} />
+  {:else if typeof content === 'number'}{content}
   {:else if typeof content === 'function' || typeof content === 'string' && content !== ''}
-    <span class={combinedClasses.content} style={combinedStyles.content}>{#if typeof content === 'function'}{@render content()}{:else}{buttonText(content, insert)}{/if}</span>
+    <span class={combinedClasses.content} style={contentStyle}>{#if typeof content === 'function'}{@render content()}{:else}{buttonText(content, insert)}{/if}</span>
   {/if}
   {#if badge !== undefined}<Badge {...cleanBadge} class={[
       `${prefixCls}-badge`,
@@ -135,9 +145,7 @@
       Boolean
     ).join(
       ' '
-    )} style={[cleanBadge.style, combinedStyles.content].filter(Boolean).join(
-        ';'
-      )} />{/if}
+    )} style={mergeInlineStyleLayers(cleanBadge.style, combinedStyles.content)} />{/if}
 {/snippet}
 {#snippet node()}
   <Button {...rest} {type} shape={actualShape} size="large" icon={actualIcon} children={contentNode} _skipSemantic _skipContentWrapper

@@ -3,10 +3,10 @@
   import {
     ConfigProvider, Form, FormItem, Mentions, createForm,
     type MentionsComponentConfig, type MentionsOption,
-    type MentionsSlots, type MentionsSemantic
+    type MentionsSlots, type MentionsSemantic, type MentionsStyle
   } from '@woodger/antd';
 
-  let { profile }: { profile: string; } = $props();
+  let { profile, cssObjects = false }: { profile: string; cssObjects?: boolean; } = $props();
   let revised = $state(false);
   let autoSize = $state(untrack(() => profile === 'autosize'));
   const form = createForm({ initialValues: {} });
@@ -21,28 +21,31 @@
     };
   }
 
+  /** Runs the same fixture with legacy CSS text or the original CSS object shape. */
+  function authoredStyle(text: string, properties: Exclude<MentionsStyle, string | null>) {
+    return cssObjects ? properties : text;
+  }
+
   let config = $derived<MentionsComponentConfig>({
     class: revised ? 'new-wrapper' : 'provider-wrapper',
     variant: revised ? 'outlined' : 'filled',
     allowClear: { clearIcon: contextIcon },
     classNames: slots(revised ? 'revised' : 'context'),
-    styles: ({ props }) => ({
-      root: 'margin-top:4px;'
-        + 'padding-bottom:4px',
-      textarea: (
-        'font:inherit;'
-        + 'font-family:monospace;'
-        + 'font-size:16px;'
-        + 'letter-spacing:'
-      )
-        + (props.status === 'error' ? '3px' : '1px'),
-      popup: 'background-color:#aabbcc;'
-        + 'padding-top:3px;'
-        + 'z-index:5',
-      suffix: 'opacity:0.65'
-    }),
-    style: 'margin-top:5px;'
-      + 'padding-bottom:5px'
+    styles: ({ props }) => {
+      const letterSpacing = props.status === 'error' ? 3 : 1;
+      return {
+        root: authoredStyle('margin-top:4px;padding-bottom:4px', { marginTop: 4, paddingBottom: 4 }),
+        textarea: authoredStyle(
+          `font:inherit;font-family:monospace;font-size:16px;letter-spacing:${letterSpacing}px`,
+          { font: 'inherit', fontFamily: 'monospace', fontSize: 16, letterSpacing }
+        ),
+        popup: authoredStyle('background-color:#aabbcc;padding-top:3px;z-index:5', {
+          backgroundColor: '#aabbcc', paddingTop: 3, zIndex: 5
+        }),
+        suffix: authoredStyle('opacity:0.65', { opacity: 0.65 })
+      };
+    },
+    style: authoredStyle('margin-top:5px;padding-bottom:5px', { marginTop: 5, paddingBottom: 5 })
   });
 
   const classes: MentionsSemantic = ({ props }) => ({
@@ -50,12 +53,13 @@
     textarea: 'local-textarea seen-' + props.status + '-' + (props.variant ?? 'none')
       + '-' + String(Boolean(props.disabled))
   });
-  let styles = $derived<MentionsSlots>({
-    root: 'margin-top:7px;'
-      + 'padding-bottom:7px',
-    textarea: profile === 'autosize' ? (revised ? 'height:71px' : 'height:59px') : undefined,
-    popup: 'padding-top:9px;'
-      + 'z-index:0'
+  let styles = $derived.by<MentionsSlots<MentionsStyle>>(() => {
+    const height = revised ? 71 : 59;
+    return {
+      root: authoredStyle('margin-top:7px;padding-bottom:7px', { marginTop: 7, paddingBottom: 7 }),
+      textarea: profile === 'autosize' ? authoredStyle(`height:${height}px`, { height }) : undefined,
+      popup: authoredStyle('padding-top:9px;z-index:0', { paddingTop: 9, zIndex: 0 })
+    };
   });
 
   /** The local portal is requested at the first opening. */
@@ -89,8 +93,7 @@
     autoSize={autoSize ? { minRows: 1, maxRows: 2 } : false}
     classNames={classes}
     {styles}
-    style={'margin-top:9px;'
-      + 'resize:vertical'}
+    style={authoredStyle('margin-top:9px;resize:vertical', { marginTop: 9, resize: 'vertical' })}
     aria-label="Mention"
     onChange={value => events.push(['change', value])}
     onSelect={select}

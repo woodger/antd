@@ -1,5 +1,8 @@
 import type { HTMLAttributes } from 'svelte/elements';
-import type { TableColumnsType, TableProps, TableRowProps } from '@woodger/antd';
+import type {
+  TableCellCallbackProps, TableColumn, TableColumnsType, TableProps, TableRowCallbackProps,
+  TableRowProps
+} from '@woodger/antd';
 
 interface Person { key: number; name: string; }
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
@@ -9,10 +12,17 @@ type Events = HTMLAttributes<HTMLTableRowElement>;
 
 export type TableRowAttributeContracts = [
   Assert<Equal<NonNullable<TableProps<Person>['onRow']>,
-    (record: Person, index: number) => TableRowProps | void>>,
+    (record: Person, index: number) => TableRowCallbackProps | void>>,
   Assert<Equal<NonNullable<TableProps<Person>['onHeaderRow']>,
-    (columns: TableColumnsType<Person>, index: number) => TableRowProps | void>>,
+    (columns: TableColumnsType<Person>, index: number) => TableRowCallbackProps | void>>,
+  Assert<Equal<NonNullable<TableColumn<Person>['onCell']>,
+    (record: Person, index: number) => TableCellCallbackProps | void>>,
+  Assert<Equal<NonNullable<TableColumn<Person>['onHeaderCell']>,
+    (column: TableColumn<Person>) => TableCellCallbackProps | void>>,
   Assert<Equal<TableRowProps['onclick'], Events['onclick']>>,
   Assert<Equal<TableRowProps['onkeydown'], Events['onkeydown']>>,
-  Assert<Equal<TableRowProps['style'], Events['style']>>
+  Assert<Equal<TableRowProps['style'], Events['style']>>,
+  Assert<TableRowProps extends TableRowCallbackProps ? true : false>,
+  Assert<{ opacity: number; } extends TableRowCallbackProps['style'] ? true : false>,
+  Assert<{ paddingInline: number; } extends TableCellCallbackProps['style'] ? true : false>
 ];

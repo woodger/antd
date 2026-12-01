@@ -5,6 +5,7 @@
 <script lang="ts">
   // Adds a search button and event to Input. Search uses the field's current text.
   import Input from './Input.svelte';
+  import { createInputValue } from './input-value.svelte';
   import Button from '../button/Button.svelte';
   import SpaceCompact from '../space/SpaceCompact.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -13,14 +14,20 @@
   import { useForm, useFormField } from '../form/form-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getInputSearchPrefixCss } from './input-search-prefix.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import type { ButtonSlots } from '../button/button.types';
-  import type { InputChangeEvent, InputContent, InputSemanticSlots } from './input.types';
-  import type { InputSearchProps, InputSearchButtonContext } from './input-search.types';
+  import type { ButtonSlots, ButtonStyle } from '../button/button.types';
+  import type { InputChangeEvent, InputContent, InputSemanticSlots, InputStyle } from './input.types';
+  import type {
+    InputSearchProps, InputSearchButtonContext, InputSearchSemanticSlots
+  } from './input-search.types';
+
+  type ButtonStyles = InputSearchSemanticSlots<InputStyle>['button'];
 
   let {
     value = $bindable(),
+    value: providedValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     enterButton = false,
@@ -45,6 +52,7 @@
   }: InputSearchProps = $props();
 
   const config = useConfig();
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   const componentTheme = useComponentTheme('Input');
   let componentPrefix = $derived(config.getPrefixCls('input-search', customizePrefixCls));
   let inputPrefix = $derived(config.getPrefixCls('input', customizeInputPrefixCls));
@@ -119,16 +127,15 @@
     slot,
     [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ')
   ])));
-  let inputStyles = $derived<InputSemanticSlots>(Object.fromEntries(slots.map(slot => [
+  let inputStyles = $derived<InputSemanticSlots<InputStyle>>(Object.fromEntries(slots.map(slot => [
     slot,
-    [contextStyles?.[slot], localStyles?.[slot]].filter(Boolean).join(';')
+    mergeInlineStyleLayers(contextStyles?.[slot], localStyles?.[slot])
   ])));
-  let buttonClasses = $derived(mergeButtonSlots(contextClasses?.button, localClasses?.button, ' '));
-  let buttonStyles = $derived(mergeButtonSlots(contextStyles?.button, localStyles?.button, ';'));
-  let rootStyle = $derived(
-    [componentTheme.style, contextStyles?.root, config.inputSearch?.style, localStyles?.root, style]
-      .filter(Boolean).join(';')
-  );
+  let buttonClasses = $derived(mergeButtonClasses(contextClasses?.button, localClasses?.button));
+  let buttonStyles = $derived(mergeButtonStyles(contextStyles?.button, localStyles?.button));
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style, contextStyles?.root, config.inputSearch?.style, localStyles?.root, style
+  ));
   let buttonClass = $derived([
     `${componentPrefix}-btn`,
     buttonVariant && `${componentPrefix}-btn-${buttonVariant}`
@@ -184,18 +191,34 @@
     }
   };
 
-  function mergeButtonSlots(
+  function mergeButtonClasses(
     context: ButtonSlots | string | undefined,
-    local: ButtonSlots | string | undefined,
-    separator: string
+    local: ButtonSlots | string | undefined
   ): ButtonSlots {
     const inherited = typeof context === 'string' ? { root: context } : context;
     const own = typeof local === 'string' ? { root: local } : local;
     return Object.fromEntries(['root', 'icon', 'content'].map(slot => [
       slot,
       [inherited?.[slot as keyof ButtonSlots], own?.[slot as keyof ButtonSlots]]
-        .filter(Boolean).join(separator)
+        .filter(Boolean).join(' ')
     ]));
+  }
+
+  function mergeButtonStyles(context: ButtonStyles, local: ButtonStyles): ButtonSlots<ButtonStyle> {
+    const inherited = typeof context === 'string' ? { root: context } : context;
+    const own = typeof local === 'string' ? { root: local } : local;
+    const result: ButtonSlots<ButtonStyle> = {};
+
+    for (const slot of ['root', 'icon', 'content'] as const) {
+      const first = inherited?.[slot];
+      const last = own?.[slot];
+      // Search merges the button map shallowly. String slots keep the existing CSS text cascade.
+      const replaces = own && Object.hasOwn(own, slot)
+        && (typeof first === 'object' || typeof last === 'object');
+      result[slot] = replaces ? last : mergeInlineStyleLayers(first, last);
+    }
+
+    return result;
   }
 
   function handleChange(event: InputChangeEvent) {
@@ -272,7 +295,7 @@
 {#snippet fieldControl()}
   <Input
     {...inputAttributes}
-    bind:value
+    bind:value={() => fieldValue.current, fieldValue.update}
     bind:inputElement
     bind:nativeElement
     bind:this={input}

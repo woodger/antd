@@ -73,7 +73,8 @@
       + 'color:red',
     classNames: { root: 'context-root', item: 'context-item', source: { item: 'context-source' } },
     styles: { root: 'padding:2px', section: 'width:210px',
-      source: { section: 'width:211px' }, item: 'color:red' }
+      source: { section: `width:211px;
+        outline-offset:2px` }, item: 'color:red' }
   } : undefined);
   let data = $derived(empty ? [] : rowKey
     ? records.map(record => ({ ...record, key: `ignored-${String(record.id)}` })) : records);

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Renders a controller confirmation on Modal's reserved layer.
   import { untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import Modal from './Modal.svelte';
   import ModalActionButton from './ModalActionButton.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -9,7 +10,6 @@
   import { normalizeDialogMask } from '../dialog/dialog-interaction.engine';
   import type { ModalConfirmation, ModalConfirmationRuntime } from './modal-confirm.types';
   import type { ModalSemanticBody } from './modal-semantic.engine';
-  import type { ModalContent } from './modal.types';
 
   let { confirmation, runtime }: {
     confirmation: ModalConfirmation;
@@ -127,11 +127,6 @@
   :global(dialog.modal-confirm-dialog [data-ant-modal-body]) { padding: var(--ant-modal-confirm-body-padding); }
 </style>
 
-{#snippet content(value: ModalContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value !== 'boolean'}{value ?? ''}{/if}
-{/snippet}
-
 {#snippet OkBtn()}
   <ModalActionButton
     inherited={config.modal?.okButtonProps}
@@ -176,20 +171,24 @@
         {#if icon === undefined}
           <span class={config.iconPrefixCls} aria-hidden="true"><Icon name={defaultIcon.name} /></span>
         {:else}
-          {@render content(icon)}
+          <RenderContent value={icon} />
         {/if}
       {/if}
       <div class={`${componentPrefix}-confirm-paragraph`}>
-        {#if hasTitle}<span id={titleId} class={`${componentPrefix}-confirm-title`}>{@render content(options.title)}</span>{/if}
+        {#if hasTitle}<span id={titleId} class={`${componentPrefix}-confirm-title`}>
+          <RenderContent value={options.title} />
+        </span>{/if}
         <div id={contentId} class={[`${componentPrefix}-confirm-content`, className]} {style}>
-          {@render content(options.content)}
+          <RenderContent value={options.content} />
         </div>
       </div>
     </div>
     {#if options.footer === undefined}
       {@render defaultFooter()}
-    {:else if options.footer}
+    {:else if typeof options.footer === 'function'}
       {@render options.footer(defaultFooter, { OkBtn, CancelBtn })}
+    {:else}
+      <RenderContent value={options.footer} />
     {/if}
   </div>
 {/snippet}

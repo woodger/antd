@@ -24,6 +24,17 @@ result after both endpoints finish. Order=true sorts before emitting, and
 a disabled endpoint disables sorting. Comparison follows Dayjs and rc-picker,
 including the calendar date.
 
+`defaultPickerValue` and `pickerValue` accept a time for the start or a pair
+for both endpoints. If only the start is controlled, the end keeps its own
+panel date and can navigate independently. `null` uses the same panel date
+as omitting the option. [Range panel dates](range-picker.md)
+
+A time-column selection retains the initiating `onPickerValueChange` handler
+and both panel dates and modes for the `panel` event. Any `reset` uses the
+current `pickerValue` and handler of the mounted picker. A selection that
+removes the picker from `onCalendarChange` still reports its panel event.
+[Range selection measurements](../../../tests/reference/ant-design-picker-range-panel-owner-observation.json)
+
 NeedConfirm defaults to true. OK confirms the active endpoint and moves focus
 to the next one. OnOk runs before the transition and onChange. Enter, Tab, and
 double click confirm without onOk. An unconfirmed endpoint keeps focus when
@@ -38,6 +49,12 @@ panel. Clearing both calls onChange(null, null). A disabled endpoint is preserve
 Now with explicit showNow confirms only the active field without onOk.
 Presets apply the whole pair immediately.
 
+If `onOk` removes the picker after the last enabled endpoint is confirmed,
+the action still reports both values and the close request. Removing the
+picker during the first confirmation of two enabled fields leaves the range
+unsubmitted. Clear retains its original `onClear` when `onChange` replaces
+handlers. [Range action measurements](../../../tests/reference/ant-design-picker-range-owner-observation.json)
+
 Format, 12-hour mode, show flags, steps, disabled units, hover preview, and
 changeOnScroll follow TimePicker. DefaultOpenValue supplies separate candidates
 for both panels without filling inputs. A single Dayjs applies only to start.
@@ -46,11 +63,17 @@ is restored on open and field switch. DisabledTime receives (date, partial,
 { from }). During final validation, end receives start, including null for an
 allowed empty endpoint.
 
+Built-in time columns restore their manual position when reopened on the same
+endpoint. When opening on another endpoint changes the selected unit, the
+column aligns to that row. [Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
 Panel edits preserve the input Dayjs date, UTC mode, and timezone. The default
 millisecondStep is 100 and applies even to hidden units. A step of 1 preserves
 milliseconds. Manual entry uses the shared strict Day.js parser without panel
-rounding or forced UTC. Native name produces two fields with the display
-strings. The form model and onFinish get Dayjs objects without an ISO copy.
+rounding or forced UTC. Time-only input preserves the saved date of the edited
+endpoint, including in a masked editor. Native name produces two fields with
+the display strings. The form model and onFinish get Dayjs objects without an
+ISO copy.
 
 Configuration follows upstream. ConfigProvider.timePicker supplies icons,
 allowClear, and semantic classNames and styles. ConfigProvider.rangePicker
@@ -62,16 +85,25 @@ typed TimeRangePickerProps. Shared classNames and styles receive single, range,
 or multiple-picker props. Check arrays with Array.isArray and date instances
 with dayjs.isDayjs before using Dayjs methods because the factory can use
 another adapter. Root style order is timePicker styles.root, rangePicker style,
-local styles.root, then local style.
+local styles.root, then local style. CSS objects follow the shared TimePicker
+rules for control properties and popup slots. [TimePicker](./time-picker.md)
 
 Prefix and icons, cellRender with info.range and originNode, panelRender,
 presets, and footer use Svelte snippets. Footer receives mode='time'.
+Authored popup controls receive pointer focus and report the active endpoint
+in focus callbacks. [Custom panels](date-picker.md#custom-panels)
+
 Bind:nativeElement, startInput, and endInput expose native refs and clear on
 unmount. Focus accepts index, cursor, and preventScroll in an object or an
 index 0 or 1, defaulting to 0. Focusing alone leaves a closed panel closed.
 Keyboard and native popover follow the agreed Svelte adaptation. Unmount
 clears deferred focus, geometry animation frames, scroll timers, and observers.
 [Types](../../../src/lib/picker/time-range-picker.types.ts)
+
+The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave`.
+Clicking the separator or an icon keeps the focused endpoint and opens the
+panel. `onclick` takes precedence over `onClick` and runs after the open request.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
 
 `components.input` provides editors for both endpoints. `components.button`
 renders OK for the active endpoint. StartInput and endInput retain
@@ -82,12 +114,22 @@ that endpoint, and OK uses normal range confirmation. Other panel modes are
 reported in the onPanelChange pair. Use TimeRangePickerProps<DatePickerMode>
 for those panels. [Panel context](date-picker.md#custom-panels)
 
+After navigation, `onPanelChange` includes the active endpoint's view date
+and keeps the other endpoint unchanged. If `onPickerValueChange` removes
+the range, the mode callback uses the last mounted handler.
+[Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
+When selection calls `onCalendarChange` and the owner replaces its handlers
+or removes the range, the authored time panel still emits the pending
+`onPickerValueChange` to the initiating handler.
+[Selection measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
 The popup inherits the shared DatePicker container API. It keeps the selector's
 minimum width and shifts a narrow time panel with an arrow under the active
 field. Set placement through popupAlign and builtinPlacements. RTL keeps the
 upstream hours, minutes, and seconds column order and changes direction inside
 the columns. Theme, compact, size, locale, and status use current library
-contexts. [Panel placement](./date-picker.md#panel-placement)
+contexts. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 The fixture is `?fixture=time-range-picker`. [Engine](../../../src/lib/picker/time-range-picker.engine.test.ts) · [SSR](../../../src/lib/picker/time-range-picker.ssr.test.ts) ·
 [Public package](../../../tests/package/picker/time-range-picker.ssr.test.ts) · [Browser](../../../tests/browser/picker/time-range-picker.spec.ts)

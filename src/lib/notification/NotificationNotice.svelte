@@ -2,13 +2,15 @@
   // Renders one card and its exit transition. Progress subscribes to the queue clock, and focus is
   // restored before inert is set and before DOM removal.
   import { onDestroy, tick, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import Icon from '../icon/Icon.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import { inheritedComponentThemeStyle } from '../theme/theme-component-style.engine';
   import { notificationHolderKey, type NotificationNotice } from './notification.model.svelte.js';
   import { animateNotice, focusAfterNotice } from '../notice/notice.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type {
     NotificationContent, NotificationInstance, NotificationSemanticName, NotificationSemanticSlots
   } from './notification.types';
@@ -28,7 +30,7 @@
     notice: NotificationNotice;
     notification: NotificationInstance;
     prefixCls: string;
-    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots; };
+    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots<CSSStyle>; };
     providerClass?: string;
     providerCloseIcon?: NotificationContent;
     holderCloseIcon?: NotificationContent;
@@ -47,12 +49,13 @@
       designTheme.state.prefix
     )
     : undefined);
-  let rootStyle = $derived(serializeInlineStyleLayers([
+  let rootStyle = $derived(inlineStyleText(
     inheritedStyle,
-    stackRank === undefined ? undefined : [['--notification-index', String(stackRank)]],
-    slotStyle('root'),
+    stackRank === undefined ? undefined : `--notification-index:${stackRank}`,
+    appearance.styles.root,
+    notice.styles?.root,
     notice.style
-  ]));
+  ) || undefined);
   const identity = $props.id();
   const icons = {
     success: 'check-circle-filled',
@@ -88,7 +91,7 @@
   let progress = $derived(notice.showProgress && runtime.timer(id) !== undefined);
 
   function isContent(value: NotificationContent | undefined) {
-    return typeof value === 'function' || typeof value === 'number'
+    return Array.isArray(value) || typeof value === 'function' || typeof value === 'number'
       || typeof value === 'string' && value.length > 0;
   }
 
@@ -97,7 +100,7 @@
   }
 
   function slotStyle(name: NotificationSemanticName) {
-    return serializeInlineStyleLayers([appearance.styles[name], notice.styles?.[name]]);
+    return inlineStyleText(appearance.styles[name], notice.styles?.[name]) || undefined;
   }
 
   function mounted() {
@@ -317,21 +320,16 @@
   @media (prefers-reduced-motion: reduce) { [data-ant-notification-notice-close] { transition: none; } }
 </style>
 
-{#snippet content(value: NotificationContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value === 'string' || typeof value === 'number'}{value}{/if}
-{/snippet}
-
 {#snippet titleContent()}
   <div data-ant-notification-notice-title id={`${identity}-title`}
     class={[`${prefixCls}-notice-title`, slotClasses('title')]} style={slotStyle('title')}
-  >{@render content(notice.title)}</div>
+  ><RenderContent value={notice.title} /></div>
 {/snippet}
 {#snippet descriptionContent()}
   <div data-ant-notification-notice-description id={`${identity}-description`}
     class={[`${prefixCls}-notice-description`, slotClasses('description')]}
     style={slotStyle('description')}
-  >{@render content(notice.description)}</div>
+  ><RenderContent value={notice.description} /></div>
 {/snippet}
 {#snippet textContent()}
   {#if hasTitle && hasDescription}
@@ -382,7 +380,7 @@
             && `${prefixCls}-notice-icon-${notice.type}`,
           slotClasses('icon')
         ]} style={slotStyle('icon')} aria-hidden="true"
-        >{#if customIcon}{@render content(notice.icon)}
+        >{#if customIcon}<RenderContent value={notice.icon} />
           {:else if notice.type}<Icon name={icons[notice.type]} />{/if}</span>
         {@render textContent()}
       </div>
@@ -390,7 +388,7 @@
     {#if isContent(notice.actions)}
       <div data-ant-notification-notice-actions
         class={[`${prefixCls}-notice-actions`, slotClasses('actions')]} style={slotStyle('actions')}
-      >{@render content(notice.actions)}</div>
+      ><RenderContent value={notice.actions} /></div>
     {/if}
     {#if closable}
       <button type="button" data-ant-notification-notice-close
@@ -399,7 +397,7 @@
         aria-label={closeConfig?.['aria-label'] ?? config.locale.closeText}
         aria-labelledby={closeConfig?.['aria-labelledby']} aria-describedby={closeConfig?.['aria-describedby']}
         onclick={handleClose}
-      ><span aria-hidden="true">{#if customCloseIcon}{@render content(closeIcon)}
+      ><span aria-hidden="true">{#if customCloseIcon}<RenderContent value={closeIcon} />
           {:else}<Icon name="close" />{/if}</span></button>
     {/if}
     {#if progress}

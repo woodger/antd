@@ -1,0 +1,32 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "reactVersion": "18.3.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js"
+  },
+  "initial": {
+    "label": "Direct",
+    "href": "#parent/direct",
+    "extra": "New",
+    "icon": true,
+    "customClass": true,
+    "selected": true
+  },
+  "shape": {
+    "group": true,
+    "separator": 1,
+    "locked": true
+  },
+  "retainedAfterDeselect": true,
+  "retainedAfterSelect": true,
+  "events": [
+    "open:true:trigger",
+    "command:direct",
+    "click:direct",
+    "deselect:",
+    "click:child",
+    "select:child:child/more"
+  ]
+}

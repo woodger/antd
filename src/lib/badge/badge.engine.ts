@@ -26,7 +26,7 @@ export function getBadgeState(
   const count = typeof sourceCount === 'number' && Number.isFinite(sourceCount)
     ? sourceCount
     : undefined;
-  const customCount = typeof sourceCount === 'function';
+  const customCount = typeof sourceCount === 'function' || Array.isArray(sourceCount);
   const scalarCount = typeof sourceCount === 'string' || typeof sourceCount === 'boolean'
     ? sourceCount : count;
   const hasCount = scalarCount !== undefined || customCount;

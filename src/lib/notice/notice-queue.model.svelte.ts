@@ -285,6 +285,11 @@ export function createNoticeQueue<Config extends NoticeConfig>(
           throw new Error(connectionError);
         }
 
+        // A replacement holder may render before the previous holder clears the queue.
+        if (state === 'detached') {
+          publish();
+        }
+
         state = 'mounted';
         clock = nextClock;
         let connected = true;

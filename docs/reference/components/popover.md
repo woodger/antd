@@ -17,15 +17,28 @@
 </Popover>
 ```
 
-`title` and `content` accept a string, number, or Svelte Snippet.
-Zero renders and strings are escaped. `false` omits the section.
-`true` creates an empty section, as in upstream
-`isReactRenderable`. `children` is a Snippet with one main DOM
+### Title and content
+
+`title` and `content` accept strings, numbers, Svelte Snippets,
+and nested readonly arrays. Array entries render in order. Strings
+are escaped, zero renders, and boolean or nullish entries produce
+no text. An array keeps its section even when it is empty. As
+scalar values, `false` omits the section and `true` creates an
+empty section, as in upstream `isReactRenderable`.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-overlay-content-reference.json) ·
+[Browser tests](../../../tests/browser/popup/overlay-content.spec.ts)
+
+Fields rendered in `title` or `content` use their own field associations
+and validation styles. The trigger keeps its enclosing `FormItem` and
+`Space.Compact` settings. The popup keeps the owner's Form defaults in
+both the standalone and shared modes. [Popup context](./tooltip.md)
+
+`children` is a Snippet with one main DOM
 element, such as Button or a native button. It acts as the
 anchor and receives `aria-haspopup=dialog`, `aria-controls`, and
 `aria-expanded`. Use a focusable element for keyboard access.
 The card has `role=dialog` and a name from `title`. Set
-`aria-label` when there is no title. The dialog remains nonmodal.
+`aria-label` when the title provides no text. The dialog remains nonmodal.
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the
 Svelte model as in Tooltip. `defaultOpen` is read once. External
@@ -112,6 +125,8 @@ ConfigProvider themes, compact mode, RTL, and
 `aria-labelledby`, `aria-describedby`, and `aria-busy` can link
 the surface to its containing component. `aria-label` takes
 precedence for naming.
+Popup `styles` and provider `style` accept CSS text and CSS objects.
+[Semantic slots](tooltip.md#configprovider-and-semantic-slots)
 
 `align`, `builtinPlacements`, and `onPopupAlign` follow Tooltip.
 `align` overrides the selected entry, the map is replaced in
@@ -133,11 +148,11 @@ existing placement entry leaves old geometry until
 `forceAlign` or another alignment event. The reference records
 states before and after `forceAlign` for separate analysis.
 Svelte continues to track new props automatically and preserves
-drafts, selection, and focus. Fixed and top-layer positioning,
-viewport, CSS transform, and scroll-container limits remain
-the same as for Tooltip. The fixture is `?fixture=popover-align`.
+drafts, selection, and focus. Custom portals use the same clipping
+and transform measurements as Tooltip. The fixture for numerical
+placement options is `?fixture=popover-align`.
 [84 UMD scenarios](../../../tests/browser/fixtures/ant-design-popover-align-reference.json) · [SSR tests](../../../tests/package/popover/popover-align.ssr.test.ts) ·
-[Browser tests](../../../tests/browser/popover/popover-align.spec.ts)
+[Browser tests](../../../tests/browser/popover/popover-align.spec.ts) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
 
 `bind:ref` returns the shared `PopoverRef` for Popover and
 Popconfirm after mount. It is `undefined` during SSR and after
@@ -175,14 +190,17 @@ from context or the theme's CSS token. [Nested popup layers](../theme-context.md
 after mount or hydration, including when disabled or using
 `destroyOnHidden`. Turning off `forceRender` on a closed panel
 with `destroyOnHidden` removes the content. A later forced mount
-uses current props. `fresh=false` caches hidden title and
-content, container, title, and content classes and styles, and
-the ID until opening. Root and arrow styles update immediately.
-`fresh=true` updates the hidden content. Popconfirm also caches
-the icon and button props, while loading, disabled safeguards,
-and localization stay current. The widget retains internal state
-until removed. Captures in opaque Snippets remain reactive under
-Svelte rules, so they do not have React.memo's full freezing.
+uses current props. For a standalone panel, `fresh=false` caches hidden title and
+content, their classes and styles, the container classes and
+styles, and the ID until opening. Root and arrow styles update
+immediately. Nested array entries are copied into the closed
+cache. `fresh=true` updates the hidden content as the owner
+changes it. Popconfirm also caches the icon and button props,
+while loading, disabled safeguards, and localization stay
+current. A mounted Snippet retains its state and its captured
+Svelte values remain reactive until the owner removes it.
+Shared Popover content follows the current owner. Popconfirm
+applies its own nested content cache when the shared panel closes.
 The fixture is `?fixture=popover-lifecycle`.
 [50 UMD scenarios and 399 frames](../../../tests/browser/fixtures/ant-design-popover-lifecycle-reference.json) · [SSR tests](../../../tests/package/popover/popover-lifecycle.ssr.test.ts) ·
 [Browser tests](../../../tests/browser/popover/popover-lifecycle.spec.ts)
@@ -207,15 +225,16 @@ while respecting owner changes. Positioning and trigger links
 are set up after hydration, and the surface is hidden during
 SSR.
 
-`getPopupContainer` selects a container using the Tooltip
-rules. Local `undefined` retains the provider fallback. The
-getter is skipped until first opening or `forceRender`, and
-during SSR. Container and theme changes retain the native
-popup lifecycle. The DOM stays where it is when the container
-is unchanged.
+`getPopupContainer` takes precedence, followed by
+`getTooltipContainer` and `ConfigProvider.getPopupContainer`.
+Local `undefined` retains the next fallback. The selected getter
+runs after first opening or `forceRender` in the browser. Container
+and theme changes retain the native popup lifecycle. Returning the
+same container preserves the popup DOM.
+[Tooltip container rules](tooltip.md#popup-containers)
 
-Empty `title` and `content` disable display and ARIA links.
-Either being a Snippet counts as content. The owner controls
+When both sections are absent, the panel hides and removes its
+trigger ARIA links. A Snippet counts as content. The owner controls
 conditional absence inside the Snippet. Closed content stays
 mounted with its state. Without `forceRender`,
 `destroyOnHidden=true` removes title and content on close and

@@ -3,8 +3,9 @@
 import {
   getBadgeStyleDeclarations,
   getBadgeStyleValue,
+  resolveBadgeStyleLayers,
   serializeBadgeStyleLayers,
-  type BadgeStyleLayer
+  type BadgeStyleInput
 } from './badge-style.engine';
 
 /** React's style diff preserves shorthand and longhand order during reactive updates. */
@@ -15,12 +16,19 @@ export function connectBadgeStyle(node: HTMLElement) {
 
   return applyLayers;
 
+  /** Drops invalid CSS text values before combining text with object declarations. */
+  function readText(layer: string) {
+    parser.cssText = layer;
+    return parser.cssText;
+  }
+
   // On the first call, removes declarations that HTML parsed differently from the DOM setter.
   function applyLayers(
-    layers: readonly BadgeStyleLayer[],
+    input: readonly BadgeStyleInput[],
     overrides: readonly (readonly [string, string])[] = [],
     insetBorder = false
   ) {
+    const layers = resolveBadgeStyleLayers(input, readText);
     if (!initialized) {
       initialized = true;
       const raw = layers.filter(layer => typeof layer !== 'string');
@@ -33,8 +41,7 @@ export function connectBadgeStyle(node: HTMLElement) {
 
     const next = new Map<string, { value: string; priority: string; }>();
     for (const layer of layers) {
-      if (typeof layer === 'string') parser.cssText = layer;
-      const resolved = typeof layer === 'string' ? parser.cssText : layer;
+      const resolved = typeof layer === 'string' ? readText(layer) : layer;
       for (const { property, value, priority } of getBadgeStyleDeclarations([resolved])) {
         const previousDeclaration = next.get(property);
         if (!previousDeclaration?.priority || priority) {

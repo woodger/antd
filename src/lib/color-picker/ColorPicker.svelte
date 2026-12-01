@@ -4,7 +4,6 @@
   import { onDestroy, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { connectComponentTheme } from '../theme/theme-component.dom';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { useForm, useFormField } from '../form/form-context';
@@ -12,11 +11,17 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
-  import { getPopupAlignment, getPopupArrowStyle, type PopupFlipCache } from '../popup/popup-position.engine';
+  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
+  import { getTooltipArrow, getTooltipDelay, getTooltipPlacementConfig } from '../tooltip/tooltip.engine';
+  import type { PopoverSemanticProps } from '../popover/popover.types';
   import { genAlphaColor, generateColor, getColorAlpha, getColorModes, getColorText,
     type ColorMode, type ColorFormat, type ColorValue } from './color-picker.engine';
   import type { AggregationColor } from '../color/color';
   import type { ColorPickerProps, ColorPickerSlots, ColorPickerStyles } from './color-picker.types';
+  import { createColorPickerAlignment } from './color-picker-alignment.dom';
   import { colorPickerRuRU } from './color-picker.locale';
   import ColorPickerPanel from './ColorPickerPanel.svelte';
   import { getColorPickerPrefixCss } from './color-picker-prefix.engine';
@@ -62,7 +67,18 @@
   let portalOrigin: HTMLElement | undefined;
   let portalMarker: Comment | undefined;
   let visited = $state(false);
-  let rendered = $derived(open || visited && !props.destroyOnHidden);
+  const motion = useOverlayMotion(
+    // A new palette starts with appear after destroyOnHidden releases the previous payload.
+    (): HTMLDivElement | undefined => rendered ? popup : undefined,
+    () => ({
+      visible: open,
+      forceRender: false,
+      enabled: designTheme.state.token.motion,
+      defaultName: `${config.getPrefixCls()}-zoom-big`
+    })
+  );
+  const presented = $derived(open || motion.leaving);
+  const rendered = $derived(open || visited && !props.destroyOnHidden || motion.retained);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
   let containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
   let customContainer = $derived(rendered && containerGetter !== undefined);
@@ -79,30 +95,66 @@
     runtimeStyles && getOverlayPrefixCss('popover', popoverPrefix, popoverTemplate)
   );
   let size = $derived(props.size ?? compact?.size ?? config.componentSize);
-  let arrow = $derived(props.arrow ?? config.colorPicker?.arrow ?? true);
+  // ColorPicker owns arrow visibility. Popover can supply the remaining alignment settings.
+  const colorArrow = $derived(getTooltipArrow(props.arrow, config.colorPicker?.arrow));
+  const arrow = $derived(getTooltipArrow(colorArrow, config.popover?.arrow));
+  const arrowPlacement = $derived(getTooltipPlacementConfig(arrow, designTheme.state.token));
+  const enterDelay = $derived(config.popover?.mouseEnterDelay ?? 0.1);
+  const leaveDelay = $derived(config.popover?.mouseLeaveDelay ?? 0.1);
   let locale = $derived({ ...colorPickerRuRU, ...config.locale.colorPicker });
   let mergedProps = $derived({ ...props, trigger: props.trigger ?? 'click',
     allowClear: props.allowClear ?? false, autoAdjustOverflow: props.autoAdjustOverflow ?? true,
-    disabledAlpha: props.disabledAlpha ?? false, arrow, placement: props.placement ?? 'bottomLeft',
+    disabledAlpha: props.disabledAlpha ?? false,
+    arrow: colorArrow,
+    placement: props.placement ?? 'bottomLeft',
     disabled, size });
   let contextClasses = $derived(typeof config.colorPicker?.classNames === 'function'
     ? config.colorPicker.classNames({ props: mergedProps }) : config.colorPicker?.classNames);
   let localClasses = $derived(typeof props.classNames === 'function'
     ? props.classNames({ props: mergedProps }) : props.classNames);
-  let classes = $derived(mergeSlots(contextClasses, localClasses));
+  let classes = $derived(mergeClassSlots(contextClasses, localClasses));
   let contextStyles = $derived(typeof config.colorPicker?.styles === 'function'
     ? config.colorPicker.styles({ props: mergedProps }) : config.colorPicker?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles({ props: mergedProps }) : props.styles);
-  let styles = $derived(mergeSlots(contextStyles, { root: config.colorPicker?.style },
-    localStyles, { root: props.style }, ';'));
-  let popupThemeStyle = $derived([
+  let styles = $derived({
+    root: mergeInlineStyleLayers(
+      contextStyles?.root, config.colorPicker?.style, localStyles?.root, props.style
+    ),
+    body: inlineStyleText(contextStyles?.body, localStyles?.body) || undefined,
+    content: mergeInlineStyleLayers(contextStyles?.content, localStyles?.content),
+    description: inlineStyleText(contextStyles?.description, localStyles?.description) || undefined,
+    popupRoot: resolvePopupRootStyle(contextStyles?.popup, localStyles?.popup)
+  });
+  const popupClasses = $derived({
+    root: [prefixCls, props.rootClassName, classes.popup?.root].filter(Boolean).join(' ')
+  });
+  const popupStyles = $derived({ root: styles.popupRoot, container: localStyles?.popupOverlayInner });
+  const popoverProps = $derived<PopoverSemanticProps>({
+    children: props.children ?? triggerContent,
+    content: paletteContent,
+    open,
+    trigger: mergedProps.trigger,
+    placement: mergedProps.placement,
+    arrow: colorArrow,
+    autoAdjustOverflow: mergedProps.autoAdjustOverflow,
+    destroyOnHidden: props.destroyOnHidden ?? false,
+    getPopupContainer: props.getPopupContainer,
+    rootClassName: props.rootClassName,
+    onOpenChange: requestOpen,
+    mouseEnterDelay: enterDelay,
+    mouseLeaveDelay: leaveDelay,
+    classNames: popupClasses,
+    styles: popupStyles
+  });
+  const popupSlots = $derived(getOverlaySemantics(config.popover, popupClasses, popupStyles, popoverProps));
+  const popupStyle = createOverlayStyle(() => [
     popoverTheme.style,
     componentTheme.style,
     layer.style,
-    styles.popup?.root
-  ].filter(Boolean).join(';') || undefined);
-  const initialPopupStyle = untrack(() => popupThemeStyle);
+    inlineStyleText(popupSlots.styles.root) || undefined
+  ]);
+  const initialPopupStyle = untrack(popupStyle.initialStyle);
   const owned = new Set([
     'value', 'defaultValue', 'mode', 'open', 'disabled', 'format', 'defaultFormat',
     'allowClear', 'disabledAlpha', 'disabledFormat', 'presets', 'size', 'trigger', 'placement',
@@ -114,27 +166,31 @@
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
 
-  function mergeSlots(
-    a?: ColorPickerSlots,
-    b?: ColorPickerSlots,
-    c?: ColorPickerSlots,
-    d?: ColorPickerSlots,
-    separator = ' '
-  ): ColorPickerStyles {
-    const result: ColorPickerStyles = {};
-    for (const slots of [a, b, c, d]) {
-      for (const [name, value] of Object.entries(slots ?? {})) {
-        if (name === 'popup') {
-          const root = [result.popup?.root, value?.root].filter(Boolean).join(separator);
-          result.popup = { root };
-        }
-        else {
-          const key = name as Exclude<keyof ColorPickerStyles, 'popup'>;
-          result[key] = [result[key], value].filter(Boolean).join(separator);
-        }
-      }
+  function mergeClassSlots(context?: ColorPickerSlots, local?: ColorPickerSlots) {
+    const classes: ColorPickerSlots = {};
+    for (const slot of ['root', 'body', 'content', 'description'] as const) {
+      classes[slot] = [context?.[slot], local?.[slot]].filter(Boolean).join(' ') || undefined;
     }
-    return result;
+
+    const popupRoot = [context?.popup?.root, local?.popup?.root].filter(Boolean).join(' ');
+    if (popupRoot) classes.popup = { root: popupRoot };
+    return classes;
+  }
+
+  function resolvePopupRootStyle(
+    context: ColorPickerStyles['popup'],
+    local: ColorPickerStyles['popup']
+  ) {
+    const inheritedStyle = context?.root;
+    const style = local?.root;
+    const objectStyle = typeof (style === undefined ? inheritedStyle : style) === 'object';
+
+    // React replaces the nested root record. Existing CSS text stays composable by declaration.
+    if (objectStyle && local && Object.hasOwn(local, 'root')) {
+      return style;
+    }
+
+    return mergeInlineStyleLayers(inheritedStyle, style);
   }
 
   $effect.pre(() => {
@@ -182,13 +238,26 @@
   $effect(() => {
     const surface = popup;
     const source = anchor;
-    if (!open || !surface || !source) {
+    if (!presented || !surface || !source) {
       return;
     }
-    let flips: PopupFlipCache = {};
-    let previousPlacement = '';
-    return untrack(() => connectPopup(surface, source, {
+    const { clearProjection, ...alignment } = createColorPickerAlignment(surface, {
+      getOptions: () => ({
+        ...arrowPlacement,
+        placement: props.placement,
+        autoAdjustOverflow: props.autoAdjustOverflow
+      }),
+      getAuthoredStyle: popupStyle.initialStyle,
+      writePosition: popupStyle.position,
+      onAlign(placement, style) {
+        actualPlacement = placement;
+        arrowStyle = style;
+      }
+    });
+    const disconnect = untrack(() => connectPopup(surface, source, {
       trigger: host,
+      get interactive() { return open; },
+      pauseAlignment: () => motion.pauseAlignment,
       get placement() {
         return (props.placement ?? 'bottomLeft').replace(/(?:Left|Right|Top|Bottom)$/, '')
           .toLowerCase() as 'top' | 'bottom' | 'left' | 'right';
@@ -201,50 +270,7 @@
       allowZeroSize: () => untrack(() => designTheme.enabled),
       allowOffscreenAnchor: true,
       maxWidth: '100vw',
-      getPosition(target, bounds, viewport) {
-        const placement = props.placement ?? 'bottomLeft';
-        if (previousPlacement !== placement) flips = {};
-        previousPlacement = placement;
-        const right = viewport.x + viewport.width;
-        const bottom = viewport.y + viewport.height;
-        const documentElement = source.ownerDocument.documentElement;
-        const view = source.ownerDocument.defaultView!;
-        const fixed = view.getComputedStyle(surface).position === 'fixed';
-        const result = getPopupAlignment({
-          target,
-          popup: { left: 0, top: 0, width: bounds.width, height: bounds.height },
-          mirror: { right, bottom },
-          visible: { left: viewport.x, top: viewport.y, right, bottom },
-          htmlRegion: 'visibleFirst',
-          scroll: {
-            left: -documentElement.scrollLeft,
-            top: -documentElement.scrollTop,
-            right: documentElement.scrollWidth - documentElement.scrollLeft,
-            bottom: documentElement.scrollHeight - documentElement.scrollTop
-          },
-          scaleX: 1,
-          scaleY: 1,
-          placement,
-          pointAtCenter: typeof arrow === 'object' && Boolean(arrow.pointAtCenter),
-          arrowWidth: arrow ? 16 : 0,
-          flips,
-          autoAdjustOverflow: props.autoAdjustOverflow
-        });
-        flips = result.flips;
-        actualPlacement = result.placement ?? placement;
-        arrowStyle = getPopupArrowStyle(result);
-        const point = result.align.points?.[0];
-        return {
-          left: (point?.[1] === 'r' ? right - bounds.width - result.right : result.x)
-            + (fixed ? 0 : view.scrollX),
-          top: (point?.[0] === 'b' ? bottom - bounds.height - result.bottom : result.y)
-            + (fixed ? 0 : view.scrollY),
-          arrowX: result.arrowX,
-          arrowY: result.arrowY,
-          placement: actualPlacement.replace(/(?:Left|Right|Top|Bottom)$/, '')
-            .toLowerCase() as 'top' | 'bottom' | 'left' | 'right'
-        };
-      },
+      ...alignment,
       preserveFocus: false,
       onPlacement: () => {},
       onDismiss: reason => {
@@ -252,10 +278,14 @@
         if (reason === 'escape' && !open) source.focus({ preventScroll: true });
       }
     }));
+    return () => {
+      disconnect();
+      clearProjection();
+    };
   });
   onDestroy(() => {
     mounted = false;
-    if (timer) clearTimeout(timer);
+    cancelHover();
     portalMarker?.remove();
   });
 
@@ -310,15 +340,28 @@
     props.onOpenChange?.(next);
   }
 
+  /** Discards the pending pointer action when the pointer changes surface or the owner unmounts. */
+  function cancelHover() {
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+  }
+
   function hover(next: boolean) {
-    if (timer) clearTimeout(timer);
-    if (props.trigger !== 'hover') {
+    cancelHover();
+    if (!mounted || props.trigger !== 'hover') {
       return;
     }
+
+    const delay = getTooltipDelay(next ? enterDelay : leaveDelay);
+    if (delay === 0) {
+      requestOpen(next);
+      return;
+    }
+
     timer = setTimeout(() => {
       timer = undefined;
       if (mounted) requestOpen(next);
-    }, 100);
+    }, delay);
   }
 </script>
 
@@ -326,11 +369,14 @@
   .color-picker-popup {
     position: absolute;
     inset: auto;
+    top: 0;
+    left: 0;
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
     overflow: visible;
+    scale: var(--ant-color-picker-portal-scale, none);
   }
   .color-picker-popup[hidden], .color-picker-popup:not(:popover-open) { display: none; }
   .color-picker-surface { max-width: calc(100vw - 16px); }
@@ -350,7 +396,6 @@
     min-height: var(--ant-control-height-sm);
   }
   .color-picker-source-theme :global(.color-fields .color-picker-format > [data-ant-select-control]) { height: 100%; }
-  .color-picker-source-theme :global([data-color-picker-inner]) { color: var(--ant-color-text); }
   .color-picker-button:focus-visible {
     outline: 2px solid var(--ant-color-primary);
     outline-offset: 2px;
@@ -359,13 +404,7 @@
   @media (prefers-reduced-motion: reduce) { .color-picker-button { transition: none; } }
 </style>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"
-  onpointerenter={event => {
-    if (event.pointerType !== 'touch') hover(true);
-  }}
-  onpointerleave={() => hover(false)} onclick={event => {
-    if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
-  }}>
+{#snippet triggerContent()}
   {#if props.children}{@render props.children()}
   {:else}
     <button {...attributes} type="button" disabled={disabled} id={props.id ?? field?.id}
@@ -388,15 +427,18 @@
         field?.status && `${prefixCls}-status-${field.status}`,
         compactClasses(prefixCls, config.direction, compact), config.colorPicker?.class,
         props.rootClassName, props.class, classes.root]}
-      style={[componentTheme.style, styles.root].filter(Boolean).join(';') || undefined}>
+      style={inlineStyleText(componentTheme.style, styles.root) || undefined}>
       {#if color.cleared}
         <span class={[`${prefixCls}-clear`, 'color-picker-trigger-clear', classes.body]}
           style={styles.body} aria-hidden="true"></span>
       {:else}
         <span class={[`${prefixCls}-color-block`, classes.body]} style={styles.body}>
           <span class={[`${prefixCls}-color-block-inner`, classes.content]}
-            style={`display:block;`
-              + `background:${color.toCssString()};${styles.content ?? ''}`}></span>
+            style={inlineStyleText(
+              'display:block',
+              `background:${color.toCssString()}`,
+              styles.content
+            )}></span>
         </span>
       {/if}
       {#if props.showText}
@@ -413,7 +455,19 @@
       {/if}
     </button>
   {/if}
-</span>
+{/snippet}
+{#snippet paletteContent()}
+  <ColorPickerPanel {prefixCls} value={color} {mode} {modes} {format} props={mergedProps}
+    bind:activeIndex bind:dragging onChange={change} onComplete={complete}
+    onMode={changeMode} onFormat={changeFormat} />
+{/snippet}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"
+  onpointerenter={event => {
+    if (event.pointerType !== 'touch') hover(true);
+  }}
+  onpointerleave={() => hover(false)} onclick={event => {
+    if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
+  }}>{@render triggerContent()}</span>
 <div class="ant-svelte-theme" data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
   data-ant-compact={config.theme.compact || undefined}
   style={`display:contents;${config.themeStyle ?? ''}`}
@@ -440,22 +494,26 @@
   }}>
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
     popover="manual" hidden tabindex="-1" dir={config.direction}
+    inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
-    class={[popoverPrefix, prefixCls, 'ant-color-picker-css-var', 'color-picker-popup',
+    class={[popoverPrefix, 'ant-color-picker-css-var', 'color-picker-popup',
       componentTheme.className, designTheme.enabled && 'color-picker-source-theme',
       `${popoverPrefix}-placement-${actualPlacement}`, config.direction === 'rtl' && `${prefixCls}-rtl`,
-      props.rootClassName, classes.popup?.root]} style={initialPopupStyle}
-    {@attach node => connectComponentTheme(node, popupThemeStyle, ['z-index'])}
+      config.popover?.class, popupSlots.classNames.root, motion.className]} style={initialPopupStyle}
+    {@attach popupStyle.attach}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
-    onpointerenter={() => {
-      if (timer) clearTimeout(timer);
-    }} onpointerleave={() => hover(false)}>
-    {#if arrow}<div class={`${popoverPrefix}-arrow`} style={arrowStyle} aria-hidden="true"></div>{/if}
-    <div class={[`${popoverPrefix}-container`, 'color-picker-surface']} style={localStyles?.popupOverlayInner}>
+    onanimationend={motion.end} ontransitionend={motion.end}
+    onpointerenter={cancelHover} onpointerleave={() => hover(false)}>
+    {#if arrow.show}
+      <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
+        style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}
+        aria-hidden="true"></div>
+    {/if}
+    <div class={[`${popoverPrefix}-container`, 'color-picker-surface', popupSlots.classNames.container]}
+      style={inlineStyleText(popupSlots.styles.container) || undefined}>
       {#if rendered}
-        <ColorPickerPanel {prefixCls} value={color} {mode} {modes} {format} props={mergedProps}
-          bind:activeIndex bind:dragging onChange={change} onComplete={complete}
-          onMode={changeMode} onFormat={changeFormat} />
+        <div class={[`${popoverPrefix}-content`, popupSlots.classNames.content]}
+          style={inlineStyleText(popupSlots.styles.content) || undefined}>{@render paletteContent()}</div>
       {/if}
     </div>
   </div>

@@ -1,4 +1,4 @@
-import { Select, type SelectSearchConfig } from '@woodger/antd';
+import { Select, type SelectSearchConfig, type SelectStyle } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import reference from '../../browser/fixtures/ant-design-select-sort-reference.json';
@@ -20,6 +20,7 @@ describe('Select search sorting public package', () => {
         value: number;
         label: string;
         disabled?: boolean;
+        style?: SelectStyle;
         key?: string | number | bigint | null;
       }>();
     expectTypeOf<Parameters<NonNullable<SelectSearchConfig<number>['filterSort']>>[2]>()

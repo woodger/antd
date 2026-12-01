@@ -1,5 +1,6 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type ProgressType = 'line' | 'circle' | 'dashboard';
 export type ProgressStatus = 'normal' | 'active' | 'exception' | 'success';
@@ -8,7 +9,7 @@ export type ProgressCircleSize = 'small' | 'medium' | number
 export type ProgressLineSize = ProgressCircleSize
   | { width?: number | string; height?: number; };
 export type ProgressSize = ProgressLineSize;
-export type ProgressContent = string | number | Snippet | null | boolean;
+export type ProgressContent = RenderEmptyContent;
 export type ProgressGradient = { direction?: string; }
   & (Record<string, string> | { from: string; to: string; });
 export interface ProgressSuccess {
@@ -20,8 +21,8 @@ export interface PercentPositionType {
   type?: 'inner' | 'outer';
 }
 export type ProgressGapPlacement = 'top' | 'bottom' | 'start' | 'end';
-export type ProgressSemanticSlots = Partial<Record<
-  'root' | 'body' | 'rail' | 'track' | 'indicator', string
+export type ProgressSemanticSlots<Value = string> = Partial<Record<
+  'root' | 'body' | 'rail' | 'track' | 'indicator', Value
 >>;
 export interface ProgressSemanticInfo {
   props: ProgressProps & {
@@ -48,11 +49,11 @@ interface ProgressBaseProps extends Omit<
   strokeLinecap?: 'round' | 'butt' | 'square';
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: ProgressSemanticSlots
     | ((info: ProgressSemanticInfo) => ProgressSemanticSlots | undefined);
-  styles?: ProgressSemanticSlots
-    | ((info: ProgressSemanticInfo) => ProgressSemanticSlots | undefined);
+  styles?: ProgressSemanticSlots<CSSStyle>
+    | ((info: ProgressSemanticInfo) => ProgressSemanticSlots<CSSStyle> | undefined);
   /** Native root after mount; cleared at unmount. */
   nativeElement?: HTMLDivElement;
   /** As an upstream, Progress draws its indicator instead of children. */

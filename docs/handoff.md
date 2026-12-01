@@ -105,12 +105,7 @@ cleanup всех ресурсов. Естественные комментари
 1. [readme.md](../readme.md): быстрый старт, актуальный API, ограничения,
    раздел «Локальные исходники Ant Design», CSS и лицензии. Документ большой;
    компонентные разделы читать по текущей задаче.
-2. [Карта docs](README.md), [политики](policy/index.md), затем
-   [change-policy](policy/change-policy.md), [architecture](policy/architecture.md),
-   [code-style](policy/code-style.md), [testing-policy](policy/testing-policy.md),
-   [scripts-policy](policy/scripts-policy.md),
-   [dependencies-policy](policy/dependencies-policy.md),
-   [documentation-policy](policy/documentation-policy.md).
+2. [Карта docs](README.md) и [политики разработки](https://woodger.org/development).
 3. [Архитектура](architecture/overview.md) и [направление зависимостей](architecture/ui.md).
 4. [Справочник переноса](reference/ant-design-porting/readme.md),
    [registry.json](reference/ant-design-porting/registry.json),

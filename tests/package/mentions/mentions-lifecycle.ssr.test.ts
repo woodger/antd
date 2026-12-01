@@ -3,6 +3,7 @@ import registry from '../../porting-registry';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it, vi } from 'vitest';
 import reference from '../../browser/fixtures/ant-design-mentions-lifecycle-reference.json';
+import selectionOwner from '../../reference/ant-design-mentions-selection-owner-observation.json';
 
 it('pins the lifecycle observations to the official Mentions bundle', () => {
   expect(reference.reference).toMatchObject({
@@ -14,6 +15,16 @@ it('pins the lifecycle observations to the official Mentions bundle', () => {
     repeat: 2
   });
   expect(reference.cases).toHaveLength(9);
+  expect(selectionOwner.reference).toMatchObject({
+    version: registry.upstream.version,
+    revision: registry.upstream.revision,
+    archiveSha256: registry.upstream.archiveSha256,
+    rcMentions: reference.reference.rcMentions,
+    repeat: 2
+  });
+  for (const capture of [...selectionOwner.react, ...selectionOwner.svelte]) {
+    expect(capture.diagnostics).toEqual([]);
+  }
 });
 
 it('publishes lifecycle props and serializes only native autofocus in SSR', () => {

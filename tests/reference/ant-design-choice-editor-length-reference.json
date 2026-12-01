@@ -1,0 +1,712 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "select",
+        "family": "select",
+        "limit": 2
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "abc",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "a"
+            ],
+            [
+              "search",
+              "ab"
+            ],
+            [
+              "search",
+              "abc"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "multiple",
+        "family": "select",
+        "mode": "multiple",
+        "limit": 2
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "abc",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "a"
+            ],
+            [
+              "search",
+              "ab"
+            ],
+            [
+              "search",
+              "abc"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "tags",
+        "family": "select",
+        "mode": "tags",
+        "limit": 2
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": null,
+          "text": "abc",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "search",
+              "a"
+            ],
+            [
+              "search",
+              "ab"
+            ],
+            [
+              "search",
+              "abc"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-complete",
+        "family": "auto-complete",
+        "limit": 2,
+        "update": true
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": "2",
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "2",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "2",
+          "text": "ab",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ]
+          ]
+        },
+        {
+          "action": "shrink",
+          "marker": "1",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "1",
+          "text": "ab",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ]
+          ]
+        },
+        {
+          "action": "set-value",
+          "marker": "1",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "1",
+          "text": "stored",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "zero",
+        "family": "auto-complete",
+        "limit": 0
+      },
+      "ssr": {
+        "marker": "0",
+        "leakedPopupStyle": false,
+        "maxLength": "0",
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "0",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "0",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "0",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "0",
+          "text": "",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "negative",
+        "family": "auto-complete",
+        "limit": -1
+      },
+      "ssr": {
+        "marker": "-1",
+        "leakedPopupStyle": false,
+        "maxLength": "-1",
+        "editor": "input",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "-1",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "-1",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "-1",
+          "leakedLength": false,
+          "editor": "input",
+          "length": "-1",
+          "text": "abc",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ],
+            [
+              "change",
+              "abc"
+            ],
+            [
+              "search",
+              "abc"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "intrinsic",
+        "family": "auto-complete",
+        "limit": 2,
+        "editor": "intrinsic"
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": "2",
+        "editor": "textarea",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "2",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "2",
+          "text": "ab",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "editor-own",
+        "family": "auto-complete",
+        "limit": 2,
+        "editor": "own"
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": "1",
+        "editor": "textarea",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "1",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "1",
+          "text": "a",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "editor-undefined",
+        "family": "auto-complete",
+        "limit": 2,
+        "editor": "undefined"
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": null,
+        "editor": "textarea",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": null,
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": null,
+          "text": "abc",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ],
+            [
+              "change",
+              "abc"
+            ],
+            [
+              "search",
+              "abc"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "children-own",
+        "family": "auto-complete",
+        "limit": 2,
+        "editor": "children"
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": "1",
+        "editor": "textarea",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "1",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "1",
+          "text": "a",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "children-inherited",
+        "family": "auto-complete",
+        "limit": 2,
+        "editor": "children-inherited"
+      },
+      "ssr": {
+        "marker": "2",
+        "leakedPopupStyle": false,
+        "maxLength": "2",
+        "editor": "textarea",
+        "popup": false,
+        "diagnostics": []
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "2",
+          "text": "",
+          "expanded": "false",
+          "focused": true,
+          "sameEditor": true,
+          "events": []
+        },
+        {
+          "action": "type",
+          "marker": "2",
+          "leakedLength": false,
+          "editor": "textarea",
+          "length": "2",
+          "text": "ab",
+          "expanded": "true",
+          "focused": true,
+          "sameEditor": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "search",
+              "a"
+            ],
+            [
+              "change",
+              "ab"
+            ],
+            [
+              "search",
+              "ab"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

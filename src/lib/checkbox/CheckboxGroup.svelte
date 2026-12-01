@@ -3,8 +3,10 @@
   // membership changes.
   import { onDestroy, untrack } from 'svelte';
   import Checkbox from './Checkbox.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -203,7 +205,7 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}
+  style={inlineStyleText(componentTheme.style, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-checkbox-css-var`,
@@ -240,10 +242,13 @@
           ? String(option.label) : undefined}
         aria-invalid={ariaInvalid} aria-describedby={attributes['aria-describedby']}>
         {#if typeof option.label === 'function'}{@render option.label()}
-        {:else}{option.label}{/if}
+        {:else if Array.isArray(option.label)}<RenderContent value={option.label} />
+        {:else if typeof option.label !== 'boolean'}{option.label}{/if}
       </Checkbox>
     {/each}
-  {:else if children}
+  {:else if typeof children === 'function'}
     {@render children()}
+  {:else if children !== undefined}
+    <RenderContent value={children} />
   {/if}
 </fieldset>

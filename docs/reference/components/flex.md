@@ -32,18 +32,23 @@ gap, flex, wrapping, empty content, tag changes, events, focus, themes, and RTL.
 ConfigProvider.flex sets vertical, class, and style. Undefined inherits the record.
 An explicit object, including {}, replaces it in full. Direction priority is
 orientation, local vertical, provider vertical, then horizontal. Provider style
-comes before local style, followed by flex and a custom gap. Preset gap remains
-a class. Local prefixCls changes the root and all layout classes. An empty string
+comes before local style, followed by flex and a custom gap. Both style layers
+accept CSS text or an object. For objects, `flex` and `gap` replace matching
+keys in their original order relative to properties such as `flexGrow` and
+`rowGap`. A property set to `null` or `''` clears an inherited declaration.
+Preset gap remains a class. Local prefixCls changes the root and all layout classes. An empty string
 selects ant-flex. CSS variables keep their namespace. The component's stylesheet
 is included in SSR and keeps neighboring Flex containers isolated, including
 when a prefix matches a private marker.
 
-A custom component receives attributes, events, class, style, dir, and children
-without an extra element. Class supports standard Svelte ClassValue. Flex consumes
+A custom component receives attributes, events, class, serialized CSS text in
+style, dir, and children without an extra element. Class supports standard Svelte ClassValue. Flex consumes
 layout props. The generic FlexComponentProps checks additional parameters, and
 FlexProps remains an extensible interface for existing consumers. A custom root
 must declare `nativeElement` through `$bindable()` without a fallback and bind its
 root to forward that ref. An omitted ref stays undefined.
+
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-flex-css-object-reference.json) · [Browser test](../../../tests/browser/layout/layout-css-object.spec.ts)
 
 ```svelte
 <!-- CustomRoot.svelte -->

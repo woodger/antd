@@ -44,8 +44,11 @@ Numeric keys are converted to strings for selection, expansion, and
 events, and the original value stays in `itemData`. The `label` of
 an item, group, or submenu accepts strings, numbers, Snippets, and
 nested arrays. `null`, `undefined`, and booleans produce an empty
-label. `extra` takes a string, number, or Snippet, and `icon` takes a
-Snippet. Items support `disabled`, `danger`, `title`, `class`, and
+label. `extra` and the leading `icon` accept the same structured
+content. Text, numbers, and arrays are rendered directly. A leading
+Snippet receives the existing icon style slot. `extra` uses the
+extra slot for zero and authored arrays, including an empty array.
+Items support `disabled`, `danger`, `title`, `class`, and
 `style`. Submenus also support `theme`, `popupClassName`, and
 `onTitleClick`. Groups add no indentation level and are excluded
 from `keyPath`. Item `data-*` attributes pass to its `li`, with
@@ -81,12 +84,17 @@ following slots.
 - `popup.root` styles the submenu popup surface. For classes,
   `classNames={{ popup: 'navigation-popup' }}` is also accepted.
 
-Provider and instance classes combine. Root styles apply in order:
+Provider and instance classes combine. `style`, `popupStyle`, and
+the semantic styles accept CSS text or CSS objects. Flat slot objects
+merge by property. Root styles apply in this order.
 `provider.styles.root`, `provider.style`, `styles.root`, and `style`.
 Local `item.style` overrides the semantic item style. Local
-`subMenu.*` and `popup.root` strings replace the matching provider
-slot in full. Surface `styles.popup.root` applies after the branch's
-`popupStyle`.
+`subMenu.*` and `popup.root` replace the matching provider slot
+in full. Surface `styles.popup.root` applies after the branch's
+`popupStyle`. In a CSS object, an empty property value clears an
+earlier declaration. A flat CSS object at `styles.popup` has no
+effect on the popup. Use `styles.popup.root` for the surface.
+[CSS object measurements](../../../tests/browser/fixtures/ant-design-menu-css-object-reference.json)
 
 ```svelte
 <script lang="ts">
@@ -104,10 +112,21 @@ slot in full. Surface `styles.popup.root` applies after the branch's
 </ConfigProvider>
 ```
 
-`expandIcon` accepts a Snippet with branch data, `eventKey`, and
-`isOpen`. The branch setting takes precedence, followed by Menu
-and provider settings. `false` or `null` hides the icon. In horizontal
-mode, the first-level title has no expand icon.
+`expandIcon` accepts text, numbers, nested arrays, and a Snippet with
+branch data, `eventKey`, and `isOpen`. A branch override is inherited
+by its descendants. `false` hides the icon throughout that branch.
+An explicit `null` hides the current branch's icon and leaves descendants
+on their inherited setting. This preserves the native behavior of `null`.
+The original Ant Design delegates branch nulls to an inherited icon.
+
+For Menu and provider settings, a local Snippet, `false`, or `null`
+takes precedence. If the local prop holds direct content, a provider
+Snippet, `false`, or `null` takes precedence as upstream does. With no
+local prop, ordinary menus use the provider and Dropdown uses its own
+arrow. Zero, the empty string, and `true` use the default arrow. An
+empty array suppresses the arrow. In horizontal mode, the first-level
+title has no expand icon.
+[Expand icon measurements](../../../tests/browser/fixtures/ant-design-menu-expand-content-reference.json)
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-config-reference.json)
 
 ## Selection and keyboard navigation
@@ -159,7 +178,7 @@ ellipsis button opens the rest in their original order. Changes
 in width, items, or indicator size recalculate the row.
 `disabledOverflow` disables this behavior.
 
-`overflowedIndicator` accepts text, a number, or a Snippet. An
+`overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
 omitted prop uses the Ant Design icon. Explicit `undefined`
 renders `...`, and `null` and `false` leave its button without visible
 content. `overflowedIndicatorPopupClassName` styles the submenu
@@ -229,14 +248,15 @@ preparation results.
 Collapsed Menu shows a Tooltip on item hover. The tooltip opens
 on the right in LTR and on the left in RTL. A first-level item
 shows its label and `extra`. A nested item's content comes from
-`title` or `tooltip.title`. A string `title` also becomes the row's
-HTML attribute. `title={false}` removes an item's tooltip if Menu
+`title` or `tooltip.title`. `title` can contain nested content. A string
+`title` also becomes the row's HTML attribute. `title={false}` removes an item's tooltip if Menu
 has no shared content. `tooltip={false}` disables tooltips for all
 items.
 
 A `tooltip` object takes Tooltip settings including trigger events,
-`placement`, `open`, slots, and `getPopupContainer`. The getter receives
-the `li` itself. The Menu class is added to the tooltip's semantic
+`placement`, `open`, slots, `getPopupContainer`, and
+`getTooltipContainer`. The selected getter receives the `li` itself.
+The Menu class is added to the tooltip's semantic
 root. Inside a collapsed LayoutSider, tooltips also work with
 `inlineCollapsed={false}`. [Tooltip](tooltip.md)
 
@@ -252,6 +272,9 @@ tooltip. React 6.6.8 sends two, via `pointerleave` and `mouseleave`.
 A popup submenu adds 50 to its inherited layer. `popupStyle` and
 `styles.popup.root` can set a custom `z-index`.
 [Nested popup layers](../theme-context.md#layering-nested-panels)
+
+After clearing an authored `maxWidth`, the Svelte popup restores its
+viewport width limit. Ant Design 6.6.8 clears the inline declaration.
 
 `builtinPlacements` on Menu replaces built-in positions by name.
 First-level horizontal submenus and overflow use `bottomLeft`.
@@ -274,6 +297,19 @@ updates, the new map immediately selects the class from the latest
 points. Coordinates are recalculated on the next geometry change,
 scroll, resize, or opening. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-popup-alignment-reference.json)
 
+A local or inherited `getPopupContainer` supplies clipping bounds
+for submenu placement. A horizontal submenu can open above the
+trigger in a scroll container and move below it as the trigger
+scrolls into view. In a scaled, zoomed or transformed container,
+Menu measures the portal's CSS coordinate space, including the
+minimum width of horizontal panels. The native popover keeps its
+node and focus while the geometry changes. The default native
+gap still applies without a Source theme or placement override.
+The measured placement supports the built-in SlideUp and ZoomBig
+animations. An enabled custom `motionName` keeps viewport
+positioning so its CSS can animate the surface transform.
+[Portal geometry measurements](../../../tests/reference/ant-design-menu-portal-geometry-reference.json)
+
 ### Trailing item icon
 
 `itemIcon` supplies content after the label and `extra`. At Menu
@@ -282,10 +318,15 @@ submenu it applies to descendants. `undefined` and `null` inherit
 the parent setting. `false` disables the icon in a branch. An empty
 item value, including `false` and 0, uses the branch setting.
 
-Supply a string, number, or Snippet with `MenuItemIconInfo`. The
-Snippet receives item data, its string `eventKey`, and current
+Supply text, numbers, a nested content array, or a Snippet with
+`MenuItemIconInfo`. The Snippet receives item data, its string `eventKey`, and current
 `isSelected`. `icon` remains before the label, and `expandIcon`
 applies to the submenu title. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
+
+The structured content checks cover leading and trailing icons, extras,
+collapsed titles, overflow commands, and Dropdown icons in LTR and RTL.
+They also cover focus, keyboard activation, and the original values in
+`itemData`. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-content-reference.json)
 
 ### Submenu popup content
 

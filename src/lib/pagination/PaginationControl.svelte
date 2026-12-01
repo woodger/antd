@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import PaginationJumpIcon from './PaginationJumpIcon.svelte';
   import type {
     PaginationContent,
@@ -80,6 +81,7 @@
       ? `${prefix}-item-link jump-button` : `${prefix}-item-link`}>
     {#if icon !== undefined}
       {#if typeof icon === 'function'}{@render icon()}
+      {:else if Array.isArray(icon)}<RenderContent value={icon} />
       {:else if typeof icon !== 'boolean' && icon}{icon}{/if}
     {:else if type === 'page'}{page}
     {:else if type.startsWith('jump-')}

@@ -5,20 +5,23 @@
 <script lang="ts">
   // Manages password visibility and delegates editing to Input. The ref points to the same text
   // editor.
-  import { onDestroy, untrack } from 'svelte';
+  import { untrack } from 'svelte';
   import Input from './Input.svelte';
+  import { createInputValue } from './input-value.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { inputPasswordIcons } from './input-password-icons';
   import { getInputPasswordPrefixCss } from './input-password-prefix.engine';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputPasswordProps } from './input-password.types';
-  import type { InputSemanticSlots } from './input.types';
+  import type { InputSemanticSlots, InputStyle } from './input.types';
 
   let {
     value = $bindable(),
+    value: providedValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     action = 'click',
@@ -37,6 +40,7 @@
   }: InputPasswordProps = $props();
 
   const config = useConfig();
+  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let componentPrefix = $derived(config.getPrefixCls('input-password', customizePrefixCls));
   let inputPrefix = $derived(config.getPrefixCls('input', customizeInputPrefixCls));
   const runtimeStyles = useRuntimeStyles();
@@ -47,7 +51,6 @@
   const form = useForm();
   const field = useFormField();
   const slots = ['root', 'input', 'prefix', 'suffix', 'clear', 'count'] as const;
-  const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
   let input: {
     focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }): void;
     blur(): void;
@@ -104,13 +107,12 @@
     slot,
     [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ')
   ])));
-  let mergedStyles = $derived<InputSemanticSlots>({
+  let mergedStyles = $derived<InputSemanticSlots<InputStyle>>({
     ...Object.fromEntries(slots.map(slot => [
       slot,
-      [contextStyles?.[slot], localStyles?.[slot]].filter(Boolean).join(';')
+      mergeInlineStyleLayers(contextStyles?.[slot], localStyles?.[slot])
     ])),
-    root: [contextStyles?.root, config.inputPassword?.style, localStyles?.root, style]
-      .filter(Boolean).join(';')
+    root: mergeInlineStyleLayers(contextStyles?.root, config.inputPassword?.style, localStyles?.root, style)
   });
   let renderer = $derived(iconRender ?? config.inputPassword?.iconRender);
   let icon = $derived(renderer?.(visible));
@@ -119,27 +121,9 @@
     if (controlledVisible !== undefined) visible = controlledVisible;
   });
 
-  $effect(() => {
-    // React restores the value attribute when showing the password. Svelte updates only the property.
-    if (visible && inputElement)
-      inputElement.setAttribute('value', value ?? inputElement.value);
-  });
-
-  onDestroy(() => {
-    passwordTimers.forEach(clearTimeout);
-  });
-
   function handleVisibleChange() {
     if (blocked) {
       return;
-    }
-
-    if (visible) {
-      const timeout = setTimeout(() => {
-        passwordTimers.delete(timeout);
-        if (inputElement?.type === 'password') inputElement.removeAttribute('value');
-      });
-      passwordTimers.add(timeout);
     }
 
     const nextVisible = !visible;
@@ -230,7 +214,7 @@
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-password-prefix:${inputPrefix}:${componentPrefix}`} />{/if}<Input
   {...attributes}
-  bind:value
+  bind:value={() => fieldValue.current, fieldValue.update}
   bind:inputElement
   bind:nativeElement
   bind:this={input}

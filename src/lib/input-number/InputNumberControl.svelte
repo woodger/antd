@@ -5,6 +5,8 @@
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getInputNumberPrefixCss } from './input-number-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -14,6 +16,7 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { formatInputNumber, normalizeInputNumber } from './input-number.engine';
   import {
     commitInputNumberValue,
@@ -121,14 +124,19 @@
     ? config.inputNumber.styles(info) : config.inputNumber?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
-  let classes = $derived(mergeSlots(
+  const semanticSlots = ['root', 'prefix', 'suffix', 'input', 'actions', 'action'] as const;
+  let classes = $derived(mergeClassSlots(
     { root: componentTheme.className },
     contextClasses,
     localClasses
   ));
-  let styles = $derived(mergeSlots({ root: componentTheme.style }, contextStyles,
+  let styles = $derived(mergeStyleSlots(
+    { root: componentTheme.style },
+    contextStyles,
     { root: config.inputNumber?.style },
-    localStyles, { root: props.style }, ';'));
+    localStyles,
+    { root: props.style }
+  ));
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
     'formatter', 'parser', 'controls', 'keyboard', 'changeOnWheel', 'changeOnBlur', 'mode', 'size',
@@ -145,21 +153,23 @@
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
 
-  function mergeSlots(
-    a?: InputNumberSlots,
-    b?: InputNumberSlots,
-    c?: InputNumberSlots,
-    d?: InputNumberSlots,
-    e?: InputNumberSlots,
-    separator = ' '
-  ) {
+  function mergeClassSlots(...layers: readonly (InputNumberSlots | undefined)[]) {
     const result: InputNumberSlots = {};
 
-    for (const slots of [a, b, c, d, e]) {
-      for (const [name, text] of Object.entries(slots ?? {})) {
-        const key = name as keyof InputNumberSlots;
-        result[key] = [result[key], text].filter(Boolean).join(separator);
-      }
+    for (const slot of semanticSlots) {
+      const classes = layers.map(layer => layer?.[slot]);
+      result[slot] = classes.filter(Boolean).join(' ') || undefined;
+    }
+
+    return result;
+  }
+
+  function mergeStyleSlots(...layers: readonly (InputNumberSlots<CSSStyle> | undefined)[]) {
+    const result: InputNumberSlots = {};
+
+    for (const slot of semanticSlots) {
+      const styles = layers.map(layer => layer?.[slot]);
+      result[slot] = inlineStyleText(...styles) || undefined;
     }
 
     return result;
@@ -575,9 +585,8 @@
   }}>
   {#if mode === 'spinner' && controls}{@render action('down')}{/if}
   {#if props.prefix !== undefined}
-    <div class={[`${prefixCls}-prefix`, classes.prefix]} style={styles.prefix}>
-      {#if typeof props.prefix === 'function'}{@render props.prefix()}{:else}{props.prefix}{/if}
-    </div>
+    <div class={[`${prefixCls}-prefix`, classes.prefix]} style={styles.prefix}><RenderContent
+      value={props.prefix} /></div>
   {/if}
   <!-- svelte-ignore a11y_autofocus (Public autoFocus and HTML autofocus honor the consumer's choice.) -->
   <input {...attributes} {...numericAria} bind:this={inputElement} id={controlId} type={props.type ?? 'text'}
@@ -607,8 +616,9 @@
       if (alive) props.oncompositionend?.(event);
     }} />
   {#if props.suffix !== undefined || feedback.hasFeedback}
-    <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]} style={styles.suffix}>
-      {#if typeof props.suffix === 'function'}{@render props.suffix()}{:else}{props.suffix}{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+    <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]}
+      style={styles.suffix}><RenderContent value={props.suffix} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon
+      descriptor={feedback.icon} />{/if}
     </div>
   {/if}
   {#if mode === 'spinner' && controls}{@render action('up')}

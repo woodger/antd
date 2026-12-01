@@ -7,6 +7,7 @@ import {
   type QueueNotice
 } from '../notice/notice-queue.model.svelte.js';
 import { resolveMessageSemantic } from './message-semantic.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   MessageConfig, MessageContent, MessageOptions, MessageSemanticSlots, MessageType
 } from './message.types';
@@ -18,7 +19,7 @@ export {
 type ResolvedMessage = Omit<MessageConfig, 'classNames' | 'styles' | 'role'> & {
   role: 'status' | 'alert';
   classNames?: MessageSemanticSlots;
-  styles?: MessageSemanticSlots;
+  styles?: MessageSemanticSlots<CSSStyle>;
 };
 export type MessageNotice = QueueNotice<ResolvedMessage>;
 
@@ -53,7 +54,8 @@ export function createMessage(initial: MessageOptions = {}) {
       duration?: number | (() => void),
       onClose?: () => void
     ) => {
-      const config = content !== null && typeof content === 'object' ? content : { content };
+      const config = content !== null && typeof content === 'object' && 'content' in content
+        ? content : { content };
       return open({
         ...config,
         type,

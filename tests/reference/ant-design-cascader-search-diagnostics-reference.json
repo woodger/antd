@@ -1,0 +1,238 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcCascader": "1.22.0",
+    "developmentBundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "productionBundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "scenario": {
+    "options": "55 root options with integer value and label Result 0 through Result 54",
+    "search": "Result",
+    "inputs": {
+      "omitted": {
+        "showSearch": true
+      },
+      "undefined": {
+        "showSearchLimit": "own undefined"
+      },
+      "false": {
+        "showSearchLimit": false
+      },
+      "zero": {
+        "showSearchLimit": 0
+      },
+      "negative": {
+        "showSearchLimit": -1
+      },
+      "positive": {
+        "showSearchLimit": 2
+      },
+      "nullable": {
+        "showSearch": {},
+        "firstOptionValue": null
+      }
+    }
+  },
+  "react": {
+    "development": [
+      {
+        "name": "omitted",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "undefined",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "false",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [
+          {
+            "type": "error",
+            "text": "Warning: 'limit' of showSearch should be positive number or false."
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "zero",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [
+          {
+            "type": "error",
+            "text": "Warning: 'limit' of showSearch should be positive number or false."
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "negative",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [
+          {
+            "type": "error",
+            "text": "Warning: 'limit' of showSearch should be positive number or false."
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "positive",
+        "resultCount": 2,
+        "first": "Result 0",
+        "last": "Result 1",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "nullable",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [
+          {
+            "type": "error",
+            "text": "Warning: `value` in Cascader options should not be `null`."
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "production": [
+      {
+        "name": "omitted",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "undefined",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "false",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "zero",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "negative",
+        "resultCount": 55,
+        "first": "Result 0",
+        "last": "Result 54",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "positive",
+        "resultCount": 2,
+        "first": "Result 0",
+        "last": "Result 1",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "name": "nullable",
+        "resultCount": 50,
+        "first": "Result 0",
+        "last": "Result 49",
+        "warnings": [],
+        "errors": []
+      }
+    ]
+  },
+  "svelte": [
+    {
+      "name": "omitted",
+      "resultCount": 50,
+      "first": "Result 0",
+      "last": "Result 49",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "undefined",
+      "resultCount": 50,
+      "first": "Result 0",
+      "last": "Result 49",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "false",
+      "resultCount": 55,
+      "first": "Result 0",
+      "last": "Result 54",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "zero",
+      "resultCount": 55,
+      "first": "Result 0",
+      "last": "Result 54",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "negative",
+      "resultCount": 55,
+      "first": "Result 0",
+      "last": "Result 54",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "positive",
+      "resultCount": 2,
+      "first": "Result 0",
+      "last": "Result 1",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "name": "nullable",
+      "resultCount": 50,
+      "first": "Result 0",
+      "last": "Result 49",
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 <script lang="ts">
+  // Applies the same overflow boundary to data items and authored children.
   import Avatar from './Avatar.svelte';
   import AvatarGroupOverflow from './AvatarGroupOverflow.svelte';
-  import { getAvatarGroupItems } from './avatar-group.engine';
+  import RenderContent from '../RenderContent.svelte';
+  import { getAvatarGroupChildren, getAvatarGroupItems } from './avatar-group.engine';
+  import { provideAvatarGroup, useAvatarGroup } from './avatar-group-context';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { getAvatarPrefixCss } from './avatar-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -12,7 +16,8 @@
   import type { AvatarGroupProps } from './avatar-group.types';
 
   let {
-    items = [],
+    items,
+    children,
     size,
     shape,
     max,
@@ -27,14 +32,24 @@
     nativeElement = $bindable()
   }: AvatarGroupProps = $props();
   const config = useConfig();
+  const parentGroup = useAvatarGroup();
+  let authored = $derived(items === undefined);
+  provideAvatarGroup({
+    get size() { return authored ? size || parentGroup?.size : undefined; },
+    get shape() { return authored ? shape || parentGroup?.shape : undefined; }
+  });
   const componentTheme = useComponentTheme('Avatar');
-  let rootStyle = $derived([componentTheme.style, style].filter(Boolean).join(';') || undefined);
+  let rootStyle = $derived(inlineStyleText(componentTheme.style, style) || undefined);
   let host = $derived(nativeElement);
   let prefix = $derived(config.getPrefixCls('avatar', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(runtimeStyles && getAvatarPrefixCss(prefix));
   let resolvedMax = $derived(max ?? {});
-  let layout = $derived(getAvatarGroupItems(items, resolvedMax.count));
+  let layout = $derived(getAvatarGroupItems(items ?? [], resolvedMax.count));
+  let childEntries = $derived(getAvatarGroupChildren(children));
+  let childLayout = $derived(getAvatarGroupItems(childEntries, resolvedMax.count));
+  let hiddenChildren = $derived(authored ? childLayout.hidden : undefined);
+  let hiddenCount = $derived(hiddenChildren?.length ?? layout.hidden.length);
   let strings = $derived({ ...ruRU.avatarGroup, ...config.locale.avatarGroup });
   $effect(() => {
     const node = host;
@@ -77,10 +92,16 @@
     className,
     rootClassName
   ]} style={rootStyle}>
-  {#each layout.visible as { key, label, text, ...item } (key)}
-    {#snippet textContent()}{text}{/snippet}
-    <Avatar {...item} alt={item.alt ?? label} size={item.size ?? size}
-      shape={item.shape ?? shape} children={item.children ?? (text ? textContent : undefined)} />
-  {/each}
-  {#if layout.hidden.length}<span class="ant-avatar-group-overflow"><AvatarGroupOverflow items={layout.hidden} {size} {shape} max={resolvedMax} {prefix} /></span>{/if}
+  {#if authored}
+    {#each childLayout.visible as child (child.key)}<RenderContent value={child.content} />{/each}
+  {:else}
+    {#each layout.visible as { key, label, text, ...item } (key)}
+      {#snippet textContent()}{text}{/snippet}
+      <Avatar {...item} alt={item.alt ?? label} size={item.size ?? size}
+        shape={item.shape ?? shape} children={item.children ?? (text ? textContent : undefined)} />
+    {/each}
+  {/if}
+  {#if hiddenCount}<span class="ant-avatar-group-overflow"><AvatarGroupOverflow
+    items={layout.hidden} authoredChildren={hiddenChildren}
+    {size} {shape} max={resolvedMax} {prefix} /></span>{/if}
 </div>

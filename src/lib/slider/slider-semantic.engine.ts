@@ -1,3 +1,4 @@
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type {
   SliderClassNames,
   SliderConfig,
@@ -26,12 +27,12 @@ export function sliderSemantics<Props extends SliderSingleProps | SliderRangePro
 
   for (const slot of ['root', 'tracks', 'track', 'rail', 'handle'] as const) {
     classes[slot] = [contextClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-    mergedStyles[slot] = [
+    mergedStyles[slot] = mergeInlineStyleLayers(
       contextStyles?.[slot],
-      slot === 'root' && context?.style,
+      slot === 'root' ? context?.style : undefined,
       localStyles?.[slot],
-      slot === 'root' && props.style
-    ].filter(Boolean).join(';');
+      slot === 'root' ? props.style : undefined
+    );
   }
 
   return { classNames: classes, styles: mergedStyles };

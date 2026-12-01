@@ -13,6 +13,13 @@
 </Checkbox>
 ```
 
+`Checkbox` children and `CheckboxGroup` option labels accept strings, numbers,
+snippets, and nested arrays. Zero renders as text. Booleans and nullish entries
+in an array render nothing. An authored checkbox label supplies the input's
+accessible name. CheckboxGroup also accepts an array of authored children
+when its options produce no entries.
+[React measurements](../../../tests/browser/fixtures/ant-design-selection-control-content-reference.json) · [Browser tests](../../../tests/browser/selection-control-content.spec.ts)
+
 `checked` supports a binding and the `onCheckedChange(checked)` callback.
 Use `defaultChecked` for a standalone control. With a binding, set the initial
 value in the owner. Native form reset restores `defaultChecked` and updates the
@@ -42,8 +49,10 @@ so one click bubbles out when the label is activated.
 ConfigProvider.checkbox sets class, style, and semantic root, icon, and label
 slots, including Group variants and nested providers. Local classNames and styles
 accept objects or callbacks over resolved checked, indeterminate, and disabled
-props. Root style order is config.styles.root, config.style, styles.root, and
-style. Title applies to the inner span as in upstream. Class, rootClassName, and
+props. Direct and semantic styles accept CSS objects and CSS text. An empty or
+null property clears the inherited declaration. Root style order is
+config.styles.root, config.style, styles.root, and style. Title applies to the
+inner span as in upstream. Class, rootClassName, and
 style apply to the label. PrefixCls changes the classes. Consumers supply CSS
 for arbitrary prefixes.
 

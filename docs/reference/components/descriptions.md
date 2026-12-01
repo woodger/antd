@@ -16,10 +16,14 @@ For example, a project card with `column={1}` puts each property on its own row.
 <Descriptions title="Project" column={1} {items} />
 ```
 
-Label, children, title, and extra accept a string, number, or snippet. Zero is
-displayed, and empty values omit the corresponding wrapper. The structure is a
-div root, then view, table, tbody, tr, and native th or td. Bind:nativeElement
-exposes the div, and native attributes pass to the root.
+Label, children, title, and extra accept text, numbers, Snippets, and nested
+arrays of content. A direct `null`, `undefined`, `false`, or empty string omits
+the slot. Zero renders as text. `true` and empty arrays retain an empty slot.
+The structure is a div root, then view, table, tbody, tr, and native th or td.
+`bind:nativeElement` exposes the div, and native attributes pass to the root.
+Keeping the same item key and layout preserves the field, draft, selection,
+and focus when updating a label. This also holds for a draft entered before
+hydration. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-descriptions-content-reference.json)
 
 Column is a number or a responsive xs–xxxl map. The default map is xs=1, sm=2,
 md/lg/xl/xxl=3, and xxxl=4. A custom map resolves from the largest active
@@ -46,6 +50,13 @@ styles apply to th and td and take priority over item.style. Without a border,
 they apply to inner spans. Root style follows styles.root. Nested tables keep
 their own bordered and size settings and remain isolated from outer row styles.
 Themes and RTL inherit from ConfigProvider.
+
+Direct and semantic styles accept CSS text or objects, including on items.
+A property set to `null` or `''` clears an earlier declaration. In bordered
+mode, an item label or content slot can clear a property from `item.style`
+on the same cell. In unbordered mode, `item.style` remains on the cell
+and the label and content styles apply to their own spans.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-descriptions-css-object-reference.json) · [Browser test](../../../tests/browser/card/card-descriptions-css-object.spec.ts)
 
 A nonempty local `prefixCls` sets the root, header, title, extra, view, row,
 and all cell classes. Empty inherits `ConfigProvider.prefixCls`. Semantic

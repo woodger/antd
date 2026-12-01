@@ -15,6 +15,7 @@
   import { isOTPCompleteChange, patchOTPCells } from './input-otp.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getInputOTPPrefixCss } from './input-otp-prefix.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { InputOTPProps } from './input-otp.types';
@@ -139,10 +140,11 @@
     typeof config.otp?.styles === 'function' ? config.otp.styles(info) : config.otp?.styles
   );
   let localStyles = $derived(typeof styles === 'function' ? styles(info) : styles);
-  let rootStyle = $derived(
-    [componentTheme.style, contextStyles?.root, config.otp?.style, localStyles?.root, style]
-      .filter(Boolean).join(';')
-  );
+  let rootStyle = $derived(inlineStyleText(
+    componentTheme.style, contextStyles?.root, config.otp?.style, localStyles?.root, style
+  ));
+  let cellStyle = $derived(mergeInlineStyleLayers(contextStyles?.input, localStyles?.input));
+  let separatorStyle = $derived(inlineStyleText(contextStyles?.separator, localStyles?.separator));
 
   $effect(() => {
     if (external.value !== undefined) cells = (external.value || '').split('');
@@ -234,7 +236,7 @@
       bind:inputElement={elements[index]}
       size={resolvedSize}
       disabled={blocked}
-      {status}
+      status={status || undefined}
       variant={appearance}
       {mask}
       {type}
@@ -242,7 +244,7 @@
       {autoComplete}
       autoFocus={index === 0 && autoFocus}
       class={[`${componentPrefix}-input`, contextClasses?.input, localClasses?.input].filter(Boolean).join(' ')}
-      style={[contextStyles?.input, localStyles?.input].filter(Boolean).join(';')}
+      style={cellStyle}
       onCellInput={handleCellInput}
       onActiveChange={next => elements[next]?.focus()}
       onCellFocus={handleCellFocus}
@@ -253,7 +255,7 @@
       {#if content !== null && content !== undefined && content !== false && content !== ''}
         <span
           class={[`${componentPrefix}-separator`, contextClasses?.separator, localClasses?.separator].filter(Boolean).join(' ')}
-          style={[contextStyles?.separator, localStyles?.separator].filter(Boolean).join(';')}
+          style={separatorStyle}
         >{#if typeof content === 'function'}{@render content(index)}{:else if content !== true}{content}{/if}</span>
       {/if}
     {/if}

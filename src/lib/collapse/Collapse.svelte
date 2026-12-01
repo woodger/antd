@@ -2,9 +2,13 @@
   // Manages panel expansion and keyboard focus by key. Keyboard navigation skips unavailable
   // headers.
   import { onDestroy, onMount, untrack } from 'svelte';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { on } from 'svelte/events';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { getCollapseHeightMotion } from '../motion/collapse-motion.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import { getCollapsePrefixCss } from './collapse-prefix.engine';
   import CollapseItemView from './CollapseItemView.svelte';
   import { provideCollapse } from './collapse-context';
@@ -53,9 +57,11 @@
 
   const config = useConfig();
   const componentTheme = useComponentTheme('Collapse');
+  const tokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => getCollapseKeys(defaultActiveKey));
   let root = $state<HTMLDivElement>();
+  let reducedMotion = $state(false);
   let repairFocus = false;
   let repairKey: string | undefined;
   let retainedFocus: HTMLElement | undefined;
@@ -66,6 +72,7 @@
   let prefixCss = $derived(runtimeStyles && getCollapsePrefixCss(prefix));
   let placement = $derived(expandIconPlacement ?? 'start');
   let rootDestroy = $derived(destroyOnHidden ?? false);
+  let motion = $derived(getCollapseHeightMotion(`${config.getPrefixCls()}-motion-collapse`, false));
   let resolvedExpandIcon = $derived(expandIcon ?? config.collapse?.expandIcon);
   let attributes = $derived(Object.fromEntries(Object.entries(props).filter(([name]) =>
     name.startsWith('aria-') || name.startsWith('data-')
@@ -82,14 +89,16 @@
     const localClasses = typeof classNames === 'function' ? classNames(info) : classNames;
     const localStyles = typeof styles === 'function' ? styles(info) : styles;
     const classes: CollapseSemanticSlots = {};
-    const slots: CollapseSemanticSlots = {};
+    const slots: CollapseSemanticSlots<CSSStyle> = {};
 
     for (const slot of ['root', 'header', 'title', 'body', 'icon'] as const) {
       classes[slot] = [inheritedClasses?.[slot], localClasses?.[slot]].filter(Boolean).join(' ');
-      slots[slot] = [
-        inheritedStyles?.[slot], slot === 'root' && config.collapse?.style,
-        localStyles?.[slot], slot === 'root' && style
-      ].filter(Boolean).join(';');
+      slots[slot] = mergeInlineStyleLayers(
+        inheritedStyles?.[slot],
+        slot === 'root' ? config.collapse?.style : undefined,
+        localStyles?.[slot],
+        slot === 'root' ? style : undefined
+      );
     }
 
     return { classes, styles: slots };
@@ -106,6 +115,8 @@
     get headingLevel() { return headingLevel; },
     get collapsible() { return props.collapsible; },
     get destroyOnHidden() { return rootDestroy; },
+    get motion() { return motion; },
+    get motionEnabled() { return tokens.token.motion && !reducedMotion; },
     get region() { return region; },
     get classes() { return semantics.classes; },
     get styles() { return semantics.styles; },
@@ -114,6 +125,22 @@
     itemId,
     toggle,
     iconInfo: expandIconInfo
+  });
+
+  $effect(() => {
+    const view = root?.ownerDocument.defaultView;
+    if (!view) {
+      return;
+    }
+
+    const preference = view.matchMedia('(prefers-reduced-motion: reduce)');
+    // One listener also settles panels already leaving when the preference changes.
+    function updateMotionPreference() {
+      reducedMotion = preference.matches;
+    }
+
+    updateMotionPreference();
+    return on(preference, 'change', updateMotionPreference);
   });
 
   $effect.pre(() => {
@@ -230,14 +257,16 @@
     classNames: CollapseSemanticSlots,
     styles: CollapseSemanticSlots
   ): CollapseExpandIconInfo {
-    const { key, label, ref: _ref, ...panelProps } = item;
+    const { key, label, ref: _ref, style: itemStyle, ...panelProps } = item;
+    const wrapperStyle = itemStyle == null ? undefined : inlineStyleText(itemStyle);
 
     return {
-      ...panelProps, panelKey: key, header: label, isActive: open,
+      ...panelProps, ...('style' in item ? { style: wrapperStyle } : undefined),
+      panelKey: key, header: label, isActive: open,
       accordion: props.accordion, collapsible: item.collapsible ?? props.collapsible,
       prefixCls: prefix, destroyOnHidden: item.destroyOnHidden ?? rootDestroy,
       classNames: { ...semantics.classes, ...classNames },
-      styles: { ...semantics.styles, ...styles },
+      styles: { root: inlineStyleText(semantics.styles.root), ...styles },
       onItemClick: key => {
         if (getCollapseTrigger(item, collapsible) !== 'disabled') toggle(key, undefined, item);
       }
@@ -294,7 +323,7 @@
     !bordered && `${prefix}-borderless`, ghost && `${prefix}-ghost`,
     config.direction === 'rtl' && `${prefix}-rtl`, config.collapse?.class, className,
     rootClassName, semantics.classes.root, componentTheme.className
-  ]} style={[componentTheme.style, semantics.styles.root].filter(Boolean).join(';') || undefined}>
+  ]} style={inlineStyleText(componentTheme.style, semantics.styles.root) || undefined}>
   {#each items as item (item.key)}
     <CollapseItemView {item} />
   {:else}<div class="ant-collapse-empty">{config.locale.emptyText}</div>{/each}

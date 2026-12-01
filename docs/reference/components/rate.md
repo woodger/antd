@@ -35,7 +35,9 @@ after the change. A handled arrow calls preventDefault. Keyboard=false disables
 arrows. Enter on a character still selects the full value and prevents a duplicate
 native click. Focus and blur callbacks follow bubbling focus changes.
 
-Character accepts a string, number, or Snippet<[RateCharacterInfo]>. The snippet
+Character accepts text, numbers, nested read-only arrays, or a
+Snippet<[RateCharacterInfo]>. A boolean or null renders an empty character.
+Undefined uses the default star. The indexed snippet
 receives index and count, temporary displayed value, allowHalf, disabled, focused,
 prefixCls, and onHover(event, index) and onClick(event, index) from upstream.
 It renders in both star layers. CharacterRender is Snippet<[Snippet, RateCharacterInfo]>
@@ -43,6 +45,7 @@ with the original star snippet. It overrides automatic Tooltip composition like
 the Ant wrapper's rest override. Tooltips accepts strings or supported local
 TooltipProps without children. Tooltip uses the existing display:contents wrapper
 and preserves star spacing.
+[Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
 
 A nonempty prefixCls sets local Rate classes. Empty and undefined inherit
 ConfigProvider.prefixCls. States, star layers, and RateCharacterInfo.prefixCls
@@ -56,8 +59,10 @@ The fixture is `?fixture=rate-prefix`. [Unmodified UMD reference](../../../tests
 Size accepts small, medium, or large and inherits componentSize. Disabled
 inherits the shared disabled context, including Form. Explicit false takes
 precedence. ConfigProvider.rate accepts class and style. Local class and
-rootClassName are added and local style follows contextual style. An explicit
-nested rate record replaces the parent. Light and dark themes, compact, RTL,
+rootClassName are added and local style follows contextual style. Both styles
+accept CSS text or CSS objects. An object property set to `null` clears the
+corresponding inline declaration. An explicit nested rate record replaces the
+parent. Light and dark themes, compact, RTL,
 and reduced motion update reactively. CSS variables --ant-rate-star-color,
 --ant-rate-star-size, --ant-rate-star-size-sm, --ant-rate-star-size-lg,
 --ant-rate-star-bg, --ant-rate-star-hover-scale, and --ant-rate-line-width-focus
@@ -75,7 +80,7 @@ callbacks. The fixture is `?fixture=rate-theme`. [UMD](../../../tests/browser/fi
 Array and CSSObject starHoverScale values are outside the current port. Ant Design
 6.6.8 omits the CSS variable for them, so its hover transform is none. The
 registry records the observation. The native implementation keeps scale(1.1),
-which user CSS variables and styles can override. The full CSSObject API,
+which user CSS variables and styles can override. The full token CSSObject API,
 including the upstream _multi_value_ and _skip_check_ markers, is a separate gap.
 
 Bind:this provides focus() and blur(), which have no effect while disabled.

@@ -1,20 +1,23 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { TagPresetColor } from '../tag/tag.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type BadgeStatus = 'success' | 'processing' | 'default' | 'error' | 'warning';
 export type BadgeColor = TagPresetColor | (string & {});
 /** Regular or small count. */
 export type BadgeSize = 'medium' | 'small';
-export type BadgeText = string | number | boolean | null | Snippet;
+export type BadgeText = RenderEmptyContent;
 export type BadgeOffset = readonly [number | string, number | string];
 /** Attributes for the upstream custom count. The Snippet applies them to its own root. */
 export interface BadgeCountContext {
   class: string;
+  /** CSS text for the Snippet's native style attribute. */
   style: string | undefined;
 }
 
-export type BadgeCount = number | string | boolean | null | Snippet<[BadgeCountContext]>;
+export type BadgeCount = Exclude<RenderEmptyContent, Snippet> | Snippet<[BadgeCountContext]>;
 
 export interface BadgeContext {
   /** Existing numeric contract. Strings and Snippets are not converted to numbers. */
@@ -22,20 +25,20 @@ export interface BadgeContext {
   descriptionId: string | undefined;
 }
 
-export interface BadgeSlots {
-  root?: string;
-  indicator?: string;
+export interface BadgeSlots<Value = string> {
+  root?: Value;
+  indicator?: Value;
 }
 
-/** CSS is supplied as strings. The callback gets props with resolved defaults. */
-export type BadgeSemantic = BadgeSlots
-  | ((info: { props: BadgeProps; }) => BadgeSlots | undefined);
+/** The callback gets props with resolved defaults. */
+export type BadgeSemantic<Value = string> = BadgeSlots<Value>
+  | ((info: { props: BadgeProps; }) => BadgeSlots<Value> | undefined);
 
 export interface BadgeConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: BadgeSemantic;
-  styles?: BadgeSemantic;
+  styles?: BadgeSemantic<CSSStyle>;
 }
 
 /** Count or status beside child content. Numeric value and displayed text are distinct. */
@@ -64,7 +67,8 @@ export interface BadgeProps extends Omit<
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
   class?: string;
-  style?: string;
+  /** Styles the native root and is forwarded as CSS text to a custom count. */
+  style?: CSSStyle;
   rootClassName?: string;
   /** Local Badge prefix. Otherwise inherits ConfigProvider. CSS comes from the pinned template. */
   prefixCls?: string;

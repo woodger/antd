@@ -4,25 +4,18 @@ import type { ComponentSize, RenderEmptyContent, SelectOption } from '../types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollConfig, VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { CSSProperties, CSSStyle } from '../style/inline-style.types';
+import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { SelectComponents } from './select-components.types';
 import type { SelectOptionSnapshot } from './select-data.types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select-icons.types';
 
 export type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select-icons.types';
 
-type SelectCSSValue = string | number | null | undefined;
-type SelectDOMStringStyleKey = {
-  [Key in keyof CSSStyleDeclaration]-?: CSSStyleDeclaration[Key] extends string ? Key : never
-}[keyof CSSStyleDeclaration];
-type SelectDOMStyleKey = Exclude<Extract<SelectDOMStringStyleKey, string>, 'cssText' | 'cssFloat'> | 'float';
-type SelectWebkitStyleKey = Extract<SelectDOMStyleKey, `webkit${string}`> extends `webkit${infer Tail}`
-  ? `Webkit${Tail}` : never;
-type SelectKnownCSSProperties = Readonly<Partial<Record<SelectDOMStyleKey | SelectWebkitStyleKey, SelectCSSValue>>>;
-type SelectCustomStyleKey = `--${string}` | `Webkit${string}` | `Moz${string}` | `ms${string}` | `O${string}`;
-/** A normal interface with CSS properties needs no index signature. A custom-property-only interface needs its own template literal index signature. */
-export type SelectCSSProperties = SelectKnownCSSProperties
-  | (SelectKnownCSSProperties & Readonly<Partial<Record<SelectCustomStyleKey, SelectCSSValue>>>);
-export type SelectStyle = string | SelectCSSProperties | null;
+export type SelectCSSProperties = CSSProperties;
+export type SelectStyle = CSSStyle;
+/** Select panel alignment with pixel and percentage offsets. */
+export type SelectPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 export type SelectPopupContent = string | number | boolean | null | undefined
   | Snippet<[origin: Snippet]> | readonly SelectPopupContent[];
 /** Pure producer is also called when closed popup; nullish result does not replace the menu. */
@@ -227,6 +220,8 @@ export interface SelectProps<
   /** CSS object paints the public control; the previous CSS line remains on the outer container. */
   style?: SelectStyle;
   popupRender?: SelectPopupRender;
+  /** Direct popup-root style. A zIndex from styles.popup.root takes priority. */
+  popupStyle?: SelectStyle;
   /** @internal Intrinsic width for a readonly single selection in a composite owner, with the public default unchanged. */
   _autoWidth?: boolean;
   /** Blank list by default; tags can create values without options. */
@@ -249,8 +244,26 @@ export interface SelectProps<
   open?: boolean;
   /** Initial un controlled visibility; SSR remains closed. @defaultValue false */
   defaultOpen?: boolean;
-  /** The physical angle of the popup; by default bottomLeft, in RTL – bottomRight. */
+  /** Include focus to request opening whenever the control receives focus. */
+  showAction?: readonly ('focus' | 'click')[];
+  /** Focus the editor when it mounts. A native autofocus attribute takes precedence. */
+  autoFocus?: boolean;
+  /** Tab order of the editor. A native tabindex attribute takes precedence. */
+  tabIndex?: number;
+  /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
+  animation?: string;
+  /** Undefined uses the shared slide-up name. An empty string disables named motion. */
+  transitionName?: string;
+  /** Inherited option consumed by rc-select 1.10.1 without starting choice motion. */
+  choiceTransitionName?: string;
+  /** Physical popup corner. Defaults to bottomLeft or bottomRight in RTL. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
+  /** Shallow overrides for the alignment entry selected by placement. */
+  popupAlign?: SelectPopupAlign;
+  /** Replaces the built-in placement map, including when supplied as an empty object. */
+  builtinPlacements?: Readonly<Record<string, SelectPopupAlign>>;
+  /** Local writing direction. Undefined inherits ConfigProvider. */
+  direction?: 'ltr' | 'rtl';
   /** Local ?? ConfigProvider ?? true. false and numeric values keep the field width as the minimum. */
   popupMatchSelectWidth?: boolean | number;
   /** An omitted prop inherits ConfigProvider. An explicit undefined enables the upstream default. */
@@ -269,6 +282,8 @@ export interface SelectProps<
   tokenSeparators?: SelectTokenSeparators;
   /** Maximum of selected values in multiple/tags; existing/default values are not circumcised. */
   maxCount?: number;
+  /** Inherited selector setting. Select leaves the editor's native maxlength in control. */
+  maxLength?: number;
   /** Limits the displayed text to multiple/tags; the title and the full label are saved. */
   maxTagTextLength?: number;
   /** Numerical limit or responsive measurement of visible tags; hidden values are saved. */
@@ -328,8 +343,14 @@ export interface SelectProps<
   onKeyUp?: (event: KeyboardEvent) => void;
   onFocus?: (event: FocusEvent) => void;
   onBlur?: (event: FocusEvent) => void;
+  /** Receives native clicks on the selector or authored root. */
   onClick?: (event: MouseEvent) => void;
+  /** Receives native presses on the standard selector and in the popup. */
   onMouseDown?: (event: MouseEvent) => void;
+  /** Entering the selector root from outside the field, including from its popup. */
+  onMouseEnter?: (event: MouseEvent) => void;
+  /** Leaving the selector root, including when moving into its popup. */
+  onMouseLeave?: (event: MouseEvent) => void;
   onOpenChange?: (open: boolean) => void;
   class?: string;
   /** Root Select after mount; ref is purified at unmount. */

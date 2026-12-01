@@ -1,0 +1,363 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "293c5c0ca2cf099650c8a60bac3320186181bf5f"
+  },
+  "scenario": "Press and release the selector editor and then the first visible option. Use the standard input, an authored textarea, and the standard input with getPopupContainer mounting inside the selector. Run each profile twice per port.",
+  "eventFields": [
+    "listener",
+    "currentTarget region",
+    "defaultPrevented"
+  ],
+  "react": [
+    {
+      "profile": "default",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "textarea",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "default",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "textarea",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "steps": [
+        {
+          "action": "editor press",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "expanded": true,
+          "focused": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "expanded": true,
+          "focused": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "expanded": false,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "click",
+              "selector",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

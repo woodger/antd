@@ -14,7 +14,10 @@
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
-  import { getInlineStyleDeclarations, serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import {
+    getInlineStyleDeclarations, serializeInlineStyleLayers, type InlineStyleLayer
+  } from '../style/inline-style.engine';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type { TooltipPlacement } from '../tooltip/tooltip.types';
@@ -48,9 +51,10 @@
   let overflowRest = $derived(entry.overflow === true);
   let popupPath = $derived(entry.path.map(context.id).join(' '));
   let item = $derived(menuSubMenu(entry));
-  // Rows inherit the branch icon, including their copies in the More popup.
+  // Descendants inherit the branch overrides, including their copies in the More popup.
   const itemContext: MenuContext = Object.create(context, {
-    itemIcon: { get: () => item.itemIcon ?? context.itemIcon }
+    itemIcon: { get: () => item.itemIcon ?? context.itemIcon },
+    expandIcon: { get: () => item.expandIcon ?? context.expandIcon }
   });
   provideMenu(itemContext);
 
@@ -83,10 +87,8 @@
       : inherited.map(({ property, value, priority }) =>
         [property, value, priority === 'important' ? 'important' : ''] as const);
   });
-  const popupBaseLayers = $derived([dropdownStyle, context.componentTheme.style, layer.style]);
-  let popupLayers = $derived([
-    ...popupBaseLayers, item.popupStyle, context.semantics.styles.popup
-  ]);
+  const popupBaseLayers = $derived([dropdownStyle, context.componentTheme.style]);
+  let popupLayers = $derived([...popupBaseLayers, ...popupDeclarations()]);
   let popupStyle = $derived(serializeInlineStyleLayers(popupLayers));
   let popupProperties = $derived(new Set(Array.from(
     getInlineStyleDeclarations([popupStyle]),
@@ -121,16 +123,21 @@
   const customMotion = $derived(popupMode === 'inline' ? lastPopupMotion : context.motion);
   const horizontalPopup = $derived(effectivePopupMode === 'horizontal' && !entry.parent);
   const rtl = $derived(context.direction === 'rtl');
-  const alignment = $derived(getMenuPopupAlignment(
+  const portalAlignment = $derived(getMenuPopupAlignment(
     horizontalPopup,
     rtl,
     context.builtinPlacements,
     item.popupOffset
   ));
+  const alignment = $derived(
+    context.builtinPlacements !== undefined || item.popupOffset !== undefined
+      ? portalAlignment : undefined
+  );
   const placementClass = $derived.by(() => {
-    if (alignment) {
+    if (alignment || alignedPoints) {
       // The map updates its class from the latest points even while coordinates await measurement.
-      const name = getPopupPlacement(alignment.placements, alignedPoints ?? alignment.align);
+      const points = alignedPoints ?? portalAlignment.align;
+      const name = getPopupPlacement(portalAlignment.placements, points);
       return name === undefined ? undefined : `${context.prefixCls}-submenu-placement-${name}`;
     }
 
@@ -177,6 +184,22 @@
     && (!inlineCopy || client && containerUsed));
   const transitionStyle = $derived(popupMotion.state.phase ? popupMotion.state.style
     : popupRequested || popupVisited ? getMenuMotionStyle(motion.eventProps?.style) : undefined);
+  const paintLayers = $derived([...popupBaseLayers, ...popupDeclarations(transitionStyle)]);
+  const portalMotion = $derived.by((): InlineStyleLayer => {
+    const { phase, step } = popupMotion.state;
+    if (!phase || step !== 'active' || customMotion) {
+      return;
+    }
+
+    const direction = phase === 'leave' ? 'out' : 'in';
+    if (!horizontalPopup) return [['animation-name', `ant-overlay-zoom-${direction}`]];
+
+    return [
+      ['animation-name', `ant-overlay-slide-y-${direction}`],
+      ['--ant-overlay-motion-origin-x', '0px'],
+      ['--ant-overlay-motion-origin-y', '0px']
+    ];
+  });
 
   $effect.pre(() => {
     if (popupMode !== 'inline') {
@@ -216,16 +239,55 @@
     themeStyle: popupStyle
   }));
 
-  function connectPopupStyle(node: HTMLDivElement) {
-    const update = connectInlineStyle(node);
-    // Diffing the semantic layers leaves positioning and portal tokens on the surface.
-    $effect(() => update([
-      ...popupBaseLayers, transitionStyle, item.popupStyle,
-      context.semantics.styles.popup
-    ]));
+  let popupPaint: {
+    node: HTMLDivElement;
+    project: (styles: InlineStyleLayer) => void;
+  } | undefined;
+
+  /** Keeps the string cascade and applies object property clears before positioning the popup. */
+  function popupDeclarations(motionStyle?: string): InlineStyleLayer[] {
+    const zIndex = layer.style;
+    const branchStyle = item.popupStyle;
+    const semanticStyle = context.semantics.styles.popup;
+    if ((branchStyle != null && typeof branchStyle !== 'string')
+      || (semanticStyle != null && typeof semanticStyle !== 'string')) {
+      return [inlineStyleText(zIndex, motionStyle, branchStyle, semanticStyle)];
+    }
+
+    return [zIndex, motionStyle, branchStyle ?? undefined, semanticStyle ?? undefined];
   }
 
-  function positionPopup(surface: HTMLDivElement, position: TooltipPosition) {
+  function connectPopupStyle(node: HTMLDivElement) {
+    const update = connectInlineStyle(node, true);
+    let projection: InlineStyleLayer;
+    const connection = { node, project };
+
+    // Reconciles the owner layers when a projection temporarily replaces the authored insets.
+    function paint() {
+      const projectedMotion = portalMotion;
+      update([...paintLayers, projection, projection ? projectedMotion : undefined]);
+    }
+
+    function project(styles: InlineStyleLayer) {
+      if (projection || styles) {
+        projection = styles;
+        paint();
+      }
+    }
+
+    popupPaint = connection;
+    $effect(paint);
+    return () => {
+      if (popupPaint === connection) popupPaint = undefined;
+    };
+  }
+
+  function positionPopup(
+    surface: HTMLDivElement,
+    position: TooltipPosition,
+    projected?: InlineStyleLayer
+  ) {
+    if (popupPaint?.node === surface) popupPaint.project(projected);
     alignedPoints = position.sourceAlign;
     // Explicit coordinates in popupStyle and the semantic root override Trigger's calculations.
     const properties = untrack(() => new Set([
@@ -238,10 +300,10 @@
     const arrowX = `${position.arrowX}px`;
     const arrowY = `${position.arrowY}px`;
 
-    if (!hasInset && !properties.has('left') && surface.style.left !== left) {
+    if (!projected && !hasInset && !properties.has('left') && surface.style.left !== left) {
       surface.style.left = left;
     }
-    if (!hasInset && !properties.has('top') && surface.style.top !== top) {
+    if (!projected && !hasInset && !properties.has('top') && surface.style.top !== top) {
       surface.style.top = top;
     }
     if (surface.style.getPropertyValue('--arrow-x') !== arrowX) {
@@ -381,7 +443,14 @@
       preserveFocus: false,
       isRelatedTarget: containsPopupTarget,
       getPosition,
-      applyPosition: position => positionPopup(surface, position),
+      portalAlignment: {
+        // A consumer-defined motion can animate its own transform on the live surface.
+        getTarget: () => customMotion?.motionName && context.motionEnabled
+          ? undefined : portal.getTarget(),
+        getAuthoredStyle: () => serializeInlineStyleLayers(paintLayers),
+        getAlignment: () => context.componentTheme.className ? portalAlignment : alignment
+      },
+      applyPosition: (position, projected) => positionPopup(surface, position, projected),
       onPlacement: next => {
         if (!alignment) popupPlacement = next;
       },
@@ -443,7 +512,7 @@
     outline-offset: -2px;
   }
   .menu-popup {
-    position: fixed;
+    position: var(--ant-overlay-position, fixed);
     margin: 0;
     border: 0;
     overflow: visible;
@@ -492,7 +561,8 @@
   data-menu-overflow-rest={overflowRest || undefined}
   data-menu-overflow-hidden={overflowHidden || undefined}
   inert={overflowHidden || undefined} aria-hidden={overflowHidden || undefined}
-  style={item.style} onmouseenter={branchEnter} onmouseleave={branchLeave}>
+  style={inlineStyleText(item.style) || undefined}
+  onmouseenter={branchEnter} onmouseleave={branchLeave}>
   <button data-ant-menu-submenu-title type="button" disabled={blocked} bind:this={title}
     {@attach node => inactive || overflowHidden || context.locked
       ? undefined : context.register(entry.key, node)}
@@ -532,20 +602,27 @@
         if (!blocked)
           context.activate(entry.key);
       }}>
-    {#if item.icon}<span class={[`${context.prefixCls}-item-icon`, context.semantics.classes.itemIcon]}
-      style={context.semantics.styles.itemIcon}>{@render item.icon()}</span>{#if !context.componentTheme.className}{' '}{/if}{/if}{#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
+    {#if typeof item.icon === 'function'}<span class={[`${context.prefixCls}-item-icon`, context.semantics.classes.itemIcon]}
+      style={context.semantics.styles.itemIcon}>{@render item.icon()}</span>{#if !context.componentTheme.className}{' '}{/if}
+    {:else if item.icon && typeof item.icon !== 'boolean'}
+      {#if dropdown}<span aria-hidden="true"><RenderContent value={item.icon} /></span>
+      {:else}<RenderContent value={item.icon} />{/if}
+    {/if}{#if context.collapsed && !entry.parent && !item.icon && typeof item.label === 'string'}
       <span class={`${context.prefixCls}-inline-collapsed-noicon`}>{item.label.charAt(0)}</span>
     {:else}<span data-ant-dropdown-title={dropdown ? true : undefined}
-      class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}
-    {#if hasArrow}
+      class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}{#if hasArrow}
       {#if typeof expandIcon === 'function'}<span class={`${context.prefixCls}-submenu-expand-icon`}
         aria-hidden="true">{@render expandIcon(iconInfo)}</span>
-      {:else if expandIcon === undefined && dropdown}<span class={[
-        `${context.prefixCls}-submenu-expand-icon`, `${context.prefixCls}-submenu-arrow`,
-        `${context.prefixCls}-submenu-arrow-icon`, 'dropdown-arrow'
-      ]} aria-hidden="true"><Icon name={rtl ? 'left' : 'right'} /></span>
-      {:else if expandIcon === undefined}<i class={`${context.prefixCls}-submenu-arrow`}
-        aria-hidden="true"></i>{/if}
+      {:else if expandIcon && typeof expandIcon !== 'boolean'}
+        {#if dropdown}<span aria-hidden="true"><RenderContent value={expandIcon} /></span>
+        {:else}<RenderContent value={expandIcon} />{/if}
+      {:else if expandIcon !== false && expandIcon !== null}
+        {#if dropdown}<span class={[
+          `${context.prefixCls}-submenu-expand-icon`, `${context.prefixCls}-submenu-arrow`,
+          `${context.prefixCls}-submenu-arrow-icon`, 'dropdown-arrow'
+        ]} aria-hidden="true"><Icon name={rtl ? 'left' : 'right'} /></span>
+        {:else}<i class={`${context.prefixCls}-submenu-arrow`} aria-hidden="true"></i>{/if}
+      {/if}
     {/if}
   </button>
   {#if !inactive && !overflowHidden}

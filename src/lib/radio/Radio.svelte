@@ -4,6 +4,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -13,6 +14,8 @@
   import { getRadioPrefixCss } from './radio-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
   import type { RadioChangeEvent, RadioProps } from './radio.types';
 
   let {
@@ -67,13 +70,13 @@
     ? config.radio.styles(info) : config.radio?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
-  let rootStyle = $derived([
+  let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles?.root,
     config.radio?.style,
     localStyles?.root,
     props.style
-  ].filter(Boolean).join(';') || undefined);
+  ) || undefined);
   const owned = new Set([
     'checked', 'defaultChecked', 'value', 'children', 'onCheckedChange', 'onChange',
     'disabled', 'id', 'name', 'title', 'style', 'class', 'rootClassName', 'prefixCls',
@@ -248,7 +251,7 @@
       resolvedDisabled && `${prefix}-disabled`,
       contextClasses?.icon,
       localClasses?.icon
-    ]} style={[contextStyles?.icon, localStyles?.icon].filter(Boolean).join(';') || undefined}>
+    ]} style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input
       {...attributes}
@@ -299,10 +302,11 @@
       }}
     />
   </span>
-  {#if props.children}
+  {#if hasContentSlot(props.children)}
     <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]}
-      style={[contextStyles?.label, localStyles?.label].filter(Boolean).join(';') || undefined}>
-      {@render props.children()}
+      style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
+      {#if typeof props.children === 'function'}{@render props.children()}
+      {:else}<RenderContent value={props.children} />{/if}
     </span>
   {/if}
 </label>

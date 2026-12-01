@@ -7,6 +7,7 @@ import {
   type QueueNotice
 } from '../notice/notice-queue.model.svelte.js';
 import { resolveNoticeSemantic } from '../notice/notice-semantic.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   NotificationConfig,
   NotificationOptions,
@@ -35,7 +36,7 @@ type ResolvedNotification = Omit<NotificationConfig, 'duration' | 'classNames' |
   placement: NotificationPlacement;
   role: 'alert' | 'status';
   classNames?: NotificationSemanticSlots;
-  styles?: NotificationSemanticSlots;
+  styles?: NotificationSemanticSlots<CSSStyle>;
 };
 export type NotificationNotice = QueueNotice<ResolvedNotification>;
 
@@ -79,7 +80,7 @@ export function createNotification(initial: NotificationOptions = {}) {
       classNames: resolveNoticeSemantic<NotificationSemanticName, NotificationSemanticProps>(
         classNames, config
       ),
-      styles: resolveNoticeSemantic<NotificationSemanticName, NotificationSemanticProps>(
+      styles: resolveNoticeSemantic<NotificationSemanticName, NotificationSemanticProps, CSSStyle>(
         styles, config
       )
     });

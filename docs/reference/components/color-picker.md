@@ -31,11 +31,18 @@ the cached gradient until the single color changes. DisabledAlpha preserves
 the upstream condition that the current alpha is accounted for at the next
 change.
 
-Presets accept colors or gradients, keys, a label or snippet, and initial
-defaultOpen. ShowText can be a snippet receiving Color. Children replaces the
+Presets accept colors or gradients, keys, a label, and initial defaultOpen.
+Labels can combine text, numbers, and snippets in nested arrays. The heading
+remains focusable, and updating a keyed label preserves its expanded state.
+[React measurements](../../../tests/browser/fixtures/ant-design-color-picker-preset-content-reference.json) · [Browser test](../../../tests/browser/color-picker/preset-content.spec.ts)
+
+ShowText can be a snippet receiving Color. Children replaces the
 trigger. PanelRender receives the original panel snippet and
 `extra.components.Picker/Presets` for custom composition. ConfigProvider.colorPicker
 sets class, style, semantic slots, and arrow. Local style takes precedence.
+Direct and semantic styles accept CSS text or CSS objects. An object
+property set to `null` clears its inline declaration. This includes the
+generated swatch background in `styles.content`.
 English and Russian, the locale.ColorPicker alias, inherited size, Compact,
 themes, and RTL are supported. Inner color tracks are always LTR.
 
@@ -46,10 +53,26 @@ inside a native modal. Theme CSS variables use the mechanism shared with Tour.
 Local getPopupContainer takes precedence over ConfigProvider.getPopupContainer.
 Undefined uses the provider. The getter runs at the first opening or later.
 Escape restores focus, and an outside interaction closes the popup.
-DestroyOnHidden controls whether drafts are kept. Portal, listeners, and timers
-are cleaned up. The panel isolates FormItem and Compact. As upstream does,
-ColorPicker reports the value through callbacks without adding a hidden
-FormData field.
+The panel isolates FormItem and Compact. As upstream does, ColorPicker reports
+the value through callbacks without adding a hidden FormData field.
+
+`ConfigProvider.popover` supplies the palette's root, container, content, and
+arrow classes and styles. Root styles apply in order from Popover's
+`styles.root` and `style` to ColorPicker's `styles.popup.root`. A local
+CSS object in `styles.popup.root` replaces the inherited ColorPicker
+popup root record. CSS text layers retain their declaration order. The local
+`styles.popupOverlayInner` sets the final container styles. Svelte combines
+CSS declarations and reads `popupOverlayInner` from a local styles object or
+the resolved result of a local styles callback. Tooltip settings stay scoped
+to Tooltip.
+
+`trigger` defaults to `click`. On `hover`, Popover's `mouseEnterDelay` and
+`mouseLeaveDelay` use seconds and default to `0.1` each. Zero applies the
+request synchronously. Entering the palette cancels a pending close.
+ColorPicker resolves arrow visibility and can set `pointAtCenter` locally or
+through `ConfigProvider.colorPicker`. Popover supplies the `pointAtCenter`
+fallback. Alignment uses the theme's arrow size, corner radius, and gap.
+[Provider comparison](../../../tests/browser/color-picker/color-picker-popover.spec.ts)
 
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
@@ -58,6 +81,27 @@ on short pages and stays open when the trigger scrolls outside the viewport.
 Tab scrolls to preset buttons so the focused color stays visible. The React
 measurements cover short 1280×360 and 1280×720 viewports and a long-page control
 case. [React measurements](../../../tests/browser/fixtures/ant-design-color-picker-short-page-source-reference.json)
+
+Placement accounts for the scroll and clip boundaries of the popup's portal
+ancestors, including `overflow-clip-margin`. A popup rendered in `body` uses
+the document's boundaries even when its trigger is inside a scroll container.
+The native panel can remain interactive outside a clipping container, for
+example when `autoAdjustOverflow` is disabled.
+Custom portals support CSS `zoom` and positive axis-aligned scaling from
+`transform` and `scale`. For rotation, skew, reflection, and 3D perspective,
+ColorPicker measures the portal's CSS plane and projects the panel and arrow
+into the native top layer. Placement updates on container and document scroll.
+Changing or removing a transform while open preserves the panel and editor
+focus. The projected surface also honors an authored fixed position and runs
+the palette's opening and closing motion. [React measurements](../../../tests/reference/ant-design-color-picker-geometry-reference.json) · [Browser comparison](../../../tests/browser/color-picker/color-picker-geometry.spec.ts)
+
+The palette uses Popover's `zoom-big` motion with the shared `prefixCls` and
+`motionDurationMid`. `ConfigProvider.theme.token.motion` set to `false` and
+the browser's reduced-motion preference skip animation. The closing palette
+becomes inert while it paints `leave`. `destroyOnHidden` removes its contents
+after that phase. Reopening during `leave` keeps the panel and draft. A new
+panel runs `appear` after destruction. The native popover keeps its hidden
+shell for SSR and hydration. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
 
 `ConfigProvider.theme.components.ColorPicker` supports alias overrides, component
 algorithms, dark and compact modes, cssVar prefix, and nested themes. ColorPicker
@@ -71,9 +115,9 @@ and content. A local `z-index` in `styles.popup.root` sets the palette layer.
 
 Theme updates preserve popup DOM and position, color, unfinished HEX input,
 caret, focus, and preset expansion. Local and semantic styles retain precedence.
-Popup.root.color changes the outer popup, and the content keeps the upstream
-colorText reset. The `?fixture=color-picker-theme` fixture covers checks and 15
-UMD themes. [ColorPicker theme](../../../tests/browser/color-picker/color-picker-theme.spec.ts)
+Popup.root.color changes the outer popup. The content follows its Popover slot
+and defaults to colorText. The `?fixture=color-picker-theme` fixture covers
+15 UMD themes. [ColorPicker theme](../../../tests/browser/color-picker/color-picker-theme.spec.ts)
 
 Local `prefixCls` changes the ColorPicker owner and overrides the shared
 ConfigProvider prefix. Popover, Select, Input, InputNumber, Slider, Divider,
@@ -89,7 +133,7 @@ The native implementation resolves them independently. Raw nested measurements
 stay separate from the public counterpart with a unique local prefixCls.
 Each records its own DOM classes.
 
-Full rc-trigger overflow and motion and React development and PurePanel APIs
+Full rc-trigger overflow and React development and PurePanel APIs
 remain outside the port. The Svelte API uses native DOM and snippets for nodes
 and refs. The extracted CSS recipe reproduces 94 rules. FastColor and
 rc-color-picker logic retain their MIT licenses. Formatting and parsing

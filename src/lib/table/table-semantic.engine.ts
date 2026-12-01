@@ -2,6 +2,8 @@
 // allows callbacks with specific pager parameters and with a separate local style priority.
 import type { PaginationProps, PaginationSemantic } from '../pagination/pagination.types';
 import { mergeComponentSemantics } from '../style/semantic-style.engine';
+import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type {
   TableClassNameSlots, TableConfig, TableConfigSemantic, TablePaginationConfig, TableProps,
   TableSemantic, TableSemanticSlots
@@ -32,7 +34,10 @@ export function getTableDomAttributes<Row extends object>(props: TableProps<Row>
 }
 
 /** Causes the settings of the provider and instance with the same table parameters. */
-function resolve<Row extends object, Slots extends TableClassNameSlots>(
+function resolve<
+  Row extends object,
+  Slots extends TableClassNameSlots | TableSemanticSlots<CSSStyle>
+>(
   value: TableConfigSemantic<Slots> | TableSemantic<Row, Slots> | undefined,
   props: TableProps<Row>
 ) {
@@ -70,26 +75,24 @@ export function getTableSemantics<Row extends object>(
     outerSlots
   );
 
-  // At the group level, the instance replaces CSS of the specified slot in its entirety.
+  // A supplied group slot replaces the provider slot. Keep clears for the merge with DOM attributes.
+  const headerStyles = { ...providerStyles?.header, ...localStyles?.header };
+  const bodyStyles = { ...providerStyles?.body, ...localStyles?.body };
+  const paginationStyles = { ...providerStyles?.pagination, ...localStyles?.pagination };
+
   const header = mergeComponentSemantics(
     { classNames: providerClasses?.header },
-    {
-      classNames: localClasses?.header,
-      styles: { ...providerStyles?.header, ...localStyles?.header }
-    },
+    { classNames: localClasses?.header },
     groupSlots
   );
   const body = mergeComponentSemantics(
     { classNames: providerClasses?.body },
-    { classNames: localClasses?.body, styles: { ...providerStyles?.body, ...localStyles?.body } },
+    { classNames: localClasses?.body },
     groupSlots
   );
   const pagination = mergeComponentSemantics(
     { classNames: providerClasses?.pagination },
-    {
-      classNames: localClasses?.pagination,
-      styles: { ...providerStyles?.pagination, ...localStyles?.pagination }
-    },
+    { classNames: localClasses?.pagination },
     paginationSlots
   );
 
@@ -98,20 +101,23 @@ export function getTableSemantics<Row extends object>(
       ...outer.classes, header: header.classes, body: body.classes, pagination: pagination.classes
     },
     styles: {
-      ...outer.styles, header: header.styles, body: body.styles, pagination: pagination.styles
+      ...outer.styles, header: headerStyles, body: bodyStyles, pagination: paginationStyles
     }
   };
 }
 
 /** Allows the settings of a specific pager after it normalizes Pagination. */
-function resolvePagination(value: PaginationSemantic | undefined, props: PaginationProps) {
+function resolvePagination<Value>(
+  value: PaginationSemantic<Value> | undefined,
+  props: PaginationProps
+) {
   return typeof value === 'function' ? value({ props }) : value;
 }
 
 /** Pager classes are added to classes Table. Styles Table close the cascade. */
 export function getTablePaginationSemantics(
   classes: TableSemanticSlots['pagination'],
-  styles: TableSemanticSlots['pagination'],
+  styles: TableSemanticSlots<CSSStyle>['pagination'],
   pagination: TablePaginationConfig | false | undefined
 ): Pick<TablePaginationConfig, 'classNames' | 'styles'> {
   const localClasses = pagination ? pagination.classNames : undefined;
@@ -128,12 +134,14 @@ export function getTablePaginationSemantics(
       }
     : localClasses;
 
-  /** The table style overlaps the properties of the page owner. */
-  const paginationStyles: PaginationSemantic | undefined = styles?.root || styles?.item
+  /** Preserves Table's explicit clears when Pagination merges its provider styles. */
+  const paginationStyles: PaginationSemantic<CSSStyle> | undefined = styles?.root || styles?.item
     ? ({ props }) => {
         const pager = resolvePagination(localStyles, props);
-        const merged = mergeComponentSemantics({ styles: pager }, { styles }, paginationSlots);
-        return merged.styles;
+        return {
+          root: mergeInlineStyleLayers(pager?.root, styles.root),
+          item: mergeInlineStyleLayers(pager?.item, styles.item)
+        };
       }
     : localStyles;
 

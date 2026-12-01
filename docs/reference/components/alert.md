@@ -91,6 +91,8 @@ four status icons, `class`, `style`, and object or function `classNames` and
 and `close`. `undefined` inherits the record, and an explicit object
 replaces it in full. Callbacks receive input props with resolved
 `prefixCls`, `variant`, `type`, `showIcon`, and a boolean `closable`.
+The provider and Alert accept CSS objects and CSS text. An empty or null
+property clears the inherited property.
 Root styles apply in this order: `provider.styles.root`, `provider.style`,
 `local.styles.root`, and `local.style`. Local `prefixCls` and
 `rootClassName` and the `bind:nativeElement` and `bind:ref` bindings

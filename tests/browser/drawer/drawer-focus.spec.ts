@@ -4,7 +4,6 @@ import reference from '../fixtures/ant-design-drawer-focus-reference.json' with 
 
 type Profile = (typeof reference.cases)[number]['profile'];
 type Frame = (typeof reference.cases)[number]['frames'][number];
-const baseline = reference.cases.find(sample => sample.profile.name === 'default')?.frames ?? [];
 const nativeProfiles = new Set([
   'default', 'inline-default', 'nested-maskless', 'nested-keyboard-disabled',
   'local-mask-fields', 'provider-masks-nested', 'live-mask'
@@ -105,11 +104,9 @@ for (const { profile, frames } of reference.cases) {
   test(`Drawer follows pinned mask, focus and Escape for ${profile.name}`, async ({ page }) => {
     await select(page, profile.name);
     const events: unknown[][] = [];
-    // The existing getContainer = false without focusable retains native modality Svelte.
-    const expectedFrames = profile.name === 'inline-default' ? baseline : frames;
-    expect(expectedFrames.length).toBe(frames.length);
+    const nativeInline = profile.name === 'inline-default';
 
-    for (const frame of expectedFrames) {
+    for (const frame of frames) {
       await act(page, frame.action);
       const native = Boolean(frame.panels[0]?.mask && nativeProfiles.has(profile.name));
       const panels = frame.panels.map((panel, index) => panel && ({
@@ -121,9 +118,12 @@ for (const { profile, frames } of reference.cases) {
       }));
       events.push(...frame.events);
 
-      await expect.poll(() => nativePanels(page)).toMatchObject({ panels, locked: frame.locked });
+      // Inline uses the local mask and keeps the native scroll lock and inert background.
+      const locked = frame.locked || nativeInline && native;
+      const outsideClicks = nativeInline ? 0 : frame.outsideClicks;
+      await expect.poll(() => nativePanels(page)).toMatchObject({ panels, locked });
       await expect(page.getByTestId('drawer-focus-events')).toHaveText(JSON.stringify(events));
-      await expect(page.getByTestId('outside-clicks')).toHaveText(String(frame.outsideClicks));
+      await expect(page.getByTestId('outside-clicks')).toHaveText(String(outsideClicks));
       await checkFocus(page, profile, frame, native);
     }
   });

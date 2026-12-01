@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export interface WatermarkFont {
   color?: CanvasFillStrokeStyles['fillStyle'];
@@ -19,7 +20,7 @@ export type WatermarkContent = string | WatermarkText;
 /** Styles ConfigProvider.watermark; local class/style is added after the provider's settings. */
 export interface WatermarkConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Repeated Canvas-substrate of text or image with inheritance in Modal/Drawer. */
@@ -35,7 +36,7 @@ export interface WatermarkProps {
   font?: WatermarkFont;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   gap?: readonly [number, number];
   offset?: readonly [number, number];
   children?: Snippet;

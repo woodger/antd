@@ -1,0 +1,1444 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "chromium": "158.0.8127.36"
+  },
+  "viewport": {
+    "width": 1100,
+    "height": 780
+  },
+  "cases": [
+    {
+      "owner": "tooltip",
+      "name": "clip-scroll",
+      "initial": {
+        "anchor": [
+          260,
+          374,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          246,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          362,
+          16,
+          16
+        ],
+        "placement": "top",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "bc",
+            "tc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          260,
+          189,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          233,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          217,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          185
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "nested-clip",
+      "initial": {
+        "anchor": [
+          407,
+          212,
+          94,
+          32
+        ],
+        "popup": [
+          210,
+          212,
+          185,
+          116
+        ],
+        "arrow": [
+          395,
+          220,
+          16,
+          16
+        ],
+        "placement": "leftTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "tl"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "scale-zoom",
+      "initial": {
+        "anchor": [
+          356.32,
+          303.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          362.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          339.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          356.32,
+          172.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          231.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          208.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          131,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "rotate",
+      "initial": {
+        "anchor": [
+          281.2,
+          273.64,
+          98.95,
+          53.79
+        ],
+        "popup": [
+          176.05,
+          293.42,
+          207.57,
+          157.31
+        ],
+        "arrow": [
+          286.08,
+          298.33,
+          19.4,
+          19.4
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "changed": {
+        "anchor": [
+          325,
+          240,
+          94,
+          32
+        ],
+        "popup": [
+          279,
+          284,
+          185,
+          116
+        ],
+        "arrow": [
+          363.5,
+          268,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          345.92,
+          273.52,
+          89.46,
+          30.76
+        ],
+        "popup": [
+          419.43,
+          233.16,
+          182.01,
+          111.51
+        ],
+        "arrow": [
+          410.42,
+          281.24,
+          16.41,
+          15.38
+        ],
+        "placement": "right",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "cl",
+            "cr"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "fixed-skew",
+      "initial": {
+        "anchor": [
+          291.59,
+          266.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          301.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          312.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          291.59,
+          156.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          191.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          202.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          110,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "pointer",
+      "initial": {
+        "anchor": [
+          328.02,
+          224.48,
+          85.72,
+          48.7
+        ],
+        "popup": [
+          390.35,
+          172.23,
+          178.84,
+          153.29
+        ],
+        "arrow": [
+          376.8,
+          199.86,
+          16.61,
+          19.72
+        ],
+        "placement": "rightTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tl",
+            "cc"
+          ],
+          "offset": [
+            "15%",
+            "-10%"
+          ],
+          "htmlRegion": "scroll"
+        }
+      }
+    },
+    {
+      "owner": "tooltip",
+      "name": "body",
+      "initial": {
+        "anchor": [
+          260.28,
+          422,
+          69.56,
+          38.4
+        ],
+        "popup": [
+          202,
+          472,
+          185,
+          116
+        ],
+        "arrow": [
+          286.5,
+          456,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": false,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "clip-scroll",
+      "initial": {
+        "anchor": [
+          260,
+          374,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          246,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          362,
+          16,
+          16
+        ],
+        "placement": "top",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "bc",
+            "tc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          260,
+          189,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          233,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          217,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          185
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "nested-clip",
+      "initial": {
+        "anchor": [
+          407,
+          212,
+          94,
+          32
+        ],
+        "popup": [
+          210,
+          212,
+          185,
+          116
+        ],
+        "arrow": [
+          395,
+          220,
+          16,
+          16
+        ],
+        "placement": "leftTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "tl"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "scale-zoom",
+      "initial": {
+        "anchor": [
+          356.32,
+          303.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          362.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          339.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          356.32,
+          172.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          231.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          208.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          131,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "rotate",
+      "initial": {
+        "anchor": [
+          281.2,
+          273.64,
+          98.95,
+          53.79
+        ],
+        "popup": [
+          176.05,
+          293.42,
+          207.57,
+          157.31
+        ],
+        "arrow": [
+          286.08,
+          298.33,
+          19.4,
+          19.4
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "changed": {
+        "anchor": [
+          325,
+          240,
+          94,
+          32
+        ],
+        "popup": [
+          279,
+          284,
+          185,
+          116
+        ],
+        "arrow": [
+          363.5,
+          268,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          345.92,
+          273.52,
+          89.46,
+          30.76
+        ],
+        "popup": [
+          419.43,
+          233.16,
+          182.01,
+          111.51
+        ],
+        "arrow": [
+          410.42,
+          281.24,
+          16.41,
+          15.38
+        ],
+        "placement": "right",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "cl",
+            "cr"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "fixed-skew",
+      "initial": {
+        "anchor": [
+          291.59,
+          266.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          301.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          312.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          291.59,
+          156.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          191.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          202.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          110,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "pointer",
+      "initial": {
+        "anchor": [
+          328.02,
+          224.48,
+          85.72,
+          48.7
+        ],
+        "popup": [
+          390.35,
+          172.23,
+          178.84,
+          153.29
+        ],
+        "arrow": [
+          376.8,
+          199.86,
+          16.61,
+          19.72
+        ],
+        "placement": "rightTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tl",
+            "cc"
+          ],
+          "offset": [
+            "15%",
+            "-10%"
+          ],
+          "htmlRegion": "scroll"
+        }
+      }
+    },
+    {
+      "owner": "popover",
+      "name": "body",
+      "initial": {
+        "anchor": [
+          260.28,
+          422,
+          69.56,
+          38.4
+        ],
+        "popup": [
+          202,
+          472,
+          185,
+          116
+        ],
+        "arrow": [
+          286.5,
+          456,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": false,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "clip-scroll",
+      "initial": {
+        "anchor": [
+          260,
+          374,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          246,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          362,
+          16,
+          16
+        ],
+        "placement": "top",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "bc",
+            "tc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          260,
+          189,
+          94,
+          32
+        ],
+        "popup": [
+          214,
+          233,
+          185,
+          116
+        ],
+        "arrow": [
+          298.5,
+          217,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          185
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "nested-clip",
+      "initial": {
+        "anchor": [
+          407,
+          212,
+          94,
+          32
+        ],
+        "popup": [
+          210,
+          212,
+          185,
+          116
+        ],
+        "arrow": [
+          395,
+          220,
+          16,
+          16
+        ],
+        "placement": "leftTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "tl"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "scale-zoom",
+      "initial": {
+        "anchor": [
+          356.32,
+          303.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          362.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          339.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          356.32,
+          172.96,
+          84.6,
+          46.4
+        ],
+        "popup": [
+          274.42,
+          231.36,
+          166.5,
+          168.2
+        ],
+        "arrow": [
+          415.72,
+          208.16,
+          14.4,
+          23.2
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          131,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "rotate",
+      "initial": {
+        "anchor": [
+          281.2,
+          273.64,
+          98.95,
+          53.79
+        ],
+        "popup": [
+          176.05,
+          293.42,
+          207.57,
+          157.31
+        ],
+        "arrow": [
+          286.08,
+          298.33,
+          19.4,
+          19.4
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "changed": {
+        "anchor": [
+          325,
+          240,
+          94,
+          32
+        ],
+        "popup": [
+          279,
+          284,
+          185,
+          116
+        ],
+        "arrow": [
+          363.5,
+          268,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          345.92,
+          273.52,
+          89.46,
+          30.76
+        ],
+        "popup": [
+          419.43,
+          233.16,
+          182.01,
+          111.51
+        ],
+        "arrow": [
+          410.42,
+          281.24,
+          16.41,
+          15.38
+        ],
+        "placement": "right",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "cl",
+            "cr"
+          ],
+          "offset": [
+            12,
+            0
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "fixed-skew",
+      "initial": {
+        "anchor": [
+          291.59,
+          266.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          301.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          312.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          291.59,
+          156.13,
+          102.57,
+          46.89
+        ],
+        "popup": [
+          210.3,
+          191.63,
+          216.08,
+          145.3
+        ],
+        "arrow": [
+          395.85,
+          202.18,
+          20.29,
+          18.53
+        ],
+        "placement": "bottomRight",
+        "portaled": true,
+        "scroll": [
+          110,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "pointer",
+      "initial": {
+        "anchor": [
+          328.02,
+          224.48,
+          85.72,
+          48.7
+        ],
+        "popup": [
+          390.35,
+          172.23,
+          178.84,
+          153.29
+        ],
+        "arrow": [
+          376.8,
+          199.86,
+          16.61,
+          19.72
+        ],
+        "placement": "rightTop",
+        "portaled": true,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tl",
+            "cc"
+          ],
+          "offset": [
+            "15%",
+            "-10%"
+          ],
+          "htmlRegion": "scroll"
+        }
+      }
+    },
+    {
+      "owner": "popconfirm",
+      "name": "body",
+      "initial": {
+        "anchor": [
+          260.28,
+          422,
+          69.56,
+          38.4
+        ],
+        "popup": [
+          202,
+          472,
+          185,
+          116
+        ],
+        "arrow": [
+          286.5,
+          456,
+          16,
+          16
+        ],
+        "placement": "bottom",
+        "portaled": false,
+        "scroll": [
+          0,
+          0
+        ],
+        "alignment": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "htmlRegion": "visibleFirst"
+        }
+      }
+    }
+  ]
+}

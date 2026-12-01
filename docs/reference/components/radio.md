@@ -13,8 +13,8 @@ Use RadioGroup for a shared typed value. `RadioGroupProps<Value>` and
 `RadioOption<Value>` accept strings, numbers, and booleans. `options`
 contains primitives or
 `{ value, label, disabled?, id?, title?, className?, style?, required?, onChange? }`.
-`label` accepts a string, number, or Snippet. `style` remains a CSS
-string as in the other Svelte components. Duplicate values render
+`label` accepts a string, number, or Snippet. The group and option styles
+accept CSS objects and CSS text. Duplicate values render
 once with the first option's label and disabled state.
 
 ```svelte
@@ -83,9 +83,11 @@ Clicking the FormItem label or focusing a form error targets the
 selected enabled option or the first enabled one. An empty group can
 receive focus without an additional Tab stop.
 
-RadioGroup also accepts `children` with nested Radio and RadioButton.
-Nonempty `options` take precedence. An empty array leaves `children`
-in place.
+Radio and RadioButton children, and RadioGroup option labels, accept strings,
+numbers, snippets, and nested arrays. Rich labels supply the radio's accessible
+name through the native label. RadioGroup accepts authored children, including
+arrays of Radio or RadioButton snippets. Nonempty `options` take precedence.
+[React measurements](../../../tests/browser/fixtures/ant-design-selection-control-content-reference.json) · [Browser tests](../../../tests/browser/selection-control-content.spec.ts)
 
 ```svelte
 <script lang="ts">
@@ -143,7 +145,9 @@ contain actual `checked`, `disabled`, `value`, and `name`.
 shared `class`, `style`, and semantic slots, including for Radios
 from `options` and a nested provider. Root styles apply as
 `config.styles.root`, `config.style`, `styles.root`, and `style`.
-Settings apply to each Radio as upstream, and the group keeps its
+Direct and semantic styles accept CSS objects and CSS text. An empty or null
+property clears the inherited declaration. Settings apply to each Radio as
+upstream, and the group keeps its
 own class and style.
 
 `prefixCls` sets the Radio base name without `-button`. A nonempty

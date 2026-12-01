@@ -1,0 +1,448 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "e49b5f9aeddf5f50d7ee0b64c1d055a3991ffd775fc520f8aba286d13763bd2d"
+  },
+  "settings": {
+    "profiles": [
+      {
+        "id": "formatter-ltr",
+        "prefix": "ant-statistic",
+        "direction": "ltr",
+        "timer": false
+      },
+      {
+        "id": "formatter-rtl",
+        "prefix": "probe-statistic",
+        "direction": "rtl",
+        "timer": false
+      },
+      {
+        "id": "timer-rtl",
+        "prefix": "probe-statistic",
+        "direction": "rtl",
+        "timer": true
+      }
+    ],
+    "clock": 1779364800000,
+    "values": [
+      "001234.5",
+      "42.750",
+      "0099.99",
+      "2.50",
+      -7
+    ],
+    "elapsed": [
+      12,
+      21,
+      29,
+      30,
+      37
+    ]
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "formatter-ltr",
+        "prefix": "ant-statistic",
+        "direction": "ltr",
+        "timer": false
+      },
+      "frames": [
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "001234.5 A 0",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": "A",
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "42.750 B 0",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": "B",
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            null,
+            null,
+            null
+          ],
+          "styles": [
+            "5px",
+            null,
+            null,
+            null
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": true,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "",
+            "",
+            "",
+            null
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            null
+          ],
+          "marker": null,
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            true
+          ],
+          "focus": "editor"
+        },
+        {
+          "parts": [
+            null,
+            "0",
+            "",
+            "0"
+          ],
+          "styles": [
+            null,
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": null,
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            null
+          ],
+          "focus": "editor"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "formatter-rtl",
+        "prefix": "probe-statistic",
+        "direction": "rtl",
+        "timer": false
+      },
+      "frames": [
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "001234.5 A 0",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": "A",
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "42.750 B 0",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": "B",
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            null,
+            null,
+            null
+          ],
+          "styles": [
+            "5px",
+            null,
+            null,
+            null
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": true,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "",
+            "",
+            "",
+            null
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            null
+          ],
+          "marker": null,
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            true
+          ],
+          "focus": "editor"
+        },
+        {
+          "parts": [
+            null,
+            "0",
+            "",
+            "0"
+          ],
+          "styles": [
+            null,
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": null,
+          "wrapped": true,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            null
+          ],
+          "focus": "editor"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "timer-rtl",
+        "prefix": "probe-statistic",
+        "direction": "rtl",
+        "timer": true
+      },
+      "frames": [
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "00:00:12",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            "$0 ",
+            "00:00:21",
+            "ms 0"
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": false,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "Latency Details 1 0",
+            null,
+            null,
+            null
+          ],
+          "styles": [
+            "5px",
+            null,
+            null,
+            null
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": true,
+          "same": [
+            true,
+            true,
+            true
+          ],
+          "focus": "title"
+        },
+        {
+          "parts": [
+            "",
+            "",
+            "00:00:30",
+            null
+          ],
+          "styles": [
+            "5px",
+            "1px",
+            "2px",
+            null
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            true
+          ],
+          "focus": "editor"
+        },
+        {
+          "parts": [
+            null,
+            "0",
+            "00:00:37",
+            "0"
+          ],
+          "styles": [
+            null,
+            "1px",
+            "2px",
+            "3px"
+          ],
+          "marker": null,
+          "wrapped": false,
+          "loading": false,
+          "same": [
+            true,
+            null,
+            null
+          ],
+          "focus": "editor"
+        }
+      ]
+    }
+  ]
+}

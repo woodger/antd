@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { TreeMotionConfig } from './tree-motion.types';
@@ -63,7 +64,7 @@ export interface TreeBasicDataNode<Data extends object = TreeDataNode> {
   /** Own switcher overlaps general render and loading; isLeaf computed for the node. */
   switcherIcon?: Snippet<[TreeEventNode<Data>]>;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 
 /** Text, nested content or Svelte snippet with the source node. */
@@ -153,14 +154,15 @@ export interface TreeCheckInfo<Data extends object = TreeDataNode> {
 
 export type TreeSemanticName = 'root' | 'item' | 'itemIcon' | 'itemTitle' | 'itemSwitcher';
 export type TreeClassNames = Partial<Record<TreeSemanticName, string>>;
-export type TreeStyles = Partial<Record<TreeSemanticName, string>>;
+export type TreeStyles = Partial<Record<TreeSemanticName, CSSStyle>>;
 export type TreeSemanticValue<Value, Data extends object = TreeDataNode> = Value
   | ((info: { props: TreeProps<Data>; }) => Value | undefined);
 
 /** The general provider does not limit the data to a specific diagram of one tree. */
 export interface TreeConfig {
   class?: string;
-  style?: string;
+  /** CSS text styles the outer root. A CSS object styles the inner list. */
+  style?: CSSStyle;
   classNames?: TreeClassNames
     | (<Data extends object>(info: { props: TreeProps<Data>; }) => TreeClassNames | undefined);
   styles?: TreeStyles
@@ -169,7 +171,7 @@ export interface TreeConfig {
 
 /** Tree with stable keys, disclosures, choices, markings and lazy children. */
 export interface TreeProps<Data extends object = TreeDataNode> extends Omit<
-  HTMLAttributes<HTMLDivElement>, 'children' | 'onselect' | 'draggable'
+  HTMLAttributes<HTMLDivElement>, 'children' | 'onselect' | 'draggable' | 'style'
 > {
   /** Local namespace tree and nodes; an empty line inherits ConfigProvider. */
   prefixCls?: string;
@@ -181,8 +183,8 @@ export interface TreeProps<Data extends object = TreeDataNode> extends Omit<
   _nodeDisabled?: (node: Data) => boolean;
   /** @internal TreeSelect matches the reset of active state when the mouse moves over a row. */
   _clearActiveOnMouseMove?: boolean;
-  /** CSS external root; the former native contract is preserved, React style refers to inner list. */
-  style?: HTMLAttributes<HTMLDivElement>['style'];
+  /** CSS text styles the outer root. A CSS object styles the inner list. */
+  style?: CSSStyle;
   classNames?: TreeSemanticValue<TreeClassNames, Data>;
   styles?: TreeSemanticValue<TreeStyles, Data>;
   /** Canonical fields are also accepted when Svelte's renderer or component tooling erases the generic. */

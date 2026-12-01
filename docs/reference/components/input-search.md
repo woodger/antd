@@ -53,6 +53,11 @@ still applies to the field. As upstream does, use input.variant as the field
 fallback. The button keeps its regular Button variant without a Search variant
 of its own. The semantic root applies to Compact. The button slot has root, icon,
 and content, and a string in button is shorthand for button.root.
+`style` and the style slots accept CSS text and CSS objects. An object-valued
+button slot uses Search's shallow merge for the matching provider slot.
+The built-in Button then applies its own provider styles. An explicit
+`null` or `undefined` in the resulting Search slot clears the corresponding
+property from `ConfigProvider.button`.
 
 Class, style, hidden, and data-* go to the Compact root. Id, name, ARIA, and
 constraints stay on Input. RootClassName applies to the inner Input. InputElement,
@@ -60,8 +65,7 @@ nativeElement, and bind:this methods expose the inner Input. String bind:value,
 defaultValue, FormItem, RTL, Compact, themes, and SSR keep the Input contracts.
 The `?fixture=input-search` fixture checks search, IME, callbacks, custom buttons,
 semantic and configuration precedence, and geometry. The component token engine
-and variant inheritance preserve the agreed value and ref conventions. A family-wide
-audit is still pending.
+and variant inheritance preserve the agreed value and ref conventions.
 
 PrefixCls sets Search root and button classes, and inputPrefixCls sets independent
 Input classes. Empty and undefined values inherit ConfigProvider. Button and the

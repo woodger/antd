@@ -1,0 +1,110 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1200,
+      "height": 1300
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "30ba6215dd69d281b3fc105bd6cafc83243beefe4df47ef4bf3ab560b9df1490"
+  },
+  "settings": [
+    "add-editable",
+    "hide-add",
+    "context-add-remove",
+    "local-null-icons",
+    "local-false-icons"
+  ],
+  "cases": [
+    {
+      "name": "add-editable",
+      "frames": [
+        {
+          "text": "Alpha",
+          "active": 154.59375,
+          "indicator": 154.59375,
+          "style": "154.594px"
+        },
+        {
+          "text": "Beta",
+          "active": 146.8125,
+          "indicator": 146.8125,
+          "style": "146.812px"
+        }
+      ]
+    },
+    {
+      "name": "hide-add",
+      "frames": [
+        {
+          "text": "Alpha",
+          "active": 188.59375,
+          "indicator": 188.59375,
+          "style": "188.594px"
+        },
+        {
+          "text": "Beta",
+          "active": 180.8125,
+          "indicator": 180.8125,
+          "style": "180.812px"
+        }
+      ]
+    },
+    {
+      "name": "context-add-remove",
+      "frames": [
+        {
+          "text": "Tab 1",
+          "active": 142.078125,
+          "indicator": 142.078125,
+          "style": "142.078px"
+        }
+      ]
+    },
+    {
+      "name": "local-null-icons",
+      "frames": [
+        {
+          "text": "Tab 1",
+          "active": 142.078125,
+          "indicator": 142.078125,
+          "style": "142.078px"
+        }
+      ]
+    },
+    {
+      "name": "local-false-icons",
+      "frames": [
+        {
+          "text": "Tab 1",
+          "active": 75.65625,
+          "indicator": 75.65625,
+          "style": "75.6562px"
+        }
+      ]
+    }
+  ]
+}

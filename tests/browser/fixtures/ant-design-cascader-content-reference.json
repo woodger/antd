@@ -1,0 +1,2356 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "3dfd8e27664cc26198b8db1e48eac396ad0ccf5b620f202f1fb2072208e5ed27"
+  },
+  "cases": [
+    {
+      "profile": {
+        "mode": "single",
+        "direction": "ltr",
+        "actions": [
+          "initial",
+          "open",
+          "parent",
+          "choose",
+          "rename",
+          "search-array",
+          "search-scalar",
+          "search-choose",
+          "search-opaque",
+          "search-to-string",
+          "escape",
+          "reopen",
+          "load",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "labels": [],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [
+              {
+                "text": "Pick Mark 0",
+                "parts": [
+                  [
+                    "placeholder",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": false,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": []
+        },
+        {
+          "action": "open",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [
+              {
+                "text": "Pick Mark 0",
+                "parts": [
+                  [
+                    "placeholder",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "parent",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [
+              {
+                "text": "Pick Mark 0",
+                "parts": [
+                  [
+                    "placeholder",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "load",
+              [
+                0
+              ],
+              false
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "labels": [
+            {
+              "text": "NorthScope BadgeOnly 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "BadgeOnly"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": [
+            [
+              "change",
+              [
+                0,
+                "east"
+              ],
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "rename",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": []
+        },
+        {
+          "action": "search-array",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope Updated 0 / East",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "NorthScope Updated 0 / Bay Dock 0",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ],
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "NorthScope",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "search",
+              "NorthScope"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "search-scalar",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope Updated 0 / East",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ]
+                ],
+                "highlights": [
+                  "East"
+                ],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "East",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "search",
+              "East"
+            ]
+          ]
+        },
+        {
+          "action": "search-choose",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": [
+            [
+              "change",
+              [
+                0,
+                "east"
+              ],
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "search-opaque",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "Updated",
+          "labelSame": true,
+          "empty": "No results Mark 0",
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "search",
+              "Updated"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "search-to-string",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope Updated 0 / East",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "NorthScope Updated 0 / Bay Dock 0",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ],
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "[object Object]",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "search",
+              "[object Object]"
+            ]
+          ]
+        },
+        {
+          "action": "escape",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "action": "reopen",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope Updated 0",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": true
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "load",
+          "labels": [
+            {
+              "text": "NorthScope Updated 0 / East",
+              "parts": [
+                [
+                  "region",
+                  "Updated"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope Updated 0",
+                "markers": [
+                  [
+                    "region",
+                    "Updated"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Loading Mark 0",
+                    "parts": [
+                      [
+                        "loading",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Search Mark 0",
+                "parts": [
+                  [
+                    "search",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": true,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "load",
+              [
+                "remote"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "labels": [],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [
+              {
+                "text": "Pick Mark 0",
+                "parts": [
+                  [
+                    "placeholder",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": [
+            [
+              "clear"
+            ],
+            [
+              "change",
+              null,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "profile": {
+        "mode": "multiple",
+        "direction": "rtl",
+        "actions": [
+          "initial",
+          "remove",
+          "open",
+          "parent",
+          "choose"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "labels": [
+            {
+              "text": "East",
+              "parts": []
+            },
+            {
+              "text": "More Mark 0",
+              "parts": [
+                [
+                  "rest",
+                  "Mark"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": [
+              {
+                "text": "Remove Mark 0",
+                "parts": [
+                  [
+                    "remove",
+                    "Mark"
+                  ]
+                ]
+              }
+            ]
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": false,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": []
+        },
+        {
+          "action": "remove",
+          "labels": [
+            {
+              "text": "Solo Hub 0",
+              "parts": [
+                [
+                  "hub",
+                  "Hub"
+                ]
+              ]
+            }
+          ],
+          "columns": [],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": [
+              {
+                "text": "Remove Mark 0",
+                "parts": [
+                  [
+                    "remove",
+                    "Mark"
+                  ]
+                ]
+              }
+            ]
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": false,
+          "same": [
+            true,
+            true
+          ],
+          "open": false,
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "solo"
+                ]
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "action": "open",
+          "labels": [
+            {
+              "text": "Solo Hub 0",
+              "parts": [
+                [
+                  "hub",
+                  "Hub"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": [
+              {
+                "text": "Remove Mark 0",
+                "parts": [
+                  [
+                    "remove",
+                    "Mark"
+                  ]
+                ]
+              }
+            ]
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "parent",
+          "labels": [
+            {
+              "text": "Solo Hub 0",
+              "parts": [
+                [
+                  "hub",
+                  "Hub"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": [
+              {
+                "text": "Remove Mark 0",
+                "parts": [
+                  [
+                    "remove",
+                    "Mark"
+                  ]
+                ]
+              }
+            ]
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "load",
+              [
+                0
+              ],
+              false
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "labels": [
+            {
+              "text": "Solo Hub 0",
+              "parts": [
+                [
+                  "hub",
+                  "Hub"
+                ]
+              ]
+            },
+            {
+              "text": "More Mark 0",
+              "parts": [
+                [
+                  "rest",
+                  "Mark"
+                ]
+              ]
+            }
+          ],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": true
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [
+              {
+                "text": "Region Mark 0",
+                "parts": [
+                  [
+                    "prefix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "placeholder": [],
+            "suffix": [
+              {
+                "text": "Suffix Mark 0",
+                "parts": [
+                  [
+                    "suffix",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "clear": [
+              {
+                "text": "Clear Mark 0",
+                "parts": [
+                  [
+                    "clear",
+                    "Mark"
+                  ]
+                ]
+              }
+            ],
+            "selection-item-remove": [
+              {
+                "text": "Remove Mark 0",
+                "parts": [
+                  [
+                    "remove",
+                    "Mark"
+                  ]
+                ]
+              }
+            ]
+          },
+          "input": "",
+          "labelSame": null,
+          "empty": null,
+          "focus": true,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "change",
+              [
+                [
+                  "solo"
+                ],
+                [
+                  0,
+                  "bay"
+                ]
+              ],
+              true
+            ]
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "profile": {
+        "mode": "panel",
+        "direction": "rtl",
+        "actions": [
+          "initial",
+          "parent",
+          "choose",
+          "load"
+        ]
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [],
+            "placeholder": [],
+            "suffix": [],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": null,
+          "labelSame": null,
+          "empty": null,
+          "focus": null,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": []
+        },
+        {
+          "action": "parent",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [],
+            "placeholder": [],
+            "suffix": [],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": null,
+          "labelSame": null,
+          "empty": null,
+          "focus": null,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "load",
+              [
+                0
+              ],
+              false
+            ]
+          ]
+        },
+        {
+          "action": "choose",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              }
+            ],
+            [
+              {
+                "text": "East",
+                "markers": [],
+                "highlights": [],
+                "icons": [],
+                "selected": true
+              },
+              {
+                "text": "Bay Dock 0",
+                "markers": [
+                  [
+                    "bay",
+                    "Dock"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [],
+            "placeholder": [],
+            "suffix": [],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": null,
+          "labelSame": null,
+          "empty": null,
+          "focus": null,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "change",
+              [
+                0,
+                "east"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "action": "load",
+          "labels": [],
+          "columns": [
+            [
+              {
+                "text": "NorthScope BadgeOnly 0",
+                "markers": [
+                  [
+                    "region",
+                    "BadgeOnly"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Expand Mark 0",
+                    "parts": [
+                      [
+                        "expand",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": false
+              },
+              {
+                "text": "Solo Hub 0",
+                "markers": [
+                  [
+                    "hub",
+                    "Hub"
+                  ]
+                ],
+                "highlights": [],
+                "icons": [],
+                "selected": false
+              },
+              {
+                "text": "Remote",
+                "markers": [],
+                "highlights": [],
+                "icons": [
+                  {
+                    "text": "Loading Mark 0",
+                    "parts": [
+                      [
+                        "loading",
+                        "Mark"
+                      ]
+                    ]
+                  }
+                ],
+                "selected": true
+              }
+            ]
+          ],
+          "controls": {
+            "prefix": [],
+            "placeholder": [],
+            "suffix": [],
+            "clear": [],
+            "selection-item-remove": []
+          },
+          "input": null,
+          "labelSame": null,
+          "empty": null,
+          "focus": null,
+          "same": [
+            true,
+            true
+          ],
+          "open": true,
+          "events": [
+            [
+              "load",
+              [
+                "remote"
+              ],
+              true
+            ]
+          ]
+        }
+      ],
+      "after": []
+    }
+  ]
+}

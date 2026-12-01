@@ -7,6 +7,7 @@
   import { getLayoutPrefixCss } from './layout-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { LayoutProps } from './layout.types';
 
   let {
@@ -41,6 +42,6 @@
       config.layout?.class,
       className,
       rootClassName
-    ]} style={[componentTheme.style, config.layout?.style, style].filter(Boolean).join(';')}>
+    ]} style={inlineStyleText(componentTheme.style, config.layout?.style, style)}>
   {@render children?.()}
 </div>

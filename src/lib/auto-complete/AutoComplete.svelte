@@ -3,6 +3,7 @@
   // selection separately from search.
   import { autoCompleteMatchesData, autoCompleteNext } from './auto-complete.engine';
   import { onMount, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type {
     AutoCompleteProps,
     AutoCompleteSearchConfig,
@@ -52,6 +53,8 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { connectPopup } from '../popup/popup.dom';
+  import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
+  import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -62,6 +65,10 @@
   import SelectIcon from '../select/SelectIcon.svelte';
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
   import SelectComponent from '../select/SelectComponent.svelte';
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from '../select/select-components-hydration.dom';
   import type { SelectRootContext, SelectRootRegistration, SelectInputRegistration } from '../select/select-components.types';
@@ -92,6 +99,16 @@
     defaultValue,
     open,
     defaultOpen = false,
+    showAction,
+    autoFocus,
+    tabIndex,
+    animation,
+    transitionName,
+    choiceTransitionName: _choiceTransitionName,
+    placement,
+    popupAlign,
+    builtinPlacements,
+    direction: localDirection,
     showSearch,
     onChange,
     onSelect,
@@ -103,6 +120,8 @@
     onKeyUp,
     onClick,
     onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
     onFocus,
     onBlur,
     onPopupScroll,
@@ -115,6 +134,7 @@
     listHeight = 256,
     listItemHeight,
     showScrollBar,
+    maxLength,
     onActive,
     size,
     status,
@@ -125,6 +145,7 @@
     classNames,
     styles,
     popupRender,
+    popupStyle: authoredPopupStyle,
     style,
     id,
     name,
@@ -135,13 +156,22 @@
   type Entry = SelectDataRow<string, OptionType>;
   const config = useConfig();
   const tokens = useToken();
+  const direction = $derived(localDirection ?? config.direction);
+  const requestedPlacement = $derived(
+    placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
+  );
   let { virtual, ...nativeAttributes } = $derived(attributes);
+  let editorTabIndex = $derived(Object.hasOwn(attributes, 'tabindex') ? attributes.tabindex : tabIndex);
+  let editorMaxLength = $derived(Object.hasOwn(attributes, 'maxlength')
+    ? attributes.maxlength : maxLength);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  const popupName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
+  const motionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('select', () => ({ variant }));
   let appearance = $derived(variantContext.variant);
   const controlRef = {
@@ -161,6 +191,7 @@
   let innerValue = $state<string | undefined>(untrack(() => value ?? defaultValue));
   let innerOpen = $state(untrack(() => open ?? defaultOpen));
   let actualValue = $derived(value ?? innerValue);
+  let openOnFocus = $derived(showAction?.includes('focus') === true);
   let text = $derived(components ? String(actualValue ?? '') : actualValue ?? '');
   let listSearch = $state(untrack(() => text));
   let blocked = $derived(
@@ -296,6 +327,10 @@
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && !children ? components?.input : undefined);
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, Object.hasOwn(attributes, 'autofocus'), ownComponentProps(inputSlot)
+  ));
+  const { commit: commitEditorAutofocus } = createSelectEditorAutofocus();
   const componentInputStyle = createSelectComponentInputStyle();
   let replacingDefaultComponentRoot = false;
   let componentInputBlurBlocked = untrack(() => blocked);
@@ -307,8 +342,49 @@
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
     : inputSlot ? customInput && selectComponentInputElement(customInput.registration) : defaultEditor) as HTMLInputElement | HTMLTextAreaElement | undefined);
   let popup = $state<HTMLDivElement>();
+  const ownedPopups = new WeakSet<EventTarget>();
+  $effect(() => {
+    const surface = popup;
+    if (!surface) {
+      return;
+    }
+
+    ownedPopups.add(surface);
+    if (!onMouseDown) {
+      return;
+    }
+
+    const preserveFocus = on(surface, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const reportPress = on(surface, 'mousedown', popupMouseDown);
+    return () => {
+      reportPress();
+      preserveFocus();
+    };
+  });
+  $effect(() => {
+    const selector = defaultRoot;
+    if (selector && !rootSlot && onClick) {
+      return on(selector, 'click', selectorClick);
+    }
+  });
+  $effect(() => {
+    const selector = root;
+    if (selector && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(selector, () => popup, onMouseEnter, onMouseLeave);
+    }
+  });
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
+  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
+  const popupMotion = createPopupCssMotion({
+    get visible() { return visible; },
+    get name() { return popupName; },
+    get enabled() { return tokens.token.motion; },
+    get hidden() { return !shown; },
+    get alignment() { return popupAlignment; }
+  });
+  const popupMotionState = $derived(popupMotion.state);
+  const popupVisible = $derived(visible || popupMotionState.present);
   let popupPlacement = $state<string>();
   let mounted = $state(false);
   let customPopupVisited = $state(false);
@@ -341,11 +417,13 @@
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
   let listLabel = $derived(attributes['aria-label'] ?? attributes.placeholder ?? config.locale.searchText);
   const popupRootStyle = $derived(
-    resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex)
+    resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
   let popupBefore = $derived([
     componentTheme.style,
     layer.style,
+    !visible ? 'pointer-events:none' : undefined,
+    popupMotionState.style,
     `${matchedWidth === true ? 'width' : 'min-width'}:var(${anchorWidthVariable})`
   ]);
   let popupAfter = $derived([
@@ -374,12 +452,24 @@
   let previous = untrack(() => ({ value, open }));
   onMount(() => {
     clearSelectComponentHydration(defaultRoot);
-    hydrated = true;
+    // The initial editor focus precedes opening the list in the source commit.
+    if (!rootSlot && editorAutoFocus === true) {
+      void tick().then(() => { if (!componentDestroyed) hydrated = true; });
+    }
+    else {
+      hydrated = true;
+    }
     return () => {
       componentDestroyed = true;
       cancelClearClose();
       cancelPointerUpdate();
     };
+  });
+  $effect(() => {
+    const control = rootSlot ? undefined
+      : editor ?? selectComponentNativeElement(customInput?.registration);
+    const nextAutoFocus = editorAutoFocus;
+    untrack(() => commitEditorAutofocus(control, nextAutoFocus));
   });
 
   $effect.pre(() => {
@@ -422,39 +512,36 @@
     });
   });
   $effect(() => {
-    if (!visible || !popup || !root) {
+    if (!popupVisible || !popup || !root) {
       return;
     }
     const node = popup;
     const anchor = root;
     const source = untrack(() => createTreeSelectAlign(anchor, node, () => untrack(() => ({
-      placement: config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft',
+      placement: requestedPlacement,
+      popupAlign,
+      builtinPlacements,
       popupOverflow: config.popupOverflow,
       open: visible,
+      inMotion: popupMotionState.running,
+      renderReady: popupMotionState.renderReady,
+      motion: popupMotionState,
+      onMotionTransitionEnd: event => popupMotion.current?.complete(event.revision),
       style: serializeInlineStyleLayers(popupLayers),
       container: getPopupContainer || config.getPopupContainer
         ? node.parentNode as HTMLElement | ShadowRoot : node.ownerDocument.body
     }))));
+    popupAlignment = source;
     const disconnect = untrack(() => connectPopup(node, anchor, {
       placement: 'bottom',
       autoAdjustOverflow: true,
       maxWidth: false,
       constrainWidth: false,
       allowOffscreenAnchor: true,
+      get interactive() { return untrack(() => visible); },
       get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
-      preserveFocus: event => {
-        const path = event.composedPath();
-        if (isMenuIconEvent(event)) {
-          return false;
-        }
-        if (path.some(node => node instanceof Element
-          && node.classList.contains(`${prefix}-dropdown-list-scrollbar`))) {
-          return false;
-        }
-        return !customPopup || path.some(node => node instanceof Element
-          && (node.classList.contains(`${prefix}-dropdown-list`)
-            || node.classList.contains(`${prefix}-item-empty`)));
-      },
+      // Deliver the native mousedown before canceling its focus action.
+      preserveFocus: event => !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -482,6 +569,7 @@
     source.connect(disconnect.forceAlign);
     source.forceAlign();
     return () => {
+      if (popupAlignment === source) popupAlignment = undefined;
       disconnect();
       source.destroy();
     };
@@ -571,12 +659,12 @@
       }
     };
   }
-  function requestOpen(next: boolean) {
+  function requestOpen(next: boolean, previousVisible = visible) {
     cancelClearClose();
     if (next && (blocked || readonly)) {
       return;
     }
-    if (next !== visible)
+    if (next !== previousVisible)
       onOpenChange?.(next);
     innerOpen = next;
   }
@@ -610,6 +698,32 @@
     return event.composedPath().some(node => node instanceof Element
       && node.classList.contains(`${prefix}-item-option-state`));
   }
+
+  /** Authored popup controls and scrollbar drags keep their native focus behavior. */
+  function preservesPopupFocus(event: Event) {
+    const path = event.composedPath();
+    const scrollbar = path.some(node => node instanceof Element
+      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
+    if (scrollbar || isMenuIconEvent(event)) {
+      return false;
+    }
+
+    return !customPopup || path.some(node => node instanceof Element
+      && (node.classList.contains(`${prefix}-dropdown-list`)
+        || node.classList.contains(`${prefix}-item-empty`)));
+  }
+
+  function preservePopupMouseFocus(event: MouseEvent) {
+    if (preservesPopupFocus(event)) event.preventDefault();
+  }
+
+  function popupMouseDown(event: MouseEvent) {
+    if (!componentDestroyed && visible) {
+      cancelClearClose();
+      onMouseDown?.(event);
+    }
+  }
+
   function menuMouseDown(event: MouseEvent) {
     event.preventDefault();
   }
@@ -641,7 +755,7 @@
   function change(next: string | undefined, before = actualValue) {
     innerValue = next;
     if (next !== before) {
-      const option = maps.valueOptions.get(next) ?? (next === undefined ? undefined : cache.options.get(next));
+      const option = next === undefined ? undefined : selectionOption(next);
       onChange?.(next, next === undefined ? undefined : copySelectData(option));
     }
   }
@@ -663,14 +777,28 @@
         control.value = text;
     });
   }
+  function selectionOption(value: string) {
+    const current = maps.valueOptions.get(value);
+    return current ?? cache.options.get(value);
+  }
+
   function choose(entry: Entry) {
     if (blocked || readonly || entry.group || entry.data.disabled || entry.value === undefined) {
       return;
     }
+    const value = entry.value;
     const overridden = Boolean(rootSlot) || Boolean(inputSlot);
-    change(entry.value);
-    const option = maps.valueOptions.get(entry.value) ?? cache.options.get(entry.value);
-    onSelect?.(entry.value, copySelectData(option) as OptionType);
+    // An owner can synchronously replace options, handlers, or the field in onChange.
+    const notifySelection = onSelect;
+    const selectedOption = notifySelection ? selectionOption(value) : undefined;
+
+    change(value);
+    notifySelection?.(value, copySelectData(selectedOption) as OptionType);
+
+    if (componentDestroyed) {
+      return;
+    }
+
     preview = undefined;
     scheduleClose(Boolean(pendingPointerUpdate));
     if (!overridden) editor?.focus({ preventScroll: true });
@@ -777,7 +905,20 @@
     preview = undefined;
     requestOpen(false);
   }
+  /** The native event path retains an owned popup after synchronous option selection. */
+  function isPopupEvent(event: Event) {
+    return event.composedPath().some(target => ownedPopups.has(target));
+  }
+
+  function selectorClick(event: MouseEvent) {
+    if (!componentDestroyed && !isPopupEvent(event)) onClick?.(event);
+  }
+
   function handleRootMouseDown(event: MouseEvent) {
+    if (componentDestroyed || isPopupEvent(event)) {
+      return;
+    }
+
     if (inputSlot) {
       const state = committedComponentState;
       const target = event.target;
@@ -794,20 +935,27 @@
       state.onMouseDown?.(event);
       return;
     }
+
+    pressDefaultEditor(event);
+    if (!componentDestroyed) onMouseDown?.(event);
+  }
+
+  function pressDefaultEditor(event: MouseEvent) {
     const target = event.target;
-    if (blocked || readonly || !(target instanceof Node) || popup?.contains(target)
+    if (blocked || readonly || !(target instanceof Node)
       || target instanceof Element && target.closest('button')) {
       return;
     }
+    const openBeforeFocus = openOnFocus ? visible : undefined;
     if (target === editor || editor?.contains(target)) {
       mouseActivated = true;
       editor?.focus({ preventScroll: true });
-      requestOpen(true);
+      requestOpen(true, openBeforeFocus);
       return;
     }
     event.preventDefault();
     editor?.focus({ preventScroll: true });
-    requestOpen(true);
+    requestOpen(true, openBeforeFocus);
   }
   function handleReset(event: Event) {
     if (Boolean(rootSlot) || Boolean(inputSlot) || event.target !== editor?.form) {
@@ -829,10 +977,13 @@
       value: searchText,
       name: name ?? field?.name,
       placeholder: attributes.placeholder,
+      ...(maxLength !== undefined ? { maxlength: editorMaxLength } : {}),
+      ...selectEditorAutofocusAttributes(editorAutoFocus),
+      ...(tabIndex !== undefined ? { tabindex: editorTabIndex } : {}),
       disabled: blocked,
       readonly,
       required: attributes.required ?? field?.required,
-      dir: attributes.dir ?? config.direction,
+      dir: attributes.dir ?? direction,
       autocomplete: attributes.autocomplete ?? 'off',
       role: 'combobox',
       'aria-label': attributes['aria-label'] ?? field?.label,
@@ -861,7 +1012,9 @@
       },
       onfocus: event => {
         focused = true;
-        onFocus?.(event);
+        const notify = onFocus;
+        if (openOnFocus) requestOpen(true);
+        notify?.(event);
       },
       onblur: handleBlur
     },
@@ -911,7 +1064,11 @@
   function componentRootFocus(event: FocusEvent) {
     const state = committedComponentState;
     focused = true;
-    if (!state.blocked) state.onFocus?.(event);
+    if (state.blocked) {
+      return;
+    }
+    if (state.openOnFocus && !state.readonly) requestComponentOpen(true, state.visible);
+    state.onFocus?.(event);
   }
   function componentRootBlur(event: FocusEvent) {
     // The default root uses the same teardown guard as merged custom callbacks.
@@ -941,6 +1098,10 @@
     componentRootBlur(event);
   }
   function componentRootClick(event: MouseEvent) {
+    if (componentDestroyed || isPopupEvent(event)) {
+      return;
+    }
+
     const state = committedComponentState;
     requestComponentOpen(!state.visible, state.visible);
     state.onClick?.(event);
@@ -1055,6 +1216,7 @@
     const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       ...remaining } = nativeAttributes;
     const generated = { ...remaining,
+      ...(localDirection !== undefined && remaining.dir === undefined ? { dir: localDirection } : {}),
       ...(Object.hasOwn(componentProps, 'name') ? { name } : {}),
       ...(Object.hasOwn(componentProps, 'readonly') ? { readonly } : {}),
       onfocusin: componentRootFocus, onfocusout: componentRootBlur,
@@ -1071,8 +1233,8 @@
     const rawStyle = componentInputRawStyle();
     const styleText = rawStyle === null || typeof rawStyle === 'string' ? rawStyle : resolveSelectStyleFrame(rawStyle).text;
     const generated = { id: controlId, type: 'text', ...aria,
-      readonly: Boolean(readonly), tabindex: attributes.tabindex, maxlength: attributes.maxlength,
-      style: styleText, autofocus: attributes.autofocus,
+      readonly: Boolean(readonly), tabindex: editorTabIndex, maxlength: editorMaxLength,
+      style: styleText, autofocus: attributes.autofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),
       disabled: blocked, value: searchText,
@@ -1108,13 +1270,13 @@
       ...(Object.hasOwn(componentProps, 'name') ? { name } : {}),
       ...(Object.hasOwn(componentProps, 'readonly') ? { readonly } : {}),
       onfocusin: componentRootFocus, onfocusout: componentDefaultRootBlur,
-      onkeydown: componentRootKeydown, onkeyup: componentRootKeyup, onclick: onClick };
+      onkeydown: componentRootKeydown, onkeyup: componentRootKeyup };
   }
   let componentRootAttributes = $derived.by(componentDefaultRootAttributes);
   let rootContext = $derived.by(componentRootContext);
   let componentEditorContext = $derived.by(componentInputContext);
   function readComponentState() {
-    return { visible, blocked, readonly, active, rows: optionList.items, popup,
+    return { visible, blocked, readonly, openOnFocus, active, rows: optionList.items, popup,
       onFocus, onBlur, onKeyDown, onKeyUp, onClick, onMouseDown, onOpenChange };
   }
   let committedComponentState = untrack(readComponentState);
@@ -1364,7 +1526,7 @@
   <SelectOptionList model={optionList} renderItem={optionRow} id={`${controlId}_list`}
     prefixCls={prefix} class={semantics.classes.popup.list} style={semantics.styles.popup.list}
     bind:listElement={menuElement}
-    direction={config.direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
+    {direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
     onScroll={onPopupScroll} />
 {:else}<div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox" id={`${controlId}_list`} aria-label={listLabel}>{#if typeof notFoundContent === 'function'}{@render notFoundContent()}{:else}{notFoundContent ?? ''}{/if}</div>{/if}
 {/snippet}
@@ -1378,18 +1540,21 @@
 {#if view.mounted}
     {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
     <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+      data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
       data-ant-auto-complete-custom-popup={customPopup || undefined}
-      bind:this={popup} popover="manual" hidden={!visible || !shown}
+      bind:this={popup} popover="manual" hidden={!popupVisible || !shown}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
-          componentTheme.className && config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
+          componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
-          rootClassName, semantics.classes.popup.root]} dir={config.direction}
+          popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
+          rootClassName, semantics.classes.popup.root]} dir={direction}
       {...selectStyleAttributes(popupRootStyle)} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
       onmouseenter={reservePointerUpdate}
       {@attach popupStyle.attach}
+      {@attach popupMotion.attach}
       {@attach portal}
       aria-label={attributes['aria-label']
           ?? attributes.placeholder
@@ -1400,7 +1565,7 @@
 {/snippet}
 
 {#snippet body(view: { mounted: boolean; content: PopupContent })}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`auto-complete-prefix:${prefix}:${rootPrefix}`} />{/if}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`auto-complete-prefix:${prefix}:${rootPrefix}`} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`select-popup-motion:${prefix}:${rootPrefix}`} />{/if}
 {#if rootSlot}<SelectComponent component={rootSlot} context={rootContext} root />{@render componentPopup(view)}{:else}
 <!-- svelte-ignore a11y_no_static_element_interactions (The root forwards mouse focus to the native input, which handles the keyboard.) --><div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-auto-complete-source-theme={Boolean(componentTheme.className) || undefined}
@@ -1408,7 +1573,7 @@
   {...{ loadingIcon: selectIconAttribute(loadingIcon) }}
   data-ant-auto-complete-customize={Boolean(children) || undefined}
   data-ant-auto-complete-legacy-color={legacyColor || undefined}
-  bind:this={defaultRoot} dir={config.direction}
+  bind:this={defaultRoot} dir={direction}
   data-ant-auto-complete-component-input={Boolean(inputSlot) || undefined}
   {...selectComponentHydrationAttributes(Boolean(inputSlot))}
   {...inputSlot ? componentRootAttributes : {}}
@@ -1419,7 +1584,7 @@
       componentTheme.className,
       componentTheme.className && `${prefix}-source-theme`,
       componentTheme.className && showClear && `${prefix}-allow-clear`,
-      componentTheme.className && config.direction === 'rtl' && `${prefix}-rtl`,
+      componentTheme.className && direction === 'rtl' && `${prefix}-rtl`,
       `${prefix}-${appearance}`,
       resolvedSize === 'large' && `${prefix}-lg`,
       resolvedSize === 'small' && `${prefix}-sm`,
@@ -1432,7 +1597,7 @@
       loading && `${prefix}-loading`,
       feedback.isFormItemInput && `${prefix}-in-form-item`,
       children && `${prefix}-customize`,
-      compactClasses(prefix, config.direction, compact),
+      compactClasses(prefix, direction, compact),
       config.select?.class,
       className,
       semantics.rootClass

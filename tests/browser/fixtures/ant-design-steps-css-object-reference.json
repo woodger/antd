@@ -1,0 +1,339 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1120,
+      "height": 700
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "7984ae47592ca5422250bd2a9f0374ec39d9f45d0db0d652f6b3131b3fb4bcc6"
+  },
+  "settings": {
+    "provider": {
+      "style": {
+        "marginBlockStart": 8,
+        "--steps-root": "provider-direct"
+      },
+      "styles": {
+        "root": {
+          "marginBlockStart": 5,
+          "--steps-root": "provider-slot",
+          "--steps-keep": "root"
+        },
+        "item": {
+          "paddingBlockStart": 4,
+          "--steps-item": "provider",
+          "--steps-keep": "item"
+        },
+        "itemWrapper": {
+          "paddingBlockStart": 3,
+          "opacity": 0.82
+        },
+        "itemIcon": {
+          "color": "rgb(33, 34, 35)",
+          "borderTopWidth": 4,
+          "opacity": 0.78
+        },
+        "itemSection": {
+          "paddingBlockStart": 8
+        },
+        "itemHeader": {
+          "marginInlineStart": 9
+        },
+        "itemTitle": {
+          "fontWeight": 510,
+          "color": "rgb(53, 54, 55)"
+        },
+        "itemSubtitle": {
+          "fontWeight": 520
+        },
+        "itemContent": {
+          "fontWeight": 530,
+          "color": "rgb(63, 64, 65)"
+        },
+        "itemRail": {
+          "opacity": 0.6
+        }
+      }
+    },
+    "phases": [
+      {
+        "style": {
+          "marginBlockStart": 12,
+          "--steps-root": "local-direct"
+        },
+        "styles": {
+          "root": {
+            "marginBlockStart": 11,
+            "--steps-root": "local-slot"
+          },
+          "item": {
+            "paddingBlockStart": 6
+          },
+          "itemTitle": {
+            "fontWeight": 620
+          },
+          "itemRail": {
+            "opacity": 0.4
+          }
+        },
+        "item": {
+          "style": {
+            "paddingBlockStart": 10,
+            "--steps-item": "item-direct"
+          },
+          "styles": {
+            "root": {
+              "paddingBlockStart": 9,
+              "--steps-item": "item-slot"
+            },
+            "title": {
+              "color": "rgb(93, 94, 95)"
+            },
+            "wrapper": {
+              "paddingBlockStart": 7
+            },
+            "icon": {
+              "borderTopWidth": 5
+            },
+            "rail": {
+              "opacity": 0.7
+            }
+          }
+        },
+        "iconStyle": {
+          "borderTopWidth": 6
+        }
+      },
+      {
+        "style": {
+          "marginBlockStart": 0,
+          "--steps-root": null
+        },
+        "styles": {
+          "root": {
+            "--steps-keep": null
+          },
+          "item": {
+            "paddingBlockStart": 0
+          },
+          "itemTitle": {
+            "fontWeight": 780
+          },
+          "itemRail": {
+            "opacity": null
+          }
+        },
+        "item": {
+          "style": {
+            "paddingBlockStart": 0,
+            "--steps-item": null
+          },
+          "styles": {
+            "root": {
+              "--steps-keep": null
+            },
+            "title": {
+              "color": null
+            },
+            "content": {
+              "color": null,
+              "fontWeight": 730
+            },
+            "wrapper": {
+              "opacity": null,
+              "paddingBlockStart": 0
+            },
+            "icon": {
+              "opacity": null,
+              "borderTopWidth": 5
+            }
+          }
+        },
+        "iconStyle": {
+          "borderTopWidth": 0,
+          "color": null
+        }
+      }
+    ]
+  },
+  "slots": {
+    "root": {
+      "selector": ".steps-style-root",
+      "properties": [
+        "margin-block-start",
+        "--steps-root",
+        "--steps-keep"
+      ]
+    },
+    "item": {
+      "selector": ".steps-style-item",
+      "properties": [
+        "padding-block-start",
+        "--steps-item",
+        "--steps-keep"
+      ]
+    },
+    "wrapper": {
+      "selector": ".steps-style-item .ant-steps-item-wrapper",
+      "properties": [
+        "padding-block-start",
+        "opacity"
+      ]
+    },
+    "icon": {
+      "selector": ".steps-style-item .ant-steps-item-icon",
+      "properties": [
+        "color",
+        "border-top-width",
+        "opacity"
+      ]
+    },
+    "section": {
+      "selector": ".steps-style-item .ant-steps-item-section",
+      "properties": [
+        "padding-block-start"
+      ]
+    },
+    "header": {
+      "selector": ".steps-style-item .ant-steps-item-header",
+      "properties": [
+        "margin-inline-start"
+      ]
+    },
+    "title": {
+      "selector": ".steps-style-item .ant-steps-item-title",
+      "properties": [
+        "font-weight",
+        "color"
+      ]
+    },
+    "subtitle": {
+      "selector": ".steps-style-item .ant-steps-item-subtitle",
+      "properties": [
+        "font-weight"
+      ]
+    },
+    "content": {
+      "selector": ".steps-style-item .ant-steps-item-content",
+      "properties": [
+        "font-weight",
+        "color"
+      ]
+    },
+    "rail": {
+      "selector": ".steps-style-item .ant-steps-item-rail",
+      "properties": [
+        "opacity"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "12px",
+          "--steps-root": "local-direct",
+          "--steps-keep": "root"
+        },
+        "item": {
+          "padding-block-start": "10px",
+          "--steps-item": "item-direct",
+          "--steps-keep": "item"
+        },
+        "wrapper": {
+          "padding-block-start": "7px",
+          "opacity": "0.82"
+        },
+        "icon": {
+          "color": "rgb(33, 34, 35)",
+          "border-top-width": "6px",
+          "opacity": "0.78"
+        },
+        "section": {
+          "padding-block-start": "8px"
+        },
+        "header": {
+          "margin-inline-start": "9px"
+        },
+        "title": {
+          "font-weight": "620",
+          "color": "rgb(93, 94, 95)"
+        },
+        "subtitle": {
+          "font-weight": "520"
+        },
+        "content": {
+          "font-weight": "530",
+          "color": "rgb(63, 64, 65)"
+        },
+        "rail": {
+          "opacity": "0.7"
+        }
+      },
+      "focused": true,
+      "sameRoot": true,
+      "sameItem": true,
+      "sameIcon": true
+    },
+    {
+      "declarations": {
+        "root": {
+          "margin-block-start": "0px"
+        },
+        "item": {
+          "padding-block-start": "0px"
+        },
+        "wrapper": {
+          "padding-block-start": "0px"
+        },
+        "icon": {
+          "border-top-width": "0px"
+        },
+        "section": {
+          "padding-block-start": "8px"
+        },
+        "header": {
+          "margin-inline-start": "9px"
+        },
+        "title": {
+          "font-weight": "780"
+        },
+        "subtitle": {
+          "font-weight": "520"
+        },
+        "content": {
+          "font-weight": "730"
+        },
+        "rail": {}
+      },
+      "focused": true,
+      "sameRoot": true,
+      "sameItem": true,
+      "sameIcon": true
+    }
+  ]
+}

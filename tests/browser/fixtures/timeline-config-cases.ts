@@ -5,9 +5,9 @@ import type {
 interface TimelineConfigDescriptor {
   className?: string;
   rootClassName?: string;
-  style?: Readonly<Record<string, string | number>>;
+  style?: TimelineConfig['style'];
   classNames?: TimelineSlots;
-  styles?: Partial<Record<keyof TimelineSlots, Readonly<Record<string, string | number>>>>;
+  styles?: TimelineSlots<Exclude<TimelineConfig['style'], undefined>>;
 }
 
 export interface TimelineConfigSample {
@@ -32,21 +32,6 @@ export interface TimelineConfigSample {
 const parts = ['root', 'item', 'itemWrapper', 'itemIcon', 'itemSection', 'itemHeader',
   'itemTitle', 'itemContent', 'itemRail'] as const;
 
-function css(style?: Readonly<Record<string, string | number>>) {
-  if (!style) {
-    return;
-  }
-  return Object.entries(style).map(([key, value]) => {
-    const property = key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
-    const unit = typeof value === 'number' && key !== 'fontWeight' ? 'px' : '';
-    return `${property}:${value}${unit}`;
-  }).join(';');
-}
-
-function styles(descriptor?: TimelineConfigDescriptor['styles']): TimelineSlots {
-  return Object.fromEntries(Object.entries(descriptor ?? {}).map(([key, value]) => [key, css(value)]));
-}
-
 function classes(prefix: string): TimelineSlots {
   return Object.fromEntries(parts.map(key => [key, `${prefix}-${key}`]));
 }
@@ -55,8 +40,12 @@ export function timelineConfigRecord(descriptor?: TimelineConfigDescriptor): Tim
   if (!descriptor) {
     return;
   }
-  return { class: descriptor.className, style: css(descriptor.style),
-    classNames: descriptor.classNames, styles: styles(descriptor.styles) };
+  return {
+    class: descriptor.className,
+    style: descriptor.style,
+    classNames: descriptor.classNames,
+    styles: descriptor.styles ?? {}
+  };
 }
 
 export function timelineContextConfig(sample: TimelineConfigSample): TimelineConfig {
@@ -71,11 +60,11 @@ export function timelineContextConfig(sample: TimelineConfigSample): TimelineCon
       `ctx-state-${props.mode}-${props.orientation}-${Boolean(props.reverse)}-${props.items?.length}`
     ),
     styles: ({ props }) => ({
-      root: css({
+      root: {
         borderTopWidth: props.orientation === 'horizontal' ? 5 : 3,
         borderTopStyle: 'solid'
-      }),
-      itemContent: css({ color: props.reverse ? '#012345' : '#543210' })
+      },
+      itemContent: { color: props.reverse ? '#012345' : '#543210' }
     })
   };
 }
@@ -94,7 +83,7 @@ export function timelineLocalProps(sample: TimelineConfigSample): Partial<Timeli
     classNames: ({ props }) => classes(
       `local-state-${props.mode}-${props.orientation}-${Boolean(props.reverse)}`
     ),
-    styles: ({ props }) => ({ itemTitle: css({ color: props.reverse ? '#112233' : '#332211' }) })
+    styles: ({ props }) => ({ itemTitle: { color: props.reverse ? '#112233' : '#332211' } })
   };
 }
 
@@ -103,7 +92,7 @@ export function timelineConfigItems(sample: TimelineConfigSample): readonly Time
     { key: 'a', title: 'First', content: 'Content A', color: 'green', loading: sample.loading,
       ...(sample.itemStyles ? {
         classNames: { content: 'item-local-content' },
-        styles: { content: 'color:#001122', title: 'font-weight:700' }
+        styles: { content: { color: '#001122' }, title: { fontWeight: 700 } }
       } : {}) },
     { key: 'b', title: 'Second', content: 'Content B' }
   ];

@@ -5,6 +5,8 @@
   import NotificationNotice from './NotificationNotice.svelte';
   import { notificationHolderKey, type NotificationNotice as Notice } from './notification.model.svelte.js';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type {
     NotificationInstance, NotificationOptions, NotificationPlacement, NotificationProviderConfig,
     NotificationSemanticSlots
@@ -22,7 +24,7 @@
     rtl: boolean;
     options: NotificationOptions;
     provider?: NotificationProviderConfig;
-    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots; };
+    appearance: { classes: NotificationSemanticSlots; styles: NotificationSemanticSlots<CSSStyle>; };
     listStyle?: string;
   } = $props();
 
@@ -38,7 +40,8 @@
   let depth = $derived(Math.max(0, Math.min(active.length, threshold) - 1) * 8);
   let ranks = $derived(new Map(active.map((notice, index) => [notice.id, active.length - index - 1])));
   let contentStyle = $derived(serializeInlineStyleLayers([
-    appearance.styles.listContent, [['--ant-svelte-notification-stack-depth', `${depth}px`]]
+    inlineStyleText(appearance.styles.listContent),
+    [['--ant-svelte-notification-stack-depth', `${depth}px`]]
   ]));
 
   function connectInteraction(node: HTMLDivElement) {

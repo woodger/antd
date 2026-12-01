@@ -1,4 +1,4 @@
-import type { InputContent, InputProps, InputSemanticSlots, InputVariant } from './input.types';
+import type { InputContent, InputProps, InputSemanticSlots, InputStyle, InputVariant } from './input.types';
 
 /** Switch settings; without visible visibility is stored inside the component. */
 export interface InputPasswordVisibilityToggle {
@@ -14,9 +14,9 @@ export interface InputPasswordVisibilityToggle {
 export type InputPasswordIconRender = (visible: boolean) => InputContent | undefined;
 
 /** Callback receives Props with allowed disabled and variants. */
-export type InputPasswordSemantic =
-  | InputSemanticSlots
-  | ((info: { props: InputPasswordProps; }) => InputSemanticSlots | undefined);
+export type InputPasswordSemantic<Content = string> =
+  | InputSemanticSlots<Content>
+  | ((info: { props: InputPasswordProps; }) => InputSemanticSlots<Content> | undefined);
 
 /**
  * Settings ConfigProvider.inputPassword. Local Props take precedence; nested inputPassword replaces
@@ -26,9 +26,9 @@ export interface InputPasswordConfig {
   iconRender?: InputPasswordIconRender;
   variant?: InputVariant;
   class?: string;
-  style?: string;
+  style?: InputStyle;
   classNames?: InputPasswordSemantic;
-  styles?: InputPasswordSemantic;
+  styles?: InputPasswordSemantic<InputStyle>;
 }
 
 /**
@@ -50,5 +50,5 @@ export interface InputPasswordProps extends Omit<InputProps, 'classNames' | 'sty
   variant?: InputVariant;
   classNames?: InputPasswordSemantic;
   /** Root: context styles.root → context style → local styles.root → local style. */
-  styles?: InputPasswordSemantic;
+  styles?: InputPasswordSemantic<InputStyle>;
 }

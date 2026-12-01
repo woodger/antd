@@ -2,6 +2,11 @@
 // timer and cancels it on removal.
 import type { TimePickerOption } from './time-picker.engine';
 
+interface TimeColumnScroll {
+  top?: number;
+  remember(top: number): void;
+}
+
 /** After 300 ms chooses the nearest available line. With equality remains the first one. */
 export function createTimeColumnScrollSelection(
   column: HTMLUListElement,
@@ -56,7 +61,8 @@ export function connectTimePickerColumn(
   selected: number | 'am' | 'pm' | null,
   options: readonly TimePickerOption[],
   changeOnScroll: () => boolean | undefined,
-  onChange: (value: TimePickerOption['value']) => void
+  onChange: (value: TimePickerOption['value']) => void,
+  scroll?: TimeColumnScroll
 ): () => void {
   const view = column.ownerDocument.defaultView!;
   let frame = 0;
@@ -64,6 +70,7 @@ export function connectTimePickerColumn(
   let distance: number | null = null;
   let attempts = 0;
   let disposed = false;
+  let restoredTop: number | undefined;
 
   const selection = createTimeColumnScrollSelection(
     column,
@@ -84,7 +91,13 @@ export function connectTimePickerColumn(
   /** Subdues the selected line to the top of the column while its markings are available. */
   function align() {
     stopScroll();
-    if (disposed || !first || !target) {
+    if (disposed) return;
+
+    if (scroll?.top !== undefined) {
+      restoreScroll(scroll.top);
+      return;
+    }
+    if (!first || !target) {
       return;
     }
 
@@ -117,9 +130,25 @@ export function connectTimePickerColumn(
     frame = view.requestAnimationFrame(align);
   }
 
+  /** Reapplies the saved offset once the column can be laid out. */
+  function restoreScroll(top: number) {
+    if (!column.getClientRects().length) {
+      if (++attempts <= 5) frame = view.requestAnimationFrame(align);
+      return;
+    }
+
+    column.scrollTop = top;
+    restoredTop = column.scrollTop;
+    scroll?.remember(restoredTop);
+  }
+
   /** Software alignment does not start the selection of an element. */
   function handleScroll() {
-    if (scrolling || !changeOnScroll()) {
+    const top = column.scrollTop;
+    if (scroll && column.getClientRects().length) scroll.remember(top);
+    const restored = restoredTop === top;
+    if (!restored) restoredTop = undefined;
+    if (scrolling || restored || !changeOnScroll()) {
       selection.cancel();
       return;
     }

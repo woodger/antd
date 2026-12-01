@@ -1,0 +1,1260 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "66a66d0dc9c79c4b6ff3f1c164e8f5f52a0e90d3414ac76934345465ea172d73"
+  },
+  "settings": {
+    "data": [
+      {
+        "key": "a",
+        "title": "Alpha"
+      },
+      {
+        "key": "b",
+        "title": "Beta"
+      },
+      {
+        "key": "g",
+        "title": "Gamma"
+      }
+    ],
+    "provider": {
+      "style": {
+        "outlineOffset": 7,
+        "--probe-style": "provider"
+      },
+      "slots": {
+        "root": {
+          "outlineOffset": 4,
+          "--probe-root": "provider"
+        },
+        "actions": {
+          "marginInlineStart": 2,
+          "--probe-action": "provider"
+        },
+        "section": {
+          "width": 224,
+          "outlineOffset": 2,
+          "--probe-section": "common"
+        },
+        "header": {
+          "paddingInlineStart": 8,
+          "color": "rgb(30, 40, 50)"
+        },
+        "title": {
+          "fontWeight": 600
+        },
+        "body": {
+          "borderWidth": 5
+        },
+        "list": {
+          "marginBlockStart": 4
+        },
+        "item": {
+          "height": 28
+        },
+        "itemIcon": {
+          "paddingInlineEnd": 2
+        },
+        "itemContent": {
+          "opacity": 0.9,
+          "marginInlineEnd": 5
+        },
+        "footer": {
+          "paddingBlockStart": 5
+        },
+        "source": {
+          "section": {
+            "outlineOffset": 10,
+            "color": "rgb(10, 20, 40)",
+            "--probe-side": "provider"
+          },
+          "header": {
+            "color": "rgb(70, 85, 100)",
+            "opacity": 0.8
+          },
+          "list": {
+            "marginBlockStart": 9
+          },
+          "itemContent": {
+            "marginInlineEnd": 11
+          }
+        },
+        "target": {
+          "header": {
+            "paddingInlineStart": 14,
+            "color": "rgb(140, 15, 60)"
+          },
+          "title": {
+            "fontWeight": 700
+          },
+          "itemIcon": {
+            "paddingInlineEnd": 8
+          }
+        }
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "--probe-style": "local"
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 3
+          },
+          "actions": {
+            "marginInlineStart": 0
+          },
+          "section": {
+            "width": 230,
+            "outlineOffset": 5
+          },
+          "header": {
+            "paddingInlineStart": 0
+          },
+          "body": {
+            "borderWidth": 0
+          },
+          "list": {
+            "marginBlockStart": 0
+          },
+          "item": {
+            "height": 30
+          },
+          "itemIcon": {
+            "paddingInlineEnd": 0
+          },
+          "itemContent": {
+            "opacity": 0
+          },
+          "footer": {
+            "paddingBlockStart": 0
+          },
+          "source": {
+            "section": {
+              "outlineOffset": 0,
+              "--probe-side": "local"
+            },
+            "header": {
+              "opacity": 0
+            },
+            "itemContent": {}
+          },
+          "target": {
+            "header": {
+              "color": "rgb(20, 100, 40)"
+            },
+            "title": {
+              "fontWeight": 400
+            },
+            "itemIcon": {
+              "paddingInlineEnd": 0
+            }
+          }
+        },
+        "listStyle": {
+          "width": 180,
+          "outlineOffset": 6
+        },
+        "listSlots": {
+          "section": {
+            "width": 176,
+            "outlineOffset": 0
+          },
+          "list": {
+            "marginBlockStart": 0,
+            "--probe-list": "local"
+          },
+          "footer": {
+            "opacity": 0
+          }
+        },
+        "operation": {
+          "marginBlockStart": 0,
+          "--probe-action": "standalone"
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "--probe-style": ""
+        },
+        "slots": {
+          "root": {
+            "--probe-root": ""
+          },
+          "actions": {
+            "marginInlineStart": null,
+            "--probe-action": ""
+          },
+          "section": {
+            "width": null,
+            "outlineOffset": null
+          },
+          "header": {
+            "paddingInlineStart": null
+          },
+          "body": {
+            "borderWidth": null
+          },
+          "list": {
+            "marginBlockStart": null
+          },
+          "item": {
+            "height": null
+          },
+          "itemIcon": {
+            "paddingInlineEnd": null
+          },
+          "itemContent": {
+            "opacity": null
+          },
+          "footer": {
+            "paddingBlockStart": null
+          },
+          "source": {
+            "section": {
+              "--probe-side": null
+            },
+            "header": null,
+            "list": {
+              "marginBlockStart": null
+            }
+          },
+          "target": {
+            "itemIcon": {
+              "paddingInlineEnd": null
+            }
+          }
+        },
+        "listStyle": {
+          "width": 180,
+          "outlineOffset": 6
+        },
+        "listSlots": {
+          "section": {
+            "width": null,
+            "outlineOffset": null
+          },
+          "list": {
+            "marginBlockStart": "",
+            "--probe-list": ""
+          },
+          "footer": {
+            "opacity": null
+          }
+        },
+        "operation": {
+          "marginBlockStart": "",
+          "--probe-action": null
+        }
+      },
+      {
+        "direct": {},
+        "slots": {},
+        "listStyle": {
+          "width": 180,
+          "outlineOffset": 6
+        },
+        "listSlots": {},
+        "operation": {
+          "marginBlockStart": 6
+        }
+      }
+    ],
+    "parts": {
+      ".probe-transfer": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-style"
+      ],
+      ".probe-actions": [
+        "margin-inline-start",
+        "--probe-action"
+      ],
+      ".probe-standalone": [
+        "width",
+        "outline-offset"
+      ],
+      ".probe-custom-list": [
+        "margin-block-start",
+        "--probe-list"
+      ],
+      ".probe-standalone .ant-transfer-list-footer": [
+        "opacity"
+      ],
+      ".probe-standalone-footer": [
+        "width",
+        "outline-offset"
+      ],
+      ".probe-operation": [
+        "margin-block-start",
+        "--probe-action"
+      ],
+      ".probe-source": [
+        "width",
+        "outline-offset",
+        "--probe-section",
+        "color",
+        "--probe-side"
+      ],
+      ".probe-source .ant-transfer-list-header": [
+        "padding-inline-start",
+        "color",
+        "opacity"
+      ],
+      ".probe-source .ant-transfer-list-header-title": [
+        "font-weight"
+      ],
+      ".probe-source .ant-transfer-list-body": [
+        "border-top-width"
+      ],
+      ".probe-source .ant-transfer-list-content": [
+        "margin-block-start"
+      ],
+      ".probe-source .ant-transfer-list-content-item": [
+        "height"
+      ],
+      ".probe-source .probe-row-icon": [
+        "padding-inline-end"
+      ],
+      ".probe-source .ant-transfer-list-content-item-text": [
+        "opacity",
+        "margin-inline-end"
+      ],
+      ".probe-source .ant-transfer-list-footer": [
+        "padding-block-start"
+      ],
+      ".probe-source .probe-footer": [
+        "font-weight"
+      ],
+      ".probe-target": [
+        "width",
+        "outline-offset",
+        "--probe-section",
+        "color",
+        "--probe-side"
+      ],
+      ".probe-target .ant-transfer-list-header": [
+        "padding-inline-start",
+        "color",
+        "opacity"
+      ],
+      ".probe-target .ant-transfer-list-header-title": [
+        "font-weight"
+      ],
+      ".probe-target .ant-transfer-list-body": [
+        "border-top-width"
+      ],
+      ".probe-target .ant-transfer-list-content": [
+        "margin-block-start"
+      ],
+      ".probe-target .ant-transfer-list-content-item": [
+        "height"
+      ],
+      ".probe-target .probe-row-icon": [
+        "padding-inline-end"
+      ],
+      ".probe-target .ant-transfer-list-content-item-text": [
+        "opacity",
+        "margin-inline-end"
+      ],
+      ".probe-target .ant-transfer-list-footer": [
+        "padding-block-start"
+      ],
+      ".probe-target .probe-footer": [
+        "font-weight"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        ".probe-transfer": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "provider",
+              "--probe-style": "local"
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "margin-inline-start": "0px",
+              "--probe-action": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone": [
+          {
+            "own": {
+              "width": "176px",
+              "outline-offset": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-custom-list": [
+          {
+            "own": {
+              "margin-block-start": "0px",
+              "--probe-list": "local"
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone .ant-transfer-list-footer": [
+          {
+            "own": {
+              "opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone-footer": [
+          {
+            "own": {
+              "width": "180px",
+              "outline-offset": "6px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-operation": [
+          {
+            "own": {
+              "margin-block-start": "0px",
+              "--probe-action": "standalone"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source": [
+          {
+            "own": {
+              "width": "230px",
+              "outline-offset": "0px",
+              "--probe-section": "common",
+              "color": "",
+              "--probe-side": "local"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "color": "rgb(30, 40, 50)",
+              "opacity": "0"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": "9px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": "30px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "0",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-footer": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target": [
+          {
+            "own": {
+              "width": "230px",
+              "outline-offset": "5px",
+              "--probe-section": "common",
+              "color": "",
+              "--probe-side": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "color": "rgb(20, 100, 40)",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "400"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": "30px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "30px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": "0px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "padding-inline-end": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "0",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-footer": [
+          {
+            "own": {
+              "font-weight": "400"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "query": "et",
+        "selection": [
+          0,
+          1
+        ],
+        "checked": [
+          "Beta"
+        ],
+        "target": [
+          "Alpha",
+          "Gamma"
+        ],
+        "sides": [
+          "right",
+          "left"
+        ],
+        "events": [
+          "select:a:",
+          "select::",
+          "move:right:a:a,g",
+          "select:b:",
+          "search:left:et"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-transfer": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "",
+              "--probe-style": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "margin-inline-start": "",
+              "--probe-action": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-custom-list": [
+          {
+            "own": {
+              "margin-block-start": "",
+              "--probe-list": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone .ant-transfer-list-footer": [
+          {
+            "own": {
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone-footer": [
+          {
+            "own": {
+              "width": "180px",
+              "outline-offset": "6px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-operation": [
+          {
+            "own": {
+              "margin-block-start": "",
+              "--probe-action": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "--probe-section": "common",
+              "color": "",
+              "--probe-side": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "",
+              "color": "rgb(30, 40, 50)",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "",
+              "margin-inline-end": "11px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-footer": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target": [
+          {
+            "own": {
+              "width": "",
+              "outline-offset": "",
+              "--probe-section": "common",
+              "color": "",
+              "--probe-side": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "14px",
+              "color": "rgb(140, 15, 60)",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "700"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "padding-inline-end": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-footer": [
+          {
+            "own": {
+              "font-weight": "700"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "query": "et",
+        "selection": [
+          0,
+          1
+        ],
+        "checked": [
+          "Beta"
+        ],
+        "target": [
+          "Alpha",
+          "Gamma"
+        ],
+        "sides": [
+          "right",
+          "left"
+        ],
+        "events": [
+          "select:a:",
+          "select::",
+          "move:right:a:a,g",
+          "select:b:",
+          "search:left:et"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-transfer": [
+          {
+            "own": {
+              "outline-offset": "7px",
+              "--probe-root": "provider",
+              "--probe-style": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-actions": [
+          {
+            "own": {
+              "margin-inline-start": "2px",
+              "--probe-action": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone": [
+          {
+            "own": {
+              "width": "180px",
+              "outline-offset": "6px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-custom-list": [
+          {
+            "own": {
+              "margin-block-start": "",
+              "--probe-list": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone .ant-transfer-list-footer": [
+          {
+            "own": {
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-standalone-footer": [
+          {
+            "own": {
+              "width": "180px",
+              "outline-offset": "6px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-operation": [
+          {
+            "own": {
+              "margin-block-start": "6px",
+              "--probe-action": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-source": [
+          {
+            "own": {
+              "width": "224px",
+              "outline-offset": "10px",
+              "--probe-section": "common",
+              "color": "rgb(10, 20, 40)",
+              "--probe-side": "provider"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "8px",
+              "color": "rgb(70, 85, 100)",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": "9px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": "28px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": "2px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "margin-inline-end": "11px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-source .probe-footer": [
+          {
+            "own": {
+              "font-weight": "600"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target": [
+          {
+            "own": {
+              "width": "224px",
+              "outline-offset": "2px",
+              "--probe-section": "common",
+              "color": "",
+              "--probe-side": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header": [
+          {
+            "own": {
+              "padding-inline-start": "14px",
+              "color": "rgb(140, 15, 60)",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-header-title": [
+          {
+            "own": {
+              "font-weight": "700"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-body": [
+          {
+            "own": {
+              "border-top-width": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content": [
+          {
+            "own": {
+              "margin-block-start": "4px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item": [
+          {
+            "own": {
+              "height": "28px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "height": "28px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-row-icon": [
+          {
+            "own": {
+              "padding-inline-end": "8px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "padding-inline-end": "8px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-content-item-text": [
+          {
+            "own": {
+              "opacity": "0.9",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "opacity": "0.9",
+              "margin-inline-end": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .ant-transfer-list-footer": [
+          {
+            "own": {
+              "padding-block-start": "5px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-target .probe-footer": [
+          {
+            "own": {
+              "font-weight": "700"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "query": "et",
+        "selection": [
+          0,
+          1
+        ],
+        "checked": [
+          "Beta"
+        ],
+        "target": [
+          "Alpha",
+          "Gamma"
+        ],
+        "sides": [
+          "right",
+          "left"
+        ],
+        "events": [
+          "select:a:",
+          "select::",
+          "move:right:a:a,g",
+          "select:b:",
+          "search:left:et"
+        ]
+      }
+    }
+  ]
+}

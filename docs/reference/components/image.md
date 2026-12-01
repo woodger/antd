@@ -54,7 +54,8 @@ or non-finite value sets `aria-busy` and announces `Loading` in a polite status.
 percentage. The rail snippet renders when a finite percentage is available.
 For indeterminate progress, the render snippet receives `0`. The `root`,
 `content`, `rail`, and `indicator` slots accept
-`classNames.placeholder.progress` and CSS strings in `styles.placeholder.progress`.
+`classNames.placeholder.progress` and CSS text or objects in
+`styles.placeholder.progress`.
 The progress root takes `width`, `height`, `styles.root`, and `style`, followed
 by `styles.placeholder.progress.root`. [React measurements](../../../tests/browser/fixtures/ant-design-image-progress-reference.json)
 
@@ -87,7 +88,9 @@ preview.zIndex apply to the viewer.
 such as a `ShadowRoot`, a getter, or `false`. `false` keeps the viewer inline.
 A local setting takes priority over `ConfigProvider.getPopupContainer`. The
 selected getter receives no arguments and runs in the browser, including while
-the preview is closed. The default is the nearest host dialog or `document.body`.
+the preview is closed. The default is the nearest host dialog or open popover,
+with `document.body` as the fallback. In an open popover, the inner preview
+handles Escape first and restores focus to its image trigger when it closes.
 A missing selector uses `document.body`. The viewer appears once it is connected
 to the document, including when the owner inserts a detached target or fragment.
 For a nested preview with `focusTrap: false`, use a target within its host dialog
@@ -206,7 +209,9 @@ object. The fallback applies to Image and its standalone viewer. A group viewer
 uses the group's own `fallback`.
 
 Classes accumulate from the provider and the component. Thumbnail CSS declarations
-apply in provider-to-local order. Within the `image` slot, each layer's `style`
+apply in provider-to-local order. Direct and semantic styles accept CSS text or
+CSS objects. A property set to `null` clears its inline declaration. Within the
+`image` slot, each layer's `style`
 comes after its semantic CSS. While progress is active, `style` applies to its root.
 A local `styles.popup` replaces each supplied slot, and a local
 `styles.placeholder.progress` replaces that progress style record. The preview layer

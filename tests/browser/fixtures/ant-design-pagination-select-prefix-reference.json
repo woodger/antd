@@ -1,0 +1,74 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "rcPagination": {
+      "version": "1.4.0",
+      "sha256": "c2362be6fbbed451e4025074e12fb3e2358118cc25fc55d335fedcefc3102997"
+    },
+    "browser": "158.0.8127.36",
+    "repeat": 2,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "cases": [
+    {
+      "sample": {
+        "name": "default"
+      },
+      "result": {
+        "inputPrefix": "ant-select",
+        "popupClass": "ant-select-dropdown",
+        "wrapperAttribute": null,
+        "wrapperRule": false,
+        "localRule": null
+      }
+    },
+    {
+      "sample": {
+        "name": "wrapper",
+        "selectPrefixCls": "audit-wrapper-size"
+      },
+      "result": {
+        "inputPrefix": "ant-select",
+        "popupClass": "ant-select-dropdown",
+        "wrapperAttribute": null,
+        "wrapperRule": false,
+        "localRule": null
+      }
+    },
+    {
+      "sample": {
+        "name": "provider",
+        "provider": "audit-pager"
+      },
+      "result": {
+        "inputPrefix": "audit-pager-select",
+        "popupClass": "audit-pager-select-dropdown",
+        "wrapperAttribute": null,
+        "wrapperRule": false,
+        "localRule": null
+      }
+    },
+    {
+      "sample": {
+        "name": "local",
+        "provider": "audit-pager",
+        "selectPrefixCls": "audit-wrapper-size",
+        "local": "audit-local-size"
+      },
+      "result": {
+        "inputPrefix": "audit-local-size",
+        "popupClass": "audit-local-size-dropdown",
+        "wrapperAttribute": null,
+        "wrapperRule": false,
+        "localRule": true
+      }
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import autoCompleteLayout from '../reference/ant-design-auto-complete-hydration-layout-reference.json'
+  with { type: 'json' };
 import { selectComponentsHydrationSamples, type SelectComponentsHydrationSample,
   type SelectComponentsHydrationAction } from './fixtures/select-components-hydration-cases.mjs';
 import type { ComponentsHydrationOwner, ComponentsHydrationPoint } from './select-components-hydration-metrics.mjs';
@@ -147,3 +149,18 @@ assert.deepEqual(
   pending.settled.owner?.events,
   [...pending.immediate!.owner!.events, ['open', false]]
 );
+
+const layoutSource = autoCompleteLayout.reference;
+assert.equal(layoutSource.version, header.version);
+assert.equal(layoutSource.revision, header.revision);
+assert.equal(layoutSource.react, header.react);
+assert.equal(layoutSource.bundleSha256, header.archives[0].sha256);
+assert.equal(layoutSource.baselineSha256, manifest.copy.decodedSha256);
+assert.equal(layoutSource.captureSha256, layoutSource.repeatSha256);
+assert.equal(layoutSource.contentMinHeight, '1lh');
+
+/** Reads measured box and caret changes for AutoComplete with a usable editor height. */
+export function readAutoCompleteHydrationLayout(id: string, phase: string) {
+  const owner = autoCompleteLayout.cases.find(entry => entry.id === id);
+  return owner?.frames.find(frame => frame.phase === phase);
+}

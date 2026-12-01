@@ -2,6 +2,7 @@
   // Coordinates visible nodes, expansion, checked state, and keyboard focus. Events get node data
   // from the current index.
   import { onDestroy, tick, untrack } from 'svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getTreePrefixCss } from './tree-prefix.engine';
   import type {
@@ -147,6 +148,7 @@
   let semantic = $derived(treeSemantics(context, semanticProps));
   let classes = $derived(semantic.classes);
   let slots = $derived(semantic.styles);
+  let rootStyle = $derived(inlineStyleText(themeStyle, slots.root) || undefined);
   let expanded = $state.raw<TreeKey[]>(untrack(() => {
     const keys = expandedKeys
       ?? (defaultExpandAll
@@ -676,7 +678,7 @@
         filterTreeNode?.(node) && 'filter-node',
         entry.node.class,
         classes.item
-      ]} style={[entry.node.style, slots.item].filter(Boolean).join(';') || undefined}
+      ]} style={inlineStyleText(entry.node.style, slots.item) || undefined}
     draggable={draggable ? nodeDraggable && !unavailable : undefined}
     ondragstart={nodeDraggable && !unavailable ? event => {
       mouseFocus(event, true);
@@ -767,8 +769,8 @@
     className,
     classes.root,
     rootClassName
-  ]} style={themeStyle ? [themeStyle, slots.root].filter(Boolean).join(';') : slots.root} dir={config.direction}>
-  <div {...attributes} bind:this={focusElement} class={`${componentPrefix}-list`} style="position:relative" role="tree" tabindex={!blocked && focusable ? tabindex : undefined} aria-multiselectable={multiple || undefined} aria-disabled={blocked || undefined} aria-activedescendant={renderedNodes.some(entry => entry.key === active)
+  ]} style={rootStyle} dir={config.direction}>
+  <div {...attributes} bind:this={focusElement} class={`${componentPrefix}-list`} style={semantic.listStyle} role="tree" tabindex={!blocked && focusable ? tabindex : undefined} aria-multiselectable={multiple || undefined} aria-disabled={blocked || undefined} aria-activedescendant={renderedNodes.some(entry => entry.key === active)
       ? nodeId(active!)
       : undefined} onkeydown={keyboard} onfocus={focusIn} onblur={event => {
           focused = false;

@@ -1,0 +1,263 @@
+{
+  "source": {
+    "release": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1"
+  },
+  "cases": [
+    {
+      "name": "context-clip",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          195,
+          93,
+          132.03,
+          72
+        ],
+        "arrow": null,
+        "width": 132.031,
+        "placement": "topLeft"
+      }
+    },
+    {
+      "name": "nested-clip",
+      "initial": {
+        "anchor": [
+          249,
+          273,
+          260,
+          60
+        ],
+        "popup": [
+          9,
+          189,
+          260,
+          72
+        ],
+        "arrow": [
+          241,
+          261,
+          16,
+          16
+        ],
+        "width": 260,
+        "placement": "topRight"
+      },
+      "scrolled": {
+        "anchor": [
+          249,
+          188,
+          260,
+          60
+        ],
+        "popup": [
+          359,
+          260,
+          260,
+          72
+        ],
+        "arrow": [
+          371,
+          244,
+          16,
+          16
+        ],
+        "width": 260,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "rotate-point",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          182.32,
+          182.55,
+          124.21,
+          103.04
+        ],
+        "arrow": null,
+        "width": 132.031,
+        "placement": "leftTop"
+      },
+      "changed": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          90.97,
+          160,
+          132.03,
+          72
+        ],
+        "arrow": null,
+        "width": 132.031,
+        "placement": "leftTop"
+      }
+    },
+    {
+      "name": "scaled-wrap",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          221,
+          158,
+          86.8,
+          442.2
+        ],
+        "arrow": null,
+        "width": 105.859,
+        "placement": "rightTop"
+      },
+      "changed": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          222.99,
+          159.99,
+          138.11,
+          248.6
+        ],
+        "arrow": null,
+        "width": 168.422,
+        "placement": "rightTop"
+      }
+    },
+    {
+      "name": "zoom-stretch",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          173.94,
+          191.96,
+          259.87,
+          103.5
+        ],
+        "arrow": [
+          186.69,
+          168.96,
+          17,
+          23
+        ],
+        "width": 244.587,
+        "placement": "bottomLeft"
+      },
+      "scrolled": {
+        "anchor": [
+          64,
+          23,
+          260,
+          60
+        ],
+        "popup": [
+          173.94,
+          94.96,
+          259.87,
+          103.5
+        ],
+        "arrow": [
+          186.69,
+          71.96,
+          17,
+          23
+        ],
+        "width": 244.587,
+        "placement": "bottomLeft"
+      }
+    },
+    {
+      "name": "perspective-fixed",
+      "initial": {
+        "anchor": [
+          440,
+          210,
+          260,
+          60
+        ],
+        "popup": [
+          277.71,
+          210.32,
+          216.91,
+          74.03
+        ],
+        "arrow": [
+          491.25,
+          230.59,
+          12.43,
+          13.62
+        ],
+        "width": 264.219,
+        "placement": "leftTop"
+      }
+    },
+    {
+      "name": "authored-width",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          181.59,
+          178.05,
+          162.79,
+          124.89
+        ],
+        "arrow": null,
+        "width": 134.391,
+        "placement": "rightTop"
+      }
+    },
+    {
+      "name": "plain-authored-width",
+      "initial": {
+        "anchor": [
+          64,
+          120,
+          260,
+          60
+        ],
+        "popup": [
+          221,
+          158,
+          128,
+          90
+        ],
+        "arrow": null,
+        "width": 128,
+        "placement": "rightTop"
+      }
+    }
+  ]
+}

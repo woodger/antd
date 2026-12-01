@@ -6,7 +6,7 @@
 - Dependency direction and contract ownership. [UI architecture](architecture/ui.md)
 - Coverage tracking and style extraction. [Registry and CSS tools](reference/ant-design-porting/readme.md)
 - Source code for comparison. [Local Ant Design source](reference/ant-design-porting/upstream.md)
-- Repository rules. [Development policies](policy/index.md)
+- Shared development rules. [Development policies](https://woodger.org/development)
 - [Changelog](../CHANGELOG.md)
 
 ## Local development

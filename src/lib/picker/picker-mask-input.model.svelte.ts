@@ -40,8 +40,10 @@ interface SelectionVersion {
 
 /** Call sync() in the core's post-DOM $effect; attach() owns only its existing input. */
 export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) {
-  let previousText = untrack(() => getOptions().text);
-  let previousActive = untrack(() => getOptions().active);
+  const initial = untrack(getOptions);
+  let previousText = initial.text;
+  let previousActive = initial.active;
+  let committedMask = initial.mask;
   let text = $state(previousText);
   let index = $state<number | null>(null);
   let cache = $state('');
@@ -80,6 +82,7 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
   }
   function sync() {
     const options = getOptions();
+    committedMask = options.mask;
     if (options.text !== previousText) {
       previousText = options.text;
       text = options.text;
@@ -162,8 +165,8 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
     const mask = getSpec(format);
     const before: PickerMaskState = { text, index, cache };
     const enterValid = event.key === 'Enter' && options.validateText(before.text);
-    // The core owns its one public native key callback and Tab/Escape/Enter paths.
-    // Returning false preserves its existing cancellation/composition/blocked gate.
+    // The core handles confirmation and public callbacks before the mask changes.
+    // A native cancellation, composition, or disabled editor stops the mask here.
     if (shared(event, { mask: true, text: before.text, enterValid }) === false) {
       return true;
     }
@@ -185,7 +188,8 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
     cache = '';
   }
   function blur() {
-    if (getOptions().mask) focused = false;
+    // A connected editor can blur during removal after its owner's derived state is paused.
+    if (committedMask) focused = false;
   }
   function mousedown() {
     if (getOptions().mask) mouseDown = true;

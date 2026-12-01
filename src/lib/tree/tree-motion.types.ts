@@ -1,3 +1,5 @@
+import type { CSSStyle } from '../style/inline-style.types';
+
 /** CSS transition/animation event or the CSSMotion deadline. */
 export type TreeMotionEvent = Event | { deadline: true; };
 export type TreeMotionName = string | Partial<Record<
@@ -9,10 +11,10 @@ export type TreeMotionName = string | Partial<Record<
 >>;
 
 type TreeMotionPrepare = (element: HTMLDivElement) => void | Promise<unknown>;
-type TreeMotionStyle = (element: HTMLDivElement, event: null) => string | void;
+type TreeMotionStyle = (element: HTMLDivElement, event: null) => CSSStyle | void;
 type TreeMotionEnd = (element: HTMLDivElement, event: TreeMotionEvent) => boolean | void;
 
-/** Native CSSMotion groups: start/active return CSS-strings; prepare can be expected. */
+/** CSSMotion group configuration with asynchronous prepare and authored phase styles. */
 export interface TreeMotionConfig {
   motionName?: TreeMotionName;
   /** Its own value overlaps the visibility of the group as the original CSSMotion spread. */
@@ -26,7 +28,7 @@ export interface TreeMotionConfig {
   forceRender?: boolean;
   removeOnLeave?: boolean;
   leavedClassName?: string;
-  eventProps?: { className?: string; style?: string; [key: string]: unknown; };
+  eventProps?: { className?: string; style?: CSSStyle; [key: string]: unknown; };
   onAppearPrepare?: TreeMotionPrepare;
   onEnterPrepare?: TreeMotionPrepare;
   onLeavePrepare?: TreeMotionPrepare;

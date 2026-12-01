@@ -1,0 +1,515 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "011194313eeaa3d63cb40a171e2adb8464f2e8892dc29ff58d60f6b033fb7d4a"
+  },
+  "settings": {
+    "color": "#1d629b",
+    "provider": {
+      "style": {
+        "outlineOffset": 6,
+        "--probe-provider": "yes"
+      },
+      "styles": {
+        "root": {
+          "outlineOffset": 4,
+          "--probe-root": "yes"
+        },
+        "icon": {
+          "marginInlineEnd": 3,
+          "opacity": 0.9
+        },
+        "content": {
+          "fontWeight": 500,
+          "paddingInlineStart": 4
+        },
+        "close": {
+          "paddingInlineStart": 3,
+          "opacity": 0.8
+        },
+        "item": {
+          "borderWidth": 2,
+          "fontWeight": 500
+        }
+      }
+    },
+    "phases": [
+      {
+        "direct": {
+          "outlineOffset": 0,
+          "--probe-owner": "local"
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 3,
+            "color": "#493861",
+            "backgroundColor": "#cdeedd",
+            "borderColor": "#416254"
+          },
+          "icon": {
+            "marginInlineEnd": 0,
+            "opacity": 0.8
+          },
+          "content": {
+            "fontWeight": 600,
+            "paddingInlineStart": 0
+          },
+          "close": {
+            "paddingInlineStart": 0,
+            "opacity": 0.6
+          }
+        },
+        "checkable": {
+          "outlineOffset": 0,
+          "letterSpacing": 0,
+          "--probe-owner": "local"
+        },
+        "group": {
+          "root": {
+            "outlineOffset": 8
+          },
+          "item": {
+            "fontWeight": 600,
+            "outlineOffset": 0
+          }
+        },
+        "option": {
+          "borderWidth": 0,
+          "fontWeight": 700,
+          "--probe-option": "beta"
+        }
+      },
+      {
+        "direct": {
+          "outlineOffset": null,
+          "--probe-owner": ""
+        },
+        "slots": {
+          "root": {
+            "outlineOffset": 3,
+            "color": null,
+            "backgroundColor": null,
+            "borderColor": null
+          },
+          "icon": {
+            "marginInlineEnd": null,
+            "opacity": ""
+          },
+          "content": {
+            "fontWeight": null,
+            "paddingInlineStart": null
+          },
+          "close": {
+            "paddingInlineStart": null,
+            "opacity": ""
+          }
+        },
+        "checkable": {
+          "outlineOffset": null,
+          "letterSpacing": null,
+          "--probe-owner": ""
+        },
+        "group": {
+          "root": {
+            "outlineOffset": 8
+          },
+          "item": {
+            "fontWeight": null,
+            "outlineOffset": null
+          }
+        },
+        "option": {
+          "borderWidth": null,
+          "fontWeight": null,
+          "--probe-option": ""
+        }
+      },
+      {
+        "direct": {},
+        "slots": {},
+        "checkable": {},
+        "group": {},
+        "option": {}
+      }
+    ],
+    "parts": {
+      ".probe-tag": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "--probe-provider",
+        "color",
+        "background-color",
+        "border-top-color"
+      ],
+      ".probe-tag .probe-icon": [
+        "margin-inline-end",
+        "opacity"
+      ],
+      ".probe-tag .probe-content": [
+        "font-weight",
+        "padding-inline-start"
+      ],
+      ".probe-tag .probe-close": [
+        "padding-inline-start",
+        "opacity"
+      ],
+      ".probe-no-icon .probe-content": [],
+      ".probe-checkable": [
+        "outline-offset",
+        "letter-spacing",
+        "--probe-owner",
+        "--probe-provider"
+      ],
+      ".probe-group": [
+        "outline-offset",
+        "--probe-root",
+        "--probe-owner",
+        "--probe-provider"
+      ],
+      ".probe-group .probe-item": [
+        "border-top-width",
+        "font-weight",
+        "outline-offset",
+        "--probe-provider",
+        "--probe-option"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "slots": {
+        ".probe-tag": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-owner": "local",
+              "--probe-provider": "yes",
+              "color": "rgb(73, 56, 97)",
+              "background-color": "rgb(205, 238, 221)",
+              "border-top-color": "rgb(65, 98, 84)"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-icon": [
+          {
+            "own": {
+              "margin-inline-end": "0px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-content": [
+          {
+            "own": {
+              "font-weight": "600",
+              "padding-inline-start": "0px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-close": [
+          {
+            "own": {
+              "padding-inline-start": "0px",
+              "opacity": "0.6"
+            },
+            "same": true
+          }
+        ],
+        ".probe-no-icon .probe-content": [],
+        ".probe-checkable": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "letter-spacing": "0px",
+              "--probe-owner": "local",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group": [
+          {
+            "own": {
+              "outline-offset": "0px",
+              "--probe-root": "yes",
+              "--probe-owner": "local",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group .probe-item": [
+          {
+            "own": {
+              "border-top-width": "2px",
+              "font-weight": "600",
+              "outline-offset": "0px",
+              "--probe-provider": "yes",
+              "--probe-option": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "border-top-width": "0px",
+              "font-weight": "700",
+              "outline-offset": "0px",
+              "--probe-provider": "yes",
+              "--probe-option": "beta"
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "checked": true,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          "checkable:true",
+          "group:b",
+          "tag:close"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-tag": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "color": "",
+              "background-color": "",
+              "border-top-color": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-icon": [
+          {
+            "own": {
+              "margin-inline-end": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-content": [
+          {
+            "own": {
+              "font-weight": "",
+              "padding-inline-start": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-close": [
+          {
+            "own": {
+              "padding-inline-start": "",
+              "opacity": ""
+            },
+            "same": true
+          }
+        ],
+        ".probe-no-icon .probe-content": [],
+        ".probe-checkable": [
+          {
+            "own": {
+              "outline-offset": "",
+              "letter-spacing": "",
+              "--probe-owner": "",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group": [
+          {
+            "own": {
+              "outline-offset": "",
+              "--probe-root": "yes",
+              "--probe-owner": "",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group .probe-item": [
+          {
+            "own": {
+              "border-top-width": "2px",
+              "font-weight": "",
+              "outline-offset": "",
+              "--probe-provider": "yes",
+              "--probe-option": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "border-top-width": "",
+              "font-weight": "",
+              "outline-offset": "",
+              "--probe-provider": "yes",
+              "--probe-option": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "checked": true,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          "checkable:true",
+          "group:b",
+          "tag:close"
+        ]
+      }
+    },
+    {
+      "slots": {
+        ".probe-tag": [
+          {
+            "own": {
+              "outline-offset": "6px",
+              "--probe-root": "yes",
+              "--probe-owner": "",
+              "--probe-provider": "yes",
+              "color": "rgb(29, 98, 155)",
+              "background-color": "rgb(234, 243, 251)",
+              "border-top-color": "rgb(29, 98, 155)"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-icon": [
+          {
+            "own": {
+              "margin-inline-end": "3px",
+              "opacity": "0.9"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-content": [
+          {
+            "own": {
+              "font-weight": "500",
+              "padding-inline-start": "4px"
+            },
+            "same": true
+          }
+        ],
+        ".probe-tag .probe-close": [
+          {
+            "own": {
+              "padding-inline-start": "3px",
+              "opacity": "0.8"
+            },
+            "same": true
+          }
+        ],
+        ".probe-no-icon .probe-content": [],
+        ".probe-checkable": [
+          {
+            "own": {
+              "outline-offset": "6px",
+              "letter-spacing": "",
+              "--probe-owner": "",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group": [
+          {
+            "own": {
+              "outline-offset": "6px",
+              "--probe-root": "yes",
+              "--probe-owner": "",
+              "--probe-provider": "yes"
+            },
+            "same": true
+          }
+        ],
+        ".probe-group .probe-item": [
+          {
+            "own": {
+              "border-top-width": "2px",
+              "font-weight": "500",
+              "outline-offset": "6px",
+              "--probe-provider": "yes",
+              "--probe-option": ""
+            },
+            "same": true
+          },
+          {
+            "own": {
+              "border-top-width": "2px",
+              "font-weight": "500",
+              "outline-offset": "6px",
+              "--probe-provider": "yes",
+              "--probe-option": ""
+            },
+            "same": true
+          }
+        ]
+      },
+      "state": {
+        "focused": true,
+        "checked": true,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          "checkable:true",
+          "group:b",
+          "tag:close"
+        ]
+      }
+    }
+  ]
+}

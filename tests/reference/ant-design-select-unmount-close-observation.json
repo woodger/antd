@@ -1,0 +1,260 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "072eef2348368f686edbf7227df10cdf4fea5a89",
+    "svelteIntermediate": "47632e90aa53de3725aa6456e57979f52a7f4d1d"
+  },
+  "scenario": "Choose Alpha from a default-open Select. The owner removes the field synchronously in onChange. The input is either untouched or focused before the mouse selects the option. Each capture was repeated byte for byte. The Svelte-only bind:open variant also records the owner value after removal.",
+  "react": [
+    {
+      "profile": "unfocused",
+      "focused": false,
+      "events": [
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          "a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "remaining": 0,
+      "diagnostics": [
+        "Note: `defaultOpen` makes Select open without focus which means it will not close by click outside. You can set `autoFocus` if needed."
+      ]
+    },
+    {
+      "profile": "focused",
+      "focused": true,
+      "events": [
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          "a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "remaining": 0,
+      "diagnostics": [
+        "Note: `defaultOpen` makes Select open without focus which means it will not close by click outside. You can set `autoFocus` if needed."
+      ]
+    }
+  ],
+  "svelteBaseline": {
+    "unbound": [
+      {
+        "profile": "unfocused",
+        "focused": false,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "select",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "remaining": 0,
+        "diagnostics": [
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+        ]
+      },
+      {
+        "profile": "focused",
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "select",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "remaining": 0,
+        "diagnostics": [
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+        ]
+      }
+    ],
+    "bound": [
+      {
+        "profile": "unfocused",
+        "focused": false,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "select",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "remaining": 0,
+        "ownerOpen": "false",
+        "diagnostics": [
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+        ]
+      },
+      {
+        "profile": "focused",
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "select",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "remaining": 0,
+        "ownerOpen": "false",
+        "diagnostics": [
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+          "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+        ]
+      }
+    ]
+  },
+  "svelteIntermediate": {
+    "unbound": [
+      {
+        "profile": "unfocused",
+        "focused": false,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "select",
+            "a"
+          ]
+        ],
+        "remaining": 0,
+        "diagnostics": []
+      },
+      {
+        "profile": "focused",
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "select",
+            "a"
+          ]
+        ],
+        "remaining": 0,
+        "diagnostics": []
+      }
+    ],
+    "bound": [
+      {
+        "profile": "unfocused",
+        "focused": false,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "select",
+            "a"
+          ]
+        ],
+        "remaining": 0,
+        "ownerOpen": "true",
+        "diagnostics": []
+      },
+      {
+        "profile": "focused",
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "a"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "select",
+            "a"
+          ]
+        ],
+        "remaining": 0,
+        "ownerOpen": "false",
+        "diagnostics": []
+      }
+    ]
+  }
+}

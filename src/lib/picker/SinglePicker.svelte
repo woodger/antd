@@ -1,11 +1,11 @@
 <script lang="ts" generics="DateType extends object">
   // Coordinates editor text, the selected date, and the current panel. Navigation, draft input, and
   // commit are separate operations.
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {
-    DatePickerCalendarMode, DatePickerProps, DatePickerMode, DatePickerMultipleProps,
-    DatePickerPicker, DatePickerPreset
+    DatePickerCalendarMode, DatePickerFocusEvent, DatePickerProps, DatePickerMode,
+    DatePickerMultipleProps, DatePickerPicker, DatePickerPreset
   } from './date-picker.types';
   import { createMultiplePicker, emptyPickerDates } from './date-picker-multiple.model.svelte';
   import { normalizePickerFieldFormat } from './picker-mask.engine';
@@ -15,17 +15,16 @@
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
+  import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { createDatePickerEngine, pickerFormats, nextPickerPanelMode } from './date-picker.engine';
   import { datePickerEnUS } from './date-picker.locale';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
-  import { connectComponentTheme } from '../theme/theme-component.dom';
-  import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -34,18 +33,19 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus,
-    preservePickerPanelFocus, retainPickerReplacementFocus
+    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
+    restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
-  import { connectPickerPopup } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
   import PickerEditor from './PickerEditor.svelte';
   import PickerPanelReplacement from './PickerPanelReplacement.svelte';
   import DatePickerCalendar from './DatePickerCalendar.svelte';
   import DatePickerSelectionTags from './DatePickerSelectionTags.svelte';
-  import DatePickerTimePanel, { type DatePickerTimeScrollMemory }
-    from './DatePickerTimePanel.svelte';
+  import DatePickerTimePanel from './DatePickerTimePanel.svelte';
+  import { createPickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
   import Icon from '../icon/Icon.svelte';
   import PickerCalendarIcon from './PickerCalendarIcon.svelte';
   import PickerClockIcon from './PickerClockIcon.svelte';
@@ -56,11 +56,16 @@
   } from './time-picker.engine';
   import { timePickerSemantic } from './time-picker-semantic.engine';
   import { datePickerSemantic } from './date-picker-semantic.engine';
+  import { pickerRootStyle } from './picker-style.engine';
   import type {
     TimePickerMultipleProps, TimePickerPreset, TimePickerRuntimeProps
   } from './time-picker.types';
+
+  type PanelSnapshot = { previous: DateType; mode: DatePickerMode; };
+
   let {
     dateOperations,
+    pickerCallbackOwner,
     time,
     rootTimeProps,
     standaloneTime = false,
@@ -102,6 +107,13 @@
     onPickerValueChange,
     onOpenChange,
     onPanelChange,
+    onFocus,
+    onBlur,
+    onKeyDown,
+    onClick,
+    onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
     renderExtraFooter,
     cellRender,
     components,
@@ -116,6 +128,7 @@
     disabled,
     id,
     name,
+    onclick,
     onkeydown,
     onblur,
     onfocus,
@@ -127,9 +140,10 @@
     getPopupContainer,
     style,
     nativeElement = $bindable(),
-    ...attributes
+    ...rawAttributes
   }: Omit<DatePickerProps<DateType>, 'picker'> & {
     dateOperations: PickerDateOperations<DateType>;
+    pickerCallbackOwner: () => object;
     picker?: DatePickerPicker;
     time?: TimePickerRuntimeProps<DateType>;
     rootTimeProps?: DatePickerProps<DateType>;
@@ -139,6 +153,7 @@
     timeMultipleProps?: TimePickerMultipleProps<DateType>;
   } = $props();
   let multipleOptions = $derived(dateMultipleProps ?? timeMultipleProps);
+  const callbackOwner = untrack(() => pickerCallbackOwner());
   const dates = untrack(() => dateOperations);
   const { generateConfig: adapter, fields } = dates;
   const calendar = createDatePickerEngine(dates);
@@ -151,6 +166,8 @@
     createTimePickerEngine(dates, calendar);
 
   const config = useConfig();
+  const tokens = useToken();
+  const { transitionName: _transitionName, ...attributes } = $derived(rawAttributes);
   let prefix = $derived(config.getPrefixCls('picker', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
@@ -190,6 +207,18 @@
     return value === undefined ? dateValues[0] ?? null : value;
   });
   let internalOpen = $state(untrack(() => defaultOpen));
+  let destroyed = false;
+  let publishingOwnerAction = false;
+  let closeRevision = 0;
+  onDestroy(() => { destroyed = true; });
+  let committedNativeBlur = untrack(() => onblur?.bind(callbackOwner));
+  let committedEditorBlur = untrack(() => onBlur?.bind(callbackOwner));
+  let committedPanelBlur = untrack(() => !time || rootTimeProps ? committedEditorBlur : undefined);
+  $effect(() => {
+    committedNativeBlur = onblur?.bind(callbackOwner);
+    committedEditorBlur = onBlur?.bind(callbackOwner);
+    committedPanelBlur = !time || rootTimeProps ? committedEditorBlur : undefined;
+  });
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -235,7 +264,7 @@
       && (current.picker === 'time' || previousPickerMode.picker === 'time');
     if (switchedTime || (!time || rootTimeProps) && (current.controlled
       || previousPickerMode.controlled || current.open && (switchedPicker
-        || current.picker !== 'date' && !previousPickerMode.open))) {
+        || !previousPickerMode.open))) {
       localMode = current.picker;
       authoredMode = false;
     }
@@ -261,7 +290,8 @@
   let rootElement = $state<HTMLDivElement>();
   let popup = $state<HTMLDivElement>();
   const panelFocus = preservePickerPanelFocus(() => ({
-    popup, mode, date: dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale), controlled: providedMode !== undefined,
+    popup, mode, date: dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale),
+    enabled: !time || providedMode !== undefined,
     editor: input
   }));
   retainPickerReplacementFocus(() => ({ popup, panel: panelReplacement, count: 1, prefix }));
@@ -308,7 +338,7 @@
   let datePanelWasOpen = false;
   let previousDateCalendar = untrack(() => draft);
   let panelWasOpen = false;
-  const dateTimeScroll: DatePickerTimeScrollMemory = new Map();
+  const panelUpdates = createPickerPanelUpdates(() => !destroyed);
   let dateTimePanel = $state<{ captureScroll: () => void }>();
   let actualVariant = $derived(time && standaloneTime ? timeVariant.variant : dateVariant.variant);
   let pickerConfig = $derived(time && !rootTimeProps ? config.timePicker : config.datePicker);
@@ -321,12 +351,12 @@
         return undefined;
       }
       const props = { ...dateMultipleProps, size: resolvedSize, disabled: blocked, status, variant };
-      return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+      return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
     }
     if (rootTimeProps) {
       const { classNames, styles } = rootTimeProps;
       const props = { ...rootTimeProps, size: resolvedSize, disabled: blocked, status, variant };
-      return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+      return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
     }
     if (!dateProps || !(settings?.classNames || settings?.styles
       || classNames || styles || providerStyle)) {
@@ -335,13 +365,16 @@
 
     // The public wrapper supplies the original props. The core preserves the receiver of its callbacks.
     const props = { ...dateProps, size: resolvedSize, disabled: blocked, status, variant };
-    return datePickerSemantic(props, settings, classNames, styles, providerStyle);
+    return datePickerSemantic(props, settings, classNames, styles, providerStyle, style);
   });
   let timeSemantic = $derived(time && !rootTimeProps
     ? timePickerSemantic(timeMultipleProps ?? time, config.timePicker, {
       variant: actualVariant, size: resolvedSize, disabled: blocked
     }, standaloneTime) : undefined);
   let semantic = $derived(timeSemantic ?? dateSemantic);
+  let rootStyle = $derived(
+    pickerRootStyle(componentTheme.style, semantic?.styles.root, style, Boolean(time))
+  );
   let timeCellRender = $derived(rootTimeProps?.cellRender ?? time?.cellRender);
   let localClearConfig = $derived(time ? time.allowClear : allowClear);
   let providerClearConfig = $derived(pickerConfig?.allowClear);
@@ -402,9 +435,34 @@
   }, dates, calendar);
   let multipleText = $derived(multipleOptions ? multiplePicker.values.map(multiplePicker.format).join(',') : '');
   let replacementSelection = $derived(multipleOptions ? multiplePicker.values : draft ? [draft] : []);
+  let resetsOpenTimePanel = $derived(Boolean(time) && visible);
+  let timeResetDate = $derived(replacementSelection[0]);
+  let timeResetTemplate = $derived(defaultPickerValue);
   let showDateNow = $derived(!multipleOptions && mode === 'date' && showNow);
   let showTimeCurrent = $derived(!multipleOptions && showNow && (mode === 'time' || mode === 'date'));
   let clockValue = $derived(replacementSelection[0] ?? clock.defaultOpenValue ?? null);
+  const readPanelView = retainPickerPanelView(() => visible, () => {
+    const withTime = Boolean(showTime);
+    const dateTime = !time && (mode === 'time' || withTime && mode === 'date');
+    return {
+      picker,
+      mode,
+      controlledMode: providedMode !== undefined,
+      date: panel,
+      selected: draft,
+      values: multipleOptions ? multiplePicker.values : undefined,
+      hovered: hoverValue ?? (multipleOptions ? null : draft),
+      clockValue: time ? clockValue : null,
+      timeTemplate: clock.defaultOpenValue,
+      dateTimeValue: dateTime ? draft ?? datePanelValue : panel,
+      dateTime,
+      withTime,
+      confirm,
+      showDateNow,
+      showTimeCurrent
+    };
+  });
+  let renderedPanel = $derived(readPanelView());
   $effect(() => maskInput.sync());
   const timeInteraction = createRangeInteraction<readonly DateType[]>({
     fieldCount: () => 1,
@@ -417,7 +475,7 @@
         return;
       }
       setDraft(next?.[0] ?? null, 'time');
-      text = formatPicker(draft, actualLocale.locale, formats);
+      if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
     },
     flushSubmit: (_index, all) => submitTimeSelection(all),
     resetValue: () => {
@@ -435,18 +493,24 @@
     needConfirm: () => confirm,
     allowEmpty: () => [false],
     getCalendarValue: () => [draft ? [draft] : null],
-    triggerCalendarChange: (_index, next) => {
+    triggerCalendarChange: (_index, next, source) => {
       const candidate = next?.[0] ?? null;
       if (!timePickerSameValue(candidate, draft)) {
-        setDraft(candidate, 'date');
-        text = formatPicker(draft, actualLocale.locale, formats);
+        if (source === 'panel-final' || source === 'panel-intermediate') {
+          panelUpdates.deferResets(() => setDraft(candidate, 'date'));
+        }
+        else {
+          setDraft(candidate, 'date');
+        }
+        if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
       }
     },
+    isMounted: () => !destroyed,
     flushSubmit: (_index, all) => submitDraftSelection(all),
     resetValue: () => {
       if (!timePickerSameValue(mergedValue, draft)) {
         setDraft(mergedValue, 'date');
-        if (visible) syncDatePanel(false);
+        syncDatePanel(false);
       }
       resetText();
     }
@@ -457,33 +521,22 @@
     layer.style,
     semantic?.styles.popup.root
   ].filter(Boolean).join(';') || undefined);
-  const datePopupStyle = untrack(() =>
-    time && !rootTimeProps ? undefined : createOverlayStyle(() => [popupThemeStyle]));
-
-  // Authored declarations follow the positioning declarations and update on the same panel.
-  function attachPopupStyle(node: HTMLElement) {
-    return datePopupStyle
-      ? datePopupStyle.attach(node) : connectComponentTheme(node, popupThemeStyle, ['z-index']);
-  }
-
   const container = createPickerPopup(() => ({
-    open: visible,
     reference: rootElement,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupThemeStyle
-  }));
-  let dateTimeTarget = untrack(() => container.target);
-  $effect.pre(() => {
-    const target = container.target;
-    if (target !== dateTimeTarget) {
-      dateTimeTarget = target;
-      dateTimeScroll.clear();
-    }
-    else if (visible && mode !== 'time' && (!showTime || mode !== 'date')) {
-      dateTimeScroll.clear();
-    }
-    else if (!visible) untrack(() => dateTimePanel?.captureScroll());
+  }), {
+    get open() { return visible; },
+    get shown() { return shown; },
+    get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
+    get rootPrefix() { return rootPrefix; },
+    get enabled() { return tokens.token.motion; }
   });
+
+  const timeScroll = createPickerTimeScrollMemory(() => ({
+    open: visible, target: container.target, mode, clock: Boolean(time),
+    showTime: Boolean(showTime), replacement: Boolean(panelReplacement)
+  }), () => dateTimePanel?.captureScroll());
   $effect(() => {
     nativeElement = rootElement;
     return () => { nativeElement = undefined; };
@@ -566,7 +619,9 @@
       }
       else {
         untrack(() => {
-          if (retainedDateSelection) {
+          // A controlled close can finish while the editor still owns native focus.
+          const datetimeDraft = open === false && showTime && dirty && draftSource === 'panel';
+          if (retainedDateSelection || datetimeDraft) {
             dateSelectionInteraction.trigger(0, 'popupClose');
           }
           else {
@@ -579,26 +634,24 @@
   });
   $effect(() => {
     const opened = visible;
-    if (time && opened) {
-      const selection = replacementSelection[0];
-      const next = !panelWasOpen && defaultPickerValue ? defaultPickerValue
-        : !defaultPickerValue ? selection : null;
-      if (next) untrack(() => syncTimePickerValue(next, 'reset'));
+    if (resetsOpenTimePanel) {
+      // Changing a callback owner alone must preserve the viewed time.
+      void timeResetDate;
+      void timeResetTemplate;
+      syncTimePanel(!panelWasOpen);
     }
     panelWasOpen = opened;
   });
   $effect(() => {
     const surface = popup;
     const anchor = rootElement;
-    if (!visible || !surface || !anchor) {
+    if (!container.present || !surface || !anchor) {
       return;
     }
-    return untrack(() => connectPickerPopup(surface, anchor, () => ({
+    return untrack(() => container.connect(surface, anchor, () => ({
       placement: actualPlacement, popupAlign, builtinPlacements
     }), {
-      applyPosition: datePopupStyle
-        ? position => untrack(() => datePopupStyle.position(position)) : undefined,
-      preserveFocus: event => keepPickerEditorFocus(event, surface,
+      preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onVisibilityChange: next => {
         shown = next;
@@ -634,19 +687,27 @@
     }
   });
   function valid(next: DateType | null) {
-    if (time) {
-      return Boolean(next && fields.isValidate(next)
-        && !timePickerDateDisabled(next, time)
-        && !pickerTimeDisabled(next, { showTime: clock, disabledTime }));
-    }
-    return Boolean(
-      next && fields.isValidate(next)
-      && !pickerDateDisabled(next, { minDate, maxDate, disabledDate }, picker, actualLocale.locale)
-      && !pickerTimeDisabled(
-        next,
-        { showTime, disabledTime }
-      )
-    );
+    return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
+  }
+  function validationRules() {
+    const timeProps = time;
+    const timeBounds = timeProps && {
+      minDate: timeProps.minDate,
+      maxDate: timeProps.maxDate,
+      disabledDate: timeProps.disabledDate?.bind(timeProps)
+    };
+    return {
+      timeBounds,
+      dateBounds: { minDate, maxDate, disabledDate },
+      timeRules: { showTime: timeBounds ? clock : showTime, disabledTime },
+      picker, locale: actualLocale.locale
+    };
+  }
+  /** Checks constraints using either the live picker or the settings retained by an action. */
+  function selectionIsAllowed(next: DateType, rules: ReturnType<typeof validationRules>) {
+    const disabled = rules.timeBounds ? timePickerDateDisabled(next, rules.timeBounds)
+      : pickerDateDisabled(next, rules.dateBounds, rules.picker, rules.locale);
+    return !disabled && !pickerTimeDisabled(next, rules.timeRules);
   }
   function requestOpen(next: boolean, options?: { preserveDraft?: boolean; opened?: boolean; }) {
     if (blocked || (options?.opened ?? visible) === next) {
@@ -661,7 +722,23 @@
     }
     if (open === undefined)
       internalOpen = next;
+    if (!next) closeRevision++;
     onOpenChange?.(next);
+  }
+
+  /** Keeps the close request available even if the owner removes the picker during a callback. */
+  function captureClose(opened?: boolean) {
+    const notify = onOpenChange?.bind(callbackOwner);
+    return { opened, wasOpen: opened ?? visible, notify, revision: closeRevision };
+  }
+  function completeClose(close: ReturnType<typeof captureClose>) {
+    if (!destroyed) {
+      requestOpen(false, { opened: close.opened });
+    }
+    else if (close.wasOpen && close.revision === closeRevision) {
+      closeRevision++;
+      close.notify?.(false);
+    }
   }
 
   /** When cancelling a selection set, the close event precedes restoring the tags. */
@@ -676,6 +753,9 @@
   }
 
   function resetText() {
+    if (destroyed) {
+      return;
+    }
     retainedDateSelection = undefined;
     text = formatPicker(mergedValue, actualLocale.locale, formats);
     dirty = false;
@@ -685,8 +765,39 @@
     const changed = time ? !timePickerSameValue(next, draft)
       : !dates.sameValue(next, draft);
     draft = next;
-    if (changed)
+    if (!changed) return;
+
+    publishScalarAction(() => {
       onCalendarChange?.(next, formatPicker(next, actualLocale.locale, formats), { source });
+    });
+  }
+
+  /** Removing a focused panel control can fire blur before onDestroy runs. */
+  function publishScalarAction(publish: () => void) {
+    const previous = publishingOwnerAction;
+    publishingOwnerAction = true;
+    try {
+      publish();
+    }
+    finally {
+      publishingOwnerAction = previous;
+    }
+  }
+  function captureValueChange(previous: DateType | null) {
+    return {
+      previous, compare: time ? timePickerSameValue : dates.sameValue,
+      notify: onChange?.bind(callbackOwner), locale: actualLocale.locale, formats
+    };
+  }
+  /** Publishes a value already selected by an action after the picker has been removed. */
+  function notifyRemovedChange(
+    next: DateType | null,
+    publication: ReturnType<typeof captureValueChange>,
+    changed = !publication.compare(next, publication.previous)
+  ) {
+    if (changed) {
+      publication.notify?.(next, formatPicker(next, publication.locale, publication.formats));
+    }
   }
   function commit(next: DateType | null, accepted?: DateType | null) {
     if (!time) dateSelectionInteraction.reset();
@@ -694,8 +805,14 @@
       return false;
     }
     const previous = accepted === undefined ? mergedValue : accepted;
-    const changed = time ? !timePickerSameValue(next, previous) : !dates.sameValue(next, previous);
+    const publication = captureValueChange(previous);
+    const changed = !publication.compare(next, previous);
     setDraft(next, time ? 'time' : 'date');
+    if (destroyed) {
+      notifyRemovedChange(next, publication, changed);
+      return true;
+    }
+
     if (time && standaloneTime) {
       internalValue = next;
     }
@@ -705,7 +822,7 @@
     dirty = false;
     if (changed)
       onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!time) void tick().then(resetText);
+    if (!destroyed && !time) void tick().then(resetText);
     return true;
   }
   /** Single-value confirmation replaces the accepted list with one date. */
@@ -763,19 +880,30 @@
     const opened = visible;
     const retained = retainedDateSelection;
     const calendarDate = picker === 'date';
+    const close = captureClose(opened);
+    const publication = captureValueChange(accepted === undefined ? mergedValue : accepted);
+    const rules = validationRules();
     onOk?.(selected);
+    if (destroyed) {
+      if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
+        notifyRemovedChange(selected, publication);
+        completeClose(close);
+      }
+      return;
+    }
     if (retained) {
       dateSelectionInteraction.trigger(
         0, 'confirm', undefined, (_index, all) => submitDraftSelection(all, accepted, opened)
       );
       return;
     }
+    const currentClose = captureClose(opened);
     if (!commit(selected, accepted)) {
       return;
     }
 
-    requestOpen(false, { opened });
-    if (calendarDate && (!preserveInvalidOnBlur || !invalid)) {
+    completeClose(currentClose);
+    if (!destroyed && calendarDate && (!preserveInvalidOnBlur || !invalid)) {
       // If the owner rejects a controlled value, closing returns the calendar to the accepted date.
       if (value !== undefined && !visible && draft !== mergedValue) {
         setDraft(mergedValue, 'date');
@@ -805,8 +933,19 @@
     if (!draft && clock.defaultOpenValue) {
       timeInteraction.trigger(0, 'panel-intermediate', [clock.defaultOpenValue]);
     }
-    if (draft) {
-      onOk?.(draft);
+    const selected = draft;
+    if (selected) {
+      const close = captureClose(opened);
+      const publication = captureValueChange(accepted === undefined ? mergedValue : accepted);
+      const rules = validationRules();
+      onOk?.(selected);
+      if (destroyed) {
+        if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
+          notifyRemovedChange(selected, publication);
+        }
+        completeClose(close);
+        return;
+      }
     }
     timeInteraction.trigger(0, 'confirm', undefined,
       (_index, all) => submitTimeSelection(all, () => commit(draft, accepted), opened));
@@ -818,6 +957,7 @@
       return;
     }
 
+    const close = captureClose(opened);
     if (submit) {
       submit();
     }
@@ -827,29 +967,55 @@
     else {
       commit(draft);
     }
-    requestOpen(false, { opened });
+    completeClose(close);
   }
   function syncDatePanel(opening: boolean) {
-    if (defaultPickerValue && !opening) {
-      return;
-    }
-    const selectedDate = multipleOptions ? multiplePicker.values[0] : draft;
-    let next = defaultPickerValue ?? selectedDate ?? now;
-    if (!defaultPickerValue) {
-      if (minDate && dates.isAfter(minDate, next)) next = minDate;
-      if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
-    }
-    setDatePanel(next, 'reset');
+    panelUpdates.reset(() => untrack(() => {
+      if (destroyed || time || !visible || (defaultPickerValue && !opening)) return;
+      const selectedDate = multipleOptions ? multiplePicker.values[0] : draft;
+      let next = defaultPickerValue ?? selectedDate ?? now;
+      if (!defaultPickerValue) {
+        if (minDate && dates.isAfter(minDate, next)) next = minDate;
+        if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
+      }
+      setDatePanel(next, 'reset');
+    }));
   }
-  function setDatePanel(
-    next: DateType,
-    source: 'reset' | 'panel',
-    event?: { previous: DateType; mode: DatePickerMode }
-  ) {
+
+  /** Computes the reset after a synchronous owner update has settled the panel value. */
+  function syncTimePanel(opening: boolean) {
+    panelUpdates.reset(() => untrack(() => {
+      if (destroyed || !time || !visible) return;
+      const template = defaultPickerValue;
+      const next = template ? (opening ? template : null) : replacementSelection[0];
+      if (next) syncTimePickerValue(next, 'reset');
+    }));
+  }
+  function setDatePanel(next: DateType, source: PickerPanelUpdateSource, event?: PanelSnapshot) {
     const previous = event?.previous ?? panel;
-    if (pickerValue === undefined) internalPanel = next;
-    if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale))
+    if (pickerValue == null) internalPanel = next;
+    if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale)) {
       onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
+    }
+  }
+
+  /** Retains the panel date and its handler from the start of the action. */
+  function capturePanelChoice(event: PanelSnapshot) {
+    const timeProps = time;
+    const hasTime = Boolean(showTime);
+    const selectionMode = picker;
+    const locale = actualLocale.locale;
+    const notify = timeProps ? timeProps.onPickerValueChange?.bind(timeProps)
+      : onPickerValueChange?.bind(callbackOwner);
+
+    return (next: DateType) => {
+      if (!destroyed && pickerValue == null) internalPanel = next;
+      const samePanelDate = timeProps ? dates.sameTime(event.previous, next)
+        : samePickerPanelValue(event.previous, next, hasTime, selectionMode, locale);
+      if (!samePanelDate) {
+        publishScalarAction(() => notify?.(next, { source: 'panel', mode: event.mode }));
+      }
+    };
   }
   function navigate(next: DateType) {
     if (authoredMode || time) {
@@ -869,7 +1035,7 @@
     const target = minDate && dates.isBefore(dates.endOf(next, 'month'), minDate)
       ? minDate
       : maxDate && dates.isAfter(dates.startOf(next, 'month'), maxDate) ? maxDate : next;
-    if (pickerValue === undefined)
+    if (pickerValue == null)
       internalPanel = target;
     onPickerValueChange?.(target, { source: 'panel', mode });
     onPanelChange?.(target, mode);
@@ -885,20 +1051,22 @@
       changeReplacementMode(next, viewDate);
       return;
     }
-    if (providedMode !== undefined) {
-      const headerDate = mode === 'date' || mode === 'week' ? viewDate : undefined;
-      if (headerDate) {
-        setDatePanel(headerDate, 'panel');
+
+    const date = viewDate ?? datePanelValue;
+    if (viewDate && (mode === 'date' || mode === 'week')) {
+      const notifyMode = onPanelChange?.bind(callbackOwner);
+      setDatePanel(viewDate, 'panel');
+      if (destroyed) {
+        notifyMode?.(date, next);
+        return;
       }
-      publishMode(next, viewDate ?? datePanelValue);
-      return;
     }
-    publishMode(next, picker === 'date' ? panel : viewDate ?? datePanelValue);
+    publishMode(next, date);
   }
   function selectPanelMode(
     next: DatePickerMode,
     date: DateType,
-    event: { previous: DateType; mode: DatePickerMode }
+    event: PanelSnapshot
   ) {
     // PickerPanel.triggerModeChange(viewDate) sets the view again before the mode event.
     setDatePanel(date, 'panel', event);
@@ -906,20 +1074,36 @@
   }
   function selectIntermediateDate(
     date: DateType,
-    event: { previous: DateType; mode: DatePickerMode },
+    event: PanelSnapshot,
     source: 'date' | 'time' = 'date'
   ) {
     const nextMode = nextPickerPanelMode(picker, event.mode);
-    retainedDateSelection = providedMode !== undefined ? 'panel' : undefined;
-    draftSource = 'panel';
-    setDraft(date, source);
-    text = formatPicker(date, actualLocale.locale, formats);
-    dirty = true;
+    const publishPanel = capturePanelChoice(event);
+    let notifyMode = nextMode ? onPanelChange?.bind(callbackOwner) : undefined;
 
-    // Both React setters use one snapshot of the previous panel.
-    setDatePanel(date, 'panel', event);
-    if (nextMode) {
-      selectPanelMode(nextMode, date, event);
+    function updatePanel() {
+      if (nextMode && !destroyed) notifyMode = onPanelChange?.bind(callbackOwner);
+      publishPanel(date);
+    }
+
+    retainedDateSelection = picker === 'date' || providedMode !== undefined ? 'panel' : undefined;
+    draftSource = 'panel';
+    panelUpdates.deferResets(() => setDraft(date, source));
+    if (!destroyed) {
+      text = formatPicker(date, actualLocale.locale, formats);
+      dirty = true;
+    }
+
+    updatePanel();
+    if (!nextMode) return;
+
+    // Advancing the mode repeats the request through the initiating panel handler.
+    updatePanel();
+    if (destroyed) {
+      notifyMode?.(date, nextMode);
+    }
+    else {
+      publishMode(nextMode, date);
     }
   }
   function selectDate(next: DateType) {
@@ -934,14 +1118,8 @@
     const event = { previous: panel, mode };
     retainedDateSelection = undefined;
     dateSelectionInteraction.trigger(0, 'panel-intermediate');
-    if (mode !== picker && (picker !== 'date' || providedMode !== undefined)) {
+    if (mode !== picker) {
       selectIntermediateDate(next, event);
-      return;
-    }
-    if (picker === 'date' && mode !== 'date') {
-      internalPanel = next;
-      onPickerValueChange?.(next, { source: 'panel', mode });
-      changeMode(mode === 'decade' ? 'year' : mode === 'year' ? 'month' : 'date');
       return;
     }
     const base = draft ?? datePanelValue;
@@ -955,16 +1133,39 @@
     if (pickerDateDisabled(candidate, restrictions, picker, actualLocale.locale)) {
       return;
     }
+
+    selectScalarDate(candidate, event);
+  }
+
+  /** A cell selection may still need to submit and close after its calendar callback. */
+  function selectScalarDate(candidate: DateType, event: PanelSnapshot) {
+    const publishPanel = capturePanelChoice(event);
+    const removedSubmission = !confirm && !showTime ? {
+      close: captureClose(), change: captureValueChange(mergedValue), rules: validationRules()
+    } : undefined;
     draftSource = 'panel';
-    setDraft(candidate, 'date');
-    text = formatPicker(candidate, actualLocale.locale, formats);
-    dirty = true;
-    if (!confirm && !showTime && commit(candidate)) {
-      requestOpen(false);
-      if (picker === 'date') input?.focus();
+    panelUpdates.deferResets(() => setDraft(candidate, 'date'));
+
+    if (destroyed) {
+      if (removedSubmission && fields.isValidate(candidate)
+        && selectionIsAllowed(candidate, removedSubmission.rules)) {
+        notifyRemovedChange(candidate, removedSubmission.change);
+        completeClose(removedSubmission.close);
+      }
     }
-    setDatePanel(candidate, 'panel', picker !== 'date' || providedMode !== undefined
-      ? event : undefined);
+    else {
+      text = formatPicker(candidate, actualLocale.locale, formats);
+      dirty = true;
+      if (!confirm && !showTime) {
+        const close = captureClose();
+        const committed = panelUpdates.deferResets(() => commit(candidate));
+        if (committed) {
+          completeClose(close);
+          if (!destroyed && picker === 'date') input?.focus();
+        }
+      }
+    }
+    publishPanel(candidate);
   }
   /** Navigating panel levels retains the current set of selected periods. */
   function selectMultipleDate(value: DateType) {
@@ -988,8 +1189,15 @@
       return;
     }
     if (time) {
-      stageTimeSelection(value);
-      syncTimePickerValue(value, 'panel');
+      if (multipleOptions) {
+        stageTimeSelection(value);
+        syncTimePickerValue(value, 'panel');
+      }
+      else {
+        const publishPanel = capturePanelChoice({ previous: panel, mode });
+        panelUpdates.deferResets(() => stageTimeSelection(value));
+        publishPanel(value);
+      }
       return;
     }
     retainedDateSelection = undefined;
@@ -1024,26 +1232,27 @@
     timeInteraction.trigger(0, 'panel-intermediate', [value]);
   }
 
-  /** Saves the view date snapshot for the second setter when changing modes. */
-  function setReplacementValue(next: DateType, event = { previous: panel, mode }) {
-    if (time) {
-      syncTimePickerValue(next, 'panel', event);
-    }
-    else {
-      setDatePanel(next, 'panel', event);
-    }
-  }
-
   function navigateReplacement(next: DateType) {
     const event = { previous: panel, mode };
-    setReplacementValue(next, event);
-    (time?.onPanelChange ?? onPanelChange)?.(next, event.mode);
+    const retainedModeHandler = time?.onPanelChange ?? onPanelChange;
+    const publishPanel = capturePanelChoice(event);
+    publishPanel(next);
+
+    const currentModeHandler = destroyed
+      ? retainedModeHandler : time?.onPanelChange ?? onPanelChange;
+    currentModeHandler?.(next, event.mode);
   }
 
   function changeReplacementMode(next: DatePickerMode, date?: DateType) {
     const shown = date ?? replacementValue;
     if (date) {
-      setReplacementValue(date);
+      const notifyMode = time?.onPanelChange ?? onPanelChange;
+      const publishPanel = capturePanelChoice({ previous: panel, mode });
+      publishPanel(date);
+      if (destroyed) {
+        notifyMode?.(shown, next);
+        return;
+      }
     }
     publishReplacementMode(next, shown);
   }
@@ -1056,16 +1265,63 @@
     (time?.onPanelChange ?? onPanelChange)?.(date, next);
   }
 
+  /** Retains automatic submission while the owner still supplies the editor and its rules. */
+  function retainReplacementSubmission(date: DateType) {
+    const close = captureClose();
+    const publication = captureValueChange(mergedValue);
+    const { dateBounds, picker: selectionMode, locale: selectionLocale, timeRules } = validationRules();
+    const { disabledDate: checkDate, ...limits } = dateBounds;
+    const disabled = checkDate?.bind(callbackOwner);
+
+    return () => {
+      if (fields.isValidate(date) && !disabled?.(date, { type: selectionMode })
+        && !pickerDateDisabled(date, limits, selectionMode, selectionLocale)
+        && !pickerTimeDisabled(date, timeRules)) {
+        notifyRemovedChange(date, publication, !timePickerSameValue(date, publication.previous));
+      }
+      completeClose(close);
+    };
+  }
+
+  function selectReplacementDate(
+    date: DateType,
+    currentMode: DatePickerMode,
+    source: 'panel-final' | 'panel-intermediate'
+  ) {
+    const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
+      ? retainReplacementSubmission(date) : undefined;
+    retainedDateSelection = 'panel';
+    dirty = true;
+    if (currentMode === 'time') {
+      panelUpdates.deferResets(() => setDraft(date, 'time'));
+      if (destroyed) return;
+    }
+
+    const outcome = dateSelectionInteraction.trigger(0, source, [date]);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
+    if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
+  }
+
   /** The panel already built the complete value, including the precise time and calendar day. */
   function selectReplacement(date: DateType) {
     const event = { previous: panel, mode };
     const terminal = event.mode === terminalMode;
     const nextMode = nextPickerPanelMode(terminalMode, event.mode);
     const source = terminal && !showTime ? 'panel-final' : 'panel-intermediate';
+    const publishPanel = capturePanelChoice(event);
+    let notifyMode = nextMode ? time?.onPanelChange ?? onPanelChange : undefined;
+
+    function updatePanel() {
+      if (nextMode && !destroyed) notifyMode = time?.onPanelChange ?? onPanelChange;
+      publishPanel(date);
+    }
 
     draftSource = 'panel';
     if (time) {
-      if (!multipleOptions || terminal) {
+      if (!multipleOptions) {
+        panelUpdates.deferResets(() => stageTimeSelection(date));
+      }
+      else if (terminal) {
         stageTimeSelection(date);
       }
     }
@@ -1073,15 +1329,18 @@
       if (terminal) multiplePicker.select(date);
     }
     else {
-      retainedDateSelection = 'panel';
-      dirty = true;
-      if (event.mode === 'time') setDraft(date, 'time');
-      dateSelectionInteraction.trigger(0, source, [date]);
-      text = formatPicker(draft, actualLocale.locale, formats);
+      selectReplacementDate(date, event.mode, source);
     }
-    setReplacementValue(date, event);
-    if (nextMode) {
-      setReplacementValue(date, event);
+
+    updatePanel();
+    if (!nextMode) return;
+
+    // The mode transition repeats the date request through the initiating handler.
+    updatePanel();
+    if (destroyed) {
+      notifyMode?.(date, nextMode);
+    }
+    else {
       publishReplacementMode(nextMode, date);
     }
   }
@@ -1152,6 +1411,7 @@
         onkeydown?.(event);
       }
       if (event.defaultPrevented || event.isComposing || blocked) {
+        onKeyDown?.(event);
         return false;
       }
       void keyboardAction(event, maskKey);
@@ -1163,86 +1423,133 @@
     event: PickerEditorEvent<KeyboardEvent>,
     maskKey?: PickerMaskSharedKey
   ) {
-    if (time) {
-      if (event.key === 'Tab') {
-        timeInteraction.trigger(0, 'keyboard-submit-weak');
-      }
-      else if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        timeInteraction.trigger(0, 'esc');
-        requestOpen(false);
-      }
-      else if (event.key === 'Enter') {
-        event.preventDefault();
-        const closed = !visible;
-        if (maskKey ? maskKey.enterValid : parsePicker(text, actualLocale.locale, formats))
-          timeInteraction.trigger(0, 'keyboard-submit');
-        if (closed) requestOpen(true);
-      }
-      else if (event.key === 'ArrowDown' && !maskKey) {
-        event.preventDefault();
-        requestOpen(true);
-        await tick();
-        focusTimePanel();
-      }
+    if (event.key === 'Enter') {
+      confirmEditorOnEnter(event, maskKey);
       return;
     }
     if (event.key === 'Escape') {
-      if (visible || retainedDateSelection) {
-        event.preventDefault();
-        event.stopPropagation();
-        dateSelectionInteraction.trigger(0, 'esc');
+      cancelEditorOnEscape(event);
+      return;
+    }
+    if (event.key === 'Tab') {
+      confirmEditorOnTab();
+      onKeyDown?.(event);
+      return;
+    }
+
+    onKeyDown?.(event);
+    if (event.defaultPrevented || event.key !== 'ArrowDown' || maskKey) {
+      return;
+    }
+    if (time || picker === 'date' || providedMode !== undefined) {
+      event.preventDefault();
+      requestOpen(true);
+      await tick();
+      if (time) {
+        focusTimePanel();
+      }
+      else {
+        const date = dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale);
+        focusPickerPanel(popup, mode, date);
+      }
+    }
+  }
+
+  /** Confirms usable text before the callback. Only the fallback open is cancellable here. */
+  function confirmEditorOnEnter(
+    event: PickerEditorEvent<KeyboardEvent>,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const opened = visible;
+    if (time) {
+      const parsed = maskKey ? maskKey.enterValid : parsePicker(text, actualLocale.locale, formats);
+      if (parsed) {
+        timeInteraction.trigger(0, 'keyboard-submit');
+      }
+    }
+    else if (retainedDateSelection) {
+      const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
+      if (maskKey ? maskKey.enterValid : parsed) {
+        dateSelectionInteraction.trigger(0, 'keyboard-submit');
+      }
+    }
+    else if (opened || dirty && text !== '') {
+      submitCalendarEditor(maskKey);
+    }
+    else if (parsePicker(text, actualLocale.locale, formats)) {
+      dateSelectionInteraction.reset();
+    }
+
+    onKeyDown?.(event);
+    const openPanel = !opened && !event.defaultPrevented;
+    // The picker owns Enter even when the editor is a textarea or belongs to a form.
+    event.preventDefault();
+    if (openPanel) {
+      requestOpen(true);
+    }
+  }
+
+  /** Selector rollback precedes the callback, and the close request follows it. */
+  function cancelEditorOnEscape(event: PickerEditorEvent<KeyboardEvent>) {
+    const closePanel = Boolean(time || visible || retainedDateSelection);
+    if (time) {
+      timeInteraction.trigger(0, 'esc');
+    }
+    else if (closePanel) {
+      dateSelectionInteraction.trigger(0, 'esc');
+    }
+    else {
+      dateSelectionInteraction.reset();
+    }
+
+    onKeyDown?.(event);
+    if (closePanel) {
+      event.preventDefault();
+      event.stopPropagation();
+      requestOpen(false);
+    }
+  }
+
+  /** Tab first confirms the current selection, then lets the browser move focus. */
+  function confirmEditorOnTab() {
+    if (time) {
+      timeInteraction.trigger(0, 'keyboard-submit-weak');
+    }
+    else if (retainedDateSelection) {
+      dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
+    }
+    else if (dirty && draft) {
+      if (invalid || !text && confirm) {
+        // A rejected edit keeps the accepted value. Native blur still owns text cleanup.
+        dateSelectionInteraction.reset();
         requestOpen(false);
       }
       else {
-        dateSelectionInteraction.reset();
+        submitCalendarEditor();
       }
     }
-    else if (event.key === 'Tab') {
-      if (retainedDateSelection) {
-        dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
-      }
-      else if (draft) dateSelectionInteraction.reset();
+    else if (draft) {
+      // An untouched editor leaves the open panel in the native tab order.
+      dateSelectionInteraction.reset();
     }
-    else if (event.key === 'Enter' && retainedDateSelection) {
-      event.preventDefault();
-      const closed = !visible;
-      const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
-      if (maskKey ? maskKey.enterValid : parsed) dateSelectionInteraction.trigger(0, 'keyboard-submit');
-      if (closed) requestOpen(true);
+  }
+
+  /** A rejected typed candidate must never submit an older valid internal draft. */
+  function submitCalendarEditor(maskKey?: PickerMaskSharedKey) {
+    if (maskKey && !maskKey.enterValid) {
+      return;
     }
-    else if (event.key === 'Enter') {
-      event.preventDefault();
-      if (!visible) {
-        if (parsePicker(text, actualLocale.locale, formats)) dateSelectionInteraction.reset();
-        requestOpen(true);
-      }
-      else {
-        if (maskKey && !maskKey.enterValid) {
-          return;
-        }
-        if ((picker === 'date' || picker === 'quarter' || picker === 'week') && dirty
-          && draftSource === 'input' && text !== '' && !quarterInputValue) {
-          return;
-        }
-        if (picker === 'date' && dirty && draftSource === 'input' && text !== '' && invalid) {
-          return;
-        }
-        const next = text ? draft : null;
-        if (!text || valid(next)) {
-          commit(next);
-          requestOpen(false);
-        }
+    const typed = dirty && draftSource === 'input' && text !== '';
+    if (typed && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
+      if (!quarterInputValue || picker === 'date' && invalid) {
+        return;
       }
     }
-    else if (event.key === 'ArrowDown' && (picker === 'date' || providedMode !== undefined)
-      && !maskKey) {
-      event.preventDefault();
-      if (!visible)
-        requestOpen(true);
-      await tick();
-      focusPickerPanel(popup, mode, dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale));
+
+    const next = text ? draft : null;
+    if (!text || valid(next)) {
+      commit(next);
+      requestOpen(false);
     }
   }
   function editorInput(event: PickerEditorEvent<Event>) {
@@ -1250,9 +1557,10 @@
       inputChange(event.currentTarget.value);
     }
   }
-  function editorClick() {
-    if (!time) {
-      requestOpen(true);
+  /** Keeps the native input callback on the editor, before the click reaches the selector. */
+  function editorClick(event: PickerEditorEvent<MouseEvent>) {
+    if (isPickerInputEvent(event)) {
+      onclick?.call(event.currentTarget, event);
     }
   }
   function editorFocus(event: PickerEditorEvent<FocusEvent>) {
@@ -1267,13 +1575,35 @@
     if (isPickerInputEvent(event)) {
       onfocus?.(event);
     }
+    onFocus?.(event, {});
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
+    // Removal can fire native blur while the props of the connected editor are paused.
     if (isPickerInputEvent(event)) {
-      onblur?.(event);
+      committedNativeBlur?.(event);
     }
+    committedEditorBlur?.(event, {});
     blurWithin(event);
+  }
+
+  /** Panel descendants use the container as currentTarget, including a custom panel. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
+    focused = true;
+    onFocus?.(event, {});
+  }
+
+  /** Report the actual blur even if focus transfers to another element in the picker. */
+  function panelFocusOut(event: DatePickerFocusEvent) {
+    if (publishingOwnerAction || destroyed) {
+      committedPanelBlur?.(event, {});
+      return;
+    }
+    if (time && !rootTimeProps) return;
+    if (visible) {
+      restoreDisabledPickerPanelFocus(event);
+    }
+    onBlur?.(event, {});
   }
 
   /** Standard and custom editors share the same events. */
@@ -1318,6 +1648,7 @@
         ))) {
       return;
     }
+    const authoredControl = pickerBlurredAuthoredControl(event, popup);
     queueMicrotask(() => {
       // A removed component no longer owns focus or the derived editor ref.
       const root = rootElement;
@@ -1329,7 +1660,9 @@
         return;
       }
       const active = popup ? getPopupActiveElement(popup) : editor.ownerDocument.activeElement;
-      if (panelFocus.moving && (!active || active === editor.ownerDocument.body)
+      const lostFocus = !active || active === editor.ownerDocument.body;
+      const removedControl = visible && authoredControl?.isConnected === false;
+      if (lostFocus && (panelFocus.moving || removedControl)
         || active && (root.contains(active) || popup?.contains(active))) {
         return;
       }
@@ -1357,11 +1690,11 @@
   }
   function syncTimePickerValue(
     next: DateType,
-    source: 'reset' | 'panel',
+    source: PickerPanelUpdateSource,
     event = { previous: panel, mode }
   ) {
     const { previous } = event;
-    if (pickerValue === undefined) internalPanel = next;
+    if (pickerValue == null) internalPanel = next;
     if (!dates.sameTime(previous, next)) {
       time?.onPickerValueChange?.(next, { source, mode: event.mode });
     }
@@ -1426,8 +1759,9 @@
   /** Commits the draft from a preset or custom panel when the interaction ends. */
   function submitDraftSelection(all: boolean, accepted?: DateType | null, opened?: boolean) {
     if (all) {
+      const close = captureClose(opened);
       if (draft) submitDateSelection(draft, accepted);
-      requestOpen(false, { opened });
+      completeClose(close);
     }
   }
   function submitDateSelection(next: DateType, accepted?: DateType | null) {
@@ -1444,13 +1778,59 @@
     if (changed) onChange?.(next, formatPicker(next, actualLocale.locale, formats));
     return true;
   }
-  function handleRootClick(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement; }) {
-    if ((!time && !multipleOptions) || blocked) {
+  /** A completed selector click opens the panel without moving focus within the field. */
+  function handleRootClick(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (!pickerSelectorEventPath(event, popup)) {
       return;
     }
-    if (!rootElement?.contains(event.currentTarget.ownerDocument.activeElement)) input?.focus();
-    requestOpen(true);
-    if (time) (time.onclick ?? time.onClick)?.(event);
+    if (!blocked) {
+      const root = event.currentTarget;
+      if (!root.contains(getPopupActiveElement(root))) {
+        input?.focus();
+      }
+      requestOpen(true);
+    }
+
+    if (time && !rootTimeProps) {
+      if (!blocked) (time.onclick ?? time.onClick)?.(event);
+    }
+    else {
+      onClick?.(event);
+    }
+  }
+  /** Pressing an adornment keeps the editor focused until the click is complete. */
+  function handleRootMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    const path = pickerSelectorEventPath(event, popup);
+    if (!path) {
+      return;
+    }
+    if (!input || !path.includes(input)) {
+      event.preventDefault();
+    }
+    onMouseDown?.(event);
+  }
+  /** Refocuses a surviving editor before reporting the original clear action. */
+  function clearSelection(event: MouseEvent) {
+    event.stopPropagation();
+    const close = captureClose();
+    const notifyClear = onClear?.bind(callbackOwner);
+    if (time) {
+      timeInteraction.reset();
+    }
+    if (multipleOptions) {
+      multiplePicker.clear();
+    }
+    else {
+      if (!time && hoverValue) {
+        hoverValue = null;
+        retainedDateSelection = undefined;
+      }
+      commit(null);
+    }
+
+    completeClose(close);
+    if (!destroyed) input?.focus();
+    notifyClear?.();
   }
   /** Moves focus into the custom panel or to its first available time cell. */
   function focusTimePanel() {
@@ -1473,7 +1853,9 @@
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
     onkeydown?.(event);
-    if (event.defaultPrevented || event.isComposing || blocked) {
+    const skipPickerUpdate = event.defaultPrevented || event.isComposing || blocked;
+    onKeyDown?.(event);
+    if (skipPickerUpdate || event.defaultPrevented) {
       return;
     }
     if (time && event.key === 'Escape' && visible) {
@@ -1565,7 +1947,9 @@
 </script>
 <style>
   [data-picker-popup] {
-    position:fixed;
+    position:var(--ant-overlay-position, fixed);
+    min-width:var(--ant-picker-popup-anchor-width, 0px);
+    max-width:var(--ant-picker-popup-max-width, none);
     margin:0;
     padding:0;
     border:0;
@@ -1609,20 +1993,20 @@
     dateOperations={dates}
     classNames={dateSemantic?.classes.popup}
     styles={dateSemantic?.styles.popup}
-    {picker}
+    picker={renderedPanel.picker}
     {showWeek}
     {...navigationIcons}
     prefixCls={prefix}
-    {panel}
-    timeTemplate={time ? panel : clock.defaultOpenValue}
-    selected={multipleOptions ? null : draft}
-    multipleValues={multipleOptions ? multiplePicker.values : undefined}
-    hovered={hoverValue ?? (multipleOptions ? null : draft)}
+    panel={renderedPanel.date}
+    timeTemplate={time ? renderedPanel.date : renderedPanel.timeTemplate}
+    selected={renderedPanel.values ? null : renderedPanel.selected}
+    multipleValues={renderedPanel.values}
+    hovered={renderedPanel.hovered}
     onHover={time && calendarMode !== 'date' ? handleTimeHover : handleDateCellHover}
     preserveDisabledHover
     direction={config.direction}
     mode={calendarMode}
-    controlledMode={providedMode !== undefined}
+    periodNavigation={renderedPanel.controlledMode || calendarMode !== renderedPanel.picker}
     locale={timeLocale ?? panelLocale}
     {cellRender}
     restrictions={time ? { minDate, maxDate, disabledDate: replacementDisabled } : restrictions}
@@ -1633,10 +2017,13 @@
   />
 {/snippet}
 {#snippet datePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  {@const { mode: panelMode, withTime, dateTime, confirm: panelConfirm, showDateNow: showCurrent } = renderedPanel}
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
           {#each presets as preset, index (index)}<li onmouseenter={() => handleDateHover(datePresetValue(preset))} onmouseleave={() => handleDateHover(null)}>
-            <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}{:else}{preset.label}{/if}</button>
+            <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}
+            {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+            {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button>
           </li>{/each}
         </ul></div>{/if}
         <div><div class={[`${prefix}-panel`,
@@ -1645,22 +2032,22 @@
         {#if panelReplacement}
           <PickerPanelReplacement panel={panelReplacement} context={replacementContext()}
             dateCell={cellRender} />
-        {:else}<div class={showTime && mode === 'date'
+        {:else}<div class={withTime && panelMode === 'date'
             ? `${prefix}-datetime-panel`
             : undefined}>
-          {#if mode !== 'time'}{@render dateCalendar(mode)}{/if}
-          {#if mode === 'time' || showTime && mode === 'date'}
+          {#if panelMode !== 'time'}{@render dateCalendar(panelMode)}{/if}
+          {#if dateTime}
             <DatePickerTimePanel
               dateOperations={dates}
               classNames={dateSemantic?.classes.popup}
               styles={dateSemantic?.styles.popup}
               bind:this={dateTimePanel}
-              scrollMemory={dateTimeScroll}
+              scrollMemory={timeScroll}
               prefixCls={prefix}
-              value={draft ?? datePanelValue}
-              selectedValue={draft}
+              value={renderedPanel.dateTimeValue}
+              selectedValue={renderedPanel.selected}
               config={clock}
-              showColumns={Boolean(showTime)}
+              showColumns={withTime}
               format={timeFormat}
               locale={panelLocale}
               {now}
@@ -1671,24 +2058,25 @@
             />
           {/if}
         </div>{/if}</div>
-        {#if renderExtraFooter || confirm || showDateNow}
+        {#if renderExtraFooter || panelConfirm || showCurrent}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}>{@render renderExtraFooter(mode)}</div>{/if}
-          {#if (confirm || showTime) && (confirm || showDateNow)}<ul class={`${prefix}-ranges`}>
-            {#if showDateNow}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
+          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}
+            data-picker-authored-content>{@render renderExtraFooter(mode)}</div>{/if}
+          {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
                 const next = validPickerTime(adapter.getNow(), clock, disabledTime);
                 if (commit(next)) {
                   requestOpen(false);
                   input?.focus();
                 }
-              }}>{showTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
-            {#if confirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+              }}>{withTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={multipleOptions ? !multiplePicker.canConfirm : !valid(draft)} onclick={() => {
                 finish(true);
-                input?.focus();
+                if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
-          </ul>{:else if showDateNow}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
+          </ul>{:else if showCurrent}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
               const next = validPickerTime(adapter.getNow());
               if (commit(next))
                 requestOpen(false);
@@ -1698,7 +2086,8 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
-  <div class={`${prefix}-panel-layout`}>
+  {@const { mode: panelMode, confirm: panelConfirm, showTimeCurrent: showCurrent } = renderedPanel}
+  <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if time?.presets?.length}
       <div data-picker-presets class={`${prefix}-presets`}><ul>
         {#each time.presets as preset, index (index)}
@@ -1710,7 +2099,8 @@
               onmouseleave={() => handleTimeHover(null)}
               onclick={() => selectPreset(preset)}
             >{#if typeof preset.label === 'function'}{@render preset.label()}
-            {:else}{preset.label}{/if}</button>
+            {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
+            {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button>
           </li>
         {/each}
       </ul></div>
@@ -1724,31 +2114,31 @@
         {#if panelReplacement}
           <PickerPanelReplacement panel={panelReplacement} context={replacementContext()}
             dateCell={cellRender} timeCell={timeCellRender} />
-        {:else if mode === 'date'}
+        {:else if panelMode === 'date'}
           <div class={`${prefix}-datetime-panel`}>
-            {@render dateCalendar(mode)}
+            {@render dateCalendar(panelMode)}
             {@render timePanelBody()}
           </div>
-        {:else if mode !== 'time'}
-          {@render dateCalendar(mode)}
+        {:else if panelMode !== 'time'}
+          {@render dateCalendar(panelMode)}
         {:else}
           {@render timePanelBody()}
         {/if}
       </div>
-      {#if confirm || showTimeCurrent || time?.renderExtraFooter}
+      {#if panelConfirm || showCurrent || time?.renderExtraFooter}
         <div
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
         >
           {#if time?.renderExtraFooter}
-            <div class={`${prefix}-footer-extra`}>
+            <div class={`${prefix}-footer-extra`} data-picker-authored-content>
               {#if rootTimeProps || timeMultipleProps || panelReplacement || authoredMode}
                 {@render time.renderExtraFooter(mode)}
               {:else}{@render time.renderExtraFooter()}{/if}
             </div>
           {/if}
-          {#if confirm || showTimeCurrent}<ul class={`${prefix}-ranges`}>
-            {#if showTimeCurrent}<li class={`${prefix}-now`}><button
+          {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><button
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={time && timePickerDateDisabled(now, time)}
@@ -1760,7 +2150,7 @@
                 if (commit(next)) requestOpen(false);
               }}
             >{actualLocale.now}</button></li>{/if}
-            {#if confirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={multipleOptions && replacementSelection.length
                 ? !multiplePicker.canConfirm : !valid(clockValue)}
               onclick={() => finish(true)}
@@ -1775,8 +2165,10 @@
 
 {#snippet timePanelBody()}
   {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
-    value={clockValue}
-    pickerValue={panel}
+    value={renderedPanel.clockValue}
+    pickerValue={renderedPanel.date}
+    scrollMemory={timeScroll}
+    scrollActive={visible}
     config={clock}
     locale={timeLocale}
     {now}
@@ -1799,38 +2191,7 @@
       type="button"
       data-picker-clear class={`${prefix}-clear`}
       aria-label={actualLocale.clear}
-      onpointerdown={event => event.preventDefault()}
-      onclick={event => {
-        if (multipleOptions) {
-          event.stopPropagation();
-          if (time) {
-            timeInteraction.reset();
-          }
-          multiplePicker.clear();
-          requestOpen(false);
-          input?.focus();
-          onClear?.();
-          return;
-        }
-        if (!time && hoverValue) {
-          hoverValue = null;
-          retainedDateSelection = undefined;
-          commit(null);
-          requestOpen(false);
-          input?.focus();
-          onClear?.();
-          return;
-        }
-        if (time) {
-          event.stopPropagation();
-          timeInteraction.reset();
-        }
-        commit(null);
-        if (!time) onClear?.();
-        requestOpen(false);
-        input?.focus();
-        if (time) onClear?.();
-      }}
+      onclick={clearSelection}
     >{#if typeof clearContent === 'function'}{@render clearContent()}
     {:else if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
@@ -1847,12 +2208,14 @@
       {#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}{#if time}<PickerClockIcon />{:else}<PickerCalendarIcon />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}
     </span>
   {/if}
-{/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} role={time ? 'presentation' : 'group'} style={
-    componentTheme.style || time || semantic?.styles.root
-      ? [componentTheme.style, semantic?.styles.root, style].filter(Boolean).join(';')
-      : style}
+{/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
+  bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
+  role={time ? 'presentation' : 'group'} style={rootStyle}
   dir={config.direction} onfocusout={blurWithin}
-  onclick={time || multipleOptions ? handleRootClick : undefined}
+  onclick={handleRootClick}
+  onmousedown={handleRootMouseDown}
+  onmouseenter={onMouseEnter}
+  onmouseleave={onMouseLeave}
   class={[
       `${prefix} ant-picker-css-var`,
       componentTheme.className,
@@ -1917,13 +2280,16 @@
       autocomplete="off"
       disabled={blocked}
       readonly
+      {onclick}
       onkeydown={multipleKeyboard}
       onfocus={event => {
         focused = true;
         onfocus?.(event);
+        onFocus?.(event, {});
       }}
       onblur={event => {
         onblur?.(event);
+        onBlur?.(event, {});
         blurWithin(event);
       }}
     />
@@ -1941,23 +2307,28 @@
   </div>
   {/if}
   {#if !time || multipleOptions}{@render clearButton()}{/if}
-</div><NoCompactStyle>{#key container.target}{#if visible}
-    {@const initialPopupStyle = untrack(() => popupThemeStyle)}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-picker-${generatedId}`} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={!shown} onfocusout={blurWithin} class={[
+</div><NoCompactStyle>{#key container.target}{#if container.present}
+    {@const initialPopupStyle = untrack(() => container.style)}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-picker-${generatedId}`} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={!shown} inert={!visible} onfocusout={blurWithin} class={[
         `${prefix}-dropdown ant-picker-css-var`,
         componentTheme.className,
         config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
         popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
+        container.frame.className,
         semantic?.classes.popup.root,
         time && rootClassName
       ]} style={initialPopupStyle}
-      {@attach attachPopupStyle} {@attach container.portal}>
+      {@attach container.attachStyle} {@attach container.attachMotion} {@attach container.portal}>
       {#if time}
         <div
           class={[`${prefix}-panel-container`,
             (panelReplacement || mode !== 'time') && `${prefix}-${replacementMode}-panel-container`,
             semantic?.classes.popup.container]}
           style={semantic?.styles.popup.container}
+          tabindex="-1"
+          data-picker-authored-content={time.panelRender ? true : undefined}
+          onfocusin={rootTimeProps ? panelFocusIn : undefined}
+          onfocusout={panelFocusOut}
         >
           {#if time.panelRender}{@render time.panelRender(timePanelLayout)}
           {:else}{@render timePanelLayout()}{/if}
@@ -1967,7 +2338,9 @@
         class={[`${prefix}-panel-container`,
           panelReplacement && `${prefix}-${replacementMode}-panel-container`,
           dateSemantic?.classes.popup.container]}
-        style={dateSemantic?.styles.popup.container} tabindex="-1">
+        style={dateSemantic?.styles.popup.container} tabindex="-1"
+        data-picker-authored-content={panelRender ? true : undefined}
+        onfocusin={panelFocusIn} onfocusout={panelFocusOut}>
         {#if panelRender}{@render panelRender(datePanelLayout)}
         {:else}{@render datePanelLayout()}{/if}
       </div>

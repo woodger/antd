@@ -4,8 +4,9 @@ CheckboxGroup collects several checkboxes into one array field.
 `CheckboxGroupProps<Value>` and `CheckboxGroupOption<Value>` support string,
 number, and boolean. Options accepts primitives or objects of the form
 `{ value, label, disabled?, id?, title?, className?, style?, required?, onChange? }`.
-A primitive uses String for its label. Label accepts a string, number, or snippet,
-and style is a CSS string. Nullish entries and values are skipped.
+A primitive uses String for its label. Label accepts a string, number, or snippet.
+The group and option styles accept CSS objects and CSS text. An option style
+applies after the inherited Checkbox styles. Nullish entries and values are skipped.
 
 ```svelte
 <script lang="ts">

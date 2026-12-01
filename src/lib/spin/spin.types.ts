@@ -1,10 +1,11 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type SpinSize = 'small' | 'medium' | 'large';
 export type SpinContent = string | number | Snippet | null | boolean;
-export type SpinSemanticSlots = Partial<Record<
-  'root' | 'section' | 'indicator' | 'description' | 'container', string
+export type SpinSemanticSlots<Value = string> = Partial<Record<
+  'root' | 'section' | 'indicator' | 'description' | 'container', Value
 >>;
 export interface SpinSemanticInfo {
   props: SpinProps & { spinning: boolean; fullscreen: boolean; percent?: number; };
@@ -13,6 +14,7 @@ export interface SpinIndicatorInfo {
   percent?: number;
   prefixCls: string;
   class: string;
+  /** CSS text for a native style attribute. */
   style?: string;
 }
 /** Passive snippet; previous snippets without arguments are also supported. */
@@ -42,11 +44,11 @@ export interface SpinProps extends Omit<
   'aria-hidden'?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: SpinSemanticSlots
     | ((info: SpinSemanticInfo) => SpinSemanticSlots | undefined);
-  styles?: SpinSemanticSlots
-    | ((info: SpinSemanticInfo) => SpinSemanticSlots | undefined);
+  styles?: SpinSemanticSlots<CSSStyle>
+    | ((info: SpinSemanticInfo) => SpinSemanticSlots<CSSStyle> | undefined);
   nativeElement?: HTMLDivElement;
   ref?: SpinRef;
 }

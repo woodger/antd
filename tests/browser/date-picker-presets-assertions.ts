@@ -35,9 +35,6 @@ export interface DatePickerPresetsDisposal {
 }
 const nonDOMCallbacks = new Set(['calendar', 'change', 'open', 'clear', 'panel', 'picker-value', 'ok']);
 export type DatePickerPresetsRenderer = 'vite-hmr' | 'no-hmr';
-const scopes: Record<DatePickerPresetsRenderer, string> = {
-  'vite-hmr': 's-GskOj-VeaTxB', 'no-hmr': 'svelte-1wa7vy5'
-};
 const counters = {
   measured: false, observers: null, mutations: null, frames: null, timers: null, ports: null
 };
@@ -282,15 +279,36 @@ export interface DatePickerPresetsPhysical {
   presets: DatePickerPresetNode[]; authoredLabels: DatePickerPresetNode[];
   popups: Array<{ allElements: DatePickerPresetNode[] }>;
 }
+
+// Live HMR scope varies with the checkout path. Historical row captures keep the recorded scope.
+function presetScopeClass(
+  elements: DatePickerPresetNode[],
+  renderer: DatePickerPresetsRenderer,
+  recordedScope?: string
+) {
+  const container = elements.find(node => attribute(node, 'data-picker-presets') !== null);
+  const classes = recordedScope === undefined
+    ? attribute(container ?? null, 'class')?.split(/\s+/) ?? []
+    : [recordedScope];
+  const format = renderer === 'vite-hmr' ? /^s-[A-Za-z0-9_-]{12}$/ : /^svelte-[a-z0-9]+$/;
+  const scopes = classes.filter(name => format.test(name));
+
+  assert.equal(scopes.length, 1, 'One compiled scope class on the preset container');
+  return scopes[0];
+}
+
 export function verifyDatePickerPresetsPhysical(
   native: DatePickerPresetsPhysical,
   source: DatePickerPresetsPhysical,
   label: string,
-  renderer: DatePickerPresetsRenderer
+  renderer: DatePickerPresetsRenderer,
+  recordedScope?: string
 ) {
-  const scopeClass = scopes[renderer];
   assert.equal(native.presets.length, source.presets.length);
   const elements = native.popups.flatMap(popup => popup.allElements);
+  const scopeClass = native.presets.length
+    ? presetScopeClass(elements, renderer, recordedScope)
+    : undefined;
   for (const [index, row] of native.presets.entries()) {
     const original = source.presets[index];
     assert.equal(row.tag, 'LI');

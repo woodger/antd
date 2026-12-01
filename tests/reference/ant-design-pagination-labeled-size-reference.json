@@ -1,0 +1,1074 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcPagination": "1.4.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "captureSha256": "4046a56480050917caf3862d1a394c8cb7de9e4492b7bd3ec0c652ae8edd2cfd",
+    "repeatSha256": "4046a56480050917caf3862d1a394c8cb7de9e4492b7bd3ec0c652ae8edd2cfd",
+    "sveltePrimitiveBaseline": "580b359b1e0ce74e4243ea1fdc147b9464dfc294"
+  },
+  "scenario": "Compare a built-in Pagination size changer with a Select returned by components.sizeChanger. The custom React adapter supplies a labeled value to Select and passes the chosen object value back to Pagination as a number. Both channels keep their original options and callback payloads.",
+  "raw": [
+    {
+      "sample": {
+        "id": "built-in-labeled",
+        "local": "labeled",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": [
+        "Warning: `value` should in shape of `{ value: string | number, label?: ReactNode }` when you set `labelInValue` to `true`"
+      ]
+    },
+    {
+      "sample": {
+        "id": "built-in-multiple",
+        "local": "local",
+        "mode": "multiple",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              [
+                10,
+                20
+              ],
+              [
+                {
+                  "value": 10,
+                  "label": "Local ten"
+                },
+                {
+                  "value": 20,
+                  "label": "Local twenty"
+                }
+              ]
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ]
+          ]
+        }
+      ],
+      "diagnostics": [
+        "Warning: `value` should be array when `mode` is `multiple` or `tags`"
+      ]
+    },
+    {
+      "sample": {
+        "id": "built-in-tags",
+        "local": "local",
+        "mode": "tags",
+        "choose": "Local twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "NaN",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": null,
+          "range": "NaN-NaN/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty",
+            "NaN"
+          ],
+          "events": [
+            [
+              "size",
+              4,
+              "NaN"
+            ],
+            [
+              "pager-change",
+              4,
+              "NaN"
+            ],
+            [
+              "select-change",
+              [
+                10,
+                20
+              ],
+              [
+                {
+                  "value": 10,
+                  "label": "Local ten"
+                },
+                {
+                  "value": 20,
+                  "label": "Local twenty"
+                }
+              ]
+            ],
+            [
+              "select",
+              20,
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ]
+          ]
+        }
+      ],
+      "diagnostics": [
+        "Warning: `value` of Option should not use number type when `mode` is `tags` or `combobox`.",
+        "Warning: `value` should be array when `mode` is `multiple` or `tags`"
+      ]
+    }
+  ],
+  "counterpart": [
+    {
+      "sample": {
+        "id": "labeled",
+        "local": "labeled",
+        "choose": "Local twenty",
+        "repeat": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local ten",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "Local twenty",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": 20
+              },
+              {
+                "value": 20,
+                "label": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "sample": {
+        "id": "labeled-mapped",
+        "local": "labeled-mapped",
+        "choose": "Local twenty",
+        "repeat": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "sample": {
+        "id": "labeled-held",
+        "local": "labeled-mapped",
+        "choose": "Local twenty",
+        "total": 35,
+        "controlled": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "4",
+          "range": "31-35/35",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Local ten",
+            "Local twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Local size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "local",
+          "page": "2",
+          "range": "11-20/35",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "active",
+              "20"
+            ],
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              2,
+              20
+            ],
+            [
+              "select-change",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Local twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Local twenty"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "sample": {
+        "id": "labeled-provider",
+        "context": "labeled-mapped-provider",
+        "choose": "Provider twenty",
+        "search": "twenty"
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "label": "Provider size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": false,
+          "open": false,
+          "options": [],
+          "events": []
+        },
+        {
+          "step": "open",
+          "label": "Provider size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Provider ten",
+            "Provider twenty"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "10"
+            ]
+          ]
+        },
+        {
+          "step": "search",
+          "label": "Provider size",
+          "selected": "10",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "31-40/200",
+          "focused": true,
+          "open": true,
+          "options": [
+            "Provider twenty"
+          ],
+          "events": [
+            [
+              "search",
+              "twenty"
+            ],
+            [
+              "active",
+              "20"
+            ]
+          ]
+        },
+        {
+          "step": "choose",
+          "label": "Provider size",
+          "selected": "20",
+          "disabled": false,
+          "ownerClass": "provider",
+          "page": "4",
+          "range": "61-80/200",
+          "focused": true,
+          "open": false,
+          "options": [],
+          "events": [
+            [
+              "size",
+              4,
+              20
+            ],
+            [
+              "pager-change",
+              4,
+              20
+            ],
+            [
+              "select-change",
+              {
+                "label": "Provider twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Provider twenty"
+              }
+            ],
+            [
+              "select",
+              {
+                "label": "Provider twenty",
+                "value": "20"
+              },
+              {
+                "size": "20",
+                "caption": "Provider twenty"
+              }
+            ],
+            [
+              "active",
+              "20"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "primitive": {
+    "sample": {
+      "id": "provider-search",
+      "context": "mapped-provider",
+      "choose": "Provider twenty",
+      "search": "twenty"
+    },
+    "frames": [
+      {
+        "step": "initial",
+        "label": "Provider size",
+        "selected": "10",
+        "disabled": false,
+        "ownerClass": "provider",
+        "page": "4",
+        "range": "31-40/200",
+        "focused": false,
+        "open": false,
+        "options": [],
+        "events": []
+      },
+      {
+        "step": "open",
+        "label": "Provider size",
+        "selected": "10",
+        "disabled": false,
+        "ownerClass": "provider",
+        "page": "4",
+        "range": "31-40/200",
+        "focused": true,
+        "open": true,
+        "options": [
+          "Provider ten",
+          "Provider twenty"
+        ],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "10"
+          ]
+        ]
+      },
+      {
+        "step": "search",
+        "label": "Provider size",
+        "selected": "10",
+        "disabled": false,
+        "ownerClass": "provider",
+        "page": "4",
+        "range": "31-40/200",
+        "focused": true,
+        "open": true,
+        "options": [
+          "Provider twenty"
+        ],
+        "events": [
+          [
+            "search",
+            "twenty"
+          ],
+          [
+            "active",
+            "20"
+          ]
+        ]
+      },
+      {
+        "step": "choose",
+        "label": "Provider size",
+        "selected": "20",
+        "disabled": false,
+        "ownerClass": "provider",
+        "page": "4",
+        "range": "61-80/200",
+        "focused": true,
+        "open": false,
+        "options": [],
+        "events": [
+          [
+            "size",
+            4,
+            20
+          ],
+          [
+            "pager-change",
+            4,
+            20
+          ],
+          [
+            "select-change",
+            "20",
+            {
+              "size": "20",
+              "caption": "Provider twenty"
+            }
+          ],
+          [
+            "select",
+            "20",
+            {
+              "size": "20",
+              "caption": "Provider twenty"
+            }
+          ],
+          [
+            "active",
+            "20"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "diagnostics": []
+  },
+  "nativePrimitive": {
+    "profile": {
+      "id": "provider-search",
+      "context": "mapped-provider",
+      "search": "twenty",
+      "choose": "Provider twenty"
+    },
+    "frames": [
+      {
+        "step": "open",
+        "open": "true",
+        "range": "31-40/200",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            10
+          ]
+        ]
+      },
+      {
+        "step": "search",
+        "open": "true",
+        "range": "31-40/200",
+        "events": [
+          [
+            "search",
+            "twenty"
+          ],
+          [
+            "active",
+            20
+          ]
+        ]
+      },
+      {
+        "step": "choose",
+        "open": "false",
+        "range": "61-80/200",
+        "events": [
+          [
+            "size",
+            4,
+            20
+          ],
+          [
+            "pager-change",
+            4,
+            20
+          ],
+          [
+            "value",
+            20
+          ],
+          [
+            "select-change",
+            20,
+            {
+              "size": "20",
+              "caption": "Provider twenty"
+            }
+          ],
+          [
+            "select",
+            20,
+            {
+              "size": "20",
+              "caption": "Provider twenty"
+            }
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            20
+          ]
+        ]
+      }
+    ],
+    "diagnostics": []
+  }
+}

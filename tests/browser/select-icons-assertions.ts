@@ -292,7 +292,9 @@ export function verifyIconCalls(
     );
   }
 }
-const scopeClass = (name: string) => name.startsWith('svelte-') || /^s-[A-Za-z0-9]+$/.test(name);
+// vite-plugin-svelte emits a twelve-character filename hash using the base64url alphabet.
+const scopeClass = (name: string) =>
+  name.startsWith('svelte-') || /^s-[A-Za-z0-9_-]{12}$/.test(name);
 function attrs(n: SelectIconNode) {
   return n.attributes.map(([name, value]) => [name, name === 'class' ? value.split(/\s+/).filter(c => !scopeClass(c)).join(' ') : value]);
 }
@@ -533,7 +535,7 @@ export function verifyIconNode(
   if (source.tag.toLowerCase() === 'svg') {
     if (boundary?.feedbackSVG) {
       const descendants = (html: string) => withoutCompilerComments(html).slice(html.indexOf('>') + 1)
-        .replace(/ class="(?:svelte-[^"]+|s-[A-Za-z0-9]+)"/g, '');
+        .replace(/ class="(?:svelte-[^"]+|s-[A-Za-z0-9_-]{12})"/g, '');
       assert.equal(
         descendants(actual.html),
         descendants(source.html),

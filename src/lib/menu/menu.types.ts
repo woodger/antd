@@ -1,13 +1,14 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSProperties, CSSStyle } from '../style/inline-style.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { MenuMotion } from './menu-motion.types';
 import type { RenderEmptyContent } from '../types';
 
 export type MenuMode = 'vertical' | 'horizontal' | 'inline';
 export type MenuTheme = 'light' | 'dark';
-export type MenuContent = string | number | Snippet;
+export type MenuContent = Exclude<RenderEmptyContent, undefined>;
 
 /** The crossing of the border of the point, the header or the whole branch. */
 export interface MenuHoverInfo {
@@ -24,8 +25,8 @@ export interface MenuItemIconInfo extends MenuItem {
   isSelected: boolean;
 }
 
-/** Draws the contents after the label and extra. Boolean and null do not create a knot. */
-export type MenuItemIcon = Snippet<[MenuItemIconInfo]> | string | number | boolean | null;
+/** Draws direct content or a state-aware snippet after the label and extra. */
+export type MenuItemIcon = Snippet<[MenuItemIconInfo]> | Exclude<MenuContent, Snippet>;
 
 /** Position of the surface relative to the heading, including offsets and edge handling. */
 export type MenuPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
@@ -33,27 +34,28 @@ export type MenuPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 /** Options for twisted menu prompts. The value false disconnects the total Tooltip. */
 export type MenuTooltip = Omit<TooltipProps, 'children'> | false;
 
-export type MenuSubMenuSlots = Partial<Record<
+export type MenuSubMenuSlots<Value = string> = Partial<Record<
   'item' | 'itemTitle' | 'list' | 'itemIcon' | 'itemContent',
-  string
+  Value
 >>;
-export type MenuPopupSlots = { root?: string; };
+export type MenuPopupSlots<Value = string> = { root?: Value; };
 export type MenuClassNames = MenuSubMenuSlots & {
   root?: string;
   popup?: string | MenuPopupSlots;
   subMenu?: MenuSubMenuSlots;
 };
-export type MenuStyles = MenuSubMenuSlots & {
-  root?: string;
-  popup?: MenuPopupSlots;
-  subMenu?: MenuSubMenuSlots;
+export type MenuStyles = MenuSubMenuSlots<CSSStyle> & {
+  root?: CSSStyle;
+  /** Use root for popup styling. Flat CSS keys are accepted by the upstream type. */
+  popup?: MenuPopupSlots<CSSStyle> & CSSProperties;
+  subMenu?: MenuSubMenuSlots<CSSStyle>;
 };
 export type MenuSemantic<T> = T | ((info: { props: MenuProps; }) => T | undefined);
 
 /** Menu settings in ConfigProvider. Your own record replaces your parent. */
 export interface MenuConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: MenuSemantic<MenuClassNames>;
   styles?: MenuSemantic<MenuStyles>;
   expandIcon?: MenuExpandIcon;
@@ -64,19 +66,19 @@ interface MenuCommon {
   /** Label of an item, group, or submenu with nested content. */
   label?: RenderEmptyContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
 }
 export interface MenuItem extends MenuCommon {
   /** Custom attribute items. Menu’s service markers take precedence. */
   [attribute: `data-${string}`]: unknown;
   type?: 'item';
   key: string | number;
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   /** The icon at the end of the line. Empty value uses the configuration of the branch or Menu. */
   itemIcon?: MenuItemIcon;
   extra?: MenuContent;
   /** The string also sets HTML title. False disables a hint for point. */
-  title?: MenuContent | false | null;
+  title?: MenuContent;
   disabled?: boolean;
   danger?: boolean;
   /** Line events are available at the included item. */
@@ -88,7 +90,7 @@ export interface MenuSubMenu extends MenuCommon {
   type?: 'submenu';
   key: string | number;
   children: readonly MenuItemType[];
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   /** An icon at the end of lines of descendants. False disables an inherited badge. */
   itemIcon?: MenuItemIcon;
   title?: string;
@@ -100,7 +102,7 @@ export interface MenuSubMenu extends MenuCommon {
   /** Displacement [x, y] in pixels. Replaces the offset of the selected position. */
   popupOffset?: readonly number[];
   /** Separate surface styles popup; styles.popup.root takes precedence. */
-  popupStyle?: string;
+  popupStyle?: CSSStyle;
   /** Redefines popupRender Menu for this branch. */
   popupRender?: MenuPopupRender;
   /** Redefines the icon of this substitution; false and null hide it. */
@@ -147,7 +149,7 @@ export interface MenuExpandIconInfo extends MenuSubMenu {
   isOpen: boolean;
   disabled: boolean;
 }
-export type MenuExpandIcon = Snippet<[MenuExpandIconInfo]> | false | null;
+export type MenuExpandIcon = Snippet<[MenuExpandIconInfo]> | Exclude<MenuContent, Snippet>;
 
 export interface MenuClickInfo {
   key: string;
@@ -161,8 +163,9 @@ export interface MenuSelectInfo extends MenuClickInfo {
 /** Wood navigation points with links, selection, submenu and keyboard. */
 export interface MenuProps extends Omit<
   HTMLAttributes<HTMLUListElement>,
-  'children' | 'onselect'
+  'children' | 'onselect' | 'style'
 > {
+  style?: CSSStyle;
   /** Local prefix of all parts of Menu and popup; an empty line inherits ConfigProvider. */
   prefixCls?: string;
   items?: readonly MenuItemType[];
@@ -177,7 +180,7 @@ export interface MenuProps extends Omit<
   /** Leaves all the items in the horizontal Menu line. */
   disabledOverflow?: boolean;
   /** Overflow button content. Defaults to the ellipsis icon. */
-  overflowedIndicator?: MenuContent | false | null;
+  overflowedIndicator?: MenuContent;
   /** The class of the pop-up list of unincluded items. */
   overflowedIndicatorPopupClassName?: string;
   selectedKeys?: readonly string[];
@@ -215,11 +218,11 @@ export interface MenuProps extends Omit<
   /** Semantic classes accumulate after classes from ConfigProvider.menu. */
   classNames?: MenuSemantic<MenuClassNames>;
   /**
-   * CSS lines for semantic slots. For the root order of layers: provider styles.root, provider
-   * style, local styles.root, local style. The nested slots are replaced entirely.
+   * CSS text or objects for each slot. The root layers apply provider styles.root, provider style,
+   * local styles.root, and local style in order. Nested styles replace the corresponding slot.
    */
   styles?: MenuSemantic<MenuStyles>;
-  /** Submenu expand icon. undefined inherits ConfigProvider.menu. */
+  /** Submenu expand content. undefined inherits ConfigProvider.menu in an ordinary Menu. */
   expandIcon?: MenuExpandIcon;
   /** Decorates pop-up changes, including a list of overflows. */
   popupRender?: MenuPopupRender;

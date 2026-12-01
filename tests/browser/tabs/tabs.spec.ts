@@ -323,6 +323,18 @@ test('Tabs reads defaultActiveKey once and keeps instance IDs independent', asyn
   expect(new Set(ids).size).toBe(ids.length);
 });
 
+test('Tabs resets a bound choice when its owner clears the key after activation', async ({ page }) => {
+  await tab(page, 'Gamma').click();
+  await expect(status(page, 'owner')).toHaveText('"gamma"');
+  await expect(tab(page, 'Gamma')).toHaveAttribute('aria-selected', 'true');
+
+  await page.getByRole('button', { name: 'Clear Tabs owner', exact: true }).click();
+
+  await expect(status(page, 'owner')).toHaveText('undefined');
+  await expect(tab(page, 'Alpha')).toHaveAttribute('aria-selected', 'true');
+  await expect(status(page, 'changes')).toHaveText('["gamma"]');
+});
+
 test(
   'Tabs honors click cancellation and ignores a tab removed by its click handler',
   async ({ page }) => {

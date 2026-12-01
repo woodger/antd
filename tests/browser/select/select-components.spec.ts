@@ -1,7 +1,11 @@
 import { test, expect } from '../test';
 import { prepareSelectSurface, drainSelectSurface } from '../select-surface-driver';
 import { selectIconsGeometry } from '../select-icons-cases.mjs';
-import { selectComponentsSamples, readSelectComponentsCase } from '../select-components-reference';
+import {
+  readSelectComponentsCase,
+  readSelectComponentsEditorLayout,
+  selectComponentsSamples
+} from '../select-components-reference';
 import { settleNativeSelectComponents, verifySelectComponentsPoint } from '../select-components-assertions';
 import type { ComponentProps } from 'svelte';
 import type SelectComponentsCase from '../fixtures/SelectComponentsCase.svelte';
@@ -11,7 +15,9 @@ for (const sample of selectComponentsSamples) test(`Select components complete O
   { page },
   testInfo
 ) => {
-  const source = readSelectComponentsCase(sample.id), flow = sample.id.startsWith('select-icons-components-flow-');
+  const source = readSelectComponentsCase(sample.id);
+  const editorLayout = readSelectComponentsEditorLayout(source);
+  const flow = sample.id.startsWith('select-icons-components-flow-');
   const trace: unknown[] = [], failures: string[] = [];
   await page.goto('/?fixture=select-components');
   await page.getByRole('combobox', { name: 'Select components sample', exact: true }).selectOption(sample.id);
@@ -34,7 +40,7 @@ for (const sample of selectComponentsSamples) test(`Select components complete O
   const verify = async (point: typeof source.initial, label: string) => {
     const actual = await settleNativeSelectComponents(page, flow);
     trace.push({ label, actual });
-    failures.push(...verifySelectComponentsPoint(actual, point, source, sample, label));
+    failures.push(...verifySelectComponentsPoint(actual, point, source, sample, label, editorLayout));
   };
   const editor = async () => {
     const handle = await capture.evaluateHandle(owner => owner.readRefs().editor);

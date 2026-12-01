@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { createBorderBeamRuntime } from './border-beam.dom';
@@ -53,8 +54,9 @@
         .join(';')
       : undefined,
     themeOrigin: tokens.enabled ? tokens.element : undefined,
-    contextStyle: config.borderBeam?.style,
-    style
+    // Read authored properties before the untracked DOM controller update.
+    contextStyle: mergeInlineStyleLayers(config.borderBeam?.style),
+    style: mergeInlineStyleLayers(style)
   });
 
   $effect(() => {

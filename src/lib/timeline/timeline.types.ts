@@ -1,9 +1,11 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { StepsDataContent, StepsItemSlots, StepsSemanticSlots } from '../steps/steps-data.engine';
+import type { CSSStyle } from '../style/inline-style.types';
+
 export type TimelineContent = StepsDataContent;
 export type TimelinePlacement = 'start' | 'end';
 export type TimelineMode = TimelinePlacement | 'alternate';
-export type TimelineSlots = Omit<StepsSemanticSlots, 'itemSubtitle'>;
+export type TimelineSlots<Value = string> = Omit<StepsSemanticSlots<Value>, 'itemSubtitle'>;
 export interface TimelineItem {
   key?: string | number;
   title?: TimelineContent;
@@ -13,9 +15,9 @@ export interface TimelineItem {
   loading?: boolean;
   icon?: TimelineContent;
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: StepsItemSlots;
-  styles?: StepsItemSlots;
+  styles?: StepsItemSlots<CSSStyle>;
 }
 /** Event tape with loading items, reverse and placement title/content. */
 export interface TimelineProps extends Omit<
@@ -34,10 +36,10 @@ export interface TimelineProps extends Omit<
   /** @defaultValue false */
   reverse?: boolean;
   classNames?: TimelineSlots | ((info: { props: TimelineProps; }) => TimelineSlots);
-  styles?: TimelineSlots | ((info: { props: TimelineProps; }) => TimelineSlots);
+  styles?: TimelineSlots<CSSStyle> | ((info: { props: TimelineProps; }) => TimelineSlots<CSSStyle>);
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLOListElement;
 }

@@ -142,13 +142,17 @@ for (const { profile, steps, unmounted, errors } of captures
               .toBe(expected.same);
             const tag = expected.tag ?? 'INPUT';
             const actual = await input.evaluate((field: HTMLInputElement | HTMLTextAreaElement) => ({
-              tag: field.tagName, readonly: field.readOnly,
-              selection: [field.selectionStart, field.selectionEnd]
+              tag: field.tagName, readonly: field.readOnly
             }));
             expect(actual.tag).toBe(tag);
             expect(actual.readonly).toBe(expected.readonly);
             if (profile.mask && expected.active) {
-              expect(actual.selection).toEqual(expected.selection);
+              // The mask restores the selected segment on the next animation frame.
+              await expect.poll(() => input.evaluate(
+                (field: HTMLInputElement | HTMLTextAreaElement) => [
+                  field.selectionStart, field.selectionEnd
+                ]
+              )).toEqual(expected.selection);
             }
           }
           expect(await readForm(page)).toEqual(values);

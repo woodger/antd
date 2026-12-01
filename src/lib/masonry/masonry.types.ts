@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { GridGutter, GridResponsive } from '../grid/grid.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type MasonryKey = string | number;
 export type MasonryContent = string | number | boolean | null | Snippet;
@@ -23,18 +24,18 @@ export type MasonryRenderInfo<Data = unknown> = MasonryItemType<Data> & {
   column: number;
 };
 
-export type MasonrySemanticSlots = Partial<Record<'root' | 'item', string>>;
+export type MasonrySemanticSlots<Value = string> = Partial<Record<'root' | 'item', Value>>;
 /** Semantic callbacks get Props with a permitted number of columns. */
-export type MasonrySemantic<Data = unknown> = MasonrySemanticSlots
-  | ((info: { props: MasonryProps<Data>; }) => MasonrySemanticSlots | undefined);
+export type MasonrySemantic<Data = unknown, Value = string> = MasonrySemanticSlots<Value>
+  | ((info: { props: MasonryProps<Data>; }) => MasonrySemanticSlots<Value> | undefined);
 
 /** Layer settings root/item; nested config is replaced entirely. */
 export interface MasonryConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   // The data type of the instance is unknown to the total ConfigProvider, as in upstream MasonryProps<any>.
   classNames?: MasonrySemantic<any>;
-  styles?: MasonrySemantic<any>;
+  styles?: MasonrySemantic<any, CSSStyle>;
 }
 
 /** Measurable layout of elements of different heights in the shortest columns. */
@@ -64,10 +65,10 @@ export interface MasonryProps<Data = unknown> {
   class?: string;
   rootClassName?: string;
   /** The local root style comes after semantic root, context and calculated height. */
-  style?: string;
+  style?: CSSStyle;
   classNames?: MasonrySemantic<Data>;
   /** Geometry of the cells comes after semantic item styles. */
-  styles?: MasonrySemantic<Data>;
+  styles?: MasonrySemantic<Data, CSSStyle>;
   /** bind:nativeElement returns root div and is purified at unmount. */
   nativeElement?: HTMLDivElement;
 }

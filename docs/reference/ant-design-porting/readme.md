@@ -192,11 +192,13 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 | `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
 | `DraggerProps` | Generic `UploadDraggerProps` |
 
-Cascader configurations retain the Svelte path segment type `string | number`.
-The upstream `ValueField` generic narrows segments by option field. The Svelte
-`OptionType` generic preserves the option data passed to `onChange` and snippets.
+Cascader and Panel infer path segments from the canonical or selected option
+field. Their automatic configuration types accept `ValueField` after
+`OptionType`. The Svelte `CascaderPath` default remains `string | number`.
+The `OptionType` generic preserves the option data passed to `onChange` and
+snippets.
 [Package type assertions](../../../tests/package/public-props-types.types.ts) ·
-[Cascader template](../../../tests/package/PublicCascaderProps.svelte)
+[Value field checks](../../../tests/package/cascader/cascader-field-values.types.ts)
 
 The deprecated type names follow their API replacements. Use `AnchorItem`,
 `BreadcrumbItem`, `CollapseItem`, and `TabsItem` with `items` in place of the

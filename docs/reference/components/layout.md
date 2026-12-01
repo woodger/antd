@@ -38,6 +38,11 @@ Sider defaults to `width=200`, `collapsedWidth=80`, `defaultCollapsed=false`,
 `min-width`, and `width` override `style` as upstream. Semantic `styles.root`
 precedes `style`, and `styles.body` applies to the children. `classNames` and
 `styles` accept a `root`/`body` object or a callback receiving `{ props }`.
+`style` on Layout and its sections, Sider's semantic styles, and
+`zeroWidthTriggerStyle` accept CSS text or objects. With a CSS object,
+calculated properties replace matching keys in their original order.
+`null` or `''` clears a value from an earlier authored layer.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-layout-css-object-reference.json) · [Browser and hydration test](../../../tests/browser/layout/layout-css-object.spec.ts)
 
 `collapsed` supports binding. `onCollapse(next, source)` is called on a click
 or responsive change with `source` set to `clickTrigger` or `responsive`.

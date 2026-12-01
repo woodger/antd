@@ -16,7 +16,7 @@ describe('Grid layout rules', () => {
     expect(result.classes).toEqual([
       'column-24', 'column-xs-12', 'column-xs-offset-0', 'column-xs-flex', 'column-md-24'
     ]);
-    expect(result.variables).toBe('--suitecustom-col-xs-flex:2 2 auto');
+    expect(result.variables).toEqual({ '--suitecustom-col-xs-flex': '2 2 auto' });
     expect(result.attributes).toEqual({
       'data-ant-col-span': '24', 'data-ant-col-xs-span': '12', 'data-ant-col-xs': '',
       'data-ant-col-md-span': '24', 'data-ant-col-md': ''
@@ -79,7 +79,9 @@ describe('Grid layout rules', () => {
           'ant-col-xxxl-flex'
         ]
       );
-      expect(result.variables).toBe('--ant-col-xs-flex:0 0 auto;--ant-col-xxxl-flex:0 0 120px');
+      expect(result.variables).toEqual({
+        '--ant-col-xs-flex': '0 0 auto', '--ant-col-xxxl-flex': '0 0 120px'
+      });
       expect(gridColClasses({ md: '12' }).classes).toEqual([]);
     }
   );

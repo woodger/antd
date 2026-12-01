@@ -1,0 +1,163 @@
+{
+  "source": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundle": "package/dist/antd.min.js",
+    "reactVersion": "18.3.1"
+  },
+  "api": [
+    "List",
+    "Search",
+    "Operation"
+  ],
+  "ssr": {
+    "search": {
+      "value": "Seed",
+      "placeholder": "Find text",
+      "disabled": false,
+      "customClass": true
+    },
+    "list": {
+      "query": "A",
+      "rows": [
+        {
+          "text": "Alpha",
+          "checked": true,
+          "disabled": false
+        }
+      ],
+      "count": "1/1 record",
+      "title": "Records",
+      "width": "195px"
+    },
+    "operation": {
+      "disabled": [
+        false,
+        true
+      ],
+      "labels": [
+        "Forward",
+        "Back"
+      ],
+      "leftActionIcon": "left",
+      "extraText": "Extra",
+      "marginTop": "7px"
+    },
+    "events": []
+  },
+  "browser": {
+    "search": {
+      "afterReset": "Edited",
+      "afterRejectedEdit": "Edited",
+      "afterRejectedClear": "Edited",
+      "valueAfterClear": "",
+      "clearRestoresFocus": true,
+      "afterRelease": "Local edit",
+      "events": [
+        "search:change:Edited",
+        "search:change:Rejected",
+        "search:clear",
+        "search:clear",
+        "search:change:Local edit"
+      ]
+    },
+    "list": {
+      "filtered": {
+        "query": "Be",
+        "rows": [
+          {
+            "text": "Beta",
+            "checked": false,
+            "disabled": false
+          }
+        ],
+        "count": "1 record",
+        "title": "Records",
+        "width": "195px"
+      },
+      "cleared": {
+        "query": "",
+        "rows": [
+          {
+            "text": "Alpha",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "text": "Beta",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "text": "Locked",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "count": "1/3 records",
+        "title": "Records",
+        "width": "195px"
+      },
+      "selectedAll": {
+        "query": "",
+        "rows": [
+          {
+            "text": "Alpha",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "text": "Beta",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "text": "Locked",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "count": "2/3 records",
+        "title": "Records",
+        "width": "195px"
+      },
+      "events": [
+        "item:0:false:0",
+        "filter:Be",
+        "item:b:true:b",
+        "filter:clear",
+        "all:0,b:true"
+      ]
+    },
+    "operation": {
+      "events": [
+        "custom:false",
+        "right:true",
+        "left:false"
+      ],
+      "rtlIcon": "right",
+      "disabled": [
+        true,
+        true
+      ],
+      "searchDisabled": true,
+      "customDisabled": [
+        true,
+        false
+      ],
+      "oneWay": {
+        "disabled": [
+          true
+        ],
+        "labels": [
+          "Forward"
+        ],
+        "leftActionIcon": null,
+        "extraText": "Extra",
+        "marginTop": "7px"
+      },
+      "oneWayKeepsSecondAction": true
+    }
+  }
+}

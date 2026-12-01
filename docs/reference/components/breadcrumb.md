@@ -19,7 +19,8 @@ the last item just a title.
 
 Breadcrumb uses `nav`, `ol`, and `li` elements and accepts items shaped as
 `{ key?, title?, href?, path?, menu? }`. `title`, `separator`, and
-`dropdownIcon` accept strings, numbers, booleans, and Snippets. Keep a title
+`dropdownIcon` accept strings, numbers, booleans, null, Snippets, and nested
+read-only arrays. Keep a title
 Snippet passive. Use `itemRender` for custom interactive elements. With the
 default renderer, `title=0` renders as `"0"`, and `true` becomes `"true"`
 after the upstream string conversion. `null`, `undefined`, `false`, and the
@@ -31,8 +32,9 @@ Name the landmark with `aria-label` or `aria-labelledby`.
 appends the segment to preceding paths as `href="#/" + paths.join('/')`.
 Empty segments are preserved and URLs are left unencoded. `path` overrides
 `href` only on the item that supplies it. An item with just `href` adds no
-segment. `title` substitutes all `:key` matches, leaving the original text
-for a falsy parameter. This behavior comes from `getPath` and
+segment. A scalar `title` substitutes all `:key` matches, leaving the original text
+for a falsy parameter. An array or Snippet renders its authored content directly.
+This behavior comes from `getPath` and
 `getBreadcrumbName` in 6.6.8. The `items` array replaces the React children
 syntax for `Breadcrumb.Item` and `Breadcrumb.Separator`.
 
@@ -56,30 +58,42 @@ an empty Snippet leaves the `li` in place. A React callback returning
 `classNames` and `styles` support `root`, `item`, and `separator`, as an
 object or a callback receiving `{ props }`. `ConfigProvider.breadcrumb`
 provides shared `class`, `style`, and semantic defaults. Classes accumulate.
-Root styles apply after component variables in this order: context
+`style` and the semantic styles accept CSS text or CSS objects.
+Object styles merge by property. An empty property clears an earlier
+declaration. Root styles apply after component variables in this order: context
 semantic, context plain, local semantic, and local plain. Item and separator
 styles apply to the `li`. Callbacks receive the resolved separator and the
 existing native defaults of the other props, including `params={}` when it
 is omitted. The original callback behavior with absent `params` is captured
-separately. [Raw reference](../../../tests/browser/fixtures/ant-design-breadcrumb-config-reference.json)
+separately. [Raw reference](../../../tests/browser/fixtures/ant-design-breadcrumb-config-reference.json) · [CSS object measurements](../../../tests/browser/fixtures/ant-design-breadcrumb-css-object-reference.json)
 
 The concrete type of `params` and `itemRender` is preserved. Configuration
 accepts the same semantic callbacks as the local props. The pinned
 `BreadcrumbItem.tsx` leaves `item.style` unused, and Svelte preserves that
 behavior. Use `styles.item` or `itemRender` for item styles.
 
-`menu.items` accepts `key`, `title`, `label`, `path`, `disabled`,
-`danger`, and `onClick`. `label` takes precedence over `title`. A truthy
+`menu` takes `BreadcrumbMenuProps` and forwards the supported Dropdown
+menu settings, including selected keys, `selectable`, `multiple`,
+`onSelect`, and `triggerSubMenuAction`. `menu.items` accepts commands,
+submenus, groups, and dividers. Commands support the Menu row options,
+including `icon`, `extra`, `class`, and `onClick`.
+
+For top-level commands, `label` takes precedence over `title`. Both accept
+structured content. A truthy
 `path` is appended to the resolved parent href without adding a slash.
-Navigation uses `path`. The raw `menu.items.href` on its own creates no link
-in upstream and is unused here. `dropdownProps` passes to the current Svelte
-Dropdown with `placement=bottom` by default. `dropdownIcon` resolves from
-the local prop, then `ConfigProvider.breadcrumb.dropdownIcon`, then the
-standard arrow. `null` and `undefined` fall through, `false` hides it, and
-`0` renders. Native menu links retain their `href` and support Enter, Space,
-callbacks and `preventDefault`, typeahead, and disabled state. This adapts
-the earlier flat Dropdown. Support for arbitrary React Menu options is
-pending. Theme, compact mode, and RTL come from ConfigProvider.
+A top-level `href` without a `path` keeps the command unlinked, as in
+upstream. Nested items use the Dropdown menu entry contract.
+`dropdownProps` passes to Svelte Dropdown with `placement=bottom` by
+default. `dropdownIcon` resolves from the local prop, then
+`ConfigProvider.breadcrumb.dropdownIcon`, then the standard arrow.
+`null` and `undefined` fall through, `false` hides it, and `0` renders.
+Native links support Enter, Space, callbacks, typeahead, and disabled
+state. Selection, `preventDefault`, and popup behavior follow
+Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
+[Structured content tests](../../../tests/browser/breadcrumb/breadcrumb-content.spec.ts)
+[Dropdown menu](dropdown.md) ·
+[React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
+[Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
 
 `undefined` inherits the parent configuration record. An explicit object,
 including `{}`, replaces it in full. Updating styles, separator, icon, or

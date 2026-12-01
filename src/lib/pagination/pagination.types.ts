@@ -1,9 +1,10 @@
 import type { Snippet } from 'svelte';
-import type { ComponentSize, PaginationLocale, SelectOption } from '../types';
+import type { ComponentSize, PaginationLocale, RenderEmptyContent, SelectOption } from '../types';
 import type { SelectProps } from '../select/select.types';
+import type { CSSStyle } from '../style/inline-style.types';
 
 export type PaginationItemType = 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next';
-export type PaginationContent = string | number | boolean | null | Snippet;
+export type PaginationContent = Exclude<RenderEmptyContent, undefined>;
 
 export interface PaginationItemInfo {
   disabled: boolean;
@@ -23,25 +24,37 @@ export interface PaginationSizeChangerInfo {
   onChange: (value: number) => void;
 }
 
-/** Supported Select props; onChange preserves callback Ant Design. */
-export interface PaginationSizeChangerProps extends Omit<Partial<SelectProps<number>>, 'onChange'> {
-  onChange?: (value: number, option: SelectOption<number> | undefined) => void;
+/** Selectors accept numeric strings and records with custom field names. */
+export type PaginationSizeChangerOption = SelectOption<number | string>
+  | (Partial<SelectOption<number | string>> & Record<string, unknown>);
+
+type PaginationSizeCallbacks = Pick<
+  SelectProps<number, undefined, PaginationSizeChangerOption>,
+  'onValueChange' | 'onSelect' | 'onDeselect'
+>;
+
+/** The built-in Select can use labeled values while the pager reports numeric sizes. */
+export interface PaginationSizeChangerProps extends Omit<
+  Partial<SelectProps<number, undefined, PaginationSizeChangerOption, boolean>>,
+  keyof PaginationSizeCallbacks | 'onChange'
+>, PaginationSizeCallbacks {
+  onChange?: (value: number, option: PaginationSizeChangerOption | undefined) => void;
 }
 
-export interface PaginationSlots {
-  root?: string;
-  item?: string;
+export interface PaginationSlots<Value = string> {
+  root?: Value;
+  item?: Value;
 }
 
-export type PaginationSemantic = PaginationSlots
-  | ((info: { props: PaginationProps; }) => PaginationSlots | undefined);
+export type PaginationSemantic<Value = string> = PaginationSlots<Value>
+  | ((info: { props: PaginationProps; }) => PaginationSlots<Value> | undefined);
 
 /** General Pagination settings; local props take precedence. */
 export interface PaginationComponentConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: PaginationSemantic;
-  styles?: PaginationSemantic;
+  styles?: PaginationSemantic<CSSStyle>;
   showSizeChanger?: boolean | PaginationSizeChangerProps;
   /** @defaultValue 50 */
   totalBoundaryShowSizeChanger?: number;
@@ -93,7 +106,7 @@ export interface PaginationProps {
   jumpNextIcon?: PaginationContent;
   components?: { sizeChanger?: Snippet<[PaginationSizeChangerInfo]>; };
   classNames?: PaginationSemantic;
-  styles?: PaginationSemantic;
+  styles?: PaginationSemantic<CSSStyle>;
   rootClassName?: string;
   /** Pagination parts local prefix; empty string inherits ConfigProvider. */
   prefixCls?: string;
@@ -106,7 +119,7 @@ export interface PaginationProps {
   'aria-describedby'?: string;
   /** The former class applies to ul; semantic root corresponds to native nav. */
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   [attribute: `data-${string}`]: unknown;
   [attribute: `aria-${string}`]: unknown;
 }

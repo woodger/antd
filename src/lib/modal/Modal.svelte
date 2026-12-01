@@ -3,6 +3,8 @@
   // the modal state ends. Loading replaces content independently of visibility.
   import { flushSync, tick, untrack, type Snippet } from 'svelte';
   import { on } from 'svelte/events';
+  import RenderContent from '../RenderContent.svelte';
+  import { captureRenderContent } from '../render-content.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getModalPrefixCss } from './modal-prefix.engine';
@@ -14,6 +16,7 @@
   import { getModalLayout } from './modal-layout.engine';
   import { resolveModalPart, resolveModalSemantics, type ModalSemanticBody }
     from './modal-semantic.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useWatermarkPanel } from '../watermark/watermark-context';
@@ -25,7 +28,7 @@
   import type { CssMotionState } from '../motion/css-motion.dom';
   import type { CssMotionEvent } from '../motion/css-motion.types';
   import { getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
-  import type { ModalContent, ModalProps as ModalComponentProps } from './modal.types';
+  import type { ModalButtonProps, ModalContent, ModalProps as ModalComponentProps } from './modal.types';
   import ModalActionButton from './ModalActionButton.svelte';
   import ModalFooterScope from './ModalFooterScope.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -142,15 +145,24 @@
       zIndex: layer.zIndex
     }, provider);
   });
-  const wrapper = $derived(resolveModalPart<HTMLDialogElement>(
-    wrapProps, [wrapClassName, classes.wrapper], serializeInlineStyleLayers([layer.style, styles.wrapper])
-  ));
-  const dialogStyle = $derived(serializeInlineStyleLayers([
-    componentTheme.style, rootStyle, styles.root, wrapper.style, layout.variables
-  ]));
+  const wrapper = $derived.by(() => {
+    const wrapperStyle = mergeInlineStyleLayers(layer.style, styles.wrapper);
+    return resolveModalPart<HTMLDialogElement>(
+      wrapProps, [wrapClassName, classes.wrapper], wrapperStyle || undefined
+    );
+  });
+  const dialogStyle = $derived.by(() => {
+    const layoutStyle = serializeInlineStyleLayers([layout.variables]);
+    return inlineStyleText(
+      componentTheme.style, rootStyle, styles.root, wrapper.style, layoutStyle
+    ) || undefined;
+  });
   const dialogLabel = $derived(ariaLabel ?? wrapper.attributes['aria-label']);
   const dialogLabelledBy = $derived(ariaLabelledBy ?? wrapper.attributes['aria-labelledby']);
-  const semanticBody = $derived({ className: classes.body, style: styles.body });
+  const semanticBody = $derived({
+    className: classes.body,
+    style: inlineStyleText(styles.body) || undefined
+  });
   const body = $derived(resolveModalPart<HTMLDivElement>(
     bodyProps, [`${componentPrefix}-body`, !_renderSemanticContent && classes.body],
     _renderSemanticContent ? undefined : styles.body
@@ -158,8 +170,6 @@
   const watermarkPanel = useWatermarkPanel();
   const generatedId = $props.id();
   const titleId = `ant-modal-${generatedId}`;
-  let hasTitle = $derived(!_renderSemanticContent
-    && title !== undefined && title !== null && title !== false && title !== '');
   let dialog = $state<HTMLDialogElement>();
   let backdrop = $state<HTMLDivElement>();
   let backdropPointer: number | undefined;
@@ -174,6 +184,70 @@
   const preload = $derived(forceRender ?? (destroyOnHidden === undefined));
   const renderPanel = $derived(open || presented || preload || (visited && !destroyOnHidden));
   const renderDialog = $derived(renderPanel || maskLeaving);
+  const authored = $derived({
+    title,
+    children,
+    footer,
+    close: closeControl,
+    okText,
+    cancelText,
+    okButtonProps,
+    cancelButtonProps,
+    inheritedOk: config.modal?.okButtonProps,
+    inheritedCancel: config.modal?.cancelButtonProps
+  });
+  let retained = $state.raw<typeof authored>();
+  const cacheContent = $derived(!open && !preload && visited);
+  const sections = $derived(cacheContent ? retained ?? authored : authored);
+  const hasTitle = $derived(!_renderSemanticContent
+    && sections.title != null && sections.title !== false && sections.title !== '');
+
+  $effect.pre(() => {
+    // A lazy retained panel keeps its last visible content. Mounted Snippet state stays live.
+    if (!renderPanel) {
+      retained = undefined;
+    }
+    else if (!cacheContent) {
+      retained = captureContent();
+    }
+  });
+
+  function captureContent(): typeof authored {
+    const current = authored;
+    const close = current.close;
+    const closeIcon = close?.icon;
+    const savedCloseIcon = Array.isArray(closeIcon)
+      ? closeIcon.map(part => captureRenderContent(part)) : closeIcon;
+    return {
+      title: captureRenderContent(current.title),
+      children: captureRenderContent(current.children),
+      footer: Array.isArray(current.footer) ? captureRenderContent(current.footer) : current.footer,
+      close: close && { ...close, icon: savedCloseIcon },
+      okText: captureRenderContent(current.okText),
+      cancelText: captureRenderContent(current.cancelText),
+      okButtonProps: captureButton(current.okButtonProps),
+      cancelButtonProps: captureButton(current.cancelButtonProps),
+      inheritedOk: captureButton(current.inheritedOk),
+      inheritedCancel: captureButton(current.inheritedCancel)
+    };
+  }
+
+  // Keep absent overrides absent so the retained local settings still inherit correctly.
+  function captureButton(options: ModalButtonProps | undefined) {
+    if (!options) {
+      return undefined;
+    }
+    const saved = { ...options };
+    if (Array.isArray(saved.icon)) {
+      saved.icon = captureRenderContent(saved.icon);
+    }
+    const loading = saved.loading;
+    if (loading && typeof loading === 'object' && Array.isArray(loading.icon)) {
+      saved.loading = { ...loading, icon: captureRenderContent(loading.icon) };
+    }
+    return saved;
+  }
+
   const motionToken = $derived(designTheme.state.token);
   const namedMotion = $derived(transitionName !== undefined || maskTransitionName !== undefined);
   const motionSettings = $derived<ModalMotionSettings>({
@@ -187,26 +261,26 @@
     mousePosition
   });
   const cssMask = $derived(namedMotion || Boolean(maskMotion.phase));
-  const customMask = $derived(Boolean(classes.mask || styles.mask || maskProps));
+  const customMask = $derived(Boolean(classes.mask || inlineStyleText(styles.mask) || maskProps));
   const elementBackdrop = $derived((cssMask || customMask)
     && (open || presented || maskLeaving));
   const backdropVisible = $derived(cssMask && elementBackdrop
     ? (open && interaction.mask.enabled) || maskLeaving
     : interaction.mask.enabled);
-  const semanticMaskStyle = $derived(serializeInlineStyleLayers([
+  const semanticMaskStyle = $derived(mergeInlineStyleLayers(
     customMask ? layer.style : undefined, styles.mask
-  ]));
+  ) || undefined);
   const maskPart = $derived(resolveModalPart<HTMLDivElement>(
     maskProps, [elementBackdrop && `${componentPrefix}-mask`, classes.mask], semanticMaskStyle
   ));
-  const maskStyle = $derived(serializeInlineStyleLayers([
+  const maskStyle = $derived(inlineStyleText(
     maskMotion.style, backdropVisible ? maskPart.style : undefined
-  ]));
-  const panelStyle = $derived(serializeInlineStyleLayers([
+  ) || undefined);
+  const panelStyle = $derived(inlineStyleText(
     panelMotion.style, config.modal?.style, contentStyle,
     transformOrigin ? `transform-origin:${transformOrigin}` : undefined,
     layout.height === undefined ? undefined : 'height:100%'
-  ]));
+  ) || undefined);
   const stockZoom = $derived(transitionName === undefined || transitionName === `${rootPrefix}-zoom`);
   const stockFade = $derived(maskTransitionName === undefined || maskTransitionName === `${rootPrefix}-fade`);
   const zoomFrame = $derived(stockZoom ? stockFrame(panelMotion) : undefined);
@@ -731,32 +805,27 @@
   }
 </style>
 
-{#snippet content(value: ModalContent | undefined)}
-  {#if typeof value === 'function'}{@render value()}
-  {:else if typeof value !== 'boolean'}{value ?? ''}{/if}
-{/snippet}
-
 {#snippet CloseIcon(icon: ModalContent | undefined)}
-  {#if icon === undefined}<Icon name="close" />{:else}{@render content(icon)}{/if}
+  {#if icon === undefined}<Icon name="close" />{:else}<RenderContent value={icon} />{/if}
 {/snippet}
 
 {#snippet OkBtn()}
   <ModalActionButton
-    inherited={config.modal?.okButtonProps}
-    options={okButtonProps}
+    inherited={sections.inheritedOk}
+    options={sections.okButtonProps}
     type={okType}
     loading={confirmLoading}
-    text={okText === undefined ? config.locale.okText : okText}
+    text={sections.okText === undefined ? config.locale.okText : sections.okText}
     action={handleOk}
   />
 {/snippet}
 
 {#snippet CancelBtn()}
   <ModalActionButton
-    inherited={config.modal?.cancelButtonProps}
-    options={cancelButtonProps}
+    inherited={sections.inheritedCancel}
+    options={sections.cancelButtonProps}
     disabled={confirmLoading}
-    text={cancelText === undefined ? config.locale.cancelText : cancelText}
+    text={sections.cancelText === undefined ? config.locale.cancelText : sections.cancelText}
     action={cancel}
   />
 {/snippet}
@@ -782,49 +851,54 @@
 
 {#snippet modalContent()}
   <div data-ant-modal-container
-    class={[`${componentPrefix}-container`, classes.container]} style={styles.container}
+    class={[`${componentPrefix}-container`, classes.container]}
+    style={inlineStyleText(styles.container) || undefined}
     {@attach modalRender ? undefined : watermarkPanel}>
-    {#if closeControl}
+    {#if sections.close}
       <button type="button" data-ant-modal-close
-        class={[`${componentPrefix}-close`, classes.close]} style={styles.close}
-        aria-label={config.locale.closeText} {...closeControl.attributes}
-        disabled={confirmLoading || closeControl.disabled} onclick={cancel}>
-        {#if closeControl.icon !== null}
+        class={[`${componentPrefix}-close`, classes.close]}
+        style={inlineStyleText(styles.close) || undefined}
+        aria-label={config.locale.closeText} {...sections.close.attributes}
+        disabled={confirmLoading || sections.close.disabled} onclick={cancel}>
+        {#if sections.close.icon !== null}
           {#if designTheme.enabled}
             <span data-ant-modal-close-x class={`${componentPrefix}-close-x`}>
-              {@render CloseIcon(closeControl.icon)}
+              {@render CloseIcon(sections.close.icon)}
             </span>
           {:else}
-            {@render CloseIcon(closeControl.icon)}
+            {@render CloseIcon(sections.close.icon)}
           {/if}
         {/if}
       </button>
     {/if}
     {#if hasTitle}
       <div data-ant-modal-header class={[`${componentPrefix}-header`, classes.header]}
-        style={styles.header}>
+        style={inlineStyleText(styles.header) || undefined}>
         <h2 id={titleId} data-ant-modal-title class={[`${componentPrefix}-title`, classes.title]}
-          style={styles.title}>{@render content(title)}</h2>
+          style={inlineStyleText(styles.title) || undefined}><RenderContent value={sections.title} /></h2>
       </div>
     {/if}
-    <div {...body.attributes} data-ant-modal-body class={body.classes} style={body.style}>
+    <div {...body.attributes} data-ant-modal-body class={body.classes}
+      style={inlineStyleText(body.style) || undefined}>
       {#if loading}
         <Skeleton active title={false} paragraph={{ rows: 4 }}
           rootClassName={`${componentPrefix}-body-skeleton`} />
       {:else if _renderSemanticContent}
         {@render _renderSemanticContent(semanticBody)}
       {:else}
-        {@render children?.()}
+        <RenderContent value={sections.children} />
       {/if}
     </div>
-    {#if footer !== null && !loading}
+    {#if sections.footer !== null && !loading}
       <div data-ant-modal-footer class={[`${componentPrefix}-footer`, classes.footer]}
-        style={styles.footer}>
+        style={inlineStyleText(styles.footer) || undefined}>
         <ModalFooterScope>
-          {#if footer}
-            {@render footer(defaultFooter, { OkBtn, CancelBtn })}
-          {:else}
+          {#if sections.footer === undefined}
             {@render defaultFooter()}
+          {:else if typeof sections.footer === 'function'}
+            {@render sections.footer(defaultFooter, { OkBtn, CancelBtn })}
+          {:else}
+            <RenderContent value={sections.footer} />
           {/if}
         </ModalFooterScope>
       </div>

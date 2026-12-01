@@ -1,6 +1,7 @@
 <script lang="ts">
   // Resolves the Tooltip content and controlled state for one Menu row.
   import { useMenu } from './menu-context';
+  import { hasMenuExtra } from './menu.engine';
   import type { MenuItem } from './menu.types';
   import RenderContent from '../RenderContent.svelte';
   import Tooltip, { provideTooltipAnchor } from '../tooltip/Tooltip.svelte';
@@ -29,7 +30,7 @@
       return item.title;
     }
     if (firstLevel) {
-      return item.extra === undefined ? item.label : fullLabel;
+      return hasMenuExtra(item.extra) ? fullLabel : item.label;
     }
 
     return undefined;

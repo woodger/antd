@@ -66,7 +66,9 @@ dictionary and context. The consumer loads other Day.js locales.
 [Locale setup](../themes.md#interface-language)
 
 `classNames` and `styles` accept objects or callbacks for `root`,
-`header`, `body`, `content`, `item`, and `itemContent`. Callback props
+`header`, `body`, `content`, `item`, and `itemContent`. Direct and semantic
+styles accept CSS text or CSS objects. A property set to `null` clears its
+inline declaration. Callback props
 preserve the supplied `mode` and `showWeek`, with `fullscreen`
 defaulting to `true`. After the component theme, root styles apply in
 this order: context `styles.root`, context `style`, local `styles.root`,

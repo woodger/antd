@@ -1,43 +1,65 @@
 import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
-import type { DropdownClickInfo, DropdownProps } from '../dropdown/dropdown.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
+import type {
+  DropdownClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownProps
+} from '../dropdown/dropdown.types';
 
-export type BreadcrumbContent = string | number | boolean | null | Snippet;
-export type BreadcrumbSlots = Partial<Record<'root' | 'item' | 'separator', string>>;
+export type BreadcrumbContent = RenderEmptyContent;
+export type BreadcrumbSlots<Value = string> = Partial<Record<'root' | 'item' | 'separator', Value>>;
 export type BreadcrumbSemantic<
-  Params extends Record<string, unknown> = Record<string, unknown>
-> = BreadcrumbSlots | ((info: { props: BreadcrumbProps<Params>; }) => BreadcrumbSlots);
+  Params extends Record<string, unknown> = Record<string, unknown>,
+  Value = string
+> = BreadcrumbSlots<Value> | ((info: { props: BreadcrumbProps<Params>; }) => BreadcrumbSlots<Value>);
 
 /** Shared defaults with the same semantic callbacks as local Props. */
 export interface BreadcrumbConfig<
   Params extends Record<string, unknown> = Record<string, unknown>
 > {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: BreadcrumbSemantic<Params>;
-  styles?: BreadcrumbSemantic<Params>;
+  styles?: BreadcrumbSemantic<Params, CSSStyle>;
   separator?: BreadcrumbContent;
   dropdownIcon?: BreadcrumbContent;
 }
-export interface BreadcrumbMenuItem {
+/** A top-level command. A relative path is resolved against the current breadcrumb link. */
+export interface BreadcrumbMenuItem extends Omit<
+  Extract<DropdownMenuEntry, { type?: 'item'; }>,
+  'key' | 'title' | 'label' | 'onClick'
+> {
   key?: string | number;
   title?: BreadcrumbContent;
   label?: BreadcrumbContent;
   path?: string;
-  href?: string;
-  disabled?: boolean;
-  danger?: boolean;
   onClick?: (info: DropdownClickInfo) => void;
 }
+
+type BreadcrumbSubmenu = Omit<
+  Extract<DropdownMenuEntry, { type?: 'submenu'; }>,
+  'onClick'
+> & Pick<BreadcrumbMenuItem, 'onClick'>;
+
+export type BreadcrumbMenuEntry = BreadcrumbMenuItem | BreadcrumbSubmenu
+  | Extract<DropdownMenuEntry, { type: 'group' | 'divider'; }>;
+
+/** Dropdown menu settings and commands relative to a breadcrumb item. */
+export interface BreadcrumbMenuProps extends Omit<DropdownMenuProps, 'items' | 'onClick'> {
+  items?: readonly BreadcrumbMenuEntry[];
+  onClick?: (info: DropdownClickInfo) => void;
+}
+
 export interface BreadcrumbItem extends AriaAttributes {
   key?: string | number;
   href?: string;
   path?: string;
   title?: BreadcrumbContent;
-  menu?: { items?: readonly BreadcrumbMenuItem[]; onClick?: (info: DropdownClickInfo) => void; };
+  menu?: BreadcrumbMenuProps;
   dropdownProps?: Partial<Omit<DropdownProps, 'children' | 'menu'>>;
   class?: string;
-  style?: string;
+  /** Accepted by the upstream item type. The item renders its semantic style. */
+  style?: CSSStyle;
   onClick?: (event: MouseEvent) => void;
   type?: 'separator';
   separator?: BreadcrumbContent;
@@ -59,10 +81,10 @@ export interface BreadcrumbProps<
   itemRender?: Snippet<[BreadcrumbItem, Params, readonly BreadcrumbItem[], readonly string[]]>;
   classNames?: BreadcrumbSemantic<Params>;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: BreadcrumbSemantic<Params>;
+  styles?: BreadcrumbSemantic<Params, CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLElement;
 }

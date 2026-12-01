@@ -43,17 +43,26 @@ for (const sample of reference.cases) {
     selectors.keyword = popup + ' .ant-cascader-menu-item-keyword';
     selectors.empty = popup + ' .ant-cascader-menu-item';
     selectors.panelEmpty = '.cascader-token-panel-empty';
-    await page.getByRole('combobox', { name: 'Themed path popup', exact: true }).click();
+
+    async function openPopup(name: string) {
+      const editor = page.getByRole('combobox', { name, exact: true });
+      await editor.click();
+      const menu = page.locator(popup).getByRole('menu', { name, exact: true }).first();
+      await expect(menu).toHaveCount(1);
+      await expect(page.locator(popup)).toHaveCount(1);
+    }
+
+    await openPopup('Themed path popup');
 
     for (const [name, expected] of Object.entries(sample.metrics)) {
       if (name === 'popupParentCheckbox') {
-        await page.getByRole('combobox', { name: 'Themed path checks', exact: true }).click();
+        await openPopup('Themed path checks');
       }
       if (name === 'searchColumn') {
-        await page.getByRole('combobox', { name: 'Themed path search', exact: true }).click();
+        await openPopup('Themed path search');
       }
       if (name === 'empty') {
-        await page.getByRole('combobox', { name: 'Themed path empty', exact: true }).click();
+        await openPopup('Themed path empty');
       }
       await expect.poll(() => page.locator(selectors[name]).evaluate((element, keys) => {
         const css = getComputedStyle(element);

@@ -1,5 +1,6 @@
 import { getInlineStyleDeclarations, serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
 import { serializeSelectDataStyle } from './select-data-style.engine';
+import { mergeSelectStyle } from './select-semantic.engine';
 import type { SelectStyle } from './select.types';
 
 export type SelectStyleValue = string | number | null | undefined;
@@ -13,11 +14,36 @@ export interface SelectStyleFrame {
   readonly text: string | undefined;
 }
 
-/** Puts an inherited layer at its own undefined in zIndex objects. */
+/** Leaves z-index to the semantic popup slot when that slot specifies it. */
+function withoutPopupZIndex(style: NonNullable<SelectStyle>): SelectStyle | undefined {
+  if (typeof style !== 'string') {
+    const { zIndex: _zIndex, ...remaining } = style;
+    return remaining;
+  }
+
+  const declarations = [...getInlineStyleDeclarations([style])];
+  const remaining = declarations.filter(({ property }) => property !== 'z-index');
+  const layer = remaining.map(({ property, value, priority }) => [
+    property, value, priority === 'important' ? 'important' : ''
+  ] as const);
+  return serializeInlineStyleLayers([layer]);
+}
+
+/** Applies direct popup styles while resolving z-index from semantic, direct, and inherited values. */
 export function resolveSelectPopupRootStyle(
-  style: SelectStyle | undefined,
-  inheritedZIndex: number | undefined
+  semantic: SelectStyle | undefined,
+  inheritedZIndex: number | undefined,
+  authored?: SelectStyle
 ) {
+  let style = semantic;
+  if (authored != null) {
+    const hasSemanticZIndex = typeof semantic === 'string'
+      ? [...getInlineStyleDeclarations([semantic])].some(({ property }) => property === 'z-index')
+      : semantic?.zIndex != null;
+    const direct = hasSemanticZIndex ? withoutPopupZIndex(authored) : authored;
+    style = mergeSelectStyle(semantic, direct);
+  }
+
   if (inheritedZIndex === undefined || style == null || typeof style === 'string') {
     return style;
   }

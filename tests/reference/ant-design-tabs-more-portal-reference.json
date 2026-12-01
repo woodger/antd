@@ -1,0 +1,564 @@
+{
+  "source": {
+    "release": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1"
+  },
+  "cases": [
+    {
+      "name": "plain",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          600,
+          230,
+          180,
+          96
+        ],
+        "arrow": null,
+        "size": [
+          180,
+          96
+        ],
+        "offsets": [
+          139.5,
+          98
+        ],
+        "placement": "topRight",
+        "align": {
+          "points": [
+            "br",
+            "tr"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "scale",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          636,
+          385.99,
+          144,
+          115.2
+        ],
+        "arrow": null,
+        "size": [
+          180,
+          96
+        ],
+        "offsets": [
+          129.375,
+          -1.6666666666666667
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rotate-arrow",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          538.98,
+          389.13,
+          198.11,
+          141.11
+        ],
+        "arrow": [
+          558.94,
+          389.13,
+          21.64,
+          13.94
+        ],
+        "size": [
+          180,
+          106
+        ],
+        "offsets": [
+          143.14734296945957,
+          -1.5026296018031555
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      },
+      "changed": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          600,
+          220,
+          180,
+          106
+        ],
+        "arrow": [
+          600,
+          220,
+          20,
+          10
+        ],
+        "size": [
+          180,
+          106
+        ],
+        "offsets": [
+          139.5,
+          108
+        ],
+        "placement": "topRight",
+        "align": {
+          "points": [
+            "br",
+            "tr"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "zoom-stretch",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          698.98,
+          191.6,
+          80.96,
+          134.4
+        ],
+        "arrow": null,
+        "size": [
+          71.175,
+          96
+        ],
+        "offsets": [
+          35.571884396625116,
+          97.42856706891742
+        ],
+        "placement": "topLeft",
+        "align": {
+          "points": [
+            "bl",
+            "tl"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "perspective",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          644.63,
+          382.11,
+          141.59,
+          89.31
+        ],
+        "arrow": [
+          651.92,
+          382.11,
+          16.63,
+          8.61
+        ],
+        "size": [
+          180,
+          106
+        ],
+        "offsets": [
+          141.1766549179837,
+          -1.8348623853211008
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ],
+          "dynamicInset": true
+        }
+      }
+    },
+    {
+      "name": "scroll",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          582,
+          244.41,
+          198,
+          81.6
+        ],
+        "arrow": null,
+        "size": [
+          180,
+          96
+        ],
+        "offsets": [
+          143.181845925071,
+          98.35294835707721
+        ],
+        "placement": "topRight",
+        "align": {
+          "points": [
+            "br",
+            "tr"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ],
+          "htmlRegion": "scroll"
+        }
+      },
+      "scrolled": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          582,
+          244.4,
+          198,
+          81.6
+        ],
+        "arrow": null,
+        "size": [
+          180,
+          96
+        ],
+        "offsets": [
+          143.181845925071,
+          98.35294835707721
+        ],
+        "placement": "topRight",
+        "align": {
+          "points": [
+            "br",
+            "tr"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ],
+          "htmlRegion": "scroll"
+        }
+      }
+    },
+    {
+      "name": "fixed-point",
+      "initial": {
+        "anchor": [
+          649,
+          300,
+          81,
+          52
+        ],
+        "popup": [
+          542.72,
+          329.43,
+          207.09,
+          129.14
+        ],
+        "arrow": null,
+        "size": [
+          184,
+          100
+        ],
+        "offsets": [
+          158.30639431423612,
+          -4.00132395702215
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            "14%",
+            "-8%"
+          ],
+          "targetOffset": [
+            0,
+            0
+          ],
+          "htmlRegion": "scroll",
+          "dynamicInset": true
+        }
+      }
+    },
+    {
+      "name": "relative-size",
+      "initial": {
+        "anchor": [
+          699,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          601,
+          227,
+          178.59,
+          99
+        ],
+        "arrow": null,
+        "size": [
+          178.594,
+          99
+        ],
+        "offsets": [
+          138.09375,
+          101
+        ],
+        "placement": "topRight",
+        "align": {
+          "points": [
+            "br",
+            "tr"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wrap",
+      "initial": {
+        "anchor": [
+          653,
+          275,
+          81,
+          52
+        ],
+        "popup": [
+          466.26,
+          331,
+          269.89,
+          116.48
+        ],
+        "arrow": null,
+        "size": [
+          317.516,
+          104
+        ],
+        "offsets": [
+          267.35297707950366,
+          -1.7857142857142856
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 0,
+            "adjustY": 0
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rtl-menu",
+      "initial": {
+        "anchor": [
+          420,
+          330,
+          81,
+          52
+        ],
+        "popup": [
+          393,
+          385.99,
+          108,
+          203.04
+        ],
+        "arrow": null,
+        "size": [
+          120,
+          188
+        ],
+        "offsets": [
+          75,
+          -1.8518518518518516
+        ],
+        "placement": "bottomRight",
+        "align": {
+          "points": [
+            "tr",
+            "br"
+          ],
+          "overflow": {
+            "adjustX": 1,
+            "adjustY": 1
+          },
+          "offset": [
+            0,
+            4
+          ],
+          "targetOffset": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

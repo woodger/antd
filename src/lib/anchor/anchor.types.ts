@@ -1,18 +1,22 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { AffixProps } from '../affix/affix.types';
+import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 export type AnchorContainer = HTMLElement | Window;
-export type AnchorContent = string | number | boolean | null | undefined | Snippet;
+export type AnchorContent = RenderEmptyContent;
 export type AnchorDirection = 'vertical' | 'horizontal';
-export type AnchorSlots = Partial<Record<'root' | 'item' | 'itemTitle' | 'indicator', string>>;
+export type AnchorSlots<Value = string> = Partial<
+  Record<'root' | 'item' | 'itemTitle' | 'indicator', Value>
+>;
 /** Semantic callbacks receive current Props with resolved direction. */
-export type AnchorSemantic = AnchorSlots | ((info: { props: AnchorProps; }) => AnchorSlots);
+export type AnchorSemantic<Value = string> = AnchorSlots<Value>
+  | ((info: { props: AnchorProps; }) => AnchorSlots<Value>);
 /** Shared Anchor styles. An explicit nested record replaces the parent's record in full. */
 export interface AnchorConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   classNames?: AnchorSemantic;
-  styles?: AnchorSemantic;
+  styles?: AnchorSemantic<CSSStyle>;
 }
 export interface AnchorItem {
   /** undefined inherits the Anchor prefix. An explicit empty string uses the provider's shared prefix. */
@@ -50,10 +54,10 @@ export interface AnchorProps extends Omit<
   replace?: boolean;
   classNames?: AnchorSemantic;
   /** Root: context semantic → context style → local semantic → local style. */
-  styles?: AnchorSemantic;
+  styles?: AnchorSemantic<CSSStyle>;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

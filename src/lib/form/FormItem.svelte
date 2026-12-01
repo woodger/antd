@@ -11,10 +11,10 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { provideFormPrefix, useFormPrefix } from './form-prefix-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { copyFormValue, formNamePath, sameFormValue, type NamePath } from './form-store.engine';
-  import {
-    acceptsFormItemUpdate, resetsFormItem, type FormStoreUpdate
-  } from './form-update.engine';
+  import { acceptsFormItemUpdate, type FormStoreUpdate } from './form-update.engine';
   import type { FormRule, FormValues } from './validation.engine';
   import { useFormList } from './form-list-context';
   import { captureFormControlResetFocus, captureFormResetFocus } from './form-reset.dom';
@@ -28,7 +28,7 @@
   import { resolveFormWrapperCol } from './form-columns.engine';
   import type {
     FormFeedbackIcons, FormItemControl, FormItemRenderContext, FormItemShouldUpdate,
-    FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormValidateTrigger
+    FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormStyle, FormValidateTrigger
   } from './form.types';
   import type { FormValidateStatus } from './form-error-list.types';
   import { resolveFormStatus } from './form-status.engine';
@@ -106,6 +106,8 @@
     /** Visual status override for the metadata. '' disables automatic status and preserves errors and ARIA. */
     validateStatus?: FormValidateStatus;
     hasFeedback?: boolean | { icons?: FormFeedbackIcons; };
+    /** Runs after the selected field's metadata is cleared and before its content remounts. */
+    onReset?: () => void;
     htmlFor?: string;
     /**
      * A native element, bind:this, or an object exposing focus or nativeElement for a custom
@@ -115,7 +117,7 @@
     /** Additional class for the field root. It is kept out of FormContext. */
     rootClassName?: string;
     /** Inline CSS for the root, applied after the computed component tokens. */
-    style?: string;
+    style?: FormStyle;
     class?: string;
   }
 
@@ -178,6 +180,7 @@
     validateStatus,
     hasFeedback,
     htmlFor,
+    onReset,
     controlRef,
     rootClassName,
     style,
@@ -243,6 +246,7 @@
   let resolvedWrapperCol = $derived(resolveFormWrapperCol({
     label, labelCol, wrapperCol, formLabelCol: form?.labelCol, formWrapperCol: form?.wrapperCol
   }));
+  const wrapperStyle = $derived(mergeInlineStyleLayers(gridDisplayStyle, resolvedWrapperCol?.style));
   let computedColon = $derived(colon === true || form?.colon !== false && colon !== false);
   let haveColon = $derived(resolvedLayout !== 'vertical' && computedColon);
   let hasLabel = $derived(label !== undefined && label !== null && label !== false && label !== '');
@@ -319,7 +323,9 @@
   let itemElement = $state<HTMLDivElement>();
   let messageMargin = $state(0);
   let withVisibleHelp = $state<boolean>();
-  const itemStyle = $derived([componentTheme.style, style].filter(Boolean).join(';') || undefined);
+  const itemStyle = $derived(
+    serializeInlineStyleLayers([componentTheme.style, inlineStyleText(style)])
+  );
   const itemClasses = $derived([
     `${componentPrefix}-item`,
     componentTheme.className && `ant-form-css-var ${componentTheme.className}`,
@@ -336,6 +342,7 @@
   let hasExternalMeta = false;
   const observesUpdates = $derived(hasName
     ? Boolean(shouldUpdate) : Boolean(render && (shouldUpdate || dependencies)));
+  const observesReset = $derived(!hasName && Boolean(render || dependencies));
   const renderSnapshot = $derived.by<FormItemRenderContext>(() => {
     void updateVersion;
     void render;
@@ -424,6 +431,12 @@
     }
   });
 
+  $effect(() => {
+    if (form && observesReset) {
+      return getFormHooks(form.model)?.registerResetObserver(resetControl);
+    }
+  });
+
   $effect.pre(() => {
     const active = noStyle && hasName && help !== false;
     untrack(() => {
@@ -507,12 +520,7 @@
         return [...host.querySelectorAll<HTMLElement>('[id]')].find((node) => node.id === id)
           ?? host.ownerDocument.getElementById(id) ?? undefined;
       },
-      onReset() {
-        const restoreFocus = hasLayout ? captureFormResetFocus(content, id)
-          : captureFormControlResetFocus(getControlElement);
-        resetKey = {};
-        if (restoreFocus) void tick().then(restoreFocus);
-      }
+      onReset: resetControl
     };
 
     return form?.registerField?.(registration);
@@ -530,16 +538,30 @@
     get warningMessages() { return warningMessages; }
   };
 
+  /** Remounts the selected content after the owner's callback can redirect focus. */
+  function resetControl() {
+    if (!hasName) hasExternalMeta = false;
+    onReset?.();
+
+    let restoreFocus: (() => void) | undefined;
+    if (hasName) {
+      restoreFocus = hasLayout ? captureFormResetFocus(content, id)
+        : captureFormControlResetFocus(getControlElement);
+    }
+    else {
+      restoreFocus = captureFormControlResetFocus(() => content);
+    }
+
+    resetKey = {};
+    if (restoreFocus) void tick().then(restoreFocus);
+  }
+
   function updateRenderContent(
     previous: Readonly<FormValues>,
     current: Readonly<FormValues>,
     update: FormStoreUpdate
   ) {
     const name = hasName ? path : undefined;
-    const reset = !hasName && resetsFormItem(update, []);
-    if (reset) {
-      hasExternalMeta = false;
-    }
 
     // The source publishes new touched metadata on the first changed external store.
     const metaChanged = !hasName && !hasExternalMeta && update.type === 'valueUpdate'
@@ -556,11 +578,6 @@
     }
 
     updateVersion = {};
-    if (reset) {
-      const restoreFocus = captureFormControlResetFocus(() => content);
-      resetKey = {};
-      if (restoreFocus) void tick().then(restoreFocus);
-    }
   }
 
   function dispatchControlEvent(event: string, args: readonly unknown[]) {
@@ -694,8 +711,7 @@
         </Col>
       {/if}
       <NoFormItemColumns>
-        <Col {...prefixAttributes} {...resolvedWrapperCol}
-          style={[gridDisplayStyle, resolvedWrapperCol?.style].filter(Boolean).join(';') || undefined}
+        <Col {...prefixAttributes} {...resolvedWrapperCol} style={wrapperStyle}
           class={[`${componentPrefix}-item-control`, resolvedWrapperCol?.class].filter(Boolean).join(' ')}>
           <div {...prefixAttributes} class={`${componentPrefix}-item-control-input`}>
             <div {...prefixAttributes} bind:this={content}

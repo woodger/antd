@@ -1,0 +1,1149 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "browser": "158.0.8127.36",
+    "react": "18.3.1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "initialSelection": [
+      0,
+      0
+    ],
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "captures": 2,
+    "captureSha256": "b787c046b4111e2b73605d43ee352fe6c415b88c590144e548423d242620e445"
+  },
+  "settings": {
+    "providerStyle": {
+      "width": 250,
+      "fontWeight": 500
+    },
+    "providerSlots": {
+      "root": {
+        "width": 240,
+        "color": "rgb(12, 23, 34)",
+        "borderRadius": 1,
+        "--field-probe": "root"
+      },
+      "input": {
+        "color": "rgb(21, 22, 23)",
+        "paddingLeft": 11,
+        "--skipped": "inherited"
+      },
+      "textarea": {
+        "color": "rgb(21, 22, 23)",
+        "paddingLeft": 11,
+        "resize": "vertical",
+        "--skipped": "inherited"
+      },
+      "prefix": {
+        "color": "rgb(41, 42, 43)",
+        "opacity": 0.6
+      },
+      "suffix": {
+        "color": "rgb(51, 52, 53)",
+        "opacity": 0.7
+      },
+      "clear": {
+        "color": "rgb(61, 62, 63)",
+        "borderRadius": 2
+      },
+      "count": {
+        "color": "rgb(71, 72, 73)",
+        "lineHeight": 1.1
+      },
+      "separator": {
+        "color": "rgb(81, 82, 83)"
+      },
+      "button": {
+        "root": {
+          "color": "rgb(91, 92, 93)",
+          "borderRadius": 3
+        },
+        "icon": {
+          "opacity": 0.4
+        }
+      }
+    },
+    "state": [
+      {
+        "style": {
+          "width": 271,
+          "fontWeight": 600,
+          "opacity": 0.9,
+          "resize": "horizontal"
+        },
+        "slots": {
+          "root": {
+            "width": 261,
+            "fontWeight": 550,
+            "borderRadius": 4
+          },
+          "input": {
+            "paddingLeft": 12,
+            "--skipped": "active"
+          },
+          "textarea": {
+            "paddingLeft": 12,
+            "--skipped": "active"
+          },
+          "prefix": {
+            "opacity": 0.8
+          },
+          "suffix": {
+            "color": "rgb(57, 58, 59)"
+          },
+          "clear": {
+            "borderRadius": 5
+          },
+          "count": {
+            "lineHeight": 1.2
+          },
+          "separator": {
+            "opacity": 0.8
+          },
+          "button": {
+            "root": {
+              "borderRadius": 6
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "width": 283,
+          "fontWeight": null,
+          "opacity": 0,
+          "resize": "both"
+        },
+        "slots": {
+          "root": {
+            "width": 262,
+            "fontWeight": 800,
+            "borderRadius": 8,
+            "--field-probe": null
+          },
+          "input": {
+            "color": null,
+            "paddingLeft": 0,
+            "--skipped": null
+          },
+          "textarea": {
+            "color": null,
+            "paddingLeft": 0,
+            "resize": "none",
+            "--skipped": null
+          },
+          "prefix": {
+            "opacity": 0
+          },
+          "suffix": {
+            "color": null
+          },
+          "clear": {
+            "borderRadius": 0
+          },
+          "count": {
+            "lineHeight": null
+          },
+          "separator": {
+            "color": null
+          },
+          "button": {
+            "icon": {
+              "opacity": 0
+            }
+          }
+        }
+      },
+      {
+        "style": {
+          "width": 290,
+          "lineHeight": 1.5
+        },
+        "slots": {
+          "root": {
+            "borderRadius": 0,
+            "--field-probe": 0
+          },
+          "input": {
+            "paddingLeft": 15
+          },
+          "textarea": {
+            "paddingLeft": 15
+          },
+          "count": {
+            "lineHeight": 1.4
+          },
+          "button": {
+            "root": {
+              "color": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  "properties": [
+    "width",
+    "font-weight",
+    "opacity",
+    "line-height",
+    "padding-left",
+    "color",
+    "border-radius",
+    "resize",
+    "--field-probe",
+    "--skipped"
+  ],
+  "cases": [
+    {
+      "profile": "input",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "padding-left": "12px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root",
+              "--skipped": "active"
+            },
+            "input": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "padding-left": "12px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root",
+              "--skipped": "active"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "padding-left": "0px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "width": "283px",
+              "opacity": "0",
+              "padding-left": "0px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "padding-left": "15px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0",
+              "--skipped": "inherited"
+            },
+            "input": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "padding-left": "15px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0",
+              "--skipped": "inherited"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "input-affixed",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root"
+            },
+            "input": {
+              "padding-left": "12px",
+              "color": "rgb(21, 22, 23)",
+              "--skipped": "active"
+            },
+            "prefix": {
+              "opacity": "0.8",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(57, 58, 59)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "5px"
+            },
+            "count": {
+              "line-height": "1.2",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "padding-left": "0px"
+            },
+            "prefix": {
+              "opacity": "0",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "0px"
+            },
+            "count": {
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0"
+            },
+            "input": {
+              "padding-left": "15px",
+              "color": "rgb(21, 22, 23)",
+              "--skipped": "inherited"
+            },
+            "prefix": {
+              "opacity": "0.6",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(51, 52, 53)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "2px"
+            },
+            "count": {
+              "line-height": "1.4",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "textarea",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "padding-left": "12px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root",
+              "--skipped": "active"
+            },
+            "input": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "padding-left": "12px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root",
+              "--skipped": "active"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "padding-left": "0px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "width": "283px",
+              "opacity": "0",
+              "padding-left": "0px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "padding-left": "15px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "resize": "vertical",
+              "--field-probe": "0",
+              "--skipped": "inherited"
+            },
+            "input": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "padding-left": "15px",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "resize": "vertical",
+              "--field-probe": "0",
+              "--skipped": "inherited"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "textarea-affixed",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root"
+            },
+            "input": {
+              "padding-left": "12px",
+              "color": "rgb(21, 22, 23)",
+              "resize": "vertical",
+              "--skipped": "active"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "5px"
+            },
+            "count": {
+              "line-height": "1.2",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "padding-left": "0px",
+              "resize": "none"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "0px"
+            },
+            "count": {
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0"
+            },
+            "input": {
+              "padding-left": "15px",
+              "color": "rgb(21, 22, 23)",
+              "resize": "vertical",
+              "--skipped": "inherited"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "2px"
+            },
+            "count": {
+              "line-height": "1.4",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "password",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root",
+              "--skipped": "ancestor"
+            },
+            "input": {
+              "padding-left": "12px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "active"
+            },
+            "prefix": {
+              "opacity": "0.8",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(57, 58, 59)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "5px"
+            },
+            "count": {
+              "line-height": "1.2",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both",
+              "--skipped": "ancestor"
+            },
+            "input": {
+              "padding-left": "0px",
+              "border-radius": "7px"
+            },
+            "prefix": {
+              "opacity": "0",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "0px"
+            },
+            "count": {
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0",
+              "--skipped": "ancestor"
+            },
+            "input": {
+              "padding-left": "15px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "inherited"
+            },
+            "prefix": {
+              "opacity": "0.6",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(51, 52, 53)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "2px"
+            },
+            "count": {
+              "line-height": "1.4",
+              "color": "rgb(71, 72, 73)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "search",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root"
+            },
+            "input": {
+              "padding-left": "12px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "active"
+            },
+            "prefix": {
+              "opacity": "0.8",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(57, 58, 59)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "5px"
+            },
+            "count": {
+              "line-height": "1.2",
+              "color": "rgb(71, 72, 73)"
+            },
+            "button": {
+              "border-radius": "6px"
+            },
+            "icon": {
+              "opacity": "0.4"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "first",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "first"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "padding-left": "0px",
+              "border-radius": "7px"
+            },
+            "prefix": {
+              "opacity": "0",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "0px"
+            },
+            "count": {
+              "color": "rgb(71, 72, 73)"
+            },
+            "button": {
+              "color": "rgb(91, 92, 93)",
+              "border-radius": "3px"
+            },
+            "icon": {
+              "opacity": "0"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0"
+            },
+            "input": {
+              "padding-left": "15px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "inherited"
+            },
+            "prefix": {
+              "opacity": "0.6",
+              "color": "rgb(41, 42, 43)"
+            },
+            "suffix": {
+              "opacity": "0.7",
+              "color": "rgb(51, 52, 53)"
+            },
+            "clear": {
+              "color": "rgb(61, 62, 63)",
+              "border-radius": "2px"
+            },
+            "count": {
+              "line-height": "1.4",
+              "color": "rgb(71, 72, 73)"
+            },
+            "button": {},
+            "icon": {
+              "opacity": "0.4"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "kept draft",
+            "focused": true,
+            "selection": [
+              1,
+              4
+            ]
+          },
+          "formValues": [
+            [
+              "draft",
+              "kept draft"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "otp",
+      "snapshots": [
+        {
+          "declarations": {
+            "root": {
+              "width": "271px",
+              "font-weight": "600",
+              "opacity": "0.9",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "4px",
+              "resize": "horizontal",
+              "--field-probe": "root"
+            },
+            "input": {
+              "width": "180px",
+              "padding-left": "12px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "active"
+            },
+            "separator": {
+              "opacity": "0.8",
+              "color": "rgb(81, 82, 83)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "1",
+            "focused": false,
+            "selection": [
+              1,
+              1
+            ]
+          },
+          "formValues": []
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "283px",
+              "opacity": "0",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "8px",
+              "resize": "both"
+            },
+            "input": {
+              "width": "180px",
+              "padding-left": "0px",
+              "border-radius": "7px"
+            },
+            "separator": {}
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "1",
+            "focused": false,
+            "selection": [
+              1,
+              1
+            ]
+          },
+          "formValues": []
+        },
+        {
+          "declarations": {
+            "root": {
+              "width": "290px",
+              "font-weight": "500",
+              "line-height": "1.5",
+              "color": "rgb(12, 23, 34)",
+              "border-radius": "0px",
+              "--field-probe": "0"
+            },
+            "input": {
+              "width": "180px",
+              "padding-left": "15px",
+              "color": "rgb(21, 22, 23)",
+              "border-radius": "7px",
+              "--skipped": "inherited"
+            },
+            "separator": {
+              "color": "rgb(81, 82, 83)"
+            }
+          },
+          "sameNodes": true,
+          "editor": {
+            "value": "1",
+            "focused": false,
+            "selection": [
+              1,
+              1
+            ]
+          },
+          "formValues": []
+        }
+      ]
+    }
+  ]
+}

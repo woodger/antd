@@ -1,4 +1,8 @@
 <script lang="ts">
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
+  import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { DescriptionsCellSlots } from './descriptions.types';
   import type { ResolvedDescriptionsItem } from './descriptions.engine';
   let {
@@ -20,19 +24,21 @@
     bordered: boolean;
     colon: boolean;
     classNames: DescriptionsCellSlots;
-    styles: DescriptionsCellSlots;
+    styles: DescriptionsCellSlots<CSSStyle>;
   } = $props();
   let label = $derived(kind !== 'content' ? item.label : undefined);
   let content = $derived(kind !== 'label' ? item.children : undefined);
+  let showLabel = $derived(hasContentSlot(label));
+  let showContent = $derived(hasContentSlot(content));
   let merged = $derived({
-    label: [styles.label, item.styles?.label].filter(Boolean).join(';'),
-    content: [styles.content, item.styles?.content].filter(Boolean).join(';')
+    label: mergeInlineStyleLayers(styles.label, item.styles?.label),
+    content: mergeInlineStyleLayers(styles.content, item.styles?.content)
   });
+  let cellStyle = $derived(
+    inlineStyleText(item.style, bordered && kind !== 'item' ? merged[kind] : undefined)
+  );
 </script>
 
-{#snippet value(node: typeof label)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
-{/snippet}
 <svelte:element this={component} colspan={span}
   class={[
       item.class,
@@ -44,30 +50,24 @@
         ]
         : `${prefixCls}-item`
     ]}
-  style={[item.style, bordered
-      && kind !== 'item'
-      && merged[kind]].filter(Boolean).join(
-        ';'
-      )}>
+  style={cellStyle}>
   {#if bordered}
-    {#if label !== undefined && label !== null && label !== false && label !== ''}<span>{@render value(label)}</span>{/if}
-    {#if content !== undefined && content !== null && content !== false && content !== ''}<span>{@render value(content)}</span>{/if}
+    {#if showLabel}<span><RenderContent value={label} /></span>{/if}{#if showContent}
+      <span><RenderContent value={content} /></span>{/if}
   {:else}
-    <div class={`${prefixCls}-item-container`}>
-      {#if label !== undefined && label !== null && label !== false && label !== ''}
+    <div class={`${prefixCls}-item-container`}>{#if showLabel}
         <span class={[
             `${prefixCls}-item-label`,
             !colon && `${prefixCls}-item-no-colon`,
             classNames.label,
             item.classNames?.label
-          ]} style={merged.label}>{@render value(label)}</span>
-      {/if}
-      {#if content !== undefined && content !== null && content !== false && content !== ''}
+          ]} style={inlineStyleText(merged.label)}><RenderContent value={label} /></span>
+      {/if}{#if showContent}
         <span class={[
             `${prefixCls}-item-content`,
             classNames.content,
             item.classNames?.content
-          ]} style={merged.content}>{@render value(content)}</span>
+          ]} style={inlineStyleText(merged.content)}><RenderContent value={content} /></span>
       {/if}
     </div>
   {/if}

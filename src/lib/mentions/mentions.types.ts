@@ -3,6 +3,9 @@ import type { HTMLTextareaAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { InputAllowClear, InputCountConfig } from '../input/input-count.types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { CSSStyle } from '../style/inline-style.types';
+
+export type MentionsStyle = CSSStyle;
 
 export interface MentionsOption {
   /** Text to search and insert. In the absence, an empty line is used. */
@@ -12,7 +15,8 @@ export interface MentionsOption {
   key?: string | number;
   disabled?: boolean;
   class?: string;
-  style?: string;
+  /** Inline CSS for the option in the suggestion list. */
+  style?: MentionsStyle;
 }
 
 /** Default list data available in popupRender. */
@@ -37,23 +41,25 @@ export interface MentionsConfig {
   split?: string;
 }
 /** Slots of wrappers, fields, prompt panels and suffix Mentions. */
-export type MentionsSlots = Partial<Record<'root' | 'textarea' | 'popup' | 'suffix', string>>;
+export type MentionsSlots<Value = string> = Partial<
+  Record<'root' | 'textarea' | 'popup' | 'suffix', Value>
+>;
 /** Empty status denotes pristine FormItem; outside FormItem possible undefined. */
 export interface MentionsSemanticProps extends Omit<MentionsProps, 'status'> {
   status?: FormValidateStatus;
 }
 /** Callback receives the parameters of an instance with disabled and status allowed. */
-export type MentionsSemantic = MentionsSlots
-  | ((info: { props: MentionsSemanticProps; }) => MentionsSlots | undefined);
+export type MentionsSemantic<Value = string> = MentionsSlots<Value>
+  | ((info: { props: MentionsSemanticProps; }) => MentionsSlots<Value> | undefined);
 
 /** Settings ConfigProvider.mentions, separate from parameters getMentions. */
 export interface MentionsComponentConfig {
   variant?: MentionsProps['variant'];
   allowClear?: MentionsProps['allowClear'];
   class?: string;
-  style?: string;
+  style?: MentionsStyle;
   classNames?: MentionsSemantic;
-  styles?: MentionsSemantic;
+  styles?: MentionsSemantic<MentionsStyle>;
 }
 export interface MentionsEntity {
   prefix: string;
@@ -71,7 +77,9 @@ export interface MentionsProps extends Omit<
   | 'onfocus'
   | 'onblur'
   | 'onresize'
+  | 'style'
 >, MentionsConfig {
+  style?: MentionsStyle;
   /** CSS prefix; does not change text triggers prefix. Empty/undefined inherit ConfigProvider. */
   prefixCls?: string;
   /** The full textarea string; offset offsets are measured at UTF-16. */
@@ -126,7 +134,7 @@ export interface MentionsProps extends Omit<
   popupRender?: MentionsPopupRender;
   classNames?: MentionsSemantic;
   /** CSS-declarations on slots. */
-  styles?: MentionsSemantic;
+  styles?: MentionsSemantic<MentionsStyle>;
   class?: string;
   rootClassName?: string;
   /** @defaultValue '' */

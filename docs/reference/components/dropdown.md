@@ -29,8 +29,9 @@
 `menu` uses Menu in vertical mode. `menu.items` accepts commands, groups,
 dividers, and submenus with `children`. A command key can be a string
 or number. The empty string is valid. The first occurrence of a
-duplicate key at the same level wins. `label` accepts a string, number,
-or passive Snippet. `icon` is decorative. For a Snippet with complex
+duplicate key at the same level wins. `label` accepts strings, numbers,
+passive Snippets, and nested arrays. A command's `icon` is decorative and
+can combine text, numbers, and Snippets. For a Snippet with complex
 or nontext content, supply `textValue` for the command's accessible
 name and search text. Keep buttons, links, and inputs out of the
 label. An empty list displays `ConfigProvider.locale.emptyText`.
@@ -146,14 +147,15 @@ and `menu.styles` while preserving the `ConfigProvider.menu`
 layer.
 
 `ConfigProvider.dropdown` sets the panel's `class`, `style`,
-`classNames`, and `styles`. Slot classes accumulate. The root
+`classNames`, and `styles`. Semantic styles and the provider's
+plain style accept CSS text and CSS objects. Slot classes accumulate. The root
 applies the provider's `styles.root`, then its `style`, then
-local `styles.root`. Item styles combine from provider to
-instance. `undefined` inherits the entire setting. An object
+local `styles.root`. Item objects merge by property and carry
+explicit clears into the nested Menu. `undefined` inherits the entire setting. An object
 in a nested provider replaces it. Provider callbacks get the
 effective delays and `autoAdjustOverflow`. Local callbacks
 receive input props. Both measurements use Ant Design 6.6.8.
-[Provider measurements](../../../tests/browser/fixtures/ant-design-dropdown-provider-reference.json) · [Trigger measurements](../../../tests/browser/fixtures/ant-design-dropdown-appearance-reference.json)
+[Provider measurements](../../../tests/browser/fixtures/ant-design-dropdown-provider-reference.json) · [Trigger measurements](../../../tests/browser/fixtures/ant-design-dropdown-appearance-reference.json) · [CSS object measurements](../../../tests/browser/fixtures/ant-design-dropdown-css-object-reference.json)
 
 `placement` sets side and alignment, with `top`, `topLeft`,
 `topRight`, `bottom`, `bottomLeft`, `bottomRight`, `left`, `leftTop`,
@@ -179,6 +181,17 @@ explicitly. [Nested popup layers](../theme-context.md#layering-nested-panels)
 fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
 `forceRender`.
+
+Placement uses clipping boundaries along the portal's DOM ancestry.
+The portal's CSS containing block determines the space available
+to the menu, including wrapped items, trigger-width stretching, and
+relative sizes supplied through `styles.root`. Scale, zoom, rotation,
+and perspective carry through to the open panel and its built-in
+slides. On scroll, an element-anchored panel follows its trigger
+with its content and focus intact. A context menu closes as its
+container scrolls. An enabled custom `transitionName` controls
+the live transform through native viewport positioning.
+[Portal geometry measurements](../../../tests/reference/ant-design-dropdown-portal-geometry-reference.json)
 
 ### Panel content and lifecycle
 

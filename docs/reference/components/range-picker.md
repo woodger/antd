@@ -35,8 +35,24 @@ Date uses two adjacent calendars. ShowTime shows the calendar and time for the
 active endpoint. Moving to the next field, Tab, Enter, OK, Escape, and outside
 dismissal follow separate upstream transitions. NeedConfirm defaults to enabled
 for datetime. Unconfirmed changes are discarded. Controlled value and open
-can decline proposed changes. DefaultPickerValue and pickerValue accept a
-panel date or pair, and onPickerValueChange reports range, source, and mode.
+can decline proposed changes.
+
+`defaultPickerValue` and `pickerValue` take a single date for the start or a
+pair for both endpoints. With a controlled start, the end can still navigate
+independently. Opening the end uses its default when provided. Otherwise,
+adjacent calendars retain both dates in view when they fit and put a distant
+end in the second calendar. `null` is equivalent to omitting the option.
+`onPickerValueChange` reports both panel dates and the affected endpoint in
+`range`, along with `source` and `mode`. The panel resets its local date when
+reopened, and header buttons keep focus in the editor.
+[React measurements](../../../tests/reference/ant-design-picker-panel-value-reference.json)
+
+Selecting a date retains the initiating `onPickerValueChange` handler and
+the panel date and mode pairs for the `panel` event. Any `reset` uses the
+current props of a mounted picker. If `onCalendarChange` removes the picker
+during the final automatic submission, the value and close events finish
+before the panel event.
+[Range selection measurements](../../../tests/reference/ant-design-picker-range-panel-owner-observation.json)
 
 `mode` accepts a `[start, end]` pair for the two endpoint panels.
 `onPanelChange(dates, modes)` proposes a mode for the active endpoint and keeps
@@ -44,6 +60,23 @@ the other mode. Changing the active end uses its current mode. Replacing the pai
 preserves the fields, entered value, selection, and focus. Removing mode returns
 both panels to picker. Ant Design React 6.6.8 throws TypeError and removes the
 field when the pair is removed. [React measurements](../../../tests/browser/fixtures/ant-design-date-picker-panel-mode-range-release.json.gz)
+
+Selecting a month in controlled month mode makes two panel date requests with
+the initiating handler. The following mode request uses the last mounted
+handler, even when the draft callback removes the picker.
+[Month selection measurements](../../../tests/reference/ant-design-picker-range-mode-owner-observation.json)
+
+Without `mode`, entering an endpoint or reopening the picker starts its panel
+at the picker level. Header interactions report the active endpoint's view
+date and mode. Choosing a decade, year, or month updates that endpoint's
+draft and advances one level. The range is submitted through the normal day
+selection and confirmation flow.
+
+Selecting a date in the second calendar reports the selected date in
+`onCalendarChange`. The `onPickerValueChange` callback reports the first
+calendar's date in the linked view. Keyboard selection keeps focus on the new
+calendar level. Escape returns focus to the editor and discards the draft.
+[Calendar measurements](../../../tests/reference/ant-design-range-picker-calendar-descent-reference.json) · [Browser replay](../../../tests/browser/picker/picker-calendar-descent.spec.ts)
 
 Order=true sorts the emitted pair when both endpoints are available. Order=false
 preserves positions. Disabled and allowEmpty accept a boolean or [start,end].
@@ -67,8 +100,31 @@ objects, copies the tuple in a snapshot, and restores the original dates
 on reset. A string id applies to the first field, and id={{ start, end }}
 sets both. Bind:nativeElement, startInput, and endInput expose DOM.
 Bind:this provides focus({ index:0|1, preventScroll, cursor }) and blur().
-Native onfocus and onblur apply to the input. The rest of the upstream semantic
-event API remains outside the port.
+`onFocus(event, { range })` and `onBlur(event, { range })` report the
+editor's endpoint or the panel's active endpoint. Opening with a disabled
+start selects the enabled end in Svelte. In that initial panel, the React
+reference reports `start` until the end editor receives focus. Native
+`onfocus` and `onblur` apply to the input and run first when both forms are
+supplied. [Focus callbacks](date-picker.md#focus-callbacks)
+
+`onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
+a valid endpoint and move focus to the next one. That focus transfer can open a
+closed range even when the handler cancels the key's browser default. When the
+owner holds `open={false}`, cancellation removes the key's opening request and
+preserves the separate request from a confirmed focus transfer.
+[Editor keyboard callbacks](date-picker.md#editor-keyboard-callbacks)
+
+Clicking the selector, including its separator or suffix, keeps the focused
+endpoint. From outside, the picker focuses the first enabled editor and
+requests opening once before `onClick`. Clear keeps the current focus and
+reports `onClear` after the value and close events.
+[Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
+
+When `onOk` removes the picker, the action submits only if it confirmed the
+last enabled endpoint. The value and close events then use the handlers held
+by that action. A picker that remains mounted uses the current handlers.
+Clear retains the initiating `onClear` even when `onChange` replaces handlers.
+[Range action measurements](../../../tests/reference/ant-design-picker-range-owner-observation.json)
 
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput
@@ -80,6 +136,26 @@ active endpoint. The second calendar's pickerValue is shifted to the next
 period, and its onPickerValueChange converts it back to the first calendar's date.
 HoverRangeValue contains the preview range. If highlighting only one candidate
 date, it is passed as hoverValue. [Panel context](date-picker.md#custom-panels)
+
+Datetime columns retain manual scroll across close and reopen. The active
+endpoint's selected row takes precedence when the column changes.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+
+Authored popup controls receive pointer focus while the range stays open.
+Their focus callbacks report the active endpoint in `info.range`.
+[Custom panels](date-picker.md#custom-panels)
+
+A replacement panel sends the selection's `onPickerValueChange` to the
+initiating handler. A subsequent mode request uses the last mounted handler.
+If `onCalendarChange` removes the range during the final automatic selection,
+`onChange` and `onOpenChange(false)` finish before the panel event. Removing
+a focused authored control still reports its endpoint in `onBlur`.
+
+Navigation from the second replacement calendar reports the shared view
+date to `onPickerValueChange` and the date shown in that calendar to
+`onPanelChange`. The mode request uses the last mounted handler even
+when the date request removes the range.
+[Custom panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
 
 Checks cover SSR without browser APIs, input, errors, clear, focus transitions,
 time confirmation, constraints and from, nullable endpoints, controlled

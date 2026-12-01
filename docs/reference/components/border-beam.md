@@ -43,8 +43,13 @@ Provide explicit outset as a number in pixels or a string through
 calc(-1 * outset). A negative number preserves the upstream `--2px` expression.
 
 ConfigProvider.borderBeam sets class and style on the layers. A nested config
-replaces the parent in full. Local style follows contextual style, followed by
-variables from props. Light and dark themes and primary color use CSS variables.
+replaces the parent in full. Provider and local styles accept CSS text or objects.
+A local property set to `null` clears its prior inline declaration. Variables from
+props and the calculated insets and delays keep their priority. CSS object updates
+preserve the layers and the focused content in the host.
+[React measurements](../../../tests/browser/fixtures/ant-design-border-beam-css-object-reference.json) · [Browser tests](../../../tests/browser/style/border-beam-css-object.spec.ts)
+
+Light and dark themes and primary color use CSS variables.
 Disabled, locale, and direction leave the decorative behavior intact.
 
 BorderBeam accepts alias overrides and algorithms from theme.components.BorderBeam.

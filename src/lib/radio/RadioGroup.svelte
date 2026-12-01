@@ -1,8 +1,10 @@
 <script lang="ts" generics="Value extends RadioValue = string">
   import { onDestroy, untrack } from 'svelte';
   import Radio from './Radio.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useForm, useFormField } from '../form/form-context';
   import { provideRadioGroup } from './radio-context';
   import { getRadioOptions } from './radio.engine';
@@ -204,7 +206,7 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={[componentTheme.style, style].filter(Boolean).join(';') || undefined}
+  style={inlineStyleText(componentTheme.style, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-radio-css-var`,
@@ -267,10 +269,13 @@
           ? String(option.label) : undefined}
         aria-invalid={ariaInvalid} aria-describedby={attributes['aria-describedby']}>
         {#if typeof option.label === 'function'}{@render option.label()}
-        {:else}{option.label}{/if}
+        {:else if Array.isArray(option.label)}<RenderContent value={option.label} />
+        {:else if typeof option.label !== 'boolean'}{option.label}{/if}
       </Radio>
     {/each}
-  {:else if children}
+  {:else if typeof children === 'function'}
     {@render children()}
+  {:else if children !== undefined}
+    <RenderContent value={children} />
   {/if}
 </fieldset>

@@ -1,0 +1,232 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "browser": "158.0.8127.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "archives": "./ant-design-input-style-reference.json",
+    "captures": 2,
+    "captureSha256": "3fecc4cb3182afbeb6f9b37c44dd13c20a81cc8fecd56346a0aefd16cd7f2efc",
+    "svelteBaselineRevision": "694af83d"
+  },
+  "settings": {
+    "defaultValue": "first",
+    "textInsertedAfterTab": "X"
+  },
+  "react": {
+    "input": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "X",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    },
+    "input-affixed": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "X",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    },
+    "textarea": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          0,
+          0
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          0
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "Xfirst",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    },
+    "textarea-affixed": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          0,
+          0
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          0
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "Xfirst",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    }
+  },
+  "svelte": {
+    "input": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "X",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    },
+    "input-affixed": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          0,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "X",
+        "selection": [
+          1,
+          1
+        ],
+        "focused": true
+      }
+    },
+    "textarea": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "firstX",
+        "selection": [
+          6,
+          6
+        ],
+        "focused": true
+      }
+    },
+    "textarea-affixed": {
+      "initial": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": false
+      },
+      "afterTab": {
+        "value": "first",
+        "selection": [
+          5,
+          5
+        ],
+        "focused": true
+      },
+      "edited": {
+        "value": "firstX",
+        "selection": [
+          6,
+          6
+        ],
+        "focused": true
+      }
+    }
+  }
+}

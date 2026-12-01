@@ -1,0 +1,283 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcTreeSelect": "1.16.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "47632e90aa53de3725aa6456e57979f52a7f4d1d"
+  },
+  "scenario": "Choose or remove a tree option. The owner updates the option records and callbacks during onChange, can switch from multiple to single, or unmounts during a mouse or keyboard selection. Both implementations were captured twice.",
+  "eventFields": {
+    "change": [
+      "listener",
+      "selected values"
+    ],
+    "select": [
+      "listener",
+      "callback revision",
+      "selected key",
+      "node marker"
+    ],
+    "deselect": [
+      "listener",
+      "callback revision",
+      "removed key",
+      "node marker"
+    ],
+    "open": [
+      "listener",
+      "open request"
+    ]
+  },
+  "react": [
+    {
+      "profile": "single",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          0,
+          "a",
+          "first-a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": "false",
+      "diagnostics": []
+    },
+    {
+      "profile": "deselect",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          []
+        ],
+        [
+          "deselect",
+          0,
+          "a",
+          "first-a"
+        ]
+      ],
+      "expanded": "true",
+      "diagnostics": []
+    },
+    {
+      "profile": "mode-swap",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ]
+        ],
+        [
+          "select",
+          0,
+          "a",
+          "first-a"
+        ]
+      ],
+      "expanded": "true",
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          0,
+          "a",
+          "first-a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "keyboard-unmount",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "b"
+        ],
+        [
+          "select",
+          0,
+          "b",
+          "first-b"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "single",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          1,
+          "a",
+          "first-a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": "false",
+      "diagnostics": []
+    },
+    {
+      "profile": "deselect",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          []
+        ],
+        [
+          "deselect",
+          1,
+          "a",
+          "first-a"
+        ]
+      ],
+      "expanded": "true",
+      "diagnostics": []
+    },
+    {
+      "profile": "mode-swap",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ]
+        ],
+        [
+          "select",
+          1,
+          "a",
+          "first-a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": "false",
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "a"
+        ],
+        [
+          "select",
+          1,
+          "a",
+          "first-a"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": [
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+      ]
+    },
+    {
+      "profile": "keyboard-unmount",
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "change",
+          "b"
+        ],
+        [
+          "select",
+          1,
+          "b",
+          "first-b"
+        ],
+        [
+          "open",
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": [
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+      ]
+    }
+  ]
+}

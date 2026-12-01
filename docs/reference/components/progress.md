@@ -30,15 +30,17 @@ and dashboard stay static. Without `format`, `success` and
 colors follow theme tokens.
 
 `showInfo` defaults to `true`. `format` receives normalized `percent`
-and can return a string, number, or passive Snippet. When `success`
+and can return text, a number, a passive Snippet, or a nested read-only
+array of renderable content. When `success`
 is supplied or `format.length > 1`, the normalized success percent
 is the second argument, defaulting to 0. Existing callbacks with
 `format.length <= 1` and no `success` still receive one argument.
 The callback is evaluated once, and a string or number is used for
-`aria-valuetext`. A Snippet keeps the numeric percent as its accessible
-value, which can be overridden with `aria-valuetext`. HTML in strings
+`aria-valuetext`. Snippets and arrays keep the numeric percent as their
+accessible value, which can be overridden with `aria-valuetext`. HTML in strings
 is escaped. `showInfo=false` hides the label and retains accessible
 values. A long external text label is truncated with an ellipsis.
+[Structured formatter tests](../../../tests/browser/progress/progress-format.spec.ts)
 The full text remains in `title` and `aria-valuetext`. This preserves
 the native contract. At `size=24`, the label is limited to 12px, while
 React allows it to extend outside the body. Line status icons use
@@ -136,6 +138,9 @@ replaces it. Callbacks receive defaults for `type`, `percent`, `size`,
 `showInfo`, and `percentPosition`. Root styles apply in order: provider
 `styles.root`, provider `style`, local `styles.root`, and local
 `style`. Individual slot styles follow calculated sizes and colors.
+Direct and slot styles accept CSS text or CSS objects. In a CSS
+object, a property set to `null` clears that inline declaration,
+including generated line dimensions and SVG path properties.
 `prefixCls` changes the BEM classes. `undefined` and the empty string
 inherit `ConfigProvider.prefixCls` (`ant-progress` by default).
 `bind:nativeElement` returns the current root after mount and clears

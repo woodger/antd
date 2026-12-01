@@ -1,4 +1,5 @@
-// Resolves Button's color and variant pair, initial loading phase, and short text formatting.
+// Resolves Button's appearance, loading phase, and authored label content.
+import type { Snippet } from 'svelte';
 import type {
   ButtonColor,
   ButtonConfig,
@@ -58,6 +59,47 @@ export function buttonLoading(loading: ButtonLoading): { loading: boolean; delay
 export function buttonHasContent(content: ButtonContent): boolean {
   return content !== undefined && content !== null && content !== false && content !== '';
 }
+
+/** Flattens arrays and joins adjacent text while counting authored children for CJK spacing. */
+export function buttonLabel(value: readonly ButtonContent[]) {
+  const parts: (string | number | Snippet)[] = [];
+  let childCount = 0;
+  let text: string | number | undefined;
+
+  // An empty string can join a run but contributes no part on its own.
+  function flushText() {
+    if (text !== undefined && text !== '') {
+      parts.push(text);
+    }
+    text = undefined;
+  }
+
+  // Nullish values and booleans separate runs. NaN remains a standalone rendered number.
+  function visit(child: ButtonContent) {
+    if (Array.isArray(child)) {
+      for (const entry of child) {
+        visit(entry);
+      }
+      return;
+    }
+    if (typeof child === 'string' || (typeof child === 'number' && !Number.isNaN(child))) {
+      childCount++;
+      text = text === undefined ? child : `${text}${child}`;
+      return;
+    }
+
+    flushText();
+    if (typeof child === 'function' || typeof child === 'number') {
+      childCount++;
+      parts.push(child);
+    }
+  }
+
+  visit(value);
+  flushText();
+  return { parts, single: childCount === 1 };
+}
+
 // Recognizes exactly two ideographs in the supported range for autoInsertSpace.
 export function buttonTwoCN(value: string): boolean {
   return /^[\u4E00-\u9FA5]{2}$/.test(value);

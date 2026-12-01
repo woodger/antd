@@ -29,6 +29,10 @@ between a missing field, explicit `undefined`, and the empty string.
 An omitted or `null` label leaves the visible text blank. The native
 list takes its accessible name from `value` when supplied.
 
+An option's `style` accepts CSS text or a CSS object. A property set to
+`null` clears its inline declaration. `onSelect` receives the original
+option with its authored style. [React measurements](../../../tests/browser/fixtures/ant-design-mentions-option-css-object-reference.json) · [Browser tests](../../../tests/browser/style/mentions-option-css-object.spec.ts)
+
 CSS `prefixCls` is independent of the text trigger `prefix`. A nonempty
 local value takes precedence. Empty and undefined values inherit
 ConfigProvider. Editor, mirror, variants and status, clear, and
@@ -62,6 +66,11 @@ gets original option data without React's key suffix. The separate
 `getMentions(value,{prefix,split})` export corresponds to
 `Mentions.getMentions`. It extracts nonempty tokens at the start of
 each split segment without adding markup.
+
+When `onChange` synchronously replaces options, prefixes, or callbacks,
+the current choice completes with the original option, prefix, and
+`onSelect`. The handler also runs if the owner removes the field during
+the change. [Selection measurements](../../../tests/reference/ant-design-mentions-selection-owner-observation.json)
 
 The item key comes from `key` or `value` and is compared as a string.
 Click selects the first filtered item with that key. If it is disabled,
@@ -116,6 +125,15 @@ first, then the prefix `span` inside `ant-mentions-measure`. A function
 with a parameter waits for that DOM ref, as in rc-trigger. Without a
 getter, native placement applies. SSR does not call it. The consumer
 provides ShadowRoot styles.
+
+Custom portals align the menu to the full prefix rectangle. A nearby
+container edge can flip the menu to the opposite side or the other
+edge of the prefix. Container clipping, transforms, zoom and relative
+popup sizes affect the result. Scrolling the portal or changing its
+transform repositions the open menu while keeping the editor and its
+selection. With an enabled custom `transitionName`, the menu uses
+viewport positioning so the consumer's CSS can control its transform.
+[React measurements](../../../tests/reference/ant-design-mentions-portal-reference.json) · [Browser tests](../../../tests/browser/mentions/mentions-portal.spec.ts)
 
 `popupRender` receives the built-in `menu` Snippet and
 `{ prefixCls, options, opened }`. `options` contains the filtered
@@ -243,6 +261,8 @@ measuring popup or timers. [Theme reference](../../../tests/browser/mentions/men
 `classNames` and `styles` accept a map of `root`, `textarea`, `popup`,
 and `suffix` slots or a function of `{ props }` with resolved
 `disabled` and `status`. Provider and instance classes accumulate.
+`style` and `styles` accept CSS text and CSS objects. CSS
+objects merge by property and keep explicit zero values.
 Root style order is `ConfigProvider.mentions.styles.root`, then
 `ConfigProvider.mentions.style`, then instance `styles.root` and
 `style`. `rootClassName` styles the root and the list. The `popup` slot

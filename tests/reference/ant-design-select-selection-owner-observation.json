@@ -1,0 +1,406 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "072eef2348368f686edbf7227df10cdf4fea5a89"
+  },
+  "scenario": "Select in labeled mode. The owner changes its callbacks and moves the label to caption synchronously in onChange, or removes the component. The same seven actions were run twice in each implementation.",
+  "eventFields": {
+    "change": [
+      "listener",
+      "selected keys and labels",
+      "option markers"
+    ],
+    "select": [
+      "listener",
+      "callback revision",
+      "selected key and label",
+      "option marker"
+    ],
+    "deselect": [
+      "listener",
+      "callback revision",
+      "removed key and label",
+      "option marker"
+    ]
+  },
+  "react": [
+    {
+      "profile": "single",
+      "events": [
+        [
+          "change",
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "multiple",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "a",
+              "Alpha"
+            ]
+          ],
+          [
+            "first-a"
+          ]
+        ],
+        [
+          "select",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "dropdown-deselect",
+      "events": [
+        [
+          "change",
+          [],
+          []
+        ],
+        [
+          "deselect",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "tag-remove",
+      "events": [
+        [
+          "change",
+          [],
+          []
+        ],
+        [
+          "deselect",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "token-split",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "a",
+              "Alpha"
+            ],
+            [
+              "b",
+              "Beta"
+            ]
+          ],
+          [
+            "first-a",
+            "first-b"
+          ]
+        ],
+        [
+          "select",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          0,
+          [
+            "b",
+            "Beta"
+          ],
+          "first-b"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "tag-submit",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "free",
+              null
+            ]
+          ],
+          [
+            null
+          ]
+        ],
+        [
+          "select",
+          0,
+          [
+            "free",
+            null
+          ],
+          null
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount",
+      "events": [
+        [
+          "change",
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          0,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "single",
+      "events": [
+        [
+          "change",
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          1,
+          [
+            "a",
+            null
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "multiple",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "a",
+              "Alpha"
+            ]
+          ],
+          [
+            "first-a"
+          ]
+        ],
+        [
+          "select",
+          1,
+          [
+            "a",
+            null
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "dropdown-deselect",
+      "events": [
+        [
+          "change",
+          [],
+          []
+        ],
+        [
+          "deselect",
+          1,
+          [
+            "a",
+            null
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "tag-remove",
+      "events": [
+        [
+          "change",
+          [],
+          []
+        ],
+        [
+          "deselect",
+          1,
+          [
+            "a",
+            null
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "token-split",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "a",
+              "Alpha"
+            ],
+            [
+              "b",
+              "Beta"
+            ]
+          ],
+          [
+            "first-a",
+            "first-b"
+          ]
+        ],
+        [
+          "select",
+          1,
+          [
+            "a",
+            null
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          1,
+          [
+            "b",
+            null
+          ],
+          "first-b"
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "tag-submit",
+      "events": [
+        [
+          "change",
+          [
+            [
+              "free",
+              null
+            ]
+          ],
+          [
+            null
+          ]
+        ],
+        [
+          "select",
+          1,
+          [
+            "free",
+            null
+          ],
+          null
+        ]
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount",
+      "events": [
+        [
+          "change",
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ],
+        [
+          "select",
+          1,
+          [
+            "a",
+            "Alpha"
+          ],
+          "first-a"
+        ]
+      ],
+      "diagnostics": [
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal",
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal"
+      ]
+    }
+  ]
+}

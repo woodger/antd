@@ -1,0 +1,560 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1050,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "7cee6051d022307d4d69738d6804958d89bd7c160a9a828dc419ad89ec060254"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "default",
+        "controlled": false,
+        "direction": "ltr",
+        "order": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "tags": [
+            "10:23:44",
+            "08:31:25"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": []
+        },
+        {
+          "action": "open",
+          "tags": [
+            "10:23:44",
+            "08:31:25"
+          ],
+          "open": true,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "hour",
+          "tags": [
+            "10:23:44",
+            "08:31:25",
+            "16:23:44"
+          ],
+          "open": true,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25,16:23:44",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-15T08:31:25.765Z",
+                "2024-09-14T16:23:44.500Z"
+              ],
+              [
+                "10:23:44",
+                "08:31:25",
+                "16:23:44"
+              ],
+              {}
+            ]
+          ]
+        },
+        {
+          "action": "confirm",
+          "tags": [
+            "10:23:44",
+            "08:31:25",
+            "16:23:44"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25,16:23:44",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "ok",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-15T08:31:25.765Z",
+                "2024-09-14T16:23:44.500Z"
+              ]
+            ],
+            [
+              "change",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-15T08:31:25.765Z",
+                "2024-09-14T16:23:44.500Z"
+              ],
+              [
+                "10:23:44",
+                "08:31:25",
+                "16:23:44"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "remove",
+          "tags": [
+            "08:31:25",
+            "16:23:44"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "08:31:25,16:23:44",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-09-15T08:31:25.765Z",
+                "2024-09-14T16:23:44.500Z"
+              ],
+              [
+                "08:31:25",
+                "16:23:44"
+              ],
+              {}
+            ],
+            [
+              "change",
+              [
+                "2024-09-15T08:31:25.765Z",
+                "2024-09-14T16:23:44.500Z"
+              ],
+              [
+                "08:31:25",
+                "16:23:44"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "tags": [],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [
+                null,
+                null
+              ],
+              [
+                "",
+                ""
+              ],
+              {}
+            ],
+            [
+              "change",
+              null,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "controlled",
+        "controlled": true,
+        "direction": "rtl",
+        "order": true
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "tags": [
+            "10:23:44",
+            "08:31:25"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": []
+        },
+        {
+          "action": "open",
+          "tags": [
+            "10:23:44",
+            "08:31:25"
+          ],
+          "open": true,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "hour",
+          "tags": [
+            "10:23:44",
+            "16:23:44",
+            "08:31:25"
+          ],
+          "open": true,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,16:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-14T16:23:44.500Z",
+                "2024-09-15T08:31:25.765Z"
+              ],
+              [
+                "10:23:44",
+                "16:23:44",
+                "08:31:25"
+              ],
+              {}
+            ]
+          ]
+        },
+        {
+          "action": "confirm",
+          "tags": [
+            "10:23:44",
+            "16:23:44",
+            "08:31:25"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "10:23:44,16:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "ok",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-14T16:23:44.500Z",
+                "2024-09-15T08:31:25.765Z"
+              ]
+            ],
+            [
+              "change",
+              [
+                "2024-09-14T10:23:44.567Z",
+                "2024-09-14T16:23:44.500Z",
+                "2024-09-15T08:31:25.765Z"
+              ],
+              [
+                "10:23:44",
+                "16:23:44",
+                "08:31:25"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "remove",
+          "tags": [
+            "16:23:44",
+            "08:31:25"
+          ],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "16:23:44,08:31:25",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-09-14T16:23:44.500Z",
+                "2024-09-15T08:31:25.765Z"
+              ],
+              [
+                "16:23:44",
+                "08:31:25"
+              ],
+              {}
+            ],
+            [
+              "change",
+              [
+                "2024-09-14T16:23:44.500Z",
+                "2024-09-15T08:31:25.765Z"
+              ],
+              [
+                "16:23:44",
+                "08:31:25"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "tags": [],
+          "open": false,
+          "same": [
+            true,
+            true
+          ],
+          "field": {
+            "value": "",
+            "name": "",
+            "data": null
+          },
+          "appearance": {
+            "layers": [
+              "probe-layer-local-filled",
+              "probe-layer-outer-filled",
+              "probe-layer-small-filled"
+            ],
+            "filled": true,
+            "radius": "11px",
+            "padding": "12px"
+          },
+          "events": [
+            [
+              "calendar",
+              [],
+              [],
+              {}
+            ],
+            [
+              "change",
+              null,
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

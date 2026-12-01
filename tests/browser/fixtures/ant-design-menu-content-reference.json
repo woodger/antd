@@ -1,0 +1,186 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1050,
+      "height": 760
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "ba7e26c83edd40828f01f3d406a1b70dd5893a17a50c54c1a90bf47608e92f9b"
+  },
+  "cases": [
+    {
+      "direction": "ltr",
+      "frames": [
+        {
+          "entries": [
+            "Icon First 0ProjectExtra First 0Tail 0",
+            "Branch 0Branch",
+            "0Leaf0Child tail 0"
+          ],
+          "flatIcon": true,
+          "focus": true,
+          "same": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "entries": [
+            "Icon Second 0ProjectExtra Second 0Tail 0",
+            "Branch 0Branch",
+            "0Leaf0Child tail 0"
+          ],
+          "flatIcon": true,
+          "focus": true,
+          "same": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "events": [
+        [
+          "project",
+          [
+            "project"
+          ],
+          "project",
+          true
+        ],
+        [
+          "0",
+          [
+            "0",
+            "branch"
+          ],
+          0,
+          true
+        ]
+      ],
+      "hint": "Hint Second 0",
+      "more": "More Second 0",
+      "commands": [
+        "A deliberately long overflow command",
+        "A second deliberately long overflow command"
+      ],
+      "dropdown": "Badge Second 0Copy",
+      "dropEvents": [
+        [
+          "copy",
+          true
+        ]
+      ],
+      "extra": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "direction": "rtl",
+      "frames": [
+        {
+          "entries": [
+            "Icon First 0ProjectExtra First 0Tail 0",
+            "Branch 0Branch",
+            "0Leaf0Child tail 0"
+          ],
+          "flatIcon": true,
+          "focus": true,
+          "same": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "entries": [
+            "Icon Second 0ProjectExtra Second 0Tail 0",
+            "Branch 0Branch",
+            "0Leaf0Child tail 0"
+          ],
+          "flatIcon": true,
+          "focus": true,
+          "same": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "events": [
+        [
+          "project",
+          [
+            "project"
+          ],
+          "project",
+          true
+        ],
+        [
+          "0",
+          [
+            "0",
+            "branch"
+          ],
+          0,
+          true
+        ]
+      ],
+      "hint": "Hint Second 0",
+      "more": "More Second 0",
+      "commands": [
+        "A deliberately long overflow command",
+        "A second deliberately long overflow command"
+      ],
+      "dropdown": "Badge Second 0Copy",
+      "dropEvents": [
+        [
+          "copy",
+          true
+        ]
+      ],
+      "extra": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

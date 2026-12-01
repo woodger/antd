@@ -1,76 +1,56 @@
-import { getPopupPosition, type PopupArea, type PopupFlipCache } from '../popup/popup-position.engine';
+// Matches rc-dropdown placement, bounds, and scroll dismissal for the Tabs overflow portal.
+import {
+  getPopupPosition,
+  type PopupArea,
+  type PopupFlipCache,
+  type PopupRect,
+  type PopupSurfaceGeometry
+} from '../popup/popup-position.engine';
+import {
+  clipPopupArea,
+  getPopupBoxEdges,
+  getPopupScrollers,
+  readPopupCSSZoom,
+  readPopupPortalScale
+} from '../popup/popup-geometry.dom';
+import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
+import { createPopupPortalProjection } from '../popup/popup-portal-projection.dom';
 import type { TabsMoreAlign, TabsMorePlacements, TabsMorePlacement } from './tabs.types';
+
+export interface TabsMorePlacementOptions {
+  placement: TabsMorePlacement;
+  placements: TabsMorePlacements;
+  align?: TabsMoreAlign;
+  alignPoint?: boolean;
+}
 
 /** CSS motion changes client rect; popup is aligned according to the original border box. */
 export function getTabsMoreSize(element: HTMLElement) {
   const style = element.ownerDocument.defaultView!.getComputedStyle(element);
-  const number = (value: string) => Number.parseFloat(value) || 0;
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
   const contentBox = style.boxSizing === 'content-box';
 
   return {
-    width: Number.isFinite(width) ? width + (contentBox
-      ? number(style.paddingLeft) + number(style.paddingRight)
-        + number(style.borderLeftWidth) + number(style.borderRightWidth) : 0) : element.offsetWidth,
-    height: Number.isFinite(height) ? height + (contentBox
-      ? number(style.paddingTop) + number(style.paddingBottom)
-        + number(style.borderTopWidth) + number(style.borderBottomWidth) : 0) : element.offsetHeight
+    width: Number.isFinite(width)
+      ? width + (contentBox ? getPopupBoxEdges(style, 'width') : 0)
+      : element.offsetWidth,
+    height: Number.isFinite(height)
+      ? height + (contentBox ? getPopupBoxEdges(style, 'height') : 0)
+      : element.offsetHeight
   };
 }
 
-function scrollParents(element: HTMLElement) {
-  const parents: HTMLElement[] = [];
-  const view = element.ownerDocument.defaultView!;
-  let current = element.parentElement;
-  while (current) {
-    const style = view.getComputedStyle(current);
-    if ([style.overflow, style.overflowX, style.overflowY]
-      .some(value => ['hidden', 'scroll', 'clip', 'auto'].includes(value))) {
-      parents.push(current);
-    }
-    current = current.parentElement;
-  }
-  return parents;
-}
-
-function clipArea(initial: PopupArea, parents: readonly HTMLElement[]) {
-  const area = { ...initial };
-  for (const parent of parents) {
-    const document = parent.ownerDocument;
-    if (parent === document.body || parent === document.documentElement) continue;
-    const style = document.defaultView!.getComputedStyle(parent);
-    const rect = parent.getBoundingClientRect();
-    const number = (value: string) => Number.parseFloat(value) || 0;
-    const sx = Math.round(rect.width / parent.offsetWidth * 1000) / 1000 || 1;
-    const sy = Math.round(rect.height / parent.offsetHeight * 1000) / 1000 || 1;
-    const borderX = number(style.borderLeftWidth) + number(style.borderRightWidth);
-    const borderY = number(style.borderTopWidth) + number(style.borderBottomWidth);
-    const margin = style.overflow === 'clip' ? number(style.overflowClipMargin) : 0;
-    const left = rect.x + (number(style.borderLeftWidth) - margin) * sx;
-    const top = rect.y + (number(style.borderTopWidth) - margin) * sy;
-    const width = rect.width + (2 * margin - borderX) * sx
-      - (parent.offsetWidth - parent.clientWidth - borderX) * sx;
-    const height = rect.height + (2 * margin - borderY) * sy
-      - (parent.offsetHeight - parent.clientHeight - borderY) * sy;
-    area.left = Math.max(area.left, left);
-    area.top = Math.max(area.top, top);
-    area.right = Math.min(area.right, left + width);
-    area.bottom = Math.min(area.bottom, top + height);
-  }
-  return area;
-}
-
-/** Size does not depend on slide animations; clipping and scroll region repeat useAlign. */
+/** Returns the two clipping areas used by rc-trigger's alignment. */
 export function getTabsMoreArea(popup: HTMLElement) {
   const root = popup.ownerDocument.documentElement;
-  const parents = scrollParents(popup);
+  const parents = getPopupScrollers(popup);
   return {
-    visible: clipArea(
+    visible: clipPopupArea(
       { left: 0, top: 0, right: root.clientWidth, bottom: root.clientHeight },
       parents
     ),
-    scroll: clipArea({
+    scroll: clipPopupArea({
       left: -root.scrollLeft,
       top: -root.scrollTop,
       right: root.scrollWidth - root.scrollLeft,
@@ -79,15 +59,30 @@ export function getTabsMoreArea(popup: HTMLElement) {
   };
 }
 
+/** Resolves the requested placement and preserves the complete callback payload. */
+function solvePlacement(
+  target: PopupRect,
+  options: TabsMorePlacementOptions,
+  flips: PopupFlipCache,
+  areas: { visible: PopupArea; scroll: PopupArea; },
+  geometry: PopupSurfaceGeometry
+) {
+  return getPopupPosition({
+    target,
+    ...geometry,
+    ...areas,
+    placements: options.placements,
+    align: { ...options.placements[options.placement], ...options.align },
+    alignPoint: options.alignPoint,
+    flips
+  });
+}
+
+/** Reads the ordinary fixed top-layer surface and restores its live insets after measurement. */
 export function getTabsMorePosition(
   popup: HTMLElement,
-  target: { left: number; top: number; width: number; height: number; },
-  options: {
-    placement: TabsMorePlacement;
-    placements: TabsMorePlacements;
-    align?: TabsMoreAlign;
-    alignPoint?: boolean;
-  },
+  target: PopupRect,
+  options: TabsMorePlacementOptions,
   flips: PopupFlipCache,
   areas = getTabsMoreArea(popup)
 ) {
@@ -121,24 +116,74 @@ export function getTabsMorePosition(
     return;
   }
 
-  return getPopupPosition({
-    target,
-    popup: box,
-    mirror,
-    ...areas,
-    scaleX,
-    scaleY,
-    placements: options.placements,
-    align: { ...options.placements[options.placement], ...options.align },
-    alignPoint: options.alignPoint,
-    flips
-  });
+  return solvePlacement(target, options, flips, areas, { popup: box, mirror, scaleX, scaleY });
+}
+
+/** Fits the live overlay to the ordinary portal box and returns its projected top-layer paint. */
+export function createTabsMorePortalPosition(
+  popup: HTMLElement,
+  getContainer: () => ParentNode | undefined,
+  getAuthoredStyle: () => string | undefined
+) {
+  const { body, documentElement, defaultView: view } = popup.ownerDocument;
+  let project: ReturnType<typeof createPopupPortalProjection> | undefined;
+  let minimum = '';
+  let stretchScale = 1;
+  let previousContainer: ParentNode | undefined;
+
+  return measure;
+
+  /** The stretch is expressed in the local CSS units of the current portal. */
+  function prepareSizing(probe: HTMLElement) {
+    if (!probe.style.minWidth) probe.style.minWidth = minimum;
+  }
+
+  /** Distinguishes an unavailable projection from an ordinary viewport panel. */
+  function measure(
+    target: PopupRect,
+    options: TabsMorePlacementOptions,
+    flips: PopupFlipCache,
+    triggerWidth: number | undefined
+  ) {
+    const container = getContainer();
+    if (!view || !container || popup.parentNode !== container) return;
+    if (container !== previousContainer) {
+      previousContainer = container;
+      stretchScale = 1;
+    }
+
+    const style = view.getComputedStyle(popup);
+    const zoom = readPopupCSSZoom(popup, style, view);
+    const scale = readPopupPortalScale(popup, view);
+    const transformed = zoom !== 1 || !scale || scale.some(axis => axis !== 1);
+    if (!transformed && (container === body || container === documentElement)) return;
+
+    const areas = getTabsMoreArea(popup);
+    if (!project) {
+      const fit = createPopupPortalFit(popup, view, prepareSizing);
+      project = createPopupPortalProjection(popup, getAuthoredStyle, 'absolute', fit);
+    }
+    minimum = triggerWidth === undefined ? '' : `${triggerWidth / stretchScale}px`;
+    let layout = project(style, zoom, align, !transformed);
+    if (layout && triggerWidth !== undefined && layout.scaleX !== stretchScale) {
+      stretchScale = layout.scaleX;
+      minimum = `${triggerWidth / stretchScale}px`;
+      layout = project(style, zoom, align, !transformed);
+    }
+
+    return { layout, areas };
+
+    /** Measures both insets against the same flip history before publishing alignment. */
+    function align(geometry: PopupSurfaceGeometry) {
+      return solvePlacement(target, options, flips, areas, geometry);
+    }
+  }
 }
 
 /** Only ancestors/window, as useWatch; scrolling popup itself does not close alignPoint. */
 export function watchTabsMoreScroll(popup: HTMLElement, target: HTMLElement, callback: () => void) {
   const view = popup.ownerDocument.defaultView!;
-  const parents = new Set<EventTarget>([view, ...scrollParents(target), ...scrollParents(popup)]);
+  const parents = new Set<EventTarget>([view, ...getPopupScrollers(target), ...getPopupScrollers(popup)]);
   for (const parent of parents) parent.addEventListener('scroll', callback, { passive: true });
   view.addEventListener('resize', callback, { passive: true });
   return () => {

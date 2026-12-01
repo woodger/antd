@@ -1,7 +1,7 @@
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
-import type { SpaceOrientation, SpaceProps } from './space.types';
+import type { SpaceContent, SpaceOrientation, SpaceProps } from './space.types';
 
 export type SpaceCompactSize = ComponentSize | 'medium';
 /** Knocks the boundaries and controls gives them a total size through the context of Compact. */
@@ -12,7 +12,7 @@ export interface SpaceCompactProps extends Omit<
   /** Local CSS prefix; does not change its own prefixes of daughter numbers. */
   prefixCls?: string;
   items?: SpaceProps['items'];
-  children?: Snippet;
+  children?: SpaceContent;
   size?: SpaceCompactSize;
   orientation?: SpaceOrientation;
   vertical?: boolean;
@@ -20,7 +20,7 @@ export interface SpaceCompactProps extends Omit<
   block?: boolean;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }
@@ -31,13 +31,13 @@ export interface SpaceAddonProps extends Omit<
 > {
   /** Local CSS prefix; namespace of service variables sets the general provider prefix. */
   prefixCls?: string;
-  children?: Snippet;
+  children?: SpaceContent;
   /** @defaultValue 'outlined' */
   variant?: 'outlined' | 'filled' | 'borderless' | 'underlined';
   disabled?: boolean;
   status?: 'error' | 'warning';
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLDivElement;
 }

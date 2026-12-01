@@ -9,7 +9,8 @@
     menuSelection,
     menuKeyboardAction,
     menuItem,
-    menuSubMenu
+    menuSubMenu,
+    resolveMenuExpandIcon
   } from './menu.engine';
   import type { MenuEntry } from './menu.engine';
   import type { MenuProps, MenuClickInfo } from './menu.types';
@@ -115,9 +116,10 @@
     theme,
     inlineCollapsed: resolvedCollapse
   }));
-  let resolvedExpandIcon = $derived(
-    expandIcon === undefined && !dropdown ? config.menu?.expandIcon : expandIcon
-  );
+  let resolvedExpandIcon = $derived(resolveMenuExpandIcon(
+    expandIcon,
+    dropdown && expandIcon === undefined ? undefined : config.menu?.expandIcon
+  ));
   const generated = $props.id();
   let model = $derived(buildMenuEntries(items));
   let selected = $state.raw<string[]>(untrack(() => [...selectedKeys ?? defaultSelectedKeys]));

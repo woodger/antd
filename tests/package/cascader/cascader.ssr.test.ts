@@ -5,6 +5,7 @@ import {
   type CascaderProps, type CascaderPanelProps, type CascaderOption
 } from '@woodger/antd';
 import CascaderFixtures from '../../browser/fixtures/CascaderFixtures.svelte';
+import CascaderFieldValues from '../../browser/fixtures/CascaderFieldValues.svelte';
 
 describe('Cascader public package SSR', () => {
   it('exports typed single paths and the standalone Panel with source strategy constants', () => {
@@ -53,5 +54,25 @@ describe('Cascader public package SSR', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('renders controlled numeric and nullable paths from the public typed template', () => {
+    const numeric = render(CascaderFieldValues, { props: { profile: 'canonical' } }).body;
+    const nullable = render(CascaderFieldValues, { props: { profile: 'nullable' } }).body;
+
+    expect(numeric).toContain('aria-label="Choose number"');
+    expect(numeric.replace(/<!--.*?-->/g, '')).toContain('>Zero</span>');
+    expect(nullable).toContain('aria-label="Choose nullable code"');
+    expect(nullable.replace(/<!--.*?-->/g, '')).toContain('>Unassigned</span>');
+    expect(nullable).toContain('field-value-unassigned');
+    expect(nullable).toMatch(/id="cascader-field-events"[^>]*>.*\[\]<\/output>/);
+  });
+
+  it('renders a canonical nullable default on the standalone Panel', () => {
+    const body = render(CascaderFieldValues, { props: { profile: 'nullable-default' } }).body;
+
+    expect(body).toContain('ant-cascader-panel');
+    expect(body).toMatch(/<button[^>]*title="No assigned value"[^>]*aria-checked="true"/);
+    expect(body).toMatch(/id="cascader-field-events"[^>]*>.*\[\]<\/output>/);
   });
 });

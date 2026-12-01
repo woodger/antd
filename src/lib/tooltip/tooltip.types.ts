@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
 import type { RenderEmptyContent } from '../types';
 
@@ -37,16 +38,16 @@ export interface AdjustOverflow {
   adjustY?: 0 | 1;
 }
 
-export interface TooltipSlots {
-  root?: string;
-  container?: string;
-  arrow?: string;
+export interface TooltipSlots<Value = string> {
+  root?: Value;
+  container?: Value;
+  arrow?: Value;
 }
 
-/** CSS is given by strings; callback receives props with allowed trigger, delays and placements. */
-export type TooltipSemantic = TooltipSlots | ((info: {
+/** The callback receives props with resolved triggers, delays and placements. */
+export type TooltipSemantic<Value = string> = TooltipSlots<Value> | ((info: {
   props: TooltipSemanticProps;
-}) => TooltipSlots);
+}) => TooltipSlots<Value>);
 
 export interface TooltipSemanticProps extends Omit<TooltipProps, 'children' | 'getPopupContainer'> {
   /** The owner's input prop; the internal uncontrolled open does not replace it. */
@@ -64,9 +65,10 @@ export interface TooltipSemanticProps extends Omit<TooltipProps, 'children' | 'g
 /** Popup settings; nested provider replaces the object entirely, undefined inherits the parent. */
 export interface TooltipConfig {
   class?: string;
-  style?: string;
+  /** CSS text or a CSS object on the popup root. */
+  style?: CSSStyle;
   classNames?: TooltipSemantic;
-  styles?: TooltipSemantic;
+  styles?: TooltipSemantic<CSSStyle>;
   arrow?: TooltipArrow;
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
   mouseEnterDelay?: number;
@@ -149,17 +151,19 @@ export interface TooltipProps {
   mouseEnterDelay?: number;
   /** Closure delay in seconds. */
   mouseLeaveDelay?: number;
-  /** Local function → ConfigProvider; undefined inherits fallback. */
+  /** Takes precedence over getTooltipContainer and ConfigProvider. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Selects the portal when getPopupContainer is absent, before ConfigProvider. */
+  getTooltipContainer?: (triggerNode: HTMLElement) => HTMLElement;
   class?: string;
   style?: string;
   /** Applied to popup; class/style save native wrapper contract. */
   rootClassName?: string;
   classNames?: TooltipSemantic;
-  styles?: TooltipSemantic;
+  styles?: TooltipSemantic<CSSStyle>;
 }
 
-/** Parameters Tooltip Slider pens; formatter=null disables the contents of the hint. */
+/** Tooltip options for Slider handles. A null formatter disables the tooltip. */
 export interface SliderTooltipConfig {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
@@ -191,6 +195,8 @@ export interface SliderTooltipConfig {
   color?: TooltipColor;
   /** Local prefix Tooltip; otherwise ConfigProvider. Applied to all single/range hints. */
   prefixCls?: string;
+  /** Adds a class to the popup surface alongside the Slider's tooltip class. */
+  rootClassName?: TooltipProps['rootClassName'];
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
@@ -202,7 +208,10 @@ export interface SliderTooltipConfig {
   arrow?: TooltipArrow;
   /** Matches Tooltip. Boolean defaults retain native viewport behavior. */
   autoAdjustOverflow?: boolean | AdjustOverflow;
-  formatter?: ((value: number) => string | null) | null;
+  /** Receives the handle value and returns the same content as a Tooltip title. */
+  formatter?: ((value: number) => TooltipContent) | null;
   /** Has priority over ConfigProvider; Slider does not have root getPopupContainer. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  /** Used when neither tooltip.getPopupContainer nor ConfigProvider supplies a getter. */
+  getTooltipContainer?: TooltipProps['getTooltipContainer'];
 }

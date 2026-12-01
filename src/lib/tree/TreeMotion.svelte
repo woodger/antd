@@ -1,5 +1,6 @@
 <script lang="ts">
   import { flushSync, untrack, type Snippet } from 'svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createTreeGroupMotion, type TreeGroupMotionState } from './tree-motion.dom';
   import type { TreeMotionConfig } from './tree-motion.types';
 
@@ -20,6 +21,9 @@
   let hiddenClass = $derived(!visible && !motionState.running && motion.removeOnLeave === false
     ? motion.leavedClassName : undefined);
   let hidden = $derived(!visible && !motionState.running && !hiddenClass);
+  let style = $derived(motionState.running ? motionState.style : hidden
+    ? 'display:none' : motion.eventProps?.style);
+  let styleText = $derived(style == null ? undefined : inlineStyleText(style));
 
   $effect(() => {
     const node = root;
@@ -52,6 +56,6 @@
 <div bind:this={root} class={[
   `${prefixCls}-treenode-motion`, motionState.className,
   !motionState.running && (hiddenClass || motion.eventProps?.className)
-]} style={motionState.running ? motionState.style : hidden ? 'display:none' : motion.eventProps?.style}>
+]} style={styleText}>
   {#if present}{@render children()}{/if}
 </div>

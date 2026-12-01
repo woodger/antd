@@ -20,21 +20,32 @@ for (const property of unitlessNames) {
   }
 }
 
+/** Converts a DOM style key while keeping case-sensitive custom properties. */
+export function cssPropertyName(property: string): string {
+  return property.startsWith('--') ? property : property.replace(/[A-Z]/g, '-$&')
+    .toLowerCase().replace(/^ms-/, '-ms-');
+}
+
 /** Converts Source CSS object in declarations with units React DOM. */
 export function serializeCssProperties(style: object) {
   const declarations: string[] = [];
   for (const [property, value] of Object.entries(style)) {
-    if (value == null || typeof value === 'boolean' || value === '') continue;
-
-    const custom = property.startsWith('--');
-    const name = custom ? property : property.replace(/[A-Z]/g, '-$&')
-      .toLowerCase().replace(/^ms-/, '-ms-');
-    const text = !custom && typeof value === 'number' && value !== 0 && !unitless.has(property)
-      ? `${value}px` : String(value).trim();
-    if (text) declarations.push(`${name}:${text}`);
+    const text = cssPropertyValueText(property, value);
+    if (text !== undefined) declarations.push(`${cssPropertyName(property)}:${text}`);
   }
 
   return declarations.length ? declarations.join(';') : undefined;
+}
+
+/** Produces one DOM property value without parsing its characters as other declarations. */
+export function cssPropertyValueText(property: string, value: unknown): string | undefined {
+  if (value == null || typeof value === 'boolean' || value === '') {
+    return undefined;
+  }
+
+  const needsUnit = !property.startsWith('--')
+    && typeof value === 'number' && value !== 0 && !unitless.has(property);
+  return needsUnit ? `${value}px` : String(value).trim() || undefined;
 }
 
 export function serializeInlineStyleLayers(layers: readonly InlineStyleLayer[]) {

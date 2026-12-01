@@ -1,0 +1,229 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 880
+    },
+    "browser": "158.0.8127.36",
+    "captures": 2,
+    "captureSha256": "d7f580f7298d785064e1d2e3a17f2b4b31d6771e2ac55ab38c88db74ed1f876a"
+  },
+  "settings": {
+    "profiles": [
+      "phases",
+      "steady"
+    ],
+    "properties": [
+      "height",
+      "opacity",
+      "outline-offset",
+      "transition",
+      "--probe-phase"
+    ],
+    "appearStart": {
+      "height": 0,
+      "opacity": 0.25,
+      "outlineOffset": 0,
+      "--probe-phase": "appear-start"
+    },
+    "appearActive": {
+      "height": 36,
+      "opacity": 1,
+      "--probe-phase": "appear-active"
+    },
+    "leaveStart": {
+      "height": 36,
+      "opacity": 0.75,
+      "transition": null
+    },
+    "leaveActive": {
+      "height": 0,
+      "opacity": 0,
+      "outlineOffset": 2,
+      "--probe-phase": "leave-active"
+    },
+    "steady": {
+      "height": 44,
+      "outlineOffset": 3,
+      "--probe-phase": "steady"
+    },
+    "steadyNext": {
+      "height": null,
+      "outlineOffset": 0,
+      "--probe-phase": ""
+    }
+  },
+  "cases": [
+    {
+      "profile": "phases",
+      "before": [
+        "Branch",
+        "Next"
+      ],
+      "phases": [
+        {
+          "phase": "appear",
+          "start": {
+            "height": "0px",
+            "opacity": "0.25",
+            "outline-offset": "0px",
+            "transition": "none",
+            "--probe-phase": "appear-start"
+          },
+          "active": {
+            "css": {
+              "height": "36px",
+              "opacity": "1",
+              "outline-offset": "",
+              "transition": "",
+              "--probe-phase": "appear-active"
+            },
+            "titles": [
+              "Leaf"
+            ]
+          },
+          "after": [
+            "Branch",
+            "Leaf",
+            "Next"
+          ]
+        },
+        {
+          "phase": "leave",
+          "start": {
+            "height": "36px",
+            "opacity": "0.75",
+            "outline-offset": "",
+            "transition": "",
+            "--probe-phase": ""
+          },
+          "active": {
+            "css": {
+              "height": "0px",
+              "opacity": "0",
+              "outline-offset": "2px",
+              "transition": "",
+              "--probe-phase": "leave-active"
+            },
+            "titles": [
+              "Leaf"
+            ]
+          },
+          "after": [
+            "Branch",
+            "Next"
+          ]
+        }
+      ],
+      "trace": [
+        [
+          "appear",
+          "prepare",
+          true
+        ],
+        [
+          "appear",
+          "start",
+          true,
+          true
+        ],
+        [
+          "appear",
+          "active",
+          true,
+          true
+        ],
+        [
+          "appear",
+          "end",
+          "transitionend",
+          true
+        ],
+        [
+          "leave",
+          "prepare",
+          true
+        ],
+        [
+          "leave",
+          "start",
+          true,
+          true
+        ],
+        [
+          "leave",
+          "active",
+          true,
+          true
+        ],
+        [
+          "leave",
+          "end",
+          "transitionend",
+          true
+        ]
+      ]
+    },
+    {
+      "profile": "steady",
+      "before": [
+        "Branch",
+        "Leaf",
+        "Next"
+      ],
+      "initial": {
+        "css": {
+          "height": "44px",
+          "opacity": "",
+          "outline-offset": "3px",
+          "transition": "",
+          "--probe-phase": "steady"
+        },
+        "titles": [
+          "Leaf"
+        ]
+      },
+      "updated": {
+        "css": {
+          "height": "",
+          "opacity": "",
+          "outline-offset": "0px",
+          "transition": "",
+          "--probe-phase": ""
+        },
+        "titles": [
+          "Leaf"
+        ]
+      },
+      "sameGroup": true,
+      "after": [
+        "Branch",
+        "Leaf",
+        "Next"
+      ]
+    }
+  ]
+}

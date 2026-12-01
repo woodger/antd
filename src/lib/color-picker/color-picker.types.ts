@@ -2,21 +2,22 @@ import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { AggregationColor } from '../color/color';
 import type { ColorMode, ColorFormat, ColorValue } from './color-picker.engine';
-import type { ComponentSize } from '../types';
+import type { ComponentSize, RenderEmptyContent } from '../types';
+import type { CSSStyle } from '../style/inline-style.types';
 
-export type ColorPickerContent = string | number | null | undefined | Snippet;
+export type ColorPickerContent = RenderEmptyContent;
 export type ColorPickerPlacement = 'top' | 'bottom' | 'left' | 'right'
   | 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
   | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';
-export interface ColorPickerSlots {
-  root?: string;
-  body?: string;
-  content?: string;
-  description?: string;
-  popup?: { root?: string; };
+export interface ColorPickerSlots<SlotValue = string> {
+  root?: SlotValue;
+  body?: SlotValue;
+  content?: SlotValue;
+  description?: SlotValue;
+  popup?: { root?: SlotValue; };
 }
-export interface ColorPickerStyles extends ColorPickerSlots {
-  popupOverlayInner?: string;
+export interface ColorPickerStyles extends ColorPickerSlots<CSSStyle> {
+  popupOverlayInner?: CSSStyle;
 }
 export type ColorPickerSemantic<T> = T | ((info: { props: ColorPickerProps; }) => T);
 
@@ -51,7 +52,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   placement?: ColorPickerPlacement;
   arrow?: boolean | { pointAtCenter?: boolean; };
   autoAdjustOverflow?: boolean | { adjustX?: 0 | 1; adjustY?: 0 | 1; };
-  /** The hidden panel retains state by default. true destroys it on close. */
+  /** The hidden panel retains state by default. true releases its contents after leave. */
   destroyOnHidden?: boolean;
   /**
    * The local function overrides ConfigProvider. undefined preserves the provider fallback. It runs
@@ -74,7 +75,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   onFormatChange?: (format?: ColorFormat) => void;
   class?: string;
   rootClassName?: string;
-  style?: string;
+  style?: CSSStyle;
   /** The local owner overrides ConfigProvider.prefixCls. Nested controls inherit the shared prefix. */
   prefixCls?: string;
   classNames?: ColorPickerSemantic<ColorPickerSlots>;
@@ -84,7 +85,7 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
 /** Inherited styles and arrow. Local semantic slots take precedence. */
 export interface ColorPickerConfig {
   class?: string;
-  style?: string;
+  style?: CSSStyle;
   arrow?: ColorPickerProps['arrow'];
   classNames?: ColorPickerProps['classNames'];
   styles?: ColorPickerProps['styles'];

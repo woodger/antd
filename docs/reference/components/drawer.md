@@ -49,9 +49,9 @@ defaulting to `right`. RTL changes the content direction while keeping
 the side. `size` sets width for left or right and height for top or
 bottom. `default` is 378px, `large` is 736px, and a positive number
 in pixels or a valid CSS length such as 50% or 30rem can be used.
-The viewport limits size. An empty string or nonpositive or
-non-finite number uses the default. Header and footer stay in
-place, and a long body scrolls.
+The available space in the drawer's containing block limits size.
+An empty string or nonpositive or non-finite number uses the default.
+Header and footer stay in place, and a long body scrolls.
 
 `resizable` displays a resize handle at the free edge. Dragging
 changes width for left or right and height for top or bottom.
@@ -178,14 +178,23 @@ the section is removed.
 the function receives wrapper props with resolved mask and focus
 settings. For `header`, `title`, `extra`, `body`, `footer`, and
 `close`, it receives section props with inherited `closable` if
-omitted locally. `styles` accepts CSS strings.
+omitted locally. `styles` slots, `style`, and `rootStyle` accept
+CSS text or objects. In a CSS object, `null` or an empty string
+clears a property supplied by an earlier layer.
 
 Provider and instance slot classes accumulate.
 `ConfigProvider.drawer.class` adds a section class, and its
 `style` applies between the provider and instance slot styles.
-`rootClassName` adds to the dialog class. `rootStyle` applies after
-`styles.root` and `style`. [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-drawer-panel-reference.json) ·
+The Drawer instance's `style` applies to the native dialog.
+Use `styles.section` for the section. `rootClassName` adds to the
+dialog class, and `rootStyle` applies after `styles.root` and
+`style`. [Ant Design 6.6.8 reference](../../../tests/browser/fixtures/ant-design-drawer-panel-reference.json) ·
 [Chromium](../../../tests/browser/drawer/drawer-panel.spec.ts) · [SSR](../../../tests/package/drawer/drawer-panel.ssr.test.ts) · [Hydration](../../../tests/browser/drawer/drawer-panel-hydration.spec.ts)
+
+The CSS object comparison covers the root, wrapper, mask, and
+all section parts. Updating their layers after hydration
+preserves editor identity, value, selection, and focus.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-drawer-css-object-reference.json) · [Browser test](../../../tests/browser/drawer/drawer-css-object.spec.ts)
 
 ## Motion and theme
 
@@ -280,9 +289,56 @@ A different container recreates the panel and cancels the old
 animation. Replacing the getter with one returning the same
 container preserves DOM, state, and focus. In controlled mode,
 the default portal moves the same dialog to the nearest dialog
-or `body`. Explicit `getContainer={false}` keeps that panel in
-its original container with absolute positioning. Existing
-modal inline settings retain fullscreen geometry and the native
-focus barrier. The reference uses `@rc-component/drawer` 1.4.2
-and portal 2.1.3. The package retains the upstream license.
-[LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)
+or `body`. With `getContainer={false}`, the panel and mask use
+the original CSS containing block with absolute positioning.
+Portals also follow their CSS containing block when a root
+style sets `position: absolute` or an ancestor contains fixed
+positioning. A fixed portal without such an ancestor fills
+the viewport by default.
+
+The native dialog follows container resizing, scrolling, and
+transforms with the same panel and focus. Clicking the local
+mask can dismiss it. The transparent backdrop outside that
+mask preserves the native focus barrier. A collapsed or fully
+clipped box uses viewport geometry to keep the native dialog
+reachable until its local box can be shown again.
+[React measurements](../../../tests/reference/ant-design-drawer-portal-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-portal.spec.ts)
+
+The projected panel and mask follow overflow clipping at their
+positioning containing block and its ancestors. The visible area
+accounts for scrollbars, rounded corners, axis-specific clipping,
+and `overflow-clip-margin`. A root `clip-path` can combine with that
+boundary. The browser checks cover both the border-box and content-box
+coordinates of an authored circle, as well as clicks and focus
+while an open Drawer scrolls into or out of view.
+[CSS overflow rules](https://www.w3.org/TR/CSS22/visufx.html#overflow) ·
+[React measurements](../../../tests/reference/ant-design-drawer-overflow-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-overflow.spec.ts)
+
+An explicit `clip-path` on a local Drawer's ancestor also clips the
+panel and mask. The intersection includes static ancestors outside the
+positioning chain and ancestors of viewport-fixed portals. It combines
+with overflow and a clip on the Drawer itself. The browser resolves
+reference boxes and winding rules for CSS shapes. Basic shapes can
+follow a relative perspective between the ancestor and the Drawer.
+SVG `url()` clips with direct geometry from the same document can extend
+past the source box in either `clipPathUnits` system, and their outlines
+can follow perspective. SVG `<use>` can reuse that geometry with its own
+position, transform and inherited winding rule. A nested clip intersects
+the shape or the whole resource it belongs to. A clip on one shape leaves
+its siblings available for the union. The reference box is resolved at
+each link, including nested CSS basic shapes with an SVG fill box. Edits to
+an SVG definition update the mask and panel while the same modal stays open.
+
+For resources whose outlines are opaque to the Drawer, the browser applies
+the SVG clip when an affine mapping is available. A URL requiring projected
+text outlines or geometry from an external file can still leave the Drawer
+painted outside the author's clip. A reused shape whose geometry changes
+when it inherits the instance's CSS variables can also project differently.
+[CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
+[React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
+[Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)
+
+The reference uses `@rc-component/drawer` 1.4.2 and portal 2.1.3.
+The package retains the upstream license. [LICENSE.rc-drawer](../../../src/lib/vendor/LICENSE.rc-drawer)

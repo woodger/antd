@@ -17,16 +17,19 @@ action beside the title.
 </Card>
 ```
 
-Title, extra, cover, actions, and Meta.avatar, title, and description accept
-text, numbers, booleans, or snippets. Zero and true count as present, and
-booleans render no text. Card and Grid children are snippets. All three
+Title, extra, cover, each action, and Meta avatar, title, and description
+accept strings, numbers, booleans, null, Snippets, and nested read-only arrays.
+Zero, true, and an empty array count as present in these slots. Booleans
+render no text. Card and Grid children accept the same content. All three
 components support native attributes, class, style, and bind:nativeElement.
 Card also accepts rootClassName. Roots stay divs. Actions use ul, li, and span
 with equal shares of the width. Use native buttons and links for interactive
 action content. Hoverable changes styling and leaves the container's role
 and keyboard behavior alone.
 
-An empty Card omits its body. Loading replaces children with an active Skeleton
+An empty Card omits its body. Zero and an empty string count as children.
+Arrays containing only booleans, nullish values, and empty arrays omit the body.
+Loading replaces children with an active Skeleton
 with four lines and no title. Header, cover, and actions stay in place.
 The replaced content loses its state, as in upstream. Focus from inside the
 body is parked on body with tabindex=-1 and aria-busy. Unmount restores focus
@@ -41,6 +44,10 @@ body, extra, title, actions, and cover. Meta accepts root, section, avatar,
 title, and description. Both use an object or a ({ props }) callback.
 Root style overrides styles.root. Styles.header and styles.body style their
 slots. Meta root follows the same precedence.
+Each `styles` slot and direct `style` accepts CSS text or an object.
+A property set to `null` or `''` clears an earlier declaration. Grid
+accepts the same values in its direct `style` prop.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-card-css-object-reference.json) · [Browser test](../../../tests/browser/card/card-descriptions-css-object.spec.ts)
 
 A nonempty `Card.prefixCls` sets the root, states, header, body, cover, and
 actions. An empty value inherits `ConfigProvider.prefixCls`. Grid and Meta
@@ -89,8 +96,9 @@ geometry until mount. A direct-child MutationObserver then updates
 ant-card-contain-grid. Cleanup removes the observer and ignores pending callbacks.
 Use containGrid=true for the exact SSR class and initial loading with Grid.
 False disables detection. This adapts opaque snippets to the Grid structure.
-The flag persists while an already visible Grid is loading. Meta outside
-Card omits standalone styles, as upstream does.
+The flag persists while an already visible Grid is loading and clears when
+the body is removed. Meta outside Card omits standalone styles, as upstream does.
+[Structured content tests](../../../tests/browser/card/card-content.spec.ts)
 
 TabList supplies Tabs headers, and Card children still render the body.
 Selection supports bind:activeTabKey and onTabChange. DefaultActiveTabKey,
@@ -98,10 +106,17 @@ including the empty string, takes precedence over tabProps.defaultActiveKey.
 Label supplies the heading, including explicit null or undefined. Card size sets
 large or small tabs, and tabProps.size overrides it. Card owns items, class,
 onChange, and tabBarExtraContent. Other supported tabProps pass through.
+This includes the overflow popup namespace in `tabProps.more.prefixCls`
+and the navigation direction in `tabProps.direction`.
 The top-level activeTabKey takes precedence over tabProps.activeKey.
+While tabProps.activeKey controls selection, clicking another tab requests
+a change through onTabChange and keeps the owner's selection. Releasing the
+key keeps the last owner selection for the mounted Tabs. A top-level binding
+updates before onTabChange. [React ownership measurements](../../../tests/reference/ant-design-card-tab-owner-reference.json)
 TabBarExtraContent accepts a right slot or { left, right }. Keyboard behavior
 and fallback keys follow the agreed Svelte Tabs. The rest of the React Tabs
 API remains in the broader porting scope.
+[Tabs reference](./tabs.md)
 
 The `?fixture=card` unit, SSR, and Chromium checks cover styles, slots, Grid,
 loading, focus, and tabs. The card recipe extracts 59 rules without keyframes.

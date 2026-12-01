@@ -1,0 +1,115 @@
+<script module lang="ts">
+  export interface PickerKeyboardProfile {
+    id: string;
+    range?: boolean;
+    mask?: boolean;
+    textarea?: boolean;
+    multiple?: boolean;
+    showTime?: boolean;
+    open?: boolean;
+    time?: boolean;
+    prevent?: string;
+  }
+</script>
+
+<script lang="ts">
+  import dayjs from 'dayjs';
+  import type { Snippet } from 'svelte';
+  import { ConfigProvider, DatePicker, RangePicker, enUS } from '@woodger/antd';
+  import type { DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart }
+    from '@woodger/antd';
+
+  let { profile, native = false }: { profile: PickerKeyboardProfile; native?: boolean; } = $props();
+  const first = dayjs('2024-06-19 15:26:37');
+  const last = dayjs('2024-06-22 17:28:39');
+  const pair: [typeof first, typeof first] = [first, last];
+  const theme = { token: { motion: false } };
+  let events = $state<unknown[][]>([]);
+  let version = $state(0);
+  let format = $derived<string | DatePickerFormatConfig>(
+    profile.mask ? { format: 'YYYY-MM-DD', type: 'mask' }
+      : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : profile.time ? 'HH:mm:ss' : 'YYYY-MM-DD'
+  );
+  let onKeyDown = $derived.by(() => {
+    const receiverVersion = version;
+    return (...args: [event: KeyboardEvent]) => recordKey('key', receiverVersion, args);
+  });
+  let common = $derived({
+    onKeyDown, onkeydown: native ? onNativeKey : undefined, open: profile.open,
+    format, class: 'probe-owner', name: 'chosen', showTime: profile.showTime,
+    onChange: change, onCalendarChange: calendarChange, onOpenChange: openChange
+  });
+
+  function record(...event: unknown[]) {
+    events = [...events, event];
+  }
+
+  function recordKey(name: 'key' | 'native', revision: number, args: [event: KeyboardEvent]) {
+    const [event] = args;
+    const input = event.currentTarget;
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) {
+      throw new Error('Expected a keyboard event from the picker editor');
+    }
+
+    record(name, event.key, input.id, input.localName, event.defaultPrevented, input.value,
+      revision, args.length, event.isComposing);
+    if (event.key === profile.prevent) {
+      event.preventDefault();
+    }
+  }
+
+  function onNativeKey(event: KeyboardEvent) {
+    recordKey('native', version, [event]);
+  }
+
+  function change(_value: unknown, text: unknown) {
+    record('change', text);
+  }
+
+  function calendarChange(
+    _value: unknown, text: unknown, info: { range?: RangePickerPart; source?: string; }
+  ) {
+    record('calendar', text, info.range ?? null);
+  }
+
+  function openChange(open: boolean) {
+    record('open', open);
+  }
+
+  function submit(event: SubmitEvent) {
+    event.preventDefault();
+    record('submit');
+  }
+</script>
+
+{#snippet panelRender(panel: Snippet)}
+  <div id="probe-panel">{@render panel()}</div>
+{/snippet}
+
+{#snippet textarea({ attributes, register }: DatePickerEditorContext)}
+  {@const { type, size, defaultValue, value, ...textareaAttributes } = attributes}
+  <textarea {...textareaAttributes} {value} rows={2} {@attach register}></textarea>
+{/snippet}
+
+<ConfigProvider locale={enUS} {theme}>
+  <main>
+    <form id="probe-form" onsubmit={submit}>
+      {#if profile.range}
+        <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
+          defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined} />
+      {:else if profile.multiple}
+        <DatePicker multiple {...common} showTime={false} {panelRender} id="probe-start"
+          defaultValue={pair} />
+      {:else}
+        <DatePicker {...common} {panelRender} id="probe-start" defaultValue={first}
+          picker={profile.time ? 'time' : undefined}
+          components={profile.textarea ? { input: 'textarea' } : undefined} />
+      {/if}
+      <button id="probe-outside" type="button">Outside</button>
+    </form>
+    <button id="probe-replace" type="button" onclick={() => { version += 1; }}>
+      Replace callback
+    </button>
+    <output id="probe-events" data-version={version}>{JSON.stringify(events)}</output>
+  </main>
+</ConfigProvider>

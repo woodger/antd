@@ -10,6 +10,8 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { typographyEditKey, typographyEditValue } from './typography.engine';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import type { CSSStyle } from '../style/inline-style.types';
   import type { TypographyEditConfig, TypographySlots } from './typography.types';
   import TextArea from '../input/TextArea.svelte';
   import TypographyIcon from './TypographyIcon.svelte';
@@ -37,9 +39,9 @@
     direction: 'ltr' | 'rtl';
     component: keyof HTMLElementTagNameMap;
     class?: string;
-    style?: string;
+    style?: CSSStyle;
     classNames: TypographySlots;
-    styles: TypographySlots;
+    styles: TypographySlots<CSSStyle>;
     maxLength?: number;
     autoSize?: TypographyEditConfig['autoSize'];
     enterIcon?: TypographyEditConfig['enterIcon'];
@@ -52,6 +54,7 @@
   const field = useFormField();
   const config = useConfig();
   const componentTheme = useComponentTheme('Typography');
+  let rootStyle = $derived(inlineStyleText(componentTheme.style, styles.root, style));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-typography');
   let prefixCss = $derived(runtimeStyles && getTypographyPrefixCss(prefixCls));
@@ -156,7 +159,7 @@
   `${prefixCls}-edit-content`, direction === 'rtl' && `${prefixCls}-rtl`,
   `${prefixCls}-${component}`, className, classNames.root, 'ant-typography-css-var',
   config.theme.compact && 'ant-typography-compact']}
-  style={[componentTheme.style, styles.root, style].filter(Boolean).join(';')}>
+  style={rootStyle}>
   <TextArea value={current} onChange={event => {
     current = typographyEditValue(event.target.value);
   }}

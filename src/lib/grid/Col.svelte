@@ -5,7 +5,7 @@
   import { getGridColPrefixCss, getGridColPrefixScope } from './grid-col-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useGridRow } from './grid-context';
-  import { gridColClasses, gridHalfGutter, parseGridFlex } from './grid.engine';
+  import { gridColClasses, gridHalfGutter, gridInlineStyle, parseGridFlex } from './grid.engine';
   import type { ColProps } from './grid.types';
 
   let {
@@ -49,8 +49,18 @@
       componentPrefix, rootPrefix
     )
   );
-  let padding = $derived(gridHalfGutter(row?.gutter[0]));
-  let hasFlex = $derived(Boolean(flex) || flex === 0);
+  const colStyle = $derived.by(() => {
+    const layout: { paddingInline?: string; flex?: string; minWidth?: number; } = {};
+    const padding = gridHalfGutter(row?.gutter[0]);
+    if (padding !== undefined) layout.paddingInline = padding;
+
+    if (flex || flex === 0) {
+      layout.flex = parseGridFlex(flex);
+      if (row?.wrap === false) layout.minWidth = 0;
+    }
+
+    return gridInlineStyle(componentTheme.style, layout, style, responsive.variables);
+  });
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`grid-col-prefix:${prefixScope}`} />{/if}<div {...rest} {...responsive.attributes} bind:this={nativeElement} dir={config.direction} class={[
@@ -61,17 +71,6 @@
     config.direction === 'rtl' && `${componentPrefix}-rtl`,
     className
   ]}
-  style={[
-      componentTheme.style,
-      padding && `padding-inline:${padding}`,
-      hasFlex && `flex:${parseGridFlex(flex!)}`,
-      hasFlex && row?.wrap === false && 'min-width:0',
-      style,
-      responsive.variables
-    ].filter(
-      Boolean
-    ).join(
-      ';'
-    )}>
+  style={colStyle}>
   {@render children?.()}
 </div>

@@ -14,9 +14,9 @@
   let { icon, children, ...settings } = $derived(options);
   let trigger = $derived(settings.trigger ?? config.tooltip?.trigger ?? 'hover');
   let actions = $derived<readonly TooltipTrigger[]>(typeof trigger === 'string' ? [trigger] : trigger);
-  // The shared getter can return a ShadowRoot. TooltipPopup receives it through config without narrowing the type.
+  // Let Tooltip choose a supplied getter before using the label tooltip's default body portal.
   let popupContainer = $derived(settings.getPopupContainer
-    ?? (config.getPopupContainer ? undefined : defaultContainer));
+    ?? (settings.getTooltipContainer || config.getPopupContainer ? undefined : defaultContainer));
 
   function preventLabelClick(node: HTMLSpanElement) {
     const prevent = (event: MouseEvent) => event.preventDefault();

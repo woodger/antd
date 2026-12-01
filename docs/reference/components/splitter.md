@@ -8,24 +8,32 @@ styling. [Props and callbacks](../../../src/lib/splitter/splitter.types.ts)
   import { Splitter } from '@woodger/antd';
 </script>
 
-{#snippet navigation()}<nav>Sections</nav>{/snippet}
-{#snippet content()}<article>Content</article>{/snippet}
-
-<Splitter
-  style="height:320px"
-  items={[
-    { defaultSize: '30%', min: 120, collapsible: true, children: navigation },
-    { min: '20%', children: content }
-  ]}
-/>
+<Splitter style="height:320px">
+  <Splitter.Panel defaultSize="30%" min={120} collapsible>
+    <nav>Sections</nav>
+  </Splitter.Panel>
+  <Splitter.Panel min="20%">
+    <article>Content</article>
+  </Splitter.Panel>
+</Splitter>
 ```
 
-Use an items array with scalar or snippet children. Svelte children are opaque
-before SSR, so the port has no separate SplitterPanel declaration. Panels retain
-identity by position as in upstream. Key does not determine panel identity.
-DefaultSize is read when creating Splitter. A size on any panel makes the entire
-group controlled, and defaults on other panels are skipped. Accept proposed
-sizes in controlled mode by writing them back to items[].size.
+Use `Splitter.Panel` declarations or an `items` array with scalar or snippet
+children. An explicit `items` array takes precedence, including `[]`. Before
+rendering the measured root, Splitter collects declarations in a hidden sibling.
+The same `SplitterPanelProps` control sizing and collapse in both forms.
+Splitter reads `defaultSize` at initialization. Setting `size` on any panel
+controls the group and skips the other defaults. Accept a proposed resize by
+writing sizes back to the panels.
+
+Pane containers and their sizes stay at each position when declarations or items
+are reordered. Replacing a position's Svelte snippet remounts its content.
+A stable snippet at each position retains the editor node, draft, and focus when
+only its data changes. The same editor state survives the equivalent reorder in
+React 6.6.8. [React capture](../../../tests/reference/ant-design-splitter-panels-reference.json) ·
+[Browser](../../../tests/browser/splitter/splitter-panels.spec.ts) ·
+[SSR](../../../tests/package/splitter/splitter-panels.ssr.test.ts) ·
+[Hydration](../../../tests/browser/splitter/splitter-panels-hydration.spec.ts)
 
 Numbers are pixels and percent strings are fractions of the container. The
 remaining space is shared between panels. Container changes normalize sizes
@@ -74,11 +82,16 @@ pinned upstream.
 
 ConfigProvider.splitter sets class, style, and semantic root, panel, and
 dragger. A nested config replaces the object. Root style follows semantic
-styles. Computed flex-basis and flex-grow on a panel follow its style.
+styles. Direct styles and semantic slots accept CSS text or CSS objects.
+Computed flex-basis and flex-grow replace matching keys in a panel CSS
+object, retaining their order relative to the other flex properties.
 Dragger classes accept a string or default and active. Styles.dragger applies
-only default as upstream does. Semantic callbacks receive resolved orientation
+only default as upstream does. A local CSS object replaces the corresponding
+dragger style slot, including when the object is empty. CSS text values cascade
+when both layers use text. Semantic callbacks receive resolved orientation
 and vertical. Collapsible.icon sets collapse icons. An empty object keeps
 defaults. Null or false icon values leave an empty custom wrapper.
+[Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-splitter-css-object-reference.json) · [Browser test](../../../tests/browser/splitter/splitter-masonry-css-object.spec.ts)
 
 The splitter and splitter-prefix recipes reproduce all 59 reference rules,
 including reduced motion, with SHA-256 verification. Splitter-prefix supplies

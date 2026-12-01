@@ -37,8 +37,13 @@ and stays out of the accessibility tree. Children and focus are preserved.
 The wrapper uses position:relative and overflow:hidden. ConfigProvider.watermark
 takes class and style. Class and rootClassName are added, and owner style
 follows default and context. An explicit nested record replaces the parent.
+Styles accept CSS text or CSS objects. In an object, `null` or `''` clears
+an earlier declaration. Updating `overflow` in React 6.6.8 can clear an
+unchanged provider `overflowX`. Svelte applies the full style layers and
+keeps the provider value observed when mounting with the same props.
 Bind:nativeElement exposes the div. As in upstream WatermarkProps, pass
 arbitrary HTML attributes and events to children.
+[Ant Design 6.6.8 live and fresh measurements](../../../tests/browser/fixtures/ant-design-watermark-css-object-reference.json) · [Browser test](../../../tests/browser/app/app-watermark-css-object.spec.ts)
 
 With an upstream theme, font defaults read global colorFill and fontSizeLG, and
 zIndex reads zIndexPopupBase - 1. Alias, seed, and algorithm changes redraw the
