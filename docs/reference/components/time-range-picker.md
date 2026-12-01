@@ -75,6 +75,10 @@ endpoint, including in a masked editor. Native name produces two fields with
 the display strings. The form model and onFinish get Dayjs objects without an
 ISO copy.
 
+The masked input test checks the saved endpoint date in the draft, committed
+value, and validation arguments. The recorded Ant Design 6.6.8 session uses
+the browser date for those typed candidates. [Mask reference notes](../../../tests/browser/fixtures/ant-design-date-picker-mask-source-notes.md)
+
 Configuration follows upstream. ConfigProvider.timePicker supplies icons,
 allowClear, and semantic classNames and styles. ConfigProvider.rangePicker
 supplies variant, separator, class, and ordinary style. Single TimePicker

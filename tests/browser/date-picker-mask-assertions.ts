@@ -4,6 +4,9 @@ import { readMaskSourceInitial, readMaskSourceStep, readMaskSourceSubstep,
   readMaskSourceProducerChunk } from './date-picker-mask-reference.mjs';
 import { readMaskHydrationPrefixSourceFact } from './date-picker-mask-hydration-prefix-reference.mjs';
 import { readMaskHydrationSourceProfile } from './date-picker-mask-hydration-reference.mjs';
+import {
+  readSavedMaskRangeDates, withSavedMaskRangeInvocation, withSavedMaskRangeOwner
+} from './date-picker-mask-range-reference';
 import type { MaskSample } from './date-picker-mask-cases.mjs';
 import type { MaskSourcePoint, MaskSourceOwner, MaskSourceDate, MaskSourceInvocation,
   MaskSourceProducer, MaskSourceProducerChunk, MaskSourceVariant, MaskSourceSurface }
@@ -316,6 +319,7 @@ function calendarBoundary(
 export const maskComparisonBoundaries = Object.freeze({
   callbackReceiver: 'Existing callback/validation-producer receiver boundary: exact Source undefined versus actual Native positive props-member object, or exact undefined. Source object still requires Native object. No receiver ID bijection or rewritten values; full arity/args/Date/model/from/returns stay strict.',
   singleDateCalendar: 'Single date/datetime only: Source {} versus Native {source:date}; exact empty reset undefined/undefined versus null/empty-string.',
+  savedRangeDate: 'In the range-time-mask recording, time-only end edits retain the saved endpoint date and its Dayjs extension object. Each adjusted Date is identified by an executed end calendar callback. Time, locale, offset, public identities, and other Dates remain exact in callbacks, models, and validation calls.',
   publicRefs: 'Real stable Native component focus/blur and separately bound root; no Source nativeElement getter synthesized.',
   closedPopup: 'Compare visible state; original Source hidden popup and Native removal remain retained raw.',
   immediatePhase: 'afterCall is retained with local raw/cursor/prefix integrity, never cross-scheduler equality.',
@@ -799,11 +803,14 @@ function rawView(graph: unknown, path: Array<string | number>) {
 }
 export function compareMaskPoint(
   actual: NativeMaskPoint,
-  source: MaskSourcePoint,
+  recorded: MaskSourcePoint,
   proof: MaskProof,
   variant: MaskSourceVariant,
   label: string
 ): MaskDifference[] {
+  const saved = readSavedMaskRangeDates(recorded.owner);
+  const source = saved ? { ...recorded, owner: withSavedMaskRangeOwner(recorded.owner, saved) }
+    : recorded;
   const differences: MaskDifference[] = [];
   const check = (field: string, operation: () => void) => {
     try {
@@ -1071,10 +1078,15 @@ function sourceFrame(
   const ref = pool.refs[ordinal];
   assert(ref);
   const chunk = readMaskSourceProducerChunk(sample.id, ordinal, variant);
+  const points = chunk.rows.length ? phasePoints(sample, ref.phase, variant) : [];
+  const settled = points.at(-1);
+  const saved = settled && readSavedMaskRangeDates(settled);
   const frame = {
     phase: ref.phase,
-    chunk,
-    points: chunk.rows.length ? phasePoints(sample, ref.phase, variant) : []
+    chunk: saved
+      ? { ...chunk, rows: chunk.rows.map(call => withSavedMaskRangeInvocation(call, saved)) }
+      : chunk,
+    points: saved ? points.map(owner => withSavedMaskRangeOwner(owner, saved)) : points
   };
   pool.frames.set(ordinal, frame);
   if (pool.frames.size > 4) pool.frames.delete(pool.frames.keys().next().value!);
