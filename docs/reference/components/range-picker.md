@@ -61,6 +61,11 @@ preserves the fields, entered value, selection, and focus. Removing mode returns
 both panels to picker. Ant Design React 6.6.8 throws TypeError and removes the
 field when the pair is removed. [React measurements](../../../tests/browser/fixtures/ant-design-date-picker-panel-mode-range-release.json.gz)
 
+Selecting a month in controlled month mode makes two panel date requests with
+the initiating handler. The following mode request uses the last mounted
+handler, even when the draft callback removes the picker.
+[Month selection measurements](../../../tests/reference/ant-design-picker-range-mode-owner-observation.json)
+
 Order=true sorts the emitted pair when both endpoints are available. Order=false
 preserves positions. Disabled and allowEmpty accept a boolean or [start,end].
 Clearing preserves a disabled endpoint. DisabledDate receives { type, from },

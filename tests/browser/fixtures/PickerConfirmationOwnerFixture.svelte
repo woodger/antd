@@ -19,6 +19,7 @@
   const lockedEnd = $derived(action === 'locked-end');
   const changesOnDraft = $derived(callback.startsWith('calendar'));
   const controlsPanel = $derived(callback === 'calendar-controlled');
+  const controlsMonth = $derived(callback === 'calendar-month');
   const reportsPanel = $derived(
     changesOnDraft || (kind === 'date' && callback === 'change')
   );
@@ -35,6 +36,7 @@
   let rangePanelValue = $state.raw<[Dayjs, Dayjs]>([...initialRange]);
   const rangeIds = { start: 'start', end: 'end' };
   const endDisabled: [boolean, boolean] = [false, true];
+  const monthModes: RangePickerMode = ['month', 'month'];
   let confirmations = 0;
 
   /** Keep the date and its hidden units in the recorded callback. */
@@ -119,6 +121,10 @@
         receiverMatches.push(Boolean(this && this === callbackReceivers.get('open')));
         events.push(['clear', ownerRevision]);
       },
+      /** Records the mode request separately from requests to move the panel date. */
+      onPanelChange(value: unknown, mode: RangePickerMode) {
+        events.push(['mode', ownerRevision, fixedDate(value), mode]);
+      },
       /** Records which handler received each kind of panel date change. */
       onPickerValueChange(this: unknown, value: unknown, info: PanelChange) {
         const surface = kind === 'time-range' ? 'clock' : 'calendar';
@@ -132,6 +138,7 @@
   const handlers = $derived(callbacks(revision));
   const common = $derived({
     ...handlers,
+    onPanelChange: undefined,
     needConfirm: callback !== 'calendar-auto' && (isRange || isClock || callback === 'ok'),
     onPickerValueChange: reportsPanel ? handlers.onPickerValueChange : undefined,
     format: isClock ? 'HH:mm:ss' : 'YYYY-MM-DD',
@@ -150,6 +157,8 @@
         disabledDate={reportsPanel ? observeClockReceiver : undefined} />
     {:else}
       <RangePicker {...common} id={rangeIds} defaultValue={initialRange}
+        mode={controlsMonth ? monthModes : undefined}
+        onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
         pickerValue={controlsPanel ? rangePanelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined} />
     {/if}

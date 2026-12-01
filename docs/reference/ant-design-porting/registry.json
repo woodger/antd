@@ -8531,10 +8531,11 @@
             "src/lib/picker/RangePickerCore.svelte",
             "src/lib/picker/picker-panel-updates.ts",
             "tests/reference/ant-design-picker-range-panel-owner-observation.json",
+            "tests/reference/ant-design-picker-range-mode-owner-observation.json",
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Seven repeated Ant Design 6.6.8 profiles cover date cells with explicit or automatic confirmation, a locked endpoint, and controlled pickerValue. The exact browser replay checks the original panel date pair, mode pair, endpoint, and initiating panel handler. A mounted reset is calculated with the current props. If the draft callback removes the picker during the final automatic submission, Svelte still emits the value and close request before panel. Replay also checks the field values, connected editor blur, callback receivers, and diagnostics."
+          "note": "Seven repeated Ant Design 6.6.8 profiles cover date cells with explicit or automatic confirmation, a locked endpoint, and controlled pickerValue. The exact browser replay checks the original panel date pair, mode pair, endpoint, and initiating panel handler. A mounted reset is calculated with the current props. If the draft callback removes the picker during the final automatic submission, Svelte still emits the value and close request before panel. Replay also checks the field values, connected editor blur, callback receivers, and diagnostics. Four controlled month panel profiles cover both endpoints. Both panel date requests keep the initiating handler, while the mode request uses the last mounted handler, including after synchronous removal."
         },
         {
           "id": "extended-api",

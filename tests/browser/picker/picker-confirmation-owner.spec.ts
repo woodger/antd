@@ -9,6 +9,8 @@ import range from '../../reference/ant-design-picker-range-owner-observation.jso
   with { type: 'json' };
 import rangeChoice from '../../reference/ant-design-picker-range-panel-owner-observation.json'
   with { type: 'json' };
+import rangeMode from '../../reference/ant-design-picker-range-mode-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -35,6 +37,10 @@ async function act(page: Page, action: string) {
   else if (action.startsWith('date ')) {
     const day = action.slice('date '.length);
     await panel.locator(`td[title="${day}"] .ant-picker-cell-inner`).first().click();
+  }
+  else if (action.startsWith('month ')) {
+    const month = action.slice('month '.length);
+    await panel.locator(`td[title="${month}"] .ant-picker-cell-inner`).first().click();
   }
   else if (action.startsWith('hour ')) {
     const hour = action.slice('hour '.length);
@@ -68,7 +74,8 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
 }
 
 const cases = [
-  ...reference.react, ...clearReference.react, ...choice.react, ...range.react, ...rangeChoice.react
+  ...reference.react, ...clearReference.react, ...choice.react, ...range.react,
+  ...rangeChoice.react, ...rangeMode.react
 ];
 for (const { profile, actions, events, fields, open } of cases) {
   const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
@@ -98,7 +105,9 @@ for (const { profile, actions, events, fields, open } of cases) {
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
     if (!fields.length) {
       // Chromium delivers native blur while removing the focused Svelte editor.
-      const blurs = actions.includes('open-end') ? ['start', 'end'] : ['start'];
+      const blurs = [];
+      if (actions.includes('open')) blurs.push('start');
+      if (actions.includes('open-end')) blurs.push('end');
       await expect(page.locator('#owner-blurs')).toHaveText(JSON.stringify(blurs));
     }
   });

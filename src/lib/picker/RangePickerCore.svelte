@@ -1021,13 +1021,17 @@
       onPanelChange?.(values, panelModes());
     }
   }
-  function publishPanelChange(index: number, next: DatePickerMode, date?: DateType) {
+  function panelChangeValues(index: number, next: DatePickerMode, date?: DateType) {
     const modes: RangePickerMode = [...panelModes()];
     modes[index] = next;
     const values: RangePickerValue<DateType> = [...calendar];
     if (date) {
       values[index] = date;
     }
+    return { values, modes };
+  }
+  function publishPanelChange(index: number, next: DatePickerMode, date?: DateType) {
+    const { values, modes } = panelChangeValues(index, next, date);
     (time?.onPanelChange ?? onPanelChange)?.(values, modes);
   }
   function navigatePanel(date: DateType, offset = 0) {
@@ -1219,17 +1223,36 @@
       requestOpen(false);
     });
   }
-  function selectIntermediateDate(
-    date: DateType,
-    index: number,
-    event: { previous: [DateType, DateType]; modes: RangePickerMode }
-  ) {
-    const nextMode = nextPickerPanelMode(picker, event.modes[index]);
+  /** Retains the last mounted mode handler if one of the preceding callbacks removes the range. */
+  function captureIntermediateMode(index: number, next: DatePickerMode, date: DateType) {
+    const notify = onPanelChange;
+    if (!notify) return undefined;
+
+    const { values, modes } = panelChangeValues(index, next, date);
+    return () => notify(values, modes);
+  }
+
+  function selectIntermediateDate(date: DateType, event: RangePanelSnapshot) {
+    const { index, modes } = event;
+    const nextMode = nextPickerPanelMode(picker, modes[index]);
+    const publishPanel = capturePanelChoice(event);
+    let retainedMode = nextMode ? captureIntermediateMode(index, nextMode, date) : undefined;
+
+    function updatePanel() {
+      if (nextMode && !destroyed) retainedMode = captureIntermediateMode(index, nextMode, date);
+      publishPanel(date);
+    }
+
     send(index, 'panel-intermediate', date);
-    setDatePanel(index, date, 'panel', event);
-    if (nextMode) {
-      // The second PickerPanel setter uses the same mode and pickerValue snapshot.
-      setDatePanel(index, date, 'panel', event);
+    updatePanel();
+    if (!nextMode) return;
+
+    // Advancing the mode makes a second date request through the initiating panel handler.
+    updatePanel();
+    if (destroyed) {
+      retainedMode?.();
+    }
+    else {
       setMode(nextMode, index, date);
     }
   }
@@ -1241,7 +1264,7 @@
     const event = panelSnapshot();
     resetQuarterInput(event.index);
     if (mode !== picker && (picker !== 'date' || providedMode !== undefined)) {
-      selectIntermediateDate(date, event.index, event);
+      selectIntermediateDate(date, event);
       return;
     }
     if (picker === 'date' && mode !== 'date') {
@@ -1285,7 +1308,7 @@
     const next = time ? date : validPickerTime(date, clock, timeRestriction);
     const index = active;
     if (!time && mode === 'time') {
-      selectIntermediateDate(next, index, { previous: panelValues(), modes: panelModes() });
+      selectIntermediateDate(next, panelSnapshot());
       return;
     }
     const publishPanel = capturePanelChoice(panelSnapshot());
