@@ -232,6 +232,14 @@ reverts on blur. `preserveInvalidOnBlur` retains it.
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
 
+A changed, nonempty draft in a plain editor requests the panel before
+the new value is parsed. Each input event uses its initiating format.
+If opening changes the format, the draft callback and displayed value
+use the current format. An editor removed during opening can still report
+the draft through its last committed handler. When a mask produces a
+valid draft, the calendar callback precedes the open request.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
 The input's intrinsic size reserves room for the first format, with a
 minimum of 10 characters for calendar fields or 8 for time fields. Both
 add two characters of room. A display callback is measured with the

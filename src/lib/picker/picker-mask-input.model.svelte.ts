@@ -1,5 +1,6 @@
 import { untrack } from 'svelte';
 import type { DatePickerEditorElement } from './picker-components.types';
+import { pickerInputNeedsHelp } from './picker-editor.model.svelte';
 import {
   createPickerMask, editPickerMask, pickerMaskIndexAt, pickerMaskMatches,
   pickerMaskSelection, type PickerMaskSpec, type PickerMaskState
@@ -75,7 +76,7 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
   }
   function change(next: string, options = getOptions()) {
     // Keep the current event's prop snapshot through the synchronous core callback.
-    const modified = !!next && next !== options.mask && next !== options.text;
+    const modified = pickerInputNeedsHelp(next, options.text, options.mask);
     if (options.validateText(next)) options.acceptInput(next);
     text = next;
     if (modified) options.onHelp();

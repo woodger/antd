@@ -31,6 +31,10 @@ string, an array, a display callback, or `{ format: 'HH:mm', type: 'mask' }`.
 The first format controls display, input width, and read-only behavior.
 [Shared format rules](date-picker.md#formatting-and-calendar-modes)
 
+Typing a changed, nonempty draft in a closed time editor requests the
+panel. The draft stays in the editor until it is accepted or restored.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
 `showHour`, `showMinute`, `showSecond`, and `showMillisecond` set the columns.
 Omitted flags follow rc-picker format rules.
 Steps and disabledTime control units. HideDisabledOptions removes unavailable

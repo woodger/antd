@@ -9,6 +9,11 @@ export type PickerEditorEvent<EventType extends Event> = EventType & {
   currentTarget: EventTarget & DatePickerEditorElement;
 };
 
+/** A changed draft requests the panel. Empty text and the mask template are editor states. */
+export function pickerInputNeedsHelp(text: string, accepted: string, mask?: string | null) {
+  return text !== '' && text !== accepted && text !== mask;
+}
+
 /** Reserve space for the first format and the picker's minimum editor width. */
 export function pickerEditorSize<DateType extends object>(
   format: DatePickerFormat<DateType> | undefined, time: boolean, getNow: () => DateType

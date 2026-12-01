@@ -8567,6 +8567,23 @@
           "note": "Two matching React captures cover 41 profiles shared across date and clock pickers. Focus can update the open callback or accept controlled visibility before the selector requests opening. The current click retains its own onClick and selector currentTarget. Removal completes the initiating action and disposes the editor and popup. Connected native blur and accessible multiple-editor focus are measured separately."
         },
         {
+          "id": "editor-draft-open",
+          "title": "Opening and retaining a typed calendar draft",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-mask-input.model.svelte.ts",
+            "tests/reference/ant-design-picker-input-owner-observation.json",
+            "tests/browser/fixtures/PickerInputOwnerFixture.svelte",
+            "tests/browser/picker/picker-input-owner.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "The repeated Ant Design 6.6.8 capture covers 62 profiles across calendar and clock editors. Changed nonempty plain input requests open before parsing. Empty and restored display text send no additional open request. The initiating format parses the draft, while publication uses the current listener and display format. Owner removal completes the draft using the last committed state. A valid mask draft publishes before the open request. Erasing a range editor restores its selected endpoint on blur, with allowEmpty covered separately. Native connected blur and scalar source fields are retained in the observations."
+        },
+        {
           "id": "authored-panel-pointer-focus",
           "title": "Pointer focus in authored picker popup controls",
           "state": "supported",
@@ -15814,6 +15831,21 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared 41-profile capture includes standalone clock controls, date pickers in time mode, range endpoints, and the multiple-time editor. onClick retains its original callback after focus and an open request, including if either removes the field. The source ledgers and native connected blur, multiple-editor focus, and standalone HTML input focus aliases are recorded separately."
+        },
+        {
+          "id": "editor-draft-open",
+          "title": "Opening and retaining a typed time draft",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-input-owner-observation.json",
+            "tests/browser/picker/picker-input-owner.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared 62-profile capture includes TimePicker, TimeRangePicker, and the DatePicker family in time mode. Changed plain text requests help before draft publication. When opening changes format or replaces handlers, the original format parses the edit and the last rendered handler receives the draft in its current format. A typed time retains the date and mode of its edited range endpoint under the existing Svelte contract. Removal and masked callback order are checked in Chromium."
         },
         {
           "id": "authored-panel-pointer-focus",

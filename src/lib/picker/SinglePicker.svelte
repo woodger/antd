@@ -12,7 +12,7 @@
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
     createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, pickerEditorServerAutofocus,
-    pickerEditorSize, usePickerEditorAutofocus, type PickerEditorEvent
+    pickerEditorSize, pickerInputNeedsHelp, usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -227,8 +227,8 @@
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let visible = $derived((open ?? internalOpen) && !blocked);
-  let committedSelectorOpen = untrack(captureSelectorOpen);
-  $effect(() => { committedSelectorOpen = captureSelectorOpen(); });
+  let committedOpenRequest = untrack(captureOpenRequest);
+  $effect(() => { committedOpenRequest = captureOpenRequest(); });
 
   let actualLocale = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
@@ -411,13 +411,16 @@
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
   let formattedTimeDraft = $derived(time
     ? formatPicker(draft, actualLocale.locale, formats) : undefined);
+  let committedInputDraft = untrack(captureInputDraft);
+  $effect(() => { committedInputDraft = captureInputDraft(); });
+
   let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   const maskInput = createPickerMaskInput(() => ({
     text: displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parsePicker(next, actualLocale.locale, formats),
     acceptInput: next => inputChange(next, true),
-    onHelp: () => requestOpen(true, { preserveDraft: true })
+    onHelp: () => completeEditorOpen(true)
   }));
   const maskEvents = pickerEditorMaskEvents(maskInput, () => attributes);
   const multiplePicker = createMultiplePicker({
@@ -727,18 +730,19 @@
     onOpenChange?.(next);
   }
 
-  /** Retains the last rendered open request for a click that loses its editor during focus. */
-  function captureSelectorOpen() {
+  /** Retains the committed visibility and handler if an action removes its editor. */
+  function captureOpenRequest() {
     return { allowed: !blocked, wasOpen: visible, notify: onOpenChange?.bind(callbackOwner) };
   }
 
-  function openFromSelector() {
+  /** Completes an opening requested by a click or edit, including after native removal. */
+  function completeEditorOpen(preserveDraft = false) {
     if (!destroyed) {
-      requestOpen(true);
+      requestOpen(true, { preserveDraft });
       return;
     }
 
-    const { allowed, wasOpen, notify } = committedSelectorOpen;
+    const { allowed, wasOpen, notify } = committedOpenRequest;
     if (allowed && !wasOpen) notify?.(true);
   }
 
@@ -1401,8 +1405,72 @@
     };
   }
 
+  /** Captures the calendar listener and its formatting while the editor is mounted. */
+  function captureInputDraft() {
+    const source = time ? 'time' as const : 'date' as const;
+    const compare = time ? timePickerSameValue : dates.sameValue;
+    return {
+      previous: draft,
+      source,
+      compare,
+      locale: actualLocale.locale,
+      formats,
+      restrictions: time ? undefined : validationRules(),
+      notify: onCalendarChange?.bind(callbackOwner)
+    };
+  }
+
+  /** Completes the parsed draft without writing back to a removed field or panel. */
+  function completeRemovedInputDraft(next: DateType | null) {
+    const state = committedInputDraft;
+    if (!next || !fields.isValidate(next) || state.compare(state.previous, next)) {
+      return;
+    }
+    if (state.restrictions && !selectionIsAllowed(next, state.restrictions)) {
+      return;
+    }
+
+    state.notify?.(next, formatPicker(next, state.locale, state.formats), { source: state.source });
+  }
+
   function inputChange(next: string, masked = false) {
-    if (!time && !masked) requestOpen(true);
+    if (destroyed) {
+      return;
+    }
+
+    const inputLocale = actualLocale.locale;
+    const inputFormats = formats;
+    if (!masked && !visible && next !== ''
+      && pickerInputNeedsHelp(next, formatPicker(hoverValue ?? draft, inputLocale, inputFormats))) {
+      completeEditorOpen(true);
+    }
+    if (!destroyed) recordInputText(next);
+
+    const parsed = parsePicker(next, inputLocale, inputFormats);
+    if (destroyed) {
+      completeRemovedInputDraft(parsed);
+      return;
+    }
+
+    if (time) {
+      invalidTimeInput = next !== '' && !(parsed && fields.isValidate(parsed));
+      timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
+      return;
+    }
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') quarterInputValue = parsed;
+    if (parsed && valid(parsed)) {
+      setDraft(parsed, 'date');
+      if (destroyed) {
+        return;
+      }
+
+      if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
+        text = formatPicker(draft, actualLocale.locale, formats);
+      }
+      if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
+    }
+  }
+  function recordInputText(next: string) {
     if (!time) {
       retainedDateSelection = undefined;
       dateSelectionInteraction.trigger(0, 'input');
@@ -1410,16 +1478,6 @@
     text = next;
     dirty = true;
     draftSource = 'input';
-    const parsed = parsePicker(text, actualLocale.locale, formats);
-    if (!time && (picker === 'date' || picker === 'quarter' || picker === 'week')) quarterInputValue = parsed;
-    if (time) {
-      invalidTimeInput = text !== '' && !(parsed && fields.isValidate(parsed));
-      timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
-    }
-    else if (parsed && valid(parsed)) {
-      setDraft(parsed, 'date');
-      if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
-    }
   }
   function keyboard(event: PickerEditorEvent<KeyboardEvent>) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
@@ -1829,7 +1887,7 @@
       if (!root.contains(getPopupActiveElement(root))) {
         input?.focus();
       }
-      openFromSelector();
+      completeEditorOpen();
     }
 
     if (notifyClick && (enabled || !clock)) {

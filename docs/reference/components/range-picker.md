@@ -88,6 +88,11 @@ and navigation. Presets accept a pair or factory. PreviewValue defaults to
 'hover', and false disables preview. ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint.
 
+Erasing the text of an endpoint edits only the field. On blur, the
+editor restores the selected date unless `preserveInvalidOnBlur` is
+enabled. The clear button still clears the selected range.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
 use shared DatePicker mechanisms. ShowTime.defaultOpenValue accepts a time

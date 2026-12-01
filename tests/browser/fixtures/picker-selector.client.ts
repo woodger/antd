@@ -1,6 +1,7 @@
 import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
 import PickerClickOwnerFixture from './PickerClickOwnerFixture.svelte';
+import PickerInputOwnerFixture, { type PickerInputProfile } from './PickerInputOwnerFixture.svelte';
 import PickerSelectorFixture, {
   type PickerSelectorProfile, selectorPart
 } from './PickerSelectorFixture.svelte';
@@ -17,7 +18,8 @@ if (!target) {
 }
 
 const query = new URLSearchParams(location.search);
-if (query.get('scenario') === 'click-owner') {
+const scenario = query.get('scenario');
+if (scenario === 'click-owner') {
   mount(PickerClickOwnerFixture, {
     target,
     props: {
@@ -33,8 +35,15 @@ else {
     throw new Error('Picker selector fixture requires a profile');
   }
 
-  window.pickerSelectorPart = selectorPart;
-  mount(PickerSelectorFixture, {
-    target, props: { profile: JSON.parse(profile) as PickerSelectorProfile }
-  });
+  if (scenario === 'input-owner') {
+    mount(PickerInputOwnerFixture, {
+      target, props: { profile: JSON.parse(profile) as PickerInputProfile }
+    });
+  }
+  else {
+    window.pickerSelectorPart = selectorPart;
+    mount(PickerSelectorFixture, {
+      target, props: { profile: JSON.parse(profile) as PickerSelectorProfile }
+    });
+  }
 }
