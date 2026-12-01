@@ -6689,6 +6689,18 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching UMD captures cover 15 DOM-free SSR cases and 42 browser frames. maxCount compares the count of displayed paths after applying showCheckedStrategy, including missing paths and hidden tags. It gates editor search in multiple mode while keys can open the list and column choice still works. The source can exceed the count through column selection. With autoClearSearchValue=false, a pointer clear at capacity retains the query in the UMD. Svelte preserves its existing clear callback and query reset. maxLength is consumed and preserves a custom editor's native maxlength. All three showScrollBar values leave the columns scrollable. The Ant wrapper replaces the inherited popupStyle with the computed semantic popup style. All four props are available to semantic callbacks and stay out of HTML attributes. The Svelte server retains its configured initial open state for strict hydration."
         },
         {
+          "id": "editor-mount-focus",
+          "title": "Mount autofocus and the inherited focus callback in Cascader",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/reference/ant-design-dependent-select-editor-focus-observation.json"
+          ],
+          "note": "Seven repeated React and Svelte captures cover default and replacement editors, author precedence, a disabled control, the children trigger, defaultOpen, and a false-to-true update. React moves focus from a focused outside button on mount and reports the initial onOpenChange(true) before onFocus, including with defaultOpen. The Svelte baseline emits the autofocus attribute while focus stays outside. Changing the property on either mounted field toggles the attribute with no focus transfer. The Svelte capture uses the existing editor onfocus callback."
+        },
+        {
           "id": "selector-affixes",
           "title": "Authored suffix state, accessible clear labels, and inherited root priority",
           "state": "supported",
