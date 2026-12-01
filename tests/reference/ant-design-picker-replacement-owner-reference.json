@@ -8,7 +8,8 @@
     "now": "2024-06-19T16:20:30Z",
     "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
     "repeat": 2,
-    "rangeCaptureSha256": "88b6022e0aa5c7ba9bded29b6c755bfb832d737beacbe9729c6b54bda7bf3f8a"
+    "rangeCaptureSha256": "88b6022e0aa5c7ba9bded29b6c755bfb832d737beacbe9729c6b54bda7bf3f8a",
+    "scalarCaptureSha256": "5137cd857858dbf0138a6004160ba93325f80f2661a1ba8b1812700bdf4c3440"
   },
   "rangeScenario": "Select through a replacement date, month, datetime, or time panel. The owner replaces its handlers, accepts the draft as controlled pickerValue, or removes the picker from onCalendarChange. Automatic date confirmation is captured with both endpoints and with the end locked. The mouse sequence and callback order were captured twice from the pinned UMD.",
   "range": [
@@ -667,6 +668,436 @@
             "time"
           ],
           "start"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {}
+    }
+  ],
+  "scalarScenario": "Select from a custom date, month, datetime, or time panel. The draft callback replaces the owner handlers, accepts the controlled panel date, or removes the field. Date panels also cover automatic confirmation through onCalendarChange. Both runs use the same physical actions.",
+  "scalar": [
+    {
+      "profile": "date:calendar-custom:replace",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "panel",
+          1,
+          "2024-06-22 00:00:00",
+          "reset",
+          "date",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom:unmount",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-auto:replace",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "panel",
+          1,
+          "2024-06-22 00:00:00",
+          "reset",
+          "date",
+          null
+        ],
+        [
+          "change",
+          1,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-auto:unmount",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "change",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          0,
+          false
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-controlled:replace",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-month:replace",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-07-19 00:00:00",
+          "2024-07-19",
+          null
+        ],
+        [
+          "panel",
+          1,
+          "2024-07-19 00:00:00",
+          "reset",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "mode",
+          1,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-07-19"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-month:unmount",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-07-19 00:00:00",
+          "2024-07-19",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "mode",
+          0,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:calendar-custom-datetime:unmount",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 11:00:00",
+          "2024-06-22 11:00:00",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 11:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:calendar-custom:replace",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "panel",
+          1,
+          "2024-06-19 11:09:10",
+          "reset",
+          "time",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-19 11:09:10",
+          "panel",
+          "time",
+          null
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "11:09:10"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:calendar-custom:unmount",
+      "actions": [
+        "open",
+        "choose-start"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-19 11:09:10",
+          "panel",
+          "time",
+          null
         ]
       ],
       "fields": [],

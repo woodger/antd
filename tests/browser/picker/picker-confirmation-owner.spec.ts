@@ -81,9 +81,17 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
   return expected;
 }
 
-const cases = [
+interface OwnerUpdateCase {
+  profile: string;
+  actions: string[];
+  events: unknown[][];
+  fields: string[][];
+  open: boolean;
+}
+
+const cases: OwnerUpdateCase[] = [
   ...reference.react, ...clearReference.react, ...choice.react, ...range.react,
-  ...rangeChoice.react, ...rangeMode.react, ...replacement.range
+  ...rangeChoice.react, ...rangeMode.react, ...replacement.range, ...replacement.scalar
 ];
 for (const { profile, actions, events, fields, open } of cases) {
   const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
@@ -107,14 +115,14 @@ for (const { profile, actions, events, fields, open } of cases) {
     await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expected));
     const eventsWithReceiver = expected.filter(([kind, , detail]) =>
       kind === 'change' || kind === 'clear' || kind === 'panel'
-      || kind === 'mode' && profile.startsWith('date:calendar-month:')
+      || kind === 'mode' && profile.startsWith('date:')
       || (kind === 'open' && detail === false)
     );
     const receiverChecks = eventsWithReceiver.map(() => true);
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
     if (profile.includes(':calendar-custom')) {
       // An authored control receives pointer focus. Removing it returns focus to the document.
-      if (fields.length) {
+      if (open) {
         await expect(page.locator(popup).locator('[data-owner-selection]').first()).toBeFocused();
       }
       else {
@@ -123,6 +131,9 @@ for (const { profile, actions, events, fields, open } of cases) {
           const endpoint = actions.includes('choose-end') ? 'end' : 'start';
           const blurs = await page.locator('#owner-panel-blurs').textContent();
           expect(JSON.parse(blurs ?? '[]').at(-1)).toBe(endpoint);
+        }
+        else if (profile.startsWith('date:') && !fields.length) {
+          await expect(page.locator('#owner-blurs')).toHaveText('["start","selection"]');
         }
       }
     }

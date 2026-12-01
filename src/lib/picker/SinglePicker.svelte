@@ -208,13 +208,16 @@
   });
   let internalOpen = $state(untrack(() => defaultOpen));
   let destroyed = false;
+  let publishingDraft = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
   let committedNativeBlur = untrack(() => onblur?.bind(callbackOwner));
   let committedEditorBlur = untrack(() => onBlur?.bind(callbackOwner));
+  let committedPanelBlur = untrack(() => !time || rootTimeProps ? committedEditorBlur : undefined);
   $effect(() => {
     committedNativeBlur = onblur?.bind(callbackOwner);
     committedEditorBlur = onBlur?.bind(callbackOwner);
+    committedPanelBlur = !time || rootTimeProps ? committedEditorBlur : undefined;
   });
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
@@ -472,13 +475,19 @@
     needConfirm: () => confirm,
     allowEmpty: () => [false],
     getCalendarValue: () => [draft ? [draft] : null],
-    triggerCalendarChange: (_index, next) => {
+    triggerCalendarChange: (_index, next, source) => {
       const candidate = next?.[0] ?? null;
       if (!timePickerSameValue(candidate, draft)) {
-        setDraft(candidate, 'date');
-        text = formatPicker(draft, actualLocale.locale, formats);
+        if (source === 'panel-final' || source === 'panel-intermediate') {
+          panelUpdates.deferResets(() => setDraft(candidate, 'date'));
+        }
+        else {
+          setDraft(candidate, 'date');
+        }
+        if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
       }
     },
+    isMounted: () => !destroyed,
     flushSubmit: (_index, all) => submitDraftSelection(all),
     resetValue: () => {
       if (!timePickerSameValue(mergedValue, draft)) {
@@ -744,8 +753,17 @@
     const changed = time ? !timePickerSameValue(next, draft)
       : !dates.sameValue(next, draft);
     draft = next;
-    if (changed)
+    if (!changed) return;
+
+    // Removing a focused panel control can fire blur before onDestroy runs.
+    const previous = publishingDraft;
+    publishingDraft = true;
+    try {
       onCalendarChange?.(next, formatPicker(next, actualLocale.locale, formats), { source });
+    }
+    finally {
+      publishingDraft = previous;
+    }
   }
   function captureValueChange(previous: DateType | null) {
     return {
@@ -1226,16 +1244,63 @@
     (time?.onPanelChange ?? onPanelChange)?.(date, next);
   }
 
+  /** Retains automatic submission while the owner still supplies the editor and its rules. */
+  function retainReplacementSubmission(date: DateType) {
+    const close = captureClose();
+    const publication = captureValueChange(mergedValue);
+    const { dateBounds, picker: selectionMode, locale: selectionLocale, timeRules } = validationRules();
+    const { disabledDate: checkDate, ...limits } = dateBounds;
+    const disabled = checkDate?.bind(callbackOwner);
+
+    return () => {
+      if (fields.isValidate(date) && !disabled?.(date, { type: selectionMode })
+        && !pickerDateDisabled(date, limits, selectionMode, selectionLocale)
+        && !pickerTimeDisabled(date, timeRules)) {
+        notifyRemovedChange(date, publication, !timePickerSameValue(date, publication.previous));
+      }
+      completeClose(close);
+    };
+  }
+
+  function selectReplacementDate(
+    date: DateType,
+    currentMode: DatePickerMode,
+    source: 'panel-final' | 'panel-intermediate'
+  ) {
+    const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
+      ? retainReplacementSubmission(date) : undefined;
+    retainedDateSelection = 'panel';
+    dirty = true;
+    if (currentMode === 'time') {
+      panelUpdates.deferResets(() => setDraft(date, 'time'));
+      if (destroyed) return;
+    }
+
+    const outcome = dateSelectionInteraction.trigger(0, source, [date]);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
+    if (!destroyed) text = formatPicker(draft, actualLocale.locale, formats);
+  }
+
   /** The panel already built the complete value, including the precise time and calendar day. */
   function selectReplacement(date: DateType) {
     const event = { previous: panel, mode };
     const terminal = event.mode === terminalMode;
     const nextMode = nextPickerPanelMode(terminalMode, event.mode);
     const source = terminal && !showTime ? 'panel-final' : 'panel-intermediate';
+    const publishPanel = capturePanelChoice(event);
+    let notifyMode = nextMode ? time?.onPanelChange ?? onPanelChange : undefined;
+
+    function updatePanel() {
+      if (nextMode && !destroyed) notifyMode = time?.onPanelChange ?? onPanelChange;
+      publishPanel(date);
+    }
 
     draftSource = 'panel';
     if (time) {
-      if (!multipleOptions || terminal) {
+      if (!multipleOptions) {
+        panelUpdates.deferResets(() => stageTimeSelection(date));
+      }
+      else if (terminal) {
         stageTimeSelection(date);
       }
     }
@@ -1243,15 +1308,18 @@
       if (terminal) multiplePicker.select(date);
     }
     else {
-      retainedDateSelection = 'panel';
-      dirty = true;
-      if (event.mode === 'time') setDraft(date, 'time');
-      dateSelectionInteraction.trigger(0, source, [date]);
-      text = formatPicker(draft, actualLocale.locale, formats);
+      selectReplacementDate(date, event.mode, source);
     }
-    setReplacementValue(date, event);
-    if (nextMode) {
-      setReplacementValue(date, event);
+
+    updatePanel();
+    if (!nextMode) return;
+
+    // The mode transition repeats the date request through the initiating handler.
+    updatePanel();
+    if (destroyed) {
+      notifyMode?.(date, nextMode);
+    }
+    else {
       publishReplacementMode(nextMode, date);
     }
   }
@@ -1506,6 +1574,11 @@
 
   /** Report the actual blur even if focus transfers to another element in the picker. */
   function panelFocusOut(event: DatePickerFocusEvent) {
+    if (publishingDraft || destroyed) {
+      committedPanelBlur?.(event, {});
+      return;
+    }
+    if (time && !rootTimeProps) return;
     if (visible) {
       restoreDisabledPickerPanelFocus(event);
     }
@@ -2230,7 +2303,7 @@
           tabindex="-1"
           data-picker-authored-content={time.panelRender ? true : undefined}
           onfocusin={rootTimeProps ? panelFocusIn : undefined}
-          onfocusout={rootTimeProps ? panelFocusOut : undefined}
+          onfocusout={panelFocusOut}
         >
           {#if time.panelRender}{@render time.panelRender(timePanelLayout)}
           {:else}{@render timePanelLayout()}{/if}

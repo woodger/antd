@@ -619,6 +619,13 @@ accept text or Snippets and apply to the default header
 as well. Focus stays inside the popup if a focused button
 disappears on a slot change.
 
+In single selection, a replacement date or month panel retains the
+`onPickerValueChange` handler from the start of `onSelect`. If advancing the
+calendar also requests a new mode, `onPanelChange` uses the last mounted
+handler. Removing the field during the final automatic selection still
+reports the value and close request before the panel date.
+[Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
 ### Semantic styling and provider settings
 
 DatePicker and RangePicker accept `prefix`, `classNames`, and

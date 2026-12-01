@@ -90,10 +90,12 @@
     updateOwner(range);
   }
 
-  /** Records which connected editor emitted the native blur. */
+  /** Records the editor or authored panel button that emitted native blur. */
   function reportBlur(event: FocusEvent) {
     const target = event.target;
-    if (target instanceof HTMLElement) blurs.push(target.id);
+    if (target instanceof HTMLElement) {
+      blurs.push(target.hasAttribute('data-owner-selection') ? 'selection' : target.id);
+    }
   }
 
   /** Records the endpoint of the focused authored control when it loses focus. */
@@ -154,12 +156,15 @@
       },
       /** Records the mode request separately from requests to move the panel date. */
       onPanelChange(this: unknown, value: unknown, mode: DatePickerMode | RangePickerMode) {
-        if (!isRange) receiverMatches.push(typeof this === 'object' && this !== null);
+        if (!isRange) {
+          const receiver = replacesPanel ? this === undefined : typeof this === 'object' && this !== null;
+          receiverMatches.push(receiver);
+        }
         events.push(['mode', ownerRevision, fixedDate(value), mode]);
       },
       /** Records which handler received each kind of panel date change. */
       onPickerValueChange(this: unknown, value: unknown, info: PanelChange) {
-        const surface = kind === 'time-range' ? 'clock' : 'calendar';
+        const surface = kind === 'time-range' || kind === 'time' && replacesPanel ? 'clock' : 'calendar';
         receiverMatches.push(Boolean(this && this === callbackReceivers.get(surface)));
         events.push(['panel', ownerRevision, fixedDate(value), info.source, info.mode,
           info.range ?? null]);
@@ -171,7 +176,7 @@
   const common = $derived({
     ...handlers,
     onPanelChange: undefined,
-    needConfirm: !automatic && (isRange || isClock || callback === 'ok'),
+    needConfirm: !automatic && (replacesPanel || isRange || isClock || callback === 'ok'),
     onPickerValueChange: reportsPanel ? handlers.onPickerValueChange : undefined,
     format: isClock ? 'HH:mm:ss' : dateTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD',
     previewValue: false as const,
@@ -207,9 +212,14 @@
     {/if}
   {:else if isClock}
     <TimePicker {...common} id="start" defaultValue={initial}
+      components={replacesPanel ? replacementSlots : undefined}
+      disabledDate={replacesPanel ? observeClockReceiver : undefined}
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {:else}
     <DatePicker {...common} id="start" defaultValue={initial}
+      components={replacesPanel ? replacementSlots : undefined}
+      mode={replacesPanel && controlsMonth ? 'month' : undefined}
+      showTime={dateTime ? true : undefined}
       onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {/if}
