@@ -8480,6 +8480,18 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. Outside pointerdown hides the native popover before the outside control receives focus and reports popup blur with null relatedTarget."
         },
         {
+          "id": "panel-choice-owner",
+          "title": "Panel-date callbacks during synchronous owner updates",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/reference/ant-design-picker-panel-selection-owner-observation.json",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two identical captures per implementation cover direct DatePicker and TimePicker selection after onCalendarChange or onChange synchronously replaces the owner callbacks or removes the field. React 6.6.8 publishes the selected panel date using the initial handler. A mounted replacement also publishes a reset through the current handler. At 059dadb2 Svelte publishes only a reset with the previous handler and can still report it when the callback removes the picker. The traces preserve the complete public callback order."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
@@ -15532,6 +15544,18 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "TimePicker, TimeRangePicker, and DatePicker with picker=time are covered by the shared authored focus capture. Physical focus, typed text, action callbacks, selection values, and popup visibility follow React. The native TimeRangePicker reports the active endpoint on composite focus. Standalone TimePicker retains its typed HTML input focus aliases. Its raw React panel focus callbacks are recorded in the capture."
+        },
+        {
+          "id": "panel-choice-owner",
+          "title": "Panel-date callbacks during synchronous owner updates",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/reference/ant-design-picker-panel-selection-owner-observation.json",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "The shared repeated 6.6.8 capture records clock selection when onCalendarChange removes the TimePicker or replaces its handlers. The explicit panel notification retains the initial callback. A mounted replacement emits a reset using the current handler before the explicit update. The former Svelte sequence substitutes a reset for the explicit update."
         },
         {
           "id": "advanced-api",

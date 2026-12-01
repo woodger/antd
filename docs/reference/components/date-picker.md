@@ -299,6 +299,13 @@ remaining events. A removed picker completes the confirmation through the
 callbacks retained by the action.
 [Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
 
+Direct cell selection with synchronous owner updates still has a panel-date
+callback difference. Ant Design 6.6.8 reports the selected `panel` date through
+the handler held by the choice. A mounted replacement can also report a
+`reset` through the current handler. The Svelte baseline reports a reset in
+place of the explicit panel update, including when selection removes the field.
+[Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)
+
 With empty datetime, `defaultOpenValue` on the field or in
 `showTime` sets time. RangePicker takes a pair, one per endpoint.
 Without a pair, empty endpoints use zero time. The date remains
