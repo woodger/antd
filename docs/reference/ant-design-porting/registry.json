@@ -13988,6 +13988,19 @@
           "note": "Seven repeated captures from Ant Design 6.6.8 and the prior Svelte build cover single and multiple choice, deselection in the list, tag removal, separator input, tag confirmation and synchronous unmount. The owner replaces its callbacks and moves the option label to a new field during onChange. Selection notifications retain their original handler, label mapping and option record. After unmount, the committed notification completes without reading the destroyed selector. Two additional React captures and four Svelte replays cover removal on choosing from a default-open editor, with and without focus or bind:open. The close publishes once, including when a connected native input blur has already delivered it, and the binding ends false."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Editing and clearing through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-select-query-owner-observation.json",
+            "tests/browser/select/select-query-owner.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",

@@ -235,6 +235,7 @@
   let focused = $state(false);
   let committedOpenChange = untrack(() => onOpenChange);
   let closeRequestRevision = 0;
+  let clearingSelection = false;
   let committedBlur = untrack(() => onblur);
   let committedPublicBlur = untrack(() => onBlur);
   $effect(() => {
@@ -963,7 +964,7 @@
     const state = committedBlurState;
     const disabled = state.componentInput ? componentInputBlurDisabled : state.disabled;
     if (state.tagMode) {
-      submitTag(state.search);
+      if (!clearingSelection) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
     if (state.expanded && !disabled && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget)))
@@ -1248,7 +1249,7 @@
           internalSearch = '';
         }
       }
-      if (!next && state.expanded !== next) state.clearSearch?.('');
+      if (!next && state.expanded !== next && !clearingSelection) state.clearSearch?.('');
       return;
     }
     if (next && resolvedDisabled) {
@@ -1256,16 +1257,21 @@
     }
 
     const notify = (previousOpen ?? expanded) !== next;
-    const clearContextSearch = notify && !next && !multiple && Boolean(search)
+    const clearContextSearch = notify && !next && !clearingSelection && !multiple && Boolean(search)
       && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
       ? searchCallback : undefined;
     const clearInternalSearch = !next && !tagMode && (!multiple || autoClearSearch);
+    const notifyOpen = notify ? onOpenChange : undefined;
     internalOpen = next;
     open = next;
-    // DOM removal fires blur before cleanup, when owner props are already disposed.
-    if (notify) (fromBlur ? committedOpenChange : onOpenChange)?.(next);
+    notifyOpen?.(next);
+    if (componentDestroyed) {
+      clearContextSearch?.('');
+      return;
+    }
+
     // An accepted binding or callback retains the active item chosen by the current keyboard event.
-    if (!fromBlur && providedOpen === next) previousOwnerOpen = next;
+    if (providedOpen === next) previousOwnerOpen = next;
 
     if (clearInternalSearch) {
       if (inputSlot) {
@@ -1406,37 +1412,73 @@
     if (resolvedDisabled) {
       return;
     }
-    const previousSearch = search;
-    const blockedSearch = countReached;
-    const preserveSearch = !multiple && controlledSearch !== undefined && Boolean(selected);
-    onClear?.();
+
+    const wasMultiple = multiple;
+    const hadSelection = wasMultiple ? selectedValues.length > 0 : selectedRaw !== undefined;
+    const preserveSearch = !wasMultiple && controlledSearch !== undefined && Boolean(selected);
+    const clearQuery = !countReached && !preserveSearch;
+    // Clear, value change and search use the snapshot from the start of the action.
+    const cleared: [] | undefined = wasMultiple ? [] : undefined;
+    const notifyValue = onValueChange as ((value: typeof cleared) => void) | undefined;
+    const notifyChange = onChange as
+      ((value: typeof cleared, options: typeof cleared) => void) | undefined;
+    const notifySearch = clearQuery && search ? searchCallback : undefined;
+    const previousCloseRevision = closeRequestRevision;
+
+    // An owner can remove the focused editor. Blur can close it without submitting its draft.
+    const previousClear = clearingSelection;
+    clearingSelection = true;
+    try {
+      onClear?.();
+      focusAfterClear();
+
+      if (!wasMultiple || hadSelection) {
+        if (!componentDestroyed) {
+          useDefault = false;
+          rememberSelection([]);
+        }
+        // The binding still receives the result of this action after a synchronous removal.
+        value = cleared as typeof value;
+      }
+      if (hadSelection) {
+        notifyValue?.(cleared);
+        notifyChange?.(cleared, wasMultiple ? [] : undefined);
+      }
+
+      if (clearQuery) {
+        if (!componentDestroyed) internalSearch = '';
+        notifySearch?.('');
+      }
+      if (!wasMultiple) finishSingleClear(previousCloseRevision);
+    }
+    finally {
+      clearingSelection = previousClear;
+    }
+  }
+
+  function focusAfterClear() {
+    if (componentDestroyed) {
+      return;
+    }
     if (rootSlot || inputSlot) {
       focus();
     }
     else {
       control?.focus({ preventScroll: true });
     }
-    if (multiple) {
-      if (selectedValues.length) changeMultiple([], 'display');
+  }
+
+  function finishSingleClear(previousCloseRevision: number) {
+    if (!componentDestroyed) {
+      setOpen(false);
+      return;
     }
-    else {
-      const changed = selectedRaw !== undefined;
-      useDefault = false;
-      rememberSelection([]);
-      value = undefined;
-      if (changed) {
-        (onValueChange as ((value: undefined) => void) | undefined)?.(undefined);
-        (onChange as ((value: undefined, option: undefined) => void) | undefined)?.(
-          undefined,
-          undefined
-        );
-      }
+
+    // The native editor may have published its close from blur during removal.
+    if (closeRequestRevision === previousCloseRevision) {
+      open = false;
+      if (committedBlurState.expanded) committedOpenChange?.(false);
     }
-    if (!blockedSearch && !preserveSearch) {
-      internalSearch = '';
-      if (previousSearch) searchCallback?.('');
-    }
-    if (!multiple) setOpen(false);
   }
 
   const clearPresses = new WeakSet<MouseEvent>();
@@ -1747,19 +1789,25 @@
     if (inputSlot && rawTextarea && !expanded && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
-    // Source valid-open keys invalidate a weak close even when already open.
-    // Preserve its legacy which filter and modifier exclusions.
-    const keyCode = event.which;
-    if (inputSlot && componentCloseChannel && expanded && keyCode
-      && !event.ctrlKey && !event.altKey && !event.metaKey
-      && ![27, 16, 8, 9, 224, 18, 91, 92, 17, 186, 187, 20, 93, 38, 37, 39].includes(keyCode)
-      && !(keyCode >= 112 && keyCode <= 123)) {
-      cancelComponentClose();
+    if (opensFromInputKey(event)) {
+      // A valid key can cancel a pending close and opens an editable field before input arrives.
+      if (inputSlot && componentCloseChannel && expanded) cancelComponentClose();
+      if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
+        setOpen(true);
+        return;
+      }
     }
     if (expanded && event.cancelBubble) {
       return;
     }
     handleKeyboardNavigation(event);
+  }
+
+  function opensFromInputKey(event: KeyboardEvent) {
+    const keyCode = event.which;
+    return Boolean(keyCode) && !event.ctrlKey && !event.altKey && !event.metaKey
+      && ![27, 16, 8, 9, 224, 18, 91, 92, 17, 186, 187, 20, 93, 38, 37, 39].includes(keyCode)
+      && !(keyCode >= 112 && keyCode <= 123);
   }
 
   function handleKeyboardNavigation(event: KeyboardEvent) {
@@ -1851,9 +1899,21 @@
     event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
     onbeforeinput?.(event);
+    if (event.defaultPrevented || componentDestroyed) {
+      return;
+    }
 
-    if (multiple && !canSearch)
-      event.preventDefault();
+    if (multiple) {
+      if (!canSearch) event.preventDefault();
+      return;
+    }
+
+    // The closed native editor displays the selection. An insertion starts a separate query.
+    if (!expanded && canSearch && event.inputType?.startsWith('insert')) {
+      const input = event.currentTarget;
+      const label = selectedText;
+      if (label && input.value === label) input.setSelectionRange(0, label.length);
+    }
   }
 
   function restoreControlledSearch(input: HTMLInputElement) {
@@ -1905,14 +1965,22 @@
         return;
       }
     }
-    if (compositionEnd && next === search) {
+    const previousSearch = search;
+    if (compositionEnd && next === previousSearch) {
       return;
     }
 
     internalSearch = next;
-    searchCallback?.(next);
+    if (next !== previousSearch) searchCallback?.(next);
+
+    if (componentDestroyed) {
+      // The source can finish the open request after onSearch removes the field.
+      if (next && !committedBlurState.expanded) committedOpenChange?.(true);
+      return;
+    }
+
     restoreControlledSearch(input);
-    setOpen(true);
+    if (next) setOpen(true);
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -2011,7 +2079,7 @@
 
     if (!(next instanceof Node && list?.contains(next))) {
       if (state.tagMode) {
-        submitTag(state.search);
+        if (!clearingSelection) submitTag(state.search);
       }
       else if (state.multiple) internalSearch = '';
       setOpen(false, true);
@@ -2030,7 +2098,7 @@
     focused = false;
     const state = committedBlurState;
     if (state.tagMode) {
-      submitTag(state.search);
+      if (!clearingSelection) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
     setOpen(false, true);
