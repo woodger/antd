@@ -22,7 +22,7 @@
     multipleValues,
     hovered,
     mode,
-    controlledMode = false,
+    periodNavigation = false,
     classNames,
     styles,
     locale,
@@ -54,7 +54,7 @@
     multipleValues?: readonly DateType[];
     hovered?: DateType | null;
     mode: DatePickerCalendarMode;
-    controlledMode?: boolean;
+    periodNavigation?: boolean;
     classNames?: DatePickerPopupSlots;
     styles?: DatePickerPopupSlots;
     direction: 'ltr' | 'rtl';
@@ -69,7 +69,7 @@
     restrictions: Pick<DatePickerProps<DateType>, 'minDate' | 'maxDate' | 'disabledDate'>;
     now: DateType;
     onSelect: (value: DateType) => void;
-    onNavigate: (value: DateType) => void;
+    onNavigate: (value: DateType, fromHeader: boolean) => void;
     onModeChange: (mode: DatePickerCalendarMode, viewDate?: DateType) => void;
   } = $props();
   const dates = untrack(() => dateOperations);
@@ -145,7 +145,8 @@
         : dates.add(cellPanel,
           amount * (mode === 'month' || mode === 'quarter' ? 1 : mode === 'year' ? 10 : 100),
           'year'
-        )
+        ),
+      true
     );
   }
   function selectedCell(date: DateType) {
@@ -191,18 +192,18 @@
       : dates.isAfter(date, range[0], unit) && dates.isBefore(date, range[1], unit);
   }
   function unavailable(date: DateType) {
-    return picker === 'date' && !controlledMode
+    return picker === 'date' && !periodNavigation
       ? pickerDateDisabled(date, restrictions, mode, locale.locale)
       : pickerPanelDateDisabled(date, restrictions, mode, locale.locale);
   }
   function headerDisabled(amount: number, large = false) {
-    if (weekPanel || controlledMode && datePanel) {
+    if (weekPanel || periodNavigation && datePanel) {
       const target = dates.add(cellPanel, amount, large ? 'year' : 'month');
       return amount < 0
         ? !!restrictions.minDate && dates.isBefore(dates.endOf(target, 'month'), restrictions.minDate, 'day')
         : !!restrictions.maxDate && dates.isAfter(dates.startOf(target, 'month'), restrictions.maxDate, 'day');
     }
-    if (picker === 'date' && !controlledMode || mode === 'date') {
+    if (picker === 'date' && !periodNavigation || mode === 'date') {
       return false;
     }
     const target = dates.add(cellPanel,
@@ -291,7 +292,7 @@
     const previous = event.target instanceof HTMLElement ? event.target : undefined;
     // Changing the month moves days between keyed rows. Keep focus inside the popup.
     root.closest<HTMLElement>(`.${prefixCls}-panel`)?.focus({ preventScroll: true });
-    onNavigate(next);
+    onNavigate(next, false);
     await tick();
     (root?.querySelector<HTMLButtonElement>(`[data-picker-date="${label(next)}"]`)
       ?? (previous?.isConnected && root?.contains(previous) ? previous : undefined))?.focus();
@@ -322,7 +323,7 @@
     {#if datePanel}<button type="button" tabindex="-1" class={[`${prefixCls}-header-prev-btn`, headerDisabled(-1) && `${prefixCls}-header-prev-btn-disabled`]} disabled={headerDisabled(-1)} style:visibility={showPrevious ? undefined : 'hidden'} aria-label={locale.previousMonth} onclick={() => move(-1)}>{@render navigationIcon(prevIcon, 'prev')}</button>{/if}
     <div class={`${prefixCls}-header-view`}>
       {#if datePanel}<button type="button" tabindex="-1" class={`${prefixCls}-month-btn`} aria-label={locale.monthSelect} onclick={() => onModeChange('month', cellPanel)}>{locale.monthFormat
-          ? adapter.locale.format(locale.locale, panel, locale.monthFormat) : months[fields.getMonth(panel)]}</button>{/if}{#if (picker !== 'date' || controlledMode) && mode === 'decade'}{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100), locale.yearFormat ?? 'YYYY')}-{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100 + 99), locale.yearFormat ?? 'YYYY')}{:else}<button type="button" tabindex="-1" class={`${prefixCls}-${(picker !== 'date' || controlledMode) && mode === 'year' ? 'decade' : 'year'}-btn`} aria-label={mode === 'year' || mode === 'decade'
+          ? adapter.locale.format(locale.locale, panel, locale.monthFormat) : months[fields.getMonth(panel)]}</button>{/if}{#if (picker !== 'date' || periodNavigation) && mode === 'decade'}{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100), locale.yearFormat ?? 'YYYY')}-{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100 + 99), locale.yearFormat ?? 'YYYY')}{:else}<button type="button" tabindex="-1" class={`${prefixCls}-${(picker !== 'date' || periodNavigation) && mode === 'year' ? 'decade' : 'year'}-btn`} aria-label={mode === 'year' || mode === 'decade'
           ? locale.decadeSelect
           : locale.yearSelect} onclick={() => onModeChange(
               datePanel || mode === 'month' || mode === 'quarter' ? 'year' : 'decade', cellPanel

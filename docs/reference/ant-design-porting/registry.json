@@ -8538,6 +8538,21 @@
           "note": "Seven repeated Ant Design 6.6.8 profiles cover date cells with explicit or automatic confirmation, a locked endpoint, and controlled pickerValue. The exact browser replay checks the original panel date pair, mode pair, endpoint, and initiating panel handler. A mounted reset is calculated with the current props. If the draft callback removes the picker during the final automatic submission, Svelte still emits the value and close request before panel. Replay also checks the field values, connected editor blur, callback receivers, and diagnostics. Four controlled month panel profiles cover both endpoints. Both panel date requests keep the initiating handler, while the mode request uses the last mounted handler, including after synchronous removal."
         },
         {
+          "id": "range-calendar-descent",
+          "title": "Uncontrolled date range calendar levels and draft selection",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "tests/reference/ant-design-range-picker-uncontrolled-month-observation.json",
+            "tests/reference/ant-design-range-picker-calendar-descent-reference.json",
+            "tests/browser/picker/range-picker-calendar-descent.spec.ts",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Ten repeated Ant Design 6.6.8 traces cover month selection from either endpoint or the second calendar, decade and year selection, reopening and switching endpoints, datetime, month limits, and header navigation. The automatic submission trace checks the second calendar offset in the reported panel date. The native keyboard path retains focus when the calendar advances and restores the editor on Escape."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
@@ -8549,10 +8564,9 @@
             "tests/browser/fixtures/ant-design-generated-picker-switch-time-reference.json.gz",
             "tests/browser/picker/generated-picker.spec.ts",
             "tests/browser/picker/generated-picker-hydration.spec.ts",
-            "tests/package/picker/generated-picker.ssr.test.ts",
-            "tests/reference/ant-design-range-picker-uncontrolled-month-observation.json"
+            "tests/package/picker/generated-picker.ssr.test.ts"
           ],
-          "note": "Одиночный picker=time у корневого DatePicker сверён с фабричным TimePicker по значениям, оформлению и порядку событий. Переключение календаря и часов сохраняет объект даты и редактор. Native calendar сохраняет info.source. Strict hydration в штатном контейнере сохраняет редактор и колонки открытой панели. Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: подтвердить час, сменить picker с time на date, открыть поле. React дважды передаёт undefined в locale.format с обязательным строковым форматом, после исключения поле размонтируется. Контроль Dayjs открывает календарь, а Native с пользовательским адаптером сохраняет редактор и открывает нужную панель. Отдельные последовательности событий расширенного API требуют сверки. When the start editor opens its month header without a controlled mode, two repeatable 6.6.8 measurements report [month, date] and a July draft on month selection. The Svelte baseline reports [month, month] and updates the draft only after selecting a day."
+          "note": "Одиночный picker=time у корневого DatePicker сверён с фабричным TimePicker по значениям, оформлению и порядку событий. Переключение календаря и часов сохраняет объект даты и редактор. Native calendar сохраняет info.source. Strict hydration в штатном контейнере сохраняет редактор и колонки открытой панели. Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: подтвердить час, сменить picker с time на date, открыть поле. React дважды передаёт undefined в locale.format с обязательным строковым форматом, после исключения поле размонтируется. Контроль Dayjs открывает календарь, а Native с пользовательским адаптером сохраняет редактор и открывает нужную панель. Отдельные последовательности событий расширенного API требуют сверки."
         },
         {
           "id": "multiple-time-selection",

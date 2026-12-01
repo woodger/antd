@@ -330,17 +330,16 @@
   let view = $derived(panelValues()[active]);
   let datePanelValue = $derived(pickerCalendarValue(view, clock.defaultOpenValue));
   let terminalMode = $derived(time ? 'time' as const : picker);
-  let localMode = $state<DatePickerMode>(untrack(() => terminalMode));
+  let localModes = $state.raw<RangePickerMode>(untrack(() => [terminalMode, terminalMode]));
   let authoredModes = $state.raw<RangePickerMode>();
-  let mode = $derived(providedMode?.[active] ?? authoredModes?.[active] ?? localMode);
+  let mode = $derived(providedMode?.[active] ?? authoredModes?.[active] ?? localModes[active]);
   let replacementMode = $derived(pickerPanelSlot(mode, Boolean(showTime)));
   let panelReplacement = $derived(components?.[replacementMode]);
   let navigationIcons = $derived({ prevIcon, nextIcon, superPrevIcon, superNextIcon });
-  let dateModes = $derived<RangePickerMode>([localMode, localMode]);
-  let periodModes = $state.raw<RangePickerMode>(untrack(() => [picker, picker]));
   let multiplePanels = $derived(!showTime && mode === picker);
   const panelFocus = preservePickerPanelFocus(() => ({
-    popup, mode, date: dates.formatKey(view, 'YYYY-MM-DD', lang.locale), controlled: providedMode !== undefined,
+    popup, mode, date: dates.formatKey(view, 'YYYY-MM-DD', lang.locale),
+    enabled: !time || providedMode !== undefined,
     editor: active === 1 ? endElement : startElement
   }));
   retainPickerReplacementFocus(() => ({
@@ -464,7 +463,7 @@
   let previousDatePanel = untrack(() => ({
     opened: false, index: active, calendar: calendar[active], focused
   }));
-  let previousPeriodMode = untrack(() => ({
+  let previousPanelMode = untrack(() => ({
     open: false, active, picker: terminalMode, controlled: false
   }));
   let dateFocusIndex: number | null = null;
@@ -472,20 +471,17 @@
     const current = {
       open: visible, active, picker: terminalMode, controlled: providedMode !== undefined
     };
-    if (previousPeriodMode.controlled && !current.controlled) {
-      localMode = terminalMode;
+    if (previousPanelMode.controlled && !current.controlled) {
+      localModes = [current.picker, current.picker];
       authoredModes = undefined;
-      periodModes = [picker, picker];
     }
-    else if (current.open && (current.picker !== previousPeriodMode.picker
-      || (time || authoredModes || picker !== 'date') && (!previousPeriodMode.open
-        || current.active !== previousPeriodMode.active))) {
-      untrack(() => setMode(terminalMode, current.active));
+    else if (current.open && (!previousPanelMode.open
+      || current.picker !== previousPanelMode.picker
+      || current.active !== previousPanelMode.active)) {
+      // Reopening or entering an endpoint starts at the picker level for that endpoint.
+      untrack(() => setMode(current.picker, current.active));
     }
-    // A picker change made while closed takes effect when opened. Ordinary reopening in date mode keeps the existing behavior.
-    previousPeriodMode = {
-      ...current, picker: current.open ? terminalMode : previousPeriodMode.picker
-    };
+    previousPanelMode = current;
   });
   const popupThemeStyle = $derived([
     componentTheme.style,
@@ -974,7 +970,7 @@
       ?? (preserve
         ? panelValues()[index ^ 1]
         : calendar[index] ?? calendar[index ^ 1] ?? now);
-    const dual = picker === 'date' && !providedMode ? !showTime : multiplePanels;
+    const dual = multiplePanels;
     const deriveEndView = source === 'reset' && index === 1 && !preserve && !defaultPanel;
     const [start, end] = calendar;
     if (dual && deriveEndView && start && end) {
@@ -992,29 +988,25 @@
     if (providedMode) {
       return [...providedMode];
     }
-    if (authoredModes) {
-      return authoredModes;
-    }
-    return time ? ['time', 'time'] : picker === 'date' ? dateModes : periodModes;
+    return authoredModes ?? localModes;
   }
   function setMode(next: DatePickerMode, index = active, viewDate?: DateType) {
     if (providedMode) {
       if (viewDate) publishPanelChange(index, next, viewDate);
       return;
     }
-    localMode = next;
-    if (authoredModes) {
-      if (authoredModes[index] !== next) {
-        const modes: RangePickerMode = [...authoredModes];
-        modes[index] = next;
+    const current = authoredModes ?? localModes;
+    if (current[index] !== next) {
+      const modes: RangePickerMode = [...current];
+      modes[index] = next;
+      if (authoredModes) {
         authoredModes = modes;
       }
+      else {
+        localModes = modes;
+      }
     }
-    else if (!time && picker !== 'date' && periodModes[index] !== next) {
-      const modes: RangePickerMode = [...periodModes];
-      modes[index] = next;
-      periodModes = modes;
-    }
+
     if (viewDate) {
       const values: RangePickerValue<DateType> = [...calendar];
       values[index] = viewDate;
@@ -1032,42 +1024,55 @@
   }
   function publishPanelChange(index: number, next: DatePickerMode, date?: DateType) {
     const { values, modes } = panelChangeValues(index, next, date);
-    (time?.onPanelChange ?? onPanelChange)?.(values, modes);
+    if (!time && !providedMode && !authoredModes) {
+      onPanelChange?.(values, modes);
+    }
+    else {
+      (time?.onPanelChange ?? onPanelChange)?.(values, modes);
+    }
   }
-  function navigatePanel(date: DateType, offset = 0) {
+  function navigatePanel(date: DateType, offset: number, fromHeader: boolean) {
     if (authoredModes || time) {
       navigateReplacement(date, offset);
       return;
     }
+    const index = active;
+    const currentMode = mode;
+    const reportMode = providedMode !== undefined || fromHeader;
+    const retainedMode = reportMode ? capturePanelModeChange(index, currentMode, date) : undefined;
     const next = offset ? offsetPickerPanel(date, picker, -offset) : date;
     if (providedMode) {
-      setDatePanel(active, next, 'panel');
-      publishPanelChange(active, mode, date);
-      return;
+      setDatePanel(index, next, 'panel');
     }
-    syncPanel(active, 'panel', false, next);
+    else {
+      syncPanel(index, 'panel', false, next);
+    }
+
+    if (!reportMode) return;
+    if (destroyed) {
+      retainedMode?.();
+    }
+    else {
+      publishPanelChange(index, currentMode, date);
+    }
   }
   function changePanelMode(next: DatePickerCalendarMode, date?: DateType, offset = 0) {
     if (authoredModes || time) {
       changeReplacementMode(next, date, offset);
       return;
     }
-    if (providedMode) {
-      const headerDate = mode === 'date' || mode === 'week' ? date : undefined;
-      if (headerDate) {
-        const first = offset ? offsetPickerPanel(headerDate, picker, -offset) : headerDate;
-        setDatePanel(active, first, 'panel');
+    const index = active;
+    const shownDate = date ?? replacementValue(offset);
+    if (date && (mode === 'date' || mode === 'week')) {
+      const retainedMode = capturePanelModeChange(index, next, shownDate);
+      const first = offset ? offsetPickerPanel(date, picker, -offset) : date;
+      setDatePanel(index, first, 'panel');
+      if (destroyed) {
+        retainedMode?.();
+        return;
       }
-      publishPanelChange(active, next, date);
     }
-    else if (picker !== 'date') {
-      setMode(next, active, date);
-    }
-    else {
-      if (offset) syncPanel(active, 'panel', false, fields.addMonth(view, 1));
-      localMode = next;
-      onPanelChange?.([...calendar], [next, next]);
-    }
+    setMode(next, index, shownDate);
   }
   function setDatePanel(
     index: number,
@@ -1223,9 +1228,9 @@
       requestOpen(false);
     });
   }
-  /** Retains the last mounted mode handler if one of the preceding callbacks removes the range. */
-  function captureIntermediateMode(index: number, next: DatePickerMode, date: DateType) {
-    const notify = onPanelChange;
+  /** Retains the last mounted mode handler if a preceding callback removes the range. */
+  function capturePanelModeChange(index: number, next: DatePickerMode, date: DateType) {
+    const notify = providedMode ? onPanelChange : onPanelChange?.bind(callbackOwner);
     if (!notify) return undefined;
 
     const { values, modes } = panelChangeValues(index, next, date);
@@ -1236,10 +1241,10 @@
     const { index, modes } = event;
     const nextMode = nextPickerPanelMode(picker, modes[index]);
     const publishPanel = capturePanelChoice(event);
-    let retainedMode = nextMode ? captureIntermediateMode(index, nextMode, date) : undefined;
+    let retainedMode = nextMode ? capturePanelModeChange(index, nextMode, date) : undefined;
 
     function updatePanel() {
-      if (nextMode && !destroyed) retainedMode = captureIntermediateMode(index, nextMode, date);
+      if (nextMode && !destroyed) retainedMode = capturePanelModeChange(index, nextMode, date);
       publishPanel(date);
     }
 
@@ -1263,14 +1268,8 @@
     }
     const event = panelSnapshot();
     resetQuarterInput(event.index);
-    if (mode !== picker && (picker !== 'date' || providedMode !== undefined)) {
+    if (mode !== picker) {
       selectIntermediateDate(date, event);
-      return;
-    }
-    if (picker === 'date' && mode !== 'date') {
-      syncPanel(active, 'panel', false, date);
-      localMode = mode === 'decade' ? 'year' : mode === 'year' ? 'month' : 'date';
-      onPanelChange?.([...calendar], [localMode, localMode]);
       return;
     }
     const base = calendar[event.index] ?? datePanelValue;
@@ -1282,7 +1281,6 @@
       )
       : date;
     const selectionMode = picker;
-    const offset = panelOffset && (providedMode || picker === 'quarter' || picker === 'week');
     const source = showTime ? 'panel-intermediate' : 'panel-final';
     const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
       ? retainRangeConfirmation(event.index, undefined, visible, next) : undefined;
@@ -1290,7 +1288,7 @@
     const outcome = send(event.index, source, next);
     if (outcome === 'removed-before-submit') finishRemoved?.();
 
-    const panelDate = offset ? offsetPickerPanel(next, selectionMode, -panelOffset) : next;
+    const panelDate = panelOffset ? offsetPickerPanel(next, selectionMode, -panelOffset) : next;
     publishPanel(panelDate);
   }
   function handleDateHover(date: DateType | null) {
@@ -2140,7 +2138,7 @@
     hovered={periodWeakHover ? hover : undefined}
     onHover={time && calendarMode !== 'date' ? handleTimeHover : handleDateHover}
     mode={calendarMode}
-    controlledMode={providedMode !== undefined}
+    periodNavigation={providedMode !== undefined || calendarMode !== picker}
     locale={timeLocale ?? (offset ? secondPanelLocale : panelLocale)}
     {cellRender}
     {cellRange}
@@ -2150,7 +2148,7 @@
     showPrevious={!offset}
     showNext={Boolean(offset) || !multiplePanels}
     onSelect={date => selectDate(date, offset)}
-    onNavigate={date => navigatePanel(date, offset)}
+    onNavigate={(date, fromHeader) => navigatePanel(date, offset, fromHeader)}
     onModeChange={(next, date) => changePanelMode(next, date, offset)}
   />
 {/snippet}

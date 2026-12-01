@@ -71,22 +71,22 @@ interface PickerPanelFocusOptions {
   popup?: HTMLElement;
   mode: DatePickerMode;
   date: string;
-  controlled: boolean;
+  enabled: boolean;
   editor?: HTMLElement;
 }
 
 /** Translates the focus only when the previously focused cell of the current popup is removed. */
 export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   let previous = untrack(() => {
-    const { mode, controlled } = read();
-    return { mode, controlled };
+    const { mode, enabled } = read();
+    return { mode, enabled };
   });
   let movingFrom: Element | undefined;
   $effect.pre(() => {
-    const { popup, mode, controlled } = read();
+    const { popup, mode, enabled } = read();
     const old = previous;
-    previous = { mode, controlled };
-    if (!(controlled || old.controlled) || mode === old.mode || !popup) {
+    previous = { mode, enabled };
+    if (!(enabled || old.enabled) || mode === old.mode || !popup) {
       return;
     }
     const active = getPopupActiveElement(popup);
@@ -100,8 +100,11 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
       }
       movingFrom = undefined;
 
+      if (!popup.isConnected || active.isConnected) {
+        return;
+      }
       const current = read();
-      if (!popup.isConnected || current.popup !== popup || active.isConnected) {
+      if (current.popup !== popup) {
         return;
       }
       const focused = getPopupActiveElement(popup);

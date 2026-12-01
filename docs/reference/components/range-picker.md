@@ -66,11 +66,17 @@ the initiating handler. The following mode request uses the last mounted
 handler, even when the draft callback removes the picker.
 [Month selection measurements](../../../tests/reference/ant-design-picker-range-mode-owner-observation.json)
 
-With no `mode` prop, the start month header currently reports the month mode
-for both endpoints. The React measurement reports it for the active endpoint
-and updates the draft as soon as the month is selected. Svelte updates the
-draft when a day is selected.
-[Month header measurements](../../../tests/reference/ant-design-range-picker-uncontrolled-month-observation.json)
+Without `mode`, entering an endpoint or reopening the picker starts its panel
+at the picker level. Header interactions report the active endpoint's view
+date and mode. Choosing a decade, year, or month updates that endpoint's
+draft and advances one level. The range is submitted through the normal day
+selection and confirmation flow.
+
+Selecting a date in the second calendar reports the selected date in
+`onCalendarChange`. The `onPickerValueChange` callback reports the first
+calendar's date in the linked view. Keyboard selection keeps focus on the new
+calendar level. Escape returns focus to the editor and discards the draft.
+[Calendar measurements](../../../tests/reference/ant-design-range-picker-calendar-descent-reference.json) · [Browser replay](../../../tests/browser/picker/range-picker-calendar-descent.spec.ts)
 
 Order=true sorts the emitted pair when both endpoints are available. Order=false
 preserves positions. Disabled and allowEmpty accept a boolean or [start,end].

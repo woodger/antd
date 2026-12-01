@@ -293,7 +293,8 @@
   let rootElement = $state<HTMLDivElement>();
   let popup = $state<HTMLDivElement>();
   const panelFocus = preservePickerPanelFocus(() => ({
-    popup, mode, date: dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale), controlled: providedMode !== undefined,
+    popup, mode, date: dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale),
+    enabled: providedMode !== undefined,
     editor: input
   }));
   retainPickerReplacementFocus(() => ({ popup, panel: panelReplacement, count: 1, prefix }));
@@ -1899,7 +1900,7 @@
     preserveDisabledHover
     direction={config.direction}
     mode={calendarMode}
-    controlledMode={providedMode !== undefined}
+    periodNavigation={providedMode !== undefined}
     locale={timeLocale ?? panelLocale}
     {cellRender}
     restrictions={time ? { minDate, maxDate, disabledDate: replacementDisabled } : restrictions}
