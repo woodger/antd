@@ -76,7 +76,7 @@ Selecting a date in the second calendar reports the selected date in
 `onCalendarChange`. The `onPickerValueChange` callback reports the first
 calendar's date in the linked view. Keyboard selection keeps focus on the new
 calendar level. Escape returns focus to the editor and discards the draft.
-[Calendar measurements](../../../tests/reference/ant-design-range-picker-calendar-descent-reference.json) · [Browser replay](../../../tests/browser/picker/range-picker-calendar-descent.spec.ts)
+[Calendar measurements](../../../tests/reference/ant-design-range-picker-calendar-descent-reference.json) · [Browser replay](../../../tests/browser/picker/picker-calendar-descent.spec.ts)
 
 Order=true sorts the emitted pair when both endpoints are available. Order=false
 preserves positions. Disabled and allowEmpty accept a boolean or [start,end].

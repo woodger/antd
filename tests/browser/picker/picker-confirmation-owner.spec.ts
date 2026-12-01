@@ -34,6 +34,9 @@ async function act(page: Page, action: string) {
   else if (action === 'clear') {
     await page.locator('.ant-picker-clear').click();
   }
+  else if (action === 'month-header') {
+    await panel.locator('.ant-picker-month-btn').first().click();
+  }
   else if (action.startsWith('date ')) {
     const day = action.slice('date '.length);
     await panel.locator(`td[title="${day}"] .ant-picker-cell-inner`).first().click();
@@ -99,6 +102,7 @@ for (const { profile, actions, events, fields, open } of cases) {
     await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expected));
     const eventsWithReceiver = expected.filter(([kind, , detail]) =>
       kind === 'change' || kind === 'clear' || kind === 'panel'
+      || kind === 'mode' && profile.startsWith('date:calendar-month:')
       || (kind === 'open' && detail === false)
     );
     const receiverChecks = eventsWithReceiver.map(() => true);

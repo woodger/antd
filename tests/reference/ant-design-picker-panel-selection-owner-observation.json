@@ -10,7 +10,7 @@
     "svelteBaseline": "059dadb2d08c1ad7d8c3be6b0bc9e25375ee9977",
     "repeat": 2
   },
-  "scenario": "Click an available date or hour with a saved value. The owner synchronously changes all callbacks or removes the field during onCalendarChange or onChange. Both captures record provisional values, reset and explicit panel dates, and prior Svelte warnings grouped by message. The two controlled cases accept each draft as pickerValue during the callback. The Svelte baseline rows predate that comparison.",
+  "scenario": "Click an available date or hour with a saved value. The owner synchronously changes all callbacks or removes the field during onCalendarChange or onChange. Both captures record provisional values, reset and explicit panel dates, and prior Svelte warnings grouped by message. The two controlled cases accept each draft as pickerValue during the callback. The Svelte baseline rows predate that comparison. Two uncontrolled month selections record the initiating panel handler and the last mounted mode handler.",
   "react": [
     {
       "profile": "date:change:unmount",
@@ -348,6 +348,125 @@
         "open",
         "hour 11",
         "ok"
+      ]
+    },
+    {
+      "profile": "date:calendar-month:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          "2024-06-19 00:00:00",
+          "month"
+        ],
+        [
+          "calendar",
+          0,
+          "2024-07-19 00:00:00",
+          "2024-07-19",
+          null
+        ],
+        [
+          "panel",
+          1,
+          "2024-07-19 00:00:00",
+          "reset",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "mode",
+          1,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-07-19"
+        ]
+      ],
+      "open": true,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "month-header",
+        "month 2024-07"
+      ]
+    },
+    {
+      "profile": "date:calendar-month:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          "2024-06-19 00:00:00",
+          "month"
+        ],
+        [
+          "calendar",
+          0,
+          "2024-07-19 00:00:00",
+          "2024-07-19",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "month",
+          null
+        ],
+        [
+          "mode",
+          0,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "month-header",
+        "month 2024-07"
       ]
     }
   ],

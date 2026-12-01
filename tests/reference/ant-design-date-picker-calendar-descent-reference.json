@@ -1,0 +1,880 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "now": "2024-06-19T16:00:00Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "repeat": 2,
+    "captureSha256": "20959de78711c97adfba4ffdc877fefffacfd80cd2c9915598612a5d8b410411"
+  },
+  "scenario": "Use a date DatePicker without a mode prop. Record each physical action and the editor, panel titles, and new callbacks after two animation frames. Both independent captures used fixed UTC time, without pointer value preview.",
+  "viewport": {
+    "width": 1000,
+    "height": 720
+  },
+  "timezone": "UTC",
+  "locale": "en-US",
+  "defaultValue": "2024-06-15T13:10:18",
+  "defaultPickerValue": "2024-06-19T11:00:00",
+  "traces": [
+    {
+      "profile": {
+        "id": "single-automatic-month",
+        "needConfirm": false,
+        "withoutPreview": true
+      },
+      "frames": [
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "month",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2024"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07"
+          ],
+          "fields": [
+            "2024-07-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "date",
+              "Jul2024"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-07-19T00:00:00.000+00:00",
+              "2024-07-19",
+              {}
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "panel",
+              "2024-07-19T00:00:00.000+00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07-22"
+          ],
+          "fields": [
+            "2024-07-22"
+          ],
+          "active": -1,
+          "panels": [],
+          "events": [
+            [
+              "calendar",
+              "2024-07-22T00:00:00.000+00:00",
+              "2024-07-22",
+              {}
+            ],
+            [
+              "change",
+              "2024-07-22T00:00:00.000+00:00",
+              "2024-07-22"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "picker",
+              "2024-07-22T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "single-year-decade",
+        "needConfirm": true,
+        "withoutPreview": true
+      },
+      "frames": [
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "year",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "year",
+              "2020-2029"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "decade",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "decade",
+              "2000-2099"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "decade"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "decade",
+            "2020-2029"
+          ],
+          "fields": [
+            "2020-06-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "year",
+              "2020-2029"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2020-06-19T00:00:00.000+00:00",
+              "2020-06-19",
+              {}
+            ],
+            [
+              "picker",
+              "2020-06-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "decade"
+              }
+            ],
+            [
+              "picker",
+              "2020-06-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "decade"
+              }
+            ],
+            [
+              "panel",
+              "2020-06-19T00:00:00.000+00:00",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2025"
+          ],
+          "fields": [
+            "2025-06-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2025"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2025-06-19T00:00:00.000+00:00",
+              "2025-06-19",
+              {}
+            ],
+            [
+              "picker",
+              "2025-06-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "year"
+              }
+            ],
+            [
+              "picker",
+              "2025-06-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "year"
+              }
+            ],
+            [
+              "panel",
+              "2025-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2025-07"
+          ],
+          "fields": [
+            "2025-07-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "date",
+              "Jul2025"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2025-07-19T00:00:00.000+00:00",
+              "2025-07-19",
+              {}
+            ],
+            [
+              "picker",
+              "2025-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "picker",
+              "2025-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "panel",
+              "2025-07-19T00:00:00.000+00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "ok"
+          ],
+          "fields": [
+            "2025-07-19"
+          ],
+          "active": -1,
+          "panels": [],
+          "events": [
+            [
+              "ok",
+              "2025-07-19T00:00:00.000+00:00"
+            ],
+            [
+              "change",
+              "2025-07-19T00:00:00.000+00:00",
+              "2025-07-19"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "single-reopen-after-month",
+        "needConfirm": true,
+        "withoutPreview": true
+      },
+      "frames": [
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "month",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2024"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "outside"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "month",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2024"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07"
+          ],
+          "fields": [
+            "2024-07-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "date",
+              "Jul2024"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-07-19T00:00:00.000+00:00",
+              "2024-07-19",
+              {}
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "panel",
+              "2024-07-19T00:00:00.000+00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "outside"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [],
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-15T13:10:18.000+00:00",
+              "2024-06-15",
+              {}
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "single-dismiss-after-month",
+        "needConfirm": false,
+        "withoutPreview": true
+      },
+      "frames": [
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "month",
+            0
+          ],
+          "fields": [
+            "2024-06-15"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2024"
+            ]
+          ],
+          "events": [
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07"
+          ],
+          "fields": [
+            "2024-07-19"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "date",
+              "Jul2024"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-07-19T00:00:00.000+00:00",
+              "2024-07-19",
+              {}
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "panel",
+              "2024-07-19T00:00:00.000+00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "outside"
+          ],
+          "fields": [
+            "2024-07-19"
+          ],
+          "active": -1,
+          "panels": [],
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "change",
+              "2024-07-19T00:00:00.000+00:00",
+              "2024-07-19"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-07-19"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "date",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "picker",
+              "2024-06-19T11:00:00.000+00:00",
+              {
+                "source": "reset",
+                "mode": "date"
+              }
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "single-datetime-month",
+        "needConfirm": true,
+        "withoutPreview": true,
+        "showTime": true
+      },
+      "frames": [
+        {
+          "action": [
+            "field",
+            "start"
+          ],
+          "fields": [
+            "2024-06-15 13:10:18"
+          ],
+          "active": 0,
+          "panels": [
+            [
+              "datetime",
+              "Jun2024"
+            ]
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": [
+            "header",
+            "month",
+            0
+          ],
+          "fields": [
+            "2024-06-15 13:10:18"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "month",
+              "2024"
+            ]
+          ],
+          "events": [
+            [
+              "picker",
+              "2024-06-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-06-19T00:00:00.000+00:00",
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07"
+          ],
+          "fields": [
+            "2024-07-19 00:00:00"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "datetime",
+              "Jul2024"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-07-19T00:00:00.000+00:00",
+              "2024-07-19 00:00:00",
+              {}
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "picker",
+              "2024-07-19T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "month"
+              }
+            ],
+            [
+              "panel",
+              "2024-07-19T00:00:00.000+00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": [
+            "cell",
+            "2024-07-22"
+          ],
+          "fields": [
+            "2024-07-22 00:00:00"
+          ],
+          "active": -1,
+          "panels": [
+            [
+              "datetime",
+              "Jul2024"
+            ]
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-07-22T00:00:00.000+00:00",
+              "2024-07-22 00:00:00",
+              {}
+            ],
+            [
+              "picker",
+              "2024-07-22T00:00:00.000+00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

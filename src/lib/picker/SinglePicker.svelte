@@ -267,7 +267,7 @@
       && (current.picker === 'time' || previousPickerMode.picker === 'time');
     if (switchedTime || (!time || rootTimeProps) && (current.controlled
       || previousPickerMode.controlled || current.open && (switchedPicker
-        || current.picker !== 'date' && !previousPickerMode.open))) {
+        || !previousPickerMode.open))) {
       localMode = current.picker;
       authoredMode = false;
     }
@@ -294,7 +294,7 @@
   let popup = $state<HTMLDivElement>();
   const panelFocus = preservePickerPanelFocus(() => ({
     popup, mode, date: dates.formatKey(panel, 'YYYY-MM-DD', actualLocale.locale),
-    enabled: providedMode !== undefined,
+    enabled: !time || providedMode !== undefined,
     editor: input
   }));
   retainPickerReplacementFocus(() => ({ popup, panel: panelReplacement, count: 1, prefix }));
@@ -1013,15 +1013,17 @@
       changeReplacementMode(next, viewDate);
       return;
     }
-    if (providedMode !== undefined) {
-      const headerDate = mode === 'date' || mode === 'week' ? viewDate : undefined;
-      if (headerDate) {
-        setDatePanel(headerDate, 'panel');
+
+    const date = viewDate ?? datePanelValue;
+    if (viewDate && (mode === 'date' || mode === 'week')) {
+      const notifyMode = onPanelChange?.bind(callbackOwner);
+      setDatePanel(viewDate, 'panel');
+      if (destroyed) {
+        notifyMode?.(date, next);
+        return;
       }
-      publishMode(next, viewDate ?? datePanelValue);
-      return;
     }
-    publishMode(next, picker === 'date' ? panel : viewDate ?? datePanelValue);
+    publishMode(next, date);
   }
   function selectPanelMode(
     next: DatePickerMode,
@@ -1038,16 +1040,32 @@
     source: 'date' | 'time' = 'date'
   ) {
     const nextMode = nextPickerPanelMode(picker, event.mode);
-    retainedDateSelection = providedMode !== undefined ? 'panel' : undefined;
-    draftSource = 'panel';
-    setDraft(date, source);
-    text = formatPicker(date, actualLocale.locale, formats);
-    dirty = true;
+    const publishPanel = capturePanelChoice(event);
+    let notifyMode = nextMode ? onPanelChange?.bind(callbackOwner) : undefined;
 
-    // Both React setters use one snapshot of the previous panel.
-    setDatePanel(date, 'panel', event);
-    if (nextMode) {
-      selectPanelMode(nextMode, date, event);
+    function updatePanel() {
+      if (nextMode && !destroyed) notifyMode = onPanelChange?.bind(callbackOwner);
+      publishPanel(date);
+    }
+
+    retainedDateSelection = picker === 'date' || providedMode !== undefined ? 'panel' : undefined;
+    draftSource = 'panel';
+    panelUpdates.deferResets(() => setDraft(date, source));
+    if (!destroyed) {
+      text = formatPicker(date, actualLocale.locale, formats);
+      dirty = true;
+    }
+
+    updatePanel();
+    if (!nextMode) return;
+
+    // Advancing the mode repeats the request through the initiating panel handler.
+    updatePanel();
+    if (destroyed) {
+      notifyMode?.(date, nextMode);
+    }
+    else {
+      publishMode(nextMode, date);
     }
   }
   function selectDate(next: DateType) {
@@ -1062,14 +1080,8 @@
     const event = { previous: panel, mode };
     retainedDateSelection = undefined;
     dateSelectionInteraction.trigger(0, 'panel-intermediate');
-    if (mode !== picker && (picker !== 'date' || providedMode !== undefined)) {
+    if (mode !== picker) {
       selectIntermediateDate(next, event);
-      return;
-    }
-    if (picker === 'date' && mode !== 'date') {
-      internalPanel = next;
-      onPickerValueChange?.(next, { source: 'panel', mode });
-      changeMode(mode === 'decade' ? 'year' : mode === 'year' ? 'month' : 'date');
       return;
     }
     const base = draft ?? datePanelValue;
@@ -1900,7 +1912,7 @@
     preserveDisabledHover
     direction={config.direction}
     mode={calendarMode}
-    periodNavigation={providedMode !== undefined}
+    periodNavigation={providedMode !== undefined || calendarMode !== picker}
     locale={timeLocale ?? panelLocale}
     {cellRender}
     restrictions={time ? { minDate, maxDate, disabledDate: replacementDisabled } : restrictions}

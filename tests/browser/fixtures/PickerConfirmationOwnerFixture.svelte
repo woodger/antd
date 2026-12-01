@@ -122,7 +122,8 @@
         events.push(['clear', ownerRevision]);
       },
       /** Records the mode request separately from requests to move the panel date. */
-      onPanelChange(value: unknown, mode: RangePickerMode) {
+      onPanelChange(this: unknown, value: unknown, mode: DatePickerMode | RangePickerMode) {
+        if (!isRange) receiverMatches.push(typeof this === 'object' && this !== null);
         events.push(['mode', ownerRevision, fixedDate(value), mode]);
       },
       /** Records which handler received each kind of panel date change. */
@@ -167,6 +168,7 @@
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {:else}
     <DatePicker {...common} id="start" defaultValue={initial}
+      onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {/if}
 {/if}

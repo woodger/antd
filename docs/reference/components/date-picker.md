@@ -189,6 +189,13 @@ date. Removing `mode` returns the panel to `picker`. In 6.6.8, the
 first selection after removing `mode` can jump to the decade panel.
 [React measurements](../../../tests/browser/fixtures/ant-design-date-picker-panel-mode-browser.json.gz)
 
+Without `mode`, choosing a decade, year, or month in the default DatePicker
+advances the calendar and updates the draft. An outside click with
+`needConfirm` discards the draft. Without confirmation it submits a valid
+draft after requesting closure. Escape discards the draft and restores
+keyboard focus to the editor.
+[Calendar measurements](../../../tests/reference/ant-design-date-picker-calendar-descent-reference.json) · [Browser replay](../../../tests/browser/picker/picker-calendar-descent.spec.ts)
+
 `format` accepts a string, an array of allowed formats, a display
 callback, or an object `{ format: 'YYYY-MM-DD', type: 'mask' }`.
 Without `type`, the object acts like a format string. Callback-only

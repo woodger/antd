@@ -8538,6 +8538,22 @@
           "note": "Seven repeated Ant Design 6.6.8 profiles cover date cells with explicit or automatic confirmation, a locked endpoint, and controlled pickerValue. The exact browser replay checks the original panel date pair, mode pair, endpoint, and initiating panel handler. A mounted reset is calculated with the current props. If the draft callback removes the picker during the final automatic submission, Svelte still emits the value and close request before panel. Replay also checks the field values, connected editor blur, callback receivers, and diagnostics. Four controlled month panel profiles cover both endpoints. Both panel date requests keep the initiating handler, while the mode request uses the last mounted handler, including after synchronous removal."
         },
         {
+          "id": "single-calendar-descent",
+          "title": "Uncontrolled scalar date calendar levels and draft selection",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "tests/reference/ant-design-date-picker-calendar-descent-reference.json",
+            "tests/reference/ant-design-picker-panel-selection-owner-observation.json",
+            "tests/browser/picker/picker-calendar-descent.spec.ts",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Five repeated Ant Design 6.6.8 traces cover the normalized header date, draft selection through decade, year, and month, explicit and automatic confirmation, outside dismissal with and without confirmation, and datetime. The native keyboard path retains focus across the change of calendar level. Two additional month traces cover replacement of callbacks and removal during the draft event."
+        },
+        {
           "id": "range-calendar-descent",
           "title": "Uncontrolled date range calendar levels and draft selection",
           "state": "supported",
@@ -8547,7 +8563,7 @@
             "src/lib/picker/DatePickerCalendar.svelte",
             "tests/reference/ant-design-range-picker-uncontrolled-month-observation.json",
             "tests/reference/ant-design-range-picker-calendar-descent-reference.json",
-            "tests/browser/picker/range-picker-calendar-descent.spec.ts",
+            "tests/browser/picker/picker-calendar-descent.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
           "note": "Ten repeated Ant Design 6.6.8 traces cover month selection from either endpoint or the second calendar, decade and year selection, reopening and switching endpoints, datetime, month limits, and header navigation. The automatic submission trace checks the second calendar offset in the reported panel date. The native keyboard path retains focus when the calendar advances and restores the editor on Escape."

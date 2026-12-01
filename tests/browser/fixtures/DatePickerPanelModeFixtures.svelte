@@ -13,6 +13,7 @@
     withoutPreview?: boolean;
     withoutDefaultPanel?: boolean;
     needConfirm?: boolean;
+    recordConfirmation?: boolean;
     open?: boolean;
     min?: string;
     max?: string;
@@ -164,6 +165,7 @@
           onPickerValueChange={(date, info) => report('picker', encode(date), info)}
           onPanelChange={panelChange}
           onChange={(date, text) => report('change', encode(date), text)}
+          onOk={profile.recordConfirmation ? date => report('ok', encode(date)) : undefined}
         />
       {/if}
     </div>
