@@ -20,6 +20,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Retain Mentions drafts during hydration and synchronize the textarea's native form reset value.
 - Keep AutoComplete input and clear callbacks consistent when the owner updates synchronously.
 - Preserve Select callbacks across synchronous clear updates and start searches from the typed text.
+- Match Cascader search, clear, and keyboard opening through synchronous owner updates.
 
 ## [0.1.3]
 

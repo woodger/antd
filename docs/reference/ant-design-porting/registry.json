@@ -6766,6 +6766,19 @@
           "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Search and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/reference/ant-design-cascader-query-owner-observation.json",
+            "tests/browser/cascader/cascader-query-owner.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two React captures per profile cover 30 cases from Ant Design 6.6.8. Clear uses the latest committed mode and onChange after onClear and focus. Its search and token callbacks keep their original handler. The original mode controls single clear dismissal. Typing with a key opens before input. The separate native ledgers preserve connected blur, cancellation of new search openings and deferred token closes on removal, and search clearing at maxCount."
+        },
+        {
           "id": "editor-mount-focus",
           "title": "Mount autofocus and inherited focus and blur callbacks",
           "state": "supported",
