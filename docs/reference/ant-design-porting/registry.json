@@ -5842,6 +5842,17 @@
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
         },
         {
+          "id": "editor-focus-settings",
+          "title": "Inherited autoFocus and tabIndex on selector editors",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/reference/ant-design-choice-editor-focus-settings-observation.json"
+          ],
+          "note": "Two matching React and two matching Svelte captures cover eight profiles. With an outside button initially focused and showAction=[focus], React autoFocus moves focus at mount and requests opening. A later false-to-true update serializes the attribute without moving focus. React forwards tabIndex to the editor, keeps the custom root tab order and lets an authored textarea override both fields. At Svelte fd818a4d, the defaults forward the tab index but leave focus outside, the Select intrinsic textarea and AutoComplete children lose tabIndex, and the replacement Select root receives the selector tab index instead of keeping its authored value. Native lowercase editor attributes remain available."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
@@ -13514,6 +13525,17 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "editor-focus-settings",
+          "title": "Inherited autoFocus and tabIndex on selector editors",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/select.types.ts",
+            "tests/reference/ant-design-choice-editor-focus-settings-observation.json"
+          ],
+          "note": "Two matching React and two matching Svelte captures cover eight profiles. With an outside button initially focused and showAction=[focus], React autoFocus moves focus at mount and requests opening. A later false-to-true update serializes the attribute without moving focus. React forwards tabIndex to the editor, keeps the custom root tab order and lets an authored textarea override both fields. At Svelte fd818a4d, the defaults forward the tab index but leave focus outside, the Select intrinsic textarea and AutoComplete children lose tabIndex, and the replacement Select root receives the selector tab index instead of keeping its authored value. Native lowercase editor attributes remain available."
         },
         {
           "id": "focus-action",
