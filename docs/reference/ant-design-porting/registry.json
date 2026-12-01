@@ -17046,6 +17046,21 @@
           "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup onMouseDown runs before selection with the popup as currentTarget and the field focused. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Selection callback and mode during synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-select-selection-owner-observation.json",
+            "tests/browser/tree-select/tree-select-selection-owner.spec.ts",
+            "tests/browser/tree-select/tree-select-trigger.spec.ts",
+            "tests/package/tree-select/tree-select-trigger.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Five repeated React and prior package captures cover choice, deselection, a synchronous switch from multiple to single and removal during mouse or keyboard selection. The committed action uses the original callback and mode. The pointer route reports the close request after selection even if the owner removed the field. Svelte cancels the deferred keyboard close on removal, preserving its existing cleanup contract. The raw React late close and former Svelte derived_inert warnings are preserved in the observation."
+        },
+        {
           "id": "selector-hover-events",
           "title": "Selector hover across portal and embedded popups",
           "state": "supported",

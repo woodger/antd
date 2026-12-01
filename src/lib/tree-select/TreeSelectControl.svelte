@@ -275,6 +275,7 @@
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
   let pendingClose: MessageChannel | undefined;
   let selectorMouseDown: MessageChannel | undefined;
+  let componentDestroyed = false;
   let internalSearch = $state('');
   let composing = false;
   let pastedText: string | undefined;
@@ -474,6 +475,7 @@
   let previousProps = untrack(() => ({ value, open, search: searchConfig.searchValue }));
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
+    componentDestroyed = true;
     cancelClose();
     selectorMouseDown?.port1.close();
     selectorMouseDown?.port2.close();
@@ -1063,23 +1065,23 @@
       }
     }
 
-    const selected = source === 'selection' ? false : !isMultiple || !checks.checked.includes(raw);
-    const next = isMultiple
+    const multiple = isMultiple;
+    const selected = source === 'selection' ? false : !multiple || !checks.checked.includes(raw);
+    const notify = selected ? onSelect : onDeselect;
+    const notifyCloseOnRemoval = !multiple && !deferClose && visible ? onOpenChange : undefined;
+    const next = multiple
       ? toggleTreeSelect(raw, selected, items, checks, conduction, index)
       : [raw];
+
     publish(next, raw);
-    if (selected) {
-      onSelect?.(raw, node
-        ? { ...node }
-        : undefined);
+    notify?.(raw, node ? { ...node } : undefined);
+    if (componentDestroyed) {
+      // A mouse selection can complete its close notification without a mounted panel.
+      notifyCloseOnRemoval?.(false);
+      return;
     }
-    else {
-      onDeselect?.(
-        raw,
-        node ? { ...node } : undefined
-      );
-    }
-    if (!isMultiple) {
+
+    if (!multiple) {
       if (deferClose) {
         scheduleClose();
       }

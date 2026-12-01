@@ -147,6 +147,14 @@ popup in the document body. The replacement root's native `mouseenter` and
 [Hover comparison](../../../tests/browser/tree-select/tree-select-hover-events.spec.ts) ·
 [React and previous package measurements](../../../tests/reference/ant-design-tree-select-hover-events-observation.json)
 
+`onSelect` and `onDeselect` use the node and callback from the start of
+the choice, including when `onChange` replaces them synchronously. The
+mode at the start of the action determines whether it requests closure.
+If the owner removes the field during a single mouse selection, the
+close notification follows `onSelect`. Removing the field during keyboard
+selection cancels its deferred close.
+[Selection callback measurements](../../../tests/reference/ant-design-tree-select-selection-owner-observation.json)
+
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
 callbacks before rerender. Svelte retains idempotent opening.
