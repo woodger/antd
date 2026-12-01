@@ -307,10 +307,10 @@ callbacks retained by the action.
 
 Selecting a built-in date cell retains the initiating `onPickerValueChange`
 handler for the `panel` event. If `onCalendarChange` synchronously replaces
-handlers and keeps the field mounted, a `reset` reaches the current handler
-before submission. Removing the field skips the reset. A date that submits
-immediately still reports the committed value and close request before its
-panel event.
+handlers and keeps the field mounted, any `reset` uses the current
+`pickerValue` and handler before submission. Setting `pickerValue` to the
+selected date suppresses that reset. A date that submits immediately still
+reports the committed value and close request before its panel event.
 [Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)
 
 With empty datetime, `defaultOpenValue` on the field or in

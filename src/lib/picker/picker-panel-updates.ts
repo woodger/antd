@@ -25,9 +25,9 @@ export function createPickerPanelUpdates(isMounted: () => boolean) {
     return result;
   }
 
-  /** Panel events belong to the originating action. Resets follow the active owner. */
-  function publish(source: PickerPanelUpdateSource, update: () => void) {
-    if (source === 'reset' && pendingResets) {
+  /** Applies a reset with the props of the active owner. */
+  function reset(update: () => void) {
+    if (pendingResets) {
       pendingResets.push(update);
     }
     else {
@@ -35,5 +35,5 @@ export function createPickerPanelUpdates(isMounted: () => boolean) {
     }
   }
 
-  return { deferResets, publish };
+  return { deferResets, reset };
 }

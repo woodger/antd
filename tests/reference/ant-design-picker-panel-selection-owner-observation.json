@@ -10,7 +10,7 @@
     "svelteBaseline": "059dadb2d08c1ad7d8c3be6b0bc9e25375ee9977",
     "repeat": 2
   },
-  "scenario": "Click an available date or hour with a saved value. The owner synchronously changes all callbacks or removes the field during onCalendarChange or onChange. Both captures record provisional values, reset and explicit panel dates, and prior Svelte warnings grouped by message.",
+  "scenario": "Click an available date or hour with a saved value. The owner synchronously changes all callbacks or removes the field during onCalendarChange or onChange. Both captures record provisional values, reset and explicit panel dates, and prior Svelte warnings grouped by message. The two controlled cases accept each draft as pickerValue during the callback. The Svelte baseline rows predate that comparison.",
   "react": [
     {
       "profile": "date:change:unmount",
@@ -207,6 +207,108 @@
           "2024-06-19 11:09:10",
           "reset",
           "time",
+          null
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-19 11:09:10",
+          "panel",
+          "time",
+          null
+        ],
+        [
+          "ok",
+          1,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "11:09:10"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    },
+    {
+      "profile": "date:calendar-controlled:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "change",
+          1,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          1,
+          false
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-22 00:00:00",
+          "panel",
+          "date",
+          null
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "date 2024-06-22"
+      ]
+    },
+    {
+      "profile": "time:calendar-controlled:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
           null
         ],
         [

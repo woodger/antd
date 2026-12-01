@@ -476,7 +476,7 @@
     resetValue: () => {
       if (!timePickerSameValue(mergedValue, draft)) {
         setDraft(mergedValue, 'date');
-        if (visible) syncDatePanel(false);
+        syncDatePanel(false);
       }
       resetText();
     }
@@ -607,10 +607,10 @@
   $effect(() => {
     const opened = visible;
     if (time && opened) {
-      const selection = replacementSelection[0];
-      const next = !panelWasOpen && defaultPickerValue ? defaultPickerValue
-        : !defaultPickerValue ? selection : null;
-      if (next) untrack(() => syncTimePickerValue(next, 'reset'));
+      // Keep draft and template changes as dependencies when the reset is deferred.
+      void replacementSelection[0];
+      void defaultPickerValue;
+      syncTimePanel(!panelWasOpen);
     }
     panelWasOpen = opened;
   });
@@ -927,24 +927,32 @@
     completeClose(close);
   }
   function syncDatePanel(opening: boolean) {
-    if (defaultPickerValue && !opening) {
-      return;
-    }
-    const selectedDate = multipleOptions ? multiplePicker.values[0] : draft;
-    let next = defaultPickerValue ?? selectedDate ?? now;
-    if (!defaultPickerValue) {
-      if (minDate && dates.isAfter(minDate, next)) next = minDate;
-      if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
-    }
-    setDatePanel(next, 'reset');
+    panelUpdates.reset(() => untrack(() => {
+      if (destroyed || time || !visible || (defaultPickerValue && !opening)) return;
+      const selectedDate = multipleOptions ? multiplePicker.values[0] : draft;
+      let next = defaultPickerValue ?? selectedDate ?? now;
+      if (!defaultPickerValue) {
+        if (minDate && dates.isAfter(minDate, next)) next = minDate;
+        if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
+      }
+      setDatePanel(next, 'reset');
+    }));
+  }
+
+  /** Computes the reset after a synchronous owner update has settled the panel value. */
+  function syncTimePanel(opening: boolean) {
+    panelUpdates.reset(() => untrack(() => {
+      if (destroyed || !time || !visible) return;
+      const template = defaultPickerValue;
+      const next = template ? (opening ? template : null) : replacementSelection[0];
+      if (next) syncTimePickerValue(next, 'reset');
+    }));
   }
   function setDatePanel(next: DateType, source: PickerPanelUpdateSource, event?: PanelSnapshot) {
     const previous = event?.previous ?? panel;
     if (pickerValue == null) internalPanel = next;
     if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale)) {
-      panelUpdates.publish(source, () => {
-        onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
-      });
+      onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
     }
   }
 
@@ -1575,9 +1583,7 @@
     const { previous } = event;
     if (pickerValue == null) internalPanel = next;
     if (!dates.sameTime(previous, next)) {
-      panelUpdates.publish(source, () => {
-        time?.onPickerValueChange?.(next, { source, mode: event.mode });
-      });
+      time?.onPickerValueChange?.(next, { source, mode: event.mode });
     }
   }
   function handleTimeHover(next: DateType | null) {

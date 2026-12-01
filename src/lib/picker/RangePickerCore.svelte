@@ -576,14 +576,12 @@
     const index = active;
     void calendar[index];
     if (opened) {
-      untrack(() => {
-        const switched = previousTimeActive !== index;
-        const resetDefault = !timePanelWasOpen || switched;
-        const preserve = focused && timePanelWasOpen && switched;
-        panelUpdates.publish('reset', () => {
-          if (time && visible) syncTimePanel(index, resetDefault, preserve);
-        });
-      });
+      const switched = previousTimeActive !== index;
+      const resetDefault = !timePanelWasOpen || switched;
+      const preserve = timePanelWasOpen && switched && untrack(() => focused);
+      panelUpdates.reset(() => untrack(() => {
+        if (time && visible) syncTimePanel(index, resetDefault, preserve);
+      }));
     }
     timePanelWasOpen = opened;
     previousTimeActive = index;
@@ -605,7 +603,7 @@
     }
     const opening = !previous.opened;
     const switched = previous.index !== index;
-    untrack(() => panelUpdates.publish('reset', () => {
+    panelUpdates.reset(() => untrack(() => {
       if (time || !visible) return;
       if (endpointPanelDate(defaultPickerValue, index)) {
         if (opening || switched) syncPanel(index, 'reset', false);

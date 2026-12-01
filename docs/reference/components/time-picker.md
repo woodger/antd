@@ -49,7 +49,8 @@ callbacks retained by the action.
 Selecting an option in a built-in time column retains the initiating
 `onPickerValueChange` handler for the `panel` event. If `onCalendarChange`
 synchronously replaces the handlers, the mounted field can report a `reset`
-through the current handler before the `panel` event. Removing the field
+through the current handler before the `panel` event. The current
+`pickerValue` determines whether a reset is needed. Removing the field
 during `onCalendarChange` still reports the panel date through the initiating
 handler.
 [Direct choice callback measurements](../../../tests/reference/ant-design-picker-panel-selection-owner-observation.json)

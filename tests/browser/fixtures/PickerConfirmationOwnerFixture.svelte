@@ -31,7 +31,8 @@
   const initial = dayjs('2024-06-19T08:09:10');
   const end = dayjs('2024-06-24T18:19:20');
   const initialRange: [Dayjs, Dayjs] = [initial, end];
-  let panelValue = $state.raw<[Dayjs, Dayjs]>([...initialRange]);
+  let singlePanelValue = $state.raw(initial);
+  let rangePanelValue = $state.raw<[Dayjs, Dayjs]>([...initialRange]);
   const rangeIds = { start: 'start', end: 'end' };
   const endDisabled: [boolean, boolean] = [false, true];
   let confirmations = 0;
@@ -43,9 +44,10 @@
   }
 
   /** Change all handlers in the same update that may remove the editor. */
-  function updateOwner(range?: string, nextPanel?: [Dayjs, Dayjs]) {
+  function updateOwner(range?: string, nextPanel?: Dayjs | [Dayjs, Dayjs]) {
     flushSync(() => {
-      if (nextPanel) panelValue = nextPanel;
+      if (Array.isArray(nextPanel)) rangePanelValue = nextPanel;
+      else if (nextPanel) singlePanelValue = nextPanel;
       revision++;
       if (lockedEnd || action === 'unmount' || action === 'unmount-first'
         || (action === 'unmount-end' && range === 'end')) {
@@ -56,10 +58,16 @@
 
   /** Some owners accept each draft as the controlled panel date during the callback. */
   function updateDraftOwner(value: unknown, range?: string) {
-    if (controlsPanel && Array.isArray(value)) {
-      const [start, end] = value;
-      if (dayjs.isDayjs(start) && dayjs.isDayjs(end)) {
-        updateOwner(range, [start, end]);
+    if (controlsPanel) {
+      if (Array.isArray(value)) {
+        const [start, end] = value;
+        if (dayjs.isDayjs(start) && dayjs.isDayjs(end)) {
+          updateOwner(range, [start, end]);
+          return;
+        }
+      }
+      else if (dayjs.isDayjs(value)) {
+        updateOwner(range, value);
         return;
       }
     }
@@ -137,18 +145,20 @@
   {#if isRange}
     {#if isClock}
       <TimeRangePicker {...common} id={rangeIds} defaultValue={initialRange}
-        pickerValue={controlsPanel ? panelValue : undefined}
+        pickerValue={controlsPanel ? rangePanelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined}
         disabledDate={reportsPanel ? observeClockReceiver : undefined} />
     {:else}
       <RangePicker {...common} id={rangeIds} defaultValue={initialRange}
-        pickerValue={controlsPanel ? panelValue : undefined}
+        pickerValue={controlsPanel ? rangePanelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined} />
     {/if}
   {:else if isClock}
-    <TimePicker {...common} id="start" defaultValue={initial} />
+    <TimePicker {...common} id="start" defaultValue={initial}
+      pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {:else}
-    <DatePicker {...common} id="start" defaultValue={initial} />
+    <DatePicker {...common} id="start" defaultValue={initial}
+      pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {/if}
 {/if}
 <output id="owner-events" hidden>{JSON.stringify(events)}</output>
