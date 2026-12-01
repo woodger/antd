@@ -110,6 +110,11 @@ that endpoint, and OK uses normal range confirmation. Other panel modes are
 reported in the onPanelChange pair. Use TimeRangePickerProps<DatePickerMode>
 for those panels. [Panel context](date-picker.md#custom-panels)
 
+When selection calls `onCalendarChange` and the owner replaces its handlers
+or removes the range, the authored time panel still emits the pending
+`onPickerValueChange` to the initiating handler.
+[Selection measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
 The popup inherits the shared DatePicker container API. It keeps the selector's
 minimum width and shifts a narrow time panel with an arrow under the active
 field. Set placement through popupAlign and builtinPlacements. RTL keeps the

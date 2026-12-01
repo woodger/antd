@@ -8570,15 +8570,17 @@
         },
         {
           "id": "range-replacement-owner",
-          "title": "Replacement range panel callbacks during synchronous draft updates",
-          "state": "partial",
+          "title": "Replacement date range selection during synchronous draft updates",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-range-picker-custom-owner-observation.json",
+            "tests/reference/ant-design-picker-replacement-owner-reference.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Two identical runs against Ant Design 6.6.8 cover a replacement date panel. The Svelte baseline delivers the panel event to the updated handler when the draft callback replaces it. It reads disposed reactive values after removal. Removing the range on the last automatic draft also skips onChange and the close callback."
+          "note": "Eight repeated Ant Design 6.6.8 profiles cover replacement date, month, and datetime panels, controlled pickerValue, automatic submission, and a locked endpoint. The initiating date handler and the last mounted mode handler are retained. The replay checks value and close callbacks on final removal, both endpoint values, authored focus and blur, and the absence of disposed reactive reads."
         },
         {
           "id": "extended-api",
@@ -15665,17 +15667,18 @@
         },
         {
           "id": "range-panel-choice-owner",
-          "title": "Built-in time range selection during synchronous draft callbacks",
+          "title": "Time range selection during synchronous draft callbacks",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "src/lib/picker/picker-panel-updates.ts",
             "tests/reference/ant-design-picker-range-panel-owner-observation.json",
+            "tests/reference/ant-design-picker-replacement-owner-reference.json",
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved."
+          "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved. Two additional replacement time panel traces cover synchronous handler replacement and removal."
         },
         {
           "id": "advanced-api",

@@ -78,6 +78,11 @@
     previous: [DateType, DateType];
     modes: RangePickerMode;
   };
+  type RangePanelSelection = {
+    offset?: number;
+    nextMode?: DatePickerMode;
+    authored?: boolean;
+  };
 
   let {
     dateOperations,
@@ -1229,26 +1234,48 @@
     });
   }
   /** Retains the last mounted mode handler if a preceding callback removes the range. */
-  function capturePanelModeChange(index: number, next: DatePickerMode, date: DateType) {
-    const notify = providedMode ? onPanelChange : onPanelChange?.bind(callbackOwner);
+  function capturePanelModeChange(
+    index: number, next: DatePickerMode, date: DateType, authored = false
+  ) {
+    let notify = onPanelChange;
+    if (authored) {
+      notify = time?.onPanelChange ?? notify;
+    }
+    else if (!providedMode) {
+      notify = notify?.bind(callbackOwner);
+    }
     if (!notify) return undefined;
 
     const { values, modes } = panelChangeValues(index, next, date);
     return () => notify(values, modes);
   }
 
-  function selectIntermediateDate(date: DateType, event: RangePanelSnapshot) {
-    const { index, modes } = event;
-    const nextMode = nextPickerPanelMode(picker, modes[index]);
+  /** Completes both built-in and authored selections with the initiating panel callback. */
+  function selectPanelValue(
+    date: DateType,
+    event: RangePanelSnapshot,
+    source: 'panel-intermediate' | 'panel-final',
+    { offset = 0, nextMode, authored = false }: RangePanelSelection = {}
+  ) {
+    const { index } = event;
+    const selectionMode = picker;
     const publishPanel = capturePanelChoice(event);
-    let retainedMode = nextMode ? capturePanelModeChange(index, nextMode, date) : undefined;
+    let retainedMode = nextMode
+      ? capturePanelModeChange(index, nextMode, date, authored) : undefined;
+    const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
+      ? retainRangeConfirmation(index, undefined, visible, date) : undefined;
 
     function updatePanel() {
-      if (nextMode && !destroyed) retainedMode = capturePanelModeChange(index, nextMode, date);
-      publishPanel(date);
+      if (nextMode && !destroyed) {
+        retainedMode = capturePanelModeChange(index, nextMode, date, authored);
+      }
+      const panelDate = offset ? offsetPickerPanel(date, selectionMode, -offset) : date;
+      publishPanel(panelDate);
     }
 
-    send(index, 'panel-intermediate', date);
+    const outcome = send(index, source, date);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
+
     updatePanel();
     if (!nextMode) return;
 
@@ -1257,10 +1284,19 @@
     if (destroyed) {
       retainedMode?.();
     }
+    else if (authored) {
+      publishReplacementMode(nextMode, date, index);
+    }
     else {
       setMode(nextMode, index, date);
     }
   }
+
+  function selectIntermediateDate(date: DateType, event: RangePanelSnapshot) {
+    const nextMode = nextPickerPanelMode(picker, event.modes[event.index]);
+    selectPanelValue(date, event, 'panel-intermediate', { nextMode });
+  }
+
   function selectDate(date: DateType, panelOffset = 0) {
     if (time || authoredModes && mode !== picker) {
       selectReplacement(date, panelOffset);
@@ -1280,16 +1316,8 @@
         timeRestriction
       )
       : date;
-    const selectionMode = picker;
     const source = showTime ? 'panel-intermediate' : 'panel-final';
-    const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
-      ? retainRangeConfirmation(event.index, undefined, visible, next) : undefined;
-    const publishPanel = capturePanelChoice(event);
-    const outcome = send(event.index, source, next);
-    if (outcome === 'removed-before-submit') finishRemoved?.();
-
-    const panelDate = panelOffset ? offsetPickerPanel(next, selectionMode, -panelOffset) : next;
-    publishPanel(panelDate);
+    selectPanelValue(next, event, source, { offset: panelOffset });
   }
   function handleDateHover(date: DateType | null) {
     if (date && showTime) {
@@ -1304,14 +1332,11 @@
       return;
     }
     const next = time ? date : validPickerTime(date, clock, timeRestriction);
-    const index = active;
     if (!time && mode === 'time') {
       selectIntermediateDate(next, panelSnapshot());
       return;
     }
-    const publishPanel = capturePanelChoice(panelSnapshot());
-    send(index, 'panel-intermediate', next);
-    publishPanel(next);
+    selectPanelValue(next, panelSnapshot(), 'panel-intermediate');
   }
 
   /** The second panel passes its own date while the owner holds the shared view date. */
@@ -1393,12 +1418,7 @@
     const nextMode = nextPickerPanelMode(terminalMode, currentMode);
     const source = !showTime && currentMode === terminalMode ? 'panel-final' : 'panel-intermediate';
     resetQuarterInput(event.index);
-    send(event.index, source, date);
-    setReplacementValue(date, offset, event);
-    if (nextMode) {
-      setReplacementValue(date, offset, event);
-      publishReplacementMode(nextMode, date, event.index);
-    }
+    selectPanelValue(date, event, source, { offset, nextMode, authored: true });
   }
 
   function replacementDisabled(date: DateType, { type }: { type: DatePickerMode; }) {
@@ -2031,6 +2051,14 @@
 
   /** Snapshot the active endpoint before restoring focus can dispatch another callback. */
   function panelFocusOut(event: DatePickerFocusEvent) {
+    if (publishingOwnerAction || destroyed) {
+      // Removing a focused authored control can blur it after derived props are disposed.
+      const context = committedBlur;
+      const notify = context.clockMode ? context.clock : context.calendar;
+      const range = interaction.activeIndex === 1 ? 'end' : 'start';
+      notify?.(event, { range });
+      return;
+    }
     if (time) {
       if (!restoreDisabledPickerPanelFocus(event)) {
         blurWithin(event);

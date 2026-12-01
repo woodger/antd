@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
     DatePicker, RangePicker, TimePicker, TimeRangePicker,
-    type DatePickerMode, type RangePickerInfo, type RangePickerMode
+    type DatePickerMode, type DatePickerPanelContext, type RangePickerInfo, type RangePickerMode
   } from '@woodger/antd';
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
@@ -18,8 +18,15 @@
   const isClock = $derived(kind === 'time' || kind === 'time-range');
   const lockedEnd = $derived(action === 'locked-end');
   const changesOnDraft = $derived(callback.startsWith('calendar'));
-  const controlsPanel = $derived(callback === 'calendar-controlled');
-  const controlsMonth = $derived(callback === 'calendar-month');
+  const replacesPanel = $derived(callback.startsWith('calendar-custom'));
+  const controlsPanel = $derived(
+    callback === 'calendar-controlled' || callback === 'calendar-custom-controlled'
+  );
+  const controlsMonth = $derived(
+    callback === 'calendar-month' || callback === 'calendar-custom-month'
+  );
+  const dateTime = $derived(callback === 'calendar-custom-datetime');
+  const automatic = $derived(callback === 'calendar-auto' || callback === 'calendar-custom-auto');
   const reportsPanel = $derived(
     changesOnDraft || (kind === 'date' && callback === 'change')
   );
@@ -27,6 +34,7 @@
   let revision = $state(0);
   let events = $state<unknown[][]>([]);
   let blurs = $state<string[]>([]);
+  let panelBlurs = $state<RangePickerInfo['range'][]>([]);
   let receiverMatches = $state<boolean[]>([]);
   const callbackReceivers = new Map<'calendar' | 'open' | 'clock', unknown>();
   const initial = dayjs('2024-06-19T08:09:10');
@@ -37,6 +45,12 @@
   const rangeIds = { start: 'start', end: 'end' };
   const endDisabled: [boolean, boolean] = [false, true];
   const monthModes: RangePickerMode = ['month', 'month'];
+  const replacementSlots = {
+    date: replacementChoice,
+    datetime: replacementChoice,
+    month: replacementChoice,
+    time: replacementChoice
+  };
   let confirmations = 0;
 
   /** Keep the date and its hidden units in the recorded callback. */
@@ -82,10 +96,27 @@
     if (target instanceof HTMLElement) blurs.push(target.id);
   }
 
+  /** Records the endpoint of the focused authored control when it loses focus. */
+  function reportPanelBlur(event: FocusEvent, info: RangePickerInfo) {
+    reportBlur(event);
+    const target = event.target;
+    if (target instanceof HTMLElement && target.hasAttribute('data-owner-selection')) {
+      panelBlurs.push(info.range);
+    }
+  }
+
   /** Date validation and panel date callbacks use the same clock props receiver. */
   function observeClockReceiver(this: unknown) {
     callbackReceivers.set('clock', this);
     return false;
+  }
+
+  /** Chooses the same calendar fields as the custom React panel. */
+  function authoredDate({ mode, range, pickerValue }: DatePickerPanelContext) {
+    if (mode === 'time') return pickerValue.hour(11);
+    if (mode === 'month') return pickerValue.month(6);
+    const date = pickerValue.date(range === 'end' ? 26 : 22);
+    return mode === 'datetime' ? date.hour(11) : date;
   }
 
   function callbacks(ownerRevision: number) {
@@ -140,24 +171,35 @@
   const common = $derived({
     ...handlers,
     onPanelChange: undefined,
-    needConfirm: callback !== 'calendar-auto' && (isRange || isClock || callback === 'ok'),
+    needConfirm: !automatic && (isRange || isClock || callback === 'ok'),
     onPickerValueChange: reportsPanel ? handlers.onPickerValueChange : undefined,
-    format: isClock ? 'HH:mm:ss' : 'YYYY-MM-DD',
+    format: isClock ? 'HH:mm:ss' : dateTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD',
     previewValue: false as const,
     transitionName: '',
     onBlur: reportBlur
   });
 </script>
 
+{#snippet replacementChoice(context: DatePickerPanelContext)}
+  {@const date = authoredDate(context)}
+  {@const type = context.mode === 'datetime' ? 'date' : context.mode}
+  <button type="button" data-owner-selection disabled={context.disabledDate(date, { type })}
+    onclick={() => context.onSelect(date)}>Choose</button>
+{/snippet}
+
 {#if mounted}
   {#if isRange}
     {#if isClock}
       <TimeRangePicker {...common} id={rangeIds} defaultValue={initialRange}
+        components={replacesPanel ? replacementSlots : undefined}
         pickerValue={controlsPanel ? rangePanelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined}
         disabledDate={reportsPanel ? observeClockReceiver : undefined} />
     {:else}
       <RangePicker {...common} id={rangeIds} defaultValue={initialRange}
+        onBlur={replacesPanel ? reportPanelBlur : reportBlur}
+        components={replacesPanel ? replacementSlots : undefined}
+        showTime={dateTime ? true : undefined}
         mode={controlsMonth ? monthModes : undefined}
         onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
         pickerValue={controlsPanel ? rangePanelValue : undefined}
@@ -174,4 +216,5 @@
 {/if}
 <output id="owner-events" hidden>{JSON.stringify(events)}</output>
 <output id="owner-blurs" hidden>{JSON.stringify(blurs)}</output>
+<output id="owner-panel-blurs" hidden>{JSON.stringify(panelBlurs)}</output>
 <output id="owner-receivers" hidden>{JSON.stringify(receiverMatches)}</output>

@@ -11,6 +11,8 @@ import rangeChoice from '../../reference/ant-design-picker-range-panel-owner-obs
   with { type: 'json' };
 import rangeMode from '../../reference/ant-design-picker-range-mode-owner-observation.json'
   with { type: 'json' };
+import replacement from '../../reference/ant-design-picker-replacement-owner-reference.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -36,6 +38,9 @@ async function act(page: Page, action: string) {
   }
   else if (action === 'month-header') {
     await panel.locator('.ant-picker-month-btn').first().click();
+  }
+  else if (action === 'choose-start' || action === 'choose-end') {
+    await panel.locator('[data-owner-selection]').first().click();
   }
   else if (action.startsWith('date ')) {
     const day = action.slice('date '.length);
@@ -78,7 +83,7 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
 
 const cases = [
   ...reference.react, ...clearReference.react, ...choice.react, ...range.react,
-  ...rangeChoice.react, ...rangeMode.react
+  ...rangeChoice.react, ...rangeMode.react, ...replacement.range
 ];
 for (const { profile, actions, events, fields, open } of cases) {
   const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
@@ -107,7 +112,21 @@ for (const { profile, actions, events, fields, open } of cases) {
     );
     const receiverChecks = eventsWithReceiver.map(() => true);
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
-    if (!fields.length) {
+    if (profile.includes(':calendar-custom')) {
+      // An authored control receives pointer focus. Removing it returns focus to the document.
+      if (fields.length) {
+        await expect(page.locator(popup).locator('[data-owner-selection]').first()).toBeFocused();
+      }
+      else {
+        await expect(page.locator('body')).toBeFocused();
+        if (profile.startsWith('range:')) {
+          const endpoint = actions.includes('choose-end') ? 'end' : 'start';
+          const blurs = await page.locator('#owner-panel-blurs').textContent();
+          expect(JSON.parse(blurs ?? '[]').at(-1)).toBe(endpoint);
+        }
+      }
+    }
+    else if (!fields.length) {
       // Chromium delivers native blur while removing the focused Svelte editor.
       const blurs = [];
       if (actions.includes('open')) blurs.push('start');
