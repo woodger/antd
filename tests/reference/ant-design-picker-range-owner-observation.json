@@ -10,7 +10,7 @@
     "svelteBaseline": "7f21e7fd4f7bc4b58c77ead232923cf4cb1db93b",
     "repeat": 2
   },
-  "scenario": "Physical selection of two date or hour cells, with a synchronous owner change during the first or second confirmation, committed change, or clear. Captures use UTC, the en-US browser locale, and omit transition motion. Callback values retain both dates and hidden time units.",
+  "scenario": "Physical date or hour selection with a synchronous owner change during confirmation, committed change, or clear. The locked-end case confirms the only enabled field. The captures use UTC and the en-US browser locale. Callback values retain both dates and hidden time units.",
   "react": [
     {
       "profile": "range:ok:unmount",
@@ -87,6 +87,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -175,6 +176,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -254,6 +256,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -333,6 +336,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]
@@ -421,6 +425,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]
@@ -500,6 +505,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]
@@ -779,6 +785,118 @@
         "open",
         "clear"
       ]
+    },
+    {
+      "profile": "range:ok:locked-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ],
+          "start"
+        ],
+        [
+          "ok",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        [
+          "change",
+          0,
+          [
+            "2024-06-22 00:00:00",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "2024-06-22",
+            "2024-06-24"
+          ]
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "date 2024-06-22",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time-range:ok:locked-end",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          [
+            "2024-06-19 11:09:10",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "11:09:10",
+            "18:19:20"
+          ],
+          "start"
+        ],
+        [
+          "ok",
+          0,
+          [
+            "2024-06-19 11:09:10",
+            "2024-06-24 18:19:20"
+          ]
+        ],
+        [
+          "change",
+          0,
+          [
+            "2024-06-19 11:09:10",
+            "2024-06-24 18:19:20"
+          ],
+          [
+            "11:09:10",
+            "18:19:20"
+          ]
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
     }
   ],
   "svelteBaseline": [
@@ -859,6 +977,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -947,6 +1066,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -1028,6 +1148,7 @@
         "open",
         "date 2024-06-22",
         "ok",
+        "open-end",
         "date 2024-06-26",
         "ok"
       ]
@@ -1109,6 +1230,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]
@@ -1197,6 +1319,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]
@@ -1278,6 +1401,7 @@
         "open",
         "hour 11",
         "ok",
+        "open-end",
         "hour 20",
         "ok"
       ]

@@ -96,6 +96,12 @@ requests opening once before `onClick`. Clear keeps the current focus and
 reports `onClear` after the value and close events.
 [Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
 
+When `onOk` removes the picker, the action submits only if it confirmed the
+last enabled endpoint. The value and close events then use the handlers held
+by that action. A picker that remains mounted uses the current handlers.
+Clear retains the initiating `onClear` even when `onChange` replaces handlers.
+[Range action measurements](../../../tests/reference/ant-design-picker-range-owner-observation.json)
+
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput
 bindings still expose HTMLInputElement. Connect a custom textarea through

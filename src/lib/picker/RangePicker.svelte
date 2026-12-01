@@ -3,6 +3,7 @@
   // original mode props, including nested showTime.
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import RangePickerCore from './RangePickerCore.svelte';
+  import { pickerCallbackOwner } from './picker-adapter-props.engine';
   import { mergeShowTime, splitPickerClock } from './time-picker-props.engine';
   import { timeRangeSharedProps } from './time-range-picker-props.engine';
   import type { TimeRangeInputParser } from './time-range-picker.engine';
@@ -74,6 +75,7 @@
   }
 </script>
 
-<RangePickerCore {...shared} {dateOperations} {parseTimeInput} {dateProps} {rootTimeProps}
+<RangePickerCore {...shared} {dateOperations} {pickerCallbackOwner} {parseTimeInput}
+  {dateProps} {rootTimeProps}
   {time} {clockFormat}
   bind:nativeElement bind:startInput bind:endInput bind:this={picker} />

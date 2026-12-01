@@ -1,9 +1,11 @@
 <script lang="ts" generics="DateType extends object">
   // Coordinates both editors, the draft range, and the calendar panels. Committing a range is
   // separate from navigation.
-  import { onMount, tick, untrack } from 'svelte';
+  import { onDestroy, onMount, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
-  import type { RangePickerMode, RangePickerProps, RangePickerValue } from './range-picker.types';
+  import type {
+    RangePickerInfo, RangePickerMode, RangePickerProps, RangePickerValue
+  } from './range-picker.types';
   import type {
     DatePickerCalendarMode, DatePickerFocusEvent, DatePickerMode, DatePickerTimeConfig
   } from './date-picker.types';
@@ -65,8 +67,15 @@
   import { pickerRootStyle } from './picker-style.engine';
   import type { TimeRangePickerRuntimeProps } from './time-range-picker.types';
   import { connectRangePickerPopup } from './range-picker-popup.dom';
+
+  type DateRangeRestrictions = Pick<
+    RangePickerProps<DateType>, 'minDate' | 'maxDate' | 'disabledDate' | 'disabledTime'
+  > & { showTime: boolean; locale: string; };
+  type RangeTextSettings = { locale: string; formats: typeof formats; };
+
   let {
     dateOperations,
+    pickerCallbackOwner,
     parseTimeInput,
     time,
     dateProps,
@@ -149,12 +158,14 @@
     ...rawAttributes
   }: RangePickerProps<DateType> & {
     dateOperations: PickerDateOperations<DateType>;
+    pickerCallbackOwner: () => object;
     parseTimeInput?: TimeRangeInputParser<DateType>;
     time?: TimeRangePickerRuntimeProps<DateType>;
     dateProps?: RangePickerProps<DateType>;
     rootTimeProps?: TimeRangePickerRuntimeProps<DateType>;
     clockFormat?: string;
   } = $props();
+  const callbackOwner = untrack(() => pickerCallbackOwner());
   const dates = untrack(() => dateOperations);
   const { generateConfig: adapter, fields } = dates;
   const dateEngine = createDatePickerEngine(dates);
@@ -206,6 +217,10 @@
   let showTime = $derived(time || picker === 'date' ? providedShowTime : false);
   let confirm = $derived(needConfirm ?? Boolean(showTime));
   let internalOpen = $state(untrack(() => defaultOpen));
+  let destroyed = false;
+  let publishingOwnerAction = false;
+  let closeRevision = 0;
+  onDestroy(() => { destroyed = true; });
   let visible = $derived((open ?? internalOpen) && !blocked.every(Boolean));
   let lang = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
@@ -217,6 +232,8 @@
   });
   let formats = $derived(time ? timePickerFormats(time, lang)
     : pickerFormats({ format, picker, showTime: showTime && clockSettings.options }, lang));
+  let committedBlur = untrack(captureEditorBlur);
+  $effect(() => { committedBlur = captureEditorBlur(); });
   let maskFormat = $derived(normalizePickerFieldFormat<DateType>(time ? time.format : format, '').mask);
   let readOnly = $derived(
     time && typeof formats[0] === 'function'
@@ -674,10 +691,12 @@
   function inputs() {
     return [startElement, endElement];
   }
-  function dateTexts(pair: RangePickerValue<DateType>): [string, string] {
+  function dateTexts(
+    pair: RangePickerValue<DateType>, settings?: RangeTextSettings
+  ): [string, string] {
     return [
-      formatPicker(pair[0], lang.locale, formats),
-      formatPicker(pair[1], lang.locale, formats)
+      formatPicker(pair[0], settings?.locale ?? lang.locale, settings?.formats ?? formats),
+      formatPicker(pair[1], settings?.locale ?? lang.locale, settings?.formats ?? formats)
     ];
   }
   /** A scalar panel option belongs to the start endpoint. */
@@ -730,13 +749,18 @@
   }
 
   // The locked endpoint still allows dates within its calendar period.
-  function crossesLockedBoundary(date: DateType, index: number, type: DatePickerCalendarMode) {
-    const oppositeIndex = index ^ 1;
-    const other = calendar[oppositeIndex];
+  function crossesLockedBoundary(
+    date: DateType,
+    index: number,
+    type: DatePickerCalendarMode,
+    other = calendar[index ^ 1],
+    locked = blocked[index ^ 1],
+    locale?: string
+  ) {
     const samePeriod = other && samePickerPanelPeriod(
-      other, date, type, type === 'week' ? lang.locale : undefined
+      other, date, type, type === 'week' ? locale ?? lang.locale : undefined
     );
-    if (!blocked[oppositeIndex] || !other || samePeriod) {
+    if (!locked || !other || samePeriod) {
       return false;
     }
 
@@ -758,27 +782,48 @@
       return true;
     }
 
+    return invalidCalendarDate(date, index, reference, type, typeOnlyInfo, liveDateRestrictions);
+  }
+
+  // Validation reads current props in the same order as the date and time checks.
+  const liveDateRestrictions: DateRangeRestrictions = {
+    get minDate() { return minDate; },
+    get maxDate() { return maxDate; },
+    get locale() { return lang.locale; },
+    get showTime() { return Boolean(showTime); },
+    disabledDate: (date, info) => Boolean(disabledDate?.(date, info)),
+    disabledTime: (date, part, info) => disabledTime?.(date, part, info) ?? {}
+  };
+
+  function invalidCalendarDate(
+    date: DateType,
+    index: number,
+    reference: DateType | undefined,
+    type: DatePickerCalendarMode,
+    typeOnlyInfo: boolean,
+    rules: DateRangeRestrictions
+  ) {
     const omitReference = typeOnlyInfo
       || (reference === undefined && (type === 'quarter' || type === 'week'));
     if (pickerDateDisabled(
       date,
       {
-        minDate,
-        maxDate,
-        disabledDate: next => Boolean(disabledDate?.(
+        minDate: rules.minDate,
+        maxDate: rules.maxDate,
+        disabledDate: next => Boolean(rules.disabledDate?.(
           next, omitReference ? { type } : { type, from: reference }
         ))
       },
       type,
-      lang.locale
+      rules.locale
     )) {
       return true;
     }
     return pickerTimeDisabled(
       date,
       {
-        showTime: Boolean(showTime),
-        disabledTime: next => disabledTime?.(
+        showTime: rules.showTime,
+        disabledTime: next => rules.disabledTime?.(
           next,
           index === 1 ? 'end' : 'start',
           { from: reference }
@@ -809,8 +854,9 @@
       calendar = [...next];
       texts = nextTexts;
     }
-    if (changed)
-      onCalendarChange?.([...next], dateTexts(next), { range: part });
+    if (changed) {
+      publishRangeAction(() => onCalendarChange?.([...next], dateTexts(next), { range: part }));
+    }
   }
   /** Emits the range once every available field has been confirmed. */
   function submitField(
@@ -820,8 +866,9 @@
     copy[index] = calendar[index];
     submit = copy;
     if (all) {
+      const close = captureClose(opened);
       commit(copy, accepted);
-      requestOpen(false, opened);
+      completeClose(close);
     }
   }
   function commit(next: RangePickerValue<DateType> | null, accepted?: RangePickerValue<DateType>) {
@@ -842,10 +889,10 @@
       if (time || value === undefined)
         internalValue = [...pair];
       if (changed) {
-        onChange?.(
+        publishRangeAction(() => onChange?.(
           next === null && pair.every(item => !item) ? null : [...pair],
           pair.every(item => !item) ? null : dateTexts(pair)
-        );
+        ));
       }
     }
     return passed;
@@ -863,7 +910,24 @@
     }
     if (open === undefined)
       internalOpen = next;
-    onOpenChange?.(next);
+    if (!next) closeRevision++;
+    publishRangeAction(() => onOpenChange?.(next));
+  }
+
+  /** Records the applicable close request before an owner callback can remove the field. */
+  function captureClose(opened?: boolean) {
+    const notify = onOpenChange?.bind(callbackOwner);
+    return { opened, wasOpen: opened ?? visible, notify, revision: closeRevision };
+  }
+
+  function completeClose(close: ReturnType<typeof captureClose>) {
+    if (!destroyed) {
+      requestOpen(false, close.opened);
+    }
+    else if (close.wasOpen && close.revision === closeRevision) {
+      closeRevision++;
+      close.notify?.(false);
+    }
   }
   function syncPanel(index: number, source: 'reset' | 'panel', preserve: boolean, target?: DateType) {
     if (time) {
@@ -1010,6 +1074,9 @@
   ) {
     const previous = interaction.activeIndex;
     interaction.trigger(index, source, next, flush);
+    if (destroyed) {
+      return;
+    }
     revision++;
     if (interaction.activeIndex !== previous) {
       hover = null;
@@ -1019,6 +1086,9 @@
   }
   /** A confirmed endpoint can request focus even after the key's default action is cancelled. */
   function focusNextRangeField(focusWhileClosed = false) {
+    if (destroyed) {
+      return;
+    }
     const target = interaction.currentIndex;
     if (time || target === null || !interaction.forceFocus) {
       return;
@@ -1062,14 +1132,8 @@
     event: PickerEditorEvent<FocusEvent>
   ) {
     if (!preserveInvalidOnBlur && (time ? rawInvalid[index] : inputInvalid(index))) {
-      const copy: [string, string] = [...texts];
-      copy[index] = formatPicker(calendar[index], lang.locale, formats);
-      texts = copy;
-      if (time) {
-        const errors: [boolean, boolean] = [...rawInvalid];
-        errors[index] = false;
-        rawInvalid = errors;
-      }
+      restoreEditorText(index);
+      if (time) clearClockInputError(index);
     }
     if (time) {
       (time.onblur ?? time.onBlur)?.(event, { range: index === 1 ? 'end' : 'start' });
@@ -1082,6 +1146,20 @@
     }
     blurWithin(event);
   }
+
+  function restoreEditorText(index: number, settings?: RangeTextSettings) {
+    const copy: [string, string] = [...texts];
+    copy[index] = formatPicker(calendar[index], settings?.locale ?? lang.locale,
+      settings?.formats ?? formats);
+    texts = copy;
+  }
+
+  function clearClockInputError(index: number) {
+    const errors: [boolean, boolean] = [...rawInvalid];
+    errors[index] = false;
+    rawInvalid = errors;
+  }
+
   function blurWithin(event: FocusEvent) {
     if (event.relatedTarget instanceof Node
       && (rootElement?.contains(event.relatedTarget)
@@ -1093,6 +1171,7 @@
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
     queueMicrotask(() => {
       // Blur on field removal can finish after the derived refs have been disposed.
+      if (destroyed) return;
       const root = rootElement;
       if (!root?.isConnected) {
         return;
@@ -1415,9 +1494,63 @@
       onFocus?.(event, { range: index === 0 ? 'start' : 'end' });
     }
   }
-  function editorBlur(index: number, event: PickerEditorEvent<FocusEvent>) {
+  function editorBlur(
+    index: number,
+    event: PickerEditorEvent<FocusEvent>,
+    renderedInvalid: boolean
+  ) {
     maskInputs[index].blur();
+    if (publishingOwnerAction || destroyed) {
+      completeConnectedBlur(index, event, renderedInvalid);
+      return;
+    }
     blurInput(index, event);
+  }
+
+  /** Native blur during an owner update can precede Svelte's destruction callback. */
+  function publishRangeAction(publish: () => void) {
+    const previous = publishingOwnerAction;
+    publishingOwnerAction = true;
+    try {
+      publish();
+    }
+    finally {
+      publishingOwnerAction = previous;
+    }
+  }
+
+  /** Retains the connected editor's callbacks for native blur during removal. */
+  function captureEditorBlur() {
+    const timeProps = time;
+    return {
+      clockMode: Boolean(timeProps),
+      preserveText: preserveInvalidOnBlur,
+      textSettings: { locale: lang.locale, formats },
+      clock: timeProps && (timeProps.onblur ?? timeProps.onBlur)?.bind(timeProps),
+      native: onblur?.bind(callbackOwner),
+      calendar: onBlur?.bind(callbackOwner)
+    };
+  }
+
+  function completeConnectedBlur(
+    index: number, event: PickerEditorEvent<FocusEvent>, renderedInvalid: boolean
+  ) {
+    const context = committedBlur;
+    const invalid = context.clockMode ? rawInvalid[index] : renderedInvalid;
+    if (!destroyed && !context.preserveText && invalid) {
+      restoreEditorText(index, context.textSettings);
+      if (context.clockMode) clearClockInputError(index);
+    }
+
+    const info: RangePickerInfo = { range: index === 1 ? 'end' : 'start' };
+    if (context.clockMode) {
+      context.clock?.(event, info);
+    }
+    else {
+      if (isPickerInputEvent(event)) context.native?.(event);
+      context.calendar?.(event, info);
+    }
+    if (!destroyed) blurWithin(event);
   }
 
   /** Keeps a separate mask, accessibility state, and active-endpoint indicator. */
@@ -1428,6 +1561,7 @@
     const fieldId = index === 0
       ? typeof id === 'string' ? id : id?.start ?? field?.id
       : typeof id === 'object' ? id.end : undefined;
+    const invalid = inputInvalid(index);
     return {
       ...nativeAttributes,
       id: fieldId,
@@ -1439,7 +1573,7 @@
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
       'aria-controls': `ant-range-picker-${generatedId}`,
-      'aria-invalid': inputInvalid(index) || field?.invalid || resolvedStatus === 'error'
+      'aria-invalid': invalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
       required: attributes.required ?? field?.required,
@@ -1456,7 +1590,7 @@
       oninput: event => editorInput(index, event),
       onclick: editorClick,
       onfocus: event => editorFocus(index, event),
-      onblur: event => editorBlur(index, event),
+      onblur: event => editorBlur(index, event, invalid),
       onkeydown: event => keyboard(event, index)
     };
   }
@@ -1582,11 +1716,13 @@
   /** Clearing the selection cannot reopen the panel through the selector. */
   function clear(event: MouseEvent) {
     event.stopPropagation();
+    const close = captureClose();
+    const notifyClear = onClear?.bind(callbackOwner);
     interaction.reset();
     revision++;
     commit(null);
-    requestOpen(false);
-    onClear?.();
+    completeClose(close);
+    publishRangeAction(() => notifyClear?.());
   }
   function presetValue(next: RangePickerValue<DateType>) {
     resetQuarterInput();
@@ -1645,8 +1781,108 @@
     if (time && !calendar[index] && clock.defaultOpenValue) {
       send(index, 'panel-intermediate', clock.defaultOpenValue);
     }
-    onOk?.([...calendar]);
+    if (destroyed) {
+      return;
+    }
+
+    const finishRemoved = onOk && retainRangeConfirmation(index, accepted, opened);
+    publishRangeAction(() => onOk?.([...calendar]));
+    if (destroyed) {
+      finishRemoved?.();
+      return;
+    }
     send(index, 'confirm', undefined, (field, all) => submitField(field, all, accepted, opened));
+  }
+
+  /** Keeps only the data needed to finish a final OK after synchronous removal. */
+  function retainRangeConfirmation(
+    index: number, accepted: RangePickerValue<DateType> | undefined, opened: boolean
+  ) {
+    const original = calendar;
+    const disabledFields = blocked;
+    const allowsEmpty = empty;
+    const touchedFields = interaction.triggeredFields;
+    const submittedCount = touchedFields.length + Number(!touchedFields.includes(index));
+    const enabledCount = disabledFields.filter(value => !value).length;
+    if (submittedCount < enabledCount
+      || original[index] === null && !allowsEmpty[index]) {
+      return undefined;
+    }
+
+    const next: RangePickerValue<DateType> = [...submit];
+    next[index] = original[index];
+    const previous = accepted ?? committed;
+    const selectionPicker = picker;
+    const ordering = order;
+    const textSettings = { locale: lang.locale, formats };
+    const close = captureClose(opened);
+    const publishCalendar = onCalendarChange?.bind(callbackOwner);
+    const publishValue = onChange?.bind(callbackOwner);
+    const settings = retainRangeRestrictions();
+
+    return () => {
+      const pair = orderedRange(next, ordering, disabledFields);
+      const samePair = settings.time ? sameTimeRange : sameRange;
+      if (!samePair(original, pair)) {
+        const sameDate = settings.time ? timePickerSameValue : dates.sameValue;
+        const range = sameDate(original[0], pair[0]) ? 'end' : 'start';
+        publishCalendar?.([...pair], dateTexts(pair, textSettings), { range });
+      }
+
+      const allowed = allowedRemovedRange(
+        pair, disabledFields, allowsEmpty, ordering, selectionPicker, settings
+      );
+      if (allowed && !samePair(previous, pair)) {
+        publishValue?.([...pair], pair.some(Boolean) ? dateTexts(pair, textSettings) : null);
+      }
+      completeClose(close);
+    };
+  }
+
+  function retainRangeRestrictions() {
+    const timeProps = time;
+    if (timeProps) {
+      return {
+        time: {
+          minDate: timeProps.minDate,
+          maxDate: timeProps.maxDate,
+          disabledDate: timeProps.disabledDate?.bind(timeProps),
+          disabledTime: timeProps.disabledTime?.bind(timeProps)
+        },
+        clock
+      };
+    }
+
+    return {
+      calendar: {
+        ...liveDateRestrictions,
+        disabledDate: disabledDate?.bind(callbackOwner),
+        disabledTime: disabledTime?.bind(callbackOwner)
+      }
+    };
+  }
+
+  function allowedRemovedRange(
+    pair: RangePickerValue<DateType>,
+    disabledFields: [boolean, boolean],
+    allowsEmpty: [boolean, boolean],
+    ordering: boolean,
+    selectionPicker: typeof picker,
+    settings: ReturnType<typeof retainRangeRestrictions>
+  ) {
+    if (settings.time) {
+      const { time: rules, clock: clockRules } = settings;
+      return validTimeRange(pair, allowsEmpty, ordering, disabledFields,
+        (date, index, info) => timeRangeInvalid(date, rules, clockRules, index, info));
+    }
+
+    const { calendar: rules } = settings;
+    return validRange(pair, allowsEmpty, ordering, disabledFields, (date, index, reference) => {
+      const other = index ^ 1;
+      return crossesLockedBoundary(date, index, selectionPicker, pair[other], disabledFields[other],
+        rules.locale) || invalidCalendarDate(date, index, reference, selectionPicker,
+        selectionPicker === 'date' && index === 0, rules);
+    }, selectionPicker, rules.locale);
   }
   /** OK needs the active field's date. Range submission accounts for allowEmpty. */
   function canConfirmDate() {

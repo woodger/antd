@@ -5,6 +5,8 @@ import clearReference from '../../reference/ant-design-picker-clear-owner-observ
   with { type: 'json' };
 import choice from '../../reference/ant-design-picker-panel-selection-owner-observation.json'
   with { type: 'json' };
+import range from '../../reference/ant-design-picker-range-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -18,6 +20,9 @@ async function act(page: Page, action: string) {
   const panel = page.locator(popup).first();
   if (action === 'open') {
     await page.locator('#start').click();
+  }
+  else if (action === 'open-end') {
+    await page.locator('#end').click();
   }
   else if (action === 'ok') {
     await panel.locator('.ant-picker-ok button').click();
@@ -40,7 +45,7 @@ async function act(page: Page, action: string) {
 
 /** Preserves the existing empty text and the Svelte completion of the clear action. */
 function expectedEvents(profile: string, events: readonly unknown[][]) {
-  if (!profile.includes(':clear:')) {
+  if (!profile.includes(':clear:') || profile.includes('range:')) {
     return events;
   }
 
@@ -60,9 +65,10 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
   return expected;
 }
 
-const cases = [...reference.react, ...clearReference.react, ...choice.react];
+const cases = [...reference.react, ...clearReference.react, ...choice.react, ...range.react];
 for (const { profile, actions, events, fields, open } of cases) {
-  test(`scalar picker completes its action during an owner update for ${profile}`, async ({
+  const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
+  test(`${fieldCount} picker completes its action during an owner update for ${profile}`, async ({
     page
   }) => {
     await page.clock.setFixedTime(now);
@@ -73,7 +79,7 @@ for (const { profile, actions, events, fields, open } of cases) {
     for (const action of actions) await act(page, action);
 
     await expect(page.locator(popup)).toHaveCount(Number(open));
-    const inputs = page.locator('#start');
+    const inputs = page.locator('#start, #end');
     await expect(inputs).toHaveCount(fields.length);
     for (const [id, text] of fields) await expect(page.locator('#' + id)).toHaveValue(text);
     await page.evaluate(() => new Promise(resolve =>
@@ -88,7 +94,8 @@ for (const { profile, actions, events, fields, open } of cases) {
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
     if (!fields.length) {
       // Chromium delivers native blur while removing the focused Svelte editor.
-      await expect(page.locator('#owner-blurs')).toHaveText('1');
+      const blurs = actions.includes('open-end') ? ['start', 'end'] : ['start'];
+      await expect(page.locator('#owner-blurs')).toHaveText(JSON.stringify(blurs));
     }
   });
 }

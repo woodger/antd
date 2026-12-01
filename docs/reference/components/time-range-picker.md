@@ -43,6 +43,12 @@ panel. Clearing both calls onChange(null, null). A disabled endpoint is preserve
 Now with explicit showNow confirms only the active field without onOk.
 Presets apply the whole pair immediately.
 
+If `onOk` removes the picker after the last enabled endpoint is confirmed,
+the action still reports both values and the close request. Removing the
+picker during the first confirmation of two enabled fields leaves the range
+unsubmitted. Clear retains its original `onClear` when `onChange` replaces
+handlers. [Range action measurements](../../../tests/reference/ant-design-picker-range-owner-observation.json)
+
 Format, 12-hour mode, show flags, steps, disabled units, hover preview, and
 changeOnScroll follow TimePicker. DefaultOpenValue supplies separate candidates
 for both panels without filling inputs. A single Dayjs applies only to start.

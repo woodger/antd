@@ -2,6 +2,7 @@
   import { dayjsPickerDates } from './picker-date-operations.engine';
   import { parseTimeRangeInput } from './time-range-picker.engine';
   import RangePickerCore from './RangePickerCore.svelte';
+  import { pickerCallbackOwner } from './picker-adapter-props.engine';
   import { timeRangeSharedProps } from './time-range-picker-props.engine';
   import type {
     TimeRangePickerFocusOptions,
@@ -36,6 +37,7 @@
   {value}
   time={props}
   dateOperations={dayjsPickerDates}
+  {pickerCallbackOwner}
   parseTimeInput={parseTimeRangeInput}
   bind:nativeElement
   bind:startInput

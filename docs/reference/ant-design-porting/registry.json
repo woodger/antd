@@ -8510,14 +8510,15 @@
         {
           "id": "range-action-owner",
           "title": "Range confirmation and clear during synchronous owner updates",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-range-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Repeated Ant Design 6.6.8 and Svelte captures start from a saved date range. Removing the field during the first OK reports that provisional pair and exits. Removal during the final OK or onChange still publishes the full pair and the close request. The Svelte baseline at 7f21e7fd matches the public values but reads disposed derived state during either removal. During clear, React uses the original onClear and current onOpenChange when onChange replaces the handlers. The Svelte baseline uses the replacement onClear."
+          "note": "Seven repeated Ant Design 6.6.8 profiles cover saved dates. An early OK reports the draft and exits when it removes the field. A final OK can publish the accepted pair and close request, including with a locked end. Removal during onChange retains the pending close. Clear uses its initiating onClear and the current onOpenChange while mounted. The Svelte replay checks the exact callback order, values, and receivers. Chromium also verifies which editor reports native blur and rejects disposal warnings."
         },
         {
           "id": "extended-api",
@@ -15591,14 +15592,15 @@
         {
           "id": "range-action-owner",
           "title": "Time range confirmation and clear during synchronous owner updates",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-range-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Six repeated profiles cover removal or handler replacement during the first or final TimeRangePicker OK, the final onChange, and clear. Confirmation keeps the dates and hidden units of both time values. Svelte at 7f21e7fd reports derived_inert during removal. A surviving field uses the replacement onClear, whereas React 6.6.8 retains the initiating onClear for the click."
+          "note": "Seven repeated Ant Design 6.6.8 profiles cover the first and final TimeRangePicker OK, a locked end, the final onChange, and clear. Svelte retains both dates and their hidden time units. Mounted replacement uses current callbacks for completion and keeps the initiating onClear. The exact browser replay also checks native blur for the appropriate connected editor and runs with no browser warnings."
         },
         {
           "id": "advanced-api",
