@@ -5842,6 +5842,20 @@
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
         },
         {
+          "id": "editor-length",
+          "title": "Inherited maxLength and native editor precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-choice-editor-length-reference.json",
+            "tests/browser/auto-complete/choice-editor-length.spec.ts",
+            "tests/package/auto-complete/choice-editor-length.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with rc-select 1.10.1. Two matching UMD captures cover 11 browser/SSR profiles across Select and AutoComplete and 24 live frames. AutoComplete uses the native editor limit with zero and negative values, an intrinsic textarea, own and own-undefined attributes, and children. Reducing maxLength keeps typed text, identity, focus, and callback order; the owner can supply a longer value. Public package hydration preserves the actual textarea and its constraint."
+        },
+        {
           "id": "popup-style",
           "title": "Direct popupStyle and semantic layer precedence",
           "state": "supported",
@@ -13486,6 +13500,20 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "editor-length",
+          "title": "Inherited maxLength and native editor precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-choice-editor-length-reference.json",
+            "tests/browser/auto-complete/choice-editor-length.spec.ts",
+            "tests/package/auto-complete/choice-editor-length.ssr.test.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with rc-select 1.10.1. The three Select profiles keep the authored maxLength in semantic callback props and consume it without an HTML attribute or editor limit, in single, multiple and tags modes. Svelte keeps the native maxlength attribute contract."
         },
         {
           "id": "popup-style",

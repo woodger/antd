@@ -138,6 +138,7 @@
     onActive,
     tokenSeparators,
     maxCount,
+    maxLength: _maxLength,
     maxTagTextLength,
     maxTagCount,
     maxTagPlaceholder,

@@ -74,6 +74,12 @@ the same container preserves the field and list.
 follow Select. A local direction overrides the provider. An explicit
 placement still identifies a physical corner. [Popup alignment](select.md#popup-alignment)
 
+`maxLength` sets the browser's typing limit on the input or textarea. A local
+native `maxlength` or an editor's own attribute takes precedence. Changing
+the limit preserves existing text and focus. A value supplied by the owner
+may be longer than the limit.
+[React editor length measurements](../../../tests/reference/ant-design-choice-editor-length-reference.json)
+
 Arrow keys skip unavailable options. Enter or Tab selects the active option,
 and IME Enter skips selection. Backfill temporarily changes display text
 until confirmation. Rc-select runtime defaults defaultActiveFirstOption to

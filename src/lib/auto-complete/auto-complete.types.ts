@@ -57,6 +57,7 @@ export interface AutoCompleteInput {
     | 'value'
     | 'name'
     | 'placeholder'
+    | 'maxlength'
     | 'disabled'
     | 'required'
     | 'readonly'
@@ -183,6 +184,8 @@ export interface AutoCompleteProps<
   /** Estimated height before measurement. Defaults to token.controlHeight, and 0 disables windowing. */
   listItemHeight?: number;
   showScrollBar?: boolean | 'optional';
+  /** Native editor length limit. An explicit maxlength or authored editor attribute takes precedence. */
+  maxLength?: number;
   /** Most recent active value in a microtask. null means no active row. */
   onActive?: (value: string | null) => void;
   size?: ComponentSize;

@@ -1098,6 +1098,10 @@ where React uses a separate span. [Raw metadata and events](../../../tests/brows
 
 ## Selection limit
 
+The inherited `maxLength` is available to semantic callbacks. In Select,
+the native `maxlength` attribute remains the way to set a typing limit.
+[AutoComplete editor length](./auto-complete.md)
+
 `maxCount` caps selected values in multiple and tags modes.
 Single ignores it. At the limit, new options are disabled, and
 selected enabled options can be deselected. Remove and clear

@@ -124,6 +124,7 @@
     listHeight = 256,
     listItemHeight,
     showScrollBar,
+    maxLength,
     onActive,
     size,
     status,
@@ -150,6 +151,8 @@
     placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
   );
   let { virtual, ...nativeAttributes } = $derived(attributes);
+  let editorMaxLength = $derived(Object.hasOwn(attributes, 'maxlength')
+    ? attributes.maxlength : maxLength);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
@@ -866,6 +869,7 @@
       value: searchText,
       name: name ?? field?.name,
       placeholder: attributes.placeholder,
+      ...(maxLength !== undefined ? { maxlength: editorMaxLength } : {}),
       disabled: blocked,
       readonly,
       required: attributes.required ?? field?.required,
@@ -1109,7 +1113,7 @@
     const rawStyle = componentInputRawStyle();
     const styleText = rawStyle === null || typeof rawStyle === 'string' ? rawStyle : resolveSelectStyleFrame(rawStyle).text;
     const generated = { id: controlId, type: 'text', ...aria,
-      readonly: Boolean(readonly), tabindex: attributes.tabindex, maxlength: attributes.maxlength,
+      readonly: Boolean(readonly), tabindex: attributes.tabindex, maxlength: editorMaxLength,
       style: styleText, autofocus: attributes.autofocus,
       autocomplete: attributes.autocomplete || 'new-password',
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),

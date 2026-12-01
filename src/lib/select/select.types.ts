@@ -276,6 +276,8 @@ export interface SelectProps<
   tokenSeparators?: SelectTokenSeparators;
   /** Maximum of selected values in multiple/tags; existing/default values are not circumcised. */
   maxCount?: number;
+  /** Inherited selector setting. Select leaves the editor's native maxlength in control. */
+  maxLength?: number;
   /** Limits the displayed text to multiple/tags; the title and the full label are saved. */
   maxTagTextLength?: number;
   /** Numerical limit or responsive measurement of visible tags; hidden values are saved. */
