@@ -1,0 +1,33 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "asset": "package/dist/antd.min.js",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "react": "18.3.1",
+    "dayjs": "1.11.23",
+    "chromium": "158.0.8127.36",
+    "time": "2024-06-10T08:23:45.678Z",
+    "viewport": { "width": 920, "height": 740 },
+    "reactRepetitions": 2
+  },
+  "scenario": "Render the current mode in renderExtraFooter after a selector click. In the range, read the mode once more after clicking the end field.",
+  "react": [
+    { "kind": "standalone", "modes": ["time"] },
+    { "kind": "root-alias", "modes": ["time"] },
+    { "kind": "root-clock", "modes": ["time"] },
+    { "kind": "range", "modes": ["time", "time"] },
+    { "kind": "multiple", "modes": ["time"] }
+  ],
+  "svelteBaseline": {
+    "revision": "f21d6e50",
+    "cases": [
+      { "kind": "standalone", "modes": ["undefined"] },
+      { "kind": "root-alias", "modes": ["undefined"] },
+      { "kind": "root-clock", "modes": ["time"] },
+      { "kind": "range", "modes": ["time", "time"] },
+      { "kind": "multiple", "modes": ["time"] }
+    ]
+  }
+}

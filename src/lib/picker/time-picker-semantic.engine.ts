@@ -68,7 +68,7 @@ function mergeTimePickerAppearance<Props extends object>(
 
 /** Applies the standalone wrapper's slots over the generated field's provider slots. */
 function standaloneTimePickerAppearance<
-  Props extends Pick<TimePickerMultipleProps, 'style' | 'renderExtraFooter'>
+  Props extends Pick<TimePickerProps, 'style' | 'renderExtraFooter'>
 >(
   props: Props,
   config: AppearanceConfig<NoInfer<Props>> | undefined,

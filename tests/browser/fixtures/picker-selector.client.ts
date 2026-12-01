@@ -5,6 +5,7 @@ import PickerInputOwnerFixture, { type PickerInputProfile } from './PickerInputO
 import PickerSelectorFixture, {
   type PickerSelectorProfile, selectorPart
 } from './PickerSelectorFixture.svelte';
+import TimePickerFooterFixture from './TimePickerFooterFixture.svelte';
 
 declare global {
   interface Window {
@@ -19,7 +20,12 @@ if (!target) {
 
 const query = new URLSearchParams(location.search);
 const scenario = query.get('scenario');
-if (scenario === 'click-owner') {
+if (scenario === 'time-footer') {
+  mount(TimePickerFooterFixture, {
+    target, props: { kind: query.get('kind') ?? 'standalone' }
+  });
+}
+else if (scenario === 'click-owner') {
   mount(PickerClickOwnerFixture, {
     target,
     props: {

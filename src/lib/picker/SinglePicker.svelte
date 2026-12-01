@@ -2228,9 +2228,7 @@
         >
           {#if time?.renderExtraFooter}
             <div class={`${prefix}-footer-extra`} data-picker-authored-content>
-              {#if rootTimeProps || timeMultipleProps || panelReplacement || authoredMode}
-                {@render time.renderExtraFooter(mode)}
-              {:else}{@render time.renderExtraFooter()}{/if}
+              {@render time.renderExtraFooter(mode)}
             </div>
           {/if}
           {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>

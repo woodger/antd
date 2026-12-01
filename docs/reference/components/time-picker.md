@@ -104,8 +104,14 @@ CSS object replaces its popup slot and leaves the other slots inherited.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-and renderExtraFooter accept Svelte snippets. Preset labels in TimePicker
-and TimeRangePicker accept text, numbers, snippets, and nested read-only arrays.
+and renderExtraFooter accept Svelte snippets. `renderExtraFooter(mode)`
+receives the current panel mode, which is `time` for the standard time panel.
+The same argument is passed when the open panel is rendered on the server.
+A snippet may omit the parameter.
+[Footer mode measurements](../../../tests/reference/ant-design-time-picker-footer-observation.json)
+
+Preset labels in TimePicker and TimeRangePicker accept text, numbers,
+snippets, and nested read-only arrays.
 Cell info.originNode is the native button snippet. Bind:nativeElement exposes the root div, and
 bind:this exposes focus({ cursor, preventScroll }) and blur(). Native name,
 id, required, and FormItem work without a hidden ISO input. FormData contains

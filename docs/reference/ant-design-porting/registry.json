@@ -8221,7 +8221,7 @@
             "tests/browser/fixtures/ant-design-date-picker-render-hooks-protocol-freeze.json",
             "tests/package/picker/date-picker-render-hooks-source.test.ts"
           ],
-          "note": "Svelte cellRender заменяет полный native button-origin Snippet; обёртка сохраняет клавиатуру, полная замена задаёт собственные controls. Calendar Dayjs и time number/am/pm, filled locale/today/prefixCls, own range и time subType/millisecond. Calendar current получает время defaultOpenValue либо нули, независимо от выбранного datetime; переходы year/decade сохраняют исходное округление 29 февраля. Range обозначает активное поле для обеих панелей. Сегодня/locale разделяются по фактическим panel owners: Date+Time делят locale, два календаря Range имеют разные locale. Native tests сравнивают materialized firstwrap/month/year/decade args, все47 полей en_US locale и отношения today/locale identities с неизменённым Source snapshot. Locale форматирует origin date/month/year/decade/meridiem и header month. Panel Snippet включает presets, календарь/время и footer внутри прежнего popup; замена подавляет descendants. Footer получает scalar date/month/year/decade, empty Snippet сохраняет extra; noarg snippets и отдельные Time footer contracts сохранены. Mouse selection/disabled остаются на TD/LI; authored editables получают настоящий pointer focus. Независимые React6.6.8 first/repeat CSR:4owners/122actions/126points/4authoredclosed+1000 и16keyboardkeys каждый; SSR:4owners×2serializers в каждом процессе. Полные584raw parts и4manifest сохранены в414lossless whole-gzip blobs, максимум2.75MB. Source-only null/false/empty string/0 и retained-popup/focus boundaries не подменяются Svelte Snippet semantics; полная Native parity всех126 состояний не заявляется. Отдельный public-package production consumer повторяет27 browser tests, strict hydrate(recover:false) сохраняет parsed input/owner nodes; actual unmount+quiet1000 проверяется после каждого теста. Client/SSR graphs используют dist без src/tests/React/HMR/Source facts; timer/observer counts не измерялись и не объявляются равными Source."
+          "note": "Svelte cellRender заменяет полный native button-origin Snippet; обёртка сохраняет клавиатуру, полная замена задаёт собственные controls. Calendar Dayjs и time number/am/pm, filled locale/today/prefixCls, own range и time subType/millisecond. Calendar current получает время defaultOpenValue либо нули, независимо от выбранного datetime; переходы year/decade сохраняют исходное округление 29 февраля. Range обозначает активное поле для обеих панелей. Сегодня/locale разделяются по фактическим panel owners: Date+Time делят locale, два календаря Range имеют разные locale. Native tests сравнивают materialized firstwrap/month/year/decade args, все47 полей en_US locale и отношения today/locale identities с неизменённым Source snapshot. Locale форматирует origin date/month/year/decade/meridiem и header month. Panel Snippet включает presets, календарь/время и footer внутри прежнего popup; замена подавляет descendants. Footer получает scalar date/month/year/decade, empty Snippet сохраняет extra. Snippets без параметров совместимы. Режим footer для TimePicker проверяется отдельно. Mouse selection/disabled остаются на TD/LI; authored editables получают настоящий pointer focus. Независимые React6.6.8 first/repeat CSR:4owners/122actions/126points/4authoredclosed+1000 и16keyboardkeys каждый; SSR:4owners×2serializers в каждом процессе. Полные584raw parts и4manifest сохранены в414lossless whole-gzip blobs, максимум2.75MB. Source-only null/false/empty string/0 и retained-popup/focus boundaries не подменяются Svelte Snippet semantics; полная Native parity всех126 состояний не заявляется. Отдельный public-package production consumer повторяет27 browser tests, strict hydrate(recover:false) сохраняет parsed input/owner nodes; actual unmount+quiet1000 проверяется после каждого теста. Client/SSR graphs используют dist без src/tests/React/HMR/Source facts; timer/observer counts не измерялись и не объявляются равными Source."
         },
         {
           "id": "quarter-picker",
@@ -15848,6 +15848,23 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared 62-profile capture includes TimePicker, TimeRangePicker, and the DatePicker family in time mode. Changed plain text requests help before draft publication. When opening changes format or replaces handlers, the original format parses the edit and the last rendered handler receives the draft in its current format. A typed time retains the date and mode of its edited range endpoint under the existing Svelte contract. Removal and masked callback order are checked in Chromium."
+        },
+        {
+          "id": "extra-footer-mode",
+          "title": "Current panel mode in the time footer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/time-picker.types.ts",
+            "tests/browser/fixtures/date-picker-render-hooks.types.ts",
+            "tests/browser/fixtures/TimePickerFooterFixture.svelte",
+            "tests/browser/picker/time-picker-footer.spec.ts",
+            "tests/reference/ant-design-time-picker-footer-observation.json",
+            "tests/package/picker/picker-panels.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two Ant Design 6.6.8 runs observed time for TimePicker, DatePicker.TimePicker, DatePicker in time mode, multiple TimePicker, and both TimeRangePicker endpoints. The standalone and compound single pickers now pass the same mode to the footer snippet. A snippet can still omit its parameter."
         },
         {
           "id": "authored-panel-pointer-focus",

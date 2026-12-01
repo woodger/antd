@@ -110,7 +110,8 @@ export interface TimePickerProps<
   cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
   /** Receives snippet the standard management panel, saving an external popup lifecycle. */
   panelRender?: Snippet<[Snippet]>;
-  renderExtraFooter?: [Mode] extends ['time'] ? Snippet : Snippet<[Mode]>;
+  /** The snippet receives the current panel mode. It can omit the parameter. */
+  renderExtraFooter?: Snippet<[Mode]>;
   presets?: readonly TimePickerPreset<DateType>[];
   onclick?: HTMLAttributes<HTMLDivElement>['onclick'];
   /** Compatible alias; onclick has priority. */

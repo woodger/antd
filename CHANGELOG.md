@@ -25,6 +25,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   with the text entered in a closed single field.
 - Complete picker clicks with their original callback when focus or opening updates the field.
 - Open picker panels from changed drafts and preserve the draft through synchronous owner updates.
+- Pass the current panel mode to `renderExtraFooter` in every TimePicker variant.
 
 ## [0.1.3]
 

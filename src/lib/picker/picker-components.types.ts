@@ -88,9 +88,9 @@ export interface DatePickerPanelContext<DateType extends object = Dayjs> extends
 
 export type DatePickerPanel<DateType extends object = Dayjs> = Snippet<[DatePickerPanelContext<DateType>]>;
 
-/** The internal footer call supports the existing signature and custom panel mode. */
+/** The shared core accepts footers typed for the modes of each public picker. */
 export type PickerModeFooter<Mode extends DatePickerMode> = {
-  render(mode?: Mode): ReturnType<Snippet>;
+  render(mode: Mode): ReturnType<Snippet>;
 }['render'];
 
 /** Replacing the field elements and the opened panel. */

@@ -58,18 +58,21 @@ describe('Custom picker panels package SSR', () => {
     }
   });
 
-  it('keeps the original footer arguments when using the built-in time panel', () => {
-    const single = createRawSnippet<[]>((...args) => ({
-      render: () => `<span data-time-footer="${args.length}"></span>`
+  it('passes the time mode to built-in footers and accepts a snippet without parameters', () => {
+    const footer = createRawSnippet<['time']>((...args) => ({
+      render: () => `<span data-time-footer="${args[0]()}" data-footer-arity="${args.length}"></span>`
     }));
-    const range = createRawSnippet<['time']>((mode) => ({
-      render: () => `<span data-range-footer="${mode()}"></span>`
+    const noParameters = createRawSnippet<[]>(() => ({
+      render: () => '<span data-plain-footer></span>'
     }));
 
-    const singleBody = render(TimePicker, { props: { open: true, renderExtraFooter: single } }).body;
-    const rangeBody = render(TimeRangePicker, { props: { open: true, renderExtraFooter: range } }).body;
-    expect(singleBody).toContain('data-time-footer="0"');
-    expect(rangeBody).toContain('data-range-footer="time"');
+    const single = render(TimePicker, { props: { open: true, renderExtraFooter: footer } });
+    const range = render(TimeRangePicker, { props: { open: true, renderExtraFooter: footer } });
+    const plain = render(TimePicker, { props: { open: true, renderExtraFooter: noParameters } });
+
+    expect(single.body).toContain('data-time-footer="time" data-footer-arity="1"');
+    expect(range.body).toContain('data-time-footer="time" data-footer-arity="1"');
+    expect(plain.body).toContain('data-plain-footer');
   });
 
   it.each(openProfiles)('renders the open shell of $id without starting resources', profile => {
