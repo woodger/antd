@@ -11,6 +11,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Support `autoFocus`, `tabIndex`, and `autoComplete` in date and time pickers.
 
+### Fixed
+
+- Match date and time picker editor width and read-only behavior to the first format.
+
 ## [0.1.3]
 
 ### Added

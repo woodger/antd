@@ -20,7 +20,7 @@
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
     createPickerEditor, isPickerInput, isPickerInputEvent, pickerEditorMaskEvents,
-    pickerEditorServerAutofocus, usePickerEditorAutofocus, type PickerEditorEvent
+    pickerEditorServerAutofocus, pickerEditorSize, usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -251,11 +251,9 @@
   let committedBlur = untrack(captureEditorBlur);
   $effect(() => { committedBlur = captureEditorBlur(); });
   let maskFormat = $derived(normalizePickerFieldFormat<DateType>(time ? time.format : format, '').mask);
-  let readOnly = $derived(
-    time && typeof formats[0] === 'function'
-      || (inputReadOnly ?? (attributes.readonly
-        || formats.every(item => typeof item === 'function')))
-  );
+  let firstFormat = $derived(formats[0]);
+  let readOnly = $derived(typeof firstFormat === 'function'
+    || (inputReadOnly ?? (attributes.readonly || formats.length === 0)));
   let calendar = $state.raw<RangePickerValue<DateType>>(
     untrack(() => value === undefined ? [...initial] : rangePair(value))
   );
@@ -475,13 +473,7 @@
   let suffixContent = $derived(time
     ? time.suffixIcon === undefined ? config.timePicker?.suffixIcon : time.suffixIcon
     : suffixIcon !== undefined ? suffixIcon : config.datePicker?.suffixIcon);
-  let timeInputSize = $derived.by(() => {
-    if (!time) {
-      return undefined;
-    }
-    const first = formats[0];
-    return Math.max(8, typeof first === 'function' ? first(now).length : first.length) + 2;
-  });
+  let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   let previousVisible = untrack(() => visible);
   let previousCommitted = untrack(() => committed);
   let previousDateValue = untrack(() => value);
@@ -1740,7 +1732,7 @@
       defaultValue: maskInputs[index].value,
       class: semantic?.classes.input,
       style: semantic?.styles.input,
-      size: timeInputSize,
+      size: editorSize,
       'data-range': time || components?.input ? range : undefined,
       ...maskEvents[index],
       oninput: event => editorInput(index, event),

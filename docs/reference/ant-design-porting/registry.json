@@ -8457,6 +8457,23 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. The source capture covers 16 profiles across server markup, client mount, and live updates. Range autofocus targets the first enabled editor. Registered textarea and generated range editors use the shared mount focus. Lowercase native attributes retain priority. Svelte multiple mode preserves its accessible editor and autocomplete=off. Strict hydration keeps the server editor and the browser's current focus."
         },
         {
+          "id": "editor-field-format",
+          "title": "Intrinsic editor width and read-only state from the first format",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-field-format-reference.json",
+            "tests/browser/fixtures/ant-design-picker-field-format-capture.mjs",
+            "tests/browser/picker/picker-field-format.spec.ts",
+            "tests/package/picker/picker-field-format.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent React captures cover 25 calendar and clock profiles with default, localized, long, masked, and callable formats. Calendar inputs reserve at least ten characters plus two. Measured Svelte widths match all five React width samples in the same Chromium viewport, including 179 px for a date and 348 px for a range. A first formatter callback forces readonly even when inputReadOnly=false. Live updates change the intrinsic width and rendered value while preserving the editor and focus. Strict hydration retains both server inputs, focus, and selection."
+        },
+        {
           "id": "editor-key-down",
           "title": "Editor onKeyDown and keyboard confirmation order",
           "state": "supported",
@@ -15648,6 +15665,20 @@
             "tests/package/picker/picker-editor-options.ssr.test.ts"
           ],
           "note": "The shared editor comparison covers TimePicker with scalar and multiple values, TimeRangePicker, and DatePicker with picker=time. The first enabled range editor receives mount focus without opening the popup. Explicit autocomplete and tab index reach both range editors. Multiple mode retains the native focusable read-only field with autocomplete off."
+        },
+        {
+          "id": "editor-field-format",
+          "title": "Clock input width and editability follow the first format",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "docs/reference/components/time-picker.md",
+            "tests/reference/ant-design-picker-field-format-reference.json",
+            "tests/browser/picker/picker-field-format.spec.ts",
+            "tests/package/picker/picker-field-format.ssr.test.ts"
+          ],
+          "note": "The shared capture covers TimePicker, TimeRangePicker, and both DatePicker time modes. Time inputs reserve at least eight characters plus two. The first formatter controls read-only state and its sample output determines size. A following callback leaves an initial string format editable. The live range transition retains the current DOM editors and focus. Multiple mode retains its read-only field."
         },
         {
           "id": "standalone-multiple-selection",

@@ -1,5 +1,6 @@
-// Manages picker editor registration, mount focus, and native mask events.
+// Manages picker editor sizing, registration, mount focus, and native mask events.
 import { untrack } from 'svelte';
+import type { DatePickerFormat } from './date-picker.types';
 import type { DatePickerEditorElement, DatePickerEditorRegistration } from './picker-components.types';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { createPickerMaskInput } from './picker-mask-input.model.svelte';
@@ -7,6 +8,14 @@ import type { createPickerMaskInput } from './picker-mask-input.model.svelte';
 export type PickerEditorEvent<EventType extends Event> = EventType & {
   currentTarget: EventTarget & DatePickerEditorElement;
 };
+
+/** Reserve space for the first format and the picker's minimum editor width. */
+export function pickerEditorSize<DateType extends object>(
+  format: DatePickerFormat<DateType> | undefined, time: boolean, getNow: () => DateType
+) {
+  const text = typeof format === 'function' ? format(getNow()) : format;
+  return Math.max(time ? 8 : 10, text?.length ?? 0) + 2;
+}
 
 /** Let the browser apply autofocus when it parses the server-rendered editor. */
 export function pickerEditorServerAutofocus(requested: boolean | null | undefined) {

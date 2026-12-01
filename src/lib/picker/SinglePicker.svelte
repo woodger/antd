@@ -12,7 +12,7 @@
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
     createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, pickerEditorServerAutofocus,
-    usePickerEditorAutofocus, type PickerEditorEvent
+    pickerEditorSize, usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -234,10 +234,9 @@
   let formats = $derived(time ? timePickerFormats(time, actualLocale)
     : pickerFormats({ format, showTime, picker }, actualLocale));
   let maskFormat = $derived(normalizePickerFieldFormat<DateType>(time ? time.format : format, '').mask);
-  let readOnly = $derived(
-    time && typeof formats[0] === 'function'
-      || (inputReadOnly ?? (attributes.readonly || formats.every(item => typeof item === 'function')))
-  );
+  let firstFormat = $derived(formats[0]);
+  let readOnly = $derived(typeof firstFormat === 'function'
+    || (inputReadOnly ?? (attributes.readonly || formats.length === 0)));
   let confirm = $derived(needConfirm ?? Boolean(showTime));
   let showNow = $derived(providedShowNow === undefined ? true : providedShowNow);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
@@ -409,14 +408,7 @@
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
   let formattedTimeDraft = $derived(time
     ? formatPicker(draft, actualLocale.locale, formats) : undefined);
-  let timeInputSize = $derived.by(() => {
-    if (!time) {
-      return undefined;
-    }
-    const first = formats[0];
-    const length = typeof first === 'function' ? first(now).length : first.length;
-    return Math.max(8, length) + 2;
-  });
+  let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   const maskInput = createPickerMaskInput(() => ({
     text: displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
     readOnly, preserveInvalidOnBlur,
@@ -1633,7 +1625,7 @@
       'aria-describedby': describedBy.join(' ') || undefined,
       class: semantic?.classes.input,
       style: semantic?.styles.input,
-      size: timeInputSize,
+      size: editorSize,
       disabled: blocked,
       readonly: readOnly,
       required: attributes.required ?? field?.required,

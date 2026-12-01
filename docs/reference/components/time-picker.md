@@ -27,9 +27,12 @@ untouched until selection. DefaultPickerValue sets panel time on open.
 rules, including on mount and hydration. [Editor options](date-picker.md#editor-options)
 
 Format defaults to HH:mm:ss. Use12Hours selects hh:mm:ss A. Format accepts a
-string, an array of formats, or a display callback. A callback makes the input
-readonly even with inputReadOnly={false}. ShowHour, showMinute, showSecond,
-and showMillisecond set columns. Omitted flags follow rc-picker format rules.
+string, an array, a display callback, or `{ format: 'HH:mm', type: 'mask' }`.
+The first format controls display, input width, and read-only behavior.
+[Shared format rules](date-picker.md#formatting-and-calendar-modes)
+
+`showHour`, `showMinute`, `showSecond`, and `showMillisecond` set the columns.
+Omitted flags follow rc-picker format rules.
 Steps and disabledTime control units. HideDisabledOptions removes unavailable
 options.
 
@@ -156,8 +159,8 @@ wrapper layers in both single and multiple mode. A named field submits the
 comma-separated formatted times. Clearing reports an empty calendar selection
 and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)
 
-Mask format, React diagnostics, and the full rc-trigger API remain outside
-the port. Date and time pickers share `popupAlign`, `builtinPlacements`,
+React diagnostics and the full rc-trigger API remain outside the port.
+Date and time pickers share `popupAlign`, `builtinPlacements`,
 and `transitionName`. TimePicker and TimeRangePicker use the custom
 container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 

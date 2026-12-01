@@ -215,14 +215,22 @@ keyboard focus to the editor.
 
 `format` accepts a string, an array of allowed formats, a display
 callback, or an object `{ format: 'YYYY-MM-DD', type: 'mask' }`.
-Without `type`, the object acts like a format string. Callback-only
-format makes the input readonly. Date defaults to `YYYY-MM-DD` and
+Without `type`, the object acts like a format string. A callback in the
+first position makes the editor read-only, including with
+`inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
 showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
 reverts on blur. `preserveInvalidOnBlur` retains it.
 `inputReadOnly` sets native readonly while keeping calendar and
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
+
+The input's intrinsic size reserves room for the first format, with a
+minimum of 10 characters for calendar fields or 8 for time fields. Both
+add two characters of room. A display callback is measured with the
+adapter's current date. Both range fields use the same size, and the
+application can still constrain their width with CSS.
+[React measurements](../../../tests/reference/ant-design-picker-field-format-reference.json)
 
 The mask supports `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, and `SSS`
 for date and datetime, RangePicker, TimePicker, and TimeRangePicker.
