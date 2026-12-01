@@ -8496,6 +8496,18 @@
           "note": "Two identical captures of Ant Design 6.6.8 cover built-in date selection when onCalendarChange replaces the handlers or when onCalendarChange or onChange removes the field. Both implementations deliver the reset to the current handlers of a mounted field. Svelte drains a reset raised by its synchronous update after the initiating callback returns. The value and close events finish before the original handler receives the explicit panel update. Removal skips the reset and completes the action without reading a detached calendar cell. Chromium replays the exact callback order and fields against the compiled package and checks callback receivers and diagnostics."
         },
         {
+          "id": "range-action-owner",
+          "title": "Range confirmation and clear during synchronous owner updates",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-range-owner-observation.json",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 and Svelte captures start from a saved date range. Removing the field during the first OK reports that provisional pair and exits. Removal during the final OK or onChange still publishes the full pair and the close request. The Svelte baseline at 7f21e7fd matches the public values but reads disposed derived state during either removal. During clear, React uses the original onClear and current onOpenChange when onChange replaces the handlers. The Svelte baseline uses the replacement onClear."
+        },
+        {
           "id": "extended-api",
           "title": "Time mode and remaining events",
           "state": "partial",
@@ -15563,6 +15575,18 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "The repeated Ant Design 6.6.8 capture covers a built-in time column when onCalendarChange removes the field or replaces its handlers. Native preserves the clock value and callback order. After owner update, a mounted field publishes any reset using its current handler. The explicit panel update retains the initial handler in both scenarios. Chromium checks the full public sequence, receivers, fields, and diagnostics."
+        },
+        {
+          "id": "range-action-owner",
+          "title": "Time range confirmation and clear during synchronous owner updates",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-range-owner-observation.json",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Six repeated profiles cover removal or handler replacement during the first or final TimeRangePicker OK, the final onChange, and clear. Confirmation keeps the dates and hidden units of both time values. Svelte at 7f21e7fd reports derived_inert during removal. A surviving field uses the replacement onClear, whereas React 6.6.8 retains the initiating onClear for the click."
         },
         {
           "id": "advanced-api",
