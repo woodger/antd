@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { expect, it, vi } from 'vitest';
 import { TreeSelect } from '@woodger/antd';
 import registry from '../../porting-registry';
+import hoverObservation from '../../reference/ant-design-tree-select-hover-events-observation.json';
 import pressObservation from '../../reference/ant-design-tree-select-press-events-observation.json';
 import TreeSelectTriggerCase from '../../browser/fixtures/TreeSelectTriggerCase.svelte';
 import { treeSelectTriggerSamples } from '../../browser/fixtures/tree-select-trigger-cases';
@@ -17,12 +18,14 @@ it('pins the independent Source trigger captures and the Space callback observat
   expect(reference.observations.map(entry => entry.id)).toEqual(['readonly-space']);
 });
 
-it('pins the popup press captures to the same upstream release', () => {
+it('pins the press and hover captures to the same upstream release', () => {
   const { version, revision } = registry.upstream;
 
-  expect(pressObservation.reference).toMatchObject({ version, revision });
-  for (const capture of [...pressObservation.react, ...pressObservation.svelte]) {
-    expect(capture.diagnostics).toEqual([]);
+  for (const observation of [pressObservation, hoverObservation]) {
+    expect(observation.reference).toMatchObject({ version, revision });
+    for (const capture of [...observation.react, ...observation.svelte]) {
+      expect(capture.diagnostics).toEqual([]);
+    }
   }
 });
 

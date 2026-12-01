@@ -16999,6 +16999,20 @@
           "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup onMouseDown runs before selection with the popup as currentTarget and the field focused. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
         },
         {
+          "id": "selector-hover-events",
+          "title": "Selector hover across portal and embedded popups",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/select-mouse-boundary.dom.ts",
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-select-hover-events-observation.json",
+            "tests/browser/tree-select/tree-select-hover-events.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "The pinned React captures and package replays cover entry to the option from outside, crossing between the option and selector, and leaving the selector. The public hover callbacks use the selector as currentTarget for body portals, embedded popups and replacement roots. Native authored listeners on the replacement root follow its DOM boundary."
+        },
+        {
           "id": "pointer-toggle",
           "title": "Pointer toggle, clear, touch и сохранение editable input",
           "state": "supported",

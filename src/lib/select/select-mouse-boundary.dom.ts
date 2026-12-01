@@ -1,11 +1,15 @@
 /** Select's public hover boundary excludes its popup wherever the popup is mounted. */
 import { on } from 'svelte/events';
 
-type MouseListener = (event: MouseEvent) => void;
+type MouseBoundaryEvent<Root extends Element> = MouseEvent & { currentTarget: Root; };
+type MouseListener<Root extends Element> = (event: MouseBoundaryEvent<Root>) => void;
 type MouseBoundaryType = 'mouseenter' | 'mouseleave';
 
 /** Expose the boundary event name while forwarding DOM state and cancellation to the original. */
-function boundaryEvent(original: MouseEvent, type: MouseBoundaryType): MouseEvent {
+function boundaryEvent<Root extends Element>(
+  original: MouseBoundaryEvent<Root>,
+  type: MouseBoundaryType
+) {
   const adapted = new Proxy(original, {
     /** DOM getters and methods require the original event as their receiver. */
     get(event, key) {
@@ -20,11 +24,11 @@ function boundaryEvent(original: MouseEvent, type: MouseBoundaryType): MouseEven
 }
 
 /** Observe selector entry and exit without changing native mouseenter and mouseleave listeners. */
-export function connectSelectMouseBoundary(
-  root: Element,
+export function connectSelectMouseBoundary<Root extends Element>(
+  root: Root,
   readPopup: () => HTMLElement | undefined,
-  enter: MouseListener | undefined,
-  leave: MouseListener | undefined
+  enter: MouseListener<Root> | null | undefined,
+  leave: MouseListener<Root> | null | undefined
 ) {
   const view = root.ownerDocument.defaultView;
 
@@ -34,9 +38,14 @@ export function connectSelectMouseBoundary(
       && !popup?.contains(target));
   }
 
+  /** Narrow the event to the registered DOM receiver in its document's realm. */
+  function isMouseEventAtRoot(event: Event): event is MouseBoundaryEvent<Root> {
+    return view !== null && event instanceof view.MouseEvent && event.currentTarget === root;
+  }
+
   /** A bubbling over or out observes the boundary even between descendants of the root. */
   function notify(event: Event) {
-    if (!view || !(event instanceof view.MouseEvent)) {
+    if (!isMouseEventAtRoot(event)) {
       return;
     }
     const entering = event.type === 'mouseover';

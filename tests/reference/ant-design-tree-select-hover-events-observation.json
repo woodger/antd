@@ -1,0 +1,384 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "de6893f6e8d07313165605ae724e0a56956ebc76"
+  },
+  "scenario": "Move the mouse to a tree option, the editor, the option again, outside, the editor, and outside. Start with the popup open in the body, inside the selector, or inside an authored root. Each port was captured twice.",
+  "eventFields": [
+    "listener",
+    "type",
+    "currentTarget region"
+  ],
+  "react": [
+    {
+      "profile": "default",
+      "frames": [
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "option",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "frames": [
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "option",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "raw",
+      "frames": [
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "replacement"
+            ],
+            [
+              "own-enter",
+              "mouseenter",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "option",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "replacement"
+            ],
+            [
+              "own-leave",
+              "mouseleave",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "replacement"
+            ],
+            [
+              "own-enter",
+              "mouseenter",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "replacement"
+            ],
+            [
+              "own-leave",
+              "mouseleave",
+              "replacement"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "default",
+      "frames": [
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "option",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": []
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "frames": [
+        {
+          "action": "option",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "editor",
+          "events": []
+        },
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "selector"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "selector"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "raw",
+      "frames": [
+        {
+          "action": "option",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "replacement"
+            ],
+            [
+              "own-enter",
+              "mouseenter",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "editor",
+          "events": []
+        },
+        {
+          "action": "option",
+          "events": []
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "replacement"
+            ],
+            [
+              "own-leave",
+              "mouseleave",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "editor",
+          "events": [
+            [
+              "enter",
+              "mouseenter",
+              "replacement"
+            ],
+            [
+              "own-enter",
+              "mouseenter",
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "outside",
+          "events": [
+            [
+              "leave",
+              "mouseleave",
+              "replacement"
+            ],
+            [
+              "own-leave",
+              "mouseleave",
+              "replacement"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

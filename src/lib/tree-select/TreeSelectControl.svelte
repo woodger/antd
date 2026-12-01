@@ -38,6 +38,7 @@
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
@@ -379,6 +380,12 @@
       releasePress();
       preserveFocus();
     };
+  });
+  $effect(() => {
+    const selector = root;
+    if (selector && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(selector, () => popup, onMouseEnter, onMouseLeave);
+    }
   });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
@@ -900,9 +907,7 @@
       onkeyup: (event: KeyboardEvent & { currentTarget: EventTarget & RootElement; }) => {
         if (event.key === 'Enter') enterLocked = false;
         onKeyUp?.(event);
-      },
-      ...(Object.hasOwn(componentProps, 'onMouseEnter') ? { onmouseenter: onMouseEnter } : {}),
-      ...(Object.hasOwn(componentProps, 'onMouseLeave') ? { onmouseleave: onMouseLeave } : {})
+      }
     };
     return { attributes: mergeTreeSelectComponentAttributes(attrs, generated,
       own, 'root'), register: registerRoot };
@@ -1592,7 +1597,7 @@
   style:--ant-native-tree-choice-height={`var(--${privateNamespace}-select-height)`}
   style:--ant-native-tree-choice-multi-item-height={`var(--${privateNamespace}-select-multi-item-height)`}
   bind:this={defaultRoot} role="presentation" onmousedown={handleSelectorMouseDown}
-  onmouseenter={onMouseEnter} onmouseleave={onMouseLeave} onclick={event => {
+  onclick={event => {
     if (!isPopupEvent(event)) onClick?.(event);
   }}
   onkeydown={keyboard} onkeyup={event => {

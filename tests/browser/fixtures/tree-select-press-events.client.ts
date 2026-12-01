@@ -6,5 +6,7 @@ const target = document.getElementById('mount');
 if (!target) {
   throw new Error('Missing the TreeSelect press fixture target');
 }
-const profile = new URLSearchParams(location.search).get('profile') ?? 'default';
-mount(Fixture, { target, props: { profile } });
+const query = new URLSearchParams(location.search);
+const profile = query.get('profile') ?? 'default';
+const hover = query.get('hover') === 'true';
+mount(Fixture, { target, props: { profile, hover } });

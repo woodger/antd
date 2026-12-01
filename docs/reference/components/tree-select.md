@@ -139,6 +139,14 @@ embedded popup. A controlled owner can keep it open.
 [Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
 [React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
 
+`onMouseEnter` and `onMouseLeave` track the selector's boundary regardless of
+where the popup is mounted. Moving between the selector and an embedded
+popup produces the same callbacks as moving between the selector and a
+popup in the document body. The replacement root's native `mouseenter` and
+`mouseleave` follow its physical DOM boundary.
+[Hover comparison](../../../tests/browser/tree-select/tree-select-hover-events.spec.ts) ·
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-hover-events-observation.json)
+
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
 callbacks before rerender. Svelte retains idempotent opening.
