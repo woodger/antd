@@ -1,0 +1,284 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "now": "2024-06-19T16:00:00Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "repeat": 2,
+    "svelteBaseline": "6508378ce179b2b3e85f61c5fa39547fe8e2cc05"
+  },
+  "scenario": "Open the start editor of the default date RangePicker without a mode prop. Click the first month header, select July, then select July 22. Record field text and new callbacks at each step.",
+  "viewport": {
+    "width": 1000,
+    "height": 720
+  },
+  "timezone": "UTC",
+  "locale": "en-US",
+  "defaultValue": [
+    "2024-06-15T13:10:18",
+    "2024-06-23T14:26:40"
+  ],
+  "defaultPickerValue": [
+    "2024-06-19T11:00:00",
+    "2024-06-19T11:00:00"
+  ],
+  "needConfirm": true,
+  "previewValue": false,
+  "svelteFixture": {
+    "route": "/?fixture=date-picker-panel-mode",
+    "profile": {
+      "id": "uncontrolled-month",
+      "range": true,
+      "needConfirm": true,
+      "withoutPreview": true
+    }
+  },
+  "react": [
+    {
+      "action": "open",
+      "fields": [
+        "2024-06-15",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "open",
+          true
+        ]
+      ]
+    },
+    {
+      "action": "month header",
+      "fields": [
+        "2024-06-15",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "panel",
+          [
+            "2024-06-19T00:00:00.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "month",
+            "date"
+          ]
+        ]
+      ]
+    },
+    {
+      "action": "pick July",
+      "fields": [
+        "2024-07-19",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "calendar",
+          [
+            "2024-07-19T00:00:00.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "2024-07-19",
+            "2024-06-23"
+          ],
+          {
+            "range": "start"
+          }
+        ],
+        [
+          "picker",
+          [
+            "2024-07-19T00:00:00.000+00:00",
+            "2024-06-19T11:00:00.000+00:00"
+          ],
+          {
+            "source": "panel",
+            "range": "start",
+            "mode": [
+              "month",
+              "date"
+            ]
+          }
+        ],
+        [
+          "picker",
+          [
+            "2024-07-19T00:00:00.000+00:00",
+            "2024-06-19T11:00:00.000+00:00"
+          ],
+          {
+            "source": "panel",
+            "range": "start",
+            "mode": [
+              "month",
+              "date"
+            ]
+          }
+        ],
+        [
+          "panel",
+          [
+            "2024-07-19T00:00:00.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ]
+    },
+    {
+      "action": "pick July 22",
+      "fields": [
+        "2024-07-22",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "calendar",
+          [
+            "2024-07-22T00:00:00.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "2024-07-22",
+            "2024-06-23"
+          ],
+          {
+            "range": "start"
+          }
+        ],
+        [
+          "picker",
+          [
+            "2024-07-22T00:00:00.000+00:00",
+            "2024-06-19T11:00:00.000+00:00"
+          ],
+          {
+            "source": "panel",
+            "range": "start",
+            "mode": [
+              "date",
+              "date"
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "svelte": [
+    {
+      "action": "open",
+      "fields": [
+        "2024-06-15",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "open",
+          true
+        ]
+      ]
+    },
+    {
+      "action": "month header",
+      "fields": [
+        "2024-06-15",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "panel",
+          [
+            "2024-06-15T13:10:18.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "month",
+            "month"
+          ]
+        ]
+      ]
+    },
+    {
+      "action": "pick July",
+      "fields": [
+        "2024-06-15",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "picker",
+          [
+            "2024-07-19T00:00:00.000+00:00",
+            "2024-06-19T11:00:00.000+00:00"
+          ],
+          {
+            "source": "panel",
+            "range": "start",
+            "mode": [
+              "month",
+              "month"
+            ]
+          }
+        ],
+        [
+          "panel",
+          [
+            "2024-06-15T13:10:18.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ]
+    },
+    {
+      "action": "pick July 22",
+      "fields": [
+        "2024-07-22",
+        "2024-06-23"
+      ],
+      "events": [
+        [
+          "calendar",
+          [
+            "2024-07-22T00:00:00.000+00:00",
+            "2024-06-23T14:26:40.000+00:00"
+          ],
+          [
+            "2024-07-22",
+            "2024-06-23"
+          ],
+          {
+            "range": "start"
+          }
+        ],
+        [
+          "picker",
+          [
+            "2024-07-22T00:00:00.000+00:00",
+            "2024-06-19T11:00:00.000+00:00"
+          ],
+          {
+            "source": "panel",
+            "range": "start",
+            "mode": [
+              "date",
+              "date"
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -66,6 +66,12 @@ the initiating handler. The following mode request uses the last mounted
 handler, even when the draft callback removes the picker.
 [Month selection measurements](../../../tests/reference/ant-design-picker-range-mode-owner-observation.json)
 
+With no `mode` prop, the start month header currently reports the month mode
+for both endpoints. The React measurement reports it for the active endpoint
+and updates the draft as soon as the month is selected. Svelte updates the
+draft when a day is selected.
+[Month header measurements](../../../tests/reference/ant-design-range-picker-uncontrolled-month-observation.json)
+
 Order=true sorts the emitted pair when both endpoints are available. Order=false
 preserves positions. Disabled and allowEmpty accept a boolean or [start,end].
 Clearing preserves a disabled endpoint. DisabledDate receives { type, from },
