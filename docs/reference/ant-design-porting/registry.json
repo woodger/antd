@@ -8550,7 +8550,7 @@
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown. Authored popup focus is covered by authored-panel-pointer-focus. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup requests outside closure after blur. Authored popup focus is covered by authored-panel-pointer-focus. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
         },
         {
           "id": "selector-click-owner",
@@ -8585,6 +8585,23 @@
           "note": "The repeated Ant Design 6.6.8 capture covers 62 profiles across calendar and clock editors. Changed nonempty plain input requests open before parsing. Empty and restored display text send no additional open request. The initiating format parses the draft, while publication uses the current listener and display format. Owner removal completes the draft using the last committed state. A valid mask draft publishes before the open request. Erasing a range editor restores its selected endpoint on blur, with allowEmpty covered separately. Native connected blur and scalar source fields are retained in the observations."
         },
         {
+          "id": "editor-blur-close",
+          "title": "Outside focus and picker draft submission",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-blur-owner-observation.json",
+            "tests/browser/fixtures/PickerBlurOwnerFixture.svelte",
+            "tests/browser/picker/picker-blur-owner.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
+        },
+        {
           "id": "authored-panel-pointer-focus",
           "title": "Pointer focus in authored picker popup controls",
           "state": "supported",
@@ -8599,7 +8616,7 @@
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. Outside pointerdown hides the native popover before the outside control receives focus and reports popup blur with null relatedTarget."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. An outside click or tap reports the native blur with its related target before requesting closure."
         },
         {
           "id": "panel-choice-owner",
@@ -15848,6 +15865,22 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared 62-profile capture includes TimePicker, TimeRangePicker, and the DatePicker family in time mode. Changed plain text requests help before draft publication. When opening changes format or replaces handlers, the original format parses the edit and the last rendered handler receives the draft in its current format. A typed time retains the date and mode of its edited range endpoint under the existing Svelte contract. Removal and masked callback order are checked in Chromium."
+        },
+        {
+          "id": "editor-blur-close",
+          "title": "Outside focus and clock draft submission",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-blur-owner-observation.json",
+            "tests/browser/picker/picker-blur-owner.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint."
         },
         {
           "id": "extra-footer-mode",

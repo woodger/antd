@@ -1,5 +1,6 @@
 import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
+import PickerBlurOwnerFixture, { type PickerBlurProfile } from './PickerBlurOwnerFixture.svelte';
 import PickerClickOwnerFixture from './PickerClickOwnerFixture.svelte';
 import PickerInputOwnerFixture, { type PickerInputProfile } from './PickerInputOwnerFixture.svelte';
 import PickerSelectorFixture, {
@@ -41,7 +42,12 @@ else {
     throw new Error('Picker selector fixture requires a profile');
   }
 
-  if (scenario === 'input-owner') {
+  if (scenario === 'blur-owner') {
+    mount(PickerBlurOwnerFixture, {
+      target, props: { profile: JSON.parse(profile) as PickerBlurProfile }
+    });
+  }
+  else if (scenario === 'input-owner') {
     mount(PickerInputOwnerFixture, {
       target, props: { profile: JSON.parse(profile) as PickerInputProfile }
     });

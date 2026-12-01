@@ -79,6 +79,11 @@ an empty info object. Complete clear gives `onChange(null, null)` and
 that initiated clearing, including when `onChange` removes the editor.
 [Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
+On outside dismissal, `onBlur` precedes the close request. With
+`needConfirm={false}`, closing submits the last parsed draft. Returning
+focus before the next frame or holding `open={true}` keeps the draft open.
+[Outside close behavior](date-picker.md#focus-callbacks)
+
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
 selects the nearest allowed unit 300 ms after scrolling. Programmatic

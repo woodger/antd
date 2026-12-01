@@ -42,6 +42,10 @@ moving to the other field. Without needConfirm, column selection is still
 a draft. Finishing the first endpoint moves to the second. Closing after
 that choice can reopen the second panel as in upstream useFocusLock.
 
+Outside dismissal settles a typed endpoint after the clock panel closes.
+All enabled endpoints must finish before the picker submits their values.
+[Outside close behavior](date-picker.md#focus-callbacks)
+
 Escape cancels the calendar draft. Unparsed text with unchanged calendar value
 persists until blur. PreserveInvalidOnBlur controls restoration. AllowEmpty permits
 a null endpoint and Tab confirmation while keeping OK disabled for an empty

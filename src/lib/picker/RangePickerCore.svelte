@@ -594,10 +594,13 @@
     }
   });
   $effect(() => {
+    if (container.processingOutsideClose) {
+      return;
+    }
     const next = visible;
     if (previousVisible && !next) {
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
-      if (!time && !preserveInvalidOnBlur)
+      if (!destroyed && !time && !preserveInvalidOnBlur)
         texts = dateTexts(calendar);
     }
     previousVisible = next;
@@ -701,11 +704,16 @@
         shown = next;
       },
       onDismiss: reason => {
-        if (reason === 'escape') {
-          send(active, 'esc');
-          inputs()[active]?.focus();
+        if (reason === 'outside') {
+          container.scheduleClose(anchor, () => requestOpen(false));
+          return;
         }
-        requestOpen(false);
+
+        send(active, 'esc');
+        if (!destroyed) {
+          inputs()[active]?.focus();
+          requestOpen(false);
+        }
       }
     }));
   });
@@ -955,6 +963,7 @@
     return passed;
   }
   function requestOpen(next: boolean, opened?: boolean) {
+    container.cancelClose();
     if (next && blocked.every(Boolean) || next === (opened ?? visible)) {
       return;
     }
@@ -1231,11 +1240,8 @@
     index: number,
     event: PickerEditorEvent<FocusEvent>
   ) {
-    const erased = texts[index] === '' && calendar[index] !== null;
-    if (!preserveInvalidOnBlur && (erased || (time ? rawInvalid[index] : inputInvalid(index)))) {
-      restoreEditorText(index);
-      if (time) clearClockInputError(index);
-    }
+    if (isPickerFocus(event.relatedTarget)) restoreInvalidEditorText(index);
+
     if (time) {
       (time.onblur ?? time.onBlur)?.(event, { range: index === 1 ? 'end' : 'start' });
     }
@@ -1246,6 +1252,19 @@
       onBlur?.(event, { range: index === 1 ? 'end' : 'start' });
     }
     blurWithin(event);
+  }
+
+  /** Restores a pending edit once that field has lost its focus. */
+  function restoreInvalidEditorText(index: number) {
+    if (preserveInvalidOnBlur) {
+      return;
+    }
+
+    const erased = texts[index] === '' && calendar[index] !== null;
+    if (erased || (time ? rawInvalid[index] : inputInvalid(index))) {
+      restoreEditorText(index);
+      if (time) clearClockInputError(index);
+    }
   }
 
   function restoreEditorText(index: number, settings?: RangeTextSettings) {
@@ -1261,16 +1280,18 @@
     rawInvalid = errors;
   }
 
+  /** A portaled panel and the two editors share the focus boundary. */
+  function isPickerFocus(target: EventTarget | null) {
+    return target instanceof Node && (rootElement?.contains(target) || popup?.contains(target));
+  }
+
   function blurWithin(event: FocusEvent) {
-    if (event.relatedTarget instanceof Node
-      && (rootElement?.contains(event.relatedTarget)
-        || popup?.contains(
-          event.relatedTarget
-        ))) {
+    if (destroyed || isPickerFocus(event.relatedTarget)) {
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
-    queueMicrotask(() => {
+    const blurredEditor = event.target;
+    container.scheduleClose(rootElement, () => {
       // Blur on field removal can finish after the derived refs have been disposed.
       if (destroyed) return;
       const root = rootElement;
@@ -1289,8 +1310,11 @@
         return;
       }
       focused = false;
+      const blurredIndex = inputs().findIndex(editor => editor === blurredEditor);
+      if (blurredIndex >= 0) restoreInvalidEditorText(blurredIndex);
+
       field?.onBlur();
-      requestOpen(false);
+      if (!destroyed) requestOpen(false);
     });
   }
   /** Retains the last mounted mode handler if a preceding callback removes the range. */
@@ -1711,6 +1735,7 @@
     }
   }
   function editorFocus(index: number, event: PickerEditorEvent<FocusEvent>) {
+    container.cancelClose();
     maskInputs[index].focus();
     focusField(index);
     if (destroyed) {
@@ -1780,7 +1805,8 @@
     const context = committedBlur;
     const invalid = context.clockMode ? rawInvalid[index] : renderedInvalid;
     const erased = texts[index] === '' && calendar[index] !== null;
-    if (!destroyed && !context.preserveText && (invalid || erased)) {
+    if (!destroyed && isPickerFocus(event.relatedTarget) && !context.preserveText
+      && (invalid || erased)) {
       restoreEditorText(index, context.textSettings);
       if (context.clockMode) clearClockInputError(index);
     }
@@ -2197,6 +2223,7 @@
   }
   /** In the popup, the event belongs to the current range endpoint. */
   function panelFocusIn(event: DatePickerFocusEvent) {
+    container.cancelClose();
     focused = true;
     if (time) {
       requestOpen(true);

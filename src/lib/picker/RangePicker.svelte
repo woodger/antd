@@ -32,6 +32,8 @@
   let shared = $derived(time && rootTimeProps
     ? { ...timeRangeSharedProps(time), showNow: rootTimeProps.showNow }
     : dateProps && calendarOptions(dateProps));
+  // Updating shared callbacks must keep the owner's original value tuple in the core.
+  let value = $derived(props.value);
   let picker = $state<{
     focus(options?: FocusOptions & { index?: 0 | 1; cursor?: 'start' | 'end' | 'all'; }): void;
     blur(): void;
@@ -75,7 +77,7 @@
   }
 </script>
 
-<RangePickerCore {...shared} {dateOperations} {pickerCallbackOwner} {parseTimeInput}
+<RangePickerCore {...shared} {value} {dateOperations} {pickerCallbackOwner} {parseTimeInput}
   {dateProps} {rootTimeProps}
   {time} {clockFormat}
   bind:nativeElement bind:startInput bind:endInput bind:this={picker} />

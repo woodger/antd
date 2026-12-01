@@ -72,7 +72,7 @@ function readFrame(page: Page) {
   });
 }
 
-/** The direct time aliases report editor events. Outside pointerdown closes the native popup. */
+/** The direct time aliases preserve their existing editor-only focus callbacks. */
 function nativeEvents(profile: PickerAuthoredFocusProfile, frame: SourceFrame) {
   if (profile.kind === 'time') {
     return frame.events.filter(([name, , owner]) => (
@@ -80,19 +80,13 @@ function nativeEvents(profile: PickerAuthoredFocusProfile, frame: SourceFrame) {
     ));
   }
 
-  const [action, target] = frame.step;
+  const [action] = frame.step;
   if (action === 'remove') {
     // Svelte reports the native blur when the focused node leaves the DOM.
     const control = profile.remove === 'footer' ? 'footer-button' : 'panel-button';
     const endpoint = profile.kind === 'range' ? 'end' : null;
     return [...frame.events, ['blur', control, 'popup', null, endpoint]];
   }
-  if ((action === 'click' || action === 'tap') && target === 'outside') {
-    // Hiding the popover blurs the control before the outside button receives focus.
-    const [blur, close] = frame.events;
-    return [close, ['blur', blur[1], blur[2], null, blur[4]]];
-  }
-
   return frame.events;
 }
 

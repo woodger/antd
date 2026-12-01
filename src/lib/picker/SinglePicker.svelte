@@ -573,7 +573,10 @@
       return;
     }
 
-    text = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
+    const rendered = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
+    const keepText = !switchedEditorMode && untrack(() => preserveInvalidOnBlur && !visible
+      && formatPicker(draft, actualLocale.locale, formats) === rendered);
+    if (!keepText) text = rendered;
     draft = mergedValue;
     dirty = false;
     retainedDateSelection = undefined;
@@ -612,6 +615,9 @@
     }
   });
   $effect(() => {
+    if (container.processingOutsideClose) {
+      return;
+    }
     const next = visible;
     if (wasVisible && !next) {
       hoverValue = null;
@@ -622,16 +628,7 @@
         untrack(() => multiplePicker.close(confirm));
       }
       else {
-        untrack(() => {
-          // A controlled close can finish while the editor still owns native focus.
-          const datetimeDraft = open === false && showTime && dirty && draftSource === 'panel';
-          if (retainedDateSelection || datetimeDraft) {
-            dateSelectionInteraction.trigger(0, 'popupClose');
-          }
-          else {
-            dateSelectionInteraction.reset();
-          }
-        });
+        untrack(settleClosedDateSelection);
       }
     }
     wasVisible = next;
@@ -664,10 +661,15 @@
         alignedPlacement = next;
       },
       onDismiss: reason => {
+        if (reason === 'outside') {
+          container.scheduleClose(anchor, () => requestOpen(false));
+          return;
+        }
+
         const keepSelection = !time && retainedDateSelection;
-        const cancelPanel = reason === 'escape' && retainedDateSelection === 'panel';
+        const cancelPanel = retainedDateSelection === 'panel';
         if (time) {
-          dismissTimePanel(reason === 'escape');
+          cancelTimePanel();
         }
         else if (cancelPanel) {
           dateSelectionInteraction.trigger(0, 'esc');
@@ -679,7 +681,7 @@
         else {
           finish(false);
         }
-        if (reason === 'escape' && (!keepSelection || cancelPanel))
+        if (!destroyed && (!keepSelection || cancelPanel))
           input?.focus();
       }
     }));
@@ -714,6 +716,7 @@
     return !disabled && !pickerTimeDisabled(next, rules.timeRules);
   }
   function requestOpen(next: boolean, options?: { preserveDraft?: boolean; opened?: boolean; }) {
+    container.cancelClose();
     if (blocked || (options?.opened ?? visible) === next) {
       return;
     }
@@ -762,12 +765,12 @@
   }
 
   /** When cancelling a selection set, the close event precedes restoring the tags. */
-  function dismissTimePanel(escaped: boolean) {
-    if (escaped && !multipleOptions) {
+  function cancelTimePanel() {
+    if (!multipleOptions) {
       timeInteraction.trigger(0, 'esc');
     }
     requestOpen(false);
-    if (escaped && multipleOptions) {
+    if (multipleOptions) {
       timeInteraction.trigger(0, 'esc');
     }
   }
@@ -819,7 +822,7 @@
       publication.notify?.(next, formatPicker(next, publication.locale, publication.formats));
     }
   }
-  function commit(next: DateType | null, accepted?: DateType | null) {
+  function commit(next: DateType | null, accepted?: DateType | null, keepEditorText = false) {
     if (!time) dateSelectionInteraction.reset();
     if (!time && blocked || next && !valid(next)) {
       return false;
@@ -842,8 +845,30 @@
     dirty = false;
     if (changed)
       onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!destroyed && !time) void tick().then(resetText);
+    if (!destroyed && !time && !keepEditorText) void tick().then(resetText);
     return true;
+  }
+  /** A typed value keeps its editor display even if the owner declines the submitted value. */
+  function submitClosedDraft(_index: number, all: boolean) {
+    if (all) commit(draft, undefined, draftSource === 'input');
+  }
+  /** Rolling back to the same formatted value preserves raw input when the editor opts in. */
+  function settleClosedDateSelection() {
+    if (retainedDateSelection || dirty && draftSource === 'panel') {
+      dateSelectionInteraction.trigger(0, 'popupClose');
+      return;
+    }
+    // Tab can finish the interaction while moving focus to the internal clear button.
+    if (!dirty || dateSelectionInteraction.currentIndex === null) {
+      dateSelectionInteraction.reset();
+      return;
+    }
+
+    const retainText = preserveInvalidOnBlur && draftSource === 'input'
+      && formatPicker(draft, actualLocale.locale, formats) === formattedDateValue;
+    const rawText = text;
+    dateSelectionInteraction.trigger(0, 'popupClose', undefined, submitClosedDraft);
+    if (!destroyed && retainText) text = rawText;
   }
   /** Single-value confirmation replaces the accepted list with one date. */
   function storeDate(next: DateType | null) {
@@ -1653,6 +1678,7 @@
       return;
     }
 
+    container.cancelClose();
     const retainedFocus = onFocus?.bind(callbackOwner);
     if (isPickerInputEvent(event)) {
       onfocus?.(event);
@@ -1679,6 +1705,7 @@
 
   /** Panel descendants use the container as currentTarget, including a custom panel. */
   function panelFocusIn(event: DatePickerFocusEvent) {
+    container.cancelClose();
     focused = true;
     onFocus?.(event, {});
   }
@@ -1745,7 +1772,7 @@
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
-    queueMicrotask(() => {
+    container.scheduleClose(rootElement, () => {
       // A removed component no longer owns focus or the derived editor ref.
       const root = rootElement;
       if (destroyed || !root?.isConnected) {
@@ -1764,24 +1791,20 @@
       }
       focused = false;
       field?.onBlur();
-      if (visible || dirty) {
-        if (!time && retainedDateSelection) {
-          closeDateSelection();
-        }
-        else {
-          finish(false);
-        }
+      if (destroyed) {
+        return;
       }
-      if (time && !preserveInvalidOnBlur) {
+      if (!preserveInvalidOnBlur) {
         text = formatPicker(draft, actualLocale.locale, formats);
-        invalidTimeInput = false;
+        if (time) invalidTimeInput = false;
       }
+      requestOpen(false);
     });
   }
   function resetTimeValue() {
     const changed = !timePickerSameValue(draft, mergedValue);
     setDraft(mergedValue, 'time');
-    if (changed) text = formatPicker(draft, actualLocale.locale, formats);
+    if (!destroyed && changed) text = formatPicker(draft, actualLocale.locale, formats);
     dirty = false;
   }
   function syncTimePickerValue(
@@ -1957,7 +1980,7 @@
     if (time && event.key === 'Escape' && visible) {
       event.preventDefault();
       event.stopPropagation();
-      dismissTimePanel(true);
+      cancelTimePanel();
     }
     else if (time && event.key === 'Tab' && visible) {
       timeInteraction.trigger(0, 'keyboard-submit-weak');

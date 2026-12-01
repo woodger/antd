@@ -48,6 +48,18 @@ composite callbacks when both are supplied. A replacement textarea receives
 the composite callbacks. RangePicker includes the endpoint in `info.range`.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-focus-reference.json)
 
+Leaving the picker requests closure on the next animation frame. Returning
+focus to the editor or panel before that frame keeps the popup open. A
+pointer dismissal and the resulting blur produce one close request, after
+the blur callback. The picker settles the draft after the popup closes.
+The owner can hold `open={true}` to keep editing. With `needConfirm`, closing
+restores the accepted value for an unconfirmed draft. If the owner declines the
+submitted value after typing, the editor retains the displayed draft and
+`value` stays under the owner's control. With
+`preserveInvalidOnBlur`, the editor can retain raw text while the picker
+settles the last parsed value.
+[Outside close measurements](../../../tests/reference/ant-design-picker-blur-owner-observation.json)
+
 ## Editor options
 
 `autoFocus` focuses a newly mounted editor. A closed popup stays closed.

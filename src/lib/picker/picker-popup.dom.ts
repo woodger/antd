@@ -337,6 +337,8 @@ export function connectPickerPopup(
     ...options,
     get interactive() { return options.interactive; },
     placement: 'bottom',
+    // rc-trigger waits for the mouse event after a touch gesture.
+    outsideEvents: 'mouse',
     autoAdjustOverflow: true,
     maxWidth: false,
     anchorWidthVariable: pickerPopupAnchorWidth,

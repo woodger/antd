@@ -88,17 +88,18 @@ function nativeMouseTarget(event: SourceFrame['events'][number]) {
   return name === 'enter' || name === 'leave' ? [name, 'shell', ...details] : event;
 }
 
-/** The native popover dismisses on pointer down, before the editor blurs. */
+/** Restores the native selector boundary and accounts for the focusable multiple editor. */
 function outsideEvents(
   profile: PickerSelectorProfile, events: unknown[][], previous?: SourceFrame
 ) {
-  const blur = profile.multiple ? ['blur', 'multiple', null]
-    : events.find(([name]) => name === 'blur');
   const leave = profile.portalInRoot && previous?.events.find(([name]) => name === 'leave');
+  const eventsWithBlur = profile.multiple ? events.flatMap(event => {
+    const [name, open] = event;
+    return name === 'open' && open === false ? [['blur', 'multiple', null], event] : [event];
+  }) : events;
   return [
     ...(leave ? [nativeMouseTarget(leave)] : []),
-    ...events.filter(([name]) => name !== 'blur'),
-    ...(blur ? [blur] : [])
+    ...eventsWithBlur
   ];
 }
 
