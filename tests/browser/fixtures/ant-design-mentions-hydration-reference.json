@@ -6,888 +6,221 @@
   "react": "18.3.1",
   "server": "react-dom-server-legacy.browser.production.min.js in a DOM-free context",
   "repeat": 2,
+  "chromium": "158.0.8127.36",
   "cases": [
     {
       "profile": "default-backward",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "controlled-backward",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @Xi"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @Xi"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "default-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @aliX",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          11,
-          11,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @aliX"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @bob","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":null,"formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":null,"formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "controlled-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @aliX"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @bob","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @aliX"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @aliX"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "count-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @aliX",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          11,
-          11,
-          "forward"
-        ],
-        "counter": "11 / 20",
-        "events": [
-          "Draft @aliX"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @bob","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":"11 / 20","formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":"11 / 20","formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "count-backward",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": "9 / 20",
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "default-unfocused",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "default-shadow",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "default-unfocused-shadow",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "controlled-closed-shadow",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @Xi"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["Draft @Xi"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "count-unfocused-closed-shadow",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": "9 / 20",
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "default-detached",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "count-detached",
-      "before": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "10 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @Xi",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": "9 / 20",
-        "events": [
-          "Draft @Xi"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @Xi","defaultValue":"Draft @Xi","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xi","events":["Draft @Xi"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "count-empty-detached",
-      "before": {
-        "value": "",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          0,
-          0,
-          "backward"
-        ],
-        "counter": "0 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          0,
-          0,
-          "backward"
-        ],
-        "counter": "0 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "X",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          1,
-          1,
-          "forward"
-        ],
-        "counter": "1 / 20",
-        "events": [
-          "X"
-        ],
-        "errors": []
-      }
+      "before": {"value":"","defaultValue":"","sameEditor":true,"focused":false,"selection":[0,0,"backward"],"counter":"0 / 20","formData":"","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"","defaultValue":"","sameEditor":true,"focused":false,"selection":[0,0,"backward"],"counter":"0 / 20","formData":"","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":"0 / 20","formData":"","events":[],"focusEvents":[""],"errors":[]},
+      "edited": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"1 / 20","formData":"X","events":["X"],"focusEvents":[""],"errors":[]},
+      "reset": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"1 / 20","formData":"X","events":["X"],"focusEvents":[""],"errors":[]}
     },
     {
       "profile": "default-detached-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @ali",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          10,
-          10,
-          "forward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "Draft @aliX",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          11,
-          11,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "Draft @aliX"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @bob","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":null,"formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @aliX","defaultValue":"Draft @aliX","sameEditor":true,"focused":true,"selection":[11,11,"forward"],"counter":null,"formData":"Draft @aliX","events":["Draft @aliX"],"focusEvents":["Draft @ali"],"errors":[]}
     },
     {
       "profile": "default-multiline",
-      "before": {
-        "value": "\n</textarea>&\nDraft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "\n</textarea>&\nDraft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "\n</textXea>&\nDraft @ali",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          8,
-          8,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "\n</textXea>&\nDraft @ali"
-        ],
-        "errors": []
-      }
+      "before": {"value":"\n</textarea>&\nDraft @ali","defaultValue":"\n</textarea>&\nDraft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"\n</textarea>&\nDraft @ali","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"\n</textarea>&\nDraft @ali","defaultValue":"\n</textarea>&\nDraft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"\n</textarea>&\nDraft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"\n</textarea>&\nDraft @ali","defaultValue":"\n</textarea>&\nDraft @ali","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"\n</textarea>&\nDraft @ali","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"\n</textXea>&\nDraft @ali","defaultValue":"\n</textXea>&\nDraft @ali","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"\n</textXea>&\nDraft @ali","events":["\n</textXea>&\nDraft @ali"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"\n</textXea>&\nDraft @ali","defaultValue":"\n</textXea>&\nDraft @ali","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"\n</textXea>&\nDraft @ali","events":["\n</textXea>&\nDraft @ali"],"focusEvents":[],"errors":[]}
     },
     {
       "profile": "default-empty-detached",
-      "before": {
-        "value": "",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          0,
-          0,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          0,
-          0,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "X",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          1,
-          1,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "X"
-        ],
-        "errors": []
-      }
-    }
-  ],
-  "emptyDraftObservations": [
-    {
-      "profile": "controlled-empty-detached-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          0,
-          0,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "X"
-        ],
-        "errors": []
-      }
-    },
-    {
-      "profile": "count-empty-detached-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "0 / 20",
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": "0 / 20",
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "X",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          1,
-          1,
-          "forward"
-        ],
-        "counter": "1 / 20",
-        "events": [
-          "X"
-        ],
-        "errors": []
-      }
+      "before": {"value":"","defaultValue":"","sameEditor":true,"focused":false,"selection":[0,0,"backward"],"counter":null,"formData":"","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"","defaultValue":"","sameEditor":true,"focused":false,"selection":[0,0,"backward"],"counter":null,"formData":"","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":[],"focusEvents":[""],"errors":[]},
+      "edited": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":[""],"errors":[]},
+      "reset": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":[""],"errors":[]}
     },
     {
       "profile": "default-empty-detached-edited",
-      "before": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "hydrated": {
-        "value": "Draft @bob",
-        "sameEditor": true,
-        "focused": false,
-        "selection": [
-          7,
-          9,
-          "backward"
-        ],
-        "counter": null,
-        "events": [],
-        "errors": []
-      },
-      "edited": {
-        "value": "X",
-        "sameEditor": true,
-        "focused": true,
-        "selection": [
-          1,
-          1,
-          "forward"
-        ],
-        "counter": null,
-        "events": [
-          "X"
-        ],
-        "errors": []
-      }
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":[],"focusEvents":["Draft @bob"],"errors":[]},
+      "edited": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":["Draft @bob"],"errors":[]},
+      "reset": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":["Draft @bob"],"errors":[]}
+    },
+    {
+      "profile": "controlled-empty-detached-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":[],"focusEvents":["Draft @bob"],"errors":[]},
+      "edited": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":["X"],"focusEvents":["Draft @bob"],"errors":[]},
+      "reset": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":["X"],"focusEvents":["Draft @bob"],"errors":[]}
+    },
+    {
+      "profile": "count-empty-detached-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"0 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":"0 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":"0 / 20","formData":"","events":[],"focusEvents":["Draft @bob"],"errors":[]},
+      "edited": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"1 / 20","formData":"X","events":["X"],"focusEvents":["Draft @bob"],"errors":[]},
+      "reset": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"1 / 20","formData":"X","events":["X"],"focusEvents":["Draft @bob"],"errors":[]}
+    },
+    {
+      "profile": "default-empty-focused-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @Xb","defaultValue":"Draft @Xb","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xb","events":["Draft @Xb"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @Xb","defaultValue":"Draft @Xb","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":null,"formData":"Draft @Xb","events":["Draft @Xb"],"focusEvents":[],"errors":[]}
+    },
+    {
+      "profile": "controlled-empty-closed-shadow-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":["Draft @Xb"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":["Draft @Xb"],"focusEvents":[],"errors":[]}
+    },
+    {
+      "profile": "count-empty-focused-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"0 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"0 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":true,"selection":[7,9,"backward"],"counter":"0 / 20","formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "edited": {"value":"Draft @Xb","defaultValue":"Draft @Xb","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xb","events":["Draft @Xb"],"focusEvents":[],"errors":[]},
+      "reset": {"value":"Draft @Xb","defaultValue":"Draft @Xb","sameEditor":true,"focused":true,"selection":[8,8,"forward"],"counter":"9 / 20","formData":"Draft @Xb","events":["Draft @Xb"],"focusEvents":[],"errors":[]}
+    },
+    {
+      "profile": "default-empty-props-edited",
+      "before": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "activated": {"value":"Draft @bob","defaultValue":"","sameEditor":true,"focused":false,"selection":[7,9,"backward"],"counter":null,"formData":"Draft @bob","events":[],"focusEvents":[],"errors":[]},
+      "updated": {"value":"","defaultValue":"","sameEditor":true,"focused":false,"selection":[0,0,"forward"],"counter":null,"formData":"","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"","defaultValue":"","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"","events":[],"focusEvents":[""],"errors":[]},
+      "edited": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":[""],"errors":[]},
+      "reset": {"value":"X","defaultValue":"X","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"X","events":["X"],"focusEvents":[""],"errors":[]}
+    },
+    {
+      "profile": "default-csr",
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[0,0,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"XDraft @ali","defaultValue":"XDraft @ali","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"XDraft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"XDraft @ali","defaultValue":"XDraft @ali","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":null,"formData":"XDraft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]}
+    },
+    {
+      "profile": "controlled-csr",
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[0,0,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":null,"formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[10,10,"forward"],"counter":null,"formData":"Draft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]}
+    },
+    {
+      "profile": "count-csr",
+      "activated": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":false,"selection":[0,0,"forward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":[],"errors":[]},
+      "focused": {"value":"Draft @ali","defaultValue":"Draft @ali","sameEditor":true,"focused":true,"selection":[0,0,"forward"],"counter":"10 / 20","formData":"Draft @ali","events":[],"focusEvents":["Draft @ali"],"errors":[]},
+      "edited": {"value":"XDraft @ali","defaultValue":"XDraft @ali","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"11 / 20","formData":"XDraft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]},
+      "reset": {"value":"XDraft @ali","defaultValue":"XDraft @ali","sameEditor":true,"focused":true,"selection":[1,1,"forward"],"counter":"11 / 20","formData":"XDraft @ali","events":["XDraft @ali"],"focusEvents":["Draft @ali"],"errors":[]}
     }
   ]
 }

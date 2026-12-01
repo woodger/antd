@@ -25,6 +25,7 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getInlineZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from '../input/input-count.engine';
+  import { createNativeTextareaValue } from '../input/textarea-value.svelte';
   import { mergeComponentSemantics } from '../style/semantic-style.engine';
   import { getInlineStyleDeclarations, serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
@@ -125,7 +126,6 @@
   const feedback = useFormFeedback();
   const compact = useCompact();
   const generated = $props.id();
-  const isClient = typeof document !== 'undefined';
   let internalValue = $state(untrack(() => value ?? defaultValue));
   let text = $derived(value ?? internalValue);
   let maximum = $derived(maxLength ?? attributes.maxlength ?? undefined);
@@ -261,45 +261,56 @@
       if (optionId !== undefined) return optionId;
     }
   });
-  const editorAttributes = $derived({
-    ...attributes,
-    'data-ant-mentions-textarea': true,
-    id: controlId,
-    name: name ?? field?.name,
-    rows: attributes.rows ?? 1,
-    maxlength: maximum,
-    class: [
-      `${componentPrefix}-textarea`,
-      config.direction === 'rtl' && `${componentPrefix}-textarea-rtl`,
-      !counterVisible && counter.exceeded && 'rc-textarea-out-of-range',
-      semantics.classes.textarea
-    ],
-    style: textareaStyle,
-    dir: attributes.dir ?? config.direction,
-    readonly,
-    disabled: blocked,
-    required: attributes.required ?? field?.required,
-    role: 'combobox',
-    'aria-expanded': visible,
-    ...(attributes.autofocus !== undefined || autoFocus !== undefined
-      ? { autofocus: attributes.autofocus ?? autoFocus } : {}),
-    'aria-autocomplete': 'list',
-    'aria-haspopup': 'listbox',
-    'aria-controls': controlledMenus,
-    'aria-activedescendant': activeMenuOptionId,
-    'aria-label': attributes['aria-label'] ?? field?.label,
-    'aria-invalid': field?.invalid || resolvedStatus === 'error'
-      || attributes['aria-invalid'] || undefined,
-    'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
-      .join(' ') || undefined,
-    oninput: publishEditorInput,
-    onkeydown: handleKeydown,
-    onkeyup: handleKeyup,
-    oncompositionstart: handleCompositionStart,
-    oncompositionend: handleCompositionEnd,
-    onfocus: handleFocus,
-    onblur: handleBlur
-  } satisfies HTMLTextareaAttributes);
+  const editorAttributes = $derived.by(() => {
+    const { defaultvalue: _nativeDefault, ...nativeAttributes } = attributes;
+    return {
+      ...nativeAttributes,
+      'data-ant-mentions-textarea': true,
+      id: controlId,
+      name: name ?? field?.name,
+      rows: attributes.rows ?? 1,
+      maxlength: maximum,
+      class: [
+        `${componentPrefix}-textarea`,
+        config.direction === 'rtl' && `${componentPrefix}-textarea-rtl`,
+        !counterVisible && counter.exceeded && 'rc-textarea-out-of-range',
+        semantics.classes.textarea
+      ],
+      style: textareaStyle,
+      dir: attributes.dir ?? config.direction,
+      readonly,
+      disabled: blocked,
+      required: attributes.required ?? field?.required,
+      role: 'combobox',
+      'aria-expanded': visible,
+      ...(attributes.autofocus !== undefined || autoFocus !== undefined
+        ? { autofocus: attributes.autofocus ?? autoFocus } : {}),
+      'aria-autocomplete': 'list',
+      'aria-haspopup': 'listbox',
+      'aria-controls': controlledMenus,
+      'aria-activedescendant': activeMenuOptionId,
+      'aria-label': attributes['aria-label'] ?? field?.label,
+      'aria-invalid': field?.invalid || resolvedStatus === 'error'
+        || attributes['aria-invalid'] || undefined,
+      'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
+        .join(' ') || undefined,
+      oninput: publishEditorInput,
+      onkeydown: handleKeydown,
+      onkeyup: handleKeyup,
+      oncompositionstart: handleCompositionStart,
+      oncompositionend: handleCompositionEnd,
+      onfocus: handleFocus,
+      onblur: handleBlur
+    } satisfies HTMLTextareaAttributes;
+  });
+  const nativeEditorValue = createNativeTextareaValue(
+    () => text,
+    () => attributes.defaultvalue,
+    () => {
+      void editorFocused;
+      void editorAttributes;
+    }
+  );
   const menuOwner: MentionsListboxOwner = {
     get id() { return controlId; },
     get active() { return active; },
@@ -546,29 +557,6 @@
   function change(next: string) {
     internalValue = next;
     onChange?.(next);
-  }
-
-  /** Renders the native default and accounts for the line break stripped when parsing SSR HTML. */
-  function editorBody(keepNativeDefault: boolean) {
-    if (isClient) {
-      return keepNativeDefault ? text : '';
-    }
-    return text.startsWith('\n') ? '\n' + text : text;
-  }
-
-  /** Keeps an untouched empty editor's selection while initializing its live value. */
-  function syncEditorValue(element: HTMLTextAreaElement, keepNativeDefault = false) {
-    let initialized = false;
-    $effect(() => {
-      const next = text;
-      if (initialized || next !== '' || element.value !== next) {
-        element.value = next;
-      }
-      if (keepNativeDefault && element.defaultValue !== next) {
-        element.defaultValue = next;
-      }
-      initialized = true;
-    });
   }
 
   function publishEditorInput(event: EditorEvent) {
@@ -879,23 +867,23 @@
       semantics.classes.root
     ]}>
   {#snippet editorControl()}
-    {@const keepNativeDefault = untrack(() => count !== undefined)}
-    {#if untrack(() => text === '')}
+    {@const initial = untrack(nativeEditorValue.prepare)}
+    {#if initial.value === ''}
       <!-- Appending a hydration marker to an empty textarea resets its selection direction. -->
       <textarea
         {...editorAttributes}
         bind:this={editor}
-        {@attach element => syncEditorValue(element, keepNativeDefault)}
+        {@attach nativeEditorValue.connect}
       ></textarea>
     {:else}
       <!-- A literal textarea loses its SSR text before Svelte initializes its value. -->
       <svelte:element
         this={'textarea'}
         {...editorAttributes}
-        {...(isClient && !keepNativeDefault ? { value: text } : {})}
+        {...initial.valueAttributes}
         bind:this={editor}
-        {@attach keepNativeDefault ? syncEditorValue : undefined}
-      >{editorBody(keepNativeDefault)}</svelte:element>
+        {@attach nativeEditorValue.connect}
+      >{initial.body}</svelte:element>
     {/if}
   {/snippet}
   {#key editorGeneration}

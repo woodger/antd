@@ -222,12 +222,19 @@ Hydration preserves the textarea and its focus. If the text matches
 the initial value, selection endpoints and direction are preserved
 in the document, in open or closed shadow roots, and in detached
 containers. When a field with nonempty initial text has been edited,
-React and Svelte restore the initial value. Svelte also restores an
-empty initial value. React preserves the draft at hydration in the
-detached empty-field cases. The first keyboard edit after connecting
-and focusing those fields produces the same callback value. The server
-preserves a leading line break and renders markup characters as
-textarea text. [React hydration measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
+hydration restores the initial value. With the default reset behavior,
+an initially empty field retains its draft at hydration. The first edit
+uses that draft and selection when the editor already has focus. A new
+focus passes the draft to `onFocus` before restoring the empty value.
+A native attribute update such as a new placeholder also restores the
+configured text. The server preserves a leading line break and renders
+markup characters as textarea text.
+
+On client mount, the caret starts before the initial text when that
+text also supplies the browser reset value. A native `form.reset()`
+uses the current accepted text and updates `FormData` in the same call.
+An explicit `defaultvalue` supplies a separate reset value. The reset
+leaves change callbacks idle. [React editor measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
 [Selection tests](../../../tests/browser/mentions/mentions-hydration.spec.ts)
 
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)

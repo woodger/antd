@@ -18,7 +18,8 @@
     resolveTextAreaClear,
     textAreaResizeStyle
   } from './textarea.engine';
-  import { createTextAreaMeasure, initializeTextAreaValue, textAreaChangeEvent } from './textarea.dom';
+  import { createTextAreaMeasure, textAreaChangeEvent } from './textarea.dom';
+  import { createNativeTextareaValue } from './textarea-value.svelte';
   import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -94,7 +95,6 @@
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const initialDefault = untrack(() => defaultValue);
-  const isClient = typeof document !== 'undefined';
   const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
   let useDefault = $state(true);
   let focused = $state(false);
@@ -107,8 +107,6 @@
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
   let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
-  let explicitResetValue = $derived(attributes.defaultvalue);
-  let resetValue = $derived(explicitResetValue === undefined ? text : explicitResetValue);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
 
@@ -259,6 +257,14 @@
       ]
     } satisfies HTMLTextareaAttributes;
   });
+  const nativeEditorValue = createNativeTextareaValue(
+    () => text,
+    () => attributes.defaultvalue,
+    () => {
+      void focused;
+      void editorAttributes;
+    }
+  );
 
   $effect(() => {
     rootElement = wrapper ?? nativeElement;
@@ -307,52 +313,6 @@
     removeMouseUp?.();
     rootElement = undefined;
   });
-
-  /** Prepares the text body once per editor and primes the live value for a distinct reset. */
-  function prepareEditor() {
-    const value = text;
-    if (!isClient) {
-      // The parser removes the first line break immediately after the opening textarea tag.
-      const body = value.startsWith('\n') ? '\n' + value : value;
-      return { value, body, valueAttributes: {} };
-    }
-
-    const body = String(resetValue);
-    const valueAttributes = body === value ? {} : { value };
-    return { value, body, valueAttributes };
-  }
-
-  /** Reconciles the live value and native reset value for the lifetime of this textarea. */
-  function connectEditor(element: HTMLTextAreaElement) {
-    let previous: { value: string; reset: string; retainedDraft: boolean; } | undefined;
-    $effect(() => {
-      const value = text;
-      const reset = String(resetValue);
-      let retainedDraft = false;
-
-      if (!previous) {
-        retainedDraft = value === '' && explicitResetValue === undefined && element.value !== '';
-        if (retainedDraft) {
-          // An empty SSR field keeps a prehydration draft until the first edit, focus, or update.
-          void focused;
-          void editorAttributes;
-        }
-        else {
-          initializeTextAreaValue(element, value, reset);
-        }
-      }
-      else {
-        if (reset !== previous.reset) {
-          element.defaultValue = reset;
-        }
-        if ((value !== previous.value || previous.retainedDraft) && element.value !== value) {
-          element.value = value;
-        }
-      }
-
-      previous = { value, reset, retainedDraft };
-    });
-  }
 
   function publish(event: Event, raw: string, legacy = false) {
     const element = nativeElement;
@@ -461,10 +421,11 @@
 </style>
 
 {#snippet control()}
-  {@const initial = untrack(prepareEditor)}
+  {@const initial = untrack(nativeEditorValue.prepare)}
   {#if initial.value === ''}
     <!-- A hydration marker inside an empty textarea changes its selection direction. -->
-    <textarea {...editorAttributes} bind:this={nativeElement} {@attach connectEditor}></textarea>
+    <textarea {...editorAttributes} bind:this={nativeElement}
+      {@attach nativeEditorValue.connect}></textarea>
   {:else}
     <!-- A literal textarea loses its SSR text before Svelte initializes its value. -->
     <svelte:element
@@ -472,7 +433,7 @@
       {...editorAttributes}
       {...initial.valueAttributes}
       bind:this={nativeElement}
-      {@attach connectEditor}
+      {@attach nativeEditorValue.connect}
     >{initial.body}</svelte:element>
   {/if}
 {/snippet}

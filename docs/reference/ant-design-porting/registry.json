@@ -11309,6 +11309,7 @@
           "evidence": [
             "src/lib/input/TextArea.svelte",
             "src/lib/input/textarea.dom.ts",
+            "src/lib/input/textarea-value.svelte.ts",
             "tests/browser/fixtures/ant-design-textarea-hydration-reference.json",
             "tests/browser/input/textarea-hydration.spec.ts",
             "tests/browser/input/input-native-reset.spec.ts",
@@ -12238,16 +12239,17 @@
         },
         {
           "id": "editor-hydration",
-          "title": "Text selection and first input during textarea hydration",
-          "state": "partial",
+          "title": "Textarea hydration, first edit, and native form reset",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/Mentions.svelte",
+            "src/lib/input/textarea-value.svelte.ts",
             "tests/browser/mentions/mentions-hydration.spec.ts",
             "tests/browser/fixtures/ant-design-mentions-hydration-reference.json",
             "docs/reference/components/mentions.md"
           ],
-          "note": "Seventeen twice-repeated Ant Design 6.6.8 UMD profiles use React 18.3.1 SSR in a DOM-free context. Strict Svelte hydration matches textarea identity, value, focus, selection endpoints and direction, the counter, and the first keyboard edit and onChange. Profiles cover controlled and default text, empty and multiline values, prehydration edits, open and closed shadow roots with and without editor focus, and detached targets. Native cases also cover a generated id and same-id fields in other trees or present during CSR. Three additional detached cases with empty initial text retain the prehydration draft in React at the hydration checkpoint. Svelte restores its initial empty value. The first keyboard edit after attachment and focus matches in those cases."
+          "note": "Twenty-seven twice-repeated Ant Design 6.6.8 UMD profiles use React 18.3.1 and DOM-free SSR. They preserve the previous selection measurements and add defaultValue, the onFocus value, and synchronous native reset and FormData. Controlled, default, and counted fields cover document, open and closed shadow roots, detached targets, and client mount. An empty server field retains its prehydration draft. Newly acquired focus delivers it to onFocus before restoring the configured value. Existing focus keeps the draft and selection for the first edit. A placeholder update restores the configured value while focus remains outside. Local cases cover explicit defaultvalue, generated ids, and same-id editors in separate trees or present during CSR. TextArea and Mentions share the native value connection."
         },
         {
           "id": "popup-appearance",

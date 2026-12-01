@@ -16,7 +16,7 @@ host.addEventListener('activate-mentions-hydration', event => {
   }
 
   const props = { profile };
-  if (profile === 'csr') {
+  if (profile.endsWith('csr')) {
     mount(Fixture, { target, props });
   }
   else {

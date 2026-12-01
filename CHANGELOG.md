@@ -17,6 +17,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Preserve Mentions text selection through hydration in shadow roots and detached containers,
   including values with an initial line break.
 - Preserve TextArea selection and leading line breaks through hydration and keep native form reset.
+- Retain Mentions drafts during hydration and synchronize the textarea's native form reset value.
 
 ## [0.1.3]
 
