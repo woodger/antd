@@ -8511,7 +8511,7 @@
         },
         {
           "id": "scalar-replacement-owner",
-          "title": "Replacement single-value date selection during synchronous draft updates",
+          "title": "Replacement single-value date panel callbacks during synchronous owner updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -8520,7 +8520,7 @@
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/date-picker.md"
           ],
-          "note": "Eight repeated Ant Design 6.6.8 profiles cover replacement date, month, and datetime selection with explicit or automatic confirmation and controlled pickerValue. The initiating date handler and the last mounted mode handler are retained. Automatic submission reports value and close before panel even when the draft callback removes the field. Chromium checks the event order, callback receivers, editor text, focus, native panel blur, and diagnostics."
+          "note": "Eight repeated Ant Design 6.6.8 profiles cover replacement date, month, and datetime selection with explicit or automatic confirmation and controlled pickerValue. The initiating date handler and the last mounted mode handler are retained. Automatic submission reports value and close before panel even when the draft callback removes the field. Four further profiles cover view date and explicit mode requests when onPickerValueChange replaces the handlers or removes the field. Chromium checks the event order, callback receivers, editor text, focus, native panel blur, and diagnostics."
         },
         {
           "id": "range-action-owner",
@@ -8583,7 +8583,7 @@
         },
         {
           "id": "range-replacement-owner",
-          "title": "Replacement date range selection during synchronous draft updates",
+          "title": "Replacement date range panel callbacks during synchronous owner updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -8593,7 +8593,7 @@
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Eight repeated Ant Design 6.6.8 profiles cover replacement date, month, and datetime panels, controlled pickerValue, automatic submission, and a locked endpoint. The initiating date handler and the last mounted mode handler are retained. The replay checks value and close callbacks on final removal, both endpoint values, authored focus and blur, and the absence of disposed reactive reads."
+          "note": "Eight repeated Ant Design 6.6.8 profiles cover replacement date, month, and datetime panels, controlled pickerValue, automatic submission, and a locked endpoint. The initiating date handler and the last mounted mode handler are retained. The replay checks value and close callbacks on final removal, both endpoint values, authored focus and blur, and the absence of disposed reactive reads. Four navigation profiles cover explicit mode requests and the second panel offset for the end field."
         },
         {
           "id": "extended-api",
@@ -15664,7 +15664,7 @@
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
-          "note": "The repeated Ant Design 6.6.8 capture covers a built-in time column when onCalendarChange removes the field, replaces its handlers, or accepts a controlled pickerValue. After the owner's update, a mounted field calculates any reset against the current panel date and handler. The explicit panel event retains the initial handler and full clock value. Two replacement time panel traces cover synchronous handler replacement and removal. Chromium checks the callback sequence, receivers, fields, and diagnostics."
+          "note": "The repeated Ant Design 6.6.8 capture covers a built-in time column when onCalendarChange removes the field, replaces its handlers, or accepts a controlled pickerValue. After the owner's update, a mounted field calculates any reset against the current panel date and handler. The explicit panel event retains the initial handler and full clock value. Six replacement time panel traces cover selection, navigation, and explicit mode changes. Replacing the handlers during navigation leaves the viewed time intact. Chromium checks the callback sequence, receivers, fields, and diagnostics."
         },
         {
           "id": "range-action-owner",
@@ -15692,7 +15692,7 @@
             "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved. Two additional replacement time panel traces cover synchronous handler replacement and removal."
+          "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved. Six replacement time panel traces cover selection, navigation, and explicit mode changes, including synchronous handler replacement and removal while navigating the end field."
         },
         {
           "id": "advanced-api",

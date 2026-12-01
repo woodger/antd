@@ -118,6 +118,10 @@ uses its initiating handler even if `onCalendarChange` replaces the handlers
 or removes the field.
 [Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
 
+When the replacement navigates, replacing callbacks in `onPickerValueChange`
+preserves the viewed time. The following `onPanelChange` uses the current
+handler while mounted and the last mounted handler if the picker was removed.
+
 The accessibility adaptation uses native unit buttons, arrows, Home and End,
 ArrowDown from input, Enter and Tab, and Escape with focus restoration.
 Popup uses the library's native popover lifecycle. All four picker components

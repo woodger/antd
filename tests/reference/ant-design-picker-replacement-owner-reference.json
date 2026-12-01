@@ -9,7 +9,8 @@
     "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
     "repeat": 2,
     "rangeCaptureSha256": "88b6022e0aa5c7ba9bded29b6c755bfb832d737beacbe9729c6b54bda7bf3f8a",
-    "scalarCaptureSha256": "5137cd857858dbf0138a6004160ba93325f80f2661a1ba8b1812700bdf4c3440"
+    "scalarCaptureSha256": "5137cd857858dbf0138a6004160ba93325f80f2661a1ba8b1812700bdf4c3440",
+    "navigationCaptureSha256": "2f1f254e508b8c215bf9f784a3333ad5341d6a0675bcc140051ca24a82809497"
   },
   "rangeScenario": "Select through a replacement date, month, datetime, or time panel. The owner replaces its handlers, accepts the draft as controlled pickerValue, or removes the picker from onCalendarChange. Automatic date confirmation is captured with both endpoints and with the end locked. The mouse sequence and callback order were captured twice from the pinned UMD.",
   "range": [
@@ -1102,6 +1103,715 @@
       ],
       "fields": [],
       "open": false,
+      "diagnostics": {}
+    }
+  ],
+  "navigationScenario": "Navigate or request a mode with a view date from an authored panel. The public panel date callback replaces the handlers or removes the picker using flushSync. The range navigation originates in the second calendar while the end editor is active. React keeps the mode callback of the last mounted owner. In time mode a year-only change does not publish a second panel date.",
+  "navigation": [
+    {
+      "profile": "date:panel-custom-navigation:replace",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "date",
+          null
+        ],
+        [
+          "mode",
+          1,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-19"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:panel-custom-navigation:unmount",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2024-07-19 00:00:00",
+          "panel",
+          "date",
+          null
+        ],
+        [
+          "mode",
+          0,
+          "2024-07-19 00:00:00",
+          "date"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:panel-custom-mode:replace",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2025-06-19 00:00:00",
+          "panel",
+          "date",
+          null
+        ],
+        [
+          "mode",
+          1,
+          "2025-06-19 00:00:00",
+          "month"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-19"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "date:panel-custom-mode:unmount",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2025-06-19 00:00:00",
+          "panel",
+          "date",
+          null
+        ],
+        [
+          "mode",
+          0,
+          "2025-06-19 00:00:00",
+          "month"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "range:panel-custom-navigation:replace",
+      "actions": [
+        "open-end",
+        "navigate-second"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10"
+          ],
+          "reset",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-07-19 00:00:00"
+          ],
+          "panel",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          1,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-19 00:00:00"
+          ],
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-19"
+        ],
+        [
+          "end",
+          "2024-06-24"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 2,
+      "diagnostics": {}
+    },
+    {
+      "profile": "range:panel-custom-navigation:unmount",
+      "actions": [
+        "open-end",
+        "navigate-second"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10"
+          ],
+          "reset",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-07-19 00:00:00"
+          ],
+          "panel",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-08-19 00:00:00"
+          ],
+          [
+            "date",
+            "date"
+          ]
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "range:panel-custom-mode:replace",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10"
+          ],
+          "reset",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-19 00:00:00"
+          ],
+          "panel",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          1,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-19 00:00:00"
+          ],
+          [
+            "date",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-19"
+        ],
+        [
+          "end",
+          "2024-06-24"
+        ]
+      ],
+      "open": true,
+      "focus": "BODY",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "range:panel-custom-mode:unmount",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10"
+          ],
+          "reset",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-19 00:00:00"
+          ],
+          "panel",
+          [
+            "date",
+            "date"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-19 00:00:00"
+          ],
+          [
+            "date",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:panel-custom-navigation:replace",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-19 11:09:10",
+          "panel",
+          "time",
+          null
+        ],
+        [
+          "mode",
+          1,
+          "2024-06-19 11:09:10",
+          "time"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:panel-custom-navigation:unmount",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          "2024-06-19 11:09:10",
+          "panel",
+          "time",
+          null
+        ],
+        [
+          "mode",
+          0,
+          "2024-06-19 11:09:10",
+          "time"
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:panel-custom-mode:replace",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          "2025-06-19 08:09:10",
+          "month"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time:panel-custom-mode:unmount",
+      "actions": [
+        "open",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          "2025-06-19 08:09:10",
+          "month"
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time-range:panel-custom-navigation:replace",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-24 11:19:20"
+          ],
+          "panel",
+          [
+            "time",
+            "time"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          1,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-24 11:19:20"
+          ],
+          [
+            "time",
+            "time"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ],
+        [
+          "end",
+          "18:19:20"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time-range:panel-custom-navigation:unmount",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "panel",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-24 11:19:20"
+          ],
+          "panel",
+          [
+            "time",
+            "time"
+          ],
+          "end"
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2024-06-24 11:19:20"
+          ],
+          [
+            "time",
+            "time"
+          ]
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "focus": "BODY",
+      "panels": 0,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time-range:panel-custom-mode:replace",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-24 18:19:20"
+          ],
+          [
+            "time",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ],
+        [
+          "end",
+          "18:19:20"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
+      "diagnostics": {}
+    },
+    {
+      "profile": "time-range:panel-custom-mode:unmount",
+      "actions": [
+        "open-end",
+        "navigate"
+      ],
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "mode",
+          0,
+          [
+            "2024-06-19 08:09:10",
+            "2025-06-24 18:19:20"
+          ],
+          [
+            "time",
+            "month"
+          ]
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "08:09:10"
+        ],
+        [
+          "end",
+          "18:19:20"
+        ]
+      ],
+      "open": true,
+      "focus": "panel",
+      "panels": 1,
       "diagnostics": {}
     }
   ]

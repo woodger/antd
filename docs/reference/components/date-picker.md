@@ -626,6 +626,11 @@ handler. Removing the field during the final automatic selection still
 reports the value and close request before the panel date.
 [Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
 
+A replacement panel that changes its view date reports
+`onPickerValueChange` before `onPanelChange`. The mode callback uses the
+current handler while the field is mounted and the last mounted handler
+if the date request removed the field.
+
 ### Semantic styling and provider settings
 
 DatePicker and RangePicker accept `prefix`, `classNames`, and

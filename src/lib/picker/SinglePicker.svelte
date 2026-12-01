@@ -208,7 +208,7 @@
   });
   let internalOpen = $state(untrack(() => defaultOpen));
   let destroyed = false;
-  let publishingDraft = false;
+  let publishingOwnerAction = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
   let committedNativeBlur = untrack(() => onblur?.bind(callbackOwner));
@@ -442,6 +442,9 @@
   }, dates, calendar);
   let multipleText = $derived(multipleOptions ? multiplePicker.values.map(multiplePicker.format).join(',') : '');
   let replacementSelection = $derived(multipleOptions ? multiplePicker.values : draft ? [draft] : []);
+  let resetsOpenTimePanel = $derived(Boolean(time) && visible);
+  let timeResetDate = $derived(replacementSelection[0]);
+  let timeResetTemplate = $derived(defaultPickerValue);
   let showDateNow = $derived(!multipleOptions && mode === 'date' && showNow);
   let showTimeCurrent = $derived(!multipleOptions && showNow && (mode === 'time' || mode === 'date'));
   let clockValue = $derived(replacementSelection[0] ?? clock.defaultOpenValue ?? null);
@@ -622,10 +625,10 @@
   });
   $effect(() => {
     const opened = visible;
-    if (time && opened) {
-      // Keep draft and template changes as dependencies when the reset is deferred.
-      void replacementSelection[0];
-      void defaultPickerValue;
+    if (resetsOpenTimePanel) {
+      // Changing a callback owner alone must preserve the viewed time.
+      void timeResetDate;
+      void timeResetTemplate;
       syncTimePanel(!panelWasOpen);
     }
     panelWasOpen = opened;
@@ -755,14 +758,20 @@
     draft = next;
     if (!changed) return;
 
-    // Removing a focused panel control can fire blur before onDestroy runs.
-    const previous = publishingDraft;
-    publishingDraft = true;
-    try {
+    publishScalarAction(() => {
       onCalendarChange?.(next, formatPicker(next, actualLocale.locale, formats), { source });
+    });
+  }
+
+  /** Removing a focused panel control can fire blur before onDestroy runs. */
+  function publishScalarAction(publish: () => void) {
+    const previous = publishingOwnerAction;
+    publishingOwnerAction = true;
+    try {
+      publish();
     }
     finally {
-      publishingDraft = previous;
+      publishingOwnerAction = previous;
     }
   }
   function captureValueChange(previous: DateType | null) {
@@ -981,7 +990,7 @@
     }
   }
 
-  /** Retains the panel date and its handler from the start of the cell selection. */
+  /** Retains the panel date and its handler from the start of the action. */
   function capturePanelChoice(event: PanelSnapshot) {
     const timeProps = time;
     const hasTime = Boolean(showTime);
@@ -994,7 +1003,9 @@
       if (!destroyed && pickerValue == null) internalPanel = next;
       const samePanelDate = timeProps ? dates.sameTime(event.previous, next)
         : samePickerPanelValue(event.previous, next, hasTime, selectionMode, locale);
-      if (!samePanelDate) notify?.(next, { source: 'panel', mode: event.mode });
+      if (!samePanelDate) {
+        publishScalarAction(() => notify?.(next, { source: 'panel', mode: event.mode }));
+      }
     };
   }
   function navigate(next: DateType) {
@@ -1212,26 +1223,27 @@
     timeInteraction.trigger(0, 'panel-intermediate', [value]);
   }
 
-  /** Saves the view date snapshot for the second setter when changing modes. */
-  function setReplacementValue(next: DateType, event = { previous: panel, mode }) {
-    if (time) {
-      syncTimePickerValue(next, 'panel', event);
-    }
-    else {
-      setDatePanel(next, 'panel', event);
-    }
-  }
-
   function navigateReplacement(next: DateType) {
     const event = { previous: panel, mode };
-    setReplacementValue(next, event);
-    (time?.onPanelChange ?? onPanelChange)?.(next, event.mode);
+    const retainedModeHandler = time?.onPanelChange ?? onPanelChange;
+    const publishPanel = capturePanelChoice(event);
+    publishPanel(next);
+
+    const currentModeHandler = destroyed
+      ? retainedModeHandler : time?.onPanelChange ?? onPanelChange;
+    currentModeHandler?.(next, event.mode);
   }
 
   function changeReplacementMode(next: DatePickerMode, date?: DateType) {
     const shown = date ?? replacementValue;
     if (date) {
-      setReplacementValue(date);
+      const notifyMode = time?.onPanelChange ?? onPanelChange;
+      const publishPanel = capturePanelChoice({ previous: panel, mode });
+      publishPanel(date);
+      if (destroyed) {
+        notifyMode?.(shown, next);
+        return;
+      }
     }
     publishReplacementMode(next, shown);
   }
@@ -1574,7 +1586,7 @@
 
   /** Report the actual blur even if focus transfers to another element in the picker. */
   function panelFocusOut(event: DatePickerFocusEvent) {
-    if (publishingDraft || destroyed) {
+    if (publishingOwnerAction || destroyed) {
       committedPanelBlur?.(event, {});
       return;
     }

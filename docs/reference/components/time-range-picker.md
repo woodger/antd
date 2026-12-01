@@ -110,6 +110,11 @@ that endpoint, and OK uses normal range confirmation. Other panel modes are
 reported in the onPanelChange pair. Use TimeRangePickerProps<DatePickerMode>
 for those panels. [Panel context](date-picker.md#custom-panels)
 
+After navigation, `onPanelChange` includes the active endpoint's view date
+and keeps the other endpoint unchanged. If `onPickerValueChange` removes
+the range, the mode callback uses the last mounted handler.
+[Replacement panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
+
 When selection calls `onCalendarChange` and the owner replaces its handlers
 or removes the range, the authored time panel still emits the pending
 `onPickerValueChange` to the initiating handler.

@@ -18,7 +18,9 @@
   const isClock = $derived(kind === 'time' || kind === 'time-range');
   const lockedEnd = $derived(action === 'locked-end');
   const changesOnDraft = $derived(callback.startsWith('calendar'));
-  const replacesPanel = $derived(callback.startsWith('calendar-custom'));
+  const changesOnPanel = $derived(callback.startsWith('panel-custom'));
+  const changesMode = $derived(callback === 'panel-custom-mode');
+  const replacesPanel = $derived(callback.startsWith('calendar-custom') || changesOnPanel);
   const controlsPanel = $derived(
     callback === 'calendar-controlled' || callback === 'calendar-custom-controlled'
   );
@@ -28,7 +30,7 @@
   const dateTime = $derived(callback === 'calendar-custom-datetime');
   const automatic = $derived(callback === 'calendar-auto' || callback === 'calendar-custom-auto');
   const reportsPanel = $derived(
-    changesOnDraft || (kind === 'date' && callback === 'change')
+    changesOnDraft || changesOnPanel || (kind === 'date' && callback === 'change')
   );
   let mounted = $state(true);
   let revision = $state(0);
@@ -121,6 +123,17 @@
     return mode === 'datetime' ? date.hour(11) : date;
   }
 
+  /** Move the panel without selecting a value or changing the draft. */
+  function moveAuthoredPanel(context: DatePickerPanelContext) {
+    const { pickerValue, onPickerValueChange, onModeChange } = context;
+    if (changesMode) {
+      onModeChange('month', pickerValue.add(1, 'year'));
+      return;
+    }
+    const date = isClock ? pickerValue.hour(11) : pickerValue.add(1, 'month');
+    onPickerValueChange(date);
+  }
+
   function callbacks(ownerRevision: number) {
     return {
       onChange(this: unknown, value: unknown, text: unknown) {
@@ -144,6 +157,7 @@
       onOpenChange(this: unknown, open: boolean) {
         if (open) {
           callbackReceivers.set('open', this);
+          if (changesOnPanel && !isClock) callbackReceivers.set('calendar', this);
         }
         else {
           receiverMatches.push(Boolean(this && this === callbackReceivers.get('open')));
@@ -156,7 +170,11 @@
       },
       /** Records the mode request separately from requests to move the panel date. */
       onPanelChange(this: unknown, value: unknown, mode: DatePickerMode | RangePickerMode) {
-        if (!isRange) {
+        if (changesOnPanel && isRange) {
+          const receiver = !isClock && !changesMode ? callbackReceivers.get('open') : undefined;
+          receiverMatches.push(this === receiver);
+        }
+        else if (!isRange) {
           const receiver = replacesPanel ? this === undefined : typeof this === 'object' && this !== null;
           receiverMatches.push(receiver);
         }
@@ -168,6 +186,7 @@
         receiverMatches.push(Boolean(this && this === callbackReceivers.get(surface)));
         events.push(['panel', ownerRevision, fixedDate(value), info.source, info.mode,
           info.range ?? null]);
+        if (changesOnPanel && info.source === 'panel') updateOwner(info.range);
       }
     };
   }
@@ -188,8 +207,16 @@
 {#snippet replacementChoice(context: DatePickerPanelContext)}
   {@const date = authoredDate(context)}
   {@const type = context.mode === 'datetime' ? 'date' : context.mode}
-  <button type="button" data-owner-selection disabled={context.disabledDate(date, { type })}
-    onclick={() => context.onSelect(date)}>Choose</button>
+  {#if changesOnPanel}
+    <button type="button" data-owner-navigation
+      disabled={context.disabledDate(context.pickerValue, { type })}
+      onclick={() => moveAuthoredPanel(context)}>
+      {changesMode ? 'Change mode' : 'Navigate'}
+    </button>
+  {:else}
+    <button type="button" data-owner-selection disabled={context.disabledDate(date, { type })}
+      onclick={() => context.onSelect(date)}>Choose</button>
+  {/if}
 {/snippet}
 
 {#if mounted}
@@ -198,6 +225,7 @@
       <TimeRangePicker {...common} id={rangeIds} defaultValue={initialRange}
         components={replacesPanel ? replacementSlots : undefined}
         pickerValue={controlsPanel ? rangePanelValue : undefined}
+        onPanelChange={changesOnPanel ? handlers.onPanelChange : undefined}
         disabled={lockedEnd ? endDisabled : undefined}
         disabledDate={reportsPanel ? observeClockReceiver : undefined} />
     {:else}
@@ -206,13 +234,14 @@
         components={replacesPanel ? replacementSlots : undefined}
         showTime={dateTime ? true : undefined}
         mode={controlsMonth ? monthModes : undefined}
-        onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
+        onPanelChange={controlsMonth || changesOnPanel ? handlers.onPanelChange : undefined}
         pickerValue={controlsPanel ? rangePanelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined} />
     {/if}
   {:else if isClock}
     <TimePicker {...common} id="start" defaultValue={initial}
       components={replacesPanel ? replacementSlots : undefined}
+      onPanelChange={changesOnPanel ? handlers.onPanelChange : undefined}
       disabledDate={replacesPanel ? observeClockReceiver : undefined}
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {:else}
@@ -220,7 +249,7 @@
       components={replacesPanel ? replacementSlots : undefined}
       mode={replacesPanel && controlsMonth ? 'month' : undefined}
       showTime={dateTime ? true : undefined}
-      onPanelChange={controlsMonth ? handlers.onPanelChange : undefined}
+      onPanelChange={controlsMonth || changesOnPanel ? handlers.onPanelChange : undefined}
       pickerValue={controlsPanel ? singlePanelValue : undefined} />
   {/if}
 {/if}

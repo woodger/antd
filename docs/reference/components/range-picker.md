@@ -146,6 +146,11 @@ initiating handler. A subsequent mode request uses the last mounted handler.
 If `onCalendarChange` removes the range during the final automatic selection,
 `onChange` and `onOpenChange(false)` finish before the panel event. Removing
 a focused authored control still reports its endpoint in `onBlur`.
+
+Navigation from the second replacement calendar reports the shared view
+date to `onPickerValueChange` and the date shown in that calendar to
+`onPanelChange`. The mode request uses the last mounted handler even
+when the date request removes the range.
 [Custom panel measurements](../../../tests/reference/ant-design-picker-replacement-owner-reference.json)
 
 Checks cover SSR without browser APIs, input, errors, clear, focus transitions,

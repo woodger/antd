@@ -42,6 +42,9 @@ async function act(page: Page, action: string) {
   else if (action === 'choose-start' || action === 'choose-end') {
     await panel.locator('[data-owner-selection]').first().click();
   }
+  else if (action === 'navigate' || action === 'navigate-second') {
+    await panel.locator('[data-owner-navigation]').nth(action === 'navigate-second' ? 1 : 0).click();
+  }
   else if (action.startsWith('date ')) {
     const day = action.slice('date '.length);
     await panel.locator(`td[title="${day}"] .ant-picker-cell-inner`).first().click();
@@ -87,13 +90,15 @@ interface OwnerUpdateCase {
   events: unknown[][];
   fields: string[][];
   open: boolean;
+  panels?: number;
 }
 
 const cases: OwnerUpdateCase[] = [
   ...reference.react, ...clearReference.react, ...choice.react, ...range.react,
-  ...rangeChoice.react, ...rangeMode.react, ...replacement.range, ...replacement.scalar
+  ...rangeChoice.react, ...rangeMode.react, ...replacement.range, ...replacement.scalar,
+  ...replacement.navigation
 ];
-for (const { profile, actions, events, fields, open } of cases) {
+for (const { profile, actions, events, fields, open, panels } of cases) {
   const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
   test(`${fieldCount} picker completes its action during an owner update for ${profile}`, async ({
     page
@@ -115,12 +120,22 @@ for (const { profile, actions, events, fields, open } of cases) {
     await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(expected));
     const eventsWithReceiver = expected.filter(([kind, , detail]) =>
       kind === 'change' || kind === 'clear' || kind === 'panel'
-      || kind === 'mode' && profile.startsWith('date:')
+      || kind === 'mode' && (panels !== undefined || !profile.includes('range:'))
       || (kind === 'open' && detail === false)
     );
     const receiverChecks = eventsWithReceiver.map(() => true);
     await expect(page.locator('#owner-receivers')).toHaveText(JSON.stringify(receiverChecks));
-    if (profile.includes(':calendar-custom')) {
+    if (panels !== undefined) {
+      const controls = page.locator(popup).locator('[data-owner-navigation]');
+      await expect(controls).toHaveCount(panels);
+      if (!open) {
+        await expect(page.locator('body')).toBeFocused();
+      }
+      else if (profile.includes(':panel-custom-navigation:')) {
+        await expect(controls.nth(actions.includes('navigate-second') ? 1 : 0)).toBeFocused();
+      }
+    }
+    else if (profile.includes(':calendar-custom')) {
       // An authored control receives pointer focus. Removing it returns focus to the document.
       if (open) {
         await expect(page.locator(popup).locator('[data-owner-selection]').first()).toBeFocused();

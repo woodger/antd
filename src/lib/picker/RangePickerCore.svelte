@@ -1390,15 +1390,30 @@
 
   function navigateReplacement(date: DateType, offset: number) {
     const event = panelSnapshot();
+    const { index, modes } = event;
+    const currentMode = modes[index];
+    const authored = Boolean(time || providedMode || authoredModes);
+    const notifyMode = capturePanelModeChange(index, currentMode, date, authored);
     setReplacementValue(date, offset, event);
-    publishPanelChange(event.index, event.modes[event.index], date);
+
+    if (destroyed) {
+      notifyMode?.();
+    }
+    else {
+      publishPanelChange(index, currentMode, date);
+    }
   }
 
   function changeReplacementMode(next: DatePickerMode, date: DateType | undefined, offset: number) {
     const event = panelSnapshot();
     const shown = date ?? replacementValue(offset);
     if (date) {
+      const notifyMode = capturePanelModeChange(event.index, next, shown, true);
       setReplacementValue(date, offset, event);
+      if (destroyed) {
+        notifyMode?.();
+        return;
+      }
     }
     publishReplacementMode(next, shown, event.index);
   }
