@@ -23,6 +23,18 @@ interface PickerPopupMotionOptions {
   readonly enabled: boolean;
 }
 
+/** Leaves the last rendered panel view in place until its closing animation finishes. */
+export function retainPickerPanelView<View extends object>(open: () => boolean, read: () => View) {
+  let previous = $state.raw<View>();
+  const view = $derived(open() ? read() : previous ?? read());
+
+  $effect.pre(() => {
+    if (open()) previous = view;
+  });
+
+  return () => view;
+}
+
 /** Separates panel events from selector events when the panel is mounted inside it. */
 export function pickerSelectorEventPath(event: MouseEvent, popup?: HTMLElement) {
   const path = event.composedPath();

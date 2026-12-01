@@ -2003,6 +2003,11 @@
     "root": "picker-motion-fixture"
   },
   {
+    "id": "picker-leave-view",
+    "module": "./PickerLeaveViewFixtures.svelte",
+    "root": "picker-leave-view-fixture"
+  },
+  {
     "id": "picker-clock-options",
     "module": "./PickerClockOptionsFixtures.svelte",
     "root": "picker-clock-options-fixture"

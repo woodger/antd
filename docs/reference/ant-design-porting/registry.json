@@ -8661,12 +8661,22 @@
             "tools/ant-design-css-recipes.json",
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-popup-motion-reference.json",
+            "tests/reference/ant-design-picker-leave-view-reference.json",
+            "tests/browser/picker/picker-leave-view.spec.ts",
             "tests/browser/picker/picker-popup-motion.spec.ts",
             "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
             "tests/package/picker/picker-popup-motion.ssr.test.ts",
             "tests/package/picker/picker-popup-motion.types.ts"
           ],
-          "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонент. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. В Svelte панель становится inert при закрытии, удаляется после leave, сохраняет DOM при прерывании leave и гидратирует скрытую SSR-оболочку."
+          "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонент. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. В Svelte панель становится inert при закрытии, удаляется после leave, сохраняет DOM при прерывании leave и гидратирует скрытую SSR-оболочку. Six repeated date and datetime traces verify that the built-in view keeps its last period, mode, selected dates and time rows during leave while editor values reflect the owner. Reopen uses the updated view."
+        },
+        {
+          "id": "datetime-owner-close-draft",
+          "title": "Datetime draft reset during a controlled close",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": ["tests/reference/ant-design-picker-leave-view-reference.json"],
+          "note": "In the datetime-dismiss-draft observation, the owner sets open=false after selecting an hour with needConfirm. Ant Design 6.6.8 restores the accepted editor value and reports the reset while the leaving panel still shows the draft. The Svelte baseline keeps the draft in the editor through close and reopen. The pointer focus stays in the native editor."
         },
         {
           "id": "global-parity",
@@ -15578,12 +15588,14 @@
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md",
             "tests/reference/ant-design-picker-popup-motion-reference.json",
+            "tests/reference/ant-design-picker-leave-view-reference.json",
+            "tests/browser/picker/picker-leave-view.spec.ts",
             "tests/browser/picker/picker-popup-motion.spec.ts",
             "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
             "tests/package/picker/picker-popup-motion.ssr.test.ts",
             "tests/package/picker/picker-popup-motion.types.ts"
           ],
-          "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Svelte сохраняет свою семантику подтверждения, отмены и удаления панели, а также DOM при строгой гидратации."
+          "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Svelte сохраняет свою семантику подтверждения, отмены и удаления панели, а также DOM при строгой гидратации. Three repeated clock traces verify the last selected rows during leave while editor values update or a draft is dismissed. The reopened panel shows the accepted time."
         },
         {
           "id": "structured-preset-labels",

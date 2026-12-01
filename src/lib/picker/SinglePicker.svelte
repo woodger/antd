@@ -35,7 +35,7 @@
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
-    restoreDisabledPickerPanelFocus, retainPickerReplacementFocus
+    restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -249,12 +249,6 @@
     )
   );
   let panel = $derived(pickerValue ?? internalPanel);
-  let lastOpenPanel = $state.raw(untrack(() => panel));
-  let renderedCalendarPanel = $derived(visible ? panel : lastOpenPanel);
-  $effect.pre(() => {
-    // The leaving popup retains the calendar it last displayed while open.
-    if (visible) lastOpenPanel = panel;
-  });
   let terminalMode = $derived(time ? 'time' as const : picker);
   let localMode = $state<DatePickerMode>(untrack(() => terminalMode));
   let mode = $derived(providedMode ?? localMode);
@@ -447,6 +441,28 @@
   let showDateNow = $derived(!multipleOptions && mode === 'date' && showNow);
   let showTimeCurrent = $derived(!multipleOptions && showNow && (mode === 'time' || mode === 'date'));
   let clockValue = $derived(replacementSelection[0] ?? clock.defaultOpenValue ?? null);
+  const readPanelView = retainPickerPanelView(() => visible, () => {
+    const withTime = Boolean(showTime);
+    const dateTime = !time && (mode === 'time' || withTime && mode === 'date');
+    return {
+      picker,
+      mode,
+      controlledMode: providedMode !== undefined,
+      date: panel,
+      selected: draft,
+      values: multipleOptions ? multiplePicker.values : undefined,
+      hovered: hoverValue ?? (multipleOptions ? null : draft),
+      clockValue: time ? clockValue : null,
+      timeTemplate: clock.defaultOpenValue,
+      dateTimeValue: dateTime ? draft ?? datePanelValue : panel,
+      dateTime,
+      withTime,
+      confirm,
+      showDateNow,
+      showTimeCurrent
+    };
+  });
+  let renderedPanel = $derived(readPanelView());
   $effect(() => maskInput.sync());
   const timeInteraction = createRangeInteraction<readonly DateType[]>({
     fieldCount: () => 1,
@@ -1975,20 +1991,20 @@
     dateOperations={dates}
     classNames={dateSemantic?.classes.popup}
     styles={dateSemantic?.styles.popup}
-    {picker}
+    picker={renderedPanel.picker}
     {showWeek}
     {...navigationIcons}
     prefixCls={prefix}
-    panel={renderedCalendarPanel}
-    timeTemplate={time ? renderedCalendarPanel : clock.defaultOpenValue}
-    selected={multipleOptions ? null : draft}
-    multipleValues={multipleOptions ? multiplePicker.values : undefined}
-    hovered={hoverValue ?? (multipleOptions ? null : draft)}
+    panel={renderedPanel.date}
+    timeTemplate={time ? renderedPanel.date : renderedPanel.timeTemplate}
+    selected={renderedPanel.values ? null : renderedPanel.selected}
+    multipleValues={renderedPanel.values}
+    hovered={renderedPanel.hovered}
     onHover={time && calendarMode !== 'date' ? handleTimeHover : handleDateCellHover}
     preserveDisabledHover
     direction={config.direction}
     mode={calendarMode}
-    periodNavigation={providedMode !== undefined || calendarMode !== picker}
+    periodNavigation={renderedPanel.controlledMode || calendarMode !== renderedPanel.picker}
     locale={timeLocale ?? panelLocale}
     {cellRender}
     restrictions={time ? { minDate, maxDate, disabledDate: replacementDisabled } : restrictions}
@@ -1999,6 +2015,7 @@
   />
 {/snippet}
 {#snippet datePanelLayout()}
+  {@const { mode: panelMode, withTime, dateTime, confirm: panelConfirm, showDateNow: showCurrent } = renderedPanel}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
           {#each presets as preset, index (index)}<li onmouseenter={() => handleDateHover(datePresetValue(preset))} onmouseleave={() => handleDateHover(null)}>
@@ -2013,11 +2030,11 @@
         {#if panelReplacement}
           <PickerPanelReplacement panel={panelReplacement} context={replacementContext()}
             dateCell={cellRender} />
-        {:else}<div class={showTime && mode === 'date'
+        {:else}<div class={withTime && panelMode === 'date'
             ? `${prefix}-datetime-panel`
             : undefined}>
-          {#if mode !== 'time'}{@render dateCalendar(mode)}{/if}
-          {#if mode === 'time' || showTime && mode === 'date'}
+          {#if panelMode !== 'time'}{@render dateCalendar(panelMode)}{/if}
+          {#if dateTime}
             <DatePickerTimePanel
               dateOperations={dates}
               classNames={dateSemantic?.classes.popup}
@@ -2025,10 +2042,10 @@
               bind:this={dateTimePanel}
               scrollMemory={timeScroll}
               prefixCls={prefix}
-              value={draft ?? datePanelValue}
-              selectedValue={draft}
+              value={renderedPanel.dateTimeValue}
+              selectedValue={renderedPanel.selected}
               config={clock}
-              showColumns={Boolean(showTime)}
+              showColumns={withTime}
               format={timeFormat}
               locale={panelLocale}
               {now}
@@ -2039,25 +2056,25 @@
             />
           {/if}
         </div>{/if}</div>
-        {#if renderExtraFooter || confirm || showDateNow}
+        {#if renderExtraFooter || panelConfirm || showCurrent}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
           {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}
             data-picker-authored-content>{@render renderExtraFooter(mode)}</div>{/if}
-          {#if (confirm || showTime) && (confirm || showDateNow)}<ul class={`${prefix}-ranges`}>
-            {#if showDateNow}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
+          {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
                 const next = validPickerTime(adapter.getNow(), clock, disabledTime);
                 if (commit(next)) {
                   requestOpen(false);
                   input?.focus();
                 }
-              }}>{showTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
-            {#if confirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+              }}>{withTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={multipleOptions ? !multiplePicker.canConfirm : !valid(draft)} onclick={() => {
                 finish(true);
                 if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
-          </ul>{:else if showDateNow}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
+          </ul>{:else if showCurrent}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
               const next = validPickerTime(adapter.getNow());
               if (commit(next))
                 requestOpen(false);
@@ -2067,6 +2084,7 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
+  {@const { mode: panelMode, confirm: panelConfirm, showTimeCurrent: showCurrent } = renderedPanel}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if time?.presets?.length}
       <div data-picker-presets class={`${prefix}-presets`}><ul>
@@ -2094,18 +2112,18 @@
         {#if panelReplacement}
           <PickerPanelReplacement panel={panelReplacement} context={replacementContext()}
             dateCell={cellRender} timeCell={timeCellRender} />
-        {:else if mode === 'date'}
+        {:else if panelMode === 'date'}
           <div class={`${prefix}-datetime-panel`}>
-            {@render dateCalendar(mode)}
+            {@render dateCalendar(panelMode)}
             {@render timePanelBody()}
           </div>
-        {:else if mode !== 'time'}
-          {@render dateCalendar(mode)}
+        {:else if panelMode !== 'time'}
+          {@render dateCalendar(panelMode)}
         {:else}
           {@render timePanelBody()}
         {/if}
       </div>
-      {#if confirm || showTimeCurrent || time?.renderExtraFooter}
+      {#if panelConfirm || showCurrent || time?.renderExtraFooter}
         <div
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
@@ -2117,8 +2135,8 @@
               {:else}{@render time.renderExtraFooter()}{/if}
             </div>
           {/if}
-          {#if confirm || showTimeCurrent}<ul class={`${prefix}-ranges`}>
-            {#if showTimeCurrent}<li class={`${prefix}-now`}><button
+          {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><button
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={time && timePickerDateDisabled(now, time)}
@@ -2130,7 +2148,7 @@
                 if (commit(next)) requestOpen(false);
               }}
             >{actualLocale.now}</button></li>{/if}
-            {#if confirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={multipleOptions && replacementSelection.length
                 ? !multiplePicker.canConfirm : !valid(clockValue)}
               onclick={() => finish(true)}
@@ -2145,8 +2163,8 @@
 
 {#snippet timePanelBody()}
   {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
-    value={clockValue}
-    pickerValue={panel}
+    value={renderedPanel.clockValue}
+    pickerValue={renderedPanel.date}
     scrollMemory={timeScroll}
     scrollActive={visible}
     config={clock}
