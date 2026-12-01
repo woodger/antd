@@ -18,6 +18,7 @@
     columns,
     active,
     search,
+    searchCursor,
     searchRender,
     fields,
     checked,
@@ -30,6 +31,7 @@
     loadingIcon,
     rtl,
     optionRender,
+    optionId,
     id,
     label,
     classes,
@@ -47,6 +49,7 @@
     columns: CascaderRow<OptionType>[][];
     active: CascaderInternalPath;
     search: string;
+    searchCursor: string | null;
     searchRender?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
     fields: Required<CascaderFieldNames>;
     checked: readonly string[];
@@ -59,6 +62,7 @@
     loadingIcon?: CascaderContent;
     rtl: boolean;
     optionRender?: CascaderProps<OptionType>['optionRender'];
+    optionId: (row: CascaderRow<OptionType>) => string;
     id: string;
     label: string;
     classes: { list?: string; listItem?: string; };
@@ -76,6 +80,7 @@
 
   $effect(() => {
     void active;
+    void searchCursor;
     const root = host;
     let disposed = false;
     void tick().then(() => {
@@ -97,11 +102,6 @@
     });
     return () => { disposed = true; };
   });
-
-  function activeRow(row: CascaderRow<OptionType>, column: number) {
-    return search ? row.key === active[0] || row.option[fields.value] === active[0]
-      : row.key === cascaderPathKey(active.slice(0, column + 1));
-  }
 
   function optionAttributes(option: OptionType, prefix: 'aria-' | 'data-') {
     return Object.fromEntries(Object.entries(option).filter(
@@ -158,6 +158,7 @@
 
 <div bind:this={host} id={id} class={[`${prefixCls}-menus`, !columns.length && `${prefixCls}-menu-empty`]}>
   {#each columns as rows, column}
+    {@const activeKey = search ? searchCursor : cascaderPathKey(active.slice(0, column + 1))}
     <ul role="menu" aria-label={label} tabindex={panel && column === 0 ? 0 : -1}
       data-ant-cascader-menu class={[`${prefixCls}-menu`, classes.list]} style={styles.list}
       onkeydown={onKeyDown} onkeyup={onKeyUp} onscroll={onScroll}>
@@ -166,7 +167,8 @@
         {@const selected = checked.includes(row.key)}
         {@const indeterminate = half.includes(row.key)}
         {@const pending = loading.includes(row.key)}
-        {@const current = activeRow(row, column)}
+        {@const current = activeKey === null
+          ? row.option[fields.value] === active[0] : row.key === activeKey}
         {@const title = typeof row.option.title === 'string' ? row.option.title
           : typeof row.option[fields.label] === 'string' ? row.option[fields.label] as string
           : undefined}
@@ -178,7 +180,7 @@
           pending && `${prefixCls}-menu-item-loading`,
           classes.listItem
         ]} style={styles.listItem}
-          data-cascader-active={current} data-path-key={row.key}
+          data-cascader-active={current} data-path-key={row.pathValue}
           onmouseenter={() => {
             if (hover && !blocked) onActivate(row, true);
           }}
@@ -193,7 +195,7 @@
             button?.click();
           }}>
           <button {...optionAttributes(row.option, 'aria-')} type="button" role="menuitemcheckbox"
-            id={`${id}-${encodeURIComponent(row.key)}`} class="cascader-option" {title}
+            id={optionId(row)} class="cascader-option" {title}
             disabled={blocked} tabindex="-1" aria-checked={selected}
             aria-disabled={blocked || undefined} aria-busy={pending || undefined}
             onclick={event => {

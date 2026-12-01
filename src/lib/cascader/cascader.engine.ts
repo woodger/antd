@@ -40,8 +40,14 @@ export function cascaderFields(fields?: CascaderFieldNames): Required<CascaderFi
   };
 }
 
-// Serializes a full path to a check tree key using the rc-cascader separator.
+// Includes the type and boundaries of each segment when identifying a path.
 export function cascaderPathKey(path: CascaderInternalPath): string {
+  const segments = path.map(value => [typeof value, String(value)]);
+  return JSON.stringify(segments);
+}
+
+// Preserves the rc-cascader string exposed by tag snippets and data-path-key.
+function cascaderPathValue(path: CascaderInternalPath): string {
   return path.join('__RC_CASCADER_SPLIT__');
 }
 
@@ -91,8 +97,10 @@ export function cascaderIndex<OptionType extends CascaderOptionData>(
   fields: Required<CascaderFieldNames>
 ) {
   const paths = new Map<string, { path: CascaderPathSegment[]; options: OptionType[]; }>();
+  type CheckNode = TreeDataNode & { pathValue: string; };
+
   // Registers the path before visiting descendants and copies node selection flags into the check tree.
-  function walk(list: readonly OptionType[], parents: OptionType[]): TreeDataNode[] {
+  function walk(list: readonly OptionType[], parents: OptionType[]): CheckNode[] {
     return list.map(option => {
       const nodes = [...parents, option];
       const path = nodes.map(node => node[fields.value] as CascaderPathSegment);
@@ -100,6 +108,7 @@ export function cascaderIndex<OptionType extends CascaderOptionData>(
       paths.set(key, { path, options: nodes });
       return {
         key,
+        pathValue: cascaderPathValue(path),
         disabled: option.disabled,
         disableCheckbox: option.disableCheckbox,
         checkable: option.checkable as boolean | undefined,
@@ -107,8 +116,25 @@ export function cascaderIndex<OptionType extends CascaderOptionData>(
       };
     });
   }
+
   const tree = buildTreeEntities(walk(options, []));
-  return { paths, tree };
+  const entriesByValue = new Map<string, typeof tree.ordered>();
+  const collidingValues = new Set<string>();
+  for (const entry of tree.ordered) {
+    const value = entry.node.pathValue;
+    const group = entriesByValue.get(value);
+    if (group) {
+      group.push(entry);
+      collidingValues.add(value);
+    }
+    else {
+      entriesByValue.set(value, [entry]);
+    }
+  }
+
+  // Keep the upstream object-key order for conduction, including integer keys for root paths.
+  tree.ordered = Object.values(Object.fromEntries(entriesByValue)).flat();
+  return { paths, tree, collidingValues };
 }
 
 export type CascaderIndex = ReturnType<typeof cascaderIndex>;
@@ -214,6 +240,7 @@ export function cascaderDisplay<OptionType extends CascaderOptionData>(
       : undefined;
     return {
       key: cascaderPathKey(path),
+      pathValue: cascaderPathValue(path),
       path,
       options: nodes,
       labels,
@@ -226,6 +253,7 @@ export function cascaderDisplay<OptionType extends CascaderOptionData>(
 
 export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOptionData> {
   key: string;
+  pathValue: string;
   path: CascaderPathSegment[];
   options: OptionType[];
   option: OptionType;
@@ -281,6 +309,7 @@ export function searchCascader<OptionType extends CascaderOptionData>(
         const path = pathOptions.map(node => node[fields.value] as CascaderPathSegment);
         rows.push({
           key: cascaderPathKey(path),
+          pathValue: cascaderPathValue(path),
           path,
           options: pathOptions,
           option,
@@ -314,6 +343,7 @@ export function cascaderColumns<OptionType extends CascaderOptionData>(
       const path = pathOptions.map(node => node[fields.value] as CascaderPathSegment);
       return {
         key: cascaderPathKey(path),
+        pathValue: cascaderPathValue(path),
         path,
         options: pathOptions,
         option,
@@ -338,7 +368,7 @@ export function navigateCascader(
   key: string,
   rtl: boolean,
   searchKey?: string | null
-): { path?: CascaderPathSegment[]; searchKey?: string; close?: boolean; } {
+): { path?: CascaderPathSegment[]; searchRow?: CascaderRow; close?: boolean; } {
   const searching = searchKey !== undefined;
   let depth = 0;
   let selected: CascaderRow | undefined;
@@ -361,7 +391,7 @@ export function navigateCascader(
       position = (position + offset + rows.length) % rows.length;
       const row = rows[position];
       if (!row.disabled) {
-        return searching ? { searchKey: row.key } : { path: row.path };
+        return searching ? { searchRow: row } : { path: row.path };
       }
     }
   }

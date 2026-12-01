@@ -27,6 +27,14 @@ or from a literal `fieldNames.value`. The same type reaches `onChange`.
 A nullable option field admits `null` as a path segment. For example,
 `[null]` can select an option with a null value.
 
+Path identity includes the type and position of each segment. For example,
+`[0]` and `['0']` can be selected independently, as can `null` and an empty
+string. A string that contains the internal `__RC_CASCADER_SPLIT__` separator
+keeps its full value. The pinned React release can report another option when
+these paths share the same joined string. Svelte keeps the authored paths in
+`onChange` and retains the existing joined string in tag Snippets.
+[React and Svelte baseline measurements](../../../tests/reference/ant-design-cascader-path-identity-reference.json)
+
 Use `CascaderProps<Option, false, 'code'>` or
 `CascaderPanelProps<Option, true, 'code'>` to specify a field in a
 typed configuration. `CascaderAutoProps<Option, 'code'>` and

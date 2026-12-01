@@ -277,7 +277,9 @@
   let focused = $state(false);
   let suffixMounted = $state(false);
   let active = $state.raw<CascaderPathSegment[]>([]);
-  let searchKey = $derived(typeof active[0] === 'string' ? active[0] : null);
+  let searchCursor = $state<string | null>(null);
+  let searchKey = $derived(searchCursor ?? (typeof active[0] === 'string'
+    ? cascaderPathKey([active[0]]) : null));
   // Keep authored labels mounted and override their display only while the query hides them.
   const hiddenDuringSearch = 'display:none!important';
   let loadingKeys = $state.raw<string[]>([]);
@@ -356,9 +358,18 @@
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
   let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
-  let activeId = $derived(activeKey !== null
-    && columns.some(column => column.some(row => row.key === activeKey))
-    ? `${listId}-${encodeURIComponent(activeKey)}` : undefined);
+  let activeRow = $derived.by(() => {
+    if (activeKey === null) {
+      return;
+    }
+    for (const column of columns) {
+      const row = column.find(row => row.key === activeKey);
+      if (row) {
+        return row;
+      }
+    }
+  });
+  let activeId = $derived(activeRow && optionId(activeRow));
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
   let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
@@ -450,8 +461,10 @@
   $effect(() => {
     const next = visible;
     const first = paths.find(path => !checks.missing.includes(path));
-    if (!isMultiple && (next !== previousVisible || first !== previousFirst))
+    if (!isMultiple && (next !== previousVisible || first !== previousFirst)) {
       active = first ? [...first] : [];
+      searchCursor = null;
+    }
     if (!panel && next) mounted = true;
     if (!panel && !rawOpen && rawOpen !== previousRawOpen && !isMultiple && search)
       untrack(() => changeSearch(''));
@@ -630,6 +643,7 @@
   }
   function activatePath(path: CascaderPathSegment[]) {
     active = path;
+    searchCursor = null;
     if (!loadData || search || !path.length) {
       return;
     }
@@ -640,6 +654,12 @@
     }
     loadingKeys = [...loadingKeys, cascaderPathKey(path)];
     loadData(selected as OptionType[]);
+  }
+  /** Keeps existing DOM ids unless two typed paths share the same serialized value. */
+  function optionId(row: CascaderRow<OptionType>) {
+    const value = encodeURIComponent(row.pathValue);
+    const suffix = index.collidingValues.has(row.pathValue) ? `:${encodeURIComponent(row.key)}` : '';
+    return `${listId}-${value}${suffix}`;
   }
   function changeSearch(next: string, notify = true) {
     const changed = search !== next;
@@ -900,9 +920,7 @@
         requestOpen(true);
       }
       else if ((key === 'Enter' || panel) && !enterHeld) {
-        const row = search ? rows.find(row => row.key === searchKey)
-          : columns.flat().find(row => row.key === cascaderPathKey(active));
-        if (row) selectRow(row, true);
+        if (activeRow) selectRow(activeRow, true);
       }
       if (key === 'Enter') enterHeld = true;
     }
@@ -917,8 +935,15 @@
       }
       else if (visible) {
         const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
-        if (next.path) activatePath(next.path);
-        if (next.searchKey !== undefined) activatePath([next.searchKey]);
+        if (next.path) {
+          activatePath(next.path);
+        }
+        if (next.searchRow) {
+          const { path, key } = next.searchRow;
+          searchCursor = key;
+          // A flat search result can stay active when the columns return.
+          active = path.length === 1 ? path : [];
+        }
         if (next.close) requestOpen(false);
       }
     }
@@ -1120,7 +1145,8 @@
   <RenderEmpty componentName="Cascader" local={notFoundContent} fallback={nativeEmpty} />
 {/snippet}
 {#snippet menus()}
-  <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} searchRender={searchConfig.render}
+  <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} {searchCursor}
+    searchRender={searchConfig.render} {optionId}
     {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
     multiple={isMultiple} disabled={blocked} hover={expandTrigger === 'hover'} {rtl}
     expandIcon={expand} loadingIcon={loadingNode} {optionRender} id={listId}
@@ -1219,7 +1245,7 @@
                 }}>
                 {#if tagRender}
                   {@render tagRender({
-                    label, value: item.key, disabled: item.disabled, closable: !blocked && !item.disabled,
+                    label, value: item.pathValue, disabled: item.disabled, closable: !blocked && !item.disabled,
                     index, isMaxTag: false, onClose: event => {
                       event?.stopPropagation();
                       if (!blocked && !item.disabled) removeTag(item.path);
@@ -1232,7 +1258,7 @@
                     <button type="button" data-ant-path-choice-selection-item-remove
                       class={[`${selectPrefix}-selection-item-remove`, classes.itemRemove]}
                       style={css.itemRemove} tabindex="-1"
-                      aria-label={`${config.locale.removeText ?? 'Remove'} ${item.text ?? item.key}`}
+                      aria-label={`${config.locale.removeText ?? 'Remove'} ${item.text ?? item.pathValue}`}
                       onmousedown={event => event.preventDefault()}
                       onclick={event => {
                         event.stopPropagation();
@@ -1267,7 +1293,7 @@
                     {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(
                       omitted.map(item => ({
                         label: item.text ?? item.shown[0], labels: item.labels, options: item.options,
-                        value: item.key, disabled: item.disabled
+                        value: item.pathValue, disabled: item.disabled
                       }))
                     )}
                   {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />

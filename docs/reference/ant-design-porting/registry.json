@@ -6426,6 +6426,23 @@
           "note": "Полный путь string/number, strict value matching, aliases fieldNames, original option identity и undefined для missing cells. Clear single=(undefined,undefined), multi=([],[]); onClear до change. Повторный single выбор вызывает change. Прикладной FormData serializer не добавляется."
         },
         {
+          "id": "path-identity",
+          "title": "Typed path identity for options, search, and selection",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.engine.ts",
+            "src/lib/cascader/cascader.engine.test.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/reference/ant-design-cascader-path-identity-reference.json",
+            "tests/browser/cascader/cascader-path-identity.spec.ts",
+            "tests/package/cascader/cascader-path-identity.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with React 18.3.1 and rc-cascader 1.22.0. Two identical captures compare clicking a numeric zero with a string-zero sibling, clicking null with an empty-string sibling, and searching Ridge before clicking the single segment north__RC_CASCADER_SPLIT__ridge alongside the nested north / ridge path. React publishes the other option or parent; the prior Svelte build raises each_key_duplicate. Native path keys disambiguate segment types and boundaries for checks, keyboard, loading, active descendants and tags. The joined public tag values, existing noncolliding DOM IDs and check-conduction order are preserved. Nullable options follow the existing Svelte contract."
+        },
+        {
           "id": "multiple-checks",
           "title": "Multiple conduction, disabled boundaries и SHOW_PARENT/SHOW_CHILD",
           "state": "supported",
