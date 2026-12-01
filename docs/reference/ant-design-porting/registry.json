@@ -16984,6 +16984,18 @@
           "note": "HasFeedback/feedbackIcons берутся из отдельного Form context. Root/Item flags, Source SVGs/цвета/размеры, custom snippets и callback metadata, validated success, false suppression и falsy defaults повторяют Source. Значок следует статусу FormItem, local status TreeSelect меняет только control. SuffixIcon=null сохраняет feedback-only wrapper; пользовательский suffix перекрывает generated arrow/feedback. NoStyle и nested Form/OTP/popup boundaries сверены; class namespace значка принадлежит FormItem независимо от TreeSelect prefix. SSR без timers/validation, strict hydration на существующем поле/custom icon, async reset/remount и pending unmount проверяют lifecycle. Native readonly messages, raw FormData, reset contracts, доступные имена и reduced-motion spinner сохраняются."
         },
         {
+          "id": "selector-press-events",
+          "title": "Popup presses and clicks from a nested replacement root",
+          "state": "missing",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-select-press-events-observation.json",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching captures per port compare the standard editor, a textarea, a nested popup, a replacement root with an embedded popup, and touch. The selector press and click sequences are present. The package skips the popup onMouseDown before selection in all five profiles. Under the replacement root it also reports a selector onClick and reopens the popup after changing the value and closing. The React popup delivers the press before selection and stays closed."
+        },
+        {
           "id": "pointer-toggle",
           "title": "Pointer toggle, clear, touch и сохранение editable input",
           "state": "supported",

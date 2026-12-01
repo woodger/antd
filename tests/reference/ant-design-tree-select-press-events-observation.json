@@ -1,0 +1,627 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "a2fd08d1add1b82b7dc3ad48bb1c11d7965003c6"
+  },
+  "scenario": "Press and release the field and first tree option in five profiles. The nested and raw profiles place the popup inside the trigger. Touch uses taps. Both ports were captured twice with the same actions.",
+  "eventFields": [
+    "listener",
+    "currentTarget region",
+    "defaultPrevented",
+    "target"
+  ],
+  "react": [
+    {
+      "profile": "default",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "span"
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "textarea",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "span"
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "span"
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "raw",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "own-down",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "replacement",
+              false,
+              "replacement"
+            ],
+            [
+              "own-click",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "span"
+            ]
+          ]
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "touch",
+      "steps": [
+        {
+          "action": "editor tap",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ],
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option tap",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "down",
+              "popup",
+              true,
+              "span"
+            ],
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "default",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "textarea",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "nested",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "raw",
+      "steps": [
+        {
+          "action": "editor press",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "own-down",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "editor release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "replacement",
+              false,
+              "replacement"
+            ],
+            [
+              "own-click",
+              "replacement",
+              false,
+              "replacement"
+            ]
+          ]
+        },
+        {
+          "action": "option press",
+          "focused": "editor",
+          "expanded": true,
+          "events": []
+        },
+        {
+          "action": "option release",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "click",
+              "replacement",
+              false,
+              "ant-tree-c2-a-title"
+            ],
+            [
+              "own-click",
+              "replacement",
+              false,
+              "ant-tree-c2-a-title"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": "touch",
+      "steps": [
+        {
+          "action": "editor tap",
+          "focused": "editor",
+          "expanded": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "down",
+              "selector",
+              false,
+              "source-search"
+            ],
+            [
+              "click",
+              "selector",
+              false,
+              "source-search"
+            ]
+          ]
+        },
+        {
+          "action": "option tap",
+          "focused": "editor",
+          "expanded": false,
+          "events": [
+            [
+              "change",
+              "a"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

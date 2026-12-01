@@ -129,6 +129,12 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
+TreeSelect currently skips the popup `onMouseDown` before a tree option is
+selected. When a popup is mounted inside a replacement root, selection can
+also invoke the root's `onClick` and reopen the popup. Both gaps are recorded
+against the pinned React release, which delivers the popup press before
+selection and stays closed. [Press measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
+
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
 callbacks before rerender. Svelte retains idempotent opening.
