@@ -24,6 +24,7 @@
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
+  import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { datePickerEnUS } from './date-picker.locale';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
@@ -72,6 +73,11 @@
     RangePickerProps<DateType>, 'minDate' | 'maxDate' | 'disabledDate' | 'disabledTime'
   > & { showTime: boolean; locale: string; };
   type RangeTextSettings = { locale: string; formats: typeof formats; };
+  type RangePanelSnapshot = {
+    index: number;
+    previous: [DateType, DateType];
+    modes: RangePickerMode;
+  };
 
   let {
     dateOperations,
@@ -221,6 +227,7 @@
   let publishingOwnerAction = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
+  const panelUpdates = createPickerPanelUpdates(() => !destroyed);
   let visible = $derived((open ?? internalOpen) && !blocked.every(Boolean));
   let lang = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
@@ -253,11 +260,12 @@
     needConfirm: () => confirm,
     allowEmpty: () => empty,
     getCalendarValue: () => calendar,
-    triggerCalendarChange: (index, next) => {
+    triggerCalendarChange: (index, next, source) => {
       const copy: RangePickerValue<DateType> = [...calendar];
       copy[index] = next;
-      changeCalendar(copy);
+      changeCalendar(copy, source);
     },
+    isMounted: () => !destroyed,
     flushSubmit: submitField,
     resetValue: index => {
       resetQuarterInput(index);
@@ -568,8 +576,14 @@
     const index = active;
     void calendar[index];
     if (opened) {
-      untrack(() => syncTimePanel(index,
-        !timePanelWasOpen || previousTimeActive !== index));
+      untrack(() => {
+        const switched = previousTimeActive !== index;
+        const resetDefault = !timePanelWasOpen || switched;
+        const preserve = focused && timePanelWasOpen && switched;
+        panelUpdates.publish('reset', () => {
+          if (time && visible) syncTimePanel(index, resetDefault, preserve);
+        });
+      });
     }
     timePanelWasOpen = opened;
     previousTimeActive = index;
@@ -591,7 +605,8 @@
     }
     const opening = !previous.opened;
     const switched = previous.index !== index;
-    untrack(() => {
+    untrack(() => panelUpdates.publish('reset', () => {
+      if (time || !visible) return;
       if (endpointPanelDate(defaultPickerValue, index)) {
         if (opening || switched) syncPanel(index, 'reset', false);
       }
@@ -600,7 +615,7 @@
         syncPanel(index, 'reset', preserve && priorFocusIndex !== null
           && priorFocusIndex !== index);
       }
-    });
+    }));
   });
   $effect(() => {
     void revision;
@@ -841,7 +856,7 @@
     return Boolean(disabledDate?.(date, { ...info, from: from() }));
   }
 
-  function changeCalendar(next: RangePickerValue<DateType>) {
+  function changeCalendar(next: RangePickerValue<DateType>, source?: RangeInteractionSource) {
     const sameDate = time ? timePickerSameValue : dates.sameValue;
     const changed = time ? !sameTimeRange(calendar, next) : !sameRange(calendar, next);
     const part = sameDate(calendar[0], next[0]) ? 'end' : 'start';
@@ -855,7 +870,15 @@
       texts = nextTexts;
     }
     if (changed) {
-      publishRangeAction(() => onCalendarChange?.([...next], dateTexts(next), { range: part }));
+      const notify = () => publishRangeAction(
+        () => onCalendarChange?.([...next], dateTexts(next), { range: part })
+      );
+      if (source === 'panel-final' || source === 'panel-intermediate') {
+        panelUpdates.deferResets(notify);
+      }
+      else {
+        notify();
+      }
     }
   }
   /** Emits the range once every available field has been confirmed. */
@@ -929,7 +952,12 @@
       close.notify?.(false);
     }
   }
-  function syncPanel(index: number, source: 'reset' | 'panel', preserve: boolean, target?: DateType) {
+  function syncPanel(
+    index: number,
+    source: PickerPanelUpdateSource,
+    preserve: boolean,
+    target?: DateType
+  ) {
     if (time) {
       if (target) setTimePanel(index, target, source);
       return;
@@ -1042,7 +1070,7 @@
   function setDatePanel(
     index: number,
     next: DateType,
-    source: 'reset' | 'panel',
+    source: PickerPanelUpdateSource,
     event?: { previous: [DateType, DateType]; modes: RangePickerMode }
   ) {
     const previous = event?.previous ?? panelValues();
@@ -1051,9 +1079,9 @@
     storePanelDate(index, next);
     if (pair.some((date, part) =>
       !samePickerPanelValue(previous[part], date, Boolean(showTime), picker, lang.locale))) {
-      onPickerValueChange?.(pair, {
+      publishRangeAction(() => onPickerValueChange?.(pair, {
         source, range: index === 1 ? 'end' : 'start', mode: event?.modes ?? panelModes()
-      });
+      }));
     }
   }
   function send(
@@ -1062,8 +1090,9 @@
     next?: DateType | null,
     flush?: RangeInteractionSubmit
   ) {
-    applyRangeAction(index, source, next, flush);
+    const outcome = applyRangeAction(index, source, next, flush);
     focusNextRangeField();
+    return outcome;
   }
   /** Updates the range before a consumer or a focus transition can observe it. */
   function applyRangeAction(
@@ -1073,9 +1102,9 @@
     flush?: RangeInteractionSubmit
   ) {
     const previous = interaction.activeIndex;
-    interaction.trigger(index, source, next, flush);
+    const outcome = interaction.trigger(index, source, next, flush);
     if (destroyed) {
-      return;
+      return outcome;
     }
     revision++;
     if (interaction.activeIndex !== previous) {
@@ -1211,10 +1240,10 @@
       selectReplacement(date, panelOffset);
       return;
     }
-    resetQuarterInput(active);
-    const event = { previous: panelValues(), modes: panelModes() };
+    const event = panelSnapshot();
+    resetQuarterInput(event.index);
     if (mode !== picker && (picker !== 'date' || providedMode !== undefined)) {
-      selectIntermediateDate(date, active, event);
+      selectIntermediateDate(date, event.index, event);
       return;
     }
     if (picker === 'date' && mode !== 'date') {
@@ -1223,7 +1252,7 @@
       onPanelChange?.([...calendar], [localMode, localMode]);
       return;
     }
-    const base = calendar[active] ?? datePanelValue;
+    const base = calendar[event.index] ?? datePanelValue;
     const next = showTime
       ? validPickerTime(
         pickerDateWithCalendar(base, date),
@@ -1231,11 +1260,17 @@
         timeRestriction
       )
       : date;
-    const index = active;
-    send(index, showTime ? 'panel-intermediate' : 'panel-final', next);
+    const selectionMode = picker;
     const offset = panelOffset && (providedMode || picker === 'quarter' || picker === 'week');
-    const panelDate = offset ? offsetPickerPanel(next, picker, -panelOffset) : next;
-    setDatePanel(index, panelDate, 'panel', picker !== 'date' || providedMode ? event : undefined);
+    const source = showTime ? 'panel-intermediate' : 'panel-final';
+    const finishRemoved = source === 'panel-final' && !confirm && onCalendarChange
+      ? retainRangeConfirmation(event.index, undefined, visible, next) : undefined;
+    const publishPanel = capturePanelChoice(event);
+    const outcome = send(event.index, source, next);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
+
+    const panelDate = offset ? offsetPickerPanel(next, selectionMode, -panelOffset) : next;
+    publishPanel(panelDate);
   }
   function handleDateHover(date: DateType | null) {
     if (date && showTime) {
@@ -1255,13 +1290,9 @@
       selectIntermediateDate(next, index, { previous: panelValues(), modes: panelModes() });
       return;
     }
+    const publishPanel = capturePanelChoice(panelSnapshot());
     send(index, 'panel-intermediate', next);
-    if (time) {
-      setTimePanel(active, date, 'panel');
-    }
-    else {
-      setDatePanel(index, next, 'panel');
-    }
+    publishPanel(next);
   }
 
   /** The second panel passes its own date while the owner holds the shared view date. */
@@ -1271,8 +1302,32 @@
   }
 
   /** The original endpoint snapshot is needed even if the selection immediately moves focus. */
-  function panelSnapshot() {
+  function panelSnapshot(): RangePanelSnapshot {
     return { index: active, previous: panelValues(), modes: panelModes() };
+  }
+
+  /** Retains the pair, modes, and callback from the start of the cell or column selection. */
+  function capturePanelChoice({ index, previous, modes }: RangePanelSnapshot) {
+    const timeProps = time;
+    const withTime = Boolean(showTime);
+    const selectionMode = picker;
+    const locale = lang.locale;
+    const notify = timeProps ? timeProps.onPickerValueChange?.bind(timeProps)
+      : onPickerValueChange?.bind(callbackOwner);
+    return (next: DateType) => {
+      const pair: [DateType, DateType] = [...previous];
+      pair[index] = next;
+      const timeChanged = timeProps && !dates.sameTime(previous[index], next);
+      if (!destroyed) storePanelDate(index, next);
+      const changed = timeProps ? timeChanged
+        : pair.some((date, part) =>
+          !samePickerPanelValue(previous[part], date, withTime, selectionMode, locale));
+      if (changed) {
+        publishRangeAction(() => notify?.(pair, {
+          source: 'panel', range: index === 1 ? 'end' : 'start', mode: modes
+        }));
+      }
+    };
   }
 
   function setReplacementValue(
@@ -1734,7 +1789,7 @@
   function setTimePanel(
     index: number,
     next: DateType,
-    source: 'reset' | 'panel',
+    source: PickerPanelUpdateSource,
     event?: { previous: [DateType, DateType]; modes: RangePickerMode; }
   ) {
     const pair = event?.previous ?? panelValues();
@@ -1743,12 +1798,12 @@
     copy[index] = next;
     storePanelDate(index, next);
     if (changed) {
-      time?.onPickerValueChange?.(copy, {
+      publishRangeAction(() => time?.onPickerValueChange?.(copy, {
         range: index === 1 ? 'end' : 'start', source, mode: event?.modes ?? panelModes()
-      });
+      }));
     }
   }
-  function syncTimePanel(index: number, resetDefault: boolean) {
+  function syncTimePanel(index: number, resetDefault: boolean, preserve: boolean) {
     const defaultPanel = endpointPanelDate(defaultPickerValue, index);
     let next: DateType | null | undefined;
     if (defaultPanel) {
@@ -1757,7 +1812,7 @@
       }
       next = defaultPanel;
     }
-    else if (focused && timePanelWasOpen && previousTimeActive !== index) {
+    else if (preserve) {
       next = panelValues()[index ^ 1];
     }
     else {
@@ -1794,11 +1849,16 @@
     send(index, 'confirm', undefined, (field, all) => submitField(field, all, accepted, opened));
   }
 
-  /** Keeps only the data needed to finish a final OK after synchronous removal. */
+  /** Keeps the data needed to finish a final confirmation after synchronous removal. */
   function retainRangeConfirmation(
-    index: number, accepted: RangePickerValue<DateType> | undefined, opened: boolean
+    index: number,
+    accepted: RangePickerValue<DateType> | undefined,
+    opened: boolean,
+    selectedDate?: DateType
   ) {
-    const original = calendar;
+    const original: RangePickerValue<DateType> = selectedDate === undefined
+      ? calendar : [...calendar];
+    if (selectedDate !== undefined) original[index] = selectedDate;
     const disabledFields = blocked;
     const allowsEmpty = empty;
     const touchedFields = interaction.triggeredFields;

@@ -47,6 +47,13 @@ end in the second calendar. `null` is equivalent to omitting the option.
 reopened, and header buttons keep focus in the editor.
 [React measurements](../../../tests/reference/ant-design-picker-panel-value-reference.json)
 
+Selecting a date retains the initiating `onPickerValueChange` handler and
+the panel date and mode pairs for the `panel` event. Any `reset` uses the
+current props of a mounted picker. If `onCalendarChange` removes the picker
+during the final automatic submission, the value and close events finish
+before the panel event.
+[Range selection measurements](../../../tests/reference/ant-design-picker-range-panel-owner-observation.json)
+
 `mode` accepts a `[start, end]` pair for the two endpoint panels.
 `onPanelChange(dates, modes)` proposes a mode for the active endpoint and keeps
 the other mode. Changing the active end uses its current mode. Replacing the pair

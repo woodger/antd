@@ -15,6 +15,7 @@
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
+  import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { createDatePickerEngine, pickerFormats, nextPickerPanelMode } from './date-picker.engine';
   import { datePickerEnUS } from './date-picker.locale';
   import { useConfig } from '../config-provider/config-context';
@@ -61,7 +62,6 @@
   } from './time-picker.types';
 
   type PanelSnapshot = { previous: DateType; mode: DatePickerMode; };
-  type PanelUpdateSource = 'reset' | 'panel';
 
   let {
     dateOperations,
@@ -334,7 +334,7 @@
   let datePanelWasOpen = false;
   let previousDateCalendar = untrack(() => draft);
   let panelWasOpen = false;
-  let pendingPanelResets: (() => void)[] | undefined;
+  const panelUpdates = createPickerPanelUpdates(() => !destroyed);
   const dateTimeScroll: DatePickerTimeScrollMemory = new Map();
   let dateTimePanel = $state<{ captureScroll: () => void }>();
   let actualVariant = $derived(time && standaloneTime ? timeVariant.variant : dateVariant.variant);
@@ -938,42 +938,13 @@
     }
     setDatePanel(next, 'reset');
   }
-  function setDatePanel(next: DateType, source: PanelUpdateSource, event?: PanelSnapshot) {
+  function setDatePanel(next: DateType, source: PickerPanelUpdateSource, event?: PanelSnapshot) {
     const previous = event?.previous ?? panel;
     if (pickerValue == null) internalPanel = next;
     if (!samePickerPanelValue(previous, next, Boolean(showTime), picker, actualLocale.locale)) {
-      publishPanelUpdate(source, () => {
+      panelUpdates.publish(source, () => {
         onPickerValueChange?.(next, { source, mode: event?.mode ?? mode });
       });
-    }
-  }
-
-  /** Gives a synchronous owner update time to replace the reset handler or remove the field. */
-  function deferPanelResets<Result>(update: () => Result): Result {
-    const previousResets = pendingPanelResets;
-    const resets: (() => void)[] = [];
-    pendingPanelResets = resets;
-    let result: Result;
-    try {
-      result = update();
-    }
-    finally {
-      pendingPanelResets = previousResets;
-    }
-
-    for (const publish of resets) {
-      if (destroyed) break;
-      publish();
-    }
-    return result;
-  }
-
-  function publishPanelUpdate(source: PanelUpdateSource, publish: () => void) {
-    if (source === 'reset' && pendingPanelResets) {
-      pendingPanelResets.push(publish);
-    }
-    else {
-      publish();
     }
   }
 
@@ -1108,7 +1079,7 @@
       close: captureClose(), change: captureValueChange(mergedValue), rules: validationRules()
     } : undefined;
     draftSource = 'panel';
-    deferPanelResets(() => setDraft(candidate, 'date'));
+    panelUpdates.deferResets(() => setDraft(candidate, 'date'));
 
     if (destroyed) {
       if (removedSubmission && fields.isValidate(candidate)
@@ -1122,7 +1093,7 @@
       dirty = true;
       if (!confirm && !showTime) {
         const close = captureClose();
-        const committed = deferPanelResets(() => commit(candidate));
+        const committed = panelUpdates.deferResets(() => commit(candidate));
         if (committed) {
           completeClose(close);
           if (!destroyed && picker === 'date') input?.focus();
@@ -1159,7 +1130,7 @@
       }
       else {
         const publishPanel = capturePanelChoice({ previous: panel, mode });
-        deferPanelResets(() => stageTimeSelection(value));
+        panelUpdates.deferResets(() => stageTimeSelection(value));
         publishPanel(value);
       }
       return;
@@ -1598,13 +1569,13 @@
   }
   function syncTimePickerValue(
     next: DateType,
-    source: PanelUpdateSource,
+    source: PickerPanelUpdateSource,
     event = { previous: panel, mode }
   ) {
     const { previous } = event;
     if (pickerValue == null) internalPanel = next;
     if (!dates.sameTime(previous, next)) {
-      publishPanelUpdate(source, () => {
+      panelUpdates.publish(source, () => {
         time?.onPickerValueChange?.(next, { source, mode: event.mode });
       });
     }

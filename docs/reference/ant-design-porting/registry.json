@@ -8522,14 +8522,17 @@
         },
         {
           "id": "range-panel-choice-owner",
-          "title": "Range panel dates during synchronous draft callbacks",
-          "state": "partial",
+          "title": "Built-in date range selection during synchronous draft callbacks",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
-            "tests/reference/ant-design-picker-range-panel-owner-observation.json"
+            "src/lib/picker/picker-panel-updates.ts",
+            "tests/reference/ant-design-picker-range-panel-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
+            "docs/reference/components/range-picker.md"
           ],
-          "note": "Two identical captures per implementation cover a date range with needConfirm when onCalendarChange removes the fields or replaces the handlers. Ant Design 6.6.8 preserves the full panel date pair and reports the starting panel event through the initiating handler. If the range remains mounted, the reset reaches the current handler first. At a610d957 Svelte reports a reset through the previous handler and misses the first explicit panel event. Removal also reads disposed derived state."
+          "note": "Seven repeated Ant Design 6.6.8 profiles cover date cells with explicit or automatic confirmation, a locked endpoint, and controlled pickerValue. The exact browser replay checks the original panel date pair, mode pair, endpoint, and initiating panel handler. A mounted reset is calculated with the current props. If the draft callback removes the picker during the final automatic submission, Svelte still emits the value and close request before panel. Replay also checks the field values, connected editor blur, callback receivers, and diagnostics."
         },
         {
           "id": "extended-api",
@@ -15615,14 +15618,17 @@
         },
         {
           "id": "range-panel-choice-owner",
-          "title": "Time range panel dates during synchronous draft callbacks",
-          "state": "partial",
+          "title": "Built-in time range selection during synchronous draft callbacks",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
-            "tests/reference/ant-design-picker-range-panel-owner-observation.json"
+            "src/lib/picker/picker-panel-updates.ts",
+            "tests/reference/ant-design-picker-range-panel-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
+            "docs/reference/components/time-range-picker.md"
           ],
-          "note": "The repeated Ant Design 6.6.8 and Svelte captures cover direct hour selection in each endpoint. React uses the initiating handler for panel and the current handler for a reset while mounted. Svelte at a610d957 reports resets through the previous handler and misses the explicit updates. The capture retains precision, dates, both modes, and endpoint order."
+          "note": "Five repeated Ant Design 6.6.8 profiles cover built-in hour selection with or without needConfirm and a controlled panel date. The exact browser replay checks the initiating panel handler and both original modes, the current handler and dates for a mounted reset, and the explicit panel event when the draft callback removes the picker. Both endpoint dates and hidden units are preserved."
         },
         {
           "id": "advanced-api",

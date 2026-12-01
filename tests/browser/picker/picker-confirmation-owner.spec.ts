@@ -7,6 +7,8 @@ import choice from '../../reference/ant-design-picker-panel-selection-owner-obse
   with { type: 'json' };
 import range from '../../reference/ant-design-picker-range-owner-observation.json'
   with { type: 'json' };
+import rangeChoice from '../../reference/ant-design-picker-range-panel-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
@@ -65,7 +67,9 @@ function expectedEvents(profile: string, events: readonly unknown[][]) {
   return expected;
 }
 
-const cases = [...reference.react, ...clearReference.react, ...choice.react, ...range.react];
+const cases = [
+  ...reference.react, ...clearReference.react, ...choice.react, ...range.react, ...rangeChoice.react
+];
 for (const { profile, actions, events, fields, open } of cases) {
   const fieldCount = profile.includes('range:') ? 'range' : 'scalar';
   test(`${fieldCount} picker completes its action during an owner update for ${profile}`, async ({

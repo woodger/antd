@@ -1,30 +1,37 @@
 <script lang="ts">
   import {
     DatePicker, RangePicker, TimePicker, TimeRangePicker,
-    type DatePickerMode, type RangePickerMode
+    type DatePickerMode, type RangePickerInfo, type RangePickerMode
   } from '@woodger/antd';
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
 
-  type PanelChange = { source: 'panel' | 'reset'; mode: DatePickerMode | RangePickerMode; };
+  type PanelChange = {
+    source: 'panel' | 'reset';
+    mode: DatePickerMode | RangePickerMode;
+    range?: RangePickerInfo['range'];
+  };
 
   let { profile }: { profile: string; } = $props();
   const [kind, callback, action] = $derived(profile.split(':'));
   const isRange = $derived(kind === 'range' || kind === 'time-range');
   const isClock = $derived(kind === 'time' || kind === 'time-range');
   const lockedEnd = $derived(action === 'locked-end');
+  const changesOnDraft = $derived(callback.startsWith('calendar'));
+  const controlsPanel = $derived(callback === 'calendar-controlled');
   const reportsPanel = $derived(
-    callback === 'calendar' || (kind === 'date' && callback === 'change')
+    changesOnDraft || (kind === 'date' && callback === 'change')
   );
   let mounted = $state(true);
   let revision = $state(0);
   let events = $state<unknown[][]>([]);
   let blurs = $state<string[]>([]);
   let receiverMatches = $state<boolean[]>([]);
-  const callbackReceivers = new Map<'calendar' | 'open', unknown>();
+  const callbackReceivers = new Map<'calendar' | 'open' | 'clock', unknown>();
   const initial = dayjs('2024-06-19T08:09:10');
   const end = dayjs('2024-06-24T18:19:20');
   const initialRange: [Dayjs, Dayjs] = [initial, end];
+  let panelValue = $state.raw<[Dayjs, Dayjs]>([...initialRange]);
   const rangeIds = { start: 'start', end: 'end' };
   const endDisabled: [boolean, boolean] = [false, true];
   let confirmations = 0;
@@ -36,17 +43,39 @@
   }
 
   /** Change all handlers in the same update that may remove the editor. */
-  function updateOwner() {
+  function updateOwner(range?: string, nextPanel?: [Dayjs, Dayjs]) {
     flushSync(() => {
+      if (nextPanel) panelValue = nextPanel;
       revision++;
-      if (lockedEnd || action.startsWith('unmount')) mounted = false;
+      if (lockedEnd || action === 'unmount' || action === 'unmount-first'
+        || (action === 'unmount-end' && range === 'end')) {
+        mounted = false;
+      }
     });
+  }
+
+  /** Some owners accept each draft as the controlled panel date during the callback. */
+  function updateDraftOwner(value: unknown, range?: string) {
+    if (controlsPanel && Array.isArray(value)) {
+      const [start, end] = value;
+      if (dayjs.isDayjs(start) && dayjs.isDayjs(end)) {
+        updateOwner(range, [start, end]);
+        return;
+      }
+    }
+    updateOwner(range);
   }
 
   /** Records which connected editor emitted the native blur. */
   function reportBlur(event: FocusEvent) {
     const target = event.target;
     if (target instanceof HTMLElement) blurs.push(target.id);
+  }
+
+  /** Date validation and panel date callbacks use the same clock props receiver. */
+  function observeClockReceiver(this: unknown) {
+    callbackReceivers.set('clock', this);
+    return false;
   }
 
   function callbacks(ownerRevision: number) {
@@ -61,7 +90,7 @@
       ) {
         callbackReceivers.set('calendar', this);
         events.push(['calendar', ownerRevision, fixedDate(value), text, info.range ?? null]);
-        if (callback === 'calendar') updateOwner();
+        if (changesOnDraft) updateDraftOwner(value, info.range);
       },
       onOk(value: unknown) {
         events.push(['ok', ownerRevision, fixedDate(value)]);
@@ -84,8 +113,10 @@
       },
       /** Records which handler received each kind of panel date change. */
       onPickerValueChange(this: unknown, value: unknown, info: PanelChange) {
-        receiverMatches.push(Boolean(this && this === callbackReceivers.get('calendar')));
-        events.push(['panel', ownerRevision, fixedDate(value), info.source, info.mode, null]);
+        const surface = kind === 'time-range' ? 'clock' : 'calendar';
+        receiverMatches.push(Boolean(this && this === callbackReceivers.get(surface)));
+        events.push(['panel', ownerRevision, fixedDate(value), info.source, info.mode,
+          info.range ?? null]);
       }
     };
   }
@@ -93,7 +124,7 @@
   const handlers = $derived(callbacks(revision));
   const common = $derived({
     ...handlers,
-    needConfirm: isRange || isClock || callback === 'ok',
+    needConfirm: callback !== 'calendar-auto' && (isRange || isClock || callback === 'ok'),
     onPickerValueChange: reportsPanel ? handlers.onPickerValueChange : undefined,
     format: isClock ? 'HH:mm:ss' : 'YYYY-MM-DD',
     previewValue: false as const,
@@ -106,9 +137,12 @@
   {#if isRange}
     {#if isClock}
       <TimeRangePicker {...common} id={rangeIds} defaultValue={initialRange}
-        disabled={lockedEnd ? endDisabled : undefined} />
+        pickerValue={controlsPanel ? panelValue : undefined}
+        disabled={lockedEnd ? endDisabled : undefined}
+        disabledDate={reportsPanel ? observeClockReceiver : undefined} />
     {:else}
       <RangePicker {...common} id={rangeIds} defaultValue={initialRange}
+        pickerValue={controlsPanel ? panelValue : undefined}
         disabled={lockedEnd ? endDisabled : undefined} />
     {/if}
   {:else if isClock}
