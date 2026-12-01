@@ -2,7 +2,8 @@
   import { Mentions } from '@woodger/antd';
 
   let { profile }: { profile: string; } = $props();
-  const initial = 'Draft @ali';
+  const initial = $derived(profile.includes('-empty-') ? ''
+    : profile === 'default-multiline' ? '\n</textarea>&\nDraft @ali' : 'Draft @ali');
   const controlled = $derived(profile.startsWith('controlled-'));
   const count = $derived(profile.startsWith('count-') ? { show: true, max: 20 } : undefined);
   let events = $state<string[]>([]);

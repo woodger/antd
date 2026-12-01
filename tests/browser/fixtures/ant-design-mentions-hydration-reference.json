@@ -358,6 +358,536 @@
         ],
         "errors": []
       }
+    },
+    {
+      "profile": "default-unfocused-shadow",
+      "before": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @Xi",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          8,
+          8,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "Draft @Xi"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "controlled-closed-shadow",
+      "before": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          10,
+          10,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "Draft @Xi"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "count-unfocused-closed-shadow",
+      "before": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "10 / 20",
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "10 / 20",
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @Xi",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          8,
+          8,
+          "forward"
+        ],
+        "counter": "9 / 20",
+        "events": [
+          "Draft @Xi"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "default-detached",
+      "before": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @Xi",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          8,
+          8,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "Draft @Xi"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "count-detached",
+      "before": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "10 / 20",
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "10 / 20",
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @Xi",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          8,
+          8,
+          "forward"
+        ],
+        "counter": "9 / 20",
+        "events": [
+          "Draft @Xi"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "count-empty-detached",
+      "before": {
+        "value": "",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          0,
+          0,
+          "backward"
+        ],
+        "counter": "0 / 20",
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          0,
+          0,
+          "backward"
+        ],
+        "counter": "0 / 20",
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "X",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          1,
+          1,
+          "forward"
+        ],
+        "counter": "1 / 20",
+        "events": [
+          "X"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "default-detached-edited",
+      "before": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @ali",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          10,
+          10,
+          "forward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "Draft @aliX",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          11,
+          11,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "Draft @aliX"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "default-multiline",
+      "before": {
+        "value": "\n</textarea>&\nDraft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "\n</textarea>&\nDraft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "\n</textXea>&\nDraft @ali",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          8,
+          8,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "\n</textXea>&\nDraft @ali"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "default-empty-detached",
+      "before": {
+        "value": "",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          0,
+          0,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          0,
+          0,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "X",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          1,
+          1,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "X"
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "emptyDraftObservations": [
+    {
+      "profile": "controlled-empty-detached-edited",
+      "before": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          0,
+          0,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "X"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "count-empty-detached-edited",
+      "before": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "0 / 20",
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": "0 / 20",
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "X",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          1,
+          1,
+          "forward"
+        ],
+        "counter": "1 / 20",
+        "events": [
+          "X"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "profile": "default-empty-detached-edited",
+      "before": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "hydrated": {
+        "value": "Draft @bob",
+        "sameEditor": true,
+        "focused": false,
+        "selection": [
+          7,
+          9,
+          "backward"
+        ],
+        "counter": null,
+        "events": [],
+        "errors": []
+      },
+      "edited": {
+        "value": "X",
+        "sameEditor": true,
+        "focused": true,
+        "selection": [
+          1,
+          1,
+          "forward"
+        ],
+        "counter": null,
+        "events": [
+          "X"
+        ],
+        "errors": []
+      }
     }
   ]
 }

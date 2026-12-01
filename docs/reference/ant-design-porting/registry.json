@@ -12228,12 +12228,11 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/Mentions.svelte",
-            "src/lib/mentions/mentions.dom.ts",
             "tests/browser/mentions/mentions-hydration.spec.ts",
             "tests/browser/fixtures/ant-design-mentions-hydration-reference.json",
             "docs/reference/components/mentions.md"
           ],
-          "note": "Восемь сценариев UMD 6.6.8 повторены с SSR React 18.3.1 в среде без DOM. При совпадающем тексте сравниваются границы и направление выделения, фокус, identity textarea и первый пользовательский ввод. Для изменённого до гидратации текста исходное значение восстановлено. Проверены defaultValue, controlled value, count, отсутствие фокуса и открытый ShadowRoot вдоль цепочки фокуса. Native также проверяет сгенерированный id, разные DOM-деревья с одинаковым id и независимость CSR от одноимённого поля. Границы отсоединённых деревьев и ShadowRoot вне цепочки фокуса остаются открыты."
+          "note": "Seventeen twice-repeated Ant Design 6.6.8 UMD profiles use React 18.3.1 SSR in a DOM-free context. Strict Svelte hydration matches textarea identity, value, focus, selection endpoints and direction, the counter, and the first keyboard edit and onChange. Profiles cover controlled and default text, empty and multiline values, prehydration edits, open and closed shadow roots with and without editor focus, and detached targets. Native cases also cover a generated id and same-id fields in other trees or present during CSR. Three additional detached cases with empty initial text retain the prehydration draft in React at the hydration checkpoint. Svelte restores its initial empty value. The first keyboard edit after attachment and focus matches in those cases."
         },
         {
           "id": "popup-appearance",

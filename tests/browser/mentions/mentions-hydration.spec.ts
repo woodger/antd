@@ -3,13 +3,20 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Locator, Page } from '@playwright/test';
+import type { ElementHandle, Page } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { expect, test } from '../test';
 import reference from '../fixtures/ant-design-mentions-hydration-reference.json' with { type: 'json' };
 
 type Sample = (typeof reference.cases)[number]['before' | 'hydrated' | 'edited'];
-type EditorHandle = Awaited<ReturnType<Locator['elementHandle']>>;
+interface HydrationCase {
+  profile: string;
+  before: Sample;
+  hydrated: Sample;
+  edited: Sample;
+}
+type EditorHandle = ElementHandle<HTMLTextAreaElement>;
+type TargetHandle = ElementHandle<HTMLElement>;
 type ServerMarkup = { head: string; body: string; };
 
 let cacheDir: string | undefined;
@@ -47,40 +54,65 @@ async function prepareFixture(page: Page, profile: string) {
   const markup = profile === 'csr' ? { head: '', body: '' } : renderFixture(profile);
   const { head, body } = markup;
 
-  await host.evaluate((host, { head, body, shadow }) => {
+  const target = await host.evaluateHandle((host, { head, body, profile }) => {
     document.head.insertAdjacentHTML('beforeend', head);
-    const parent = shadow ? host.attachShadow({ mode: 'open' }) : host;
+    let parent: Element | DocumentFragment = host;
+    if (profile.includes('-detached')) {
+      parent = document.createDocumentFragment();
+    }
+    else if (profile.endsWith('-shadow')) {
+      const mode = profile.endsWith('-closed-shadow') ? 'closed' : 'open';
+      parent = host.attachShadow({ mode });
+    }
+
     const section = document.createElement('section');
     section.innerHTML = body;
     parent.append(section);
-  }, { head, body, shadow: profile.endsWith('-shadow') });
+    return section;
+  }, { head, body, profile });
 
-  return host;
+  return { host, target };
 }
 
-/** Starts a strict connection without restoring the markings. */
-async function activateFixture(page: Page, host: Locator) {
+/** Hydrates the exact SSR target, including roots inaccessible through document selectors. */
+async function activateFixture(page: Page, fixture: Awaited<ReturnType<typeof prepareFixture>>) {
+  const { host, target } = fixture;
   await page.addScriptTag({ type: 'module', url: '/mentions-hydration.client.ts' });
   await expect(host).toHaveAttribute('data-hydration-ready', 'true');
-  await host.dispatchEvent('activate-mentions-hydration');
+  await host.evaluate((node, target) => {
+    node.dispatchEvent(new CustomEvent('activate-mentions-hydration', { detail: target }));
+  }, target);
   await expect(host).toHaveAttribute('data-hydrated', 'true');
 }
 
+/** Gets the textarea in the actual hydration root, even before it is connected. */
+async function findEditor(target: TargetHandle) {
+  const editor = await target.$('textarea');
+  if (!editor) {
+    throw new Error('Missing Mentions textarea');
+  }
+  return editor;
+}
+
 /** Compares the textarea state, including the direction of selection and the order of events. */
-async function expectSnapshot(editor: Locator, original: EditorHandle, expected: Sample) {
+async function expectSnapshot(target: TargetHandle, original: EditorHandle, expected: Sample) {
   const { errors, ...state } = expected;
   expect(errors).toEqual([]);
 
-  await expect.poll(() => editor.evaluate((node: HTMLTextAreaElement, original) => {
-    const scope = node.closest('section');
+  await expect.poll(() => target.evaluate((scope, original) => {
+    const node = scope.querySelector<HTMLTextAreaElement>(
+      'textarea[role="combobox"][aria-label="Hydration editor"]'
+    );
+    if (!node) return;
+
     const tree = node.getRootNode();
-    const events: unknown = JSON.parse(scope?.querySelector('#hydration-events')?.textContent ?? '[]');
+    const events: unknown = JSON.parse(scope.querySelector('#hydration-events')?.textContent ?? '[]');
     return {
       value: node.value,
       sameEditor: node === original,
       focused: 'activeElement' in tree && tree.activeElement === node,
       selection: [node.selectionStart, node.selectionEnd, node.selectionDirection],
-      counter: scope?.querySelector('.rc-textarea-data-count')?.textContent ?? null,
+      counter: scope.querySelector('.rc-textarea-data-count')?.textContent ?? null,
       events
     };
   }, original)).toEqual(state);
@@ -92,31 +124,52 @@ if (!ordinary) {
 }
 const profiles = [...reference.cases, { ...ordinary, profile: 'default-generated' }];
 
-for (const { profile, before, hydrated, edited } of profiles) {
-  test(`Mentions follows the source hydration selection for ${profile}`, async ({ page }) => {
-    const host = await prepareFixture(page, profile);
-    const editor = page.getByRole('combobox', { name: 'Hydration editor' });
-    const original = await editor.elementHandle();
-    if (before.focused) await editor.focus();
-    if (profile.endsWith('-edited')) await editor.fill(before.value);
-    await editor.evaluate((node: HTMLTextAreaElement) => node.setSelectionRange(7, 9, 'backward'));
-    await expectSnapshot(editor, original, before);
+/** Checks each phase without focusing a detached or unfocused editor before hydration. */
+async function verifyHydration(page: Page, { profile, before, hydrated, edited }: HydrationCase) {
+  const fixture = await prepareFixture(page, profile);
+  const { host, target } = fixture;
+  const editor = await findEditor(target);
+  const detached = profile.includes('-detached');
+  expect(await target.evaluate(node => node.isConnected)).toBe(!detached);
+  if (before.focused) await editor.focus();
+  await editor.evaluate((node, { dirty, value }) => {
+    if (dirty) node.value = value;
+    node.setSelectionRange(7, 9, 'backward');
+  }, { dirty: profile.endsWith('-edited'), value: before.value });
+  await expectSnapshot(target, editor, before);
 
-    await activateFixture(page, host);
-    await expectSnapshot(editor, original, hydrated);
-    // press() itself focuses the field, including in the scenario without focus at hydration.
-    await editor.press('X');
+  await activateFixture(page, fixture);
+  await expectSnapshot(target, editor, hydrated);
+  if (detached) {
+    expect(await target.evaluate(node => node.isConnected)).toBe(false);
+    await host.evaluate((node, target) => node.append(target), target);
+  }
+  await editor.focus();
+  await page.keyboard.press('X');
 
-    await expectSnapshot(editor, original, edited);
+  await expectSnapshot(target, editor, edited);
+}
+
+for (const sample of profiles) {
+  test(`Mentions follows the source hydration selection for ${sample.profile}`, async ({ page }) => {
+    await verifyHydration(page, sample);
+  });
+}
+
+for (const sample of reference.emptyDraftObservations) {
+  test(`Mentions restores empty initial text on hydration for ${sample.profile}`, async ({ page }) => {
+    // React retains the draft at the hydration checkpoint in these profiles.
+    const hydrated = { ...sample.hydrated, value: '', selection: [0, 0, 'forward'] };
+    await verifyHydration(page, { ...sample, hydrated });
   });
 }
 
 test('a focused textarea in another root with the same id leaves the SSR editor selection intact',
   async ({ page }) => {
-    const host = await prepareFixture(page, 'default-backward');
-    const editor = page.getByRole('combobox', { name: 'Hydration editor' });
-    const original = await editor.elementHandle();
-    await editor.evaluate((node: HTMLTextAreaElement) => node.setSelectionRange(7, 9, 'backward'));
+    const fixture = await prepareFixture(page, 'default-backward');
+    const { host, target } = fixture;
+    const editor = await findEditor(target);
+    await editor.evaluate(node => node.setSelectionRange(7, 9, 'backward'));
     await host.evaluate(node => {
       const otherHost = document.createElement('div');
       node.before(otherHost);
@@ -132,9 +185,9 @@ test('a focused textarea in another root with the same id leaves the SSR editor 
     });
     const other = page.getByRole('textbox', { name: 'Shadow editor' });
 
-    await activateFixture(page, host);
+    await activateFixture(page, fixture);
 
-    await expectSnapshot(editor, original, { ...ordinary.hydrated, focused: false });
+    await expectSnapshot(target, editor, { ...ordinary.hydrated, focused: false });
     await expect(other).toBeFocused();
     await expect.poll(() => other.evaluate((node: HTMLTextAreaElement) =>
       [node.selectionStart, node.selectionEnd, node.selectionDirection])).toEqual([1, 3, 'backward']);
@@ -142,7 +195,8 @@ test('a focused textarea in another root with the same id leaves the SSR editor 
 
 test('a CSR editor never adopts selection from a different textarea with the same id',
   async ({ page }) => {
-    const host = await prepareFixture(page, 'csr');
+    const fixture = await prepareFixture(page, 'csr');
+    const { host } = fixture;
     await host.evaluate(node => {
       const unrelated = document.createElement('textarea');
       unrelated.id = 'hydrating-mentions';
@@ -155,7 +209,7 @@ test('a CSR editor never adopts selection from a different textarea with the sam
     });
     const other = page.getByRole('textbox', { name: 'Other editor' });
 
-    await activateFixture(page, host);
+    await activateFixture(page, fixture);
 
     const editor = page.getByRole('combobox', { name: 'Hydration editor' });
     await expect(editor).toHaveValue('Draft @ali');

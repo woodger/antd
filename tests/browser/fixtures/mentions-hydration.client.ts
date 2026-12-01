@@ -4,13 +4,17 @@ import { hydrate, mount } from 'svelte';
 import Fixture from './MentionsHydrationFixture.svelte';
 
 const host = document.getElementById('root');
-const target = (host?.shadowRoot ?? host)?.querySelector('section');
-if (!host || !target) {
-  throw new Error('Missing Mentions hydration target');
+if (!host) {
+  throw new Error('Missing Mentions hydration host');
 }
 
 const profile = new URLSearchParams(location.search).get('mentions-hydration') ?? 'default-backward';
-host.addEventListener('activate-mentions-hydration', () => {
+host.addEventListener('activate-mentions-hydration', event => {
+  const target = (event as CustomEvent<HTMLElement>).detail;
+  if (!target) {
+    throw new Error('Missing Mentions hydration target');
+  }
+
   const props = { profile };
   if (profile === 'csr') {
     mount(Fixture, { target, props });

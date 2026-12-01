@@ -219,13 +219,15 @@ provider direction. To compare counter width in RTL, the React fixture
 also sets `dir="rtl"` on the outer container.
 
 Hydration preserves the textarea and its focus. If the text matches
-the initial value, selection endpoints and direction are preserved.
-If it differs at hydration start, React and Svelte restore the
-initial value. The first input after hydration uses the resulting
-selection. The snapshot applies once to the original DOM node. It
-is available in the document and open ShadowRoots along the focus
-chain. Detached trees and ShadowRoots outside that chain are outside
-this port. [React hydration measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
+the initial value, selection endpoints and direction are preserved
+in the document, in open or closed shadow roots, and in detached
+containers. When a field with nonempty initial text has been edited,
+React and Svelte restore the initial value. Svelte also restores an
+empty initial value. React preserves the draft at hydration in the
+detached empty-field cases. The first keyboard edit after connecting
+and focusing those fields produces the same callback value. The server
+preserves a leading line break and renders markup characters as
+textarea text. [React hydration measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
 [Selection tests](../../../tests/browser/mentions/mentions-hydration.spec.ts)
 
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)
