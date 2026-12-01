@@ -60,8 +60,10 @@ allowed empty endpoint.
 Panel edits preserve the input Dayjs date, UTC mode, and timezone. The default
 millisecondStep is 100 and applies even to hidden units. A step of 1 preserves
 milliseconds. Manual entry uses the shared strict Day.js parser without panel
-rounding or forced UTC. Native name produces two fields with the display
-strings. The form model and onFinish get Dayjs objects without an ISO copy.
+rounding or forced UTC. Time-only input preserves the saved date of the edited
+endpoint, including in a masked editor. Native name produces two fields with
+the display strings. The form model and onFinish get Dayjs objects without an
+ISO copy.
 
 Configuration follows upstream. ConfigProvider.timePicker supplies icons,
 allowClear, and semantic classNames and styles. ConfigProvider.rangePicker
