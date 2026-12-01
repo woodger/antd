@@ -22,6 +22,16 @@ and typing inserts text before the preset value. Hydration keeps this initial
 position and the same textarea element.
 [Pinned caret comparison](../../../tests/browser/fixtures/ant-design-textarea-initial-caret-reference.json)
 
+Hydration keeps the native textarea, focus, and selection direction in the
+document, in open or closed shadow roots, and in detached containers. Server
+markup preserves a leading line break. If an edit changed nonempty server text,
+hydration restores that text. With the default native reset behavior, an
+initially empty editor retains its prehydration draft. A new focus transition
+restores the empty value. An already focused editor uses the draft and its
+selection for the first edit. An explicit `defaultvalue` still sets the native
+reset value. [Hydration measurements](../../../tests/browser/fixtures/ant-design-textarea-hydration-reference.json) ·
+[Browser checks](../../../tests/browser/input/textarea-hydration.spec.ts)
+
 OnValueChange receives a string on each input before native oninput. Onchange
 is the native change event at commit. Onselect, onbeforeinput, composition,
 and keyboard events reach the textarea. OnPressEnter precedes onkeydown except

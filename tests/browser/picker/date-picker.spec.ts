@@ -387,7 +387,7 @@ test(
     const popup = page.getByRole('dialog');
 
     await popup.locator('.ant-picker-year-btn').click();
-    await popup.locator('.ant-picker-year-btn').click();
+    await popup.locator('.ant-picker-decade-btn').click();
 
     const decade = popup.getByRole('button', { name: '2020', exact: true });
 

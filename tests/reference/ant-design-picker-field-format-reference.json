@@ -1,0 +1,785 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "browser": "158.0.8127.36",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom-server-legacy.browser.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "829b2f17da148d9bc5b635c329b67068e67e4bf7d6a5bb64e49e9e92483deee5"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "viewport": {
+      "width": 1200,
+      "height": 800
+    },
+    "initial": "2024-09-15T12:34:56.789Z",
+    "final": "2024-09-19T17:45:29.123Z"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "date",
+        "owner": "date",
+        "widths": true
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        }
+      ],
+      "width": 179,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "date-time",
+        "owner": "date",
+        "picker": "time"
+      },
+      "server": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "date-time-localized",
+        "owner": "date",
+        "picker": "time",
+        "fieldTimeFormat": "HH [hours] mm"
+      },
+      "server": [
+        {
+          "size": "15",
+          "readOnly": false,
+          "text": "12 hours 34"
+        }
+      ],
+      "initial": [
+        {
+          "size": "15",
+          "readOnly": false,
+          "text": "12 hours 34"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "datetime",
+        "owner": "date",
+        "showTime": true,
+        "widths": true
+      },
+      "server": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "width": 252,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "week",
+        "owner": "date",
+        "picker": "week"
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "month",
+        "owner": "date",
+        "picker": "month"
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "quarter",
+        "owner": "date",
+        "picker": "quarter"
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "year",
+        "owner": "date",
+        "picker": "year"
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range",
+        "owner": "range",
+        "widths": true
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-19"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-19"
+        }
+      ],
+      "width": 348,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "datetime-range",
+        "owner": "range",
+        "showTime": true
+      },
+      "server": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        },
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-19 17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        },
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-19 17:45:29"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-time",
+        "owner": "range",
+        "picker": "time"
+      },
+      "server": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45:29"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "time",
+        "owner": "time",
+        "widths": true
+      },
+      "server": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        }
+      ],
+      "width": 163,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "time-range",
+        "owner": "time-range"
+      },
+      "server": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34:56"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45:29"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "date-multiple",
+        "owner": "date",
+        "multiple": true
+      },
+      "server": [
+        {
+          "size": null,
+          "readOnly": true,
+          "text": "2024-09-15,2024-09-19"
+        }
+      ],
+      "initial": [
+        {
+          "size": null,
+          "readOnly": true,
+          "text": "2024-09-15,2024-09-19"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "time-multiple",
+        "owner": "time",
+        "multiple": true
+      },
+      "server": [
+        {
+          "size": null,
+          "readOnly": true,
+          "text": "12:34:56,17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": null,
+          "readOnly": true,
+          "text": "12:34:56,17:45:29"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "date-mask",
+        "owner": "date",
+        "format": {
+          "format": "YYYY-MM-DD HH:mm:ss",
+          "type": "mask"
+        },
+        "showTime": true
+      },
+      "server": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "time-mask",
+        "owner": "time",
+        "format": {
+          "format": "HH:mm:ss.SSS",
+          "type": "mask"
+        }
+      },
+      "server": [
+        {
+          "size": "14",
+          "readOnly": false,
+          "text": "12:34:56.789"
+        }
+      ],
+      "initial": [
+        {
+          "size": "14",
+          "readOnly": false,
+          "text": "12:34:56.789"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "long-format",
+        "owner": "date",
+        "format": "[Publication] YYYY-MM-DD",
+        "widths": true
+      },
+      "server": [
+        {
+          "size": "26",
+          "readOnly": false,
+          "text": "Publication 2024-09-15"
+        }
+      ],
+      "initial": [
+        {
+          "size": "26",
+          "readOnly": false,
+          "text": "Publication 2024-09-15"
+        }
+      ],
+      "width": 292,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "date-format-function",
+        "owner": "date",
+        "format": "@display",
+        "inputReadOnly": false,
+        "update": "YYYY/MM/DD"
+      },
+      "server": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024/09/15"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
+    },
+    {
+      "profile": {
+        "id": "date-first-function",
+        "owner": "date",
+        "format": [
+          "@display",
+          "YYYY-MM-DD"
+        ],
+        "update": [
+          "YYYY/MM/DD",
+          "@display"
+        ]
+      },
+      "server": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024/09/15"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
+    },
+    {
+      "profile": {
+        "id": "range-first-function",
+        "owner": "range",
+        "format": [
+          "@display",
+          "YYYY-MM-DD"
+        ],
+        "inputReadOnly": false,
+        "update": "YYYY/MM/DD"
+      },
+      "server": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        },
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-19 17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        },
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-19 17:45:29"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024/09/15"
+          },
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024/09/19"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
+    },
+    {
+      "profile": {
+        "id": "datetime-first-function",
+        "owner": "date",
+        "showTime": true,
+        "format": [
+          "@display",
+          "YYYY-MM-DD HH:mm:ss"
+        ]
+      },
+      "server": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "time-first-function",
+        "owner": "time",
+        "format": [
+          "@display",
+          "HH:mm:ss"
+        ],
+        "inputReadOnly": false,
+        "update": [
+          "HH:mm",
+          "@display"
+        ]
+      },
+      "server": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "35",
+          "readOnly": true,
+          "text": "Review cutoff 2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "10",
+            "readOnly": false,
+            "text": "12:34"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
+    },
+    {
+      "profile": {
+        "id": "time-range-last-function",
+        "owner": "time-range",
+        "format": [
+          "HH:mm",
+          "@display"
+        ],
+        "update": "@display"
+      },
+      "server": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45"
+        }
+      ],
+      "initial": [
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "12:34"
+        },
+        {
+          "size": "10",
+          "readOnly": false,
+          "text": "17:45"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "35",
+            "readOnly": true,
+            "text": "Review cutoff 2024-09-15 12:34:56"
+          },
+          {
+            "size": "35",
+            "readOnly": true,
+            "text": "Review cutoff 2024-09-19 17:45:29"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
+    },
+    {
+      "profile": {
+        "id": "explicit-readonly",
+        "owner": "date",
+        "inputReadOnly": true
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": true,
+          "text": "2024-09-15"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": true,
+          "text": "2024-09-15"
+        }
+      ],
+      "width": null,
+      "update": null
+    }
+  ]
+}

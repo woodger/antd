@@ -7,6 +7,30 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.4]
+
+### Added
+
+- Support `autoFocus`, `tabIndex`, and `autoComplete` in date and time pickers.
+
+### Fixed
+
+- Make documentation and license links work on the npm package page.
+- Match date and time picker editor width and read-only behavior to the first format.
+- Preserve Mentions text selection through hydration in shadow roots and detached containers,
+  including values with an initial line break.
+- Preserve TextArea selection and leading line breaks through hydration and keep native form reset.
+- Retain Mentions drafts during hydration and synchronize the textarea's native form reset value.
+- Keep AutoComplete input and clear callbacks consistent when the owner updates synchronously.
+- Preserve Select callbacks across synchronous clear updates and start searches from the typed text.
+- Match Cascader search, clear, and keyboard opening through synchronous owner updates.
+- Preserve TreeSelect search and clear callbacks through owner updates and start each query
+  with the text entered in a closed single field.
+- Complete picker clicks with their original callback when focus or opening updates the field.
+- Open picker panels from changed drafts and preserve the draft through synchronous owner updates.
+- Pass the current panel mode to `renderExtraFooter` in every TimePicker variant.
+- Request outside closure once and settle picker drafts after the panel closes.
+
 ## [0.1.3]
 
 ### Added

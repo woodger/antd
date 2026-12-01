@@ -1,5 +1,5 @@
-// Measures TextArea and updates autoSize. One hidden textarea per document serves connected fields
-// in turn and is removed after the last owner.
+// Initializes native TextArea values and manages autoSize. One hidden textarea per document
+// serves connected fields in turn and is removed after the last owner.
 import type { TextAreaProps } from './textarea.types';
 
 const sizing = [
@@ -25,6 +25,25 @@ const sizing = [
 const shadows = new WeakMap<Document, { node: HTMLTextAreaElement; users: number; }>();
 
 export { inputChangeEvent as textAreaChangeEvent } from './input-event.dom';
+
+/** Sets the actual value and form default while preserving selection for matching text. */
+export function initializeTextAreaValue(element: HTMLTextAreaElement, value: string, reset: string) {
+  const unchangedEmptyValue = value === '' && element.value === value;
+  const updateDefault = element.defaultValue !== reset;
+  if (unchangedEmptyValue && !updateDefault) {
+    return;
+  }
+
+  // Setting the value first keeps the native default from overwriting the displayed text.
+  const direction = unchangedEmptyValue ? element.selectionDirection : undefined;
+  element.value = value;
+  if (updateDefault) {
+    element.defaultValue = reset;
+  }
+  if (direction !== undefined && element.selectionDirection !== direction) {
+    element.setSelectionRange(0, 0, direction);
+  }
+}
 
 // Connects the measurement to the current DOM node and its window. Returns synchronization and
 // clearing operations.

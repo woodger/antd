@@ -2,7 +2,7 @@
 
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-types-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/woodger/antd/blob/refs/heads/main/LICENSE)
 
 An [Ant Design](https://ant.design/) component library for Svelte and TypeScript with UI components,
 form models, themes, and localization.
@@ -59,25 +59,25 @@ import '@woodger/antd/styles.css';
 
 ### Using the library
 
-- Components, examples, and limitations. [Component catalog](docs/reference/components/README.md)
-- Models, fields, validation rules, and submission. [Forms and validation](docs/reference/forms.md)
-- Appearance, sizes, and interface language. [Themes and localization](docs/reference/themes.md)
-- Theme inheritance, component settings, and `theme.useToken()`. [Theme context](docs/reference/theme-context.md)
-- Colors, sizes, and spacing from `theme.getDesignToken()`. [Static design tokens](docs/reference/design-tokens.md)
-- Local sizes and provider defaults. [Component sizes](docs/reference/current-size-observation.md)
-- Field appearance in `ConfigProvider` and `Form`. [Control variants](docs/reference/control-variants.md)
-- Setting `renderEmpty` in ConfigProvider. [Empty states](docs/reference/render-empty.md)
-- Popup containers, placement, and list width. [Popup settings](docs/reference/popup-settings.md)
-- Configuring the press effect. [Wave effect](docs/reference/wave.md)
-- Keyboard interaction and accessibility. [Keyboard and focus](docs/reference/keyboard.md)
-- Implemented features and differences from Ant Design. [Porting coverage](docs/reference/ant-design-porting/status.md)
+- Components, examples, and limitations. [Component catalog](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/components/README.md)
+- Models, fields, validation rules, and submission. [Forms and validation](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/forms.md)
+- Appearance, sizes, and interface language. [Themes and localization](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/themes.md)
+- Theme inheritance, component settings, and `theme.useToken()`. [Theme context](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/theme-context.md)
+- Colors, sizes, and spacing from `theme.getDesignToken()`. [Static design tokens](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/design-tokens.md)
+- Local sizes and provider defaults. [Component sizes](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/current-size-observation.md)
+- Field appearance in `ConfigProvider` and `Form`. [Control variants](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/control-variants.md)
+- Setting `renderEmpty` in ConfigProvider. [Empty states](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/render-empty.md)
+- Popup containers, placement, and list width. [Popup settings](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/popup-settings.md)
+- Configuring the press effect. [Wave effect](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/wave.md)
+- Keyboard interaction and accessibility. [Keyboard and focus](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/keyboard.md)
+- Implemented features and differences from Ant Design. [Porting coverage](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
 
 ## Developer guide
 
 Install dependencies, build the package, and run checks with the instructions in the
-[developer guide](docs/development.md). Shared rules are in the
+[developer guide](https://github.com/woodger/antd/blob/refs/heads/main/docs/development.md). Shared rules are in the
 [development policies](https://woodger.org/development).
 
 ## License
 
-The project is distributed under the [MIT license](LICENSE).
+The project is distributed under the [MIT license](https://github.com/woodger/antd/blob/refs/heads/main/LICENSE).

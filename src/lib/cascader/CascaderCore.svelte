@@ -329,6 +329,12 @@
   let committedInputValue: string | undefined;
   let disposed = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  function readControlState() {
+    return { visible, blocked, multiple: isMultiple, onChange, onOpenChange, onBlur, onblur };
+  }
+  let committedControl: ReturnType<typeof readControlState> | undefined;
+  $effect(() => { committedControl = readControlState(); });
+
   onDestroy(() => {
     disposed = true;
     cancelScheduledClose();
@@ -715,15 +721,22 @@
   function publish(next: CascaderInternalPath[]) {
     internalValue = next;
     const selected = next.map(path => cascaderPathOptions(path, options, fields));
-    const result = isMultiple ? next : next[0];
-    type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
+    notifyPaths(next, selected, isMultiple, onChange);
+  }
+
+  type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
+  function notifyPaths(
+    paths: CascaderInternalPath[],
+    selected: (OptionType | undefined)[][],
+    multiple: boolean,
+    callback: Change | undefined
+  ) {
+    const value = multiple ? paths : paths[0];
+    const options = multiple ? selected : selected[0];
     type ChangeArguments = Parameters<Change>;
 
-    // The configured field supplies the path segments, and isMultiple selects the callback shape.
-    onChange?.(
-      result as ChangeArguments[0],
-      (isMultiple ? selected : selected[0]) as ChangeArguments[1]
-    );
+    // The configured field supplies the path segments. The mode selects the callback shape.
+    callback?.(value as ChangeArguments[0], options as ChangeArguments[1]);
   }
   function choose(path: CascaderInternalPath) {
     if (blocked) {
@@ -780,32 +793,34 @@
     const suffix = index.collidingValues.has(row.pathValue) ? `:${encodeURIComponent(row.key)}` : '';
     return `${listId}-${value}${suffix}`;
   }
-  function changeSearch(next: string, notify = true) {
-    const changed = search !== next;
-    internalSearch = next;
-    if (notify && changed) searchConfig.onSearch?.(next);
+  function readSearchState() {
+    const separators = tokenSeparators;
+    const capacity = separators !== undefined && maxCount !== undefined && !Number.isNaN(maxCount)
+      ? maxCount - displayPaths.length : undefined;
+    return { query: search, config: searchConfig, separators, capacity };
+  }
+  type SearchState = ReturnType<typeof readSearchState>;
+
+  function changeSearch(next: string, state: SearchState) {
+    if (!disposed) internalSearch = next;
+    if (state.query !== next) state.config.onSearch?.(next);
   }
 
-  function splitsSearch(text: string) {
-    if (tokenSeparators === undefined) {
-      return false;
-    }
-
-    const cap = maxCount !== undefined && !Number.isNaN(maxCount)
-      ? maxCount - displayPaths.length : undefined;
-    const parts = splitSelectTokens(text, tokenSeparators, cap);
-    return parts !== null;
+  function splitsSearch(text: string, state: SearchState) {
+    return state.separators !== undefined
+      && splitSelectTokens(text, state.separators, state.capacity) !== null;
   }
 
   /** Single selection runs a search pass on the empty text when the raw popup closes. */
   function resetClosedSearch() {
-    const split = splitsSearch('');
+    const state = readSearchState();
+    const split = splitsSearch('', state);
     if (disposed) {
       return;
     }
 
     if (split) scheduleClose();
-    changeSearch('');
+    changeSearch('', state);
   }
 
   const composingEditors = new WeakSet<HTMLElement>();
@@ -841,18 +856,16 @@
       return;
     }
 
+    const state = readSearchState();
     const composing = composingEditors.has(input) || event instanceof InputEvent && event.isComposing;
-    const split = !composing && splitsSearch(next);
-    if (disposed) {
-      return;
-    }
+    const split = !composing && splitsSearch(next, state);
     if (split) {
       scheduleClose();
-      changeSearch('');
+      changeSearch('', state);
       return;
     }
 
-    changeSearch(next);
+    changeSearch(next, state);
     if (next && !disposed) requestOpen(true);
   }
 
@@ -861,9 +874,14 @@
       return;
     }
 
-    searchFromEditor(event.currentTarget, event);
+    const input = event.currentTarget;
+    searchFromEditor(input, event);
+    if (disposed) {
+      return;
+    }
+
     void tick().then(() => {
-      if (defaultEditor) defaultEditor.value = inputValue;
+      if (!disposed && defaultEditor === input && input.isConnected) input.value = inputValue;
     });
   }
 
@@ -910,6 +928,10 @@
     }
     const current = registration;
     searchFromEditor(input, event);
+    if (disposed) {
+      return;
+    }
+
     void tick().then(() => {
       if (disposed || registration !== current || !input.isConnected) {
         return;
@@ -959,9 +981,13 @@
     onfocus?.(event);
   }
   function blurEditor(event: EditorFocusEvent) {
+    const state = committedControl;
     enterHeld = false;
-    if (isMultiple) changeSearch('', false);
-    if (!blocked) onblur?.(event);
+    if (state?.multiple) internalSearch = '';
+    if (state && !state.blocked) {
+      const callback = state.onblur;
+      callback?.(event);
+    }
   }
   /** Merges the caller's editor props with attributes for the live Cascader menu. */
   function createInputContext() {
@@ -998,12 +1024,45 @@
     if (blocked) {
       return;
     }
+
+    const searchState = readSearchState();
+    const splitAllowed = !searchLimitReached;
+    const closeAfterClear = !isMultiple;
     onClear?.();
-    focus();
-    publish([]);
-    changeSearch('');
-    if (!isMultiple) requestOpen(false);
+
+    if (!disposed) focus();
+    publishClear();
+
+    if (splitAllowed && splitsSearch('', searchState)) scheduleClose();
+    changeSearch('', searchState);
+    if (closeAfterClear) finishClearClose();
   }
+
+  function publishClear() {
+    // rc-cascader uses the current change handler and mode after onClear and focus.
+    if (!disposed) {
+      publish([]);
+      return;
+    }
+
+    const state = committedControl;
+    if (state) notifyPaths([], [], state.multiple, state.onChange);
+  }
+
+  function finishClearClose() {
+    if (!disposed) {
+      requestOpen(false);
+      return;
+    }
+
+    // Single clear can finish closing the committed popup after the owner removes it.
+    const state = committedControl;
+    if (state?.visible) {
+      const callback = state.onOpenChange;
+      callback?.(false);
+    }
+  }
+
   function removeTag(path: CascaderInternalPath) {
     choose(path);
   }
@@ -1120,15 +1179,15 @@
   }
 
   /** Focus in an owned popup belongs to the popup even with a local container. */
-  function isTriggerFocusEvent(event: Event): event is FocusEvent {
-    if (disposed || blocked || !root?.isConnected || !(event instanceof FocusEvent)) {
+  function isTriggerFocusEvent(event: Event, disabled: boolean | undefined): event is FocusEvent {
+    if (disposed || disabled || !root?.isConnected || !(event instanceof FocusEvent)) {
       return false;
     }
     return !isPopupEvent(event);
   }
   /** Handles focus on authored triggers and selector controls outside the editor. */
   function triggerFocus(event: Event) {
-    if (!isTriggerFocusEvent(event)) {
+    if (disposed || !isTriggerFocusEvent(event, blocked)) {
       return;
     }
     if (showAction.includes('focus') && (!editor || !event.composedPath().includes(editor))) {
@@ -1138,7 +1197,12 @@
   }
   /** Reports the trigger's blur before any deferred popup dismissal. */
   function triggerBlur(event: Event) {
-    if (isTriggerFocusEvent(event)) onBlur?.(event);
+    // The focused editor can blur after Svelte has paused its reactive branch.
+    const state = committedControl;
+    if (state && isTriggerFocusEvent(event, state.blocked)) {
+      const callback = state.onBlur;
+      callback?.(event);
+    }
   }
   function blurWithin(event: FocusEvent) {
     const element = root;
@@ -1163,7 +1227,7 @@
       enterHeld = false;
       field?.onBlur();
       requestOpen(false);
-      if (isMultiple) changeSearch('', false);
+      if (isMultiple) internalSearch = '';
     });
   }
   let enterHeld = false;
@@ -1219,7 +1283,7 @@
     event: KeyboardEvent,
     replacement?: { textarea: boolean; cancelled: boolean; }
   ) {
-    if (blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
+    if (disposed || blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
       return;
     }
     const key = event.key;
@@ -1267,12 +1331,12 @@
         if (next.close) requestOpen(false);
       }
     }
-    else if (!visible && canSearch && searchLimitReached && event.currentTarget === defaultEditor
+    else if (!visible && canSearch && event.currentTarget === defaultEditor
       && opensFromEditorKey(event, false)) {
-      // The key can open the columns even when the editor rejects its new query.
+      // The key opens the columns before the text input, including with a full selection.
       requestOpen(true);
     }
-    onkeydown?.(event);
+    if (!disposed) onkeydown?.(event);
   }
   function handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter') enterHeld = false;

@@ -102,6 +102,13 @@ until blur. Clearing all selections and closing in single mode can
 call `onSearch('')`. With controlled search, the owner decides whether
 to update the query.
 
+An editing key that opens the list requests opening before the text input.
+Text insertion without a keydown reports the search before requesting open.
+The search callback belongs to the input action even if a splitter replaces
+it synchronously. Removing the field cancels a subsequent search opening
+and a pending token close.
+[Query callback measurements](../../../tests/reference/ant-design-cascader-query-owner-observation.json)
+
 `tokenSeparators` accepts a list of delimiters or a splitter function.
 A split clears the query and requests that the popup close. Selected
 paths stay in place. Composition defers splitting until it ends.
@@ -220,9 +227,11 @@ defaults to the standard Ant icon. The object form supplies its own
 `clearIcon`, with `×` as the fallback for a missing or falsy icon.
 `allowClear.label` names the clear button. `null` and `undefined` use
 the locale's clear label, while an explicit empty string is retained.
-Activating the button calls `onClear`, publishes the cleared value,
-resets the search, and closes the popup in single mode. The editor
-receives focus again.
+Activating the button calls `onClear`, restores editor focus, publishes the
+cleared value, and resets search. The cleared value uses the mode and
+`onChange` handler after `onClear`. Activation in single mode also requests
+closing the list. The query reset uses the splitter and search listener from
+the start of the action.
 [React measurements](../../../tests/reference/ant-design-cascader-affix-reference.json) ·
 [Browser checks](../../../tests/browser/cascader/cascader-affixes.spec.ts)
 

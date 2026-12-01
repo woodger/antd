@@ -1,0 +1,86 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "entry": "package/dist/antd.min.js",
+    "react": "18.3.1",
+    "server": "React DOM legacy SSR in a DOM-free context",
+    "chromium": "158.0.8127.36",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {"initial":"First draft","bound":false,"counted":false,"root":"document","focus":true,"id":"focused-default"},
+      "before": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "hydrated": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "focused": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "edited": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"FiXraft","events":[["change","FiXraft"]]},
+      "reset": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"FiXraft","events":[["change","FiXraft"]]}
+    },
+    {
+      "profile": {"initial":"First draft","bound":true,"counted":true,"root":"open","focus":false,"id":"unfocused-bound-open"},
+      "before": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "hydrated": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "focused": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "edited": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":"7 / 30","formData":"FiXraft","events":[["change","FiXraft"]]},
+      "reset": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":"7 / 30","formData":"FiXraft","events":[["change","FiXraft"]]}
+    },
+    {
+      "profile": {"initial":"First draft","bound":true,"counted":true,"root":"closed","focus":true,"id":"focused-bound-closed"},
+      "before": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "hydrated": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "focused": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":"11 / 30","formData":"First draft","events":[]},
+      "edited": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":"7 / 30","formData":"FiXraft","events":[["change","FiXraft"]]},
+      "reset": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":"7 / 30","formData":"FiXraft","events":[["change","FiXraft"]]}
+    },
+    {
+      "profile": {"initial":"First draft","bound":false,"counted":false,"root":"detached","focus":false,"id":"detached-default"},
+      "before": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "hydrated": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "focused": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"First draft","events":[]},
+      "edited": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"FiXraft","events":[["change","FiXraft"]]},
+      "reset": {"value":"FiXraft","defaultValue":"FiXraft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"FiXraft","events":[["change","FiXraft"]]}
+    },
+    {
+      "profile": {"initial":"","bound":true,"counted":false,"root":"detached","focus":false,"id":"detached-empty"},
+      "before": {"value":"","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[0,0,"backward"],"count":null,"formData":"","events":[]},
+      "hydrated": {"value":"","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[0,0,"backward"],"count":null,"formData":"","events":[]},
+      "focused": {"value":"","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[0,0,"forward"],"count":null,"formData":"","events":[]},
+      "edited": {"value":"X","defaultValue":"X","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[1,1,"forward"],"count":null,"formData":"X","events":[["change","X"]]},
+      "reset": {"value":"X","defaultValue":"X","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[1,1,"forward"],"count":null,"formData":"X","events":[["change","X"]]}
+    },
+    {
+      "profile": {"initial":"\n</textarea>&\nlast","bound":false,"counted":false,"root":"document","focus":true,"id":"focused-leading-line"},
+      "before": {"value":"\n</textarea>&\nlast","defaultValue":"\n</textarea>&\nlast","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"\n</textarea>&\nlast","events":[]},
+      "hydrated": {"value":"\n</textarea>&\nlast","defaultValue":"\n</textarea>&\nlast","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"\n</textarea>&\nlast","events":[]},
+      "focused": {"value":"\n</textarea>&\nlast","defaultValue":"\n</textarea>&\nlast","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"\n</textarea>&\nlast","events":[]},
+      "edited": {"value":"\n<Xarea>&\nlast","defaultValue":"\n<Xarea>&\nlast","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"\n<Xarea>&\nlast","events":[["change","\n<Xarea>&\nlast"]]},
+      "reset": {"value":"\n<Xarea>&\nlast","defaultValue":"\n<Xarea>&\nlast","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"\n<Xarea>&\nlast","events":[["change","\n<Xarea>&\nlast"]]}
+    },
+    {
+      "profile": {"initial":"First draft","bound":false,"counted":false,"root":"detached","focus":false,"id":"detached-edited","dirty":"Edited before hydration"},
+      "before": {"value":"Edited before hydration","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "hydrated": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[11,11,"forward"],"count":null,"formData":"First draft","events":[]},
+      "focused": {"value":"First draft","defaultValue":"First draft","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[11,11,"forward"],"count":null,"formData":"First draft","events":[]},
+      "edited": {"value":"First draftX","defaultValue":"First draftX","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[12,12,"forward"],"count":null,"formData":"First draftX","events":[["change","First draftX"]]},
+      "reset": {"value":"First draftX","defaultValue":"First draftX","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[12,12,"forward"],"count":null,"formData":"First draftX","events":[["change","First draftX"]]}
+    },
+    {
+      "profile": {"initial":"","bound":false,"counted":false,"root":"detached","focus":false,"id":"detached-empty-edited","dirty":"Edited before hydration"},
+      "before": {"value":"Edited before hydration","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "hydrated": {"value":"Edited before hydration","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":false,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "focused": {"value":"","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[0,0,"forward"],"count":null,"formData":"","events":[]},
+      "edited": {"value":"X","defaultValue":"X","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[1,1,"forward"],"count":null,"formData":"X","events":[["change","X"]]},
+      "reset": {"value":"X","defaultValue":"X","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[1,1,"forward"],"count":null,"formData":"X","events":[["change","X"]]}
+    },
+    {
+      "profile": {"initial":"","bound":true,"counted":false,"root":"document","focus":true,"id":"focused-empty-edited","dirty":"Edited before hydration"},
+      "before": {"value":"Edited before hydration","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "hydrated": {"value":"Edited before hydration","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "focused": {"value":"Edited before hydration","defaultValue":"","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[2,7,"backward"],"count":null,"formData":"Edited before hydration","events":[]},
+      "edited": {"value":"EdXbefore hydration","defaultValue":"EdXbefore hydration","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"EdXbefore hydration","events":[["change","EdXbefore hydration"]]},
+      "reset": {"value":"EdXbefore hydration","defaultValue":"EdXbefore hydration","valueAttribute":null,"sameEditor":true,"focused":true,"selection":[3,3,"forward"],"count":null,"formData":"EdXbefore hydration","events":[["change","EdXbefore hydration"]]}
+    }
+  ]
+}

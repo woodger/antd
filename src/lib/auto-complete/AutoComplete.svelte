@@ -752,26 +752,53 @@
     pendingClearClose = undefined;
     searchBeforeClose = false;
   }
-  function change(next: string | undefined, before = actualValue) {
+  function change(next: string) {
+    const before = actualValue;
     innerValue = next;
     if (next !== before) {
-      const option = next === undefined ? undefined : selectionOption(next);
-      onChange?.(next, next === undefined ? undefined : copySelectData(option));
+      const option = selectionOption(next);
+      onChange?.(next, copySelectData(option));
     }
   }
+
+  function editQuery(next: string, componentInput = false) {
+    preview = undefined;
+    if (next !== text) {
+      const search = searchConfig;
+      const notifySearch = search.onSearch;
+      change(next);
+      notifySearch?.call(componentInput ? undefined : search, next);
+    }
+
+    if (!next) {
+      return;
+    }
+
+    // rc-select resolves opening after the query callbacks. If they removed the field,
+    // the last committed listener can still receive the request.
+    if (componentDestroyed) {
+      const { visible: wasVisible, onOpenChange: notifyOpen } = committedComponentState;
+      if (!wasVisible) notifyOpen?.(true);
+    }
+    else if (componentInput) {
+      requestComponentOpen(true);
+    }
+    else {
+      requestOpen(true);
+    }
+  }
+
   function handleInput(event: Event) {
     const control = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
     if (blocked || readonly) {
       return;
     }
-    const next = control.value;
-    preview = undefined;
-    if (next !== text) {
-      change(next);
-      searchConfig.onSearch?.(next);
+
+    editQuery(control.value);
+    if (componentDestroyed) {
+      return;
     }
-    if (next)
-      requestOpen(true);
+
     void tick().then(() => {
       if (control.isConnected && value !== undefined && control.value !== text)
         control.value = text;
@@ -810,20 +837,33 @@
     const overridden = Boolean(rootSlot) || Boolean(inputSlot);
     const before = actualValue;
     const beforeText = text;
+    // Keep the callbacks and empty option from before a synchronous owner update.
+    const notifyChange = onChange;
+    const search = searchConfig;
+    const notifySearch = search.onSearch;
+    const emptyOption = beforeText && notifyChange ? selectionOption('') : undefined;
+
     onClear?.();
-    if (overridden) {
-      focus();
+    if (!componentDestroyed) {
+      if (overridden) {
+        focus();
+      }
+      else {
+        editor?.focus({ preventScroll: true });
+      }
     }
-    else {
-      editor?.focus({ preventScroll: true });
-    }
-    change(undefined, before);
+
+    if (!componentDestroyed) innerValue = undefined;
+    if (before !== undefined) notifyChange?.(undefined, undefined);
+
     // Rc-select uses a separate search path after clearing the display values.
     if (beforeText) {
-      change('', before);
-      searchConfig.onSearch?.('');
+      if (!componentDestroyed) innerValue = '';
+      if (before !== '') notifyChange?.('', copySelectData(emptyOption));
+      notifySearch?.call(search, '');
     }
-    preview = undefined;
+
+    if (!componentDestroyed) preview = undefined;
   }
   function handleKeydown(event: KeyboardEvent) {
     const alreadyPrevented = event.defaultPrevented;
@@ -884,13 +924,21 @@
     }
   }
   function handleBlur(event: FocusEvent) {
+    // Removal can dispatch native blur after Svelte pauses the rendered branch.
+    const state = committedComponentState;
     focused = false;
     enterLock = false;
     preview = undefined;
-    if (!customPopup || !(event.relatedTarget instanceof Node && popup?.contains(event.relatedTarget)))
-      requestOpen(false);
+    const target = event.relatedTarget;
+    if (!state.customPopup || !(target instanceof Node && state.popup?.contains(target))) {
+      cancelClearClose();
+      const notifyOpen = state.onOpenChange;
+      if (state.visible) notifyOpen?.(false);
+      innerOpen = false;
+    }
     field?.onBlur();
-    onBlur?.(event);
+    const notifyBlur = state.onBlur;
+    notifyBlur?.(event);
   }
   function handlePopupFocusOut(event: FocusEvent & { currentTarget: HTMLDivElement }) {
     if (!customPopup || !event.currentTarget.isConnected) {
@@ -1185,14 +1233,12 @@
   let componentInputChangeToken = 0;
   function componentInputChange(event: Event) {
     const node = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
-    const next = node.value;
-    const state = committedComponentState, previousText = text, searchCallback = searchConfig.onSearch;
-    preview = undefined;
-    if (next !== previousText) {
-      change(next);
-      searchCallback?.(next);
+
+    editQuery(node.value, true);
+    if (componentDestroyed) {
+      return;
     }
-    if (next) requestComponentOpen(true, state.visible);
+
     const token = ++componentInputChangeToken, registration = componentInputRegistrationToken;
     void tick().then(() => {
       if (!node.isConnected || token !== componentInputChangeToken || registration !== componentInputRegistrationToken) {
@@ -1276,7 +1322,7 @@
   let rootContext = $derived.by(componentRootContext);
   let componentEditorContext = $derived.by(componentInputContext);
   function readComponentState() {
-    return { visible, blocked, readonly, openOnFocus, active, rows: optionList.items, popup,
+    return { visible, blocked, readonly, openOnFocus, active, rows: optionList.items, popup, customPopup,
       onFocus, onBlur, onKeyDown, onKeyUp, onClick, onMouseDown, onOpenChange };
   }
   let committedComponentState = untrack(readComponentState);

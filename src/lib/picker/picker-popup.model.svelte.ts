@@ -1,5 +1,5 @@
 // Connects the picker portal with the support DOM and transfers the keyboard focus when the panel is changed.
-import { tick, untrack } from 'svelte';
+import { onDestroy, tick, untrack } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
 import { getPopupActiveElement } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -142,6 +142,9 @@ export function createPickerPopup(
 ) {
   let target = $state<HTMLElement | ShadowRoot>();
   let alignment: ReturnType<typeof connectPickerPopup> | undefined;
+  let closeFrame: { view: Window; id: number } | undefined;
+  let processingOutsideClose = $state(false);
+  onDestroy(cancelClose);
   const motion = createPopupCssMotion({
     get visible() { return motionOptions.open; },
     get hidden() { return !motionOptions.shown; },
@@ -155,6 +158,38 @@ export function createPickerPopup(
     || undefined);
   const style = createOverlayStyle(() => [popupStyle]);
   let styleNode: HTMLElement | undefined;
+
+  /** A confirmed action or a return of focus supersedes a pending outside close. */
+  function cancelClose() {
+    if (closeFrame) {
+      closeFrame.view.cancelAnimationFrame(closeFrame.id);
+      closeFrame = undefined;
+    }
+  }
+
+  /** Coalesces outside events using the connected anchor while the owner can be unmounting. */
+  function scheduleClose(root: HTMLElement | undefined, close: () => void) {
+    const view = root?.ownerDocument.defaultView;
+    if (!root?.isConnected || !view) {
+      return;
+    }
+
+    cancelClose();
+    const id = view.requestAnimationFrame(() => {
+      closeFrame = undefined;
+      if (!root.isConnected) return;
+
+      // An owner can flush its updates or remove the picker inside the close callback.
+      processingOutsideClose = true;
+      try {
+        close();
+      }
+      finally {
+        processingOutsideClose = false;
+      }
+    });
+    closeFrame = { view, id };
+  }
 
   /** The standard slide names share the projected plane with the popup alignment. */
   function getSlide() {
@@ -231,9 +266,10 @@ export function createPickerPopup(
   }
 
   return {
-    portal, connect, attachStyle, attachMotion: motion.attach,
+    portal, connect, attachStyle, attachMotion: motion.attach, scheduleClose, cancelClose,
     get style() { return popupStyle; },
     get target() { return target; },
+    get processingOutsideClose() { return processingOutsideClose; },
     get frame() { return frame; },
     get present() { return present; }
   };

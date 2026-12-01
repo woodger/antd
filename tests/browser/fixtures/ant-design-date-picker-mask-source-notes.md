@@ -8,6 +8,15 @@ All 80 initial/macro-settled selected projections agree between the two independ
 
 Singles preserve the original authored Date object, including hidden hours/minutes/seconds/milliseconds, on pristine visible Enter. Range controls restore the same original tuple. When the public model already equals that tuple, this is an observed no-op and pending end text survives. Consequently the authored action purpose `pristine-mask` does not guarantee pristine local Range text. Range typed-mask Enter changes focus to start without itself emitting change; the following RangeDate end pointer interaction commits the pending end candidate before Backspace. In TimeRange macro13, physical end mousedown briefly focuses end, then Source restores focus/active to start before the immediate snapshot; Backspace edits the start hours. The original physical targets, focus transitions, active-wrapper markup, text and caret remain separate facts.
 
+In `range-time-mask`, React assigns the fixed browser date `2024-06-10` to
+time-only edits of the saved end `2021-01-15`. The Svelte contract keeps the
+saved date. The comparison derives that date for objects identified by end
+calendar callbacks in each observed window and checks it wherever the same
+objects appear in the owner model and validation callbacks. The clock fields,
+other dates, public aliases, and executed-prefix witness checks remain exact.
+The derived Dayjs values retain the end value's extension object.
+[Comparison](../date-picker-mask-range-reference.ts)
+
 The unchanged physical reader calls CSS-selected `.ant-picker-content` surfaces `tables`. Date surfaces are TABLE elements; time content may be a DIV with empty queried TH/TR/TD lists. Those original surfaces and names remain unchanged.
 
 Each SSR capture has 30 separately authored initial closed profiles: five owners, string/object-without-type/mask formats and two serializers. All 30 whole states and HTML values agree between captures. Every whole packet differs only in its original actual VM `environment.dateNow`. Initial validation producers are retained: there are 66 per SSR capture. Refs are null, measured resources zero, and fatal errors null. This is US closed SSR evidence; no open SSR, hydration or other-locale claim is made.

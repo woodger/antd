@@ -42,6 +42,10 @@ moving to the other field. Without needConfirm, column selection is still
 a draft. Finishing the first endpoint moves to the second. Closing after
 that choice can reopen the second panel as in upstream useFocusLock.
 
+Outside dismissal settles a typed endpoint after the clock panel closes.
+All enabled endpoints must finish before the picker submits their values.
+[Outside close behavior](date-picker.md#focus-callbacks)
+
 Escape cancels the calendar draft. Unparsed text with unchanged calendar value
 persists until blur. PreserveInvalidOnBlur controls restoration. AllowEmpty permits
 a null endpoint and Tab confirmation while keeping OK disabled for an empty
@@ -75,6 +79,10 @@ endpoint, including in a masked editor. Native name produces two fields with
 the display strings. The form model and onFinish get Dayjs objects without an
 ISO copy.
 
+The masked input test checks the saved endpoint date in the draft, committed
+value, and validation arguments. The recorded Ant Design 6.6.8 session uses
+the browser date for those typed candidates. [Mask reference notes](../../../tests/browser/fixtures/ant-design-date-picker-mask-source-notes.md)
+
 Configuration follows upstream. ConfigProvider.timePicker supplies icons,
 allowClear, and semantic classNames and styles. ConfigProvider.rangePicker
 supplies variant, separator, class, and ordinary style. Single TimePicker
@@ -99,6 +107,9 @@ index 0 or 1, defaulting to 0. Focusing alone leaves a closed panel closed.
 Keyboard and native popover follow the agreed Svelte adaptation. Unmount
 clears deferred focus, geometry animation frames, scroll timers, and observers.
 [Types](../../../src/lib/picker/time-range-picker.types.ts)
+
+`autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
+and `autoComplete`. [Editor options](date-picker.md#editor-options)
 
 The selector reports `onMouseDown`, `onMouseEnter`, and `onMouseLeave`.
 Clicking the separator or an icon keeps the focused endpoint and opens the

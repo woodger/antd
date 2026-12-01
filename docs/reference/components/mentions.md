@@ -219,13 +219,22 @@ provider direction. To compare counter width in RTL, the React fixture
 also sets `dir="rtl"` on the outer container.
 
 Hydration preserves the textarea and its focus. If the text matches
-the initial value, selection endpoints and direction are preserved.
-If it differs at hydration start, React and Svelte restore the
-initial value. The first input after hydration uses the resulting
-selection. The snapshot applies once to the original DOM node. It
-is available in the document and open ShadowRoots along the focus
-chain. Detached trees and ShadowRoots outside that chain are outside
-this port. [React hydration measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
+the initial value, selection endpoints and direction are preserved
+in the document, in open or closed shadow roots, and in detached
+containers. When a field with nonempty initial text has been edited,
+hydration restores the initial value. With the default reset behavior,
+an initially empty field retains its draft at hydration. The first edit
+uses that draft and selection when the editor already has focus. A new
+focus passes the draft to `onFocus` before restoring the empty value.
+A native attribute update such as a new placeholder also restores the
+configured text. The server preserves a leading line break and renders
+markup characters as textarea text.
+
+On client mount, the caret starts before the initial text when that
+text also supplies the browser reset value. A native `form.reset()`
+uses the current accepted text and updates `FormData` in the same call.
+An explicit `defaultvalue` supplies a separate reset value. The reset
+leaves change callbacks idle. [React editor measurements](../../../tests/browser/fixtures/ant-design-mentions-hydration-reference.json) ·
 [Selection tests](../../../tests/browser/mentions/mentions-hydration.spec.ts)
 
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)

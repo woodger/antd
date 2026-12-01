@@ -11,7 +11,8 @@
   import { normalizePickerFieldFormat } from './picker-mask.engine';
   import { createPickerMaskInput, type PickerMaskSharedKey } from './picker-mask-input.model.svelte.js';
   import {
-    createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, type PickerEditorEvent
+    createPickerEditor, isPickerInputEvent, pickerEditorMaskEvents, pickerEditorServerAutofocus,
+    pickerEditorSize, pickerInputNeedsHelp, usePickerEditorAutofocus, type PickerEditorEvent
   } from './picker-editor.model.svelte.js';
   import type { DatePickerEditorAttributes, DatePickerPanelContext } from './picker-components.types';
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
@@ -89,6 +90,9 @@
     maxDate,
     needConfirm,
     allowClear,
+    autoFocus,
+    tabIndex,
+    autoComplete,
     inputReadOnly,
     preserveInvalidOnBlur = false,
     showNow: providedShowNow,
@@ -223,6 +227,9 @@
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let visible = $derived((open ?? internalOpen) && !blocked);
+  let committedOpenRequest = untrack(captureOpenRequest);
+  $effect(() => { committedOpenRequest = captureOpenRequest(); });
+
   let actualLocale = $derived(
     { ...datePickerEnUS.lang, ...config.locale.datePicker?.lang, ...locale?.lang }
   );
@@ -230,10 +237,9 @@
   let formats = $derived(time ? timePickerFormats(time, actualLocale)
     : pickerFormats({ format, showTime, picker }, actualLocale));
   let maskFormat = $derived(normalizePickerFieldFormat<DateType>(time ? time.format : format, '').mask);
-  let readOnly = $derived(
-    time && typeof formats[0] === 'function'
-      || (inputReadOnly ?? (attributes.readonly || formats.every(item => typeof item === 'function')))
-  );
+  let firstFormat = $derived(formats[0]);
+  let readOnly = $derived(typeof firstFormat === 'function'
+    || (inputReadOnly ?? (attributes.readonly || formats.length === 0)));
   let confirm = $derived(needConfirm ?? Boolean(showTime));
   let showNow = $derived(providedShowNow === undefined ? true : providedShowNow);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
@@ -287,6 +293,8 @@
   let nativeInput = $state<HTMLInputElement>();
   const customInput = createPickerEditor(node => maskInput.attach(node, true));
   let input = $derived(!multipleOptions && components?.input ? customInput.element : nativeInput);
+  let autofocusRequest = $derived(attributes.autofocus == null ? autoFocus : null);
+  usePickerEditorAutofocus(() => input, () => autofocusRequest);
   let rootElement = $state<HTMLDivElement>();
   let popup = $state<HTMLDivElement>();
   const panelFocus = preservePickerPanelFocus(() => ({
@@ -403,20 +411,16 @@
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
   let formattedTimeDraft = $derived(time
     ? formatPicker(draft, actualLocale.locale, formats) : undefined);
-  let timeInputSize = $derived.by(() => {
-    if (!time) {
-      return undefined;
-    }
-    const first = formats[0];
-    const length = typeof first === 'function' ? first(now).length : first.length;
-    return Math.max(8, length) + 2;
-  });
+  let committedInputDraft = untrack(captureInputDraft);
+  $effect(() => { committedInputDraft = captureInputDraft(); });
+
+  let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   const maskInput = createPickerMaskInput(() => ({
     text: displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parsePicker(next, actualLocale.locale, formats),
     acceptInput: next => inputChange(next, true),
-    onHelp: () => requestOpen(true, { preserveDraft: true })
+    onHelp: () => completeEditorOpen(true)
   }));
   const maskEvents = pickerEditorMaskEvents(maskInput, () => attributes);
   const multiplePicker = createMultiplePicker({
@@ -569,7 +573,10 @@
       return;
     }
 
-    text = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
+    const rendered = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
+    const keepText = !switchedEditorMode && untrack(() => preserveInvalidOnBlur && !visible
+      && formatPicker(draft, actualLocale.locale, formats) === rendered);
+    if (!keepText) text = rendered;
     draft = mergedValue;
     dirty = false;
     retainedDateSelection = undefined;
@@ -608,6 +615,9 @@
     }
   });
   $effect(() => {
+    if (container.processingOutsideClose) {
+      return;
+    }
     const next = visible;
     if (wasVisible && !next) {
       hoverValue = null;
@@ -618,16 +628,7 @@
         untrack(() => multiplePicker.close(confirm));
       }
       else {
-        untrack(() => {
-          // A controlled close can finish while the editor still owns native focus.
-          const datetimeDraft = open === false && showTime && dirty && draftSource === 'panel';
-          if (retainedDateSelection || datetimeDraft) {
-            dateSelectionInteraction.trigger(0, 'popupClose');
-          }
-          else {
-            dateSelectionInteraction.reset();
-          }
-        });
+        untrack(settleClosedDateSelection);
       }
     }
     wasVisible = next;
@@ -660,10 +661,15 @@
         alignedPlacement = next;
       },
       onDismiss: reason => {
+        if (reason === 'outside') {
+          container.scheduleClose(anchor, () => requestOpen(false));
+          return;
+        }
+
         const keepSelection = !time && retainedDateSelection;
-        const cancelPanel = reason === 'escape' && retainedDateSelection === 'panel';
+        const cancelPanel = retainedDateSelection === 'panel';
         if (time) {
-          dismissTimePanel(reason === 'escape');
+          cancelTimePanel();
         }
         else if (cancelPanel) {
           dateSelectionInteraction.trigger(0, 'esc');
@@ -675,7 +681,7 @@
         else {
           finish(false);
         }
-        if (reason === 'escape' && (!keepSelection || cancelPanel))
+        if (!destroyed && (!keepSelection || cancelPanel))
           input?.focus();
       }
     }));
@@ -710,6 +716,7 @@
     return !disabled && !pickerTimeDisabled(next, rules.timeRules);
   }
   function requestOpen(next: boolean, options?: { preserveDraft?: boolean; opened?: boolean; }) {
+    container.cancelClose();
     if (blocked || (options?.opened ?? visible) === next) {
       return;
     }
@@ -724,6 +731,22 @@
       internalOpen = next;
     if (!next) closeRevision++;
     onOpenChange?.(next);
+  }
+
+  /** Retains the committed visibility and handler if an action removes its editor. */
+  function captureOpenRequest() {
+    return { allowed: !blocked, wasOpen: visible, notify: onOpenChange?.bind(callbackOwner) };
+  }
+
+  /** Completes an opening requested by a click or edit, including after native removal. */
+  function completeEditorOpen(preserveDraft = false) {
+    if (!destroyed) {
+      requestOpen(true, { preserveDraft });
+      return;
+    }
+
+    const { allowed, wasOpen, notify } = committedOpenRequest;
+    if (allowed && !wasOpen) notify?.(true);
   }
 
   /** Keeps the close request available even if the owner removes the picker during a callback. */
@@ -742,12 +765,12 @@
   }
 
   /** When cancelling a selection set, the close event precedes restoring the tags. */
-  function dismissTimePanel(escaped: boolean) {
-    if (escaped && !multipleOptions) {
+  function cancelTimePanel() {
+    if (!multipleOptions) {
       timeInteraction.trigger(0, 'esc');
     }
     requestOpen(false);
-    if (escaped && multipleOptions) {
+    if (multipleOptions) {
       timeInteraction.trigger(0, 'esc');
     }
   }
@@ -799,7 +822,7 @@
       publication.notify?.(next, formatPicker(next, publication.locale, publication.formats));
     }
   }
-  function commit(next: DateType | null, accepted?: DateType | null) {
+  function commit(next: DateType | null, accepted?: DateType | null, keepEditorText = false) {
     if (!time) dateSelectionInteraction.reset();
     if (!time && blocked || next && !valid(next)) {
       return false;
@@ -822,8 +845,30 @@
     dirty = false;
     if (changed)
       onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!destroyed && !time) void tick().then(resetText);
+    if (!destroyed && !time && !keepEditorText) void tick().then(resetText);
     return true;
+  }
+  /** A typed value keeps its editor display even if the owner declines the submitted value. */
+  function submitClosedDraft(_index: number, all: boolean) {
+    if (all) commit(draft, undefined, draftSource === 'input');
+  }
+  /** Rolling back to the same formatted value preserves raw input when the editor opts in. */
+  function settleClosedDateSelection() {
+    if (retainedDateSelection || dirty && draftSource === 'panel') {
+      dateSelectionInteraction.trigger(0, 'popupClose');
+      return;
+    }
+    // Tab can finish the interaction while moving focus to the internal clear button.
+    if (!dirty || dateSelectionInteraction.currentIndex === null) {
+      dateSelectionInteraction.reset();
+      return;
+    }
+
+    const retainText = preserveInvalidOnBlur && draftSource === 'input'
+      && formatPicker(draft, actualLocale.locale, formats) === formattedDateValue;
+    const rawText = text;
+    dateSelectionInteraction.trigger(0, 'popupClose', undefined, submitClosedDraft);
+    if (!destroyed && retainText) text = rawText;
   }
   /** Single-value confirmation replaces the accepted list with one date. */
   function storeDate(next: DateType | null) {
@@ -1385,8 +1430,72 @@
     };
   }
 
+  /** Captures the calendar listener and its formatting while the editor is mounted. */
+  function captureInputDraft() {
+    const source = time ? 'time' as const : 'date' as const;
+    const compare = time ? timePickerSameValue : dates.sameValue;
+    return {
+      previous: draft,
+      source,
+      compare,
+      locale: actualLocale.locale,
+      formats,
+      restrictions: time ? undefined : validationRules(),
+      notify: onCalendarChange?.bind(callbackOwner)
+    };
+  }
+
+  /** Completes the parsed draft without writing back to a removed field or panel. */
+  function completeRemovedInputDraft(next: DateType | null) {
+    const state = committedInputDraft;
+    if (!next || !fields.isValidate(next) || state.compare(state.previous, next)) {
+      return;
+    }
+    if (state.restrictions && !selectionIsAllowed(next, state.restrictions)) {
+      return;
+    }
+
+    state.notify?.(next, formatPicker(next, state.locale, state.formats), { source: state.source });
+  }
+
   function inputChange(next: string, masked = false) {
-    if (!time && !masked) requestOpen(true);
+    if (destroyed) {
+      return;
+    }
+
+    const inputLocale = actualLocale.locale;
+    const inputFormats = formats;
+    if (!masked && !visible && next !== ''
+      && pickerInputNeedsHelp(next, formatPicker(hoverValue ?? draft, inputLocale, inputFormats))) {
+      completeEditorOpen(true);
+    }
+    if (!destroyed) recordInputText(next);
+
+    const parsed = parsePicker(next, inputLocale, inputFormats);
+    if (destroyed) {
+      completeRemovedInputDraft(parsed);
+      return;
+    }
+
+    if (time) {
+      invalidTimeInput = next !== '' && !(parsed && fields.isValidate(parsed));
+      timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
+      return;
+    }
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') quarterInputValue = parsed;
+    if (parsed && valid(parsed)) {
+      setDraft(parsed, 'date');
+      if (destroyed) {
+        return;
+      }
+
+      if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
+        text = formatPicker(draft, actualLocale.locale, formats);
+      }
+      if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
+    }
+  }
+  function recordInputText(next: string) {
     if (!time) {
       retainedDateSelection = undefined;
       dateSelectionInteraction.trigger(0, 'input');
@@ -1394,16 +1503,6 @@
     text = next;
     dirty = true;
     draftSource = 'input';
-    const parsed = parsePicker(text, actualLocale.locale, formats);
-    if (!time && (picker === 'date' || picker === 'quarter' || picker === 'week')) quarterInputValue = parsed;
-    if (time) {
-      invalidTimeInput = text !== '' && !(parsed && fields.isValidate(parsed));
-      timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
-    }
-    else if (parsed && valid(parsed)) {
-      setDraft(parsed, 'date');
-      if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
-    }
   }
   function keyboard(event: PickerEditorEvent<KeyboardEvent>) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
@@ -1572,13 +1671,30 @@
     else {
       dateSelectionInteraction.trigger(0, 'field-switch');
     }
+    notifyEditorFocus(event);
+  }
+  function notifyEditorFocus(event: PickerEditorEvent<FocusEvent>) {
+    if (destroyed) {
+      return;
+    }
+
+    container.cancelClose();
+    const retainedFocus = onFocus?.bind(callbackOwner);
     if (isPickerInputEvent(event)) {
       onfocus?.(event);
     }
-    onFocus?.(event, {});
+    if (destroyed) {
+      retainedFocus?.(event, {});
+    }
+    else {
+      onFocus?.(event, {});
+    }
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
+    notifyEditorBlur(event);
+  }
+  function notifyEditorBlur(event: PickerEditorEvent<FocusEvent>) {
     // Removal can fire native blur while the props of the connected editor are paused.
     if (isPickerInputEvent(event)) {
       committedNativeBlur?.(event);
@@ -1589,6 +1705,7 @@
 
   /** Panel descendants use the container as currentTarget, including a custom panel. */
   function panelFocusIn(event: DatePickerFocusEvent) {
+    container.cancelClose();
     focused = true;
     onFocus?.(event, {});
   }
@@ -1612,6 +1729,8 @@
     const describedBy = [attributes['aria-describedby'], field?.describedBy].filter(Boolean);
     return {
       ...nativeAttributes,
+      ...pickerEditorServerAutofocus(autofocusRequest),
+      tabindex: attributes.tabindex ?? tabIndex,
       id: id ?? field?.id,
       name: name ?? field?.name,
       placeholder: placeholderText,
@@ -1625,11 +1744,11 @@
       'aria-describedby': describedBy.join(' ') || undefined,
       class: semantic?.classes.input,
       style: semantic?.styles.input,
-      size: timeInputSize,
+      size: editorSize,
       disabled: blocked,
       readonly: readOnly,
       required: attributes.required ?? field?.required,
-      autocomplete: 'off',
+      autocomplete: attributes.autocomplete ?? autoComplete ?? 'off',
       value: maskInput.value,
       defaultValue: maskInput.value,
       oninput: editorInput,
@@ -1641,6 +1760,10 @@
     };
   }
   function blurWithin(event?: FocusEvent) {
+    if (destroyed) {
+      return;
+    }
+
     if (event?.relatedTarget instanceof Node
       && (rootElement?.contains(event.relatedTarget)
         || popup?.contains(
@@ -1649,10 +1772,10 @@
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
-    queueMicrotask(() => {
+    container.scheduleClose(rootElement, () => {
       // A removed component no longer owns focus or the derived editor ref.
       const root = rootElement;
-      if (!root?.isConnected) {
+      if (destroyed || !root?.isConnected) {
         return;
       }
       const editor = input;
@@ -1668,24 +1791,20 @@
       }
       focused = false;
       field?.onBlur();
-      if (visible || dirty) {
-        if (!time && retainedDateSelection) {
-          closeDateSelection();
-        }
-        else {
-          finish(false);
-        }
+      if (destroyed) {
+        return;
       }
-      if (time && !preserveInvalidOnBlur) {
+      if (!preserveInvalidOnBlur) {
         text = formatPicker(draft, actualLocale.locale, formats);
-        invalidTimeInput = false;
+        if (time) invalidTimeInput = false;
       }
+      requestOpen(false);
     });
   }
   function resetTimeValue() {
     const changed = !timePickerSameValue(draft, mergedValue);
     setDraft(mergedValue, 'time');
-    if (changed) text = formatPicker(draft, actualLocale.locale, formats);
+    if (!destroyed && changed) text = formatPicker(draft, actualLocale.locale, formats);
     dirty = false;
   }
   function syncTimePickerValue(
@@ -1783,19 +1902,19 @@
     if (!pickerSelectorEventPath(event, popup)) {
       return;
     }
-    if (!blocked) {
+    const enabled = !blocked;
+    const clock = rootTimeProps ? undefined : time;
+    const notifyClick = clock ? clock.onclick ?? clock.onClick : onClick?.bind(callbackOwner);
+    if (enabled) {
       const root = event.currentTarget;
       if (!root.contains(getPopupActiveElement(root))) {
         input?.focus();
       }
-      requestOpen(true);
+      completeEditorOpen();
     }
 
-    if (time && !rootTimeProps) {
-      if (!blocked) (time.onclick ?? time.onClick)?.(event);
-    }
-    else {
-      onClick?.(event);
+    if (notifyClick && (enabled || !clock)) {
+      publishScalarAction(() => notifyClick(event));
     }
   }
   /** Pressing an adornment keeps the editor focused until the click is complete. */
@@ -1861,7 +1980,7 @@
     if (time && event.key === 'Escape' && visible) {
       event.preventDefault();
       event.stopPropagation();
-      dismissTimePanel(true);
+      cancelTimePanel();
     }
     else if (time && event.key === 'Tab' && visible) {
       timeInteraction.trigger(0, 'keyboard-submit-weak');
@@ -2132,9 +2251,7 @@
         >
           {#if time?.renderExtraFooter}
             <div class={`${prefix}-footer-extra`} data-picker-authored-content>
-              {#if rootTimeProps || timeMultipleProps || panelReplacement || authoredMode}
-                {@render time.renderExtraFooter(mode)}
-              {:else}{@render time.renderExtraFooter()}{/if}
+              {@render time.renderExtraFooter(mode)}
             </div>
           {/if}
           {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>
@@ -2260,6 +2377,7 @@
     />
     <input
       {...attributes}
+      {...pickerEditorServerAutofocus(autofocusRequest)}
       bind:this={nativeInput}
       id={id ?? field?.id}
       name={name ?? field?.name}
@@ -2278,20 +2396,16 @@
       value={multipleText}
       defaultValue={multipleText}
       autocomplete="off"
+      tabindex={attributes.tabindex ?? tabIndex}
       disabled={blocked}
       readonly
       {onclick}
       onkeydown={multipleKeyboard}
       onfocus={event => {
         focused = true;
-        onfocus?.(event);
-        onFocus?.(event, {});
+        notifyEditorFocus(event);
       }}
-      onblur={event => {
-        onblur?.(event);
-        onBlur?.(event, {});
-        blurWithin(event);
-      }}
+      onblur={notifyEditorBlur}
     />
     {@render pickerSuffix()}
   {:else}

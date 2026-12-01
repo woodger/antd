@@ -5947,6 +5947,19 @@
           "note": "In two repeated React profiles, onChange synchronously replaces onSelect and removes the selected option or replaces its record under the same key and label. The current selection completes with the original option record and callback. The native editor retains focus and closes the popup. The separate removal profile covers unmount during the callback."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Input and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-auto-complete-query-owner-observation.json",
+            "tests/browser/auto-complete/auto-complete-query-owner.spec.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 cover 21 profiles across the default input, components.input and an authored textarea. Typing and clear keep the in-flight query callbacks and clear option record when the owner replaces handlers or unmounts. The open request sees owner changes committed during the input callbacks. For detached fields the request can reach the last committed listener. Svelte retains native blur during DOM removal, recorded separately in eight profiles."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
@@ -6751,6 +6764,19 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server."
+        },
+        {
+          "id": "query-callback-owner",
+          "title": "Search and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/reference/ant-design-cascader-query-owner-observation.json",
+            "tests/browser/cascader/cascader-query-owner.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two React captures per profile cover 30 cases from Ant Design 6.6.8. Clear uses the latest committed mode and onChange after onClear and focus. Its search and token callbacks keep their original handler. The original mode controls single clear dismissal. Typing with a key opens before input. The separate native ledgers preserve connected blur, cancellation of new search openings and deferred token closes on removal, and search clearing at maxCount."
         },
         {
           "id": "editor-mount-focus",
@@ -8195,7 +8221,7 @@
             "tests/browser/fixtures/ant-design-date-picker-render-hooks-protocol-freeze.json",
             "tests/package/picker/date-picker-render-hooks-source.test.ts"
           ],
-          "note": "Svelte cellRender заменяет полный native button-origin Snippet; обёртка сохраняет клавиатуру, полная замена задаёт собственные controls. Calendar Dayjs и time number/am/pm, filled locale/today/prefixCls, own range и time subType/millisecond. Calendar current получает время defaultOpenValue либо нули, независимо от выбранного datetime; переходы year/decade сохраняют исходное округление 29 февраля. Range обозначает активное поле для обеих панелей. Сегодня/locale разделяются по фактическим panel owners: Date+Time делят locale, два календаря Range имеют разные locale. Native tests сравнивают materialized firstwrap/month/year/decade args, все47 полей en_US locale и отношения today/locale identities с неизменённым Source snapshot. Locale форматирует origin date/month/year/decade/meridiem и header month. Panel Snippet включает presets, календарь/время и footer внутри прежнего popup; замена подавляет descendants. Footer получает scalar date/month/year/decade, empty Snippet сохраняет extra; noarg snippets и отдельные Time footer contracts сохранены. Mouse selection/disabled остаются на TD/LI; authored editables получают настоящий pointer focus. Независимые React6.6.8 first/repeat CSR:4owners/122actions/126points/4authoredclosed+1000 и16keyboardkeys каждый; SSR:4owners×2serializers в каждом процессе. Полные584raw parts и4manifest сохранены в414lossless whole-gzip blobs, максимум2.75MB. Source-only null/false/empty string/0 и retained-popup/focus boundaries не подменяются Svelte Snippet semantics; полная Native parity всех126 состояний не заявляется. Отдельный public-package production consumer повторяет27 browser tests, strict hydrate(recover:false) сохраняет parsed input/owner nodes; actual unmount+quiet1000 проверяется после каждого теста. Client/SSR graphs используют dist без src/tests/React/HMR/Source facts; timer/observer counts не измерялись и не объявляются равными Source."
+          "note": "Svelte cellRender заменяет полный native button-origin Snippet; обёртка сохраняет клавиатуру, полная замена задаёт собственные controls. Calendar Dayjs и time number/am/pm, filled locale/today/prefixCls, own range и time subType/millisecond. Calendar current получает время defaultOpenValue либо нули, независимо от выбранного datetime; переходы year/decade сохраняют исходное округление 29 февраля. Range обозначает активное поле для обеих панелей. Сегодня/locale разделяются по фактическим panel owners: Date+Time делят locale, два календаря Range имеют разные locale. Native tests сравнивают materialized firstwrap/month/year/decade args, все47 полей en_US locale и отношения today/locale identities с неизменённым Source snapshot. Locale форматирует origin date/month/year/decade/meridiem и header month. Panel Snippet включает presets, календарь/время и footer внутри прежнего popup; замена подавляет descendants. Footer получает scalar date/month/year/decade, empty Snippet сохраняет extra. Snippets без параметров совместимы. Режим footer для TimePicker проверяется отдельно. Mouse selection/disabled остаются на TD/LI; authored editables получают настоящий pointer focus. Независимые React6.6.8 first/repeat CSR:4owners/122actions/126points/4authoredclosed+1000 и16keyboardkeys каждый; SSR:4owners×2serializers в каждом процессе. Полные584raw parts и4manifest сохранены в414lossless whole-gzip blobs, максимум2.75MB. Source-only null/false/empty string/0 и retained-popup/focus boundaries не подменяются Svelte Snippet semantics; полная Native parity всех126 состояний не заявляется. Отдельный public-package production consumer повторяет27 browser tests, strict hydrate(recover:false) сохраняет parsed input/owner nodes; actual unmount+quiet1000 проверяется после каждого теста. Client/SSR graphs используют dist без src/tests/React/HMR/Source facts; timer/observer counts не измерялись и не объявляются равными Source."
         },
         {
           "id": "quarter-picker",
@@ -8294,6 +8320,7 @@
             "tests/browser/fixtures/DatePickerMaskCase.svelte",
             "tests/browser/date-picker-mask-reference.mjs",
             "tests/browser/date-picker-mask-assertions.ts",
+            "tests/browser/date-picker-mask-range-reference.ts",
             "tests/browser/date-picker-mask-driver.ts",
             "tests/browser/picker/date-picker-mask.spec.ts",
             "tests/browser/picker/date-picker-mask-public-contract.spec.ts",
@@ -8309,7 +8336,7 @@
             "tests/browser/fixtures/ant-design-date-picker-mask-hydration-source-manifest.json",
             "tests/browser/fixtures/ant-design-date-picker-mask-hydration-prefix-source-manifest.json"
           ],
-          "note": "Scalar {format,type?:mask} сохраняет primitive/function arrays. Числовые YYYY/MM/DD/HH/mm/ss/SSS, локальный неполный текст, реальный focus/segment/caret и отмена native key обработаны общими engine/controller без замены input. Enter использует сохранённый Dayjs; pristine сохраняет скрытое время, SSS не округляется panel step. Format-only updates сохраняют working range и исходную ссылку owner model. DefaultPickerValue удерживает панель при вводе; DOM value/defaultValue следуют отображению. Исходные React6.6.8 first/repeat:5 owners/75 macros/287 подшагов (272 физических и15 DOM controls)/1036 отдельных чтений на CSR;15 закрытых profiles×2SSR serializers на run. Все1618 original parts и4 manifests сохранены целыми gzip без изменения raw полей. Pure producer count/order не сравниваются; аргументы/возвраты/Dayjs/from и публичные aliases требуют Source witness в наблюдаемом переходе. AfterCall сохраняется отдельно от settled. Native combobox/dialog, button calendar, refs/receiver и pre-first-focus collapsed caret construction остаются явно проверяемыми границами. Clipboard/IME и preserveInvalidOnBlur=true matrix этим срезом не заявлены; полнота семейства не заявляется. Отдельный Source hydrateRoot first/repeat покрывает30 closed profiles/270 snapshots с сохранением parsed owner/root/input и нулевой каретки. Ещё4 исходных range-prefix packets сохраняют фокус/нулевую каретку конца после Enter начала;40 facts для10 точных labels проверяются по полным gzip/raw hashes, JSON paths и byte ranges. Только эти свидетели допускают различие с исходной CSR-кареткой; значения, callbacks, Date/from и producer arguments остаются строгими. Maintained Native browser проверяет15 SSR/hydration profiles, включая этот переход фокуса и unmount/+1000. Production public-dist подтверждён составным прогоном:13 успешных V2 cases, TimeRange V3 и финальный RangeDate V4, при побайтно одинаковых3832 src/dist files. V4 заново рендерит15 closed SSR profiles и проверяет RangeDate15 macros/56children, strict hydrate(recover:false), все actual producer arguments BOTH Source и unmount/+1000. Вызовы чистых ограничений во время unmount сохраняются в ledger; cleanup→late не допускает роста, callbacks и refs проверяются отдельно. The strict range-time-mask replay fails at step 5 substep 8 on both 7f21e7fd and a610d957. Svelte keeps the saved endpoint date 2021-01-15 under the agreed time-only input contract. The Ant Design 6.6.8 capture reports 2024-06-10 from the fixed browser clock. Focused masked and unmasked scenarios verify the saved date."
+          "note": "Scalar {format,type?:mask} сохраняет primitive/function arrays. Числовые YYYY/MM/DD/HH/mm/ss/SSS, локальный неполный текст, реальный focus/segment/caret и отмена native key обработаны общими engine/controller без замены input. Enter использует сохранённый Dayjs; pristine сохраняет скрытое время, SSS не округляется panel step. Format-only updates сохраняют working range и исходную ссылку owner model. DefaultPickerValue удерживает панель при вводе; DOM value/defaultValue следуют отображению. Исходные React6.6.8 first/repeat:5 owners/75 macros/287 подшагов (272 физических и15 DOM controls)/1036 отдельных чтений на CSR;15 закрытых profiles×2SSR serializers на run. Все1618 original parts и4 manifests сохранены целыми gzip без изменения raw полей. Pure producer count/order не сравниваются; аргументы/возвраты/Dayjs/from и публичные aliases требуют Source witness в наблюдаемом переходе. AfterCall сохраняется отдельно от settled. Native combobox/dialog, button calendar, refs/receiver и pre-first-focus collapsed caret construction остаются явно проверяемыми границами. Clipboard/IME и preserveInvalidOnBlur=true matrix этим срезом не заявлены; полнота семейства не заявляется. Отдельный Source hydrateRoot first/repeat покрывает30 closed profiles/270 snapshots с сохранением parsed owner/root/input и нулевой каретки. Ещё4 исходных range-prefix packets сохраняют фокус/нулевую каретку конца после Enter начала;40 facts для10 точных labels проверяются по полным gzip/raw hashes, JSON paths и byte ranges. Только эти свидетели допускают различие с исходной CSR-кареткой; значения, callbacks, Date/from и producer arguments остаются строгими. Maintained Native browser проверяет15 SSR/hydration profiles, включая этот переход фокуса и unmount/+1000. Production public-dist подтверждён составным прогоном:13 успешных V2 cases, TimeRange V3 и финальный RangeDate V4, при побайтно одинаковых3832 src/dist files. V4 заново рендерит15 closed SSR profiles и проверяет RangeDate15 macros/56children, strict hydrate(recover:false), все actual producer arguments BOTH Source и unmount/+1000. Вызовы чистых ограничений во время unmount сохраняются в ledger; cleanup→late не допускает роста, callbacks и refs проверяются отдельно. For range-time-mask, the Ant Design 6.6.8 captures retain the original browser date 2024-06-10. The comparison expects the agreed saved endpoint date 2021-01-15 only for Dates identified by the observed end calendar callbacks and their aliases. Clock precision, other Dates, callbacks, and validation arguments including from are checked against both executions."
         },
         {
           "id": "multiple-selection",
@@ -8441,6 +8468,39 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent captures agree across 12 profiles and 103 frames, plus three DOM-free SSR cases. The callbacks report actual focus and blur on editors and panel descendants, including intra-panel moves, custom textarea, mask, datetime lock, and replaced callbacks. Info is empty in DatePicker and identifies the current endpoint in RangePicker. Disabling the focused panel button restores focus before reporting the original blur. Native HTML input callbacks run before the composite callbacks. The Native multiple editor remains focusable and reports its actual events. An initially open Native range with disabled start uses the enabled end; the raw React panel initially reports start."
         },
         {
+          "id": "editor-options",
+          "title": "Picker editor autofocus, tab order, and autocomplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-editor-options-reference.json",
+            "tests/browser/fixtures/ant-design-picker-editor-options-capture.mjs",
+            "tests/browser/picker/picker-editor-options.spec.ts",
+            "tests/package/picker/picker-editor-options.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. The source capture covers 16 profiles across server markup, client mount, and live updates. Range autofocus targets the first enabled editor. Registered textarea and generated range editors use the shared mount focus. Lowercase native attributes retain priority. Svelte multiple mode preserves its accessible editor and autocomplete=off. Strict hydration keeps the server editor and the browser's current focus."
+        },
+        {
+          "id": "editor-field-format",
+          "title": "Intrinsic editor width and read-only state from the first format",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-field-format-reference.json",
+            "tests/browser/fixtures/ant-design-picker-field-format-capture.mjs",
+            "tests/browser/picker/picker-field-format.spec.ts",
+            "tests/package/picker/picker-field-format.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent React captures cover 25 calendar and clock profiles with default, localized, long, masked, and callable formats. Calendar inputs reserve at least ten characters plus two. Measured Svelte widths match all five React width samples in the same Chromium viewport, including 179 px for a date and 348 px for a range. A first formatter callback forces readonly even when inputReadOnly=false. Live updates change the intrinsic width and rendered value while preserving the editor and focus. Strict hydration retains both server inputs, focus, and selection."
+        },
+        {
           "id": "editor-key-down",
           "title": "Editor onKeyDown and keyboard confirmation order",
           "state": "supported",
@@ -8490,7 +8550,56 @@
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup dismisses on outside pointerdown. Authored popup focus is covered by authored-panel-pointer-focus. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 26 browser profiles with 116 frames and 26 DOM-free SSR profiles. Completed clicks focus the editor or preserve the active endpoint, issue a single open request, and report onClick. Captures include controlled closure, RTL, masks, a replacement textarea, owner callback changes, mouse and touch clear, and a panel portaled inside the selector. Clear preserves focus and reports after the value and close events. The native multiple editor is focusable and disabled singles suppress open requests. Mouse boundary events use native DOM targets and containment. The native popup requests outside closure after blur. Authored popup focus is covered by authored-panel-pointer-focus. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
+        },
+        {
+          "id": "selector-click-owner",
+          "title": "Selector clicks through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-selector-owner-observation.json",
+            "tests/browser/picker/picker-selector-owner.spec.ts",
+            "tests/browser/fixtures/PickerClickOwnerFixture.svelte",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching React captures cover 41 profiles shared across date and clock pickers. Focus can update the open callback or accept controlled visibility before the selector requests opening. The current click retains its own onClick and selector currentTarget. Removal completes the initiating action and disposes the editor and popup. Connected native blur and accessible multiple-editor focus are measured separately."
+        },
+        {
+          "id": "editor-draft-open",
+          "title": "Opening and retaining a typed calendar draft",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-mask-input.model.svelte.ts",
+            "tests/reference/ant-design-picker-input-owner-observation.json",
+            "tests/browser/fixtures/PickerInputOwnerFixture.svelte",
+            "tests/browser/picker/picker-input-owner.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "The repeated Ant Design 6.6.8 capture covers 62 profiles across calendar and clock editors. Changed nonempty plain input requests open before parsing. Empty and restored display text send no additional open request. The initiating format parses the draft, while publication uses the current listener and display format. Owner removal completes the draft using the last committed state. A valid mask draft publishes before the open request. Erasing a range editor restores its selected endpoint on blur, with allowEmpty covered separately. Native connected blur and scalar source fields are retained in the observations."
+        },
+        {
+          "id": "editor-blur-close",
+          "title": "Outside focus and picker draft submission",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-blur-owner-observation.json",
+            "tests/browser/fixtures/PickerBlurOwnerFixture.svelte",
+            "tests/browser/picker/picker-blur-owner.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
         },
         {
           "id": "authored-panel-pointer-focus",
@@ -8507,7 +8616,7 @@
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. Outside pointerdown hides the native popover before the outside control receives focus and reports popup blur with null relatedTarget."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two byte-identical captures cover 20 browser profiles with 114 frames and 20 DOM-free SSR profiles. Authored buttons, links, labels, editable content, and explicit tab stops receive physical pointer focus in wrapping and replacement panels, footers, and calendar and clock cells. The ledger covers keyboard, touch, authored cancellation, a nested portal, and range endpoints in LTR and RTL. Removing a focused authored node keeps the popup open as focus falls back to the document. Native reports the DOM blur during removal. Native built-in controls preserve editor focus. A strict hydration case keeps the original editor and authored control. An outside click or tap reports the native blur with its related target before requesting closure."
         },
         {
           "id": "panel-choice-owner",
@@ -11269,6 +11378,22 @@
           "note": "Два совпавших замера Ant Design 6.6.8 и сборки Svelte на 694af83d. В React Tab и ввод X на исходном first дают Xfirst для простого и обёрнутого TextArea. Svelte раньше оставлял каретку в конце и давал firstX. Установка defaultValue перед value приводит начальное выделение и ввод в соответствие с источником. Проверены клиентский запуск и гидратация, размер поля, сценарии нативного сброса и существующий явный defaultvalue. В контрольных сценариях обычный Input выделяет весь текст по Tab в обоих движках."
         },
         {
+          "id": "textarea-hydration",
+          "title": "TextArea selection, first edit, and native reset after hydration",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/TextArea.svelte",
+            "src/lib/input/textarea.dom.ts",
+            "src/lib/input/textarea-value.svelte.ts",
+            "tests/browser/fixtures/ant-design-textarea-hydration-reference.json",
+            "tests/browser/input/textarea-hydration.spec.ts",
+            "tests/browser/input/input-native-reset.spec.ts",
+            "docs/reference/components/text-area.md"
+          ],
+          "note": "Nine twice-repeated Ant Design 6.6.8 UMD profiles with React 18.3.1 and DOM-free SSR. Strict hydration matches the textarea, focus, selection endpoints and direction, value and defaultValue, count, first key and change event, and synchronous native form reset and FormData. Cases include default and bound values, open and closed shadow roots, detached targets, a leading newline and escaped markup, and edited empty and nonempty fields. An empty SSR field retains its draft at hydration. New focus restores the configured value, and existing focus retains the selection for the first edit. Five local cases preserve explicit defaultvalue and the bound model through reset. They include an empty editor and empty, null, and array reset values."
+        },
+        {
           "id": "input-password",
           "title": "Input.Password: visibility, keyboard/focus, config и value attribute cleanup",
           "state": "supported",
@@ -12190,17 +12315,17 @@
         },
         {
           "id": "editor-hydration",
-          "title": "Text selection and first input during textarea hydration",
-          "state": "partial",
+          "title": "Textarea hydration, first edit, and native form reset",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/Mentions.svelte",
-            "src/lib/mentions/mentions.dom.ts",
+            "src/lib/input/textarea-value.svelte.ts",
             "tests/browser/mentions/mentions-hydration.spec.ts",
             "tests/browser/fixtures/ant-design-mentions-hydration-reference.json",
             "docs/reference/components/mentions.md"
           ],
-          "note": "Восемь сценариев UMD 6.6.8 повторены с SSR React 18.3.1 в среде без DOM. При совпадающем тексте сравниваются границы и направление выделения, фокус, identity textarea и первый пользовательский ввод. Для изменённого до гидратации текста исходное значение восстановлено. Проверены defaultValue, controlled value, count, отсутствие фокуса и открытый ShadowRoot вдоль цепочки фокуса. Native также проверяет сгенерированный id, разные DOM-деревья с одинаковым id и независимость CSR от одноимённого поля. Границы отсоединённых деревьев и ShadowRoot вне цепочки фокуса остаются открыты."
+          "note": "Twenty-seven twice-repeated Ant Design 6.6.8 UMD profiles use React 18.3.1 and DOM-free SSR. They preserve the previous selection measurements and add defaultValue, the onFocus value, and synchronous native reset and FormData. Controlled, default, and counted fields cover document, open and closed shadow roots, detached targets, and client mount. An empty server field retains its prehydration draft. Newly acquired focus delivers it to onFocus before restoring the configured value. Existing focus keeps the draft and selection for the first edit. A placeholder update restores the configured value while focus remains outside. Local cases cover explicit defaultvalue, generated ids, and same-id editors in separate trees or present during CSR. TextArea and Mentions share the native value connection."
         },
         {
           "id": "popup-appearance",
@@ -13926,6 +14051,19 @@
           "note": "Seven repeated captures from Ant Design 6.6.8 and the prior Svelte build cover single and multiple choice, deselection in the list, tag removal, separator input, tag confirmation and synchronous unmount. The owner replaces its callbacks and moves the option label to a new field during onChange. Selection notifications retain their original handler, label mapping and option record. After unmount, the committed notification completes without reading the destroyed selector. Two additional React captures and four Svelte replays cover removal on choosing from a default-open editor, with and without focus or bind:open. The close publishes once, including when a connected native input blur has already delivered it, and the binding ends false."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Editing and clearing through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-select-query-owner-observation.json",
+            "tests/browser/select/select-query-owner.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
@@ -15528,6 +15666,7 @@
             "tests/browser/fixtures/DatePickerMaskCase.svelte",
             "tests/browser/date-picker-mask-reference.mjs",
             "tests/browser/date-picker-mask-assertions.ts",
+            "tests/browser/date-picker-mask-range-reference.ts",
             "tests/browser/date-picker-mask-driver.ts",
             "tests/browser/picker/date-picker-mask.spec.ts",
             "tests/browser/picker/date-picker-mask-public-contract.spec.ts",
@@ -15543,7 +15682,7 @@
             "tests/browser/fixtures/ant-design-date-picker-mask-hydration-source-manifest.json",
             "tests/browser/fixtures/ant-design-date-picker-mask-hydration-prefix-source-manifest.json"
           ],
-          "note": "Scalar {format,type?:mask} сохраняет primitive/function arrays. Числовые YYYY/MM/DD/HH/mm/ss/SSS, локальный неполный текст, реальный focus/segment/caret и отмена native key обработаны общими engine/controller без замены input. Enter использует сохранённый Dayjs; pristine сохраняет скрытое время, SSS не округляется panel step. Format-only updates сохраняют working range и исходную ссылку owner model. DefaultPickerValue удерживает панель при вводе; DOM value/defaultValue следуют отображению. Исходные React6.6.8 first/repeat:5 owners/75 macros/287 подшагов (272 физических и15 DOM controls)/1036 отдельных чтений на CSR;15 закрытых profiles×2SSR serializers на run. Все1618 original parts и4 manifests сохранены целыми gzip без изменения raw полей. Pure producer count/order не сравниваются; аргументы/возвраты/Dayjs/from и публичные aliases требуют Source witness в наблюдаемом переходе. AfterCall сохраняется отдельно от settled. Native combobox/dialog, button calendar, refs/receiver и pre-first-focus collapsed caret construction остаются явно проверяемыми границами. Clipboard/IME и preserveInvalidOnBlur=true matrix этим срезом не заявлены; полнота семейства не заявляется. Отдельный Source hydrateRoot first/repeat покрывает30 closed profiles/270 snapshots с сохранением parsed owner/root/input и нулевой каретки. Ещё4 исходных range-prefix packets сохраняют фокус/нулевую каретку конца после Enter начала;40 facts для10 точных labels проверяются по полным gzip/raw hashes, JSON paths и byte ranges. Только эти свидетели допускают различие с исходной CSR-кареткой; значения, callbacks, Date/from и producer arguments остаются строгими. Maintained Native browser проверяет15 SSR/hydration profiles, включая этот переход фокуса и unmount/+1000. Production public-dist подтверждён составным прогоном:13 успешных V2 cases, TimeRange V3 и финальный RangeDate V4, при побайтно одинаковых3832 src/dist files. V4 заново рендерит15 closed SSR profiles и проверяет RangeDate15 macros/56children, strict hydrate(recover:false), все actual producer arguments BOTH Source и unmount/+1000. Вызовы чистых ограничений во время unmount сохраняются в ledger; cleanup→late не допускает роста, callbacks и refs проверяются отдельно. The strict range-time-mask replay fails at step 5 substep 8 on both 7f21e7fd and a610d957. Svelte keeps the saved endpoint date 2021-01-15 under the agreed time-only input contract. The Ant Design 6.6.8 capture reports 2024-06-10 from the fixed browser clock. Focused masked and unmasked scenarios verify the saved date."
+          "note": "Scalar {format,type?:mask} сохраняет primitive/function arrays. Числовые YYYY/MM/DD/HH/mm/ss/SSS, локальный неполный текст, реальный focus/segment/caret и отмена native key обработаны общими engine/controller без замены input. Enter использует сохранённый Dayjs; pristine сохраняет скрытое время, SSS не округляется panel step. Format-only updates сохраняют working range и исходную ссылку owner model. DefaultPickerValue удерживает панель при вводе; DOM value/defaultValue следуют отображению. Исходные React6.6.8 first/repeat:5 owners/75 macros/287 подшагов (272 физических и15 DOM controls)/1036 отдельных чтений на CSR;15 закрытых profiles×2SSR serializers на run. Все1618 original parts и4 manifests сохранены целыми gzip без изменения raw полей. Pure producer count/order не сравниваются; аргументы/возвраты/Dayjs/from и публичные aliases требуют Source witness в наблюдаемом переходе. AfterCall сохраняется отдельно от settled. Native combobox/dialog, button calendar, refs/receiver и pre-first-focus collapsed caret construction остаются явно проверяемыми границами. Clipboard/IME и preserveInvalidOnBlur=true matrix этим срезом не заявлены; полнота семейства не заявляется. Отдельный Source hydrateRoot first/repeat покрывает30 closed profiles/270 snapshots с сохранением parsed owner/root/input и нулевой каретки. Ещё4 исходных range-prefix packets сохраняют фокус/нулевую каретку конца после Enter начала;40 facts для10 точных labels проверяются по полным gzip/raw hashes, JSON paths и byte ranges. Только эти свидетели допускают различие с исходной CSR-кареткой; значения, callbacks, Date/from и producer arguments остаются строгими. Maintained Native browser проверяет15 SSR/hydration profiles, включая этот переход фокуса и unmount/+1000. Production public-dist подтверждён составным прогоном:13 успешных V2 cases, TimeRange V3 и финальный RangeDate V4, при побайтно одинаковых3832 src/dist files. V4 заново рендерит15 closed SSR profiles и проверяет RangeDate15 macros/56children, strict hydrate(recover:false), все actual producer arguments BOTH Source и unmount/+1000. Вызовы чистых ограничений во время unmount сохраняются в ledger; cleanup→late не допускает роста, callbacks и refs проверяются отдельно. For range-time-mask, the Ant Design 6.6.8 captures retain the original browser date 2024-06-10. The comparison expects the agreed saved endpoint date 2021-01-15 only for Dates identified by the observed end calendar callbacks and their aliases. Clock precision, other Dates, callbacks, and validation arguments including from are checked against both executions."
         },
         {
           "id": "component-editors",
@@ -15618,6 +15757,36 @@
           "note": "TimePicker и TimeRangePicker используют общий рендерер подписей. Эталон UMD сверяет число 0, вложенный Snippet, реактивную замену текста, ленивость и onChange с полным временем либо парой. SSR проверяет открытые панели обоих типов."
         },
         {
+          "id": "editor-options",
+          "title": "Clock editor autofocus, tab order, and autocomplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md",
+            "tests/reference/ant-design-picker-editor-options-reference.json",
+            "tests/browser/picker/picker-editor-options.spec.ts",
+            "tests/package/picker/picker-editor-options.ssr.test.ts"
+          ],
+          "note": "The shared editor comparison covers TimePicker with scalar and multiple values, TimeRangePicker, and DatePicker with picker=time. The first enabled range editor receives mount focus without opening the popup. Explicit autocomplete and tab index reach both range editors. Multiple mode retains the native focusable read-only field with autocomplete off."
+        },
+        {
+          "id": "editor-field-format",
+          "title": "Clock input width and editability follow the first format",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-editor.model.svelte.ts",
+            "docs/reference/components/time-picker.md",
+            "tests/reference/ant-design-picker-field-format-reference.json",
+            "tests/browser/picker/picker-field-format.spec.ts",
+            "tests/package/picker/picker-field-format.ssr.test.ts"
+          ],
+          "note": "The shared capture covers TimePicker, TimeRangePicker, and both DatePicker time modes. Time inputs reserve at least eight characters plus two. The first formatter controls read-only state and its sample output determines size. A following callback leaves an initial string format editable. The live range transition retains the current DOM editors and focus. Multiple mode retains its read-only field."
+        },
+        {
           "id": "standalone-multiple-selection",
           "title": "Typed multiple selection in the standalone TimePicker",
           "state": "supported",
@@ -15666,6 +15835,69 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "The shared selector capture covers TimePicker and TimeRangePicker. Clicking an adornment opens the panel while preserving the active endpoint. The direct clock exports keep their native onclick alias, which takes priority over onClick. DatePicker with picker=time uses the DatePicker selector and HTML input callbacks. Package declarations and DOM-free rendering are covered by the shared SSR suite. Four scalar clear captures from Ant Design 6.6.8 cover callback replacement and unmount by onChange. The current handler receives the mounted close request and the original handler receives onClear. React unmount throws when focusing the removed editor before onClear. Native completes onClear and retains its existing empty-text callbacks."
+        },
+        {
+          "id": "selector-click-owner",
+          "title": "Clock selector clicks through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-selector-owner-observation.json",
+            "tests/browser/picker/picker-selector-owner.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared 41-profile capture includes standalone clock controls, date pickers in time mode, range endpoints, and the multiple-time editor. onClick retains its original callback after focus and an open request, including if either removes the field. The source ledgers and native connected blur, multiple-editor focus, and standalone HTML input focus aliases are recorded separately."
+        },
+        {
+          "id": "editor-draft-open",
+          "title": "Opening and retaining a typed time draft",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-input-owner-observation.json",
+            "tests/browser/picker/picker-input-owner.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared 62-profile capture includes TimePicker, TimeRangePicker, and the DatePicker family in time mode. Changed plain text requests help before draft publication. When opening changes format or replaces handlers, the original format parses the edit and the last rendered handler receives the draft in its current format. A typed time retains the date and mode of its edited range endpoint under the existing Svelte contract. Removal and masked callback order are checked in Chromium."
+        },
+        {
+          "id": "editor-blur-close",
+          "title": "Outside focus and clock draft submission",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-blur-owner-observation.json",
+            "tests/browser/picker/picker-blur-owner.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint."
+        },
+        {
+          "id": "extra-footer-mode",
+          "title": "Current panel mode in the time footer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/time-picker.types.ts",
+            "tests/browser/fixtures/date-picker-render-hooks.types.ts",
+            "tests/browser/fixtures/TimePickerFooterFixture.svelte",
+            "tests/browser/picker/time-picker-footer.spec.ts",
+            "tests/reference/ant-design-time-picker-footer-observation.json",
+            "tests/package/picker/picker-panels.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two Ant Design 6.6.8 runs observed time for TimePicker, DatePicker.TimePicker, DatePicker in time mode, multiple TimePicker, and both TimeRangePicker endpoints. The standalone and compound single pickers now pass the same mode to the footer snippet. A snippet can still omit its parameter."
         },
         {
           "id": "authored-panel-pointer-focus",
@@ -17358,6 +17590,20 @@
             "tests/browser/fixtures/TreeSelectTokenLifecycle.svelte"
           ],
           "note": "Массивы и functional splitters повторяют BaseSelect1.10.1: разделённый запрос очищается, popup закрывается отложенно без изменения tree values или selection callbacks. TreeSelect1.16.1 не передаёт maxCount в BaseSelect search; полный/нулевой лимит не блокирует split. IME откладывает splitter до compositionend; paste восстанавливает CR/LF при tokenWithEnter. OnSearch вызывается при изменении merged search; Single search очищается на client mount, включая initial open=true, и при rawOpen=false; смена mode/search/token props сама не перезапускает effect. Source initial ssrSafeOpen=false воспроизводится только search cleanup, Native SSR hidden-open shell сохраняется. Split-close ставится до onSearch, позволяя callback с повторным фокусом отменить закрытие. Paste cache потребляется только input, не compositionend или close effect. 23 неизменённых UMD6.6.8 случая/56 действий и5 DOM-free SSR случаев, controlled search hold/accept, input identity и отсутствие server timers сверены. Native inherited paste/composition handlers сохраняются. Обработанный rawOpen учитывает synchronous owner close из mount onSearch, не повторяя callback; reopen восстанавливает held query. Form reset/unmount отменяют pending split close, lower-case native handlers и refs/model сохраняются."
+        },
+        {
+          "id": "query-callback-owner",
+          "title": "Search and clear through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-select-query-owner-observation.json",
+            "tests/browser/fixtures/TreeSelectQueryOwnerFixture.svelte",
+            "tests/browser/tree-select/tree-select-query-owner.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
         },
         {
           "id": "inherited-scrollbar",

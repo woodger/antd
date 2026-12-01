@@ -22,7 +22,7 @@ export type DatePickerRenderHookContracts = [
   Assert<Equal<TimeProps['cellRender'],
     Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo]> | undefined>>,
   Assert<Equal<TimeRangeProps['cellRender'], TimeProps['cellRender']>>,
-  Assert<Equal<TimeProps['renderExtraFooter'], Snippet | undefined>>,
+  Assert<Equal<TimeProps['renderExtraFooter'], Snippet<['time']> | undefined>>,
   Assert<Equal<TimeRangeProps['renderExtraFooter'], Snippet<['time']> | undefined>>,
   Assert<Equal<Pick<DatePickerCellRenderInfo, 'range' | 'subType' | 'locale' | 'originNode'>, {
     range?: 'start' | 'end'; subType?: TimePickerColumnType;
@@ -46,7 +46,7 @@ export function rejectedHookContracts(
 ) {
   // @ts-expect-error The DatePicker footer must also accept calendar modes.
   const wrongDate: DateProps['renderExtraFooter'] = time;
-  // @ts-expect-error Single TimePicker keeps its existing noarg footer.
+  // @ts-expect-error Single TimePicker's standard footer receives the time mode.
   const wrongSingleTime: TimeProps['renderExtraFooter'] = calendar;
   // @ts-expect-error TimeRange footer receives time, not date-panel modes.
   const wrongTimeRange: TimeRangeProps['renderExtraFooter'] = calendar;

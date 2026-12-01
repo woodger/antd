@@ -34,8 +34,6 @@ for (const sample of pickerPopupMotionCases) {
       const actual = await page.evaluate(readPickerPopupMotion);
       const immediateEscape = action?.type === 'escape' && frame.requests.length === 0;
       const phases = immediateEscape ? ['ant-slide-up-leave', 'ant-slide-up-leave-start'] : frame.phases;
-      // The native viewport fit already kept this range above and right-aligned before motion.
-      const placement = sample.name === 'range-top' ? 'topRight' : frame.placement;
       const effects = frame.effects.map(effect => ({
         ...effect,
         name: effect.name?.replace(/^css-[a-z0-9]+-(?=ant(?:Slide|Move))/, '') ?? null
@@ -43,7 +41,7 @@ for (const sample of pickerPopupMotionCases) {
       expect(actual, label).toMatchObject({
         phases: frame.visible ? phases : null,
         visible: frame.visible,
-        placement: frame.visible ? placement : null,
+        placement: frame.visible ? frame.placement : null,
         position: frame.visible ? 'fixed' : null,
         opacity: frame.opacity,
         effects,

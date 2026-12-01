@@ -152,6 +152,12 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   needConfirm?: boolean;
   /** @defaultValue true */
   allowClear?: DatePickerAllowClear;
+  /** Focuses the editor when it mounts. Native autofocus takes precedence. */
+  autoFocus?: boolean;
+  /** Tab order of the editor, overridden by native tabindex. */
+  tabIndex?: number;
+  /** Autocomplete hint for the single or range editor. Defaults to off. */
+  autoComplete?: HTMLInputAttributes['autocomplete'];
   inputReadOnly?: boolean;
   /** @defaultValue false */
   preserveInvalidOnBlur?: boolean;

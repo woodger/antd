@@ -23,10 +23,20 @@ untouched until selection. DefaultPickerValue sets panel time on open.
 `defaultPickerValue` uses the same panel date as omitting that option.
 [Panel date rules](date-picker.md)
 
+`autoFocus`, `tabIndex`, and `autoComplete` follow the shared picker editor
+rules, including on mount and hydration. [Editor options](date-picker.md#editor-options)
+
 Format defaults to HH:mm:ss. Use12Hours selects hh:mm:ss A. Format accepts a
-string, an array of formats, or a display callback. A callback makes the input
-readonly even with inputReadOnly={false}. ShowHour, showMinute, showSecond,
-and showMillisecond set columns. Omitted flags follow rc-picker format rules.
+string, an array, a display callback, or `{ format: 'HH:mm', type: 'mask' }`.
+The first format controls display, input width, and read-only behavior.
+[Shared format rules](date-picker.md#formatting-and-calendar-modes)
+
+Typing a changed, nonempty draft in a closed time editor requests the
+panel. The draft stays in the editor until it is accepted or restored.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
+`showHour`, `showMinute`, `showSecond`, and `showMillisecond` set the columns.
+Omitted flags follow rc-picker format rules.
 Steps and disabledTime control units. HideDisabledOptions removes unavailable
 options.
 
@@ -69,6 +79,11 @@ an empty info object. Complete clear gives `onChange(null, null)` and
 that initiated clearing, including when `onChange` removes the editor.
 [Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
+On outside dismissal, `onBlur` precedes the close request. With
+`needConfirm={false}`, closing submits the last parsed draft. Returning
+focus before the next frame or holding `open={true}` keeps the draft open.
+[Outside close behavior](date-picker.md#focus-callbacks)
+
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
 selects the nearest allowed unit 300 ms after scrolling. Programmatic
@@ -94,8 +109,14 @@ CSS object replaces its popup slot and leaves the other slots inherited.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-and renderExtraFooter accept Svelte snippets. Preset labels in TimePicker
-and TimeRangePicker accept text, numbers, snippets, and nested read-only arrays.
+and renderExtraFooter accept Svelte snippets. `renderExtraFooter(mode)`
+receives the current panel mode, which is `time` for the standard time panel.
+The same argument is passed when the open panel is rendered on the server.
+A snippet may omit the parameter.
+[Footer mode measurements](../../../tests/reference/ant-design-time-picker-footer-observation.json)
+
+Preset labels in TimePicker and TimeRangePicker accept text, numbers,
+snippets, and nested read-only arrays.
 Cell info.originNode is the native button snippet. Bind:nativeElement exposes the root div, and
 bind:this exposes focus({ cursor, preventScroll }) and blur(). Native name,
 id, required, and FormItem work without a hidden ISO input. FormData contains
@@ -153,8 +174,8 @@ wrapper layers in both single and multiple mode. A named field submits the
 comma-separated formatted times. Clearing reports an empty calendar selection
 and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)
 
-Mask format, React diagnostics, and the full rc-trigger API remain outside
-the port. Date and time pickers share `popupAlign`, `builtinPlacements`,
+React diagnostics and the full rc-trigger API remain outside the port.
+Date and time pickers share `popupAlign`, `builtinPlacements`,
 and `transitionName`. TimePicker and TimeRangePicker use the custom
 container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 

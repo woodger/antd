@@ -320,8 +320,12 @@ wrapper even when empty.
 `label`. `true` uses the default icon, while an object without an
 icon uses `×`. The button defaults to a localized name. Clearing
 calls `onClear`, `onChange`, and `onSearch('')` if there was a search
-query. Clicking closes a single popup. Keyboard activation of
-clear preserves visibility. `removeIcon` changes a regular tag's
+query. After `onClear` and focus restoration, `onChange` uses the
+latest committed handler and selection mode. The empty search uses the
+splitter and search handler from the start of the action. A pointer click
+closes a single popup, including when the owner removes the field during
+clear. Keyboard activation preserves visibility unless tokenization
+requests a close. `removeIcon` changes a regular tag's
 remove content, and `null` uses `×`. `tagRender` supplies the entire
 custom content.
 
@@ -425,10 +429,18 @@ clears search. A splitter function receives the empty string
 on mount and after closing. Initial `open=true` uses the same
 client search reset as React. SSR calls neither splitter nor
 callbacks. A closed single control retains its native selection
-label. A query retained by the owner returns on open. Raw React
+label. An insertion into the closed editor starts with the entered text.
+A query retained by the owner returns on open. Raw React
 keeps the query in a separate input beside the label. The
 reference records and tests that display separately.
 [Token API comparison](../../../tests/browser/tree-select/tree-select-token.spec.ts)
+
+If a splitter updates its owner during an edit, the input action
+continues with its original search handler.
+Connected native blur can use the last committed handler during removal.
+Blur of an authored multiple editor can clear its committed query.
+Removing the field cancels a pending token close.
+[Search and clear comparison](../../../tests/browser/tree-select/tree-select-query-owner.spec.ts)
 
 `loadData(node)`, `treeLoadedKeys` and `onTreeLoad`, and
 `treeExpandedKeys` and `onTreeExpand` use Tree's logic. The
@@ -617,7 +629,8 @@ SyntheticEvent. Removing an opaque composite root can deliver
 blur before DOM detachment, when React has already cleared synthetic
 callbacks. The raw observations are recorded separately. Removing
 a focused editor can synchronously deliver native blur before DOM
-detachment. No callbacks follow completed unmount. Registering the
+detachment. An active clear, search, or selection can finish its callbacks
+if its owner removes the field during the action. Registering the
 actual editor also preserves safe composite measurement. A
 multiple-mode upstream ref without `.style` throws TypeError.
 

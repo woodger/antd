@@ -1,0 +1,921 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "asset": "package/dist/antd.min.js",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "rcPickerSha256": "f44266fb8586f0a5386e18502ed60796c1976bd60b1d0f01c5302d40f072d502",
+    "dayjs": "1.11.23",
+    "chromium": "158.0.8127.36",
+    "time": "2024-06-15T13:14:15.000Z",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "reactRepetitions": 2,
+    "svelteBaseline": "75d9ba1ace041d83e31c518d8fc8c6bc923bcf2e",
+    "svelteBaselineDiagnostics": 115
+  },
+  "scenario": "Click the prefix, or the end editor where specified, with fixed date values and motion disabled. The owner can replace its callbacks, accept or hold controlled open state, or remove the control during the named callback. The click records the selector currentTarget and its connection state.",
+  "eventFields": {
+    "down": [
+      "callback",
+      "owner revision",
+      "target",
+      "defaultPrevented"
+    ],
+    "click": [
+      "callback",
+      "owner revision",
+      "target",
+      "selector currentTarget",
+      "selector connected",
+      "defaultPrevented"
+    ],
+    "focus": [
+      "callback",
+      "owner revision",
+      "editor",
+      "range"
+    ],
+    "blur": [
+      "callback",
+      "owner revision",
+      "editor",
+      "range"
+    ],
+    "open": [
+      "callback",
+      "owner revision",
+      "open"
+    ]
+  },
+  "nativeAdaptations": [
+    "Removing a focused editor may dispatch a connected native blur with the last committed handler.",
+    "The native multiple editor can receive focus from a selector click.",
+    "Standalone TimePicker keeps HTML input focus aliases. Its replacement textarea retains the original owner revision because that alias belongs to the input."
+  ],
+  "react": [
+    {
+      "profile": {"kind": "date", "reaction": "ordinary", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 0,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "swap-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 1, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "swap-on-down", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 1, "start", null],
+        ["open", 1, true],
+        ["click", 1, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "ordinary", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 0,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "swap-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 1, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "swap-on-down", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 1, "start", "start"],
+        ["open", 1, true],
+        ["click", 1, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "ordinary", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 0,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 1, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-down", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 1, "start", null],
+        ["open", 1, true],
+        ["click", 1, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "ordinary", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 0,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "swap-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 1, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "swap-on-down", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 1, "start", "start"],
+        ["open", 1, true],
+        ["click", 1, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "accept-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "hold-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": false,
+      "mounted": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "accept-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "accept-on-focus", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "swap-on-focus", "target": "end", "authored": false},
+      "events": [
+        ["down", 0, "end", false],
+        ["focus", 0, "end", "end"],
+        ["open", 1, true],
+        ["click", 1, "end", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "end",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-focus", "target": "end", "authored": false},
+      "events": [
+        ["down", 0, "end", false],
+        ["focus", 0, "end", "end"]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-open", "target": "prefix", "authored": true},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-focus", "target": "prefix", "authored": true},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 1, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "datetime", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15 13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "clock", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "clock-range", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date-multiple", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15,2024-06-23", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date-multiple", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-multiple", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15,19:24:25", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-multiple", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-click", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-click", "target": "prefix", "authored": false},
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "revision": 1,
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null],
+      "errors": []
+    }
+  ],
+  "native": [
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["blur", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["blur", 0, "start", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["blur", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["blur", 0, "start", "start"],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["blur", 0, "start", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["blur", 0, "start", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-focus", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["blur", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["blur", 0, "start", "start"],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time-range", "reaction": "remove-on-focus", "target": "end", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "end", false],
+        ["focus", 0, "end", "end"],
+        ["blur", 0, "end", "end"]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "date", "reaction": "remove-on-open", "target": "prefix", "authored": true},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["blur", 0, "start", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time", "reaction": "swap-on-focus", "target": "prefix", "authored": true},
+      "revision": 0,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "focus": "start",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15", null]
+    },
+    {
+      "profile": {"kind": "clock", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", null],
+        ["open", 0, true],
+        ["blur", 0, "start", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "date-multiple", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "multiple", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "focus": "multiple",
+      "open": true,
+      "mounted": true,
+      "values": ["2024-06-15,2024-06-23", null]
+    },
+    {
+      "profile": {"kind": "date-multiple", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "multiple", null],
+        ["open", 0, true],
+        ["blur", 0, "multiple", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "time-multiple", "reaction": "swap-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "multiple", null],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false]
+      ],
+      "focus": "multiple",
+      "open": true,
+      "mounted": true,
+      "values": ["13:14:15,19:24:25", null]
+    },
+    {
+      "profile": {"kind": "time-multiple", "reaction": "remove-on-open", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "multiple", null],
+        ["open", 0, true],
+        ["blur", 0, "multiple", null],
+        ["click", 0, "prefix", true, false, false]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    },
+    {
+      "profile": {"kind": "range", "reaction": "remove-on-click", "target": "prefix", "authored": false},
+      "revision": 1,
+      "events": [
+        ["down", 0, "prefix", true],
+        ["focus", 0, "start", "start"],
+        ["open", 0, true],
+        ["click", 0, "prefix", true, true, false],
+        ["blur", 0, "start", "start"]
+      ],
+      "focus": "outside",
+      "open": false,
+      "mounted": false,
+      "values": [null, null]
+    }
+  ]
+}

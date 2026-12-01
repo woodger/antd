@@ -37,6 +37,12 @@ dismissal follow separate upstream transitions. NeedConfirm defaults to enabled
 for datetime. Unconfirmed changes are discarded. Controlled value and open
 can decline proposed changes.
 
+Outside dismissal waits for the popup to close before settling the active
+endpoint. Returning focus to the same editor within the frame keeps the
+pending text, including incomplete or erased input. Submission requires
+all enabled endpoints to finish.
+[Outside close behavior](date-picker.md#focus-callbacks)
+
 `defaultPickerValue` and `pickerValue` take a single date for the start or a
 pair for both endpoints. With a controlled start, the end can still navigate
 independently. Opening the end uses its default when provided. Otherwise,
@@ -88,6 +94,11 @@ and navigation. Presets accept a pair or factory. PreviewValue defaults to
 'hover', and false disables preview. ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint.
 
+Erasing the text of an endpoint edits only the field. On blur, the
+editor restores the selected date unless `preserveInvalidOnBlur` is
+enabled. The clear button still clears the selected range.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
 use shared DatePicker mechanisms. ShowTime.defaultOpenValue accepts a time
@@ -106,6 +117,9 @@ start selects the enabled end in Svelte. In that initial panel, the React
 reference reports `start` until the end editor receives focus. Native
 `onfocus` and `onblur` apply to the input and run first when both forms are
 supplied. [Focus callbacks](date-picker.md#focus-callbacks)
+
+`autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
+and `autoComplete`. [Editor options](date-picker.md#editor-options)
 
 `onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
 a valid endpoint and move focus to the next one. That focus transfer can open a

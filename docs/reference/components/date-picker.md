@@ -48,6 +48,35 @@ composite callbacks when both are supplied. A replacement textarea receives
 the composite callbacks. RangePicker includes the endpoint in `info.range`.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-focus-reference.json)
 
+Leaving the picker requests closure on the next animation frame. Returning
+focus to the editor or panel before that frame keeps the popup open. A
+pointer dismissal and the resulting blur produce one close request, after
+the blur callback. The picker settles the draft after the popup closes.
+The owner can hold `open={true}` to keep editing. With `needConfirm`, closing
+restores the accepted value for an unconfirmed draft. If the owner declines the
+submitted value after typing, the editor retains the displayed draft and
+`value` stays under the owner's control. With
+`preserveInvalidOnBlur`, the editor can retain raw text while the picker
+settles the last parsed value.
+[Outside close measurements](../../../tests/reference/ant-design-picker-blur-owner-observation.json)
+
+## Editor options
+
+`autoFocus` focuses a newly mounted editor. A closed popup stays closed.
+Ranges focus the first enabled endpoint. Subsequent prop updates keep the
+current focus. The server emits `autofocus` on the intended field, and
+hydration preserves the browser's current focus.
+
+`tabIndex` applies to every editor. `autoComplete` sets the browser hint
+for single and range editors and defaults to `off`. Native `autofocus`,
+`tabindex`, and `autocomplete` take precedence. These options also reach
+registered custom editors and pickers created with `generatePicker`.
+
+The Svelte multiple editor remains focusable and uses `autocomplete="off"`.
+React renders the tab index and server autofocus attribute on its multiple
+editor. Its mount leaves focus on the previous element.
+[React measurements](../../../tests/reference/ant-design-picker-editor-options-reference.json)
+
 ## Editor keyboard callbacks
 
 `onKeyDown(event)` receives one native `DatePickerKeyboardEvent` from the
@@ -73,6 +102,13 @@ A click on the selector, including its prefix, suffix, or padding, opens the
 panel. The picker focuses the editor if focus was outside the selector.
 `onClick(event)` runs after the open request. With `open={false}`, the panel
 stays closed and `onOpenChange` receives one request per click.
+
+A focus or open callback can update the owner during the click. The open
+request uses the current visibility and handler, and the click finishes
+with the handler it started with. If focus removes the field, the action
+can still finish its open and click callbacks. A connected native editor
+can report blur during removal.
+[Callback measurements](../../../tests/reference/ant-design-picker-selector-owner-observation.json)
 
 `onMouseDown`, `onMouseEnter`, and `onMouseLeave` receive native mouse events
 with the selector as `currentTarget`. A mouse press on an adornment preserves
@@ -198,14 +234,30 @@ keyboard focus to the editor.
 
 `format` accepts a string, an array of allowed formats, a display
 callback, or an object `{ format: 'YYYY-MM-DD', type: 'mask' }`.
-Without `type`, the object acts like a format string. Callback-only
-format makes the input readonly. Date defaults to `YYYY-MM-DD` and
+Without `type`, the object acts like a format string. A callback in the
+first position makes the editor read-only, including with
+`inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
 showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
 reverts on blur. `preserveInvalidOnBlur` retains it.
 `inputReadOnly` sets native readonly while keeping calendar and
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
+
+A changed, nonempty draft in a plain editor requests the panel before
+the new value is parsed. Each input event uses its initiating format.
+If opening changes the format, the draft callback and displayed value
+use the current format. An editor removed during opening can still report
+the draft through its last committed handler. When a mask produces a
+valid draft, the calendar callback precedes the open request.
+[Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
+The input's intrinsic size reserves room for the first format, with a
+minimum of 10 characters for calendar fields or 8 for time fields. Both
+add two characters of room. A display callback is measured with the
+adapter's current date. Both range fields use the same size, and the
+application can still constrain their width with CSS.
+[React measurements](../../../tests/reference/ant-design-picker-field-format-reference.json)
 
 The mask supports `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, and `SSS`
 for date and datetime, RangePicker, TimePicker, and TimeRangePicker.

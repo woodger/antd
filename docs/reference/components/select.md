@@ -693,10 +693,16 @@ Boolean `true` retains the native localized name, as does the
 existing AutoComplete `clearIcon` Snippet without a label.
 Clearing multiple or tags at `maxCount` clears selection
 and leaves the old search and `onSearch` untouched. The
-owner updates controlled search. Existing single Select
-with locally managed search retains the query when clearing
-a selection without an extra `onSearch('')`. After close, that
-hidden query does not keep the clear button visible.
+owner updates controlled search. Clearing a single selection
+keeps a controlled query with its owner. After close, the
+retained query and its clear button are hidden.
+
+The clear action uses the selection and callbacks present when it starts.
+A synchronous reset in `onClear` still completes the value notification
+for that selection. `bind:value` receives the cleared value even when
+`onClear` removes the field. The search callback keeps its original listener.
+If the owner removes the focused editor, native blur can close the list
+during removal. The clear action discards the draft in tags mode.
 
 `onInputKeyDown` receives the input event after upstream
 default prevention for arrow keys. Its `preventDefault`
@@ -1203,6 +1209,13 @@ local search by default without `onSearch`, subject to the tags
 and `autoClearSearchValue` rules above. The owner clears controlled
 search when needed. Search text is excluded from FormData and
 leaves selected values intact. `onSearch` has no built-in debounce.
+
+An editing key that opens the list requests opening before the input
+event. Inserting text into a closed single editor starts a query in
+place of the displayed selection label. An input event without a keydown
+reports the query before requesting opening. Erasing the query reports
+the empty string and respects the resulting popup state.
+[Query and clear measurements](../../../tests/reference/ant-design-select-query-owner-observation.json)
 
 Loading shows a spinner and `aria-busy` while existing options
 remain available. Empty results default to localized loading or

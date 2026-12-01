@@ -1,0 +1,1509 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "asset": "package/dist/antd.min.js",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "react": "18.3.1",
+    "rcPicker": "1.12.2",
+    "rcPickerSha256": "f44266fb8586f0a5386e18502ed60796c1976bd60b1d0f01c5302d40f072d502",
+    "dayjs": "1.11.23",
+    "chromium": "158.0.8127.36",
+    "time": "2024-06-15T13:14:15.000Z",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "reactRepetitions": 2,
+    "svelteBaseline": "8c486d7b5f5cde9556c5f49bab3120882919943b",
+    "svelteBaselineDiagnostics": 586
+  },
+  "scenario": "Start with a focused editor and closed popup, then enter an incomplete or valid draft, erase text, restore the initial text, change a mask segment, or deliver a paste event to a masked editor. Selected profiles accept or reject controlled open, change format, replace callbacks, or remove the picker synchronously. Cases with erase-commit press Tab twice.",
+  "eventFields": {
+    "focus": [
+      "callback",
+      "owner revision",
+      "editor",
+      "range"
+    ],
+    "blur": [
+      "callback",
+      "owner revision",
+      "editor",
+      "range"
+    ],
+    "open": [
+      "callback",
+      "owner revision",
+      "open"
+    ],
+    "calendar": [
+      "callback",
+      "owner revision",
+      "value",
+      "text",
+      "range",
+      "source"
+    ],
+    "change": [
+      "callback",
+      "owner revision",
+      "value",
+      "text"
+    ]
+  },
+  "nativeAdaptations": [
+    "Connected native blur can reach the last committed listener while the editor is removed.",
+    "DatePicker retains its source field in onCalendarChange, including in picker=time mode.",
+    "Time range input preserves the date of the edited endpoint."
+  ],
+  "react": [
+    {
+      "profile": {"kind": "date", "edit": "partial", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["1"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "erase", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": [""],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "swap-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "hold-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "accept-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "format-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T00:00:00.000", "16/06/2024", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["16/06/2024"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-calendar"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "restore", "reaction": "hold-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T00:00:00.000", "2024-06-15", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-15"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "partial", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["1", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "erase", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "swap-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "remove-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "hold-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "accept-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "format-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["16/06/2024", "23/06/2024"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["16/06/2024", "23/06/2024"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "remove-on-calendar"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "restore", "reaction": "hold-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-15", "2024-06-23"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "partial", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["1"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "erase", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": [""],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "swap-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "remove-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "hold-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "accept-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "format-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T15:34:45.000", "15.34.45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15.34.45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "remove-on-calendar"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "restore", "reaction": "hold-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["13:14:15"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "partial", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["1", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "erase", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "swap-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "remove-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "hold-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "accept-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "format-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15.34.45", "19.24.25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15.34.45", "19.24.25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "remove-on-calendar"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "restore", "reaction": "hold-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "datetime", "edit": "valid", "reaction": "swap-on-open"},
+      "initial": "2024-06-15 13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T15:34:45.000", "2024-06-16 15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16 15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "datetime-range", "edit": "valid", "reaction": "remove-on-open"},
+      "initial": "2024-06-15 13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-16T15:34:45.000", "2024-06-23T19:24:25.000"], ["2024-06-16 15:34:45", "2024-06-23 19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "clock", "edit": "valid", "reaction": "accept-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "clock-range", "edit": "valid", "reaction": "remove-on-open", "endpoint": "end"},
+      "initial": "19:24:25",
+      "events": [
+        ["focus", 0, "draft-end", "end"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-15T13:14:15.000", "2024-06-15T20:34:45.000"], ["13:14:15", "20:34:45"], "end", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "ordinary", "endpoint": "end"},
+      "initial": "19:24:25",
+      "events": [
+        ["focus", 0, "draft-end", "end"],
+        ["open", 0, true],
+        ["calendar", 0, ["2024-06-15T13:14:15.000", "2024-06-15T20:34:45.000"], ["13:14:15", "20:34:45"], "end", null]
+      ],
+      "revision": 0,
+      "focus": "draft-end",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["13:14:15", "20:34:45"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "erase", "reaction": "ordinary", "allowEmpty": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-open", "textarea": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "format-on-open", "textarea": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15.34.45", "19.24.25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["15.34.45", "19.24.25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "segment", "reaction": "ordinary", "mask": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["YYYY-06-15"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "segment", "reaction": "ordinary", "mask": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true]
+      ],
+      "revision": 0,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["HH:14:15"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "paste", "reaction": "swap-on-calendar", "mask": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null],
+        ["open", 1, true]
+      ],
+      "revision": 1,
+      "focus": "draft-start",
+      "open": true,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-16"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "paste", "reaction": "remove-on-open", "mask": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "paste", "reaction": "remove-on-open", "mask": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null],
+        ["open", 0, true]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "erase-commit", "reaction": "ordinary"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["blur", 0, "draft-start", "start"],
+        ["focus", 0, "draft-end", "end"],
+        ["blur", 0, "draft-end", "end"]
+      ],
+      "revision": 0,
+      "focus": "",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "range", "edit": "erase-commit", "reaction": "ordinary", "allowEmpty": true},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["blur", 0, "draft-start", "start"],
+        ["focus", 0, "draft-end", "end"],
+        ["blur", 0, "draft-end", "end"]
+      ],
+      "revision": 0,
+      "focus": "",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["2024-06-15", "2024-06-23"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "erase-commit", "reaction": "ordinary"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["blur", 0, "draft-start", "start"],
+        ["focus", 0, "draft-end", "end"],
+        ["blur", 0, "draft-end", "end"]
+      ],
+      "revision": 0,
+      "focus": "",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "erase-commit", "reaction": "ordinary", "allowEmpty": true},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["blur", 0, "draft-start", "start"],
+        ["focus", 0, "draft-end", "end"],
+        ["blur", 0, "draft-end", "end"]
+      ],
+      "revision": 0,
+      "focus": "",
+      "open": false,
+      "mounted": true,
+      "sameEditor": true,
+      "values": ["13:14:15", "19:24:25"],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "swap-remove-on-open"},
+      "initial": "2024-06-15",
+      "events": [
+        ["focus", 0, "draft-start", null],
+        ["open", 0, true],
+        ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "swap-remove-on-open"},
+      "initial": "13:14:15",
+      "events": [
+        ["focus", 0, "draft-start", "start"],
+        ["open", 0, true],
+        ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+      ],
+      "revision": 1,
+      "focus": "",
+      "open": false,
+      "mounted": false,
+      "sameEditor": false,
+      "values": [],
+      "errors": []
+    }
+  ],
+  "native": [
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "ordinary"},
+      "view": {
+        "revision": 0,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "swap-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "hold-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": false,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "accept-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "format-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-16T00:00:00.000", "16/06/2024", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["16/06/2024"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-calendar"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"],
+          ["blur", 0, "draft-start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "restore", "reaction": "hold-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-15T00:00:00.000", "2024-06-15", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": false,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-15"]
+      }
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "range", "edit": "valid", "reaction": "remove-on-calendar"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null],
+          ["blur", 0, "draft-start", "start"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time", "edit": "valid", "reaction": "remove-on-calendar"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null],
+          ["blur", 0, "draft-start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "remove-on-calendar"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null],
+          ["blur", 0, "draft-start", "start"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "datetime", "edit": "valid", "reaction": "swap-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-16T15:34:45.000", "2024-06-16 15:34:45", null, "date"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16 15:34:45"]
+      }
+    },
+    {
+      "profile": {"kind": "datetime-range", "edit": "valid", "reaction": "remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-16T15:34:45.000", "2024-06-23T19:24:25.000"], ["2024-06-16 15:34:45", "2024-06-23 19:24:25"], "start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "clock", "edit": "valid", "reaction": "accept-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["calendar", 1, "2024-06-15T15:34:45.000", "15:34:45", null, "time"]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["15:34:45"]
+      }
+    },
+    {
+      "profile": {"kind": "clock-range", "edit": "valid", "reaction": "remove-on-open", "endpoint": "end"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-end", "end"],
+          ["open", 0, true],
+          ["blur", 0, "draft-end", "end"],
+          ["calendar", 0, ["2024-06-15T13:14:15.000", "2024-06-23T20:34:45.000"], ["13:14:15", "20:34:45"], "end", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "ordinary", "endpoint": "end"},
+      "view": {
+        "revision": 0,
+        "events": [
+          ["focus", 0, "draft-end", "end"],
+          ["open", 0, true],
+          ["calendar", 0, ["2024-06-15T13:14:15.000", "2024-06-23T20:34:45.000"], ["13:14:15", "20:34:45"], "end", null]
+        ],
+        "focus": "draft-end",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["13:14:15", "20:34:45"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "remove-on-open", "textarea": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "paste", "reaction": "swap-on-calendar", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"],
+          ["open", 1, true]
+        ],
+        "focus": "draft-start",
+        "open": true,
+        "mounted": true,
+        "sameEditor": true,
+        "values": ["2024-06-16"]
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"],
+          ["blur", 0, "draft-start", null],
+          ["open", 0, true]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "range", "edit": "paste", "reaction": "remove-on-open", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-16T00:00:00.000", "2024-06-23T19:24:25.000"], ["2024-06-16", "2024-06-23"], "start", null],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", "start"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["calendar", 0, "2024-06-15T15:34:45.000", "15:34:45", null, null],
+          ["blur", 0, "draft-start", null],
+          ["open", 0, true]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "paste", "reaction": "remove-on-open", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null],
+          ["open", 0, true],
+          ["blur", 0, "draft-start", "start"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "paste", "reaction": "remove-on-calendar", "mask": true},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["calendar", 0, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null],
+          ["blur", 0, "draft-start", "start"],
+          ["open", 0, true]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "date", "edit": "valid", "reaction": "swap-remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", null],
+          ["open", 0, true],
+          ["blur", 1, "draft-start", null],
+          ["calendar", 1, "2024-06-16T00:00:00.000", "2024-06-16", null, "date"]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    },
+    {
+      "profile": {"kind": "time-range", "edit": "valid", "reaction": "swap-remove-on-open"},
+      "view": {
+        "revision": 1,
+        "events": [
+          ["focus", 0, "draft-start", "start"],
+          ["open", 0, true],
+          ["blur", 1, "draft-start", "start"],
+          ["calendar", 1, ["2024-06-15T15:34:45.000", "2024-06-23T19:24:25.000"], ["15:34:45", "19:24:25"], "start", null]
+        ],
+        "focus": "",
+        "open": false,
+        "mounted": false,
+        "sameEditor": false,
+        "values": []
+      }
+    }
+  ]
+}

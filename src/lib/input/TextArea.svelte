@@ -2,6 +2,7 @@
   // Emits changes from the multiline editor, clearing, and FormItem. Focus and ref belong to one
   // textarea.
   import { onDestroy, tick, untrack } from 'svelte';
+  import type { HTMLTextareaAttributes } from 'svelte/elements';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -18,6 +19,7 @@
     textAreaResizeStyle
   } from './textarea.engine';
   import { createTextAreaMeasure, textAreaChangeEvent } from './textarea.dom';
+  import { createNativeTextareaValue } from './textarea-value.svelte';
   import { createInputValue } from './input-value.svelte';
   import { getInputPrefixCss } from './input-prefix.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -105,9 +107,6 @@
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
   let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
-  let explicitResetValue = $derived(attributes.defaultvalue);
-  // The native default must populate the editor before its first live value assignment.
-  let resetValue = $derived(explicitResetValue === undefined ? text : explicitResetValue);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
 
@@ -215,6 +214,57 @@
       dirty && `${componentPrefix}-textarea-affix-wrapper-resize-dirty`
     ]
   );
+  const editorAttributes = $derived.by(() => {
+    const { defaultvalue: _nativeDefault, ...nativeAttributes } = attributes;
+    return {
+      ...nativeAttributes,
+      id: id ?? field?.id,
+      name: name ?? field?.name,
+      'data-ant-input-node': true,
+      'data-ant-input-prefix': hasCustomPrefix ? componentPrefix : undefined,
+      'data-ant-input-mouse-active': mouseDown || undefined,
+      required: attributes.required ?? field?.required,
+      disabled: blocked,
+      readonly: read,
+      maxlength: maximum,
+      hidden: wrapped ? undefined : hidden,
+      autocomplete: attributes.autocomplete ?? autoComplete ?? config.textArea?.autoComplete,
+      ...(attributes.autofocus !== undefined || autoFocus !== undefined
+        ? { autofocus: attributes.autofocus ?? autoFocus } : {}),
+      dir: attributes.dir ?? config.direction,
+      'aria-invalid': field?.invalid || resolvedStatus === 'error'
+        || attributes['aria-invalid'] || undefined,
+      'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
+        .join(' ') || undefined,
+      oninput: handleInput,
+      onkeydown: handleKeyDown,
+      onfocus: handleFocus,
+      onblur: handleBlur,
+      onmousedown: handleMouseDown,
+      oncompositionstart: handleCompositionStart,
+      oncompositionend: handleCompositionEnd,
+      style: leafStyle,
+      class: [
+        componentPrefix,
+        blocked && `${componentPrefix}-disabled`,
+        resolvedSize === 'large' && `${componentPrefix}-lg`,
+        resolvedSize === 'small' && `${componentPrefix}-sm`,
+        mouseDown && `${componentPrefix}-mouse-active`,
+        contextClasses?.textarea,
+        localClasses?.textarea,
+        !wrapped && variantClasses,
+        !wrapped && rootClasses
+      ]
+    } satisfies HTMLTextareaAttributes;
+  });
+  const nativeEditorValue = createNativeTextareaValue(
+    () => text,
+    () => attributes.defaultvalue,
+    () => {
+      void focused;
+      void editorAttributes;
+    }
+  );
 
   $effect(() => {
     rootElement = wrapper ?? nativeElement;
@@ -292,6 +342,35 @@
     publish(event, event.currentTarget.value, true);
     oninput?.(event);
   }
+  function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement; }) {
+    if (event.key === 'Enter' && !event.isComposing) {
+      onPressEnter?.(event);
+    }
+    onKeyDown?.(event);
+    onkeydown?.(event);
+  }
+  function handleFocus(event: FocusEvent & { currentTarget: HTMLTextAreaElement; }) {
+    focused = true;
+    onFocus?.(event);
+    onfocus?.(event);
+  }
+  function handleBlur(event: FocusEvent & { currentTarget: HTMLTextAreaElement; }) {
+    focused = false;
+    field?.onBlur();
+    onBlur?.(event);
+    onblur?.(event);
+  }
+  function handleCompositionStart(event: CompositionEvent & { currentTarget: HTMLTextAreaElement; }) {
+    composing = true;
+    onCompositionStart?.(event);
+    oncompositionstart?.(event);
+  }
+  function handleCompositionEnd(event: CompositionEvent & { currentTarget: HTMLTextAreaElement; }) {
+    composing = false;
+    publish(event, event.currentTarget.value);
+    onCompositionEnd?.(event);
+    oncompositionend?.(event);
+  }
   function handleClear(event: MouseEvent) {
     const element = nativeElement;
     if (!element) {
@@ -342,66 +421,21 @@
 </style>
 
 {#snippet control()}
-  <textarea {...attributes} bind:this={nativeElement} id={id ?? field?.id} name={name ?? field?.name}
-    defaultValue={resetValue} value={text}
-    data-ant-input-node data-ant-input-prefix={hasCustomPrefix ? componentPrefix : undefined}
-    data-ant-input-mouse-active={mouseDown || undefined}
-    required={attributes.required ?? field?.required} disabled={blocked} readonly={read} maxlength={maximum} hidden={wrapped ? undefined : hidden}
-    autocomplete={attributes.autocomplete
-        ?? autoComplete
-        ?? config.textArea?.autoComplete}
-    {...(attributes.autofocus !== undefined || autoFocus !== undefined
-        ? { autofocus: attributes.autofocus ?? autoFocus }
-        : {})}
-    dir={attributes.dir ?? config.direction} aria-invalid={field?.invalid || resolvedStatus === 'error'
-        || attributes['aria-invalid']
-        || undefined}
-    aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
-        Boolean
-      )
-        .join(
-          ' '
-        )
-        || undefined}
-    oninput={handleInput} onkeydown={event => {
-        if (event.key === 'Enter' && !event.isComposing)
-          onPressEnter?.(event);
-        onKeyDown?.(event);
-        onkeydown?.(event);
-      }}
-    onfocus={event => {
-        focused = true;
-        onFocus?.(event);
-        onfocus?.(event);
-      }}
-    onblur={event => {
-        focused = false;
-        field?.onBlur();
-        onBlur?.(event);
-        onblur?.(event);
-      }} onmousedown={handleMouseDown}
-    oncompositionstart={event => {
-        composing = true;
-        onCompositionStart?.(event);
-        oncompositionstart?.(event);
-      }}
-    oncompositionend={event => {
-        composing = false;
-        publish(event, event.currentTarget.value);
-        onCompositionEnd?.(event);
-        oncompositionend?.(event);
-      }}
-    style={leafStyle} class={[
-        componentPrefix,
-        blocked && `${componentPrefix}-disabled`,
-        resolvedSize === 'large' && `${componentPrefix}-lg`,
-        resolvedSize === 'small' && `${componentPrefix}-sm`,
-        mouseDown && `${componentPrefix}-mouse-active`,
-        contextClasses?.textarea,
-        localClasses?.textarea,
-        !wrapped && variantClasses,
-        !wrapped && rootClasses
-      ]}></textarea>
+  {@const initial = untrack(nativeEditorValue.prepare)}
+  {#if initial.value === ''}
+    <!-- A hydration marker inside an empty textarea changes its selection direction. -->
+    <textarea {...editorAttributes} bind:this={nativeElement}
+      {@attach nativeEditorValue.connect}></textarea>
+  {:else}
+    <!-- A literal textarea loses its SSR text before Svelte initializes its value. -->
+    <svelte:element
+      this={'textarea'}
+      {...editorAttributes}
+      {...initial.valueAttributes}
+      bind:this={nativeElement}
+      {@attach nativeEditorValue.connect}
+    >{initial.body}</svelte:element>
+  {/if}
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-prefix:${componentPrefix}`} />{/if}{#if wrapped}

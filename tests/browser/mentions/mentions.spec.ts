@@ -152,6 +152,7 @@ test(
 
     await expect(control).toHaveValue('seed');
 
+    await control.press('End');
     await control.pressSequentially('@a');
     await control.press('Enter');
 

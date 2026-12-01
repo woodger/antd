@@ -1,0 +1,783 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "asset": "package/dist/antd.min.js",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "react": "18.3.1",
+    "rcCascader": "1.22.0",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30",
+    "rcCascaderRevision": "9247dba2348008769d31483311a320c0b8581213",
+    "rcCascaderSha256": "df553e1a8fcdaab1b01ddab0b89941317ebbc7916c7298a0fa41b880675b488d",
+    "chromium": "158.0.8127.36",
+    "reactRepetitions": 2,
+    "svelteBaseline": "0ef4241dcd6825b2566f434f5603bb4e409d023e"
+  },
+  "scenario": "The owner starts with Region / Alpha selected unless clearing only the query. Focus and type a draft before clear and token edits. The owner can replace handlers, change multiple, set open, or remove the field with flushSync at the named callback. The comparison records complete ordered events and the settled value, query, visibility, and focus.",
+  "nativeAdaptations": [
+    "Removing the connected native editor can deliver blur with its last committed listener.",
+    "Removing the field cancels a new search opening and a pending token close.",
+    "Explicit clear at maxCount also publishes the empty query."
+  ],
+  "eventFields": {
+    "change": [
+      "callback",
+      "owner revision",
+      "path or paths",
+      "path option markers"
+    ],
+    "search": [
+      "callback",
+      "owner revision",
+      "query"
+    ],
+    "split": [
+      "callback",
+      "owner revision",
+      "input sent to tokenSeparators"
+    ],
+    "open": [
+      "callback",
+      "owner revision",
+      "requested open"
+    ],
+    "clear": [
+      "callback",
+      "owner revision"
+    ],
+    "blur": [
+      "callback",
+      "owner revision"
+    ]
+  },
+  "react": [
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-ordinary",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 0,
+      "value": null,
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-swap-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,null,null],
+        ["search",0,""],
+        ["open",1,false]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "clear-swap-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",1,false]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-switch-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,[],[]],
+        ["search",0,""],
+        ["open",1,false]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-switch-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,null,null],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": "",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-remove-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "clear-remove-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-remove-on-search",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-swap-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,[],[]],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": "",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "input",
+      "reaction": "clear-swap-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": "",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-remove-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "input",
+      "reaction": "clear-remove-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-at-limit",
+      "events": [
+        ["clear",0],
+        ["change",0,[],[]]
+      ],
+      "revision": 0,
+      "value": [],
+      "query": "draft",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-query-only",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 0,
+      "value": null,
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-token-swap-on-clear",
+      "events": [
+        ["split",0,""],
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,null,null],
+        ["split",0,""],
+        ["search",0,""],
+        ["open",1,false],
+        ["split",1,""]
+      ],
+      "revision": 1,
+      "value": null,
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-token-swap-on-clear",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",1,[],[]],
+        ["split",0,""],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": "",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "input",
+      "reaction": "clear-token-swap-on-split",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["split",0,""],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [],
+      "query": "",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-token-swap-on-split",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["split",0,"draft;new"],
+        ["search",0,""],
+        ["open",1,false]
+      ],
+      "revision": 1,
+      "value": [
+        [
+          "r",
+          "a"
+        ]
+      ],
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-token-remove-on-split",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["split",0,"draft;new"],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 1,
+      "value": [
+        [
+          "r",
+          "a"
+        ]
+      ],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-token-remove-on-search",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["split",0,"draft;new"],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 1,
+      "value": [
+        [
+          "r",
+          "a"
+        ]
+      ],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-ordinary",
+      "events": [
+        ["search",0,"query"],
+        ["open",0,true]
+      ],
+      "revision": 0,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": "query",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-key",
+      "events": [
+        ["open",0,true],
+        ["search",0,"k"],
+        ["search",0,"ke"],
+        ["search",0,"key"]
+      ],
+      "revision": 0,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": "key",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "type-key",
+      "events": [
+        ["open",0,true],
+        ["search",0,"k"],
+        ["search",0,"ke"],
+        ["search",0,"key"]
+      ],
+      "revision": 0,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": "key",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "textarea",
+      "reaction": "type-key",
+      "events": [
+        ["open",0,true],
+        ["search",0,"k"],
+        ["search",0,"ke"],
+        ["search",0,"key"]
+      ],
+      "revision": 0,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": "key",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-remove-on-search",
+      "events": [
+        ["search",0,"query"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "type-remove-on-search",
+      "events": [
+        ["search",0,"query"],
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-open-on-search",
+      "events": [
+        ["search",0,"query"]
+      ],
+      "revision": 1,
+      "value": [
+        [
+          "r",
+          "a"
+        ]
+      ],
+      "query": "query",
+      "expanded": "true",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "input",
+      "reaction": "erase-close-on-search",
+      "events": [
+        ["search",0,"draft"],
+        ["search",0,""]
+      ],
+      "revision": 1,
+      "value": [
+        [
+          "r",
+          "a"
+        ]
+      ],
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-token-split-empty",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["split",0,""],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "revision": 0,
+      "value": [],
+      "query": "",
+      "expanded": "false",
+      "focused": true,
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-key-remove-on-open",
+      "events": [
+        ["open",0,true]
+      ],
+      "revision": 1,
+      "value": [
+        "r",
+        "a"
+      ],
+      "query": null,
+      "expanded": null,
+      "focused": false,
+      "errors": []
+    }
+  ],
+  "native": [
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-remove-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["blur",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "query": null
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "clear-remove-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["blur",0],
+        ["search",0,""],
+        ["open",0,false]
+      ],
+      "query": null
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "clear-remove-on-search",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,null,null],
+        ["search",0,""],
+        ["blur",0],
+        ["open",0,false]
+      ],
+      "query": null
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-remove-on-clear",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["blur",0],
+        ["change",0,[],[]],
+        ["search",0,""]
+      ],
+      "query": null
+    },
+    {
+      "mode": "multiple",
+      "editor": "input",
+      "reaction": "clear-remove-on-change",
+      "events": [
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["clear",0],
+        ["change",0,[],[]],
+        ["blur",0],
+        ["search",0,""]
+      ],
+      "query": null
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "clear-at-limit",
+      "events": [
+        ["clear",0],
+        ["change",0,[],[]],
+        ["search",0,""]
+      ],
+      "query": ""
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-token-remove-on-split",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["split",0,"draft;new"],
+        ["blur",0],
+        ["search",0,""]
+      ],
+      "query": null
+    },
+    {
+      "mode": "multiple",
+      "editor": "default",
+      "reaction": "type-token-remove-on-search",
+      "events": [
+        ["split",0,"draft"],
+        ["search",0,"draft"],
+        ["open",0,true],
+        ["split",0,"draft;new"],
+        ["search",0,""],
+        ["blur",0]
+      ],
+      "query": null
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-remove-on-search",
+      "events": [
+        ["search",0,"query"],
+        ["blur",0]
+      ],
+      "query": null
+    },
+    {
+      "mode": "single",
+      "editor": "input",
+      "reaction": "type-remove-on-search",
+      "events": [
+        ["search",0,"query"],
+        ["blur",0]
+      ],
+      "query": null
+    },
+    {
+      "mode": "single",
+      "editor": "default",
+      "reaction": "type-key-remove-on-open",
+      "events": [
+        ["open",0,true],
+        ["blur",0]
+      ],
+      "query": null
+    }
+  ]
+}
