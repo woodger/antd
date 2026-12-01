@@ -13673,6 +13673,18 @@
           "note": "Thirteen repeated Ant Design 6.6.8 React profiles compare owner entry and exit, the return from the popup, and the callback order of an authored root. A popup nested in the trigger remains on its own boundary. The native DOM placement, relatedTarget and lowercase handlers stay available. The adapted MouseEvent exposes the boundary event type and cancels the original movement event. Browser tests also cover callback replacement and cleanup for detached roots."
         },
         {
+          "id": "selector-press-events",
+          "title": "Standard selector and popup presses with a nested click boundary",
+          "state": "missing",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-select-press-events-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two matching captures per port cover the standard input, an authored textarea, and a popup mounted inside the selector. React reports onMouseDown after opening on the editor press and before selection on the option press. The baseline reports editor mousedown only for the textarea and skips the popup press in all three profiles. The baseline also reports selector onClick after choosing an option in the nested popup. Selection and editor focus agree in the measured cases."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",

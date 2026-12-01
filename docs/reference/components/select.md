@@ -452,6 +452,13 @@ The callbacks expose the boundary event type and the DOM `relatedTarget`.
 DOM boundary.
 [React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
 
+The standard editor currently skips the selector's `onMouseDown`, while
+a replacement textarea reports that press. Both editors skip the popup
+press. When the popup is mounted inside the selector, selecting an option
+can also reach its `onClick`. The pinned React comparison delivers
+`onMouseDown` for both presses and keeps `onClick` on the selector.
+[Press and release measurements](../../../tests/reference/ant-design-select-press-events-observation.json)
+
 ## Option content
 
 `optionRender` supplies a passive Snippet inside the existing
