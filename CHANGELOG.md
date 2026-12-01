@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.4]
+
 ### Added
 
 - Support `autoFocus`, `tabIndex`, and `autoComplete` in date and time pickers.
