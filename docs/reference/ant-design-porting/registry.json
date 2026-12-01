@@ -6722,6 +6722,18 @@
           "note": "Two matching captures per implementation establish the boundary for six profiles. The original and package report entry and exit on the selector or actual custom trigger, including exit to an owned nested popup and return. Tests cover a disabled selector, a replacement textarea, callback order with native authored trigger listeners, and retargeting and cleanup when the trigger changes. The popup keeps its DOM placement and the lowercase hooks follow the actual element."
         },
         {
+          "id": "selector-control-events",
+          "title": "Inherited selector key, mousedown, and click callbacks",
+          "state": "missing",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "tests/reference/ant-design-cascader-control-events-observation.json"
+          ],
+          "note": "Repeated React and Svelte captures cover the default editor, a textarea, a custom children trigger, and a nested popup. Source reports onKeyDown and onKeyUp on the selector or custom trigger after input processing. Clicking an option reports onMouseDown before selection with defaultPrevented set. onClick belongs to the selector or trigger. The four owner callbacks are absent in the Svelte baseline. The existing Svelte children context opens on ArrowDown in the captured scenario, while the source reports the key callbacks with the popup closed."
+        },
+        {
           "id": "selector-affixes",
           "title": "Authored suffix state, accessible clear labels, and inherited root priority",
           "state": "supported",

@@ -1,0 +1,548 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "rcCascader": "1.22.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "eaba959bee992cdba57703924aa3a9644b08bc1c"
+  },
+  "scenario": "Focus the selector, use ArrowDown and Escape, click the trigger and an option, and record events from the control and the popup. The custom Svelte trigger uses the existing snippet context callbacks.",
+  "eventFields": [
+    "callback",
+    "currentTarget region",
+    "target tag",
+    "key",
+    "defaultPrevented"
+  ],
+  "react": [
+    {
+      "kind": "default",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "key-down",
+            "selector",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "input",
+            "ArrowDown",
+            false
+          ]
+        ],
+        "click-trigger": [
+          [
+            "mouse-down",
+            "selector",
+            "input",
+            null,
+            false
+          ],
+          [
+            "click",
+            "selector",
+            "input",
+            null,
+            false
+          ]
+        ],
+        "click-option": [
+          [
+            "mouse-down",
+            "div",
+            "div",
+            null,
+            true
+          ],
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "Escape",
+            false
+          ],
+          [
+            "key-down",
+            "selector",
+            "input",
+            "Escape",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "input",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "editor",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "textarea",
+            "textarea",
+            "ArrowDown",
+            false
+          ],
+          [
+            "key-down",
+            "selector",
+            "textarea",
+            "ArrowDown",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "textarea",
+            "ArrowDown",
+            false
+          ]
+        ],
+        "click-trigger": [
+          [
+            "open",
+            true
+          ],
+          [
+            "mouse-down",
+            "selector",
+            "textarea",
+            null,
+            false
+          ],
+          [
+            "click",
+            "selector",
+            "textarea",
+            null,
+            false
+          ]
+        ],
+        "click-option": [
+          [
+            "mouse-down",
+            "div",
+            "div",
+            null,
+            true
+          ],
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "textarea",
+            "textarea",
+            "Escape",
+            false
+          ],
+          [
+            "key-down",
+            "selector",
+            "textarea",
+            "Escape",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "textarea",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "children",
+      "steps": {
+        "focus": [],
+        "click-trigger": [
+          [
+            "open",
+            true
+          ],
+          [
+            "click",
+            "button",
+            "button",
+            null,
+            false
+          ],
+          [
+            "own-click",
+            "button",
+            "button",
+            null,
+            false
+          ]
+        ],
+        "click-option": [
+          [
+            "mouse-down",
+            "div",
+            "div",
+            null,
+            true
+          ],
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "arrow": [
+          [
+            "key-down",
+            "button",
+            "button",
+            "ArrowDown",
+            false
+          ],
+          [
+            "key-up",
+            "button",
+            "button",
+            "ArrowDown",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "key-down",
+            "button",
+            "button",
+            "Escape",
+            false
+          ],
+          [
+            "key-up",
+            "button",
+            "button",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "nested-popup",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "key-down",
+            "selector",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "input",
+            "ArrowDown",
+            false
+          ]
+        ],
+        "click-trigger": [
+          [
+            "mouse-down",
+            "selector",
+            "input",
+            null,
+            false
+          ],
+          [
+            "click",
+            "selector",
+            "input",
+            null,
+            false
+          ]
+        ],
+        "click-option": [
+          [
+            "mouse-down",
+            "div",
+            "div",
+            null,
+            true
+          ],
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "Escape",
+            false
+          ],
+          [
+            "key-down",
+            "selector",
+            "input",
+            "Escape",
+            false
+          ],
+          [
+            "key-up",
+            "selector",
+            "input",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "kind": "default",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ]
+        ],
+        "click-trigger": [],
+        "click-option": [
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "editor",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "textarea",
+            "textarea",
+            "ArrowDown",
+            false
+          ]
+        ],
+        "click-trigger": [
+          [
+            "open",
+            true
+          ]
+        ],
+        "click-option": [
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "textarea",
+            "textarea",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "children",
+      "steps": {
+        "focus": [],
+        "click-trigger": [
+          [
+            "open",
+            true
+          ],
+          [
+            "own-click",
+            "button",
+            "button",
+            null,
+            false
+          ]
+        ],
+        "click-option": [
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "arrow": [
+          [
+            "open",
+            true
+          ]
+        ],
+        "escape": [
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "kind": "nested-popup",
+      "steps": {
+        "focus": [],
+        "arrow": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ]
+        ],
+        "click-trigger": [],
+        "click-option": [
+          [
+            "change",
+            [
+              "choice"
+            ]
+          ],
+          [
+            "open",
+            false
+          ]
+        ],
+        "escape": [
+          [
+            "input-key-down",
+            "input",
+            "input",
+            "Escape",
+            false
+          ]
+        ]
+      },
+      "diagnostics": []
+    }
+  ]
+}
