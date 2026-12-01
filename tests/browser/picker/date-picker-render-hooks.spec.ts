@@ -138,7 +138,7 @@ for (const owner of owners) {
     await popup(page).locator('.ant-picker-year-btn').click();
     await assertMode(page, 'year', datetime);
     await assertSourceCells(page, source.year);
-    await popup(page).locator('.ant-picker-year-btn').click();
+    await popup(page).locator('.ant-picker-decade-btn').click();
     await assertMode(page, 'decade', datetime);
     await assertSourceCells(page, source.decade);
     await popup(page).locator('td[title="2020"] button').click();
@@ -148,7 +148,16 @@ for (const owner of owners) {
     await popup(page).locator('td[title="2024-06"] button').click();
     await assertMode(page, 'date', datetime);
     if (range) {
-      if (datetime) await popup(page).locator('.ant-picker-ok button').click();
+      if (datetime) {
+        // The intermediate month draft fell on a disabled minute. Choose an enabled row before OK.
+        const minute = popup(page).locator('ul[aria-label="minute"]')
+          .getByRole('button', { name: 'minute 30', exact: true });
+        await expect(minute).toBeEnabled();
+        await minute.click();
+        const confirm = popup(page).locator('.ant-picker-ok button');
+        await expect(confirm).toBeEnabled();
+        await confirm.click();
+      }
       await page.locator('#hook-field-end').click();
       await expect(popup(page).locator('[data-hook-cell][data-hook-range="start"]')).toHaveCount(0);
       await expect(popup(page).locator('[data-hook-cell][data-hook-range="end"]').first()).toBeVisible();
@@ -311,7 +320,7 @@ for (const owner of owners) {
     await popup(page).locator('.ant-picker-year-btn').click();
 
     await expect(popup(page).locator('td[title="2024"] button')).toHaveText('Y2024');
-    await popup(page).locator('.ant-picker-year-btn').click();
+    await popup(page).locator('.ant-picker-decade-btn').click();
 
     await expect(popup(page).locator('td[title="2020"] button')).toHaveText('Y2020-Y2029');
     const last = (await read(page)).cells.at(-1)!;
