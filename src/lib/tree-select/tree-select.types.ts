@@ -217,6 +217,7 @@ export interface TreeSelectProps<
   onPopupVisibleChange?: (open: boolean) => void;
   /** Focus adds an opening to focus; click preserves the usual opening pointer. */
   showAction?: ('focus' | 'click')[];
+  /** Focus the editor when it mounts. A native autofocus value takes precedence. */
   autoFocus?: boolean;
   tabIndex?: number;
   /** As in Source TreeSelect, does not limit search; native maxlength sets DOM-restriction. */

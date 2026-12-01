@@ -38,6 +38,9 @@
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
   import { connectTreeSelectComponentOverflow } from './tree-select-component-overflow.dom';
   import { createTreeSelectComponentAnchor } from './tree-select-component-anchor.dom';
   import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from './tree-select-align.dom';
@@ -336,11 +339,33 @@
   let componentInputSuffix = $state<HTMLSpanElement>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && components?.input);
+  let inputOwnProps = $derived(typeof inputSlot === 'object' ? inputSlot.props : undefined);
   let renderRoot = $derived(typeof rootSlot === 'function' ? rootSlot : rootSlot?.render);
   let renderInput = $derived(typeof inputSlot === 'function' ? inputSlot : inputSlot && inputSlot.render);
   let root = $derived(rootSlot ? customRoot && rootNode(customRoot.registration) : defaultRoot);
   let editor = $derived(rootSlot ? undefined : inputSlot
     ? customInput && inputNode(customInput.registration) : defaultEditor);
+  let editorAutoFocus = $derived(attributes.autofocus != null
+    || inputOwnProps && Object.hasOwn(inputOwnProps, 'autofocus') ? null : autoFocus);
+  const commitEditorAutofocus = createSelectEditorAutofocus();
+  let initialEditorFrame = true;
+  let initialFocusTarget: TreeSelectEditorElement | undefined;
+  $effect(() => {
+    const target = editor;
+    const setting = editorAutoFocus;
+    const replacement = Boolean(rootSlot);
+    untrack(() => {
+      // rc-select reports mount focus against the initially closed view.
+      initialFocusTarget = initialEditorFrame ? target : undefined;
+      if (target || replacement) initialEditorFrame = false;
+      try {
+        commitEditorAutofocus(target, setting);
+      }
+      finally {
+        initialFocusTarget = undefined;
+      }
+    });
+  });
   let editorContainer = $derived(inputSlot && customInput && 'inputElement' in customInput.registration
     ? customInput.registration.nativeElement ?? editor : editor);
   let rootContext = $derived.by(componentRootContext);
@@ -801,7 +826,9 @@
     }
     focused = true;
     if (!blocked) {
-      if (showAction?.includes('focus')) requestOpen(true);
+      if (showAction?.includes('focus')) {
+        requestOpen(true, false, event.target === initialFocusTarget ? false : undefined);
+      }
       onFocus?.(event);
     }
   }
@@ -893,7 +920,8 @@
       class: [`${prefix}-input`, classes.input].filter(Boolean).join(' '),
       style: serializeInlineStyleLayers([css.input, componentInputWidth === undefined ? undefined : `--select-input-width:${componentInputWidth}`]),
       type: 'text', role: 'combobox', tabindex: attributes.tabindex ?? tabIndex,
-      autofocus: attributes.autofocus ?? autoFocus, autocomplete: attributes.autocomplete || 'new-password',
+      autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
+      autocomplete: attributes.autocomplete || 'new-password',
       disabled: blocked, readonly: !canSearch, value: componentInputValue,
       'aria-haspopup': 'tree', 'aria-controls': !popupRender || menuElement ? `${controlId}-list` : undefined,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
@@ -916,16 +944,15 @@
         attributes.oncompositionend?.(event);
       }
     };
-    const own = typeof inputSlot === 'object' ? inputSlot.props : undefined;
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
-      attributes: mergeTreeSelectComponentAttributes(attrs, generated, own, 'input'),
+      attributes: mergeTreeSelectComponentAttributes(attrs, generated, inputOwnProps, 'input'),
       register: registerInput
     };
   }
-  function requestOpen(next: boolean, allowBlocked = false) {
+  function requestOpen(next: boolean, allowBlocked = false, previousVisible?: boolean) {
     cancelClose();
-    if (next && blocked && !allowBlocked || next === visible) {
+    if (next && blocked && !allowBlocked || next === (previousVisible ?? visible)) {
       return;
     }
     if (next && !blocked) {
@@ -1646,8 +1673,7 @@
       bind:this={componentInputSuffix}><TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope></span>
     {:else}<TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope>{/if}{:else}
     <input {...attributes} bind:this={defaultEditor} id={controlId} data-ant-tree-choice-input class={[`${prefix}-input`, classes.input]} style={css.input} type="text" role="combobox" tabindex={attributes.tabindex ?? tabIndex}
-      {...(attributes.autofocus !== undefined || autoFocus !== undefined
-        ? { autofocus: attributes.autofocus ?? autoFocus } : {})}
+      {...selectEditorAutofocusAttributes(editorAutoFocus)}
       aria-haspopup="tree" aria-controls={!popupRender || menuElement ? `${controlId}-list` : undefined} aria-expanded={visible} aria-autocomplete={canSearch ? 'list' : 'none'} aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined} aria-invalid={field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid']
         || undefined} aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(

@@ -90,9 +90,15 @@ When the owner rejects `onSearch`, the field restores `searchValue`.
 `showAction={['focus']}` also opens on focus before `onFocus`.
 An empty array and `['click']` retain ordinary pointer opening.
 Changing `showAction` while focused does not open by itself.
-`autoFocus` and `tabIndex` set field autofocus and tabindex.
-Explicit native `autofocus` and `tabindex` take precedence. As in
-upstream TreeSelect, `maxLength` leaves search input unrestricted.
+`autoFocus` focuses the editor when it mounts, including a registered
+replacement editor. SSR emits `autofocus` and hydration respects the
+browser's current focus. Updating `autoFocus` changes the native
+attribute on the existing field. `tabIndex` sets the editor's tab order.
+Explicit native `autofocus` and `tabindex` take precedence. A replacement
+root defines its own focus settings.
+[React editor focus measurements](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json)
+
+As in upstream TreeSelect, `maxLength` leaves search input unrestricted.
 Native `maxlength` sets the browser limit.
 
 Clicking a readonly single control again closes the panel. Single

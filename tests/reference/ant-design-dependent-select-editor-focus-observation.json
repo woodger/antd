@@ -1,0 +1,1027 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "ad76b9d14df5c6a0cea7967709efab4d3f6de61d"
+  },
+  "scenario": {
+    "mount": "Start with a button outside the component focused. Apply the profile autoFocus with tabIndex=-1 and showAction=[focus].",
+    "update": "Set autoFocus=true and tabIndex=4 without moving focus through a mouse action.",
+    "own": "The editor supplies its own autofocus=false and tabindex=1.",
+    "root": "Replace the TreeSelect root or the Cascader children trigger with a button having tabindex=3.",
+    "callbacks": "The source uses onFocus. The Svelte TreeSelect uses onFocus and the Svelte Cascader uses its native editor onfocus."
+  },
+  "react": [
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "default",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "update",
+        "initial": false
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "editor",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "own",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "default-open",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "disabled",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "root",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "3",
+        "expanded": null
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "update",
+        "initial": false
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "editor",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "own",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default-open",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": true,
+          "activeId": "focus-owner-field",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "disabled",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": true,
+        "tabindex": "-1",
+        "expanded": "false"
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "children",
+        "initial": true
+      },
+      "ssr": {
+        "autofocus": false,
+        "tabindex": "3",
+        "expanded": null
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "default",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "update",
+        "initial": false
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "editor",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "own",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "default-open",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "true",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "true",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "disabled",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "tree-select",
+        "kind": "root",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "update",
+        "initial": false
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": false,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "editor",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "own",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "textarea",
+          "autofocus": false,
+          "tabindex": "1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "default-open",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "true",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "true",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "disabled",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "-1",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "input",
+          "autofocus": true,
+          "tabindex": "4",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": "false",
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "family": "cascader",
+        "kind": "children",
+        "initial": true
+      },
+      "frames": [
+        {
+          "phase": "mount",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        },
+        {
+          "phase": "update",
+          "tag": "button",
+          "autofocus": false,
+          "tabindex": "3",
+          "focused": false,
+          "activeId": "outside",
+          "expanded": null,
+          "events": []
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}
