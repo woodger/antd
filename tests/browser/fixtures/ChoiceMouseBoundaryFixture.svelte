@@ -15,7 +15,8 @@
 </script>
 
 <script lang="ts">
-  import { AutoComplete, ConfigProvider, Pagination, Select, enUS } from '@woodger/antd';
+  import { AutoComplete, Cascader, ConfigProvider, Pagination, Select, enUS,
+    type CascaderTriggerInfo } from '@woodger/antd';
 
   let { profile }: { profile: ChoiceMouseBoundaryProfile } = $props();
   const theme = { token: { motion: false } };
@@ -32,9 +33,12 @@
   function record(listener: string, event: MouseEvent) {
     const owner = event.currentTarget;
     const related = event.relatedTarget;
+    const customCascader = profile.family === 'cascader' && rawRoot;
+    const correctOwner = owner instanceof Element
+      && (customCascader ? owner.id === 'raw-root' : owner.classList.contains('hover-owner'));
     events.push({
       listener, type: event.type,
-      owner: owner instanceof Element && owner.classList.contains('hover-owner'),
+      owner: correctOwner,
       mouseEvent: event instanceof MouseEvent,
       relatedOutside: related instanceof HTMLElement && related.id === 'outside',
       defaultPrevented: event.defaultPrevented
@@ -75,7 +79,7 @@
   }
 
   const sizeChanger = $derived({
-    id: 'mouse-editor', classNames, styles: semanticStyles, open: !rawRoot,
+    id: 'mouse-editor', classNames, styles: semanticStyles, open: !rawRoot && profile.kind !== 'disabled',
     onMouseEnter: updated ? updatedEnter : enter, onMouseLeave: updated ? undefined : leave,
     getPopupContainer: profile.kind === 'nested' ? placeInSelector : undefined
   });
@@ -83,14 +87,21 @@
     ...sizeChanger, options,
     ...(profile.kind === 'native' ? { onmouseenter: nativeEvent, onmouseleave: nativeEvent } : {})
   });
+  const input = $derived(profile.kind === 'editor' || profile.kind === 'native' ? { input: 'textarea' } : undefined);
   const components = $derived(rawRoot ? { root: {
     element: 'button',
     props: {
       id: 'raw-root', class: 'hover-owner',
       ...(profile.kind === 'root-own' ? { onmouseenter: nativeEvent, onmouseleave: nativeEvent } : {})
     }
-  } } : profile.kind === 'editor' || profile.kind === 'native' ? { input: 'textarea' } : undefined);
+  } } : input);
 </script>
+
+{#snippet cascaderTrigger(context: CascaderTriggerInfo)}
+  <button type="button" id="raw-root" onclick={context.onClick}
+    onmouseenter={profile.kind === 'root-own' ? nativeEvent : undefined}
+    onmouseleave={profile.kind === 'root-own' ? nativeEvent : undefined}>Trigger</button>
+{/snippet}
 
 <ConfigProvider {theme} locale={enUS}>
   {#if mounted}
@@ -98,6 +109,9 @@
       <Pagination total={200} showSizeChanger={sizeChanger} pageSizeOptions={pageSizes} />
     {:else if profile.family === 'auto-complete'}
       <AutoComplete {...field} {components} />
+    {:else if profile.family === 'cascader'}
+      <Cascader {...field} showSearch disabled={profile.kind === 'disabled'}
+        components={input} children={rawRoot ? cascaderTrigger : undefined} />
     {:else}
       <Select {...field} {components} />
     {/if}

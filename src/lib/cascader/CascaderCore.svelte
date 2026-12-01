@@ -62,6 +62,7 @@
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import {
     blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
     selectComponentInputElement
@@ -149,6 +150,8 @@
     onInputKeyDown,
     onFocus,
     onBlur,
+    onMouseEnter,
+    onMouseLeave,
     tabIndex,
     maxLength: _maxLength,
     showScrollBar: _showScrollBar,
@@ -474,6 +477,12 @@
       releaseFocus?.();
       releaseBlur?.();
     };
+  });
+  $effect(() => {
+    const trigger = panel ? undefined : anchor;
+    if (trigger && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(trigger, () => popup, onMouseEnter, onMouseLeave);
+    }
   });
   $effect(() => {
     const customTrigger = panel || Boolean(children);

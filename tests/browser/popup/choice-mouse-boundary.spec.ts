@@ -4,6 +4,8 @@ import type {
 } from '../fixtures/ChoiceMouseBoundaryFixture.svelte';
 import reference from '../../reference/ant-design-choice-mouse-events-observation.json'
   with { type: 'json' };
+import cascaderReference from '../../reference/ant-design-cascader-mouse-events-reference.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 test.use({ viewport: { width: 980, height: 640 }, reducedMotion: 'reduce' });
@@ -14,15 +16,18 @@ async function mountSelector(page: Page, profile: ChoiceMouseBoundaryProfile) {
     family: profile.family, kind: profile.kind
   }));
   const root = page.locator('.hover-owner');
-  const field = page.locator(profile.kind.startsWith('root') ? '#raw-root' : '#mouse-editor');
+  const rawField = page.locator(profile.kind.startsWith('root') ? '#raw-root' : '#mouse-editor');
+  const field = profile.kind === 'disabled' ? root : rawField;
   const outside = page.locator('#outside');
-  const options = page.locator('.ant-select-dropdown .ant-select-item-option');
+  const options = page.locator(profile.family === 'cascader'
+    ? '.ant-cascader-dropdown .ant-cascader-menu-item' : '.ant-select-dropdown .ant-select-item-option');
   await field.waitFor();
   await outside.hover();
   return { page, root, field, outside, options };
 }
 
 type Selector = Awaited<ReturnType<typeof mountSelector>>;
+type OwnerTraceEntry = Pick<MouseBoundaryEntry, 'listener' | 'type' | 'owner'>;
 
 /** Uses mouse movement instead of dispatching the public event names as synthetic input. */
 async function moveMouse(selector: Selector, action: string) {
@@ -74,6 +79,19 @@ async function popupIsInside(owner: Locator, option: Locator) {
   return owner.evaluate((root, node) => root.contains(node), await option.elementHandle());
 }
 
+/** Checks the callback sequence emitted by each physical mouse movement. */
+async function replayOwnerTrace(
+  selector: Selector, steps: Record<string, readonly OwnerTraceEntry[] | undefined>
+) {
+  const expected: OwnerTraceEntry[] = [];
+  for (const [action, entries] of Object.entries(steps)) {
+    await moveMouse(selector, action);
+
+    expected.push(...(entries ?? []));
+    await expect.poll(() => ownerTrace(selector.page), { message: action }).toEqual(expected);
+  }
+}
+
 for (const { family, kind, steps } of reference.react) {
   test(`replays the original mouse boundary for ${family}/${kind}`, async ({ page }) => {
     const selector = await mountSelector(page, { family, kind });
@@ -81,7 +99,7 @@ for (const { family, kind, steps } of reference.react) {
       const baseline = reference.svelte.find(item => item.family === family && item.kind === kind);
       expect(await popupIsInside(selector.root, selector.options.first())).toBe(baseline?.popupInsideRoot);
     }
-    const expected: { listener: string; type: string; owner: boolean }[] = [];
+    const expected: OwnerTraceEntry[] = [];
 
     for (const [action, entries] of Object.entries(steps)) {
       await moveMouse(selector, action);
@@ -97,14 +115,18 @@ for (const { family, kind, steps } of reference.react) {
 for (const { profile, steps } of reference.additionalReact.cases) {
   test(`matches return or authored root handler order for ${profile.family}/${profile.kind}`, async ({ page }) => {
     const selector = await mountSelector(page, profile);
-    const expected: { listener: string; type: string; owner: boolean }[] = [];
+    await replayOwnerTrace(selector, steps);
+  });
+}
 
-    for (const [action, entries] of Object.entries(steps)) {
-      await moveMouse(selector, action);
-
-      expected.push(...entries);
-      await expect.poll(() => ownerTrace(page), { message: action }).toEqual(expected);
+for (const { profile, steps } of cascaderReference.react) {
+  test(`matches the Cascader trigger and popup mouse boundary for ${profile.kind}`, async ({ page }) => {
+    const selector = await mountSelector(page, profile);
+    const baseline = cascaderReference.svelte.find(item => item.profile.kind === profile.kind);
+    if (baseline?.popupInside !== undefined) {
+      expect(await popupIsInside(selector.root, selector.options.first())).toBe(baseline.popupInside);
     }
+    await replayOwnerTrace(selector, steps);
   });
 }
 
@@ -142,7 +164,7 @@ test('keeps native root listeners at the DOM boundary and forwards cancellation'
   await expect(selector.outside).toBeFocused();
 });
 
-for (const family of ['select', 'auto-complete']) {
+for (const family of ['select', 'auto-complete', 'cascader']) {
   test(`switches callback registrations and releases detached roots in ${family}`, async ({ page }) => {
     const selector = await mountSelector(page, { family, kind: 'lifecycle' });
     const original = await selector.root.elementHandle();

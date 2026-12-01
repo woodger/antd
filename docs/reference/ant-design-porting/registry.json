@@ -6706,6 +6706,22 @@
           "note": "Seven mount profiles and ten event sequences against repeated official React UMD captures cover native and replaced editors, an authored trigger, default and controlled opening, disabled input, live autofocus changes, replacement, and hydration. The initial open request precedes onFocus even with a visible defaultOpen panel. The real trigger receives focusin and focusout. Popup focus emits the selector blur and keeps the list open, including when the popup is nested in the trigger. Native editor hooks retain their receivers and order. The package keeps its hidden server shell and adopts the parsed textarea without stealing outside focus. The shared editor commit also serves Select, AutoComplete, and TreeSelect."
         },
         {
+          "id": "mouse-enter-leave",
+          "title": "Inherited mouse callbacks at the selector or custom trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-mouse-boundary.dom.ts",
+            "tests/reference/ant-design-cascader-mouse-events-reference.json",
+            "tests/browser/popup/choice-mouse-boundary.spec.ts",
+            "tests/package/popup/choice-mouse-boundary.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching captures per implementation establish the boundary for six profiles. The original and package report entry and exit on the selector or actual custom trigger, including exit to an owned nested popup and return. Tests cover a disabled selector, a replacement textarea, callback order with native authored trigger listeners, and retargeting and cleanup when the trigger changes. The popup keeps its DOM placement and the lowercase hooks follow the actual element."
+        },
+        {
           "id": "selector-affixes",
           "title": "Authored suffix state, accessible clear labels, and inherited root priority",
           "state": "supported",

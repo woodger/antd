@@ -323,6 +323,10 @@ export interface CascaderProps<
   onFocus?: (event: FocusEvent) => void;
   /** Blur at the selector or custom trigger. */
   onBlur?: (event: FocusEvent) => void;
+  /** Entering the selector or trigger from outside its field. */
+  onMouseEnter?: (event: MouseEvent) => void;
+  /** Leaving the selector or trigger, including when moving into its popup. */
+  onMouseLeave?: (event: MouseEvent) => void;
   tabIndex?: number;
   /** Inherited selector option. An authored editor can set its own native maxlength. */
   maxLength?: number;

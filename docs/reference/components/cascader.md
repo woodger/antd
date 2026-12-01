@@ -155,6 +155,12 @@ run before the corresponding trigger callback.
 [Mount comparison](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json) ·
 [Focus and blur measurements](../../../tests/reference/ant-design-cascader-focus-events-reference.json)
 
+`onMouseEnter` and `onMouseLeave` use the selector or custom trigger as
+their boundary. Moving into the options leaves that boundary, including
+for a popup mounted inside the trigger. Moving back enters it again.
+Lowercase handlers follow their own element's DOM boundary.
+[Mouse measurements](../../../tests/reference/ant-design-cascader-mouse-events-reference.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.

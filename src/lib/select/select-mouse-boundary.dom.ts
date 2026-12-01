@@ -21,7 +21,7 @@ function boundaryEvent(original: MouseEvent, type: MouseBoundaryType): MouseEven
 
 /** Observe selector entry and exit without changing native mouseenter and mouseleave listeners. */
 export function connectSelectMouseBoundary(
-  root: HTMLElement,
+  root: Element,
   readPopup: () => HTMLElement | undefined,
   enter: MouseListener | undefined,
   leave: MouseListener | undefined
@@ -35,7 +35,10 @@ export function connectSelectMouseBoundary(
   }
 
   /** A bubbling over or out observes the boundary even between descendants of the root. */
-  function notify(event: MouseEvent) {
+  function notify(event: Event) {
+    if (!view || !(event instanceof view.MouseEvent)) {
+      return;
+    }
     const entering = event.type === 'mouseover';
     const listener = entering ? enter : leave;
     if (!listener || !root.isConnected) {
