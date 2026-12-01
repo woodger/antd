@@ -6,6 +6,7 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
 import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
+import type { SelectTokenSeparators } from '../select/select.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -256,6 +257,8 @@ export interface CascaderProps<
 > {
   /** @defaultValue false */
   showSearch?: boolean | CascaderSearchConfig<OptionType>;
+  /** Splitting clears the search without selecting paths. */
+  tokenSeparators?: SelectTokenSeparators;
   displayRender?: Snippet<[CascaderContent[], (OptionType | undefined)[]]>;
   open?: boolean;
   /** @defaultValue false */

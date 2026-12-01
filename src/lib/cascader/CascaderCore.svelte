@@ -56,6 +56,7 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
   import { isSelectCountReached } from '../select/select.engine';
+  import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
   import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
@@ -112,6 +113,7 @@
     disabled,
     direction,
     showSearch = false,
+    tokenSeparators,
     displayRender,
     open,
     defaultOpen = false,
@@ -326,10 +328,10 @@
   });
   let committedInputValue: string | undefined;
   let disposed = false;
-  let escapeTimer: ReturnType<typeof setTimeout> | undefined;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => {
     disposed = true;
-    clearTimeout(escapeTimer);
+    cancelScheduledClose();
   });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
@@ -540,8 +542,11 @@
       searchCursor = null;
     }
     if (!panel && next) mounted = true;
-    if (!panel && !rawOpen && rawOpen !== previousRawOpen && !isMultiple && search)
-      untrack(() => changeSearch(''));
+    if (!panel && !isMultiple && rawOpen !== previousRawOpen) {
+      // Source runs the initial closed search pass before its client-only popup opens.
+      const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
+      if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
+    }
     previousVisible = next;
     previousRawOpen = rawOpen;
     previousFirst = first;
@@ -676,6 +681,7 @@
     if (panel || next && blocked) {
       return;
     }
+    cancelScheduledClose();
     const wasVisible = previousVisible ?? visible;
     if (next === wasVisible && next === rawOpen) {
       return;
@@ -685,6 +691,26 @@
     if (next !== wasVisible) {
       onOpenChange?.(next);
     }
+  }
+
+  function cancelScheduledClose() {
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+  }
+
+  /** Complete the event before dismissal. A subsequent request supersedes this close. */
+  function scheduleClose() {
+    if (disposed) {
+      return;
+    }
+
+    cancelScheduledClose();
+    closeTimer = setTimeout(() => {
+      closeTimer = undefined;
+      requestOpen(false);
+    }, 0);
   }
   function publish(next: CascaderInternalPath[]) {
     internalValue = next;
@@ -746,19 +772,83 @@
     internalSearch = next;
     if (notify && changed) searchConfig.onSearch?.(next);
   }
-  function searchFromEditor(next: string) {
+
+  function splitsSearch(text: string) {
+    if (tokenSeparators === undefined) {
+      return false;
+    }
+
+    const cap = maxCount !== undefined && !Number.isNaN(maxCount)
+      ? maxCount - displayPaths.length : undefined;
+    const parts = splitSelectTokens(text, tokenSeparators, cap);
+    return parts !== null;
+  }
+
+  /** Single selection runs a search pass on the empty text when the raw popup closes. */
+  function resetClosedSearch() {
+    const split = splitsSearch('');
+    if (disposed) {
+      return;
+    }
+
+    if (split) scheduleClose();
+    changeSearch('');
+  }
+
+  const composingEditors = new WeakSet<HTMLElement>();
+  const pastedEditorText = new WeakMap<HTMLElement, string>();
+
+  function startEditorComposition(event: CompositionEvent) {
+    const input = editor;
+    if (input && acceptsInputEvent(event)) composingEditors.add(input);
+  }
+
+  function rememberEditorPaste(event: ClipboardEvent) {
+    const input = editor;
+    if (input && acceptsInputEvent(event)) {
+      const text = event.clipboardData?.getData('text') ?? '';
+      pastedEditorText.set(input, text);
+    }
+  }
+
+  function readSearchInput(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {
+    if (event.type === 'compositionend') {
+      composingEditors.delete(input);
+      return input.value;
+    }
+
+    const pasted = pastedEditorText.get(input);
+    pastedEditorText.delete(input);
+    return restoreSelectPastedText(input.value, pasted, tokenSeparators);
+  }
+
+  function searchFromEditor(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {
+    const next = readSearchInput(input, event);
     if (searchLimitReached) {
+      return;
+    }
+
+    const composing = composingEditors.has(input) || event instanceof InputEvent && event.isComposing;
+    const split = !composing && splitsSearch(next);
+    if (disposed) {
+      return;
+    }
+    if (split) {
+      scheduleClose();
+      changeSearch('');
       return;
     }
 
     changeSearch(next);
     if (next && !disposed) requestOpen(true);
   }
-  function handleSearch(next: string) {
+
+  function handleSearch(event: Event & { currentTarget: HTMLInputElement; }) {
     if (blocked) {
       return;
     }
-    searchFromEditor(next);
+
+    searchFromEditor(event.currentTarget, event);
     void tick().then(() => {
       if (defaultEditor) defaultEditor.value = inputValue;
     });
@@ -806,7 +896,7 @@
       return;
     }
     const current = registration;
-    searchFromEditor(input.value);
+    searchFromEditor(input, event);
     void tick().then(() => {
       if (disposed || registration !== current || !input.isConnected) {
         return;
@@ -878,7 +968,8 @@
       autocomplete: 'new-password', disabled: blocked, readonly: !canSearch,
       autofocus: nativeAutofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       tabindex: tabIndex ?? attributes.tabindex, inputmode: attributes.inputmode, value: inputValue,
-      oninput: searchFromComponent, oncompositionend: searchFromComponent,
+      oninput: searchFromComponent, oncompositionstart: startEditorComposition,
+      oncompositionend: searchFromComponent, onpaste: rememberEditorPaste,
       onkeydown: componentKeyDown,
       onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
       onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
@@ -1072,11 +1163,7 @@
     if (!children && onKeyDown && event.currentTarget === editor && root
       && event.composedPath().includes(root)) {
       selectorEscapes.add(event);
-      clearTimeout(escapeTimer);
-      escapeTimer = setTimeout(() => {
-        escapeTimer = undefined;
-        requestOpen(false);
-      }, 0);
+      scheduleClose();
       return;
     }
     event.stopPropagation();
@@ -1555,8 +1642,8 @@
             aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch}
             {...{ autofocus: nativeAutofocus }} {...selectEditorAutofocusAttributes(editorAutoFocus)}
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
-            oninput={event => handleSearch(event.currentTarget.value)}
-            oncompositionend={event => handleSearch(event.currentTarget.value)}
+            oninput={handleSearch} oncompositionend={handleSearch}
+            oncompositionstart={startEditorComposition} onpaste={rememberEditorPaste}
             onkeydown={event => {
               onInputKeyDown?.(event);
               handleKeyDown(event);

@@ -2,6 +2,25 @@
 import type { SelectTokenSeparators } from './select.types';
 import type { SelectDataFields, SelectDataMaps, SelectDataValue } from './select-data.types';
 
+/** A function may split a newline even when the separator list is unknown. */
+export function selectUsesNewlineTokens(separators?: SelectTokenSeparators) {
+  return typeof separators === 'function'
+    || Boolean(separators?.some(token => token === '\n' || token === '\r\n'));
+}
+
+/** Restore the pasted substring before splitting browser-normalized input. */
+export function restoreSelectPastedText(
+  text: string,
+  pasted: string | undefined,
+  separators?: SelectTokenSeparators
+) {
+  if (!pasted || !selectUsesNewlineTokens(separators) || !/[\r\n]/.test(pasted)) {
+    return text;
+  }
+  const normalized = pasted.replace(/[\r\n]+$/, '').replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
+  return text.replace(normalized, pasted);
+}
+
 /** @rc-component/select 1.10.1; MIT, see vendor/LICENSE.rc-select. */
 // Returns null, when the original text is not separated. end limits only the completed result.
 export function splitSelectTokens(text: string, separators?: SelectTokenSeparators, end?: number) {

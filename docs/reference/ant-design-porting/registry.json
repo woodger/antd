@@ -6689,6 +6689,23 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching UMD captures cover 15 DOM-free SSR cases and 42 browser frames. maxCount compares the count of displayed paths after applying showCheckedStrategy, including missing paths and hidden tags. It gates editor search in multiple mode while keys can open the list and column choice still works. The source can exceed the count through column selection. With autoClearSearchValue=false, a pointer clear at capacity retains the query in the UMD. Svelte preserves its existing clear callback and query reset. maxLength is consumed and preserves a custom editor's native maxlength. All three showScrollBar values leave the columns scrollable. The Ant wrapper replaces the inherited popupStyle with the computed semantic popup style. All four props are available to semantic callbacks and stay out of HTML attributes. The Svelte server retains its configured initial open state for strict hydration."
         },
         {
+          "id": "selector-token-search",
+          "title": "Inherited tokenSeparators for editor search",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-token.engine.ts",
+            "tests/reference/ant-design-cascader-token-search-observation.json",
+            "tests/browser/cascader/cascader-token-search.spec.ts",
+            "tests/package/cascader/cascader-token-search.ssr.test.ts",
+            "tests/package/cascader/cascader-settings.types.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server."
+        },
+        {
           "id": "editor-mount-focus",
           "title": "Mount autofocus and inherited focus and blur callbacks",
           "state": "supported",

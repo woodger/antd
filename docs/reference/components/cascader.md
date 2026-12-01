@@ -102,6 +102,14 @@ until blur. Clearing all selections and closing in single mode can
 call `onSearch('')`. With controlled search, the owner decides whether
 to update the query.
 
+`tokenSeparators` accepts a list of delimiters or a splitter function.
+A split clears the query and requests that the popup close. Selected
+paths stay in place. Composition defers splitting until it ends.
+Newline separators can split pasted text whose line breaks were
+normalized by the editor. In single mode, a splitter also receives
+the empty query during the initial client search pass and when the
+popup closes. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-token-search-observation.json)
+
 In `multiple` mode, `maxCount` blocks new editor input at the count of
 selected paths after `showCheckedStrategy`, including missing paths.
 `maxTagCount` only changes how many tags are visible. Column selection
