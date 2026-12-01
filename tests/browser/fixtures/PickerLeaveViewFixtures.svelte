@@ -9,6 +9,7 @@
   const datetime = query.get('datetime') === 'true';
   const controlledMonth = query.get('month') === 'true';
   const dismissDraft = query.get('draft') === 'true';
+  const automatic = query.get('automatic') === 'true';
   const initial = dayjs('2024-06-19T08:09:10');
   const end = dayjs('2024-06-24T18:19:20');
   const next = dayjs('2024-07-07T16:13:14');
@@ -38,7 +39,7 @@
   }
 
   const options = $derived({
-    open, needConfirm: true, transitionName: 'audit-custom',
+    open, needConfirm: !automatic, transitionName: 'audit-custom',
     classNames: { popup: { root: 'motion-audit-popup' } },
     previewValue: false as const,
     /** Records only open requests made by the picker. */

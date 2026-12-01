@@ -619,7 +619,9 @@
       }
       else {
         untrack(() => {
-          if (retainedDateSelection) {
+          // A controlled close can finish while the editor still owns native focus.
+          const datetimeDraft = open === false && showTime && dirty && draftSource === 'panel';
+          if (retainedDateSelection || datetimeDraft) {
             dateSelectionInteraction.trigger(0, 'popupClose');
           }
           else {

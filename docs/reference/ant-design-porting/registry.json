@@ -8672,11 +8672,16 @@
         },
         {
           "id": "datetime-owner-close-draft",
-          "title": "Datetime draft reset during a controlled close",
-          "state": "partial",
+          "title": "Datetime draft reset and submission during a controlled close",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": ["tests/reference/ant-design-picker-leave-view-reference.json"],
-          "note": "In the datetime-dismiss-draft observation, the owner sets open=false after selecting an hour with needConfirm. Ant Design 6.6.8 restores the accepted editor value and reports the reset while the leaving panel still shows the draft. The Svelte baseline keeps the draft in the editor through close and reopen. The pointer focus stays in the native editor."
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/reference/ant-design-picker-leave-view-reference.json",
+            "tests/browser/picker/picker-leave-view.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Four repeated Ant Design 6.6.8 profiles close a controlled DatePicker after selecting a date or hour. With needConfirm, the editor restores the accepted value and emits the calendar reset. With needConfirm=false, it publishes the changed datetime. The leaving calendar and clock show the prior draft in both cases. Svelte keeps the editor's native pointer focus and checks exact values, events, and reopened view."
         },
         {
           "id": "global-parity",

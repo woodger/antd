@@ -35,6 +35,23 @@ interface Frame extends ReturnType<typeof readPanel> {
   events: unknown[][];
 }
 
+interface LeaveCase {
+  sample: {
+    id: string;
+    kind: string;
+    endpoint?: string;
+    datetime?: boolean;
+    month?: boolean;
+    interrupt?: boolean;
+    draft?: boolean;
+    chooseDate?: boolean;
+    automatic?: boolean;
+  };
+  open: Frame;
+  leaving: Frame;
+  reopened: Frame;
+}
+
 /** Waits for the live editor and painted popup to reach the same reference frame. */
 async function expectFrame(page: Page, popup: Locator, frame: Frame, focus: string) {
   await expect(popup).toBeVisible();
@@ -56,7 +73,8 @@ async function settle(page: Page, popup: Locator) {
   await page.evaluate(advanceTreeSelectMotionFrames, 4);
 }
 
-for (const { sample, open, leaving, reopened } of reference.react) {
+const cases: LeaveCase[] = [...reference.react, ...reference.datetimeClose];
+for (const { sample, open, leaving, reopened } of cases) {
   test(`Picker keeps the last rendered view during leave for ${sample.id}`, async ({ page }) => {
     await page.addInitScript(installTreeSelectMotionClock);
     await page.clock.setFixedTime(now);
@@ -65,7 +83,8 @@ for (const { sample, open, leaving, reopened } of reference.react) {
       kind: sample.kind,
       datetime: String(Boolean(sample.datetime)),
       month: String(Boolean(sample.month)),
-      draft: String(Boolean(sample.draft))
+      draft: String(Boolean(sample.draft)),
+      automatic: String(Boolean(sample.automatic))
     });
     await page.goto('/?' + query);
     const popup = page.locator('.motion-audit-popup');
@@ -75,7 +94,10 @@ for (const { sample, open, leaving, reopened } of reference.react) {
     const original = await popup.elementHandle();
 
     if (sample.draft) {
-      await popup.locator('ul[aria-label="hour"] li[data-value="11"]').click();
+      const choice = sample.chooseDate
+        ? popup.locator('td[title="2024-06-22"] .ant-picker-cell-inner')
+        : popup.locator('ul[aria-label="hour"] li:is([data-value="11"],[data-picker-time-value="11"])');
+      await choice.click();
       await page.evaluate(advanceTreeSelectMotionFrames, 22);
     }
     // The native clock keeps its editor focused while selecting a built-in unit.

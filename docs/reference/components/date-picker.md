@@ -819,6 +819,11 @@ Reopening during leave keeps the same panel and footer state. Reopening
 after removal creates a new panel. rc-trigger retains its visited panel
 after leave. [Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json)
 
+When the owner sets `open={false}` after a datetime panel selection,
+`needConfirm` restores the accepted value and reports the draft reset.
+With `needConfirm={false}`, closing publishes the selection through
+`onChange`. The panel shows its final draft until leave completes.
+
 An initially open picker renders its hidden panel shell on the server.
 The client makes it visible after hydration. The tests check the panel
 and editor DOM identities, caret, callback order, and placement during

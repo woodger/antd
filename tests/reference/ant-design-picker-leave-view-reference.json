@@ -12,7 +12,8 @@
       "height": 720
     },
     "repeat": 2,
-    "captureSha256": "f2afa51fcd7a5ad237448a1ebcd017bd2b77ce6ba9f73d2d4720318409619495"
+    "captureSha256": "f2afa51fcd7a5ad237448a1ebcd017bd2b77ce6ba9f73d2d4720318409619495",
+    "datetimeCloseCaptureSha256": "078056dce6eb816942071bdbedd4de1edf01decb404cfd1a02c37aee0cac38e3"
   },
   "scenario": "Compare the last open frame, halfway through the leave animation, the closed frame, and reopen. The owner changes value and pickerValue on close. One range also changes mode, one range reopens during leave, and TimePicker dismisses its unconfirmed hour.",
   "react": [
@@ -1667,5 +1668,777 @@
       },
       "diagnostics": {}
     }
-  }
+  },
+  "datetimeClose": [
+    {
+      "sample": {
+        "id": "datetime-dismiss-draft",
+        "kind": "date",
+        "datetime": true,
+        "draft": true
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "11:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "11"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 11:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ]
+        ]
+      },
+      "leaving": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": "audit-custom-leave-active",
+        "header": [
+          "Jun2024",
+          "11:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "11"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "phase": null,
+        "header": null,
+        "marks": null,
+        "clocks": null,
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-dismiss-date",
+        "kind": "date",
+        "datetime": true,
+        "draft": true,
+        "chooseDate": true
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-22"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-22 08:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ]
+        ]
+      },
+      "leaving": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": "audit-custom-leave-active",
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-22"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "phase": null,
+        "header": null,
+        "marks": null,
+        "clocks": null,
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "calendar",
+            "2024-06-19 08:09:10",
+            "2024-06-19 08:09:10",
+            null
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-submit-hour-on-close",
+        "kind": "date",
+        "datetime": true,
+        "draft": true,
+        "automatic": true
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "11:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "11"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 11:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ]
+        ]
+      },
+      "leaving": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": "audit-custom-leave-active",
+        "header": [
+          "Jun2024",
+          "11:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "11"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 11:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10"
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "phase": null,
+        "header": null,
+        "marks": null,
+        "clocks": null,
+        "fields": [
+          [
+            "start",
+            "2024-06-19 11:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10"
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "11:09:10"
+        ],
+        "marks": [
+          "2024-06-19"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "11"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-19 11:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-19 11:09:10",
+            "2024-06-19 11:09:10"
+          ]
+        ]
+      },
+      "diagnostics": {}
+    },
+    {
+      "sample": {
+        "id": "datetime-submit-date-on-close",
+        "kind": "date",
+        "datetime": true,
+        "draft": true,
+        "chooseDate": true,
+        "automatic": true
+      },
+      "open": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-22"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-22 08:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ]
+        ]
+      },
+      "leaving": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": "audit-custom-leave-active",
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-22"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-22 08:09:10"
+          ]
+        ],
+        "focus": "DIV",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10"
+          ]
+        ]
+      },
+      "closed": {
+        "mounted": true,
+        "visible": false,
+        "samePopup": true,
+        "phase": null,
+        "header": null,
+        "marks": null,
+        "clocks": null,
+        "fields": [
+          [
+            "start",
+            "2024-06-22 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10"
+          ]
+        ]
+      },
+      "reopened": {
+        "mounted": true,
+        "visible": true,
+        "samePopup": true,
+        "phase": null,
+        "header": [
+          "Jun2024",
+          "08:09:10"
+        ],
+        "marks": [
+          "2024-06-22"
+        ],
+        "clocks": [
+          [
+            "hour",
+            "8"
+          ],
+          [
+            "minute",
+            "9"
+          ],
+          [
+            "second",
+            "10"
+          ]
+        ],
+        "fields": [
+          [
+            "start",
+            "2024-06-22 08:09:10"
+          ]
+        ],
+        "focus": "BODY",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "calendar",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10",
+            null
+          ],
+          [
+            "change",
+            "2024-06-22 08:09:10",
+            "2024-06-22 08:09:10"
+          ]
+        ]
+      },
+      "diagnostics": {}
+    }
+  ]
 }
