@@ -40,6 +40,12 @@ Application serialization stays with the owner.
 NeedConfirm defaults to true. Column selection updates only the calendar draft.
 OK calls onOk before onChange. If onOk accepts the selected time or closes the
 panel through open, the picker still reports the change and close request.
+In single selection, replacing callbacks in `onOk` updates the remaining
+handlers while the editor stays mounted. Removing it during `onOk` or
+`onChange` completes the confirmation and close request through the
+callbacks retained by the action.
+[Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
+
 For ranges, closing belongs to the last confirmation. Enter and Tab accept
 valid input without onOk. Double click confirms the first selected option
 without onOk. If autoscroll moves the target between the second down and up,

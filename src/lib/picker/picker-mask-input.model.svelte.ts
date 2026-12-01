@@ -40,8 +40,10 @@ interface SelectionVersion {
 
 /** Call sync() in the core's post-DOM $effect; attach() owns only its existing input. */
 export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) {
-  let previousText = untrack(() => getOptions().text);
-  let previousActive = untrack(() => getOptions().active);
+  const initial = untrack(getOptions);
+  let previousText = initial.text;
+  let previousActive = initial.active;
+  let committedMask = initial.mask;
   let text = $state(previousText);
   let index = $state<number | null>(null);
   let cache = $state('');
@@ -80,6 +82,7 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
   }
   function sync() {
     const options = getOptions();
+    committedMask = options.mask;
     if (options.text !== previousText) {
       previousText = options.text;
       text = options.text;
@@ -185,7 +188,8 @@ export function createPickerMaskInput(getOptions: () => PickerMaskInputOptions) 
     cache = '';
   }
   function blur() {
-    if (getOptions().mask) focused = false;
+    // A connected editor can blur during removal after its owner's derived state is paused.
+    if (committedMask) focused = false;
   }
   function mousedown() {
     if (getOptions().mask) mouseDown = true;

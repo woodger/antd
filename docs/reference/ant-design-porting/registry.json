@@ -8717,9 +8717,11 @@
             "src/lib/picker/date-picker-multiple.model.svelte.ts",
             "tests/browser/fixtures/ant-design-picker-controlled-confirmation-reference.json",
             "tests/browser/picker/picker-controlled-confirmation.spec.ts",
+            "tests/reference/ant-design-picker-confirmation-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/date-picker.md"
           ],
-          "note": "Два совпавших прогона Ant Design 6.6.8 для 12 профилей и 41 действия. Охвачены DatePicker в режиме time, его RangePicker, фабричный TimePicker, множественный выбор дат и времени и самостоятельные компоненты часов. Сверены последовательность и аргументы callbacks, строки поля, доступность OK и переход фокуса диапазона."
+          "note": "Два совпавших прогона Ant Design 6.6.8 для 12 профилей и 41 действия. Охвачены DatePicker в режиме time, его RangePicker, фабричный TimePicker, множественный выбор дат и времени и самостоятельные компоненты часов. Сверены последовательность и аргументы callbacks, строки поля, доступность OK и переход фокуса диапазона. Two repeated scalar DatePicker and TimePicker captures verify the callbacks after synchronous replacement or removal in OK confirmation. A removed field completes its submission and close request using the callbacks held before removal. Native blur keeps the handler of the connected editor."
         },
         {
           "id": "datetime-format-literals",
@@ -15620,9 +15622,11 @@
             "src/lib/picker/RangePickerCore.svelte",
             "tests/browser/fixtures/ant-design-picker-controlled-confirmation-reference.json",
             "tests/browser/picker/picker-controlled-confirmation.spec.ts",
+            "tests/reference/ant-design-picker-confirmation-owner-observation.json",
+            "tests/browser/picker/picker-confirmation-owner.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
-          "note": "Подтверждение сообщает об изменении времени и запросе закрытия, когда владелец уже принял value или изменил open внутри onOk. Сверены TimePicker с существующим выбором и с defaultOpenValue, а также обе границы TimeRangePicker."
+          "note": "Подтверждение сообщает об изменении времени и запросе закрытия, когда владелец уже принял value или изменил open внутри onOk. Сверены TimePicker с существующим выбором и с defaultOpenValue, а также обе границы TimeRangePicker. The independent scalar confirmation capture also verifies replacing the handlers and removing a TimePicker from onOk or onChange. Remaining change and close callbacks follow Ant Design 6.6.8."
         },
         {
           "id": "native-unit-double-click",

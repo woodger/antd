@@ -1,0 +1,57 @@
+import type { Page } from '@playwright/test';
+import reference from '../../reference/ant-design-picker-confirmation-owner-observation.json'
+  with { type: 'json' };
+import { expect, test } from '../test';
+
+const popup = '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden):visible';
+const now = new Date(reference.reference.now);
+test.use({
+  viewport: { width: 1000, height: 720 }, timezoneId: 'UTC', locale: 'en-US', reducedMotion: 'reduce'
+});
+
+/** Runs the recorded physical mouse sequence against the compiled picker. */
+async function act(page: Page, action: string) {
+  const panel = page.locator(popup).first();
+  if (action === 'open') {
+    await page.locator('#start').click();
+  }
+  else if (action === 'ok') {
+    await panel.locator('.ant-picker-ok button').click();
+  }
+  else if (action.startsWith('date ')) {
+    const day = action.slice('date '.length);
+    await panel.locator(`td[title="${day}"] .ant-picker-cell-inner`).first().click();
+  }
+  else if (action.startsWith('hour ')) {
+    const hour = action.slice('hour '.length);
+    await panel.locator('ul[aria-label="hour"]').getByText(hour, { exact: true }).click();
+  }
+  else {
+    throw new Error('Unknown confirmation action ' + action);
+  }
+}
+
+for (const { profile, actions, events, fields, open } of reference.react) {
+  test(`scalar picker confirmation follows React when its owner updates for ${profile}`, async ({
+    page
+  }) => {
+    await page.clock.setFixedTime(now);
+    const query = new URLSearchParams({ 'picker-confirmation-owner': profile });
+    await page.goto('/select-components-hydration.html?' + query);
+    await page.addScriptTag({ type: 'module', url: '/picker-confirmation-owner.client.ts' });
+
+    for (const action of actions) await act(page, action);
+
+    await expect(page.locator(popup)).toHaveCount(Number(open));
+    const inputs = page.locator('#start');
+    await expect(inputs).toHaveCount(fields.length);
+    for (const [id, text] of fields) await expect(page.locator('#' + id)).toHaveValue(text);
+    await page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(page.locator('#owner-events')).toHaveText(JSON.stringify(events));
+    if (!fields.length) {
+      // Chromium delivers native blur while removing the focused Svelte editor.
+      await expect(page.locator('#owner-blurs')).toHaveText('1');
+    }
+  });
+}

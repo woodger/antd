@@ -1,0 +1,454 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "rcPicker": "1.12.2",
+    "react": "18.3.1",
+    "now": "2024-06-19T16:20:30Z",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "7f21e7fd4f7bc4b58c77ead232923cf4cb1db93b",
+    "repeat": 2
+  },
+  "scenario": "Open a scalar DatePicker or TimePicker, change a cell and confirm with the OK button. The owner synchronously replaces all handlers or removes the field from a callback. Calendar events project the range field so the single DatePicker source metadata stays separate. Identical warning lines from the former build are stored with counts.",
+  "react": [
+    {
+      "profile": "date:ok:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-22 00:00:00"
+        ],
+        [
+          "change",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "date 2024-06-22",
+        "ok"
+      ]
+    },
+    {
+      "profile": "date:ok:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-22 00:00:00"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "date 2024-06-22",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:ok:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:ok:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "11:09:10"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:change:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    }
+  ],
+  "svelteBaseline": [
+    {
+      "profile": "date:ok:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-22 00:00:00"
+        ],
+        [
+          "change",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal": 207
+      },
+      "actions": [
+        "open",
+        "date 2024-06-22",
+        "ok"
+      ]
+    },
+    {
+      "profile": "date:ok:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-22 00:00:00",
+          "2024-06-22",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-22 00:00:00"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-22 00:00:00",
+          "2024-06-22"
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "2024-06-22"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "date 2024-06-22",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:ok:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal": 43
+      },
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:ok:replace",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          1,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "fields": [
+        [
+          "start",
+          "11:09:10"
+        ]
+      ],
+      "open": false,
+      "diagnostics": {},
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    },
+    {
+      "profile": "time:change:unmount",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "calendar",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10",
+          null
+        ],
+        [
+          "ok",
+          0,
+          "2024-06-19 11:09:10"
+        ],
+        [
+          "change",
+          0,
+          "2024-06-19 11:09:10",
+          "11:09:10"
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "fields": [],
+      "open": false,
+      "diagnostics": {
+        "%c[svelte] derived_inert\n%cReading a derived belonging to a now-destroyed effect may result in stale values\nhttps://svelte.dev/e/derived_inert font-weight: bold font-weight: normal": 11
+      },
+      "actions": [
+        "open",
+        "hour 11",
+        "ok"
+      ]
+    }
+  ]
+}

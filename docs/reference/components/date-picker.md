@@ -293,6 +293,12 @@ outside click discard an unconfirmed draft. In a single field,
 Now applies a valid current time immediately through the preset
 path.
 
+In single selection, `onOk` can synchronously replace the owner's callbacks
+or remove the field. A mounted picker uses the current callbacks for the
+remaining events. A removed picker completes the confirmation through the
+callbacks retained by the action.
+[Confirmation callback measurements](../../../tests/reference/ant-design-picker-confirmation-owner-observation.json)
+
 With empty datetime, `defaultOpenValue` on the field or in
 `showTime` sets time. RangePicker takes a pair, one per endpoint.
 Without a pair, empty endpoints use zero time. The date remains

@@ -1,7 +1,7 @@
 <script lang="ts" generics="DateType extends object">
   // Coordinates editor text, the selected date, and the current panel. Navigation, draft input, and
   // commit are separate operations.
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {
     DatePickerCalendarMode, DatePickerFocusEvent, DatePickerProps, DatePickerMode,
@@ -200,6 +200,15 @@
     return value === undefined ? dateValues[0] ?? null : value;
   });
   let internalOpen = $state(untrack(() => defaultOpen));
+  let destroyed = false;
+  let closeRevision = 0;
+  onDestroy(() => { destroyed = true; });
+  let committedNativeBlur = untrack(() => onblur);
+  let committedEditorBlur = untrack(() => onBlur);
+  $effect(() => {
+    committedNativeBlur = onblur;
+    committedEditorBlur = onBlur;
+  });
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -642,19 +651,24 @@
     }
   });
   function valid(next: DateType | null) {
-    if (time) {
-      return Boolean(next && fields.isValidate(next)
-        && !timePickerDateDisabled(next, time)
-        && !pickerTimeDisabled(next, { showTime: clock, disabledTime }));
-    }
-    return Boolean(
-      next && fields.isValidate(next)
-      && !pickerDateDisabled(next, { minDate, maxDate, disabledDate }, picker, actualLocale.locale)
-      && !pickerTimeDisabled(
-        next,
-        { showTime, disabledTime }
-      )
-    );
+    return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
+  }
+  function validationRules() {
+    const timeBounds = time && {
+      minDate: time.minDate, maxDate: time.maxDate, disabledDate: time.disabledDate
+    };
+    return {
+      timeBounds,
+      dateBounds: { minDate, maxDate, disabledDate },
+      timeRules: { showTime: timeBounds ? clock : showTime, disabledTime },
+      picker, locale: actualLocale.locale
+    };
+  }
+  /** Checks constraints using either the live picker or the settings retained by an action. */
+  function selectionIsAllowed(next: DateType, rules: ReturnType<typeof validationRules>) {
+    const disabled = rules.timeBounds ? timePickerDateDisabled(next, rules.timeBounds)
+      : pickerDateDisabled(next, rules.dateBounds, rules.picker, rules.locale);
+    return !disabled && !pickerTimeDisabled(next, rules.timeRules);
   }
   function requestOpen(next: boolean, options?: { preserveDraft?: boolean; opened?: boolean; }) {
     if (blocked || (options?.opened ?? visible) === next) {
@@ -669,7 +683,22 @@
     }
     if (open === undefined)
       internalOpen = next;
+    if (!next) closeRevision++;
     onOpenChange?.(next);
+  }
+
+  /** Keeps the close request available even if the owner removes the picker during a callback. */
+  function captureClose(opened?: boolean) {
+    return { opened, wasOpen: opened ?? visible, notify: onOpenChange, revision: closeRevision };
+  }
+  function completeClose(close: ReturnType<typeof captureClose>) {
+    if (!destroyed) {
+      requestOpen(false, { opened: close.opened });
+    }
+    else if (close.wasOpen && close.revision === closeRevision) {
+      closeRevision++;
+      close.notify?.(false);
+    }
   }
 
   /** When cancelling a selection set, the close event precedes restoring the tags. */
@@ -684,6 +713,9 @@
   }
 
   function resetText() {
+    if (destroyed) {
+      return;
+    }
     retainedDateSelection = undefined;
     text = formatPicker(mergedValue, actualLocale.locale, formats);
     dirty = false;
@@ -696,14 +728,36 @@
     if (changed)
       onCalendarChange?.(next, formatPicker(next, actualLocale.locale, formats), { source });
   }
+  function captureValueChange(previous: DateType | null) {
+    return {
+      previous, compare: time ? timePickerSameValue : dates.sameValue,
+      notify: onChange, locale: actualLocale.locale, formats
+    };
+  }
+  /** Publishes a value already selected by an action after the picker has been removed. */
+  function notifyRemovedChange(
+    next: DateType | null,
+    publication: ReturnType<typeof captureValueChange>,
+    changed = !publication.compare(next, publication.previous)
+  ) {
+    if (changed) {
+      publication.notify?.(next, formatPicker(next, publication.locale, publication.formats));
+    }
+  }
   function commit(next: DateType | null, accepted?: DateType | null) {
     if (!time) dateSelectionInteraction.reset();
     if (!time && blocked || next && !valid(next)) {
       return false;
     }
     const previous = accepted === undefined ? mergedValue : accepted;
-    const changed = time ? !timePickerSameValue(next, previous) : !dates.sameValue(next, previous);
+    const publication = captureValueChange(previous);
+    const changed = !publication.compare(next, previous);
     setDraft(next, time ? 'time' : 'date');
+    if (destroyed) {
+      notifyRemovedChange(next, publication, changed);
+      return true;
+    }
+
     if (time && standaloneTime) {
       internalValue = next;
     }
@@ -713,7 +767,7 @@
     dirty = false;
     if (changed)
       onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!time) void tick().then(resetText);
+    if (!destroyed && !time) void tick().then(resetText);
     return true;
   }
   /** Single-value confirmation replaces the accepted list with one date. */
@@ -771,19 +825,30 @@
     const opened = visible;
     const retained = retainedDateSelection;
     const calendarDate = picker === 'date';
+    const close = captureClose(opened);
+    const publication = captureValueChange(accepted === undefined ? mergedValue : accepted);
+    const rules = validationRules();
     onOk?.(selected);
+    if (destroyed) {
+      if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
+        notifyRemovedChange(selected, publication);
+        completeClose(close);
+      }
+      return;
+    }
     if (retained) {
       dateSelectionInteraction.trigger(
         0, 'confirm', undefined, (_index, all) => submitDraftSelection(all, accepted, opened)
       );
       return;
     }
+    const currentClose = captureClose(opened);
     if (!commit(selected, accepted)) {
       return;
     }
 
-    requestOpen(false, { opened });
-    if (calendarDate && (!preserveInvalidOnBlur || !invalid)) {
+    completeClose(currentClose);
+    if (!destroyed && calendarDate && (!preserveInvalidOnBlur || !invalid)) {
       // If the owner rejects a controlled value, closing returns the calendar to the accepted date.
       if (value !== undefined && !visible && draft !== mergedValue) {
         setDraft(mergedValue, 'date');
@@ -813,8 +878,19 @@
     if (!draft && clock.defaultOpenValue) {
       timeInteraction.trigger(0, 'panel-intermediate', [clock.defaultOpenValue]);
     }
-    if (draft) {
-      onOk?.(draft);
+    const selected = draft;
+    if (selected) {
+      const close = captureClose(opened);
+      const publication = captureValueChange(accepted === undefined ? mergedValue : accepted);
+      const rules = validationRules();
+      onOk?.(selected);
+      if (destroyed) {
+        if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
+          notifyRemovedChange(selected, publication);
+        }
+        completeClose(close);
+        return;
+      }
     }
     timeInteraction.trigger(0, 'confirm', undefined,
       (_index, all) => submitTimeSelection(all, () => commit(draft, accepted), opened));
@@ -826,6 +902,7 @@
       return;
     }
 
+    const close = captureClose(opened);
     if (submit) {
       submit();
     }
@@ -835,7 +912,7 @@
     else {
       commit(draft);
     }
-    requestOpen(false, { opened });
+    completeClose(close);
   }
   function syncDatePanel(opening: boolean) {
     if (defaultPickerValue && !opening) {
@@ -1328,10 +1405,11 @@
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
+    // Removal can fire native blur while the props of the connected editor are paused.
     if (isPickerInputEvent(event)) {
-      onblur?.(event);
+      committedNativeBlur?.(event);
     }
-    onBlur?.(event, {});
+    committedEditorBlur?.(event, {});
     blurWithin(event);
   }
 
@@ -1502,8 +1580,9 @@
   /** Commits the draft from a preset or custom panel when the interaction ends. */
   function submitDraftSelection(all: boolean, accepted?: DateType | null, opened?: boolean) {
     if (all) {
+      const close = captureClose(opened);
       if (draft) submitDateSelection(draft, accepted);
-      requestOpen(false, { opened });
+      completeClose(close);
     }
   }
   function submitDateSelection(next: DateType, accepted?: DateType | null) {
@@ -1813,7 +1892,7 @@
             {#if confirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={multipleOptions ? !multiplePicker.canConfirm : !valid(draft)} onclick={() => {
                 finish(true);
-                input?.focus();
+                if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
           </ul>{:else if showDateNow}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
               const next = validPickerTime(adapter.getNow());

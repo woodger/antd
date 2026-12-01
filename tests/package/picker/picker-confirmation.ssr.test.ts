@@ -4,6 +4,7 @@ import registry from '../../porting-registry';
 import PickerConfirmationFixtures from '../../browser/fixtures/PickerConfirmationFixtures.svelte';
 import reference from '../../browser/fixtures/ant-design-picker-confirmation-reference.json';
 import controlled from '../../browser/fixtures/ant-design-picker-controlled-confirmation-reference.json';
+import owner from '../../reference/ant-design-picker-confirmation-owner-observation.json';
 
 it('uses the pinned Ant Design archive for the recorded confirmation sequences', () => {
   for (const source of [reference, controlled]) {
@@ -14,6 +15,14 @@ it('uses the pinned Ant Design archive for the recorded confirmation sequences',
       repeated: 2
     });
   }
+  expect(owner.reference).toMatchObject({
+    version: registry.upstream.version,
+    revision: registry.upstream.revision,
+    archiveSha256: registry.upstream.archiveSha256,
+    rcPicker: '1.12.2',
+    repeat: 2
+  });
+  for (const capture of owner.react) expect(capture.diagnostics).toEqual({});
 });
 
 for (const sample of reference.cases) {

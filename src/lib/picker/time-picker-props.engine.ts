@@ -46,6 +46,7 @@ export function mergeShowTime<Config extends object>(clock: Config, showTime?: b
 export function timePickerSharedProps<DateType extends object>(
   props: TimePickerRuntimeProps<DateType>
 ): Omit<DatePickerProps<DateType>, 'picker'> {
+  const { onChange, onCalendarChange } = props;
   // After removing time-only fields, the remaining props follow the shared DatePickerProps contract.
   const shared = Object.fromEntries(
     Object.entries(props).filter(([key]) => !timeOnly.has(key))
@@ -59,8 +60,8 @@ export function timePickerSharedProps<DateType extends object>(
     onblur: props.onblur ?? props.onBlur,
     onkeydown: props.onkeydown ?? props.onKeyDown,
     onCalendarChange: (value, text) => {
-      props.onCalendarChange?.(value, text, {});
+      onCalendarChange?.(value, text, {});
     },
-    onChange: (value, text) => props.onChange?.(value, value ? text : null)
+    onChange: (value, text) => onChange?.(value, value ? text : null)
   };
 }
