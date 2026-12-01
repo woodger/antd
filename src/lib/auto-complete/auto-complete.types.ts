@@ -58,6 +58,8 @@ export interface AutoCompleteInput {
     | 'name'
     | 'placeholder'
     | 'maxlength'
+    | 'autofocus'
+    | 'tabindex'
     | 'disabled'
     | 'required'
     | 'readonly'
@@ -134,6 +136,10 @@ export interface AutoCompleteProps<
   defaultOpen?: boolean;
   /** Include focus to request opening whenever the control receives focus. */
   showAction?: SelectProps['showAction'];
+  /** Focus the editor when it mounts. A native autofocus attribute takes precedence. */
+  autoFocus?: SelectProps['autoFocus'];
+  /** Tab order of the editor. A native tabindex attribute takes precedence. */
+  tabIndex?: SelectProps['tabIndex'];
   /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */

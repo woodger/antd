@@ -425,6 +425,19 @@ can still paint its [leave phase](#popup-motion).
 [25 client and React SSR scenarios](../../../tests/browser/fixtures/ant-design-select-open-reference.json) ·
 [Browser tests](../../../tests/browser/select/select-open.spec.ts) · [SSR and public types](../../../tests/package/select/select-open.ssr.test.ts)
 
+### Editor focus and tab order
+
+`autoFocus` focuses a newly mounted editor. Server markup emits the
+`autofocus` attribute so the browser can handle the initial focus before
+hydration. Updating `autoFocus` on a mounted field changes its attribute
+without moving focus. `tabIndex` controls the editor's tab order. Use `-1`
+to skip it during sequential navigation.
+
+Native `autofocus` and `tabindex` take precedence over the inherited settings.
+An editor configured with `components.input` can supply its own attributes.
+A `components.root` replacement owns its focus and tab order.
+[React focus settings measurements](../../../tests/reference/ant-design-choice-editor-focus-settings-observation.json)
+
 ## Option content
 
 `optionRender` supplies a passive Snippet inside the existing

@@ -48,6 +48,10 @@ until mount like rc-select useOpen. OnOpenChange reports requested changes,
 including a request declined by controlled open=false. Include `'focus'` in
 `showAction` to request opening before `onFocus`. [Focus action](select.md#list-visibility)
 
+`autoFocus` and `tabIndex` follow Select. They also apply to a textarea
+provided through `components.input` or a registered `children` editor.
+[Editor focus and tab order](select.md#editor-focus-and-tab-order)
+
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll

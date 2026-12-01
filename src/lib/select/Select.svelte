@@ -86,6 +86,9 @@
   import SelectIcon from './SelectIcon.svelte';
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from './select-editor-focus.dom';
 
   type RawValue = Value | string;
   type Row = SelectDataRow<RawValue, OptionType>;
@@ -124,6 +127,8 @@
     mode,
     defaultOpen,
     showAction,
+    autoFocus,
+    tabIndex,
     animation,
     transitionName,
     choiceTransitionName: _choiceTransitionName,
@@ -186,6 +191,7 @@
     placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
   );
   let { virtual, title: rootTitle, ...nativeAttributes } = $derived(attributes);
+  let editorTabIndex = $derived(Object.hasOwn(attributes, 'tabindex') ? attributes.tabindex : tabIndex);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
@@ -259,6 +265,8 @@
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && components?.input);
+  let editorAutoFocus = $derived(selectEditorAutofocus(autoFocus, attributes, ownComponentProps(inputSlot)));
+  const commitEditorAutofocus = createSelectEditorAutofocus();
   let reference = $derived(rootSlot ? selectComponentNativeElement(customRoot?.registration) : defaultReference);
   let control = $derived((rootSlot ? selectComponentInputElement(customRoot?.registration)
     : inputSlot ? selectComponentInputElement(customInput?.registration) : defaultControl) as HTMLInputElement | undefined);
@@ -634,14 +642,20 @@
 
   onMount(() => {
     clearSelectComponentHydration(defaultReference);
-    // Upstream emits the measured closed Input first, then opens the list.
-    if (componentResponsive) {
+    // Upstream measures and focuses the initially closed editor before showing the list.
+    if (componentResponsive || !rootSlot && editorAutoFocus === true) {
       void tick().then(() => { if (!componentDestroyed) hydrated = true; });
     }
     else {
       hydrated = true;
     }
     if (providedOpen === undefined) open = internalOpen;
+  });
+  $effect(() => {
+    const editor = rootSlot ? undefined
+      : control ?? selectComponentNativeElement(customInput?.registration);
+    const nextAutoFocus = editorAutoFocus;
+    untrack(() => commitEditorAutofocus(editor, nextAutoFocus));
   });
 
   $effect.pre(() => {
@@ -1101,8 +1115,8 @@
     const generated = { id: controlId, type: 'text',
       ...(multiple ? { disabled: resolvedDisabled, readonly: !canSearch } : {}),
       ...aria, ...(!multiple ? { readonly: !canSearch } : {}),
-      tabindex: attributes.tabindex, ...(!multiple ? { maxlength: undefined } : {}),
-      style: styleText, autofocus: attributes.autofocus,
+      tabindex: editorTabIndex, ...(!multiple ? { maxlength: undefined } : {}),
+      style: styleText, autofocus: attributes.autofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '), disabled: resolvedDisabled,
       value: componentInputValue,
@@ -2430,6 +2444,8 @@
             })}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
           </span>{/if}{/if}{#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />{:else}<input
         {...nativeAttributes}
+        {...selectEditorAutofocusAttributes(editorAutoFocus)}
+        {...tabIndex !== undefined ? { tabindex: editorTabIndex } : {}}
         bind:this={defaultControl}
         id={controlId}
         data-ant-select-input class={[`${prefix}-input`, semantics.classes.input]}

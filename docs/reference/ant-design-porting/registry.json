@@ -4365,6 +4365,21 @@
           "note": "Ant Design 6.6.8 passes showSizeChanger.popupStyle to Select. Four live frames and one DOM-free SSR state with the normal numeric size options check the public type, all style layers, focus, popup identity, and absence of a leaked attribute. Local boolean precedence and existing numeric size callbacks stay in the size-changer features."
         },
         {
+          "id": "editor-focus-settings",
+          "title": "Initial focus and tab order of the built-in size changer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/select/select-editor-focus.dom.ts",
+            "tests/reference/ant-design-choice-editor-focus-settings-observation.json",
+            "tests/browser/popup/choice-editor-focus.spec.ts",
+            "tests/package/popup/choice-editor-focus.ssr.test.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Ant Design 6.6.8 passes showSizeChanger.autoFocus and tabIndex to its numeric Select. Paired browser and SSR checks verify focus, the showAction open request, and initial DOM attributes with the default numeric page-size options."
+        },
+        {
           "id": "size-option-values",
           "title": "Numeric page sizes from mapped Select option values",
           "state": "supported",
@@ -5844,13 +5859,17 @@
         {
           "id": "editor-focus-settings",
           "title": "Inherited autoFocus and tabIndex on selector editors",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/auto-complete/auto-complete.types.ts",
-            "tests/reference/ant-design-choice-editor-focus-settings-observation.json"
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-editor-focus.dom.ts",
+            "tests/reference/ant-design-choice-editor-focus-settings-observation.json",
+            "tests/browser/popup/choice-editor-focus.spec.ts",
+            "tests/package/popup/choice-editor-focus.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
           ],
-          "note": "Two matching React and two matching Svelte captures cover eight profiles. With an outside button initially focused and showAction=[focus], React autoFocus moves focus at mount and requests opening. A later false-to-true update serializes the attribute without moving focus. React forwards tabIndex to the editor, keeps the custom root tab order and lets an authored textarea override both fields. At Svelte fd818a4d, the defaults forward the tab index but leave focus outside, the Select intrinsic textarea and AutoComplete children lose tabIndex, and the replacement Select root receives the selector tab index instead of keeping its authored value. Native lowercase editor attributes remain available."
+          "note": "Repeated Ant Design 6.6.8 React captures verify initial focus with an outside control already focused, live attribute updates without moving focus, and an authored editor overriding the top-level settings. Hydration retains the server editor, its tab order and the focus held outside. The default editor and registered children receive tabIndex and initial focus. Native defaults and components.input own autofocus/tabindex keep their precedence. A custom children snippet supplies the editor through the existing register contract."
         },
         {
           "id": "focus-action",
@@ -13529,13 +13548,17 @@
         {
           "id": "editor-focus-settings",
           "title": "Inherited autoFocus and tabIndex on selector editors",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/select/select.types.ts",
-            "tests/reference/ant-design-choice-editor-focus-settings-observation.json"
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-editor-focus.dom.ts",
+            "tests/reference/ant-design-choice-editor-focus-settings-observation.json",
+            "tests/browser/popup/choice-editor-focus.spec.ts",
+            "tests/package/popup/choice-editor-focus.ssr.test.ts",
+            "docs/reference/components/select.md"
           ],
-          "note": "Two matching React and two matching Svelte captures cover eight profiles. With an outside button initially focused and showAction=[focus], React autoFocus moves focus at mount and requests opening. A later false-to-true update serializes the attribute without moving focus. React forwards tabIndex to the editor, keeps the custom root tab order and lets an authored textarea override both fields. At Svelte fd818a4d, the defaults forward the tab index but leave focus outside, the Select intrinsic textarea and AutoComplete children lose tabIndex, and the replacement Select root receives the selector tab index instead of keeping its authored value. Native lowercase editor attributes remain available."
+          "note": "Repeated Ant Design 6.6.8 React captures verify initial focus with an outside control already focused, live attribute updates without moving focus, and an authored editor overriding the top-level settings. Hydration retains the server editor, its tab order and the focus held outside. The default editor and intrinsic textarea receive tabIndex. Multiple Select calls onOpenChange before onFocus with defaultOpen. A newly mounted editor establishes its own focus. A replacement root keeps its own attributes. Lowercase native attributes retain precedence."
         },
         {
           "id": "focus-action",

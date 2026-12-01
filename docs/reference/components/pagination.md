@@ -118,8 +118,9 @@ Select props are still pending in Svelte Select.
 `totalBoundaryShowSizeChanger`. An omitted `showSizeChanger` inherits the
 provider setting. Local `true` enables the default Select, `false` hides it,
 and an object supplies a local Select configuration.
-The same object accepts `popupStyle` for the size changer's popup root.
-[Select popup styles](select.md#popup-styles)
+The same object accepts `popupStyle` for the popup root and `autoFocus`
+and `tabIndex` for the built-in Select editor.
+[Select popup styles](select.md#popup-styles) · [Editor focus and tab order](select.md#editor-focus-and-tab-order)
 Semantic callbacks receive the original props and explicit resolved
 size. Omitted original props stay omitted. The semantic root is the
 native `nav`, and the existing `class` stays on the `ul`. Root

@@ -607,5 +607,201 @@
       "warnings": [],
       "errors": []
     }
-  ]
+  ],
+  "additionalReact": {
+    "scenario": {
+      "multiple": "Mount an autofocus Select with mode=multiple and defaultOpen=true.",
+      "disabled": "Mount a disabled autofocus Select while an outside button has focus.",
+      "remount": "Move focus outside, clear callbacks and replace the editor with a textarea.",
+      "hydrate": "Parse the server markup while an outside button has focus and hydrate the same editor.",
+      "pagination": "Mount the size changer with its default numeric choices and editor settings."
+    },
+    "captures": [
+      {
+        "profile": {
+          "family": "select",
+          "kind": "multiple",
+          "initial": true
+        },
+        "mount": {
+          "tag": "input",
+          "focused": true,
+          "activeId": "settings-field",
+          "autofocus": false,
+          "tabindex": "-1",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        }
+      },
+      {
+        "profile": {
+          "family": "select",
+          "kind": "disabled",
+          "initial": true
+        },
+        "mount": {
+          "tag": "input",
+          "focused": false,
+          "activeId": "outside",
+          "autofocus": false,
+          "tabindex": "-1",
+          "expanded": "false",
+          "events": []
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        }
+      },
+      {
+        "profile": {
+          "family": "select",
+          "kind": "remount",
+          "initial": true
+        },
+        "mount": {
+          "tag": "input",
+          "focused": true,
+          "activeId": "settings-field",
+          "autofocus": false,
+          "tabindex": "-1",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        },
+        "nextEditor": {
+          "tag": "textarea",
+          "focused": true,
+          "activeId": "settings-field",
+          "autofocus": false,
+          "tabindex": "-1",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        }
+      },
+      {
+        "profile": {
+          "family": "select",
+          "kind": "default",
+          "initial": true
+        },
+        "mount": {
+          "tag": "input",
+          "focused": false,
+          "activeId": "outside",
+          "autofocus": true,
+          "tabindex": "-1",
+          "expanded": "false",
+          "events": []
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        },
+        "sameAfterHydrate": true
+      },
+      {
+        "profile": {
+          "family": "select",
+          "kind": "intrinsic",
+          "initial": true
+        },
+        "mount": {
+          "tag": "textarea",
+          "focused": false,
+          "activeId": "outside",
+          "autofocus": true,
+          "tabindex": "-1",
+          "expanded": "false",
+          "events": []
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        },
+        "sameAfterHydrate": true
+      },
+      {
+        "profile": {
+          "family": "auto-complete",
+          "kind": "children",
+          "initial": true
+        },
+        "mount": {
+          "tag": "textarea",
+          "focused": false,
+          "activeId": "outside",
+          "autofocus": true,
+          "tabindex": "-1",
+          "expanded": "false",
+          "events": []
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        },
+        "sameAfterHydrate": true
+      },
+      {
+        "profile": {
+          "family": "pagination",
+          "kind": "size-changer",
+          "initial": true
+        },
+        "mount": {
+          "tag": "input",
+          "focused": true,
+          "activeId": "settings-field",
+          "autofocus": false,
+          "tabindex": "-1",
+          "expanded": "true",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        "ssr": {
+          "autofocus": true,
+          "tabindex": "-1"
+        }
+      }
+    ],
+    "diagnostics": []
+  }
 }

@@ -64,6 +64,9 @@
   import SelectIcon from '../select/SelectIcon.svelte';
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
   import SelectComponent from '../select/SelectComponent.svelte';
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from '../select/select-components-hydration.dom';
   import type { SelectRootContext, SelectRootRegistration, SelectInputRegistration } from '../select/select-components.types';
@@ -95,6 +98,8 @@
     open,
     defaultOpen = false,
     showAction,
+    autoFocus,
+    tabIndex,
     animation,
     transitionName,
     choiceTransitionName: _choiceTransitionName,
@@ -152,6 +157,7 @@
     placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
   );
   let { virtual, ...nativeAttributes } = $derived(attributes);
+  let editorTabIndex = $derived(Object.hasOwn(attributes, 'tabindex') ? attributes.tabindex : tabIndex);
   let editorMaxLength = $derived(Object.hasOwn(attributes, 'maxlength')
     ? attributes.maxlength : maxLength);
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
@@ -317,6 +323,8 @@
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && !children ? components?.input : undefined);
+  let editorAutoFocus = $derived(selectEditorAutofocus(autoFocus, attributes, ownComponentProps(inputSlot)));
+  const commitEditorAutofocus = createSelectEditorAutofocus();
   const componentInputStyle = createSelectComponentInputStyle();
   let replacingDefaultComponentRoot = false;
   let componentInputBlurBlocked = untrack(() => blocked);
@@ -407,12 +415,24 @@
   let previous = untrack(() => ({ value, open }));
   onMount(() => {
     clearSelectComponentHydration(defaultRoot);
-    hydrated = true;
+    // The initial editor focus precedes opening the list in the source commit.
+    if (!rootSlot && editorAutoFocus === true) {
+      void tick().then(() => { if (!componentDestroyed) hydrated = true; });
+    }
+    else {
+      hydrated = true;
+    }
     return () => {
       componentDestroyed = true;
       cancelClearClose();
       cancelPointerUpdate();
     };
+  });
+  $effect(() => {
+    const control = rootSlot ? undefined
+      : editor ?? selectComponentNativeElement(customInput?.registration);
+    const nextAutoFocus = editorAutoFocus;
+    untrack(() => commitEditorAutofocus(control, nextAutoFocus));
   });
 
   $effect.pre(() => {
@@ -873,6 +893,8 @@
       name: name ?? field?.name,
       placeholder: attributes.placeholder,
       ...(maxLength !== undefined ? { maxlength: editorMaxLength } : {}),
+      ...selectEditorAutofocusAttributes(editorAutoFocus),
+      ...(tabIndex !== undefined ? { tabindex: editorTabIndex } : {}),
       disabled: blocked,
       readonly,
       required: attributes.required ?? field?.required,
@@ -1122,8 +1144,8 @@
     const rawStyle = componentInputRawStyle();
     const styleText = rawStyle === null || typeof rawStyle === 'string' ? rawStyle : resolveSelectStyleFrame(rawStyle).text;
     const generated = { id: controlId, type: 'text', ...aria,
-      readonly: Boolean(readonly), tabindex: attributes.tabindex, maxlength: editorMaxLength,
-      style: styleText, autofocus: attributes.autofocus,
+      readonly: Boolean(readonly), tabindex: editorTabIndex, maxlength: editorMaxLength,
+      style: styleText, autofocus: attributes.autofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),
       disabled: blocked, value: searchText,
