@@ -756,7 +756,7 @@
     innerValue = next;
     if (next !== before) {
       const option = next === undefined ? undefined : selectionOption(next);
-      onChange?.(next, copySelectData(option));
+      onChange?.(next, next === undefined ? undefined : copySelectData(option));
     }
   }
   function handleInput(event: Event) {
