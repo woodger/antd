@@ -190,6 +190,12 @@ forwarded key handlers keep the trigger's existing ArrowDown and
 Escape navigation. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-control-events-observation.json) ·
 [Browser comparisons](../../../tests/browser/cascader/cascader-control-events.spec.ts)
 
+Each choice decides whether to close using the selection mode at its
+start, even when `onChange` switches modes synchronously. When the field
+stays mounted, a close request uses the current `onOpenChange`. When the
+owner removes the field during selection, it uses the callback captured
+at the start. [Selection measurements](../../../tests/reference/ant-design-cascader-selection-owner-observation.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.

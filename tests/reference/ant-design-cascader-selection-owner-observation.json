@@ -1,0 +1,222 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "rcCascader": "1.22.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "svelteBaseline": "812a765b10d7320a0ce27e2e9a43c56fdaa4ea8f"
+  },
+  "scenario": "Open a Cascader and choose Alpha. The owner replaces its onOpenChange and either switches selection mode or removes the field synchronously in onChange. The unmount cases use a real mouse click or ArrowDown and Enter. The full React and Svelte captures were repeated byte for byte.",
+  "react": [
+    {
+      "profile": "switch-from-single",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "expanded": "false",
+      "diagnostics": []
+    },
+    {
+      "profile": "switch-from-multiple",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              "a"
+            ]
+          ]
+        ]
+      ],
+      "expanded": "true",
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-click",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-key",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          "open",
+          0,
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    }
+  ],
+  "svelte": [
+    {
+      "profile": "switch-from-single",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ]
+      ],
+      "expanded": "true",
+      "diagnostics": []
+    },
+    {
+      "profile": "switch-from-multiple",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "expanded": "false",
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-click",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "unmount-key",
+      "events": [
+        [
+          "open",
+          0,
+          true
+        ],
+        [
+          "change",
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          "open",
+          1,
+          false
+        ]
+      ],
+      "expanded": null,
+      "diagnostics": []
+    }
+  ]
+}

@@ -3,13 +3,20 @@ import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import registry from '../../porting-registry';
 import observation from '../../reference/ant-design-cascader-control-events-observation.json';
+import selectionOwner from '../../reference/ant-design-cascader-selection-owner-observation.json';
 
-it('records selector interactions against the pinned React bundle', () => {
-  expect(observation.reference).toMatchObject({
+it('records selector and owner interactions against the pinned React bundle', () => {
+  const upstream = {
     version: registry.upstream.version,
     revision: registry.upstream.revision
+  };
+  expect(observation.reference).toMatchObject(upstream);
+  expect(selectionOwner.reference).toMatchObject({
+    ...upstream, bundleSha256: observation.reference.bundleSha256
   });
-  for (const capture of [...observation.react, ...observation.svelte]) {
+  const captures = [...observation.react, ...observation.svelte, ...selectionOwner.react,
+    ...selectionOwner.svelte];
+  for (const capture of captures) {
     expect(capture.diagnostics).toEqual([]);
   }
 });

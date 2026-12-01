@@ -736,9 +736,22 @@
     if (blocked || row.disabled || !(row.leaf || changeOnSelect || isMultiple)) {
       return;
     }
+
+    const closeAfterSelection = !panel && !isMultiple
+      && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard));
+    const notifyCloseOnRemoval = closeAfterSelection && visible ? onOpenChange : undefined;
+
     choose(row.path);
-    if (!isMultiple && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard)))
-      requestOpen(false);
+    if (!closeAfterSelection) {
+      return;
+    }
+    if (disposed) {
+      // A removed field can complete the original callback without reading disposed state.
+      notifyCloseOnRemoval?.(false);
+      return;
+    }
+
+    requestOpen(false);
   }
   function activate(row: CascaderRow<OptionType>, hover: boolean) {
     if (blocked || row.disabled) {
