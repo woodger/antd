@@ -345,6 +345,10 @@ export interface SelectProps<
   onBlur?: (event: FocusEvent) => void;
   onClick?: (event: MouseEvent) => void;
   onMouseDown?: (event: MouseEvent) => void;
+  /** Entering the selector root from outside the field, including from its popup. */
+  onMouseEnter?: (event: MouseEvent) => void;
+  /** Leaving the selector root, including when moving into its popup. */
+  onMouseLeave?: (event: MouseEvent) => void;
   onOpenChange?: (open: boolean) => void;
   class?: string;
   /** Root Select after mount; ref is purified at unmount. */

@@ -64,6 +64,7 @@
   import SelectIcon from '../select/SelectIcon.svelte';
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
+  import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
@@ -118,6 +119,8 @@
     onKeyUp,
     onClick,
     onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
     onFocus,
     onBlur,
     onPopupScroll,
@@ -336,6 +339,12 @@
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
     : inputSlot ? customInput && selectComponentInputElement(customInput.registration) : defaultEditor) as HTMLInputElement | HTMLTextAreaElement | undefined);
   let popup = $state<HTMLDivElement>();
+  $effect(() => {
+    const selector = root;
+    if (selector && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(selector, () => popup, onMouseEnter, onMouseLeave);
+    }
+  });
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;

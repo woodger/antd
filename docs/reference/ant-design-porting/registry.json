@@ -4380,6 +4380,21 @@
           "note": "Ant Design 6.6.8 passes showSizeChanger.autoFocus and tabIndex to its numeric Select. Paired browser and SSR checks verify focus, the showAction open request, and initial DOM attributes with the default numeric page-size options."
         },
         {
+          "id": "mouse-enter-leave",
+          "title": "Selector hover callbacks for the built-in size changer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/select/select-mouse-boundary.dom.ts",
+            "tests/reference/ant-design-choice-mouse-events-observation.json",
+            "tests/browser/popup/choice-mouse-boundary.spec.ts",
+            "tests/package/popup/choice-mouse-boundary.ssr.test.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "The built-in numeric Select receives the two owner callbacks from showSizeChanger. The original and package scenarios cover entering and leaving, movement inside the popup and return to the selector. SSR semantic props receive both functions."
+        },
+        {
           "id": "size-option-values",
           "title": "Numeric page sizes from mapped Select option values",
           "state": "supported",
@@ -5874,13 +5889,17 @@
         {
           "id": "mouse-enter-leave",
           "title": "Inherited onMouseEnter and onMouseLeave at the selector boundary",
-          "state": "missing",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/auto-complete/AutoComplete.svelte",
-            "tests/reference/ant-design-choice-mouse-events-observation.json"
+            "src/lib/select/select-mouse-boundary.dom.ts",
+            "tests/reference/ant-design-choice-mouse-events-observation.json",
+            "tests/browser/popup/choice-mouse-boundary.spec.ts",
+            "tests/package/popup/choice-mouse-boundary.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
           ],
-          "note": "Two matching runs capture the React 6.6.8 UMD, the built Svelte baseline, and a separate native-listener probe. The normal editor, replaced editor, and replacement root call the React owner on entry and exit. Moving over another child keeps the same owner. Moving into a popup leaves the React selector, including when getPopupContainer puts the popup DOM inside the trigger. The Svelte public props do not emit either callback. Native DOM listeners report the physical boundary, leaving later in the nested-container case."
+          "note": "Thirteen repeated Ant Design 6.6.8 React profiles compare owner entry and exit, the return from the popup, and the callback order of an authored root. A popup nested in the trigger remains on its own boundary. The native DOM placement, relatedTarget and lowercase handlers stay available. The adapted MouseEvent exposes the boundary event type and cancels the original movement event. Browser tests also cover callback replacement and cleanup for detached roots."
         },
         {
           "id": "focus-action",
@@ -13574,13 +13593,17 @@
         {
           "id": "mouse-enter-leave",
           "title": "Inherited onMouseEnter and onMouseLeave at the selector boundary",
-          "state": "missing",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
-            "tests/reference/ant-design-choice-mouse-events-observation.json"
+            "src/lib/select/select-mouse-boundary.dom.ts",
+            "tests/reference/ant-design-choice-mouse-events-observation.json",
+            "tests/browser/popup/choice-mouse-boundary.spec.ts",
+            "tests/package/popup/choice-mouse-boundary.ssr.test.ts",
+            "docs/reference/components/select.md"
           ],
-          "note": "Two matching runs capture the React 6.6.8 UMD, the built Svelte baseline, and a separate native-listener probe. The normal editor, replaced editor, and replacement root call the React owner on entry and exit. Moving over another child keeps the same owner. Moving into a popup leaves the React selector, including when getPopupContainer puts the popup DOM inside the trigger. The Svelte public props do not emit either callback. Native DOM listeners report the physical boundary, leaving later in the nested-container case."
+          "note": "Thirteen repeated Ant Design 6.6.8 React profiles compare owner entry and exit, the return from the popup, and the callback order of an authored root. A popup nested in the trigger remains on its own boundary. The native DOM placement, relatedTarget and lowercase handlers stay available. The adapted MouseEvent exposes the boundary event type and cancels the original movement event. Browser tests also cover callback replacement and cleanup for detached roots."
         },
         {
           "id": "focus-action",

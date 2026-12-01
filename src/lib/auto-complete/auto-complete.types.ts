@@ -168,6 +168,10 @@ export interface AutoCompleteProps<
   onKeyUp?: (event: KeyboardEvent) => void;
   onClick?: (event: MouseEvent) => void;
   onMouseDown?: (event: MouseEvent) => void;
+  /** Entering the selector root from outside the field, including from its popup. */
+  onMouseEnter?: SelectProps['onMouseEnter'];
+  /** Leaving the selector root, including when moving into its popup. */
+  onMouseLeave?: SelectProps['onMouseLeave'];
   onFocus?: (event: FocusEvent) => void;
   onBlur?: (event: FocusEvent) => void;
   onPopupScroll?: HTMLAttributes<HTMLDivElement>['onscroll'];

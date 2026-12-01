@@ -86,6 +86,7 @@
   import SelectIcon from './SelectIcon.svelte';
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
+  import { connectSelectMouseBoundary } from './select-mouse-boundary.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from './select-editor-focus.dom';
@@ -170,6 +171,8 @@
     onClear,
     onOpenChange,
     onInputKeyDown, onKeyDown, onKeyUp, onFocus, onBlur, onClick, onMouseDown,
+    onMouseEnter,
+    onMouseLeave,
     onmousedown,
     onkeydown,
     onbeforeinput,
@@ -304,6 +307,12 @@
         value: componentInputValue });
   });
   let list = $state<HTMLDivElement>();
+  $effect(() => {
+    const selector = reference;
+    if (selector && (onMouseEnter || onMouseLeave)) {
+      return connectSelectMouseBoundary(selector, () => list, onMouseEnter, onMouseLeave);
+    }
+  });
   let menuElement = $state<HTMLDivElement>();
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);

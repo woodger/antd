@@ -52,6 +52,9 @@ including a request declined by controlled open=false. Include `'focus'` in
 provided through `components.input` or a registered `children` editor.
 [Editor focus and tab order](select.md#editor-focus-and-tab-order)
 
+`onMouseEnter` and `onMouseLeave` use the selector boundary. Moving over
+suggestions counts as leaving the selector. [Mouse boundary](select.md#mouse-boundary)
+
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll

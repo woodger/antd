@@ -438,6 +438,20 @@ An editor configured with `components.input` can supply its own attributes.
 A `components.root` replacement owns its focus and tab order.
 [React focus settings measurements](../../../tests/reference/ant-design-choice-editor-focus-settings-observation.json)
 
+### Mouse boundary
+
+`onMouseEnter` and `onMouseLeave` report entering and leaving the selector.
+The callback's `currentTarget` is the selector root, including a registered
+`components.root` replacement. Moving into the popup leaves the selector
+even when `getPopupContainer` mounts the popup inside that root. Moving
+back from the popup enters it again.
+
+The callbacks expose the boundary event type and the DOM `relatedTarget`.
+`preventDefault()` applies to the original mouse movement. Lowercase
+`onmouseenter` and `onmouseleave` follow the receiving element's native
+DOM boundary.
+[React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
+
 ## Option content
 
 `optionRender` supplies a passive Snippet inside the existing
