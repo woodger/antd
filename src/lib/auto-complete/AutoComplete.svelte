@@ -788,16 +788,13 @@
     }
     const value = entry.value;
     const overridden = Boolean(rootSlot) || Boolean(inputSlot);
-    // A synchronous removal in onChange still completes the selection with committed props.
-    const previousSelect = onSelect;
-    const previousOption = previousSelect ? selectionOption(value) : undefined;
-    change(value);
+    // An owner can synchronously replace options, handlers, or the field in onChange.
+    const notifySelection = onSelect;
+    const selectedOption = notifySelection ? selectionOption(value) : undefined;
 
-    const notify = componentDestroyed ? previousSelect : onSelect;
-    if (notify) {
-      const option = componentDestroyed ? previousOption : selectionOption(value);
-      notify(value, copySelectData(option) as OptionType);
-    }
+    change(value);
+    notifySelection?.(value, copySelectData(selectedOption) as OptionType);
+
     if (componentDestroyed) {
       return;
     }

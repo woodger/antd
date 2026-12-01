@@ -60,10 +60,12 @@ press becomes a selection. `onClick` reports selector or replacement-root
 clicks. The popup owns its events even when its DOM is inside the selector.
 Authored native listeners follow their physical DOM path.
 
-When `onChange` removes the focused field synchronously, the selection
-callback receives the committed option. The connected editor can request
-close through native blur before the selection callback runs.
-[React and Svelte press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json)
+`onSelect` uses the option record and callback from the start of the selection.
+It keeps them if `onChange` synchronously removes or replaces the option or
+installs a new `onSelect`. If `onChange` removes the focused field, native blur
+can request close before the selection callback runs.
+[Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
+[Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
 
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and

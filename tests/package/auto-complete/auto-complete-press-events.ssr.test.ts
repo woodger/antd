@@ -3,12 +3,20 @@ import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import registry from '../../porting-registry';
 import observation from '../../reference/ant-design-auto-complete-press-events-observation.json';
+import ownerObservation from '../../reference/ant-design-auto-complete-selection-owner-observation.json';
 
-it('records press and click against the pinned React bundle', () => {
-  expect(observation.reference).toMatchObject({
+it('pins the press and selection callback observations to React', () => {
+  const upstream = {
     version: registry.upstream.version, revision: registry.upstream.revision
-  });
-  for (const capture of [...observation.react, ...observation.svelte, observation.unmountReact]) {
+  };
+
+  expect(observation.reference).toMatchObject(upstream);
+  expect(ownerObservation.reference).toMatchObject(upstream);
+  const captures = [
+    ...observation.react, ...observation.svelte, observation.unmountReact,
+    ...ownerObservation.react, ...ownerObservation.svelte
+  ];
+  for (const capture of captures) {
     expect(capture.diagnostics).toEqual([]);
   }
 });

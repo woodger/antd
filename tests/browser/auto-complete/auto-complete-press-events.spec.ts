@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import observation from '../../reference/ant-design-auto-complete-press-events-observation.json'
   with { type: 'json' };
+import ownerObservation from '../../reference/ant-design-auto-complete-selection-owner-observation.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 test.use({ viewport: { width: 980, height: 640 }, reducedMotion: 'reduce' });
@@ -102,3 +104,21 @@ test('a nested option can unmount the field inside onChange', async ({ page }) =
     return project(JSON.parse(text) as unknown[][]);
   }).toEqual(expected);
 });
+
+for (const { profile, events } of ownerObservation.react) {
+  const action = profile === 'remove' ? 'removes' : 'replaces';
+  test(`uses the committed selection when onChange ${action} its option`, async ({ page }) => {
+    const { editor, popup, option } = await mount(page, profile);
+    await editor.click();
+
+    await option.click();
+
+    await expect(popup).toHaveCount(0);
+    await expect(editor).toBeFocused();
+    await expect.poll(async () => {
+      const text = await page.locator('#press-events').textContent() ?? '[]';
+      const ledger = JSON.parse(text) as unknown[][];
+      return ledger.filter(([name]) => name === 'change' || name === 'select');
+    }).toEqual(events);
+  });
+}

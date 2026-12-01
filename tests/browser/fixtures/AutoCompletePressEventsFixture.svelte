@@ -4,8 +4,12 @@
 
   let { profile }: { profile: string } = $props();
 
-  const Field = AutoComplete<AutoCompleteOption, HTMLButtonElement>;
-  const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
+  type Option = AutoCompleteOption & { source?: string; };
+  const Field = AutoComplete<Option, HTMLButtonElement>;
+  const first = { value: 'a', label: 'Alpha', source: 'original' };
+  const second = { value: 'b', label: 'Beta', source: 'original' };
+  let options = $state.raw([first, second]);
+  let revision = $state(0);
   let events = $state<unknown[][]>([]);
   let mounted = $state(true);
   const replacement: SelectRootComponent<HTMLButtonElement> = {
@@ -21,6 +25,9 @@
   const components = $derived(profile === 'raw' ? { root: replacement }
     : profile === 'textarea' ? { input: 'textarea' } : undefined);
   const localPopup = $derived(['nested', 'raw', 'unmount'].includes(profile));
+  const changesOptions = $derived(profile === 'remove' || profile === 'replace');
+  const selectionHandler = $derived(changesOptions ? selectForRevision(revision)
+    : profile === 'unmount' ? onSelect : undefined);
 
   /** Read the real native event while the receiver and target are available. */
   function record(name: string, event: MouseEvent) {
@@ -42,13 +49,29 @@
 
   function onOwnClick(event: MouseEvent) { record('own-click', event); }
 
-  function onChange(value: string | undefined) {
+  function onChange(value: string | undefined, option?: Partial<Option>) {
+    if (changesOptions) {
+      events.push(['change', value, option?.label ?? null, option?.source ?? null]);
+      flushSync(() => {
+        revision++;
+        options = profile === 'remove' ? [second] : [{ ...first, source: 'replacement' }, second];
+      });
+      return;
+    }
+
     events.push(['change', value ?? null]);
     if (profile === 'unmount') flushSync(() => { mounted = false; });
   }
 
   function onSelect(value: string, option: AutoCompleteOption) {
     events.push(['select', value, option.label]);
+  }
+
+  /** The owner installs a different callback when the options change. */
+  function selectForRevision(ownerRevision: number) {
+    return (value: string, option: Option) => {
+      events.push(['select', ownerRevision, value, option.label ?? null, option.source ?? null]);
+    };
   }
 
   function popupContainer(trigger: HTMLElement) { return trigger; }
@@ -59,7 +82,7 @@
     <Field id="source-search" {options} {components} virtual={false} transitionName=""
       getPopupContainer={localPopup ? popupContainer : undefined}
       {onClick} {onMouseDown} {onChange}
-      onSelect={profile === 'unmount' ? onSelect : undefined}
+      onSelect={selectionHandler}
       onOpenChange={open => events.push(['open', open])} />
   {/if}
 </div>

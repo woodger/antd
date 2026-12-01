@@ -5916,6 +5916,20 @@
           "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Option metadata and callback during synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-auto-complete-selection-owner-observation.json",
+            "tests/browser/auto-complete/auto-complete-press-events.spec.ts",
+            "tests/package/auto-complete/auto-complete-press-events.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "In two repeated React profiles, onChange synchronously replaces onSelect and removes the selected option or replaces its record under the same key and label. The current selection completes with the original option record and callback. The native editor retains focus and closes the popup. The separate removal profile covers unmount during the callback."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
