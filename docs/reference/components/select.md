@@ -452,12 +452,18 @@ The callbacks expose the boundary event type and the DOM `relatedTarget`.
 DOM boundary.
 [React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
 
-The standard editor currently skips the selector's `onMouseDown`, while
-a replacement textarea reports that press. Both editors skip the popup
-press. When the popup is mounted inside the selector, selecting an option
-can also reach its `onClick`. The pinned React comparison delivers
-`onMouseDown` for both presses and keeps `onClick` on the selector.
-[Press and release measurements](../../../tests/reference/ant-design-select-press-events-observation.json)
+`onMouseDown` reports a press at the standard selector after opening
+logic, and at the native popover before option selection. A selector
+press that closes the menu reports the press before the close. Mouse and
+touch selection keep focus in the editor. Focusable content supplied by
+`popupRender` can receive focus, and native editor handlers keep their
+own targets and cancellation.
+
+`onClick` belongs to the selector or the registered replacement root,
+including when `getPopupContainer` mounts the popover inside it. Authored
+native handlers follow the popover's physical DOM path.
+[Original gap measurements](../../../tests/reference/ant-design-select-press-events-observation.json) ·
+[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json)
 
 ## Option content
 

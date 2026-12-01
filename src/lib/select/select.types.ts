@@ -343,7 +343,9 @@ export interface SelectProps<
   onKeyUp?: (event: KeyboardEvent) => void;
   onFocus?: (event: FocusEvent) => void;
   onBlur?: (event: FocusEvent) => void;
+  /** Receives native clicks on the selector or authored root. */
   onClick?: (event: MouseEvent) => void;
+  /** Receives native presses on the standard selector and in the popup. */
   onMouseDown?: (event: MouseEvent) => void;
   /** Entering the selector root from outside the field, including from its popup. */
   onMouseEnter?: (event: MouseEvent) => void;

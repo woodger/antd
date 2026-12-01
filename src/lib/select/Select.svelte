@@ -2,6 +2,7 @@
   // Connects selection, search, and list visibility to the Select editor and popup. The label cache
   // is separate from options, and handlers emit events.
   import { onMount, onDestroy, tick, untrack, type Snippet } from 'svelte';
+  import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from './select-prefix.engine';
@@ -309,6 +310,25 @@
         value: componentInputValue });
   });
   let list = $state<HTMLDivElement>();
+  const ownedPopups = new WeakSet<EventTarget>();
+  $effect(() => {
+    const popup = list;
+    if (!popup) {
+      return;
+    }
+
+    ownedPopups.add(popup);
+    if (!onMouseDown) {
+      return;
+    }
+
+    const preserveFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
+    const reportPress = on(popup, 'mousedown', popupMouseDown);
+    return () => {
+      reportPress();
+      preserveFocus();
+    };
+  });
   $effect(() => {
     const selector = reference;
     if (selector && (onMouseEnter || onMouseLeave)) {
@@ -327,7 +347,7 @@
   let lastTyped = 0;
   let composing = false;
   let mouseActivated = false;
-  let forwardedClickOpen: boolean | undefined;
+  let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
   let pastedText: string | undefined;
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
   let tagMode = $derived(mode === 'tags');
@@ -757,10 +777,8 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => expanded); },
-      preserveFocus: event => !isMenuIconEvent(event) && (!customPopup || event.composedPath().some(node =>
-        node instanceof Element && (node.classList.contains(`${prefix}-dropdown-list`)
-          || node.classList.contains(`${prefix}-item-empty`)))) && !event.composedPath().some(node =>
-        node instanceof Element && node.classList.contains(`${prefix}-dropdown-list-scrollbar`)),
+      // With a press listener, cancel native focus on mousedown so the browser still emits it.
+      preserveFocus: event => !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -1040,27 +1058,79 @@
     }
     onKeyDown?.(event);
   }
-  function componentSelectorMouseDown(event: MouseEvent) {
-    if (resolvedDisabled) {
-      onMouseDown?.(event);
+  /** Scope callbacks even when a selection detaches its popup during the click. */
+  function isPopupEvent(event: Event) {
+    return event.composedPath().some(target => ownedPopups.has(target));
+  }
+
+  /** Report the native press after the editor or selector has processed it. */
+  function selectorMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (componentDestroyed || isPopupEvent(event)) {
       return;
     }
-    if (componentClearMouseDown.has(event)) {
+
+    if (!resolvedDisabled) {
+      applySelectorPress(event);
+    }
+    if (!componentDestroyed) onMouseDown?.(event);
+  }
+
+  function applySelectorPress(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (clearPresses.has(event)) {
       if (expanded && !multiple) scheduleComponentClose();
-      onMouseDown?.(event);
       return;
     }
+
     const target = event.target;
     const onEditor = target === control || target instanceof Node && control?.contains(target);
-    if (!onEditor) event.preventDefault();
+    // The default editor and its affixes already handle their own presses.
+    if (!inputSlot && (onEditor || event.defaultPrevented)) {
+      return;
+    }
+    if (!inputSlot && onclick) {
+      // Native onclick can veto activation when a background press forwards to the input.
+      handleSelectorBackground(event);
+      return;
+    }
+
     const openBeforeFocus = openOnFocus ? expanded : undefined;
-    focusSelectComponent(customInput?.registration);
+    if (!onEditor) event.preventDefault();
+    if (inputSlot) {
+      focusSelectComponent(customInput?.registration);
+    }
+    else {
+      control?.focus();
+    }
+
     const wasOpen = openBeforeFocus ?? expanded;
     if (!(wasOpen && (!multiple && canSearch || multiple && onEditor))) {
-      setOpen(!wasOpen, false, openBeforeFocus);
+      requestSelectorPressOpen(!wasOpen, openBeforeFocus);
     }
-    onMouseDown?.(event);
   }
+
+  /** A close from a press leaves the current menu in place for its event callbacks. */
+  function requestSelectorPressOpen(next: boolean, previousOpen?: boolean) {
+    if (!next && onMouseDown) {
+      scheduleComponentClose();
+    }
+    else {
+      setOpen(next, false, previousOpen);
+    }
+  }
+
+  function selectorClick(event: MouseEvent) {
+    if (!componentDestroyed && forwardedSelectorClick?.event !== event && !isPopupEvent(event)) {
+      onClick?.(event);
+    }
+  }
+
+  function componentRootClick(event: MouseEvent) {
+    if (!isPopupEvent(event)) {
+      setOpen(!expanded);
+      selectorClick(event);
+    }
+  }
+
   function ownComponentProps(slot: unknown): object | undefined {
     return slot && typeof slot === 'object' && 'props' in slot ? slot.props as object | undefined : undefined;
   }
@@ -1079,10 +1149,7 @@
       ...(rootTitle !== undefined ? { title: rootTitle } : {}),
       onfocusin: componentFocus, onfocusout: componentBlur, onkeydown: componentRootKeyboard,
       onkeyup: (event: KeyboardEvent) => onKeyUp?.(event),
-      onclick: (event: MouseEvent) => {
-        setOpen(!expanded);
-        onClick?.(event);
-      }
+      onclick: componentRootClick
     };
     return {
       attributes: mergeSelectComponentAttributes(attrs, generated, own, 'root'),
@@ -1355,10 +1422,10 @@
     if (!multiple) setOpen(false);
   }
 
-  const componentClearMouseDown = new WeakSet<MouseEvent>();
+  const clearPresses = new WeakSet<MouseEvent>();
   function clearMouseDown(event: MouseEvent) {
     event.preventDefault();
-    if (inputSlot) componentClearMouseDown.add(event);
+    if (inputSlot || onMouseDown) clearPresses.add(event);
   }
 
   function clearKeyDown(event: KeyboardEvent) {
@@ -1376,7 +1443,32 @@
     const openBeforeFocus = openOnFocus ? expanded : undefined;
     control?.focus({ preventScroll: true });
     const wasOpen = openBeforeFocus ?? expanded;
-    if (!(wasOpen && !multiple && canSearch)) setOpen(!wasOpen, false, openBeforeFocus);
+    if (!(wasOpen && !multiple && canSearch)) requestSelectorPressOpen(!wasOpen, openBeforeFocus);
+  }
+
+  /** Preserve the editor for menu surfaces, including the empty state. */
+  function preservesPopupFocus(event: Event) {
+    const path = event.composedPath();
+    const scrollbar = path.some(node => node instanceof Element
+      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
+    if (scrollbar || isMenuIconEvent(event)) {
+      return false;
+    }
+
+    return !customPopup || path.some(node => node instanceof Element
+      && (node.classList.contains(`${prefix}-dropdown-list`)
+        || node.classList.contains(`${prefix}-item-empty`)));
+  }
+
+  function preservePopupMouseFocus(event: MouseEvent) {
+    if (preservesPopupFocus(event)) event.preventDefault();
+  }
+
+  function popupMouseDown(event: MouseEvent) {
+    if (!componentDestroyed && expanded) {
+      cancelComponentClose();
+      onMouseDown?.(event);
+    }
   }
 
   function isMenuIconEvent(event: Event) {
@@ -1828,17 +1920,23 @@
   }
 
   function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    // Deliver the physical selector click once, even when background activation forwards to the input.
+    if (forwardedSelectorClick && !forwardedSelectorClick.event) {
+      forwardedSelectorClick.event = event;
+    }
+
     const activated = mouseActivated && event.detail !== 0;
     mouseActivated = false;
     onclick?.(event);
 
     if (!event.defaultPrevented && !activated) {
-      const wasOpen = forwardedClickOpen ?? expanded;
+      const openBeforeFocus = forwardedSelectorClick?.openBeforeFocus;
+      const wasOpen = openBeforeFocus ?? expanded;
       if (wasOpen && !canSearch) {
-        setOpen(false, false, forwardedClickOpen);
+        setOpen(false, false, openBeforeFocus);
       }
       else {
-        openList('first', forwardedClickOpen);
+        openList('first', openBeforeFocus);
       }
     }
   }
@@ -1861,7 +1959,7 @@
     if (!wasOpen) {
       openList('first', openBeforeFocus);
     }
-    else if (!multiple && !canSearch) setOpen(false, false, openBeforeFocus);
+    else if (!multiple && !canSearch) requestSelectorPressOpen(false, openBeforeFocus);
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -1904,9 +2002,11 @@
     onfocus?.call(event.currentTarget, event);
   }
 
-  function handlePointerDown(
-    event: PointerEvent & { currentTarget: EventTarget & HTMLDivElement; }
-  ) {
+  function handleSelectorBackground(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
+    if (isPopupEvent(event)) {
+      return;
+    }
+
     const target = event.target;
     if (renderTag && target instanceof Element && target.closest('[data-select-custom-tag]')) {
       return;
@@ -1941,13 +2041,13 @@
       else {
         control?.focus();
       }
-      const previousClickOpen = forwardedClickOpen;
-      forwardedClickOpen = openBeforeFocus;
+      const previousClick = forwardedSelectorClick;
+      forwardedSelectorClick = { openBeforeFocus };
       try {
         control?.click();
       }
       finally {
-        forwardedClickOpen = previousClickOpen;
+        forwardedSelectorClick = previousClick;
       }
     }
   }
@@ -2211,7 +2311,10 @@
           onpointerdown={event => {
               const handler = presentation.physical.onpointerdown;
               if (typeof handler === 'function') handler(event);
-              if (typeof presentation.physical.onmousedown !== 'function' && !isMenuIconEvent(event)) event.preventDefault();
+              if (!onMouseDown && typeof presentation.physical.onmousedown !== 'function'
+                && !isMenuIconEvent(event)) {
+                event.preventDefault();
+              }
             }}
           onmousedown={event => {
               const handler = presentation.physical.onmousedown;
@@ -2291,9 +2394,9 @@
     {...{ loadingIcon: selectIconAttribute(loadingIcon) }}
     title={rootTitle}
     role="presentation"
-    onpointerdown={inputSlot ? undefined : handlePointerDown}
-    onmousedown={inputSlot ? componentSelectorMouseDown : undefined}
-    onclick={onClick ? event => onClick?.(event) : undefined}
+    onpointerdown={inputSlot || onMouseDown ? undefined : handleSelectorBackground}
+    onmousedown={inputSlot || onMouseDown ? selectorMouseDown : undefined}
+    onclick={onClick ? selectorClick : undefined}
     class={[
         `${prefix} ant-select-css-var`,
         `${prefix}-${appearance}`,

@@ -13675,14 +13675,17 @@
         {
           "id": "selector-press-events",
           "title": "Standard selector and popup presses with a nested click boundary",
-          "state": "missing",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
             "tests/reference/ant-design-select-press-events-observation.json",
+            "tests/reference/ant-design-select-press-surfaces-reference.json",
+            "tests/browser/select/select-press-events.spec.ts",
+            "tests/package/select/select-press-events.ssr.test.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Two matching captures per port cover the standard input, an authored textarea, and a popup mounted inside the selector. React reports onMouseDown after opening on the editor press and before selection on the option press. The baseline reports editor mousedown only for the textarea and skips the popup press in all three profiles. The baseline also reports selector onClick after choosing an option in the nested popup. Selection and editor focus agree in the measured cases."
+          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR."
         },
         {
           "id": "focus-action",
