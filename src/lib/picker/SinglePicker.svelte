@@ -61,6 +61,7 @@
   } from './time-picker.types';
   let {
     dateOperations,
+    pickerCallbackOwner,
     time,
     rootTimeProps,
     standaloneTime = false,
@@ -138,6 +139,7 @@
     ...rawAttributes
   }: Omit<DatePickerProps<DateType>, 'picker'> & {
     dateOperations: PickerDateOperations<DateType>;
+    pickerCallbackOwner: () => object;
     picker?: DatePickerPicker;
     time?: TimePickerRuntimeProps<DateType>;
     rootTimeProps?: DatePickerProps<DateType>;
@@ -147,6 +149,7 @@
     timeMultipleProps?: TimePickerMultipleProps<DateType>;
   } = $props();
   let multipleOptions = $derived(dateMultipleProps ?? timeMultipleProps);
+  const callbackOwner = untrack(() => pickerCallbackOwner());
   const dates = untrack(() => dateOperations);
   const { generateConfig: adapter, fields } = dates;
   const calendar = createDatePickerEngine(dates);
@@ -203,11 +206,11 @@
   let destroyed = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
-  let committedNativeBlur = untrack(() => onblur);
-  let committedEditorBlur = untrack(() => onBlur);
+  let committedNativeBlur = untrack(() => onblur?.bind(callbackOwner));
+  let committedEditorBlur = untrack(() => onBlur?.bind(callbackOwner));
   $effect(() => {
-    committedNativeBlur = onblur;
-    committedEditorBlur = onBlur;
+    committedNativeBlur = onblur?.bind(callbackOwner);
+    committedEditorBlur = onBlur?.bind(callbackOwner);
   });
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
@@ -654,8 +657,11 @@
     return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
   }
   function validationRules() {
-    const timeBounds = time && {
-      minDate: time.minDate, maxDate: time.maxDate, disabledDate: time.disabledDate
+    const timeProps = time;
+    const timeBounds = timeProps && {
+      minDate: timeProps.minDate,
+      maxDate: timeProps.maxDate,
+      disabledDate: timeProps.disabledDate?.bind(timeProps)
     };
     return {
       timeBounds,
@@ -689,7 +695,8 @@
 
   /** Keeps the close request available even if the owner removes the picker during a callback. */
   function captureClose(opened?: boolean) {
-    return { opened, wasOpen: opened ?? visible, notify: onOpenChange, revision: closeRevision };
+    const notify = onOpenChange?.bind(callbackOwner);
+    return { opened, wasOpen: opened ?? visible, notify, revision: closeRevision };
   }
   function completeClose(close: ReturnType<typeof captureClose>) {
     if (!destroyed) {
@@ -731,7 +738,7 @@
   function captureValueChange(previous: DateType | null) {
     return {
       previous, compare: time ? timePickerSameValue : dates.sameValue,
-      notify: onChange, locale: actualLocale.locale, formats
+      notify: onChange?.bind(callbackOwner), locale: actualLocale.locale, formats
     };
   }
   /** Publishes a value already selected by an action after the picker has been removed. */

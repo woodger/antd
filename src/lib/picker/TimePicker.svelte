@@ -1,6 +1,7 @@
 <script lang="ts" generics="DateType extends object">
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import SinglePicker from './SinglePicker.svelte';
+  import { pickerCallbackOwner } from './picker-adapter-props.engine';
   import { timePickerSharedProps } from './time-picker-props.engine';
   import type {
     TimePickerFocusOptions, TimePickerMultipleProps, TimePickerRuntimeProps
@@ -38,5 +39,6 @@
   }
 </script>
 
-<SinglePicker {...shared} {dateOperations} {standaloneTime} {time} timeMultipleProps={multiple}
+<SinglePicker {...shared} {dateOperations} {pickerCallbackOwner} {standaloneTime} {time}
+  timeMultipleProps={multiple}
   bind:nativeElement bind:this={picker} />

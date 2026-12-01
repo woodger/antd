@@ -3,6 +3,7 @@
   // events when clock settings are present.
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import SinglePicker from './SinglePicker.svelte';
+  import { pickerCallbackOwner } from './picker-adapter-props.engine';
   import { mergeShowTime, splitPickerClock, timePickerSharedProps } from './time-picker-props.engine';
   import type { TimePickerRuntimeProps } from './time-picker.types';
   import type {
@@ -103,6 +104,7 @@
 <SinglePicker
   {...shared}
   {dateOperations}
+  {pickerCallbackOwner}
   picker={calendarPicker}
   {dateProps}
   {rootTimeProps}
