@@ -11,8 +11,7 @@
   let events = $state<unknown[][]>([]);
   let blurs = $state(0);
   let receiverMatches = $state<boolean[]>([]);
-  let calendarReceiver: unknown;
-  let openingReceiver: unknown;
+  const callbackReceivers = new Map<'calendar' | 'open', unknown>();
   const initial = dayjs('2024-06-19T08:09:10');
 
   /** Keep the date and its hidden units in the recorded callback. */
@@ -31,12 +30,12 @@
   function callbacks(ownerRevision: number) {
     return {
       onChange(this: unknown, value: unknown, text: unknown) {
-        receiverMatches.push(Boolean(this && this === calendarReceiver));
+        receiverMatches.push(Boolean(this && this === callbackReceivers.get('calendar')));
         events.push(['change', ownerRevision, fixedDate(value), text]);
         if (callback === 'change' || callback === 'clear') updateOwner();
       },
       onCalendarChange(this: unknown, value: unknown, text: unknown) {
-        calendarReceiver = this;
+        callbackReceivers.set('calendar', this);
         events.push(['calendar', ownerRevision, fixedDate(value), text, null]);
       },
       onOk(value: unknown) {
@@ -45,15 +44,15 @@
       },
       onOpenChange(this: unknown, open: boolean) {
         if (open) {
-          openingReceiver = this;
+          callbackReceivers.set('open', this);
         }
         else {
-          receiverMatches.push(Boolean(this && this === openingReceiver));
+          receiverMatches.push(Boolean(this && this === callbackReceivers.get('open')));
         }
         events.push(['open', ownerRevision, open]);
       },
       onClear(this: unknown) {
-        receiverMatches.push(Boolean(this && this === openingReceiver));
+        receiverMatches.push(Boolean(this && this === callbackReceivers.get('open')));
         events.push(['clear', ownerRevision]);
       }
     };
