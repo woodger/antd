@@ -45,9 +45,11 @@ Consumers own data loading, debounce, and stale-response protection.
 Open and defaultOpen control popup visibility. Without options or nonempty
 notFoundContent, it stays hidden even with open=true. SSR leaves it closed
 until mount like rc-select useOpen. OnOpenChange reports requested changes,
-including a request declined by controlled open=false. PopupMatchSelectWidth
-accepts a boolean or number. Omitted and undefined values inherit
-ConfigProvider.popupMatchSelectWidth. ListHeight limits the viewport and
+including a request declined by controlled open=false. Include `'focus'` in
+`showAction` to request opening before `onFocus`. [Focus action](select.md#list-visibility)
+
+`popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
+values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll
 passes the inner holder's native scroll event. CurrentTarget and this point to
 that div. The surface uses a native popover with input focus preservation,

@@ -5842,6 +5842,20 @@
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
         },
         {
+          "id": "focus-action",
+          "title": "Opening from the inherited showAction focus trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-choice-focus-action-reference.json",
+            "tests/browser/popup/choice-focus-action.spec.ts",
+            "tests/package/popup/choice-focus-action.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching captures cover 25 browser and SSR profiles and 77 live frames. showAction focus requests opening before onFocus for a standard, authored or replacement editor; the controlled owner can decline and empty or disabled controls remain closed. Initial pointer activation of a standard selector keeps both observed open requests. A replacement root can close on click after its focus opens. Native direct blur retains its existing close-before-public-blur order; authored and replacement handlers keep their deferred close. SSR consumes the prop without firing callbacks or opening the popup."
+        },
+        {
           "id": "editor-length",
           "title": "Inherited maxLength and native editor precedence",
           "state": "supported",
@@ -13500,6 +13514,20 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "focus-action",
+          "title": "Opening from the inherited showAction focus trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/reference/ant-design-choice-focus-action-reference.json",
+            "tests/browser/popup/choice-focus-action.spec.ts",
+            "tests/package/popup/choice-focus-action.ssr.test.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching captures cover 25 browser and SSR profiles and 77 live frames. showAction focus requests opening before onFocus for a standard, authored or replacement editor; the controlled owner can decline and empty or disabled controls remain closed. Initial pointer activation of a standard selector keeps both observed open requests. A replacement root can close on click after its focus opens. Native direct blur retains its existing close-before-public-blur order; authored and replacement handlers keep their deferred close. SSR consumes the prop without firing callbacks or opening the popup."
         },
         {
           "id": "editor-length",

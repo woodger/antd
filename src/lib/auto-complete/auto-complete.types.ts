@@ -132,6 +132,8 @@ export interface AutoCompleteProps<
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
+  /** Include focus to request opening whenever the control receives focus. */
+  showAction?: SelectProps['showAction'];
   /** A nonempty name selects `${selectPrefix}-dropdown-${animation}` for the popup. */
   animation?: string;
   /** Undefined uses the shared slide-up name. An empty string disables named motion. */

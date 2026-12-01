@@ -1,0 +1,1871 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "select-default",
+        "family": "select"
+      },
+      "ssr": {
+        "marker": "undefined",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-focus",
+        "family": "select",
+        "focus": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-click-only",
+        "family": "select",
+        "clickOnly": true
+      },
+      "ssr": {
+        "marker": "click",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "click",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "click",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "click",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-empty",
+        "family": "select",
+        "focus": true,
+        "empty": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-multiple",
+        "family": "select",
+        "focus": true,
+        "multiple": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-owner",
+        "family": "select",
+        "focus": true,
+        "controlled": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "accept",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-textarea",
+        "family": "select",
+        "focus": true,
+        "editor": "textarea"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-root",
+        "family": "select",
+        "focus": true,
+        "editor": "root"
+      },
+      "ssr": {
+        "marker": null,
+        "expanded": null,
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-pointer",
+        "family": "select",
+        "focus": true,
+        "pointer": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-input-pointer",
+        "family": "select",
+        "focus": true,
+        "pointer": true,
+        "pointerTarget": "editor",
+        "searchable": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-suffix-pointer",
+        "family": "select",
+        "focus": true,
+        "pointer": true,
+        "pointerTarget": "suffix"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-textarea-pointer",
+        "family": "select",
+        "focus": true,
+        "pointer": true,
+        "editor": "textarea",
+        "pointerTarget": "editor"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-root-pointer",
+        "family": "select",
+        "focus": true,
+        "pointer": true,
+        "editor": "root"
+      },
+      "ssr": {
+        "marker": null,
+        "expanded": null,
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "select-disabled",
+        "family": "select",
+        "focus": true,
+        "disabled": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-default",
+        "family": "auto-complete"
+      },
+      "ssr": {
+        "marker": "undefined",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "undefined",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-focus",
+        "family": "auto-complete",
+        "focus": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-owner",
+        "family": "auto-complete",
+        "focus": true,
+        "controlled": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "accept",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-empty",
+        "family": "auto-complete",
+        "focus": true,
+        "empty": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-textarea",
+        "family": "auto-complete",
+        "focus": true,
+        "editor": "textarea"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-children",
+        "family": "auto-complete",
+        "focus": true,
+        "editor": "children"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-root",
+        "family": "auto-complete",
+        "focus": true,
+        "editor": "root"
+      },
+      "ssr": {
+        "marker": null,
+        "expanded": null,
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-pointer",
+        "family": "auto-complete",
+        "focus": true,
+        "pointer": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-textarea-pointer",
+        "family": "auto-complete",
+        "focus": true,
+        "pointer": true,
+        "editor": "textarea",
+        "pointerTarget": "editor"
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": "true",
+          "popup": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "textarea",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-root-pointer",
+        "family": "auto-complete",
+        "focus": true,
+        "pointer": true,
+        "editor": "root"
+      },
+      "ssr": {
+        "marker": null,
+        "expanded": null,
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "pointer",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": true,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "marker": null,
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": null,
+          "popup": false,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "auto-disabled",
+        "family": "auto-complete",
+        "focus": true,
+        "disabled": true
+      },
+      "ssr": {
+        "marker": "focus",
+        "expanded": "false",
+        "leakedAction": false,
+        "popup": false
+      },
+      "frames": [
+        {
+          "action": "initial",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "focus",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        },
+        {
+          "action": "blur",
+          "marker": "focus",
+          "leakedAction": false,
+          "editor": "input",
+          "focused": false,
+          "sameEditor": true,
+          "expanded": "false",
+          "popup": false,
+          "events": []
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

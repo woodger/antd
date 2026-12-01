@@ -372,8 +372,15 @@ number of elements.
 `defaultOpen` sets only initial visibility. `open` controls it.
 `onOpenChange` reports a request that the owner can accept or
 reject. Use `bind:open` for two-way Svelte state. External `open`
-changes and initial opening leave `onOpenChange` and field focus
-untouched.
+changes and `defaultOpen` leave `onOpenChange` and field focus untouched.
+
+Include `'focus'` in `showAction` to request opening before `onFocus`.
+Pointer and keyboard actions retain their own triggers. A pointer press
+on a closed standard selector can request opening twice, through focus
+and through the press. A replacement root keeps its click toggle, which
+can close a popup just opened by focus. The default editor reports a close
+caused by blur before it calls `onBlur`.
+[React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
 ```svelte
 <script lang="ts">

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support focus-triggered opening in Select and AutoComplete through `showAction`.
 - Support `maxLength` on AutoComplete, including authored editors.
 - Support direct `popupStyle` on Select, AutoComplete, and the Pagination size changer.
 - Support Cascader's inherited selector settings and multiple-search limit.

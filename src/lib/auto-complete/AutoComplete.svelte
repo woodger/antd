@@ -94,6 +94,7 @@
     defaultValue,
     open,
     defaultOpen = false,
+    showAction,
     animation,
     transitionName,
     choiceTransitionName: _choiceTransitionName,
@@ -180,6 +181,7 @@
   let innerValue = $state<string | undefined>(untrack(() => value ?? defaultValue));
   let innerOpen = $state(untrack(() => open ?? defaultOpen));
   let actualValue = $derived(value ?? innerValue);
+  let openOnFocus = $derived(showAction?.includes('focus') === true);
   let text = $derived(components ? String(actualValue ?? '') : actualValue ?? '');
   let listSearch = $state(untrack(() => text));
   let blocked = $derived(
@@ -611,12 +613,12 @@
       }
     };
   }
-  function requestOpen(next: boolean) {
+  function requestOpen(next: boolean, previousVisible = visible) {
     cancelClearClose();
     if (next && (blocked || readonly)) {
       return;
     }
-    if (next !== visible)
+    if (next !== previousVisible)
       onOpenChange?.(next);
     innerOpen = next;
   }
@@ -839,15 +841,16 @@
       || target instanceof Element && target.closest('button')) {
       return;
     }
+    const openBeforeFocus = openOnFocus ? visible : undefined;
     if (target === editor || editor?.contains(target)) {
       mouseActivated = true;
       editor?.focus({ preventScroll: true });
-      requestOpen(true);
+      requestOpen(true, openBeforeFocus);
       return;
     }
     event.preventDefault();
     editor?.focus({ preventScroll: true });
-    requestOpen(true);
+    requestOpen(true, openBeforeFocus);
   }
   function handleReset(event: Event) {
     if (Boolean(rootSlot) || Boolean(inputSlot) || event.target !== editor?.form) {
@@ -902,7 +905,9 @@
       },
       onfocus: event => {
         focused = true;
-        onFocus?.(event);
+        const notify = onFocus;
+        if (openOnFocus) requestOpen(true);
+        notify?.(event);
       },
       onblur: handleBlur
     },
@@ -952,7 +957,11 @@
   function componentRootFocus(event: FocusEvent) {
     const state = committedComponentState;
     focused = true;
-    if (!state.blocked) state.onFocus?.(event);
+    if (state.blocked) {
+      return;
+    }
+    if (state.openOnFocus && !state.readonly) requestComponentOpen(true, state.visible);
+    state.onFocus?.(event);
   }
   function componentRootBlur(event: FocusEvent) {
     // The default root uses the same teardown guard as merged custom callbacks.
@@ -1156,7 +1165,7 @@
   let rootContext = $derived.by(componentRootContext);
   let componentEditorContext = $derived.by(componentInputContext);
   function readComponentState() {
-    return { visible, blocked, readonly, active, rows: optionList.items, popup,
+    return { visible, blocked, readonly, openOnFocus, active, rows: optionList.items, popup,
       onFocus, onBlur, onKeyDown, onKeyUp, onClick, onMouseDown, onOpenChange };
   }
   let committedComponentState = untrack(readComponentState);

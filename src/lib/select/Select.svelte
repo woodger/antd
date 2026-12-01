@@ -123,6 +123,7 @@
     optionRender,
     mode,
     defaultOpen,
+    showAction,
     animation,
     transitionName,
     choiceTransitionName: _choiceTransitionName,
@@ -218,6 +219,7 @@
   let useDefault = $state(true);
   let internalOpen = $state(untrack(() => defaultOpen ?? false));
   let isOpen = $derived(providedOpen ?? internalOpen);
+  let openOnFocus = $derived(showAction?.includes('focus') === true);
   let previousOwnerOpen = untrack(() => providedOpen);
   let hydrated = $state(false);
   let focused = $state(false);
@@ -306,6 +308,7 @@
   let lastTyped = 0;
   let composing = false;
   let mouseActivated = false;
+  let forwardedClickOpen: boolean | undefined;
   let pastedText: string | undefined;
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
   let tagMode = $derived(mode === 'tags');
@@ -899,7 +902,12 @@
   }
   function componentFocus(event: FocusEvent) {
     focused = true;
-    if (!resolvedDisabled) onFocus?.(event);
+    if (resolvedDisabled) {
+      return;
+    }
+    const notify = onFocus;
+    if (openOnFocus) setOpen(true);
+    notify?.(event);
   }
   function componentBlur(event: FocusEvent) {
     if (componentDestroyed) {
@@ -1020,8 +1028,12 @@
     const target = event.target;
     const onEditor = target === control || target instanceof Node && control?.contains(target);
     if (!onEditor) event.preventDefault();
+    const openBeforeFocus = openOnFocus ? expanded : undefined;
     focusSelectComponent(customInput?.registration);
-    if (!(expanded && (!multiple && canSearch || multiple && onEditor))) setOpen(!expanded);
+    const wasOpen = openBeforeFocus ?? expanded;
+    if (!(wasOpen && (!multiple && canSearch || multiple && onEditor))) {
+      setOpen(!wasOpen, false, openBeforeFocus);
+    }
     onMouseDown?.(event);
   }
   function ownComponentProps(slot: unknown): object | undefined {
@@ -1211,14 +1223,14 @@
     });
   }
 
-  function openList(direction: 'first' | 'last' = 'first') {
+  function openList(direction: 'first' | 'last' = 'first', previousOpen?: boolean) {
     if (!isOpen) {
       if (!tagMode && (!multiple || autoClearSearch)) internalSearch = '';
       if (!listVisited) activeIndex = enabledIndex(-1, direction);
       if (direction === 'last') keepOpeningKeyboardActivation(enabledIndex(-1, 'last'));
     }
 
-    setOpen(true);
+    setOpen(true, false, previousOpen);
   }
 
   /** Saves selection data before binding or value callbacks can replace options. */
@@ -1336,8 +1348,10 @@
     if (inputSlot) {
       return;
     }
+    const openBeforeFocus = openOnFocus ? expanded : undefined;
     control?.focus({ preventScroll: true });
-    if (!(expanded && !multiple && canSearch)) setOpen(!expanded);
+    const wasOpen = openBeforeFocus ?? expanded;
+    if (!(wasOpen && !multiple && canSearch)) setOpen(!wasOpen, false, openBeforeFocus);
   }
 
   function isMenuIconEvent(event: Event) {
@@ -1794,11 +1808,12 @@
     onclick?.(event);
 
     if (!event.defaultPrevented && !activated) {
-      if (expanded && !canSearch) {
-        setOpen(false);
+      const wasOpen = forwardedClickOpen ?? expanded;
+      if (wasOpen && !canSearch) {
+        setOpen(false, false, forwardedClickOpen);
       }
       else {
-        openList();
+        openList('first', forwardedClickOpen);
       }
     }
   }
@@ -1810,16 +1825,18 @@
       return;
     }
     mouseActivated = true;
+    const openBeforeFocus = openOnFocus ? expanded : undefined;
     if (rootSlot || inputSlot) {
       focus();
     }
     else {
       control?.focus();
     }
-    if (!expanded) {
-      openList();
+    const wasOpen = openBeforeFocus ?? expanded;
+    if (!wasOpen) {
+      openList('first', openBeforeFocus);
     }
-    else if (!multiple && !canSearch) setOpen(false);
+    else if (!multiple && !canSearch) setOpen(false, false, openBeforeFocus);
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -1873,6 +1890,8 @@
       && node.classList.contains(`${prefix}-suffix`) && node.parentElement === event.currentTarget)) {
       return;
     }
+    // A pointer gesture can request both focus opening and a later click with the prior state.
+    const openBeforeFocus = openOnFocus ? expanded : undefined;
 
     if (multiple
       && target instanceof Element
@@ -1885,7 +1904,7 @@
       else {
         control?.focus();
       }
-      openList();
+      openList('first', openBeforeFocus);
     }
     else if ((target === event.currentTarget || leading && event.composedPath().some(node =>
       node instanceof Element && node.classList.contains(`${prefix}-prefix`)
@@ -1897,7 +1916,14 @@
       else {
         control?.focus();
       }
-      control?.click();
+      const previousClickOpen = forwardedClickOpen;
+      forwardedClickOpen = openBeforeFocus;
+      try {
+        control?.click();
+      }
+      finally {
+        forwardedClickOpen = previousClickOpen;
+      }
     }
   }
 </script>
@@ -2228,7 +2254,7 @@
   <div
     {...(inputSlot ? componentDOMAttributes(false) : {})}
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
-    onfocusin={inputSlot || onFocus ? componentFocus : undefined}
+    onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
     onfocusout={inputSlot ? componentBlur : onBlur ? componentPublicBlur : undefined}
     onkeydown={inputSlot ? componentInputRootKeyboard : onKeyDown ? event => onKeyDown?.(event) : undefined}
     onkeyup={onKeyUp ? event => onKeyUp?.(event) : undefined}
