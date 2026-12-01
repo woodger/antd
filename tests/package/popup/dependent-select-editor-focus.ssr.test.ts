@@ -1,22 +1,23 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import registry from '../../porting-registry';
-import Fixture from '../../browser/fixtures/TreeSelectEditorFocusFixture.svelte';
+import Fixture from '../../browser/fixtures/DependentSelectEditorFocusFixture.svelte';
 import reference from '../../reference/ant-design-dependent-select-editor-focus-observation.json';
+import focusEvents from '../../reference/ant-design-cascader-focus-events-reference.json';
 
-describe('TreeSelect editor focus in the public package', () => {
+describe('Selector editor focus in the public package', () => {
   it('records the pinned original package and empty diagnostics', () => {
-    expect(reference.reference).toMatchObject({
-      version: registry.upstream.version, revision: registry.upstream.revision
-    });
-    for (const sample of reference.react) {
+    const source = { version: registry.upstream.version, revision: registry.upstream.revision };
+
+    expect(reference.reference).toMatchObject(source);
+    expect(focusEvents.reference).toMatchObject(source);
+    for (const sample of [...reference.react, ...focusEvents.cases]) {
       expect(sample.diagnostics).toEqual([]);
     }
   });
 
   for (const { profile, ssr, frames } of reference.react) {
-    if (profile.family !== 'tree-select') continue;
-    it(`renders the original focus attributes for ${profile.kind}`, () => {
+    it(`renders the original focus attributes for ${profile.family}/${profile.kind}`, () => {
       const { body } = render(Fixture, { props: { profile } });
       const editor = /<(input|textarea|button)\b[^>]*\bid="focus-owner-field"[^>]*>/i.exec(body);
 

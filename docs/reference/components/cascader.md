@@ -138,6 +138,23 @@ button with keyboard activation. FormItem supplies the label and ID,
 description, required state, and status. `bind:nativeElement`,
 `bind:inputElement`, and focus and blur are available after mount.
 
+`autoFocus` focuses the editor when it mounts, including a registered
+`components.input` replacement. In SSR, the browser handles the
+`autofocus` attribute and hydration respects the current focus.
+Updating `autoFocus` changes the attribute on the existing editor.
+`autoFocus={true}` and a supplied `tabIndex` take precedence over
+lowercase aliases on the selector. The editor's own props can override both. Custom
+`children` own their focus and tab order.
+
+`onFocus` and `onBlur` receive DOM focus events from the selector or
+the custom trigger. With `showAction={['focus']}`, an opening request
+precedes `onFocus`. Moving focus from the selector into its popup
+reports `onBlur`. Closing on blur is requested when focus leaves both
+the selector and the popup. The editor's native `onfocus` and `onblur`
+run before the corresponding trigger callback.
+[Mount comparison](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json) ·
+[Focus and blur measurements](../../../tests/reference/ant-design-cascader-focus-events-reference.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.

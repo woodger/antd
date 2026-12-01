@@ -7,6 +7,7 @@
   // Manages selected paths, search, and expanded Cascader columns. The popup and panel share one
   // option index.
   import { onDestroy, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import type { Snippet } from 'svelte';
   import type {
     CascaderInternalPath,
@@ -58,6 +59,9 @@
   import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
+  import {
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
+  } from '../select/select-editor-focus.dom';
   import {
     blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
     selectComponentInputElement
@@ -143,6 +147,8 @@
     autoFocus = false,
     showAction = [],
     onInputKeyDown,
+    onFocus,
+    onBlur,
     tabIndex,
     maxLength: _maxLength,
     showScrollBar: _showScrollBar,
@@ -290,6 +296,11 @@
   let inputSlot = $derived(!panel && !children ? components?.input : undefined);
   let inputOwnProps = $derived(inputSlot && typeof inputSlot === 'object' ? inputSlot.props : undefined);
   let editor = $derived(inputSlot ? registeredEditor(registration?.value) : defaultEditor);
+  let nativeAutofocus = $derived(autoFocus ? undefined : attributes.autofocus);
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, !autoFocus && Object.hasOwn(attributes, 'autofocus'), inputOwnProps
+  ));
+  const mountFocus = createSelectEditorAutofocus();
   let inputContext = $derived(inputSlot ? createInputContext() : undefined);
   const inputStyles = createSelectComponentInputStyle();
   const initializedEditors = new WeakSet<HTMLElement>();
@@ -450,6 +461,27 @@
     observer.observe(element, { childList: true });
     return () => observer.disconnect();
   });
+  $effect(() => {
+    const trigger = panel ? undefined : anchor;
+    if (!trigger) {
+      return;
+    }
+
+    const releaseFocus = onFocus || showAction.includes('focus')
+      ? on(trigger, 'focusin', triggerFocus) : undefined;
+    const releaseBlur = onBlur ? on(trigger, 'focusout', triggerBlur) : undefined;
+    return () => {
+      releaseFocus?.();
+      releaseBlur?.();
+    };
+  });
+  $effect(() => {
+    const customTrigger = panel || Boolean(children);
+    // Mount focus after the actual trigger has received its public focus handlers.
+    const target = anchor && !customTrigger ? editor : undefined;
+    const setting = editorAutoFocus;
+    untrack(() => mountFocus.commit(target, setting, customTrigger));
+  });
 
   $effect(() => {
     const next = { value, open, search: searchConfig.searchValue };
@@ -596,15 +628,19 @@
     };
   });
 
-  function requestOpen(next: boolean) {
-    if (panel || next && blocked || next === visible && next === rawOpen) {
+  function requestOpen(next: boolean, previousVisible?: boolean) {
+    if (panel || next && blocked) {
       return;
     }
-    const changed = next !== visible;
+    const wasVisible = previousVisible ?? visible;
+    if (next === wasVisible && next === rawOpen) {
+      return;
+    }
     if (next) mounted = true;
     internalOpen = next;
-    if (changed)
+    if (next !== wasVisible) {
       onOpenChange?.(next);
+    }
   }
   function publish(next: CascaderInternalPath[]) {
     internalValue = next;
@@ -770,7 +806,9 @@
     if (blocked) {
       return;
     }
-    if (showAction.includes('focus')) requestOpen(true);
+    if (showAction.includes('focus')) {
+      requestOpen(true, mountFocus.isInitialFocus(event.target) ? false : undefined);
+    }
     onfocus?.(event);
   }
   function blurEditor(event: EditorFocusEvent) {
@@ -794,7 +832,7 @@
       'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
       'aria-busy': loading || undefined,
       autocomplete: 'new-password', disabled: blocked, readonly: !canSearch,
-      autofocus: autoFocus || attributes.autofocus,
+      autofocus: nativeAutofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       tabindex: tabIndex ?? attributes.tabindex, inputmode: attributes.inputmode, value: inputValue,
       oninput: searchFromComponent, oncompositionend: searchFromComponent,
       onkeydown: componentKeyDown,
@@ -864,6 +902,27 @@
     if (!keepOpen) requestOpen(!visible);
   }
 
+  /** Focus in an owned popup belongs to the popup even with a local container. */
+  function isTriggerFocusEvent(event: Event): event is FocusEvent {
+    if (disposed || blocked || !root?.isConnected || !(event instanceof FocusEvent)) {
+      return false;
+    }
+    return !popup || !event.composedPath().includes(popup);
+  }
+  /** Handles focus on authored triggers and selector controls outside the editor. */
+  function triggerFocus(event: Event) {
+    if (!isTriggerFocusEvent(event)) {
+      return;
+    }
+    if (showAction.includes('focus') && (!editor || !event.composedPath().includes(editor))) {
+      requestOpen(true);
+    }
+    onFocus?.(event);
+  }
+  /** Reports the trigger's blur before any deferred popup dismissal. */
+  function triggerBlur(event: Event) {
+    if (isTriggerFocusEvent(event)) onBlur?.(event);
+  }
   function blurWithin(event: FocusEvent) {
     const element = root;
     if (!element) {
@@ -1333,7 +1392,7 @@
             aria-required={attributes['aria-required'] ?? field?.required}
             aria-invalid={field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined}
             aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch}
-            {...{ autofocus: autoFocus || attributes.autofocus }}
+            {...{ autofocus: nativeAutofocus }} {...selectEditorAutofocusAttributes(editorAutoFocus)}
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
             oninput={event => handleSearch(event.currentTarget.value)}
             oncompositionend={event => handleSearch(event.currentTarget.value)}

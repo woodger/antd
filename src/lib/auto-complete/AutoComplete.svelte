@@ -326,8 +326,10 @@
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && !children ? components?.input : undefined);
-  let editorAutoFocus = $derived(selectEditorAutofocus(autoFocus, attributes, ownComponentProps(inputSlot)));
-  const commitEditorAutofocus = createSelectEditorAutofocus();
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, Object.hasOwn(attributes, 'autofocus'), ownComponentProps(inputSlot)
+  ));
+  const { commit: commitEditorAutofocus } = createSelectEditorAutofocus();
   const componentInputStyle = createSelectComponentInputStyle();
   let replacingDefaultComponentRoot = false;
   let componentInputBlurBlocked = untrack(() => blocked);

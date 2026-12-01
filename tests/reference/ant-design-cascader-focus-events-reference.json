@@ -1,0 +1,1074 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "rcSelect": "1.10.1",
+    "rcCascader": "1.22.0",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+  },
+  "scenario": "Start outside the Cascader, exercise focus and blur on its editor or trigger, and move between selector descendants, the popup and the outside button.",
+  "eventFields": [
+    "callback",
+    "currentTarget[tag,id]",
+    "target[tag,id]",
+    "relatedTarget[tag,id]"
+  ],
+  "cases": [
+    {
+      "profile": {
+        "id": "default"
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "owned-textarea",
+        "textarea": true,
+        "own": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "textarea",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "textarea",
+          "expanded": "true",
+          "active": [
+            "textarea",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "own-focus",
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "textarea",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "own-blur",
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "children",
+        "children": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "button",
+          "expanded": null,
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "button",
+          "expanded": null,
+          "active": [
+            "button",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "button",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "button",
+          "expanded": null,
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "button",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "popup",
+        "popup": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "popup": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "popup-focus"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "return": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "again-popup": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "popup-focus"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "nested-popup",
+        "popup": true,
+        "nested": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "popup": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "popup-focus"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "return": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "again-popup": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "popup-focus"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "popup-focus"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "controlled-closed",
+        "autoFocus": true,
+        "open": false
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": []
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "controlled-open",
+        "autoFocus": true,
+        "open": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": []
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "replace",
+        "autoFocus": true,
+        "open": true,
+        "replace": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        "replace": {
+          "tag": "textarea",
+          "expanded": "true",
+          "active": [
+            "textarea",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "again-outside": {
+          "tag": "textarea",
+          "expanded": "true",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "multiple-clear",
+        "multiple": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "clear": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "button",
+            ""
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                ""
+              ]
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "button",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ]
+            ]
+          ]
+        },
+        "return": {
+          "tag": "input",
+          "expanded": "true",
+          "active": [
+            "input",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "button",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ]
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                ""
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "input",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "input",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": null,
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "hydrate",
+        "textarea": true,
+        "autoFocus": true,
+        "hydrate": true
+      },
+      "frames": {
+        "mount": {
+          "tag": "textarea",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": []
+        },
+        "focus": {
+          "tag": "textarea",
+          "expanded": "true",
+          "active": [
+            "textarea",
+            "focus-owner-field"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "focus",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ]
+          ]
+        },
+        "outside": {
+          "tag": "textarea",
+          "expanded": "false",
+          "active": [
+            "button",
+            "outside"
+          ],
+          "events": [
+            [
+              "blur",
+              [
+                "div",
+                ""
+              ],
+              [
+                "textarea",
+                "focus-owner-field"
+              ],
+              [
+                "button",
+                "outside"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      },
+      "ssr": {
+        "autofocus": true,
+        "active": [
+          "button",
+          "outside"
+        ]
+      },
+      "sameOnHydrate": true,
+      "diagnostics": []
+    }
+  ]
+}

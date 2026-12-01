@@ -6690,15 +6690,20 @@
         },
         {
           "id": "editor-mount-focus",
-          "title": "Mount autofocus and the inherited focus callback in Cascader",
-          "state": "partial",
+          "title": "Mount autofocus and inherited focus and blur callbacks",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
             "src/lib/cascader/cascader.types.ts",
-            "tests/reference/ant-design-dependent-select-editor-focus-observation.json"
+            "tests/reference/ant-design-dependent-select-editor-focus-observation.json",
+            "src/lib/select/select-editor-focus.dom.ts",
+            "tests/reference/ant-design-cascader-focus-events-reference.json",
+            "tests/browser/popup/dependent-select-editor-focus.spec.ts",
+            "tests/package/popup/dependent-select-editor-focus.ssr.test.ts",
+            "docs/reference/components/cascader.md"
           ],
-          "note": "Seven repeated React and Svelte captures cover default and replacement editors, author precedence, a disabled control, the children trigger, defaultOpen, and a false-to-true update. React moves focus from a focused outside button on mount and reports the initial onOpenChange(true) before onFocus, including with defaultOpen. The Svelte baseline emits the autofocus attribute while focus stays outside. Changing the property on either mounted field toggles the attribute with no focus transfer. The Svelte capture uses the existing editor onfocus callback."
+          "note": "Seven mount profiles and ten event sequences against repeated official React UMD captures cover native and replaced editors, an authored trigger, default and controlled opening, disabled input, live autofocus changes, replacement, and hydration. The initial open request precedes onFocus even with a visible defaultOpen panel. The real trigger receives focusin and focusout. Popup focus emits the selector blur and keeps the list open, including when the popup is nested in the trigger. Native editor hooks retain their receivers and order. The package keeps its hidden server shell and adopts the parsed textarea without stealing outside focus. The shared editor commit also serves Select, AutoComplete, and TreeSelect."
         },
         {
           "id": "selector-affixes",
@@ -16846,8 +16851,8 @@
             "tests/package/tree-select/tree-select-trigger.ssr.test.ts",
             "src/lib/select/select-editor-focus.dom.ts",
             "tests/reference/ant-design-dependent-select-editor-focus-observation.json",
-            "tests/browser/tree-select/tree-select-editor-focus.spec.ts",
-            "tests/package/tree-select/tree-select-editor-focus.ssr.test.ts",
+            "tests/browser/popup/dependent-select-editor-focus.spec.ts",
+            "tests/package/popup/dependent-select-editor-focus.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
           "note": "ShowAction focus открывает перед onFocus; click/[] сохраняют pointer opening. AutoFocus/tabIndex имеют native autofocus/tabindex overrides. MaxLength, как в Source TreeSelect, не ограничивает поиск; lowercase maxlength продолжает задавать native limit. OnInputKeyDown получает INPUT, onKeyDown/up/focus/blur/mouse/click — DOM-корень DIV. Native lowercase handlers сохраняют input currentTarget и отмену built-in через onkeydown.preventDefault; Source input hook preventDefault не отменяет выбор, stopPropagation останавливает root handler. Keyboard close и outside dismiss откладываются после root key/blur callback; повторный Enter заблокирован до keyup/blur, Enter/Space кнопки очистки не передаются root keydown, pending close отменяется при unmount. 21 неизменённый UMD6.6.8 сценарий /99 отдельных settled keydown/keyup и pointer/focus actions, 6 DOM-free SSR случаев, strict hydration, controlled open acceptance/rejection и reactive props. SSR DOM projection выполняется в inert host, чтобы browser autofocus не менял результат. Seven repeated React profiles also verify mount focus with another control already focused, the same editor on updates, native and authored priority, disabled and replacement-root cases, and the initial open request before onFocus with defaultOpen. The package retains the hidden SSR shell, and strict hydration keeps the focused outside control and the parsed textarea with its autofocus attribute."

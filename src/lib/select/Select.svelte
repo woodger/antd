@@ -268,8 +268,10 @@
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
   let inputSlot = $derived(!rootSlot && components?.input);
-  let editorAutoFocus = $derived(selectEditorAutofocus(autoFocus, attributes, ownComponentProps(inputSlot)));
-  const commitEditorAutofocus = createSelectEditorAutofocus();
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, Object.hasOwn(attributes, 'autofocus'), ownComponentProps(inputSlot)
+  ));
+  const { commit: commitEditorAutofocus } = createSelectEditorAutofocus();
   let reference = $derived(rootSlot ? selectComponentNativeElement(customRoot?.registration) : defaultReference);
   let control = $derived((rootSlot ? selectComponentInputElement(customRoot?.registration)
     : inputSlot ? selectComponentInputElement(customInput?.registration) : defaultControl) as HTMLInputElement | undefined);

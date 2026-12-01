@@ -315,9 +315,14 @@ export interface CascaderProps<
     /** Replaces the editor inside the standard control. */
     input?: SelectInputComponent<EditorElement>;
   };
+  /** Focuses a newly mounted editor. Editor props can supply their own native autofocus. */
   autoFocus?: boolean;
   showAction?: ('focus' | 'click')[];
   onInputKeyDown?: (event: KeyboardEvent) => void;
+  /** Focus at the selector or custom trigger. */
+  onFocus?: (event: FocusEvent) => void;
+  /** Blur at the selector or custom trigger. */
+  onBlur?: (event: FocusEvent) => void;
   tabIndex?: number;
   /** Inherited selector option. An authored editor can set its own native maxlength. */
   maxLength?: number;

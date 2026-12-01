@@ -39,7 +39,7 @@
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
-    createSelectEditorAutofocus, selectEditorAutofocusAttributes
+    createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
   import { connectTreeSelectComponentOverflow } from './tree-select-component-overflow.dom';
   import { createTreeSelectComponentAnchor } from './tree-select-component-anchor.dom';
@@ -345,26 +345,15 @@
   let root = $derived(rootSlot ? customRoot && rootNode(customRoot.registration) : defaultRoot);
   let editor = $derived(rootSlot ? undefined : inputSlot
     ? customInput && inputNode(customInput.registration) : defaultEditor);
-  let editorAutoFocus = $derived(attributes.autofocus != null
-    || inputOwnProps && Object.hasOwn(inputOwnProps, 'autofocus') ? null : autoFocus);
-  const commitEditorAutofocus = createSelectEditorAutofocus();
-  let initialEditorFrame = true;
-  let initialFocusTarget: TreeSelectEditorElement | undefined;
+  let editorAutoFocus = $derived(selectEditorAutofocus(
+    autoFocus, attributes.autofocus != null, inputOwnProps
+  ));
+  const mountFocus = createSelectEditorAutofocus();
   $effect(() => {
     const target = editor;
     const setting = editorAutoFocus;
     const replacement = Boolean(rootSlot);
-    untrack(() => {
-      // rc-select reports mount focus against the initially closed view.
-      initialFocusTarget = initialEditorFrame ? target : undefined;
-      if (target || replacement) initialEditorFrame = false;
-      try {
-        commitEditorAutofocus(target, setting);
-      }
-      finally {
-        initialFocusTarget = undefined;
-      }
-    });
+    untrack(() => mountFocus.commit(target, setting, replacement));
   });
   let editorContainer = $derived(inputSlot && customInput && 'inputElement' in customInput.registration
     ? customInput.registration.nativeElement ?? editor : editor);
@@ -827,7 +816,7 @@
     focused = true;
     if (!blocked) {
       if (showAction?.includes('focus')) {
-        requestOpen(true, false, event.target === initialFocusTarget ? false : undefined);
+        requestOpen(true, false, mountFocus.isInitialFocus(event.target) ? false : undefined);
       }
       onFocus?.(event);
     }

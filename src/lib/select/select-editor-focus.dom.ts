@@ -3,10 +3,10 @@
 /** A native attribute or an editor's own props retain control of autofocus (null). */
 export function selectEditorAutofocus(
   autoFocus: boolean | undefined,
-  attributes: object,
+  nativeHasPriority: boolean,
   own?: object
 ) {
-  if (Object.hasOwn(attributes, 'autofocus') || own && Object.hasOwn(own, 'autofocus')) {
+  if (nativeHasPriority || own && Object.hasOwn(own, 'autofocus')) {
     return null;
   }
   return autoFocus;
@@ -20,9 +20,17 @@ export function selectEditorAutofocusAttributes(autoFocus: boolean | undefined |
 /** Separate the editor's initial focus from attribute changes on the same node. */
 export function createSelectEditorAutofocus() {
   let previous: { editor: HTMLElement; value: boolean | undefined | null } | undefined;
+  let initialFrame = true;
+  let initialTarget: HTMLElement | undefined;
 
   /** Focus a newly connected editor once and respect parsed server autofocus. */
-  return function commit(editor: HTMLElement | undefined, autoFocus: boolean | undefined | null) {
+  function commit(
+    editor: HTMLElement | undefined,
+    autoFocus: boolean | undefined | null,
+    hasCustomTrigger = false
+  ) {
+    const initial = initialFrame;
+    if (editor || hasCustomTrigger) initialFrame = false;
     if (!editor?.isConnected || !editor.matches('input, textarea, button, select')) {
       previous = undefined;
       return;
@@ -37,7 +45,21 @@ export function createSelectEditorAutofocus() {
       return;
     }
     if (autoFocus && !editor.hasAttribute('autofocus')) {
-      editor.focus();
+      const previousTarget = initialTarget;
+      initialTarget = initial ? editor : undefined;
+      try {
+        editor.focus();
+      }
+      finally {
+        initialTarget = previousTarget;
+      }
     }
-  };
+  }
+
+  /** Identifies the synchronous focus event that uses the initially closed selector view. */
+  function isInitialFocus(target: EventTarget | null) {
+    return target === initialTarget;
+  }
+
+  return { commit, isInitialFocus };
 }
