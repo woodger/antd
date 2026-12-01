@@ -28,11 +28,16 @@ export interface PaginationSizeChangerInfo {
 export type PaginationSizeChangerOption = SelectOption<number | string>
   | (Partial<SelectOption<number | string>> & Record<string, unknown>);
 
-/** The numeric size and the selected option come from the built-in Select. */
+type PaginationSizeCallbacks = Pick<
+  SelectProps<number, undefined, PaginationSizeChangerOption>,
+  'onValueChange' | 'onSelect' | 'onDeselect'
+>;
+
+/** The built-in Select can use labeled values while the pager reports numeric sizes. */
 export interface PaginationSizeChangerProps extends Omit<
-  Partial<SelectProps<number, undefined, PaginationSizeChangerOption>>,
-  'onChange'
-> {
+  Partial<SelectProps<number, undefined, PaginationSizeChangerOption, boolean>>,
+  keyof PaginationSizeCallbacks | 'onChange'
+>, PaginationSizeCallbacks {
   onChange?: (value: number, option: PaginationSizeChangerOption | undefined) => void;
 }
 

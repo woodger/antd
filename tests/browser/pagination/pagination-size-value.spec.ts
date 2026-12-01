@@ -1,15 +1,21 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-pagination-size-value-reference.json' with { type: 'json' };
+import labeledReference from '../../reference/ant-design-pagination-labeled-size-reference.json'
+  with { type: 'json' };
 import type { PaginationSizeValueCase } from '../fixtures/PaginationSizeValueFixture.svelte';
 import { expect, test } from '../test';
 
 test.use({ viewport: reference.reference.viewport, locale: 'en-US', timezoneId: 'UTC' });
 
 const editor = (page: Page) => page.locator('.probe-pager [role="combobox"]');
-type SourceFrame = typeof reference.samples[number]['frames'][number];
-
 const numericCallbacks = new Set(['active', 'select-change', 'select']);
-const samples = reference.samples.filter(({ sample }) => sample.local !== 'labeled');
+const samples = [
+  ...reference.samples.filter(({ sample }) => sample.local !== 'labeled'),
+  ...labeledReference.counterpart,
+  labeledReference.primitive
+];
+type SourceFrame = (typeof samples)[number]['frames'][number];
+const searchProfiles = new Set(['labeled-provider', labeledReference.nativePrimitive.profile.id]);
 
 /** Opens the public package fixture with its original provider and local Select records. */
 async function open(page: Page, profile: PaginationSizeValueCase) {
@@ -66,10 +72,13 @@ function readFrame(page: Page) {
 function sizeNotifications(events: SourceFrame['events']) {
   const notifications: unknown[][] = events.map(event => {
     const [name, value, ...data] = event;
-    if (typeof name === 'string' && numericCallbacks.has(name) && typeof value === 'string') {
-      return [name, Number(value), ...data];
+    if (typeof name !== 'string' || !numericCallbacks.has(name)) {
+      return event;
     }
-    return event;
+
+    const key = value !== null && typeof value === 'object' && 'value' in value
+      ? value.value : value;
+    return typeof key === 'string' || typeof key === 'number' ? [name, Number(key), ...data] : event;
   });
   const selectedAt = notifications.findIndex(([name]) => name === 'select-change' || name === 'select');
   if (selectedAt !== -1) {
@@ -90,7 +99,17 @@ function expectedFrame(
       events: frame.step === 'clear' ? [['clear']] : [['active', null], ['open', false]]
     };
   }
-  return { ...frame, label, events: sizeNotifications(frame.events) };
+  const events = sizeNotifications(frame.events);
+  if (frame.step === 'choose' && searchProfiles.has(profile.id)) {
+    // The primitive baseline closes before reporting the active option after search resets.
+    const nativeChoice = labeledReference.nativePrimitive.frames.find(state => state.step === 'choose');
+    if (!nativeChoice) throw new Error('Missing the primitive search selection capture');
+
+    const nativeClose = nativeChoice.events.slice(-2);
+    expect(events.slice(-2).reverse()).toEqual(nativeClose);
+    events.splice(-2, 2, ...nativeClose);
+  }
+  return { ...frame, label, events };
 }
 
 for (const { sample, frames } of samples) {

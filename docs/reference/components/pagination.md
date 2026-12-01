@@ -109,10 +109,21 @@ its main `onChange`, then the Select callbacks. The Svelte
 `onValueChange` also reports a repeated selection and runs before the
 Select `onChange`. Pagination's size takes precedence over size in
 Select props. `components.sizeChanger` receives a Snippet with `value`,
-`disabled`, `class`, `options`, and `onChange`. Some advanced React
-Select props are still pending in Svelte Select.
+`disabled`, `class`, `options`, and `onChange`.
 [React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
 [Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
+
+`showSizeChanger.labelInValue` gives the built-in Select a labeled value.
+Pagination reads the selected key before calculating the page range. The page
+size and callbacks still use numbers, and the callbacks receive the original
+option data. The React 6.6.8 built-in changer produces a `NaN` range for labeled
+values and for array selections in `multiple` or `tags` mode. The Svelte changer
+accepts one size at a time. The comparison uses a React `components.sizeChanger`
+that supplies a labeled value and converts the key before updating Pagination.
+On a choice made after searching, the Svelte selector reports closing before
+reporting the active option from the reset search. The measurements include
+the same order with a plain key before labeled values were added.
+[Labeled size measurements](../../../tests/reference/ant-design-pagination-labeled-size-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic
 `classNames` and `styles`, `showSizeChanger`, and
@@ -164,7 +175,7 @@ where it has no effect on the built-in Select or its stylesheet.
 Svelte includes the field in the custom size changer Snippet's info.
 [Size changer prefix reference](../../../tests/browser/fixtures/ant-design-pagination-select-prefix-reference.json)
 
-React-specific components and development warnings remain pending.
+React development diagnostics are recorded in the comparison measurements.
 Regular disabled behavior, native button navigation, focus
 restoration when next becomes disabled, and SSR without DOM, media
 queries, or timers are preserved.

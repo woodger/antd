@@ -1,6 +1,7 @@
 <script module lang="ts">
   type SizeChanger = boolean | 'empty' | 'provider' | 'local' | 'disabled' | 'enabled'
-    | 'clear' | 'no-options' | 'strings' | 'mapped' | 'mapped-provider' | 'mapped-invalid';
+    | 'clear' | 'no-options' | 'strings' | 'mapped' | 'mapped-provider' | 'mapped-invalid'
+    | 'labeled' | 'labeled-mapped' | 'labeled-mapped-provider';
 
   export interface PaginationSizeValueCase {
     id: string;
@@ -39,7 +40,8 @@
 
     const inherited = name.endsWith('provider');
     const prefix = inherited ? 'Provider' : 'Local';
-    const mapped = name.startsWith('mapped');
+    const mapped = name.includes('mapped');
+    const labeled = name.startsWith('labeled');
     const stringKeys = name === 'strings';
     const options = [
       { value: stringKeys ? '10' : 10, label: `${prefix} ten` },
@@ -55,10 +57,13 @@
       options: name === 'no-options' ? [] : mapped ? rows : options,
       fieldNames: mapped ? { value: 'size', label: 'caption' } : undefined,
       ...disabled,
+      ...(labeled ? { labelInValue: true } : {}),
       'aria-label': inherited ? 'Provider size' : 'Local size',
       class: inherited ? 'provider-control' : 'local-control',
       ...(name === 'clear' ? { allowClear: true } : {}),
-      ...(profile.search ? { showSearch: { optionFilterProp: 'label', onSearch: reportSearch } } : {}),
+      ...(profile.search && {
+        showSearch: { optionFilterProp: mapped ? 'caption' : 'label', onSearch: reportSearch }
+      }),
       onOpenChange: reportOpen,
       onSelect: reportSelect,
       onValueChange: reportValue,

@@ -4406,7 +4406,22 @@
             "tests/package/pagination/pagination-size-value.ssr.test.ts",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-pagination 1.4.0. Two byte-identical captures cover 22 browser profiles with 62 frames and 22 DOM-free SSR profiles. Local true uses the default Select, false hides it, a local record wins, and omission inherits the provider's record. Numeric strings in value or mapped fields update the size, clamp the current page, and work with a controlled owner. The callbacks receive numeric sizes and keep the original option fields. The built-in Select still compares distinct raw keys. Clearing and unusable string keys preserve the pager state. The React ledger records NaN for a clear, a nonnumeric option, and labelInValue selection. The typed Svelte configuration still limits selection to scalar keys."
+          "note": "Ant Design 6.6.8 and rc-pagination 1.4.0. Two byte-identical captures cover 22 browser profiles with 62 frames and 22 DOM-free SSR profiles. Local true uses the default Select, false hides it, a local record wins, and omission inherits the provider's record. Numeric strings in value or mapped fields update the size, clamp the current page, and work with a controlled owner. The callbacks receive numeric sizes and keep the original option fields. The built-in Select still compares distinct raw keys. Clearing and unusable string keys preserve the pager state. The React ledger records NaN for a clear, a nonnumeric option, and labelInValue selection. The labeled-value feature records the working comparison separately."
+        },
+        {
+          "id": "labeled-size-option",
+          "title": "Delegated labelInValue and numeric page size calculation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/pagination/pagination.types.ts",
+            "tests/reference/ant-design-pagination-labeled-size-reference.json",
+            "tests/browser/pagination/pagination-size-value.spec.ts",
+            "tests/package/pagination/pagination-size-value.ssr.test.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Ant Design 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d and rc-pagination 1.4.0. Two matching React captures preserve the NaN range and warnings from the built-in labelInValue, multiple and tags cases. A public components.sizeChanger counterpart supplies a labeled value to Select and sends its numeric key to Pagination. Four replays cover numeric and mapped string keys, repeated selection, rejection by a controlled owner and inherited search. Svelte keeps its numeric binding and callbacks, preserves the raw option and works during SSR. Search reset reports active after close in Svelte, confirmed twice on the plain-key baseline at 580b359b."
         },
         {
           "id": "render-semantic",
@@ -4444,13 +4459,15 @@
         },
         {
           "id": "advanced-api",
-          "title": "Full Select props and React-specific API",
-          "state": "missing",
+          "title": "Delegated Select modes and React development diagnostics",
+          "state": "partial",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/pagination/pagination.types.ts",
+            "tests/reference/ant-design-pagination-labeled-size-reference.json",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Расширенные ещё не перенесённые Select props и React-specific components/dev warnings остаются открытыми. Native nav, snippets/handlers, bind API, число/option normalization и мобильный size changer являются сохранёнными Svelte adaptations; v1-ready не означает полный React API."
+          "note": "The built-in changer delegates the Svelte single Select props, supports labeled values, and owns the selected numeric page size. The raw multiple and tags profiles pass arrays through rc-pagination and produce a NaN page size and range. The public changer keeps its single-size contract. Custom components use the sizeChanger Snippet. React development diagnostics remain a framework boundary. Native navigation, bindable numeric state, normalization and mobile size changer remain the documented Svelte contracts."
         },
         {
           "id": "size-changer-prefix",
