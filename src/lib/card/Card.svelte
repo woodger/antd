@@ -62,7 +62,9 @@
   let mergedVariant = $derived(variantContext.variant);
   let hasGrid = $derived(containGrid ?? detectedGrid);
   let tabs = $derived(cardTabItems(tabList));
-  let retainedNestedTabKey = $state<string>();
+  const controlledTabKey = $derived(providedActiveTabKey ?? tabProps.activeKey);
+  let retainedTabKey = $state<string>();
+  let active = true;
   let info = $derived(
     {
       props: {
@@ -79,7 +81,7 @@
         variant: mergedVariant as CardProps['variant'],
         containGrid,
         tabList,
-        activeTabKey,
+        activeTabKey: providedActiveTabKey,
         defaultActiveTabKey,
         tabBarExtraContent,
         tabProps,
@@ -120,32 +122,33 @@
     if (node)
       untrack(() => focus.update(node, node, busy));
   });
-  onDestroy(() => focus.destroy());
+  onDestroy(() => {
+    active = false;
+    focus.destroy();
+  });
 
-  $effect(() => {
-    const nestedKey = tabProps.activeKey;
-    if (!tabList || providedActiveTabKey !== undefined) {
-      retainedNestedTabKey = undefined;
+  $effect.pre(() => {
+    const key = controlledTabKey;
+    if (!tabList) {
+      retainedTabKey = undefined;
     }
-    else if (nestedKey !== undefined) {
-      retainedNestedTabKey = nestedKey;
+    else if (key !== undefined) {
+      retainedTabKey = key;
     }
   });
 
-  /** Retains the last accepted nested key when its owner releases control. */
+  /** Uses the last accepted key as the fallback for the mounted Tabs. */
   function readTabKey() {
-    if (providedActiveTabKey !== undefined) {
-      return activeTabKey;
-    }
-    return tabProps.activeKey ?? retainedNestedTabKey ?? activeTabKey;
+    return controlledTabKey ?? retainedTabKey;
   }
 
-  /** Publishes a top-level binding before onTabChange without replacing the nested owner. */
+  /** Publishes the binding request and keeps accepted uncontrolled selections for these Tabs. */
   function writeTabKey(key: string | undefined) {
-    if (providedActiveTabKey !== undefined || tabProps.activeKey === undefined) {
-      retainedNestedTabKey = undefined;
-    }
+    const controlled = controlledTabKey !== undefined;
     activeTabKey = key;
+    if (active && !controlled && tabList && providedActiveTabKey === undefined && activeTabKey === key) {
+      retainedTabKey = key;
+    }
   }
 </script>
 

@@ -1,0 +1,698 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTabs": "1.13.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "controls": {
+    "set nested beta": "#owner-set",
+    "set top gamma": "#owner-top-set",
+    "release top": "#owner-top-release",
+    "release nested": "#owner-release",
+    "toggle tabs": "#owner-toggle"
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "top-reject",
+        "top": "alpha",
+        "nested": "gamma",
+        "actions": [
+          "Beta",
+          "Beta",
+          "Alpha",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Alpha",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "alpha"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "gamma"
+            ],
+            [
+              "change",
+              0,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "top-release-after-request",
+        "top": "beta",
+        "defaultKey": "gamma",
+        "actions": [
+          "Alpha",
+          "release top",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "selected": "Beta",
+        "top": "beta",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "selected": "Beta",
+          "top": "beta",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "alpha"
+            ],
+            [
+              "change",
+              0,
+              "alpha"
+            ]
+          ]
+        },
+        {
+          "action": "release top",
+          "selected": "Beta",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Gamma",
+          "selected": "Gamma",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "gamma"
+            ],
+            [
+              "change",
+              0,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "top-priority",
+        "top": "alpha",
+        "nested": "gamma",
+        "actions": [
+          "set nested beta",
+          "set top gamma",
+          "Beta",
+          "release top",
+          "release nested",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "set nested beta",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "set top gamma",
+          "selected": "Gamma",
+          "top": "gamma",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Beta",
+          "selected": "Gamma",
+          "top": "gamma",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "release top",
+          "selected": "Beta",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "release nested",
+          "selected": "Beta",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "selected": "Alpha",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "alpha"
+            ],
+            [
+              "change",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "empty-top-key",
+        "top": "",
+        "nested": "gamma",
+        "empty": true,
+        "actions": [
+          "Beta",
+          "release top",
+          "Empty key"
+        ]
+      },
+      "initial": {
+        "selected": "Empty key",
+        "top": "",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Empty key",
+          "top": "",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "release top",
+          "selected": "Gamma",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Empty key",
+          "selected": "Gamma",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              ""
+            ],
+            [
+              "change",
+              0,
+              ""
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "top-remount-default",
+        "top": "beta",
+        "defaultKey": "gamma",
+        "actions": [
+          "Alpha",
+          "toggle tabs",
+          "release top",
+          "toggle tabs",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "selected": "Beta",
+        "top": "beta",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "selected": "Beta",
+          "top": "beta",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "alpha"
+            ],
+            [
+              "change",
+              0,
+              "alpha"
+            ]
+          ]
+        },
+        {
+          "action": "toggle tabs",
+          "selected": null,
+          "top": "beta",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "release top",
+          "selected": null,
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "toggle tabs",
+          "selected": "Gamma",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Beta",
+          "selected": "Beta",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "local-remount-default",
+        "defaultKey": "gamma",
+        "actions": [
+          "Beta",
+          "toggle tabs",
+          "toggle tabs",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "selected": "Gamma",
+        "top": "none",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Beta",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "toggle tabs",
+          "selected": null,
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "toggle tabs",
+          "selected": "Gamma",
+          "top": "none",
+          "body": true,
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "selected": "Alpha",
+          "top": "none",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "alpha"
+            ],
+            [
+              "change",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "top-accept-and-replace",
+        "top": "alpha",
+        "accept": true,
+        "update": "change",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Beta",
+          "top": "beta",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "selected": "Gamma",
+          "top": "gamma",
+          "body": true,
+          "events": [
+            [
+              "click",
+              1,
+              "gamma"
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-accept",
+        "top": "alpha",
+        "binding": true,
+        "accept": true,
+        "update": "binding",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Beta",
+          "top": "beta",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "selected": "Gamma",
+          "top": "gamma",
+          "body": true,
+          "events": [
+            [
+              "click",
+              1,
+              "gamma"
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-reject",
+        "top": "alpha",
+        "binding": true,
+        "accept": false,
+        "update": "binding",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "selected": "Alpha",
+          "top": "alpha",
+          "body": true,
+          "events": [
+            [
+              "click",
+              1,
+              "gamma"
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-removes-card",
+        "top": "alpha",
+        "binding": true,
+        "accept": true,
+        "update": "binding",
+        "remove": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "initial": {
+        "selected": "Alpha",
+        "top": "alpha",
+        "body": true,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "selected": null,
+          "top": null,
+          "body": false,
+          "events": [
+            [
+              "click",
+              0,
+              "beta"
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -6,5 +6,7 @@ const target = document.getElementById('root');
 if (!target) {
   throw new Error('Missing Card tab ownership fixture target');
 }
-const binding = new URLSearchParams(location.search).has('binding');
-mount(Fixture, { target, props: { binding } });
+const query = new URLSearchParams(location.search);
+const binding = query.has('binding');
+const profile = query.get('profile') ?? undefined;
+mount(Fixture, { target, props: { binding, profile } });

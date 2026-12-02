@@ -25,6 +25,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 - Keep Tabs selection under the owner's control and deliver callbacks for the initiating activation.
+- Honor Card's top-level tab key and retain the accepted selection until the tabs remount.
 
 ## [0.1.4]
 
