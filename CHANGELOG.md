@@ -21,6 +21,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply locale order and year formats to DatePicker and RangePicker calendar headings.
 - Honor calendar navigation bounds and retain explicit opening views in date pickers.
 - Keep Calendar selection callbacks consistent through synchronous owner updates.
+- Keep Tooltip, Popover, and Popconfirm callbacks with the visibility request or action that began them.
 
 ## [0.1.4]
 

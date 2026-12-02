@@ -1,15 +1,17 @@
 // Ties the execution of the confirmation to the specific opening of the card.
 export function createPopconfirmAction(getSession: () => object | null, handlers: {
-  onSuccess: () => void;
+  prepareSuccess: () => () => void;
   onError: (error: unknown) => void;
 }) {
-  let active = $state.raw<{ session: object; }>();
+  let active = $state.raw<{ session: object; complete: () => void; }>();
   let disposed = false;
 
+  /** Checks that the task still belongs to the displayed confirmation. */
   function isCurrent(task: NonNullable<typeof active>) {
     return !disposed && active === task && getSession() === task.session;
   }
 
+  /** Releases the pending state before publishing the current task's result. */
   function finish(task: NonNullable<typeof active>, success: boolean, error?: unknown) {
     if (!isCurrent(task)) {
       return;
@@ -17,7 +19,7 @@ export function createPopconfirmAction(getSession: () => object | null, handlers
 
     active = undefined;
     if (success) {
-      handlers.onSuccess();
+      task.complete();
     }
     else {
       handlers.onError(error);
@@ -30,13 +32,16 @@ export function createPopconfirmAction(getSession: () => object | null, handlers
     },
     /** Returns the control of the button after the action is started or its synchronous completion. */
     run(action: () => void | PromiseLike<unknown>, afterAction?: () => void): void | Promise<void> {
-      const session = getSession();
-
-      if (disposed || !session || active && isCurrent(active)) {
+      if (disposed) {
         return;
       }
 
-      const task = { session };
+      const session = getSession();
+      if (!session || active && isCurrent(active)) {
+        return;
+      }
+
+      const task = { session, complete: handlers.prepareSuccess() };
       active = task;
       let result: void | PromiseLike<unknown>;
 

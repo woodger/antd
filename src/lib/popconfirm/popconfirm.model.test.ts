@@ -10,7 +10,10 @@ function setup() {
   });
   const model = createPopconfirmAction(
     () => session,
-    { onSuccess: () => results.push('confirmed'), onError: (error) => results.push(error) }
+    {
+      prepareSuccess: () => () => results.push('confirmed'),
+      onError: (error) => results.push(error)
+    }
   );
 
   return {

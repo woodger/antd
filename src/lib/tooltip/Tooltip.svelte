@@ -217,12 +217,13 @@
         return;
       }
 
+      const notifyOpen = onOpenChange;
       // When attached to an existing node, state belongs to its owner.
       if (!external) {
         uncontrolledOpen = next;
         open = next;
       }
-      onOpenChange?.(next);
+      notifyOpen?.(next);
     }
 
     if (delay !== 0) {

@@ -591,17 +591,26 @@
       }
 
       if (next !== rawOpen) {
+        const notifyOpen = onOpenChange;
         uncontrolledOpen = next;
         open = next;
-        onOpenChange?.(next);
+        notifyOpen?.(next);
       }
+
+      // The binding or notification can remove the trigger and its surface.
+      if (!active || !next) {
+        return;
+      }
+
       // A rejected open request must leave the next click free to open the panel.
-      if (next && !visible) {
+      if (!visible) {
         clicked = false;
         focusOnShow = false;
+        return;
       }
+
       const surface = activePopup;
-      if (next && visible && displayed && focusOnShow && surface && !surface.inert) {
+      if (displayed && focusOnShow && surface && !surface.inert) {
         focusOnShow = false;
         focusPopover(surface);
       }
@@ -696,16 +705,19 @@
       if (visible && clickToHide) {
         dismiss('trigger');
       }
-      else if (!visible && show) showByClick(event);
-      if (sourceTouch) touched = false;
-      return;
+      else if (!visible && show) {
+        showByClick(event);
+      }
     }
-
-    if (clicked || visible && (sourceTrigger || !wanted())) {
+    else if (clicked || visible && (sourceTrigger || !wanted())) {
       dismiss('trigger');
     }
-    else if (show) showByClick(event);
-    if (sourceTouch) touched = false;
+    else if (show) {
+      showByClick(event);
+    }
+    if (active && sourceTouch) {
+      touched = false;
+    }
   }
 
   function showByClick(event?: MouseEvent) {
@@ -827,6 +839,9 @@
     dismissed = true;
     focusOnShow = false;
     request(false);
+    if (!active) {
+      return;
+    }
     if (visible) {
       ({ clicked, dismissed, focusOnShow } = previous);
       return;

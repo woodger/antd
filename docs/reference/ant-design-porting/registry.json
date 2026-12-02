@@ -22829,6 +22829,20 @@
           "note": "Popover передаёт числовой уровень триггеру и содержимому. Вложенная панель получает слой владельца плюс 100 с учётом явного zIndex, темы и приоритета root styles. Браузерная сверка включает Popover в Modal и Popover с дочерними Dropdown, Menu и Tooltip."
         },
         {
+          "id": "visibility-callback-owner",
+          "title": "Запрос видимости и завершение работы удалённого Popover",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Общий UMD-набор подтверждает исходный onOpenChange при изменении bind:open, присоединении обработчика и удалении Popover. Удаление из bind:open или onOpenChange отменяет отложенный callback и работу с фокусом или состоянием отключённой панели."
+        },
+        {
           "id": "open-change-motion",
           "title": "Завершение смены видимости и CSS-анимация",
           "state": "supported",
@@ -25922,6 +25936,20 @@
             "tests/package/popup/z-index-context.ssr.test.ts"
           ],
           "note": "Контекст Tooltip доступен триггеру и popup. Вложенный слой, явный ноль, базовый токен темы и перенос DOM проверены по исходным профилям. Для встроенных TooltipPopup тот же расчёт применяется без повторного смещения."
+        },
+        {
+          "id": "visibility-callback-owner",
+          "title": "Запрос видимости Tooltip при изменении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Два совпавших UMD-прогона общего набора дают 13 профилей и 22 действия. При замене или удалении Tooltip в bind:open запрос завершает исходный onOpenChange. Следующий клик использует актуальный обработчик. Отложенный hover берёт текущий обработчик при выполнении таймера. При удалении завершение видимости отменяется."
         },
         {
           "id": "open-change-motion",
@@ -29508,6 +29536,21 @@
             "tests/package/popup/z-index-context.ssr.test.ts"
           ],
           "note": "Popconfirm разрешает и передаёт уровень через Popover. Сверены вложенный Popconfirm, потомки в description и явные overrides, включая нулевой контекст родителя."
+        },
+        {
+          "id": "visibility-callback-owner",
+          "title": "Получатель событий открытия, отмены и подтверждения Popconfirm",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popconfirm/popconfirm.model.svelte.ts",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Ant Design 6.6.8. Запрос видимости фиксирует onOpenChange перед записью bind:open. Cancel сохраняет исходные onCancel и совместимый onClick после синхронной смены или удаления владельца. Синхронный успех и успешный Promise одной открытой карточки используют обработчик закрытия от начала подтверждения. Устаревшие задачи по-прежнему отменяются. В raw случае Cancel с синхронным обновлением React afterOpenChange(false) предшествует onCancel. Svelte сохраняет завершение после tick и обоих callbacks кнопки."
         },
         {
           "id": "open-change-motion",

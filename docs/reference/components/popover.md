@@ -47,6 +47,11 @@ Child handlers are preserved. Without explicit `showAction` or
 `hideAction`, `preventDefault` in the child's `onclick` cancels
 opening by click.
 
+Visibility requests retain the `onOpenChange` listener through
+synchronous changes made by the `bind:open` setter. Removing
+Popover during the request ends its popup and focus work.
+[Tooltip visibility requests](./tooltip.md)
+
 Without component config, `trigger` defaults to
 `['hover', 'focus']`. It accepts `click`, `hover`, `focus`,
 `contextMenu`, arrays of these, and an empty array for

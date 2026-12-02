@@ -96,9 +96,20 @@ Only the cancel button calls `onCancel(event)`. Escape, outside click,
 and another trigger click change visibility through `onOpenChange`
 without calling `onCancel`.
 
+Cancel requests closure, calls `onCancel`, and then calls the
+compatible `cancelButtonProps.onClick`. The action keeps its
+callbacks when the closure request synchronously updates the owner.
+Success uses the `onOpenChange` listener captured when confirmation
+started, including after a Promise resolves for the same opening.
+[React measurements](../../../tests/reference/ant-design-overlay-owner-reference.json) ·
+[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts)
+
 `afterOpenChange(open)` reports completed visibility changes for the
 outer Popover. `motion.motionName` overrides its default `zoom-big`.
 Duration, reduced motion, and content removal order follow Tooltip.
+During the measured synchronous owner update on Cancel, React can
+report completion before `onCancel`. Svelte reports completion after
+the DOM update and the button callbacks.
 Setting `disabled` on an open Popconfirm closes the card under the
 Svelte contract and calls `afterOpenChange(false)` after closing.
 [Tooltip contract](tooltip.md#opening-and-closing-completion)
