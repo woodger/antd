@@ -30,11 +30,11 @@
   const componentTheme = useComponentTheme('Switch');
   const wave = useWave('Switch', () => resolvedDisabled);
   const form = useForm();
-  const field = useFormField(() => ref);
+  let control = $state<HTMLButtonElement>();
+  const field = useFormField(() => control);
   const initialDefault = untrack(() => props.defaultChecked ?? props.defaultValue ?? false);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   let alive = true;
-  let control = $derived(nativeElement);
   let prefix = $derived(config.getPrefixCls('switch', props.prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefix !== 'ant-switch');
@@ -85,7 +85,7 @@
   });
 
   $effect(() => {
-    const button = nativeElement;
+    const button = control;
     if (!button) {
       return;
     }
@@ -107,12 +107,17 @@
       clearTimeout(reset);
   });
 
+  function setControl(node: HTMLButtonElement | undefined) {
+    control = node;
+    nativeElement = node;
+  }
+
   export function focus(options?: FocusOptions) {
-    control?.focus(options);
+    if (alive) control?.focus(options);
   }
 
   export function blur() {
-    control?.blur();
+    if (alive) control?.blur();
   }
 
   function setChecked(next: boolean) {
@@ -125,13 +130,15 @@
   }
 
   function change(next: boolean, event: SwitchEvent) {
+    // A function binding or callback can synchronously replace or remove the control.
+    const { onCheckedChange, onChange } = props;
     setChecked(next);
-    props.onCheckedChange?.(next);
-    if (alive) props.onChange?.(next, event);
+    onCheckedChange?.call(props, next);
+    onChange?.call(props, next, event);
   }
 
   function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }) {
-    if (resolvedDisabled) {
+    if (!alive || resolvedDisabled) {
       return;
     }
 
@@ -142,21 +149,25 @@
     }
 
     const next = !resolvedChecked;
+    const notify = props.onClick;
     change(next, event);
-    if (alive) props.onClick?.(next, event);
+    notify?.call(props, next, event);
   }
 
   function handleKeyDown(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLButtonElement; }
   ) {
+    if (!alive) return;
+
+    const { onKeyDown, onkeydown } = props;
     // React derives which from keyCode. rc-switch uses those codes for LEFT and RIGHT.
     const code = event.keyCode;
     if (!resolvedDisabled && (code === 37 || code === 39)) {
       change(code === 39, event);
     }
 
-    if (alive) props.onKeyDown?.(event);
-    if (alive) props.onkeydown?.(event);
+    onKeyDown?.call(props, event);
+    onkeydown?.call(props, event);
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLButtonElement; }) {
@@ -202,7 +213,7 @@
 <svelte:document onreset={handleReset} />
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`switch-prefix:${prefix}`} />{/if}<!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and native autofocus.) --><button
   {...attributes}
-  bind:this={nativeElement}
+  bind:this={() => control, setControl}
   data-ant-switch-root
   data-ant-switch-prefix={hasCustomPrefix ? prefix : undefined}
   {@attach wave}

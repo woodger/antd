@@ -430,6 +430,11 @@
     "root": "switch-fixture"
   },
   {
+    "id": "switch-owner",
+    "module": "./SwitchOwnerFixture.svelte",
+    "root": "switch-owner-fixture"
+  },
+  {
     "id": "switch-prefix",
     "module": "./SwitchPrefixFixtures.svelte",
     "root": "switch-prefix-fixture"

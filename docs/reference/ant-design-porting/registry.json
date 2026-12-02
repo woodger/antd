@@ -15472,7 +15472,7 @@
             "tests/package/switch/switch-features.ssr.test.ts",
             "tests/browser/switch/switch-features.spec.ts"
           ],
-          "note": "OnCheckedChange/onChange перед onClick, native MouseEvent/KeyboardEvent с button currentTarget. ArrowLeft задаёт false, ArrowRight true, RTL не меняет значения; повторная стрелка вызывает onChange даже без изменения, как rc-switch. Native keyCode 37/39 соответствует нормализованному React which, включая синтетические events. Затем onKeyDown/native onkeydown; стрелки не вызывают onClick. Внешние изменения/reset не вызывают callbacks, синхронный unmount прекращает последующие handlers."
+          "note": "OnCheckedChange/onChange перед onClick, native MouseEvent/KeyboardEvent с button currentTarget. ArrowLeft задаёт false, ArrowRight true, RTL не меняет значения; повторная стрелка вызывает onChange даже без изменения, как rc-switch. Native keyCode 37/39 соответствует нормализованному React which, включая синтетические events. Затем onKeyDown/native onkeydown; стрелки не вызывают onClick. Внешние изменения/reset не вызывают callbacks. Синхронный unmount сохраняет обработчики уже начатого действия."
         },
         {
           "id": "semantic-config",
@@ -15512,6 +15512,20 @@
             "tools/ant-design-css-recipes.json"
           ],
           "note": "47 правил из закреплённого dist/antd.css, включая reduced motion, без keyframes. Рецепт побайтно сохраняет прежний vendor-файл; меняется только css-variable root selector. Отдельный общий theme/token engine не входит в этот CSS-рецепт."
+        },
+        {
+          "id": "interaction-callback-owner",
+          "title": "Switch input callbacks and native ref through owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/switch/Switch.svelte",
+            "tests/reference/ant-design-switch-owner-reference.json",
+            "tests/browser/fixtures/SwitchOwnerFixture.svelte",
+            "tests/browser/switch/switch-owner.spec.ts",
+            "docs/reference/components/switch.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 12 profiles and 24 actions with controlled rejection and acceptance, local toggles, clicks, Enter, Space and native arrows including RTL. The original onClick or onKeyDown completes when onChange replaces or removes the switch. Svelte additionally verifies the binding setter, onCheckedChange, and the lowercase keydown callback in order with the same native event on the button. The mounted button remains the target of focus and blur through synchronous prop replacement."
         },
         {
           "id": "native-boundary",
