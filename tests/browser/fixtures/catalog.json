@@ -1386,6 +1386,11 @@
     "root": "transfer-fixture"
   },
   {
+    "id": "transfer-owner",
+    "module": "./TransferOwnerFixture.svelte",
+    "root": "transfer-owner-fixture"
+  },
+  {
     "id": "transfer-compound",
     "module": "./TransferCompoundFixtures.svelte",
     "root": "transfer-compound-fixture"

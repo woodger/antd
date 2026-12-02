@@ -16422,6 +16422,22 @@
           "note": "Локальное или controlled выделение с onSelectChange до onChange. Enabled-only ranges, reset anchor при поиске, скрытые выбранные строки сохраняются. Select all/current/invert и deselect работают с исходными порядком и disabled boundaries. Смена data чистит selection без callbacks; undefined освобождает controlled selection в пустое локальное состояние."
         },
         {
+          "id": "operation-callback-owner",
+          "title": "Перенос и удаление через синхронные обновления владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/Transfer.svelte",
+            "src/lib/transfer/TransferAction.svelte",
+            "src/lib/dropdown/Dropdown.svelte",
+            "tests/reference/ant-design-transfer-owner-reference.json",
+            "tests/browser/fixtures/TransferOwnerFixture.svelte",
+            "tests/browser/transfer/transfer-owner.spec.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Два одинаковых захвата React UMD 6.6.8 дали 19 профилей и 42 действия. Move left/right, oneWay row/page/all и custom action сохраняют исходный onChange, порядок ключей и неизвестные targets при замене списка, обработчика или unmount. Custom onClick предшествует актуальному onSelectChange и исходному onChange даже после preventDefault. Очистка локального выделения и выбор одной или всех строк соблюдают порядок source callbacks. При unmount из команды удаления Dropdown обрабатывает focusout без relatedTarget до чтения состояния меню. Отдельный raw профиль показывает TypeError React при освобождении selectedKeys из callback. Native сохраняет пустое выделение и принимает следующий выбор."
+        },
+        {
           "id": "search-render",
           "title": "Case-sensitive search, metadata render и Svelte content",
           "state": "supported",

@@ -29,6 +29,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor controlled Collapse keys and complete disclosure callbacks through synchronous owner updates.
 - Honor controlled Segmented values and restore the checked radio when a request is rejected.
 - Keep Steps callbacks, source indices, and focus through synchronous item updates.
+- Keep Transfer move and removal requests through synchronous selection and action callbacks.
 
 ## [0.1.4]
 

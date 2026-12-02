@@ -40,7 +40,18 @@ controlled `selectedKeys` through
 resets to empty local selection. Disabled rows cannot be toggled or
 moved. Selecting only disabled rows keeps actions disabled. A move
 calls `onSelectChange` with its corresponding side cleared before
-`onChange`. Removing data clears stale local selection without callbacks.
+`onChange`. One-way removal reports a selection change when the target
+list had selected keys, including keys hidden by search. The initiating
+`onChange` receives the requested keys even if `onSelectChange` changes
+the lists or removes Transfer. Item and bulk selection retain the opposite
+list's current selection when updating local state after a synchronous
+owner update. Removing data clears stale local selection without callbacks.
+
+Releasing `selectedKeys` from inside `onSelectChange` starts with empty
+local selection. The React 6.6.8 recording shows a `TypeError` in selection
+filtering during the same release.
+[React traces](../../../tests/reference/ant-design-transfer-owner-reference.json) ·
+[Browser tests](../../../tests/browser/transfer/transfer-owner.spec.ts)
 
 Native checkboxes support Tab and Space. The label toggles the whole
 row. Shift selects a range of enabled rows or clears it if it is
@@ -107,6 +118,9 @@ truthiness check of the returned ReactNode.
 `{ children, disabled, onClick }`. Connect `info.disabled` and
 `info.onClick` to the native control in place of React's
 `cloneElement`. A custom `onClick` runs before the move.
+The requested keys and `onChange` belong to the initiating action.
+The selection notification uses the current `onSelectChange` and the
+current selection of the other list after the custom callback runs.
 `preventDefault` leaves the move intact, as in Ant Design. Additional
 actions render separately. In `oneWay` mode, these are all entries
 after the first. `selectAllLabels` accepts text or a callback returning

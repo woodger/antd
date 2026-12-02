@@ -844,17 +844,22 @@
 
   function handleFocusout(event: FocusEvent) {
     const next = event.relatedTarget;
-    if (closing
-      || !expanded
-      || next instanceof Node && ownsMenuTarget(next)) {
+    if (!active || closing) {
+      return;
+    }
+
+    // Removing the focused popup can dispatch this event before component teardown finishes.
+    if (next === null && !leavingByTab) {
+      dismissedFocusTarget = undefined;
+      return;
+    }
+
+    if (!expanded || next instanceof Node && ownsMenuTarget(next)) {
       return;
     }
 
     const outsideTarget = dismissedFocusTarget;
     dismissedFocusTarget = undefined;
-    if (next === null && !leavingByTab) {
-      return;
-    }
 
     const clickedOutside = outsideTarget && next instanceof Node
       && (next.contains(outsideTarget) || outsideTarget.contains(next));

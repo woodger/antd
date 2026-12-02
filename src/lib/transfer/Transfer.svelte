@@ -5,7 +5,7 @@
 <script lang="ts" generics="RecordType extends object = TransferItem">
   // Manages selection, search, and transfer between two lists. Each list sees its own view of the
   // current keys.
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getTransferPrefixCss } from './transfer-prefix.engine';
@@ -68,6 +68,13 @@
   let selected = $derived(props.selectedKeys ?? localSelected);
   let sourceSelected = $derived(transferSelection(selected, data.left));
   let targetSelected = $derived(transferSelection(selected, data.right));
+  let selectionState = $derived({
+    source: sourceSelected,
+    target: targetSelected,
+    notify: props.onSelectChange
+  });
+  let lastRenderedSelection = untrack(() => selectionState);
+  let active = true;
   let keysSignature = $derived(JSON.stringify([data.left, data.right].map(records =>
     [...new Set(records.map(transferKey))].map(key => [typeof key, String(key)]))));
   let semanticInfo = $derived({ props: { ...props, nativeElement, disabled } });
@@ -103,6 +110,8 @@
   let target = $derived(listProps('right'));
   let attributes = $derived(Object.fromEntries(Object.entries(props).filter(([key]) =>
     key.startsWith('aria-') || key.startsWith('data-'))));
+  let moveToRight = $derived(createMove('right'));
+  let moveToLeft = $derived(createMove('left'));
 
   $effect(() => {
     const controlled = props.selectedKeys;
@@ -121,6 +130,13 @@
       localSelected = [...sourceSelected, ...targetSelected];
     });
   });
+
+  $effect(() => {
+    // A custom action can remove Transfer before the initiating move notifies its selection.
+    lastRenderedSelection = selectionState;
+  });
+
+  onDestroy(() => { active = false; });
 
   function join(parts: (string | undefined | null)[], separator: string) {
     return parts.filter(Boolean).join(separator) || undefined;
@@ -177,9 +193,26 @@
   function updateSelection(direction: TransferDirection, next: TransferKey[], individual = false) {
     const left = direction === 'left' ? next : sourceSelected;
     const right = direction === 'right' ? next : targetSelected;
+    const updateLocal = !individual || props.selectedKeys === undefined;
     props.onSelectChange?.([...left], [...right]);
 
-    if (!individual || props.selectedKeys === undefined) localSelected = [...left, ...right];
+    if (active && updateLocal) {
+      // A synchronous owner update can repartition the opposite side before local state is set.
+      localSelected = direction === 'left'
+        ? [...next, ...targetSelected]
+        : [...sourceSelected, ...next];
+    }
+  }
+
+  function clearSelection(direction: TransferDirection, notifyEmpty = true) {
+    const selection = active ? selectionState : lastRenderedSelection;
+    const { source: selectedSource, target: selectedTarget, notify } = selection;
+    const cleared = direction === 'left' ? selectedSource : selectedTarget;
+    const left = direction === 'left' ? [] : selectedSource;
+    const right = direction === 'right' ? [] : selectedTarget;
+
+    if (active) localSelected = [...left, ...right];
+    if (notifyEmpty || cleared.length) notify?.([...left], [...right]);
   }
 
   function select(
@@ -230,27 +263,30 @@
     anchors[direction] = null;
   }
 
-  function move(direction: TransferDirection) {
-    if (disabled) {
-      return;
-    }
+  function createMove(direction: TransferDirection) {
+    const from = direction === 'right' ? 'left' : 'right';
+    const selectedForMove = from === 'left' ? sourceSelected : targetSelected;
+    const records = data.all;
+    const targetKeys = props.targetKeys ?? [];
+    const notify = props.onChange;
 
-    const left = direction === 'left';
-    const result = transferMove(props.targetKeys ?? [], left ? targetSelected : sourceSelected,
-      data.all, direction);
-    const from: TransferDirection = left ? 'right' : 'left';
-    updateSelection(from, []);
-    props.onChange?.(result.targetKeys, direction, result.moveKeys);
-    anchors[direction] = null;
+    return () => {
+      const result = transferMove(targetKeys, selectedForMove, records, direction);
+      clearSelection(from);
+      notify?.(result.targetKeys, direction, result.moveKeys);
+      anchors[direction] = null;
+    };
   }
 
   function remove(keys: readonly TransferKey[]) {
-    const removed = new Set(keys);
-    localSelected = [...sourceSelected];
+    const moveKeys = [...keys];
+    const removed = new Set(moveKeys);
+    const targets = props.targetKeys ?? [];
+    const nextTargets = targets.filter(key => !removed.has(key));
+    const notify = props.onChange;
 
-    if (targetSelected.length) props.onSelectChange?.([...sourceSelected], []);
-
-    props.onChange?.((props.targetKeys ?? []).filter(key => !removed.has(key)), 'left', [...keys]);
+    clearSelection('right', false);
+    notify?.(nextTargets, 'left', moveKeys);
   }
 
   function search(direction: TransferDirection, value: string) {
@@ -279,8 +315,8 @@
     {rightActive}
     direction={config.direction}
     oneWay={props.oneWay}
-    moveToRight={() => move('right')}
-    moveToLeft={() => move('left')}
+    {moveToRight}
+    {moveToLeft}
   />
   <TransferSection section={target} children={props.children} footer={props.footer} />
 </div>
