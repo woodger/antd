@@ -395,7 +395,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/float-button/float-button.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/float-button/float-button.spec.ts"
@@ -760,7 +760,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/typography/typography.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/typography/typography.spec.ts"
@@ -1907,7 +1907,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/layout/layout.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/layout/layout.spec.ts"
@@ -2442,7 +2442,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/space/space.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/space/space-compact.spec.ts"
@@ -6580,7 +6580,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/cascader.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -7293,7 +7293,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/checkbox/checkbox.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/checkbox/checkbox-group.spec.ts"
@@ -9596,7 +9596,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/form/form.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -12168,7 +12168,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/mentions.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/mentions/mentions.spec.ts"
@@ -12605,7 +12605,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/radio/radio.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/radio/radio-button.spec.ts"
@@ -15603,7 +15603,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/time-picker.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -18245,7 +18245,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/upload/upload.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -19018,7 +19018,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/avatar/avatar.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/avatar/avatar-group.spec.ts"
@@ -19758,7 +19758,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/badge/badge.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/badge/badge-ribbon.spec.ts"
@@ -20162,7 +20162,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/calendar/calendar.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/calendar/calendar.spec.ts"
@@ -20448,7 +20448,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/card/card.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/card/card.spec.ts"
@@ -21539,7 +21539,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/image/image.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/image/image-preview-group.spec.ts"
@@ -23470,7 +23470,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/statistic/statistic.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/statistic/statistic-timer.spec.ts"
@@ -26394,7 +26394,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/tree/tree.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -32980,7 +32980,7 @@
           "evidence": [
             "src/lib/component.types.ts",
             "src/lib/index.ts",
-            "docs/reference/components/README.md#derive-component-types",
+            "docs/reference/components/readme.md#derive-component-types",
             "tests/package/public-component-types.types.ts",
             "tests/package/PublicComponentTypes.svelte"
           ],
