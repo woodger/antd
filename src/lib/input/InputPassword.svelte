@@ -5,7 +5,7 @@
 <script lang="ts">
   // Manages password visibility and delegates editing to Input. The ref points to the same text
   // editor.
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import Input from './Input.svelte';
   import { createInputValue } from './input-value.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -64,12 +64,14 @@
   let visible = $state(untrack(() =>
     typeof visibilityToggle === 'object' ? visibilityToggle.visible ?? false : false
   ));
+  let applyPendingVisibility: (() => void) | undefined;
   let controlledVisible = $derived(
     typeof visibilityToggle === 'object' ? visibilityToggle.visible : undefined
   );
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
+  let activation = untrack(readActivation);
   let appearance = $derived(variantContext.variant);
   let info = $derived<{ props: InputPasswordProps; }>({
     props: {
@@ -118,17 +120,52 @@
   let icon = $derived(renderer?.(visible));
 
   $effect(() => {
-    if (controlledVisible !== undefined) visible = controlledVisible;
+    const next = controlledVisible;
+    if (next === undefined) return;
+
+    // Controlled acknowledgement follows the click and the wrapper's focus action.
+    let pending = true;
+    queueMicrotask(() => {
+      if (pending) visible = next;
+    });
+    return () => { pending = false; };
   });
 
+  $effect.pre(() => {
+    // An owner render can apply the request to the surviving field before focus moves.
+    void info;
+    applyPendingVisibility?.();
+    // Nested events use the settings of the render that owns the toggle.
+    activation = readActivation();
+  });
+
+  onDestroy(() => { applyPendingVisibility = undefined; });
+
+  function readActivation() {
+    return { blocked, visible, controlled: controlledVisible !== undefined, toggle: visibilityToggle };
+  }
+
+  function requestLocalVisibility(next: boolean) {
+    // Keep this outside Svelte's queue until the owner renders or the native action ends.
+    const apply = () => {
+      if (applyPendingVisibility === apply) {
+        applyPendingVisibility = undefined;
+        visible = next;
+      }
+    };
+    applyPendingVisibility = apply;
+    queueMicrotask(apply);
+  }
+
   function handleVisibleChange() {
+    const { blocked, visible: currentVisible, controlled, toggle } = activation;
     if (blocked) {
       return;
     }
 
-    const nextVisible = !visible;
-    if (controlledVisible === undefined) visible = nextVisible;
-    if (typeof visibilityToggle === 'object') visibilityToggle.onVisibleChange?.(nextVisible);
+    const nextVisible = !currentVisible;
+    if (!controlled) requestLocalVisibility(nextVisible);
+    if (typeof toggle === 'object') toggle.onVisibleChange?.(nextVisible);
   }
 
   function handleKeyDown(event: KeyboardEvent) {

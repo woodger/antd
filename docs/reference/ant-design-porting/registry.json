@@ -11556,6 +11556,20 @@
           "note": "Отдельный InputPassword сохраняет API Input, controlled/local visibility, click/mouseover и Enter/Space без repeat, disabled/tabIndex, suffix/iconRender, inputPassword config/semantic slots и locale.global.show/hide. Native button заменяет React span role=button, bind:this и именованные DOM bindings заменяют InputRef. Подключены local/shared prefixCls, независимый inputPrefixCls, component tokens и variant inheritance. Всплывающий mouseover при смене SVG под указателем может вызвать дополнительные переключения, как в Ant Design 6.6.8."
         },
         {
+          "id": "input-password-owner-actions",
+          "title": "Input.Password visibility and affix focus through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/Input.svelte",
+            "src/lib/input/InputPassword.svelte",
+            "tests/browser/input/input-password-owner.spec.ts",
+            "tests/reference/ant-design-input-password-owner-reference.json",
+            "docs/reference/components/input-password.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d record 65 actions in 19 profiles. Visibility callbacks precede affix focus. Nested activation uses the rendered visibility and sees callbacks and disabled state from a synchronous owner render. Local requests apply only to the surviving editor. Controlled acknowledgement follows the native action. DOM identity, selection, both public refs, FormData and detached attributes are observed. Svelte keeps the hidden value attribute absent across owner renders and external values, including where React repopulates it."
+        },
+        {
           "id": "input-search",
           "title": "Input.Search: search/clear/Enter, loading/IME, custom buttons и Compact",
           "state": "supported",

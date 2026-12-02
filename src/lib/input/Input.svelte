@@ -6,6 +6,7 @@
   // Coordinates the native editor with value, clearing, the counter, and FormItem. The public ref
   // delegates to the same input.
   import { onDestroy, tick, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -365,20 +366,17 @@
   }
 
   function focusOnClick(element: HTMLSpanElement) {
-    const click = (event: MouseEvent) => {
+    // The delegated affix handlers can change or remove the editor before focus moves.
+    const destroy = on(element, 'click', event => {
       const target = event.target as Node;
       // Clear focuses the editor itself after capturing the click's callbacks.
-      if (element.contains(target) && !clearButton?.contains(target)) {
+      if (affix === element && element.isConnected
+        && element.contains(target) && !clearButton?.contains(target)) {
         focus();
       }
-    };
-    element.addEventListener('click', click);
+    });
 
-    return {
-      destroy() {
-        element.removeEventListener('click', click);
-      }
-    };
+    return { destroy };
   }
 
   function setControl(node: HTMLInputElement | undefined) {

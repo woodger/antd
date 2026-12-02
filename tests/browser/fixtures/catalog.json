@@ -1241,6 +1241,11 @@
     "root": "input-password-fixture"
   },
   {
+    "id": "input-password-owner",
+    "module": "./InputPasswordOwnerFixture.svelte",
+    "root": "password-owner-fixture"
+  },
+  {
     "id": "input-search",
     "module": "./InputSearchFixtures.svelte",
     "root": "input-search-fixture"

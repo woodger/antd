@@ -44,8 +44,9 @@ Input renders one input. Prefix, suffix, clear, and count add ant-input-affix-wr
 The suffix order is clear, count, then suffix content. Count and clear follow the
 upstream useCount and resolveOnChange rules in input-count.engine.ts and
 input-event.dom.ts. Root classes and semantic root styles stay on the outer
-element. Clicking inside the affix wrapper focuses the input. Use SpaceCompact
-or SpaceAddon for external composition.
+element. The affix wrapper focuses the input after its descendants' click
+handlers when the click reaches the mounted wrapper. Use SpaceCompact or
+SpaceAddon for external composition.
 
 AllowClear accepts a boolean or { disabled, clearIcon }. Omitted fields inherit
 ConfigProvider.input.allowClear. Explicit false disables the control. The default

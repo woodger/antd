@@ -22,6 +22,13 @@ the result. Prop updates leave the callback untouched. Leaving controlled mode
 keeps the last state. VisibilityToggle=false hides the button and keeps the
 current visibility and suffix wrapper. Visibility controls the input type.
 
+A click requests visibility before the Input wrapper moves focus. A nested
+activation before the next render uses the same rendered visibility. After a
+synchronous owner render it uses the current handler and disabled state.
+Controlled changes apply after the action. A local reveal can apply when the
+owner renders a surviving editor during the callback. Removing the editor
+discards a pending reveal.
+
 As upstream does, action=hover toggles on mouseover and leaves state unchanged on
 mouseleave. Events bubbling from the icon also count. Replacing the SVG under
 the pointer may toggle visibility again, as observed in React 6.6.8. Enter and
@@ -42,12 +49,17 @@ with the size suffix. An inherited size changes only Input as in upstream.
 
 While the password is hidden, mount, input, focus, blur, and hiding remove the
 value attribute without changing the value property. Showing the password restores
-the attribute. Unmount clears timers. Input owns bind:inputElement, nativeElement,
+the attribute. Svelte keeps it absent when an owner rerenders a hidden field or
+replaces its controlled value. React 6.6.8 can repopulate the attribute on these
+updates. A native reset still clears the hidden Svelte editor and leaves its
+bound model intact. Unmount clears timers. Input owns bind:inputElement, nativeElement,
 and the focus, blur, select, and setSelectionRange methods exposed through bind:this.
 SSR leaves timers and callbacks inactive. The `?fixture=input-password` fixture,
 source SSR, and package checks cover these scenarios, themes, RTL, locale, and
 FormItem. Input's component token engine and variant inheritance preserve the
 agreed value and ref conventions.
+[Owner update measurements](../../../tests/reference/ant-design-input-password-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/input-password-owner.spec.ts)
 
 PrefixCls sets Password and toggle icon classes. InputPrefixCls sets independent
 classes on the nested Input. Empty and undefined values inherit the respective
