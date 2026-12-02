@@ -23,6 +23,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Calendar selection callbacks consistent through synchronous owner updates.
 - Keep Tooltip, Popover, and Popconfirm callbacks with the visibility request or action that began them.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
+- Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 
 ## [0.1.4]
 

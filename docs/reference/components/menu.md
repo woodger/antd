@@ -175,11 +175,23 @@ ShadowRoot. [React 6.6.8 measurements](../../../tests/browser/fixtures/ant-desig
 expands on click regardless of this prop. `subMenuOpenDelay` and
 `subMenuCloseDelay` are in seconds and both default to 0.1 as in
 rc-menu 1.5.0 at runtime. Ant Design's table lists an open delay
-of 0. `onTitleClick` applies to title clicks. Opening with the
-keyboard updates `openKeys` without that callback. A single
-selection closes all popup submenus, while multiple selection
-keeps them open. Closing an inline submenu preserves descendant
-`openKeys`, and closing a popup removes them.
+of 0.
+
+A click-triggered popup requests `openKeys` before calling
+`onTitleClick`, including inside Dropdown. An inline title calls
+`onTitleClick` first. Menu captures the toggle direction at the
+start of that click and applies it to the latest `openKeys`. If the
+handler already supplied the requested keys, Menu skips the duplicate
+request. If it removed Menu, the request uses its last rendered settings.
+
+Keyboard disclosure updates `openKeys` without `onTitleClick`.
+The `onkeydown` handler that was active when the key was pressed
+receives the native event after the open request. Removing Menu
+during the request cancels pending focus work. A single selection
+closes all popup submenus, while multiple selection keeps them open.
+Closing an inline submenu preserves descendant `openKeys`, and closing
+a popup removes them.
+[Ant Design 6.6.8 submenu traces](../../../tests/reference/ant-design-menu-disclosure-reference.json)
 
 ### Horizontal overflow
 

@@ -3920,6 +3920,20 @@
           "note": "Controlled/default openKeys, задержки по runtime rc-menu (open/close 0.1 s), ленивый popup и forceSubMenuRender. Native popover с outside/Escape, RTL и верхним выравниванием боковых подменю. Inline сохраняет descendant keys при закрытии, popup удаляет их. InlineCollapsed/Sider переводит меню в vertical и кэширует uncontrolled inline keys; controlled ключи остаются у владельца. Заголовки свёрнутых подменю сохраняют HTML title, подсказки листовых пунктов описаны в collapsed-tooltip. SubMenu.theme меняет только собственный popup; nested default использует тему корневого Menu. Дополнительные scoped light/dark rules ограничивают CSS предков в native popover без смены DOM/keyboard/focus; обычные CSS rules остаются fallback без @scope."
         },
         {
+          "id": "submenu-disclosure-order",
+          "title": "Порядок onTitleClick и onOpenChange у подменю",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-menu-disclosure-reference.json",
+            "tests/browser/fixtures/MenuDisclosureFixture.svelte",
+            "tests/browser/menu/menu-disclosure.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-menu 1.5.0 и rc-trigger 3.10.1 охватывают 20 профилей и 40 действий. Click-popup запрашивает ключи до onTitleClick, включая Dropdown. Inline сначала вызывает заголовок, потом применяет исходное направление переключения к текущим openKeys. Проверены controlled accept/reject, обновление соседней ветки, сохранение/удаление вложенных ключей, hover, disabled и удаление во время callback. Enter, стрелка RTL и Escape сохраняют исходный onkeydown и фокус, пока меню подключено. Сверены события, aria-expanded и видимость подписанных пунктов."
+        },
+        {
           "id": "keyboard-contexts",
           "title": "Клавиатура, native links, SSR, темы/RTL и refs",
           "state": "supported",

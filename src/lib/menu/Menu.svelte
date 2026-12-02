@@ -152,17 +152,17 @@
   let rootEntries = $derived(responsive
     ? [...model.roots.slice(0, visibleCount), ...showMore ? [more.root] : []]
     : model.roots);
+  const submenuState = $derived({ keys: actualOpen, mode: actualMode, onOpenChange });
   const commandState = $derived({
     entries: model.entries,
     overflowEntries: showMore ? more.entries : undefined,
     selectedKeys: actualSelected,
     selectable: isSelectable,
     multiple,
-    closeSubmenus: !multiple && actualMode !== 'inline' && actualOpen.length > 0,
+    submenu: submenuState,
     onClick,
     onSelect,
-    onDeselect,
-    onOpenChange
+    onDeselect
   });
   let committedCommand = untrack(() => commandState);
   let destroyed = false;
@@ -359,13 +359,19 @@
   }
 
   function setOpen(entry: MenuEntry, next: boolean) {
-    const keys = menuOpenKeys(actualOpen, entry, next, actualMode);
-    if (keys.length === actualOpen.length
-      && keys.every((key, index) => key === actualOpen[index])) {
+    if (destroyed) return;
+
+    requestSubmenu(entry, next, submenuState);
+  }
+
+  function requestSubmenu(entry: MenuEntry, next: boolean, state: typeof submenuState) {
+    const { keys: previous, mode, onOpenChange } = state;
+    const keys = menuOpenKeys(previous, entry, next, mode);
+    if (keys.length === previous.length && keys.every((key, index) => key === previous[index])) {
       return;
     }
 
-    opened = keys;
+    if (!destroyed) opened = keys;
     onOpenChange?.(keys);
   }
 
@@ -412,8 +418,10 @@
   function completeCommand(key: string, info: MenuClickInfo, event: MouseEvent | KeyboardEvent) {
     // The root click and the selection it requests share one Menu render.
     const {
-      selectable, selectedKeys, multiple, closeSubmenus, onClick, onSelect, onDeselect, onOpenChange
+      selectable, selectedKeys, multiple, submenu, onClick, onSelect, onDeselect
     } = currentCommandState();
+    const { keys: openKeys, mode, onOpenChange } = submenu;
+    const closeSubmenus = !multiple && mode !== 'inline' && openKeys.length > 0;
     const previousSelection = selectable ? [...selectedKeys] : undefined;
     onClick?.(info);
     if (dropdown && event.defaultPrevented) return;
@@ -439,15 +447,21 @@
 
   function titleClick(entry: MenuEntry, event: MouseEvent) {
     const submenu = menuSubMenu(entry);
-    if (disabled || submenu.disabled || dropdown && !dropdown.canActivate(event)) {
+    if (destroyed || disabled || submenu.disabled || dropdown && !dropdown.canActivate(event)) {
       return;
     }
 
-    const toggles = actualMode === 'inline' || triggerSubMenuAction === 'click';
-    // The Dropdown trigger updates openKeys before notifying the heading.
-    if (dropdown && toggles) setOpen(entry, !actualOpen.includes(entry.key));
+    const inline = actualMode === 'inline';
+    const toggles = inline || triggerSubMenuAction === 'click';
+    const next = toggles && !actualOpen.includes(entry.key);
+    // rc-trigger requests popup visibility before forwarding the title click.
+    if (!inline && toggles) setOpen(entry, next);
     submenu.onTitleClick?.({ key: entry.key, domEvent: event });
-    if (!dropdown && toggles) setOpen(entry, !actualOpen.includes(entry.key));
+    if (inline) {
+      // The title click fixes the toggle direction. The request uses the owner's current keys.
+      const state = destroyed ? committedCommand.submenu : submenuState;
+      requestSubmenu(entry, next, state);
+    }
   }
 
   function focusItem(key: string) {
@@ -565,6 +579,8 @@
 
       if (action === 'children') {
         await tick();
+        if (destroyed) return;
+
         await new Promise<void>(resolve => {
           const frame = requestAnimationFrame(() => {
             frames.delete(frame);
@@ -572,6 +588,8 @@
           });
           frames.add(frame);
         });
+        if (destroyed) return;
+
         const first = visibleLevel(menuLevel(entry.children), entry)[0];
         if (first && actualOpen.includes(entry.key))
           focusItem(first.key);
@@ -584,7 +602,7 @@
       }
       setOpen(entry.parent, false);
       await tick();
-      focusItem(entry.parent.key);
+      if (!destroyed) focusItem(entry.parent.key);
     }
   }
 
@@ -676,10 +694,11 @@
 
   function keydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLUListElement; }) {
     // Nested portals can share a container. Each event is handled once.
-    if (handledKeys.has(event)) {
+    if (destroyed || handledKeys.has(event)) {
       return;
     }
     handledKeys.add(event);
+    const notify = onkeydown;
     const target = event.composedPath().find((node): node is Element =>
       node instanceof Element && node.hasAttribute('data-menu-id'));
     const match = [...elements].find(([, element]) => element === target
@@ -690,8 +709,8 @@
       const entry = key === undefined ? null : navigationEntry(key) ?? null;
       void keyboard(entry, event);
     }
-    dropdown?.keydown(event, event.currentTarget);
-    onkeydown?.(event);
+    if (!destroyed) dropdown?.keydown(event, event.currentTarget);
+    notify?.(event);
   }
 
   export function focus(options?: FocusOptions) {

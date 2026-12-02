@@ -1121,6 +1121,11 @@
     "root": "menu-fixture"
   },
   {
+    "id": "menu-disclosure",
+    "module": "./MenuDisclosureFixture.svelte",
+    "root": "menu-disclosure-fixture"
+  },
+  {
     "id": "auto-complete",
     "module": "./AutoCompleteFixtures.svelte",
     "root": "auto-complete-fixture"
