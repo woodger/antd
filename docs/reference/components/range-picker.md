@@ -89,8 +89,11 @@ preserves positions. Disabled and allowEmpty accept a boolean or [start,end].
 Clearing preserves a disabled endpoint. DisabledDate receives { type, from },
 and disabledTime receives (date, 'start' | 'end', { from }). From follows field
 visit order as in rc-picker. Constraints check the endpoints. A disabled date
-inside the range can still be spanned. MinDate and maxDate constrain selection
-and navigation. Presets accept a pair or factory. PreviewValue defaults to
+inside the range can still be spanned. `minDate` and `maxDate` constrain selection
+and navigation. With two calendars, each visible arrow checks the
+destination of the calendar it belongs to. [Calendar navigation](date-picker.md#formatting-and-calendar-modes)
+
+Presets accept a pair or factory. PreviewValue defaults to
 'hover', and false disables preview. ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint.
 

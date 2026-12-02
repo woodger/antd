@@ -18,6 +18,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Table pagination callbacks and rows consistent through synchronous owner updates.
 - Keep Table filter callbacks and requested rows consistent through synchronous owner updates.
 - Apply locale order and year formats to DatePicker and RangePicker calendar headings.
+- Honor calendar navigation bounds and retain explicit opening views in date pickers.
 
 ## [0.1.4]
 

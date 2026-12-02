@@ -1024,7 +1024,8 @@
       return;
     }
     const defaultPanel = endpointPanelDate(defaultPickerValue, index);
-    if (providedMode && !target && defaultPanel) {
+    // An explicit opening view is independent of the selection-based reset bounds.
+    if (!target && defaultPanel) {
       setDatePanel(index, defaultPanel, source);
       return;
     }
@@ -1108,7 +1109,7 @@
     const reportMode = providedMode !== undefined || fromHeader;
     const retainedMode = reportMode ? capturePanelModeChange(index, currentMode, date) : undefined;
     const next = offset ? offsetPickerPanel(date, picker, -offset) : date;
-    if (providedMode) {
+    if (providedMode || fromHeader) {
       setDatePanel(index, next, 'panel');
     }
     else {

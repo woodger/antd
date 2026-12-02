@@ -8399,6 +8399,24 @@
           "note": "Ant Design 6.6.8, rc-picker 1.12.2. 15 независимо повторённых браузерных профилей и 92 действия сверяют принятие и отклонение mode, заголовки, активную границу, независимый pickerValue, переходы дат/периодов, time/showTime, multiple и ограничения. onPickerValueChange сохраняет снимок прежних режимов, onPanelChange сообщает предложенный режим. Смена mode оставляет поле, текст, выбор и portal. При снятии mode Native использует picker. Raw Source переключает день на decade после снятия mode у одиночного поля и выбрасывает TypeError у диапазона. Native focus и source в onCalendarChange сохранены. Девять DOM-free SSR профилей сверяют поля, открытый Svelte shell сохраняет свою панель. Strict hydration проверяет оба редактора, каретку, FormData и очистку. Публичные React TimePicker/TimeRangePicker принудительно передают mode=undefined."
         },
         {
+          "id": "calendar-header-bounds",
+          "title": "Calendar navigation within minDate and maxDate",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-header-bounds-reference.json",
+            "tests/browser/fixtures/PickerHeaderBoundsFixture.svelte",
+            "tests/browser/picker/picker-header-bounds.spec.ts",
+            "tests/browser/picker/date-picker-week-bounds.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 14 profiles and 57 actions. The direction-specific limit checks the destination panel edge at the selected period, including weeks across month and year boundaries. An enabled arrow keeps its shifted date and reports the initiating panel and active endpoint. Explicit defaultPickerValue remains the starting view even outside the bounds. Selection-based opening resets still apply the limits. The replay covers paired calendars, datetime, quarter, year and decade, controlled pickerValue, RTL, live bounds, and disabledDate. Native range callbacks preserve an explicit null for an unselected endpoint. Two Svelte keyboard checks verify bounded focus and a permitted step."
+        },
+        {
           "id": "calendar-header-locale",
           "title": "Localized order and formats in calendar headings",
           "state": "supported",

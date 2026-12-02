@@ -225,6 +225,14 @@ date. Removing `mode` returns the panel to `picker`. In 6.6.8, the
 first selection after removing `mode` can jump to the decade panel.
 [React measurements](../../../tests/browser/fixtures/ant-design-date-picker-panel-mode-browser.json.gz)
 
+Previous and next arrows are disabled when their destination panel
+lies entirely before `minDate` or after `maxDate`, respectively.
+For `picker="week"`, the full week containing a bound is available,
+including across month and year boundaries. An enabled arrow reports
+the shifted panel date and leaves the selection intact. A supplied
+`defaultPickerValue` opens its requested panel. Date cells still
+respect selection bounds. [React measurements](../../../tests/reference/ant-design-picker-header-bounds-reference.json) · [Browser comparison](../../../tests/browser/picker/picker-header-bounds.spec.ts)
+
 Without `mode`, choosing a decade, year, or month in the default DatePicker
 advances the calendar and updates the draft. An outside click with
 `needConfirm` discards the draft. Without confirmation it submits a valid

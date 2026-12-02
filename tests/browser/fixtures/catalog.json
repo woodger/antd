@@ -1016,6 +1016,11 @@
     "root": "picker-header-fixture"
   },
   {
+    "id": "picker-header-bounds",
+    "module": "./PickerHeaderBoundsFixture.svelte",
+    "root": "picker-bounds-fixture"
+  },
+  {
     "id": "picker-components",
     "module": "./PickerComponentsFixtures.svelte",
     "root": "picker-components-fixture"

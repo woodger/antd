@@ -1080,12 +1080,12 @@
       }
     };
   }
-  function navigate(next: DateType) {
+  function navigate(next: DateType, fromHeader: boolean) {
     if (authoredMode || time) {
       navigateReplacement(next);
       return;
     }
-    if (providedMode !== undefined) {
+    if (providedMode !== undefined || fromHeader) {
       setDatePanel(next, 'panel');
       onPanelChange?.(next, mode);
       return;
