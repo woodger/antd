@@ -60,9 +60,17 @@ All enabled endpoints must finish before the picker submits their values.
 [Outside close behavior](date-picker.md#focus-callbacks)
 
 After Escape, unparsed text with unchanged calendar value persists until blur.
-PreserveInvalidOnBlur controls restoration. AllowEmpty permits
-a null endpoint and Tab confirmation while keeping OK disabled for an empty
-panel. Clearing both calls onChange(null, null). A disabled endpoint is preserved.
+`preserveInvalidOnBlur` can keep that text and its parse error afterward.
+When the owner changes the accepted range, each editor synchronizes when its
+formatted time changes. Supplying a new array with the same values can still
+restore a different calendar draft. Reformatting a field, selecting another
+time, or restoring formatted text after a clock unit preview clears the old
+parse error for the field whose text was replaced.
+[React validation measurements](../../../tests/reference/ant-design-clock-editor-validation-reference.json)
+
+AllowEmpty permits a null endpoint and Tab confirmation while keeping OK
+disabled for an empty panel. Clearing both calls onChange(null, null).
+A disabled endpoint is preserved.
 Now with explicit showNow confirms only the active field without onOk.
 Presets apply the whole pair immediately.
 

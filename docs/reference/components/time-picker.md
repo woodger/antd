@@ -35,6 +35,11 @@ Typing a changed, nonempty draft in a closed time editor requests the
 panel. The draft stays in the editor until it is accepted or restored.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
 
+An invalid draft keeps its parse error while the editor retains its raw text.
+When the editor displays the formatted value again after previewing a clock
+unit, it clears that parse error. Selection restrictions still validate the
+underlying time. [React validation measurements](../../../tests/reference/ant-design-clock-editor-validation-reference.json)
+
 `showHour`, `showMinute`, `showSecond`, and `showMillisecond` set the columns.
 Omitted flags follow rc-picker format rules.
 Steps and disabledTime control units. HideDisabledOptions removes unavailable

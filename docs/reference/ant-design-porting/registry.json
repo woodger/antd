@@ -8757,7 +8757,7 @@
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-range-editor-validation-reference.json",
-            "tests/browser/fixtures/ant-design-range-editor-validation-capture.mjs",
+            "tests/browser/fixtures/ant-design-picker-editor-validation-capture.mjs",
             "tests/browser/picker/range-picker.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
@@ -16199,6 +16199,23 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "Two identical Ant Design 6.6.8 captures cover 12 profiles and 59 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure. Enter while held closed records the key's fallback request and the focus transition's independent request. Cancellation suppresses only the fallback. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+        },
+        {
+          "id": "clock-editor-validation",
+          "title": "Clock editor validation follows displayed text replacement",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-clock-editor-validation-reference.json",
+            "tests/browser/fixtures/ant-design-picker-editor-validation-capture.mjs",
+            "tests/browser/picker/time-picker.spec.ts",
+            "tests/browser/picker/time-range-picker.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Two byte-identical Ant Design 6.6.8 captures cover 11 clock profiles and 33 frames. An unchanged formatted endpoint keeps its raw text and parse error when the owner changes the other endpoint or clones the range. A different value or format, a clock choice, and a finished unit preview replace the affected editor's text. In React, that editor can remain aria-invalid after the replacement. Svelte clears the old parse error when writing the formatted time and still evaluates selection restrictions. Escape with an unchanged formatted value keeps the invalid text and its error."
         },
         {
           "id": "single-editor-keyboard",

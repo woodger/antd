@@ -263,10 +263,9 @@
   );
   let submit = $state.raw<RangePickerValue<DateType>>(untrack(() => [...calendar]));
   let texts = $state<[string, string]>(untrack(() => dateTexts(calendar)));
-  let rawInvalid = $state<[boolean, boolean]>([false, false]);
   // An editor can keep its parsed input after the calendar draft is reset.
   // Undefined denotes formatted calendar text, and null denotes an unsuccessful parse.
-  let parsedDateInputs = $state.raw<[
+  let parsedInputs = $state.raw<[
     DateType | null | undefined, DateType | null | undefined
   ]>([undefined, undefined]);
   let revision = $state(0);
@@ -582,7 +581,8 @@
 
     calendar = [...committed];
     submit = [...committed];
-    setFormattedTexts(time ? dateTexts(committed) : [start ?? '', end ?? '']);
+    // Each clock editor follows its own formatted value, even when the owner replaces the pair.
+    if (!time) setFormattedTexts([start ?? '', end ?? '']);
     previousCommitted = committed;
     previousDateValue = value;
     previousDateStartText = start;
@@ -591,13 +591,13 @@
   $effect(() => {
     if (timeStartText !== undefined) {
       const text = timeStartText;
-      untrack(() => { texts = [text, texts[1]]; });
+      untrack(() => setFormattedEditorText(0, text));
     }
   });
   $effect(() => {
     if (timeEndText !== undefined) {
       const text = timeEndText;
-      untrack(() => { texts = [texts[0], text]; });
+      untrack(() => setFormattedEditorText(1, text));
     }
   });
   $effect(() => {
@@ -911,17 +911,16 @@
     const part = sameDate(calendar[0], next[0]) ? 'end' : 'start';
     if (changed) {
       const nextTexts: [string, string] = [...texts];
-      const nextParsedInputs: typeof parsedDateInputs | undefined = time
-        ? undefined : [...parsedDateInputs];
+      const nextParsedInputs: typeof parsedInputs = [...parsedInputs];
       for (const index of [0, 1]) {
         if (!sameDate(calendar[index], next[index])) {
           nextTexts[index] = formatPicker(next[index], lang.locale, formats);
-          if (nextParsedInputs) nextParsedInputs[index] = undefined;
+          nextParsedInputs[index] = undefined;
         }
       }
       calendar = [...next];
       texts = nextTexts;
-      if (nextParsedInputs) parsedDateInputs = nextParsedInputs;
+      parsedInputs = nextParsedInputs;
     }
     if (changed) {
       const notify = () => publishRangeAction(
@@ -1273,24 +1272,16 @@
     }
 
     const erased = texts[index] === '' && calendar[index] !== null;
-    if (erased || (time ? rawInvalid[index] : inputInvalid(index))) {
+    if (erased || (time ? parsedInputs[index] === null : inputInvalid(index))) {
       restoreEditorText(index);
-      if (time) clearClockInputError(index);
     }
   }
 
   function restoreEditorText(index: number, settings?: RangeTextSettings) {
-    const copy: [string, string] = [...texts];
-    copy[index] = formatPicker(calendar[index], settings?.locale ?? lang.locale,
-      settings?.formats ?? formats);
-    texts = copy;
-    if (!time) setParsedDateInput(index, undefined);
-  }
-
-  function clearClockInputError(index: number) {
-    const errors: [boolean, boolean] = [...rawInvalid];
-    errors[index] = false;
-    rawInvalid = errors;
+    const locale = settings?.locale ?? lang.locale;
+    const editorFormats = settings?.formats ?? formats;
+    const text = formatPicker(calendar[index], locale, editorFormats);
+    setFormattedEditorText(index, text);
   }
 
   /** A portaled panel and the two editors share the focus boundary. */
@@ -1675,15 +1666,13 @@
 
     const next = !time && picker === 'date' && parsed && current
       && timePickerSameValue(parsed, current) ? current : parsed;
-    if (!time && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
-      setParsedDateInput(index, next);
-    }
     if (time) {
-      const errors: [boolean, boolean] = [...rawInvalid];
-      errors[index] = !!text && !next;
-      rawInvalid = errors;
+      setParsedInput(index, text === '' ? undefined : next);
       send(index, 'input', next ?? undefined);
       return;
+    }
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
+      setParsedInput(index, next);
     }
     const reference = inputReference();
     if (next && !invalid(next, index, reference, picker, picker === 'date')) {
@@ -1700,23 +1689,31 @@
   /** Synchronizes both editors to calendar text and drops their previous parses. */
   function setFormattedTexts(next: [string, string]) {
     texts = next;
-    parsedDateInputs = [undefined, undefined];
+    parsedInputs = [undefined, undefined];
+  }
+
+  /** Replaces one editor's raw text and returns its validation to the calendar value. */
+  function setFormattedEditorText(index: number, text: string) {
+    const next: [string, string] = [...texts];
+    next[index] = text;
+    texts = next;
+    setParsedInput(index, undefined);
   }
 
   /** Changes validation for the edited endpoint without altering the other field. */
-  function setParsedDateInput(index: number, next: DateType | null | undefined) {
-    const inputs: typeof parsedDateInputs = [...parsedDateInputs];
+  function setParsedInput(index: number, next: DateType | null | undefined) {
+    const inputs: typeof parsedInputs = [...parsedInputs];
     inputs[index] = next;
-    parsedDateInputs = inputs;
+    parsedInputs = inputs;
   }
 
   function inputInvalid(index: number) {
     if (time) {
-      return rawInvalid[index] || !!calendar[index]
-        && timeRangeInvalid(calendar[index]!, time, clock, index);
+      const value = calendar[index];
+      return parsedInputs[index] === null || !!value && timeRangeInvalid(value, time, clock, index);
     }
     if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      const typed = parsedDateInputs[index];
+      const typed = parsedInputs[index];
       const candidate = typed === undefined ? calendar[index] : typed;
       return !readOnly && !!texts[index]
         && (!candidate || invalid(candidate, index, undefined, picker, true));
@@ -1812,12 +1809,11 @@
     index: number, event: PickerEditorEvent<FocusEvent>, renderedInvalid: boolean
   ) {
     const context = committedBlur;
-    const invalid = context.clockMode ? rawInvalid[index] : renderedInvalid;
+    const invalid = context.clockMode ? parsedInputs[index] === null : renderedInvalid;
     const erased = texts[index] === '' && calendar[index] !== null;
     if (!destroyed && isPickerFocus(event.relatedTarget) && !context.preserveText
       && (invalid || erased)) {
       restoreEditorText(index, context.textSettings);
-      if (context.clockMode) clearClockInputError(index);
     }
 
     const info: RangePickerInfo = { range: index === 1 ? 'end' : 'start' };
@@ -2327,11 +2323,7 @@
       return;
     }
     hover = next;
-    if (!next) {
-      const copy: [string, string] = [...texts];
-      copy[active] = formatPicker(calendar[active], lang.locale, formats);
-      texts = copy;
-    }
+    if (!next) restoreEditorText(active);
   }
   export function focus(
     options?: FocusOptions & { index?: 0 | 1; cursor?: 'start' | 'end' | 'all'; }

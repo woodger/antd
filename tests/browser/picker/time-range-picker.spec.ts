@@ -466,6 +466,78 @@ test('TimeRangePicker Escape retains unparsed text until the input blur contract
   await expect(events(page)).not.toContainText('change:');
 });
 
+for (const part of ['start', 'end'] as const) {
+  for (const replacement of ['value', 'format'] as const) {
+    test(`TimeRangePicker clears the ${part} parse error when its ${replacement} replaces the text`, async ({ page }) => {
+      const editor = part === 'start' ? start(page) : end(page);
+      await control(page, 'Preserve invalid interval').check();
+      await editor.fill('25:00:00');
+      await editor.press('Escape');
+      await expect(popup(page)).toHaveCount(0);
+      await expect(editor).toHaveValue('25:00:00');
+      await expect(editor).toHaveAttribute('aria-invalid', 'true');
+
+      if (replacement === 'value') {
+        await button(page, 'Set external interval').click();
+      }
+      else {
+        await control(page, 'Interval format').selectOption('short');
+      }
+
+      await expect(start(page)).toHaveValue(replacement === 'value' ? '18:45:56' : '10:23');
+      await expect(end(page)).toHaveValue(replacement === 'value' ? '19:20:30' : '17:45');
+      await expect(editor).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(events(page)).toHaveText('open:true|open:false');
+    });
+  }
+}
+
+test('TimeRangePicker preserves an end edit when the owner changes only the start', async ({ page }) => {
+  await control(page, 'Preserve invalid interval').check();
+  await end(page).fill('25:00:00');
+  await end(page).press('Escape');
+  await expect(popup(page)).toHaveCount(0);
+
+  await button(page, 'Replace interval array').click();
+  await expect(end(page)).toHaveValue('25:00:00');
+  await expect(end(page)).toHaveAttribute('aria-invalid', 'true');
+
+  await button(page, 'Set external interval start').click();
+
+  await expect(start(page)).toHaveValue('18:45:56');
+  await expect(start(page)).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(end(page)).toHaveValue('25:00:00');
+  await expect(end(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(events(page)).toHaveText('open:true|open:false');
+});
+
+test('TimeRangePicker clears the parse error when the panel replaces an edited endpoint', async ({ page }) => {
+  await control(page, 'Preview interval hover').uncheck();
+  await end(page).fill('25:00:00');
+  await expect(end(page)).toHaveAttribute('aria-invalid', 'true');
+
+  await unit(page, 'hour 19').click();
+
+  await expect(end(page)).toHaveValue('19:45:56');
+  await expect(end(page)).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(events(page)).toContainText('calendar:end:');
+  await expect(events(page)).not.toContainText('change:');
+});
+
+test('TimeRangePicker restores valid clock text and clears its parse error after a preview', async ({ page }) => {
+  await control(page, 'Preserve invalid interval').check();
+  await start(page).fill('25:00:00');
+  await expect(start(page)).toHaveAttribute('aria-invalid', 'true');
+
+  await unit(page, 'hour 13').hover();
+  await expect(start(page)).toHaveValue('13:23:44');
+  await page.mouse.move(1, 1);
+
+  await expect(start(page)).toHaveValue('10:23:44');
+  await expect(start(page)).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(events(page)).toHaveText('open:true');
+});
+
 test('TimeRangePicker previews disabled units without callbacks and supports disabling preview', async ({ page }) => {
   await control(page, 'Restricted interval units').check();
   await start(page).click();

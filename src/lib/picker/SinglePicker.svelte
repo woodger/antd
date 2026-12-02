@@ -586,7 +586,6 @@
   $effect(() => {
     if (formattedTimeDraft !== undefined) {
       setFormattedText(formattedTimeDraft);
-      invalidTimeInput = false;
     }
   });
   $effect(() => {
@@ -787,6 +786,7 @@
   function setFormattedText(next: string) {
     text = next;
     hasTypedDateText = false;
+    invalidTimeInput = false;
   }
 
   function resetText() {
@@ -1836,7 +1836,6 @@
       }
       if (!preserveInvalidOnBlur) {
         setFormattedText(formatPicker(draft, actualLocale.locale, formats));
-        if (time) invalidTimeInput = false;
       }
       requestOpen(false);
     });

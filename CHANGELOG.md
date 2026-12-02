@@ -17,6 +17,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep RangePicker endpoint errors while invalid text remains and clear them when a valid date is restored.
 - Report TimeRangePicker keyboard callbacks in confirmation and cancellation order.
 - Report TimePicker keyboard callbacks from native and replacement editors in confirmation order.
+- Clear clock parse errors when formatted text is restored and retain independent range edits.
 - Keep Pagination callbacks for the current action when the owner updates synchronously.
 - Keep Table pagination callbacks and rows consistent through synchronous owner updates.
 - Keep Table filter callbacks and requested rows consistent through synchronous owner updates.
