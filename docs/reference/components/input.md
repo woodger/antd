@@ -121,6 +121,23 @@ integration. Unit, SSR, and browser tests cover count and IME, focus and Enter,
 clear and event order, refs, FormData, FormItem, Compact, variants, semantic
 styles, themes, and RTL.
 
+TextArea keeps its editor and Form root through repeated props spreads with
+the same wrapper. Edit, Enter, and composition callbacks retain the handlers
+that started the event. `compositionend` also reports an unchanged value, and
+an `exceedFormatter` that removes the field still completes the change with
+the clipped value. If focusing during clear removes the field, the original
+`onClear` completes the click. Native blur still reaches the handlers in
+place when a focused editor is removed.
+
+A multiline insertion reports one `onChange` for the resulting text. While
+the editor is mounted, each native input drives `bind:value`, `onValueChange`,
+and `oninput`. `onResize` observes the final size for that frame, so a callback
+can replace props, turn off `autoSize`, or remove the field. If a formatter
+replaces props while clipping, TextArea keeps the native selection within the
+clipped text. The pinned React run reset the caret to the start for that case.
+[React measurements](../../../tests/reference/ant-design-textarea-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/textarea-owner.spec.ts)
+
 Input and TextArea share the base prefixCls. A nonempty local prefix takes
 precedence. Empty and undefined values inherit ConfigProvider. The root, affix,
 sizes, variants, clear and count, and Compact use the chosen prefix. Canonical

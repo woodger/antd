@@ -39,6 +39,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Complete InputNumber input, Enter, and step callbacks through synchronous owner updates.
 - Preserve Input edits, clear callbacks, and Input.Search queries through synchronous owner updates.
 - Complete Input.OTP edits and preserve focus and Form refs through synchronous prop updates.
+- Keep TextArea edits, refs, and autosizing through prop updates and emit one `onChange` per multiline insert.
 
 ## [0.1.4]
 

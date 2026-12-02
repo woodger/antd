@@ -11663,6 +11663,20 @@
           "note": "Компонентные tokens Input и composed Password/Search/OTP подключены к CSS. Local/shared prefixCls обычного Input подключён; Password/Search имеют независимые prefixCls/inputPrefixCls; OTP поддерживает собственный local/shared prefix и общий Input namespace. Deprecated internal hooks исключены. Согласованные string bind:value, native refs/hidden и React dev diagnostics сохраняют прежнюю границу."
         },
         {
+          "id": "textarea-editing-callbacks",
+          "title": "TextArea edit callbacks, multiline input, and resize through prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/TextArea.svelte",
+            "src/lib/input/textarea.dom.ts",
+            "tests/browser/input/textarea-owner.spec.ts",
+            "tests/reference/ant-design-textarea-owner-reference.json",
+            "docs/reference/components/input.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover 79 actions in 22 profiles. The mounted editor and Form root survive prop replacement. Edit, clear, focus, Enter, and IME retain originating callbacks. A formatter that removes TextArea still reports the clipped edit. The resize connection reports settled dimensions, including through synchronous replacement, disposal, and disabling autoSize. Svelte retains bind:value, onValueChange and oninput for each native input and delivers native blur on disposal. Repeated native reports of one multiline edit share its formatting and emit one onChange. Svelte preserves the native caret when a formatter replaces props. The pinned React run resets the caret to zero for that case."
+        },
+        {
           "id": "textarea-remaining",
           "title": "TextArea prefixCls, token engine, and React value and ref conventions",
           "state": "partial",

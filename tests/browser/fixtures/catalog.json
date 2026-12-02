@@ -1006,6 +1006,11 @@
     "root": "textarea-fixture"
   },
   {
+    "id": "textarea-owner",
+    "module": "./TextAreaOwnerFixture.svelte",
+    "root": "textarea-owner-fixture"
+  },
+  {
     "id": "select-remote",
     "module": "./RemoteSelectFixtures.svelte",
     "root": "remote-select-fixture"
