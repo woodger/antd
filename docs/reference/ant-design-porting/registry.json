@@ -16187,6 +16187,20 @@
           "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint."
         },
         {
+          "id": "range-editor-keyboard",
+          "title": "Clock range keyboard confirmation and callback order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-time-range-keyboard-reference.json",
+            "tests/browser/fixtures/ant-design-time-range-keyboard-capture.mjs",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 12 profiles and 59 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure. Enter while held closed records the key's fallback request and the focus transition's independent request. Cancellation suppresses only the fallback. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+        },
+        {
           "id": "extra-footer-mode",
           "title": "Current panel mode in the time footer",
           "state": "supported",

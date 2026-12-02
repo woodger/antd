@@ -301,6 +301,11 @@
     void revision;
     return interaction.activeIndex;
   });
+  // Focusing the requested editor revises the range without repeating the focus request.
+  let requestedClockFocus = $derived.by(() => {
+    void revision;
+    return time && interaction.forceFocus ? interaction.currentIndex : null;
+  });
   let clock = $derived.by((): DatePickerTimeConfig<DateType> => {
     if (time) {
       const options = clockFormat === undefined ? time : { ...time, format: clockFormat };
@@ -656,10 +661,9 @@
     }));
   });
   $effect(() => {
-    void revision;
-    const index = interaction.currentIndex;
+    const index = requestedClockFocus;
     const view = rootElement?.ownerDocument.defaultView;
-    if (!time || index === null || !interaction.forceFocus || !view) {
+    if (index === null || !view) {
       return;
     }
 
@@ -669,7 +673,7 @@
         return;
       }
       requestOpen(true);
-      inputs()[index]?.focus();
+      if (!destroyed) inputs()[index]?.focus();
     });
     return () => view.cancelAnimationFrame(frame);
   });
@@ -1884,23 +1888,9 @@
   ) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
       if (time) {
-        if (event.key === 'Tab') {
-          send(active, 'keyboard-submit-weak');
-        }
-        else if (event.key === 'Escape') {
-          event.preventDefault();
-          event.stopPropagation();
-          send(active, 'esc');
-          requestOpen(false);
-        }
-        if (isPickerInputEvent(event)) {
-          (time.onkeydown ?? time.onKeyDown)?.(event);
-        }
-        else {
-          time.onKeyDown?.(event);
-        }
+        return clockEditorKey(time, event, index, maskKey);
       }
-      else if (isPickerInputEvent(event)) {
+      if (isPickerInputEvent(event)) {
         onkeydown?.(event);
       }
       if (event.defaultPrevented || event.isComposing || blocked[index]) {
@@ -1912,34 +1902,103 @@
     };
     if (!maskInputs[index].keydown(event, shared)) shared(event);
   }
+
+  /** Retains the clock editor's handler across confirmation, including owner removal. */
+  function clockEditorKey(
+    owner: TimeRangePickerRuntimeProps<DateType>,
+    event: PickerEditorEvent<KeyboardEvent>,
+    index: number,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    let notify = owner.onKeyDown;
+    if (isPickerInputEvent(event)) {
+      const nativeKey = owner.onkeydown;
+      if (nativeKey) {
+        nativeKey(event);
+        notify = undefined;
+      }
+    }
+    else {
+      notify = notify?.bind(owner);
+    }
+
+    if (destroyed || event.defaultPrevented || event.isComposing || blocked[index]) {
+      notify?.(event);
+      return false;
+    }
+    if (event.key === 'Enter') {
+      confirmClockOnEnter(event, index, notify, maskKey);
+      return !destroyed;
+    }
+    if (event.key === 'Escape') {
+      const close = captureClose();
+      send(active, 'esc');
+      notify?.(event);
+      event.preventDefault();
+      event.stopPropagation();
+      completeClose(close);
+      return false;
+    }
+    if (event.key === 'Tab') {
+      send(active, 'keyboard-submit-weak');
+    }
+
+    notify?.(event);
+    if (destroyed || event.defaultPrevented) {
+      return false;
+    }
+    if (event.key === 'ArrowDown' && !maskKey) {
+      event.preventDefault();
+      void focusClockPanelFromEditor();
+    }
+    return true;
+  }
+
+  /** Confirms valid text first, then checks whether Enter may open a closed clock. */
+  function confirmClockOnEnter(
+    event: PickerEditorEvent<KeyboardEvent>,
+    index: number,
+    notify: TimeRangePickerRuntimeProps<DateType>['onKeyDown'],
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const opened = visible;
+    if (maskKey ? maskKey.enterValid : parseFieldInput(texts[index], calendar[index])) {
+      send(index, 'keyboard-submit');
+    }
+
+    notify?.(event);
+    const openPanel = !opened && !event.defaultPrevented;
+    event.preventDefault();
+    if (!destroyed && openPanel) requestOpen(true);
+  }
+
+  /** Moves keyboard focus into the mounted clock or its authored replacement. */
+  async function focusClockPanelFromEditor() {
+    requestOpen(true);
+    await tick();
+    if (destroyed) {
+      return;
+    }
+    if (panelReplacement || mode !== 'time') {
+      const date = dates.formatKey(replacementValue(0), 'YYYY-MM-DD', lang.locale);
+      focusPickerPanel(popup, mode, date);
+      return;
+    }
+
+    const selected = popup?.querySelector<HTMLButtonElement>(
+      '[data-picker-time-cell-selected] button:not(:disabled)'
+    );
+    const button = selected ?? popup?.querySelector<HTMLButtonElement>(
+      'button[data-picker-time-control]:not(:disabled)'
+    );
+    button?.focus();
+  }
+
   async function keyboardAction(
     event: PickerEditorEvent<KeyboardEvent>,
     index: number,
     maskKey?: PickerMaskSharedKey
   ) {
-    if (time) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        if (maskKey ? maskKey.enterValid : parseFieldInput(texts[index], calendar[index])) {
-          send(index, 'keyboard-submit');
-        }
-      }
-      else if (event.key === 'ArrowDown' && !maskKey) {
-        event.preventDefault();
-        requestOpen(true);
-        await tick();
-        if (panelReplacement || mode !== 'time') {
-          focusPickerPanel(popup, mode, dates.formatKey(replacementValue(0), 'YYYY-MM-DD', lang.locale));
-          return;
-        }
-        (popup?.querySelector<HTMLButtonElement>(
-          '[data-picker-time-cell-selected] button:not(:disabled)'
-        ) ?? popup?.querySelector<HTMLButtonElement>(
-          'button[data-picker-time-control]:not(:disabled)'
-        ))?.focus();
-      }
-      return;
-    }
     if (event.key === 'Escape') {
       send(index, 'esc');
       onKeyDown?.(event);

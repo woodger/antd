@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
+import timeRangeReference from '../../reference/ant-design-time-range-keyboard-reference.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
 
 test.use({
@@ -8,7 +10,8 @@ test.use({
   timezoneId: reference.reference.timeZone
 });
 
-type Capture = typeof reference.samples[number];
+const samples = [...reference.samples, ...timeRangeReference.samples];
+type Capture = typeof samples[number];
 type Frame = Capture['frames'][number];
 const today = new Date('2024-06-19T16:00:00Z');
 
@@ -82,16 +85,23 @@ function expectedFrame(id: string, frame: Frame) {
   return { ...state, callbacks };
 }
 
-for (const { profile, frames } of reference.samples) {
+for (const { profile, frames } of samples) {
   test(`Picker keyboard callbacks follow React for ${profile.id}`, async ({ page }) => {
     await open(page, profile.id);
     const editor = page.locator('#probe-start');
     const original = await editor.elementHandle();
     const events: unknown[][] = [];
+    const clockRange = 'time' in profile && profile.time && 'range' in profile && profile.range;
 
     for (const frame of frames) {
       await test.step(frame.step.join(' '), async () => {
         await act(page, frame.step);
+        if (clockRange && frame.step[0] === 'key') {
+          // Match the reference's sampling window for deferred focus and open requests.
+          await page.evaluate(async () => {
+            for (let frame = 0; frame < 5; frame++) await new Promise(requestAnimationFrame);
+          });
+        }
         const { callbacks, ...state } = expectedFrame(profile.id, frame);
         events.push(...callbacks);
 
@@ -99,7 +109,12 @@ for (const { profile, frames } of reference.samples) {
       });
     }
 
-    expect(await editor.evaluate((node, previous) => node === previous, original)).toBe(true);
+    if ('reaction' in profile && profile.reaction === 'remove') {
+      await expect(editor).toHaveCount(0);
+    }
+    else {
+      expect(await editor.evaluate((node, previous) => node === previous, original)).toBe(true);
+    }
   });
 }
 
@@ -147,5 +162,37 @@ test('The composite callback reports IME keys without opening or submitting', as
   await expect.poll(() => readFrame(page)).toEqual({
     focused: 'probe-start', values: ['2024-06-19'], open: false,
     events: [['key', 'Enter', 'probe-start', 'input', false, '2024-06-19', 0, 1, true]]
+  });
+});
+
+test('Time range native key cancellation prevents confirmation and retains the edited field', async ({ page }) => {
+  await open(page, 'time-range-enter-cancel', true);
+  await act(page, ['click', 'start']);
+  await act(page, ['fill', 'start', '11:15:00']);
+  await act(page, ['key', 'start', 'Enter']);
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', open: true, values: ['11:15:00', '18:00:00'],
+    events: [
+      ['open', true], ['calendar', ['11:15:00', '18:00:00'], 'start'],
+      ['native', 'Enter', 'probe-start', 'input', false, '11:15:00', 0, 1, false]
+    ]
+  });
+});
+
+test('Time range Escape leaves an active composition and the clock draft alone', async ({ page }) => {
+  await open(page, 'time-range-escape');
+  await act(page, ['click', 'start']);
+  await act(page, ['fill', 'start', '11:15:00']);
+  await page.locator('#probe-start').dispatchEvent('keydown', {
+    key: 'Escape', bubbles: true, cancelable: true, isComposing: true
+  });
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', open: true, values: ['11:15:00', '18:00:00'],
+    events: [
+      ['open', true], ['calendar', ['11:15:00', '18:00:00'], 'start'],
+      ['key', 'Escape', 'probe-start', 'input', false, '11:15:00', 0, 1, true]
+    ]
   });
 });

@@ -8,14 +8,17 @@
     showTime?: boolean;
     open?: boolean;
     time?: boolean;
+    dateMode?: boolean;
+    reaction?: string;
+    needConfirm?: boolean;
     prevent?: string;
   }
 </script>
 
 <script lang="ts">
   import dayjs from 'dayjs';
-  import type { Snippet } from 'svelte';
-  import { ConfigProvider, DatePicker, RangePicker, enUS } from '@woodger/antd';
+  import { flushSync, type Snippet } from 'svelte';
+  import { ConfigProvider, DatePicker, RangePicker, TimeRangePicker, enUS } from '@woodger/antd';
   import type { DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart }
     from '@woodger/antd';
 
@@ -23,11 +26,15 @@
   const first = dayjs('2024-06-19 15:26:37');
   const last = dayjs('2024-06-22 17:28:39');
   const pair: [typeof first, typeof first] = [first, last];
+  const clockPair: [typeof first, typeof first] = [
+    dayjs('2024-06-19 10:00:00'), dayjs('2024-06-19 18:00:00')
+  ];
   const theme = { token: { motion: false } };
   let events = $state<unknown[][]>([]);
   let version = $state(0);
+  let mounted = $state(true);
   let format = $derived<string | DatePickerFormatConfig>(
-    profile.mask ? { format: 'YYYY-MM-DD', type: 'mask' }
+    profile.mask ? { format: profile.time ? 'HH:mm:ss' : 'YYYY-MM-DD', type: 'mask' }
       : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : profile.time ? 'HH:mm:ss' : 'YYYY-MM-DD'
   );
   let onKeyDown = $derived.by(() => {
@@ -64,6 +71,8 @@
 
   function change(_value: unknown, text: unknown) {
     record('change', text);
+    if (profile.reaction === 'replace') flushSync(() => { version = 1; });
+    if (profile.reaction === 'remove') flushSync(() => { mounted = false; });
   }
 
   function calendarChange(
@@ -94,7 +103,19 @@
 <ConfigProvider locale={enUS} {theme}>
   <main>
     <form id="probe-form" onsubmit={submit}>
-      {#if profile.range}
+      {#if profile.range && profile.time}
+        {#if mounted}
+          {#if profile.dateMode}
+            <DatePicker.RangePicker {...common} picker="time" {panelRender}
+              id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
+              needConfirm={profile.needConfirm} />
+          {:else}
+            <TimeRangePicker {...common} {panelRender}
+              id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
+              needConfirm={profile.needConfirm} />
+          {/if}
+        {/if}
+      {:else if profile.range}
         <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
           defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined} />
       {:else if profile.multiple}
