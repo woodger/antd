@@ -67,6 +67,7 @@
   const field = useFormField();
   const slots = ['input', 'prefix', 'suffix', 'clear', 'count'] as const;
   let composing = false;
+  let control = $state<HTMLInputElement>();
   let input: {
     focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }): void;
     blur(): void;
@@ -163,8 +164,9 @@
           handleMouseDown(event);
         },
         onclick: event => {
+          const search = prepareSearch(event);
           (props.onclick ?? props.onClick)?.(event);
-          handleSearch(event);
+          search();
         }
       };
     },
@@ -184,8 +186,9 @@
           if (unavailable) {
             return;
           }
+          const search = prepareSearch(event);
           props.onclick?.(event);
-          handleSearch(event);
+          search();
         }
       };
     }
@@ -221,27 +224,45 @@
     return result;
   }
 
-  function handleChange(event: InputChangeEvent) {
-    if (event.type === 'click') onSearch?.(event.target.value, event, { source: 'clear' });
-    onChange?.(event);
-  }
+  const handleChange = $derived.by(() => {
+    const notifySearch = onSearch;
+    const notifyChange = onChange;
+    return (event: InputChangeEvent) => {
+      if (event.type === 'click') notifySearch?.(event.target.value, event, { source: 'clear' });
+      notifyChange?.(event);
+    };
+  });
 
   function handleMouseDown(event: MouseEvent) {
-    if (inputElement && inputElement.ownerDocument.activeElement === inputElement)
+    const element = control;
+    if (element && element.ownerDocument.activeElement === element)
       event.preventDefault();
   }
 
   function handleSearch(event: MouseEvent | KeyboardEvent) {
-    onSearch?.(inputElement?.value ?? '', event, { source: 'input' });
+    onSearch?.(control?.value ?? '', event, { source: 'input' });
+  }
+
+  function prepareSearch(event: MouseEvent | KeyboardEvent) {
+    const notify = onSearch;
+    const originalText = control?.value ?? '';
+
+    return () => notify?.(control?.value ?? originalText, event, { source: 'input' });
   }
 
   const handlePressEnter: NonNullable<InputSearchProps['onPressEnter']> = event => {
     if (composing || loading) {
       return;
     }
+    const search = prepareSearch(event);
     onPressEnter?.(event);
-    handleSearch(event);
+    search();
   };
+
+  function setControl(element: HTMLInputElement | undefined) {
+    control = element;
+    inputElement = element;
+  }
 
   /** Focuses the inner Input with cursor and preventScroll options. */
   export function focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }) {
@@ -296,7 +317,7 @@
   <Input
     {...inputAttributes}
     bind:value={() => fieldValue.current, fieldValue.update}
-    bind:inputElement
+    bind:inputElement={() => control, setControl}
     bind:nativeElement
     bind:this={input}
     type="search"

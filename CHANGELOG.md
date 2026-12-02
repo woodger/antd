@@ -37,6 +37,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Retain Switch callbacks and its native button through synchronous owner updates.
 - Complete CheckboxGroup and RadioGroup selections when a child callback changes or removes the group.
 - Complete InputNumber input, Enter, and step callbacks through synchronous owner updates.
+- Preserve Input edits, clear callbacks, and Input.Search queries through synchronous owner updates.
 
 ## [0.1.4]
 

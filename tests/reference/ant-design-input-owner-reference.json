@@ -1,0 +1,3281 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "reactDom": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "input-stable-edit",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "none",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:other",
+          "fill:again"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:other",
+          "owner": {
+            "revision": 0,
+            "value": "other",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "other",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "other",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:again",
+          "owner": {
+            "revision": 0,
+            "value": "again",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "again",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "other",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "again",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-changing-handler",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:other",
+          "fill:again"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:other",
+          "owner": {
+            "revision": 1,
+            "value": "other",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "other",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "other",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:again",
+          "owner": {
+            "revision": 1,
+            "value": "again",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "again",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "other",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "again",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-composes-with-original-callbacks",
+        "control": "input",
+        "button": "default",
+        "value": "one",
+        "loading": false,
+        "count": true,
+        "phase": "truncate",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "compose:longtext",
+          "fill:abc"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "one",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "one",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "compose:longtext",
+          "owner": {
+            "revision": 1,
+            "value": "lon",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "lon",
+            "focused": true
+          },
+          "events": [
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "longtext",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "lon",
+              "compositionend",
+              true,
+              false,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:abc",
+          "owner": {
+            "revision": 1,
+            "value": "abc",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "abc",
+            "focused": true
+          },
+          "events": [
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "longtext",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "lon",
+              "compositionend",
+              true,
+              false,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "abc",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-formatter-replaces-owner",
+        "control": "input",
+        "button": "default",
+        "value": "one",
+        "loading": false,
+        "count": true,
+        "phase": "format",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:longtext",
+          "fill:abc"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "one",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "one",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:longtext",
+          "owner": {
+            "revision": 1,
+            "value": "lon",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "lon",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "lon",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:abc",
+          "owner": {
+            "revision": 1,
+            "value": "abc",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "abc",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "lon",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "abc",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-formatter-unmounts",
+        "control": "input",
+        "button": "default",
+        "value": "one",
+        "loading": false,
+        "count": true,
+        "phase": "format",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "fill:longtext"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "one",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "one",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:longtext",
+          "owner": {
+            "revision": 1,
+            "value": "one",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-clear-change-replaces-handler",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "focus",
+          "clear",
+          "fill:next",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 1,
+            "value": "next",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "next",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "change",
+              1,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              1
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-clear-change-unmounts",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-clear-focus-replaces-owner",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "focus",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "clear",
+          "fill:next"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 1,
+            "value": "next",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "next",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-clear-focus-unmounts",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "focus",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-enter-replaces-key-handler",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-enter-unmounts-before-key-handler",
+        "control": "input",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-reads-live-value-on-enter",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "text",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "press:Enter",
+          "search"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "owner-text",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "owner-text",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "owner-text",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "owner-text",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "owner-text",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "owner-text",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "owner-text",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "owner-text",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "owner-text",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "owner-text",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "owner-text",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "owner-text",
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-enter-replaces-search",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-enter-drops-search-for-later-actions",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "drop",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": false
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": false
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-enter-starts-loading",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "loading",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": true,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": true,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              false,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-clear-search-replaces-change",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "search-clear",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "focus",
+          "clear",
+          "fill:next",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 1,
+            "value": "next",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "next",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "search",
+              1,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              1,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              1
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-clear-search-unmounts",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "search-clear",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-clear-focus-replaces-owner",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "focus",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "clear",
+          "fill:next",
+          "search"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 1,
+            "value": "next",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "next",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "next",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "next",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "next",
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-clear-focus-unmounts",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "focus",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-loading-still-clears",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": true,
+        "count": false,
+        "phase": "search-clear",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "press:Enter",
+          "clear"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": true,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": true,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "value": "",
+            "mounted": true,
+            "loading": true,
+            "notify": true
+          },
+          "input": {
+            "text": "",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "clear",
+              "string",
+              "",
+              "click",
+              "INPUT",
+              false
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-native-button-reads-new-value",
+        "control": "search",
+        "button": "native",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "button",
+        "update": "text",
+        "accept": true,
+        "actions": [
+          "focus",
+          "search",
+          "search"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "owner-text",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "owner-text",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "owner-text",
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "owner-text",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "owner-text",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "owner-text",
+              "click",
+              "BUTTON",
+              true
+            ],
+            [
+              "button",
+              1,
+              "BUTTON"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "owner-text",
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-antd-button-replaces-search",
+        "control": "search",
+        "button": "antd",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "button",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "focus",
+          "search",
+          "search"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "string",
+              "query",
+              "click",
+              "BUTTON",
+              true
+            ],
+            [
+              "button",
+              1,
+              "BUTTON"
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "query",
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-pointer-search-survives-props-update",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:latest",
+          "search",
+          "search"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:latest",
+          "owner": {
+            "revision": 1,
+            "value": "latest",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "latest",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "latest",
+              "input",
+              true,
+              false,
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "latest",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "latest",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "latest",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "latest",
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "latest",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "latest",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "latest",
+              "input",
+              true,
+              false,
+              false
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "latest",
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "search",
+              1,
+              "input",
+              "string",
+              "latest",
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "scenario": {
+        "id": "search-enter-unmounts",
+        "control": "search",
+        "button": "default",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "enter",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "press:Enter"
+        ],
+        "observation": "missing-search-value"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "INPUT"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "undefined",
+              null,
+              "keydown",
+              "INPUT",
+              true
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-native-button-unmounts",
+        "control": "search",
+        "button": "native",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "button",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "focus",
+          "search"
+        ],
+        "observation": "missing-search-value"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "undefined",
+              null,
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "search-antd-button-unmounts",
+        "control": "search",
+        "button": "antd",
+        "value": "query",
+        "loading": false,
+        "count": false,
+        "phase": "button",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "focus",
+          "search"
+        ],
+        "observation": "missing-search-value"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "value": "query",
+            "mounted": true,
+            "loading": false,
+            "notify": true
+          },
+          "input": {
+            "text": "query",
+            "focused": true
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "search",
+          "owner": {
+            "revision": 1,
+            "value": "query",
+            "mounted": false,
+            "loading": false,
+            "notify": true
+          },
+          "input": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "INPUT"
+            ],
+            [
+              "button",
+              0,
+              "BUTTON"
+            ],
+            [
+              "search",
+              0,
+              "input",
+              "undefined",
+              null,
+              "click",
+              "BUTTON",
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

@@ -11570,6 +11570,21 @@
           "note": "InputSearch сохраняет Input API, порядок onSearch(clear) перед onChange, Enter/IME/loading, focus, Compact composition, inputSearch semantic/config и различие Input/button variant fallback. EnterButton принимает snippet с getButtonProps/getNativeProps, сохраняющими собственные callbacks/disabled/loading. Default icon button именуется через locale.searchText. Data/class/style/hidden принадлежат Compact. Native refs делегируются Input."
         },
         {
+          "id": "editing-callback-owner",
+          "title": "Input and Input.Search actions through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/Input.svelte",
+            "src/lib/input/InputSearch.svelte",
+            "tests/browser/input/input-owner.spec.ts",
+            "tests/reference/ant-design-input-owner-reference.json",
+            "docs/reference/components/input.md",
+            "docs/reference/components/input-search.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover repeated editing, IME and count formatters, clear, Enter, and native and Ant Design search buttons. The mounted input stays registered when props are spread again. The action retains its callbacks and cloned change event. Clear focuses after capturing callbacks; focus removal completes onClear. Search retains the original callback and reads a synchronous replacement value from the editor. For Enter and both custom button types the pinned upstream calls onSearch with undefined after synchronous removal, despite the declared string. Svelte preserves the text at the start of the action."
+        },
+        {
           "id": "input-otp",
           "title": "Input.OTP: ячейки, formatter, маска, separator, focus/keyboard и otp config",
           "state": "supported",

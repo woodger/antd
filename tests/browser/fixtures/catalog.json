@@ -1216,6 +1216,11 @@
     "root": "input-features-fixture"
   },
   {
+    "id": "input-owner",
+    "module": "./InputOwnerFixture.svelte",
+    "root": "input-owner-fixture"
+  },
+  {
     "id": "input-native-reset",
     "module": "./InputNativeResetFixtures.svelte",
     "root": "input-native-reset-fixture"

@@ -85,9 +85,11 @@
   let prefixCss = $derived(runtimeStyles && getInputPrefixCss(componentPrefix));
   const compact = useCompact();
   const form = useForm();
+  let editorElement = $state<HTMLInputElement>();
+  let clearButton = $state<HTMLButtonElement>();
   const controlRef = {
     get nativeElement() {
-      return affix ?? inputElement;
+      return affix ?? editorElement;
     },
     focus, blur, select, setSelectionRange
   };
@@ -108,6 +110,7 @@
   let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
   let nativeType = $derived(type?.toLowerCase());
   let explicitResetValue = $derived(attributes.defaultvalue);
+  let blurState = untrack(captureBlurState);
   let resetValue = $derived.by(() => {
     if (nativeType === 'password') return '';
     if (explicitResetValue !== undefined) return explicitResetValue;
@@ -211,7 +214,7 @@
   ]);
 
   $effect(() => {
-    nativeElement = affix ?? inputElement;
+    nativeElement = affix ?? editorElement;
   });
 
   $effect(() => {
@@ -222,12 +225,17 @@
   });
 
   $effect.pre(() => {
+    // Removing the focused input can dispatch blur after its owner's props are disposed.
+    blurState = captureBlurState();
+  });
+
+  $effect.pre(() => {
     if (nativeType !== 'number' || explicitResetValue !== undefined) {
       numberResetValue = undefined;
       return;
     }
 
-    const element = inputElement;
+    const element = editorElement;
     const next = text;
     if (element?.matches(':focus')) {
       // As in React, changing the default while editing a number can change its native draft.
@@ -241,7 +249,7 @@
   });
 
   $effect(() => {
-    if (nativeType === 'password' && inputElement) removePasswordAttribute();
+    if (nativeType === 'password' && editorElement) removePasswordAttribute();
   });
 
   onDestroy(() => {
@@ -251,22 +259,30 @@
   });
 
   function removePasswordAttribute() {
+    if (!alive) return;
+
     const timeout = setTimeout(() => {
       passwordTimers.delete(timeout);
-      if (inputElement?.type === 'password' && inputElement.hasAttribute('value'))
-        inputElement.removeAttribute('value');
+      if (editorElement?.type === 'password' && editorElement.hasAttribute('value'))
+        editorElement.removeAttribute('value');
     });
 
     passwordTimers.add(timeout);
   }
 
   function publish(event: Event, raw: string) {
-    const element = inputElement;
-    if (!element) {
+    if (!alive || !editorElement) {
       return;
     }
 
+    const notifyValue = onValueChange;
+    const notifyChange = onChange;
     const next = inputExceedValue(raw, count, composing);
+    const element = editorElement;
+    if (!alive || !element) {
+      return;
+    }
+
     // Input skips an unchanged compositionend. TextArea handles it.
     if (event.type === 'compositionend' && raw === next) {
       return;
@@ -277,15 +293,18 @@
       typeof element.selectionEnd === 'number'
       ? [element.selectionStart, element.selectionEnd]
       : undefined;
+    const change = notifyChange ? inputChangeEvent(event, element, next) : undefined;
+
     useDefault = false;
     fieldValue.update(next);
 
-    onValueChange?.(next);
+    notifyValue?.(next);
     removePasswordAttribute();
-    onChange?.(inputChangeEvent(event, element, next));
+    if (change) notifyChange?.(change);
 
+    if (!alive) return;
     void tick().then(() => {
-      if (!alive || inputElement !== element || !element.isConnected) {
+      if (!alive || editorElement !== element || !element.isConnected) {
         return;
       }
       if (element.value !== text)
@@ -296,26 +315,42 @@
   }
 
   function handleClear(event: MouseEvent) {
-    const element = inputElement;
-    if (!element) {
+    const element = editorElement;
+    if (!alive || !element) {
       return;
     }
 
+    const notifyValue = onValueChange;
+    const notifyChange = onChange;
+    const notifyClear = onClear;
     useDefault = false;
     fieldValue.update('');
 
+    const wasMounted = alive;
     focus();
-    onValueChange?.('');
+    const editor = editorElement;
+    if (wasMounted && (!alive || !editor)) {
+      notifyClear?.();
+      return;
+    }
+
+    const change = notifyChange ? inputChangeEvent(event, editor ?? element, '') : undefined;
+    notifyValue?.('');
     removePasswordAttribute();
-    onChange?.(inputChangeEvent(event, element, ''));
-    onClear?.();
+    if (change) notifyChange?.(change);
+    notifyClear?.();
+  }
+
+  function captureBlurState() {
+    return { resetNumber: nativeType === 'number' && explicitResetValue === undefined, onBlur, onblur };
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement; }) {
+    const current = blurState;
     focused = false;
     keyLock = false;
 
-    if (nativeType === 'number' && explicitResetValue === undefined) {
+    if (current.resetNumber) {
       const element = event.currentTarget;
       const next = element.value;
       numberResetValue = next;
@@ -324,14 +359,18 @@
 
     removePasswordAttribute();
     field?.onBlur();
-    onBlur?.(event);
-    onblur?.(event);
+    const { onBlur: notify, onblur: notifyNative } = current;
+    notify?.(event);
+    notifyNative?.(event);
   }
 
   function focusOnClick(element: HTMLSpanElement) {
     const click = (event: MouseEvent) => {
-      if (element.contains(event.target as Node))
+      const target = event.target as Node;
+      // Clear focuses the editor itself after capturing the click's callbacks.
+      if (element.contains(target) && !clearButton?.contains(target)) {
         focus();
+      }
     };
     element.addEventListener('click', click);
 
@@ -342,12 +381,19 @@
     };
   }
 
+  function setControl(node: HTMLInputElement | undefined) {
+    editorElement = node;
+    inputElement = node;
+  }
+
   /** Focuses the input. cursor controls selection on input types that support the selection API. */
   export function focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }) {
-    const element = inputElement;
-    element?.focus(options);
+    const element = editorElement;
+    if (!alive || !element) return;
 
-    if (element && options?.cursor) {
+    element.focus(options);
+
+    if (alive && element === editorElement && options?.cursor) {
       const length = element.value.length;
       element.setSelectionRange(
         options.cursor === 'end' ? length : 0,
@@ -357,11 +403,11 @@
   }
 
   export function blur() {
-    inputElement?.blur();
+    editorElement?.blur();
   }
 
   export function select() {
-    inputElement?.select();
+    editorElement?.select();
   }
 
   /** Delegates to the native input. Selection API limits depend on its type. */
@@ -370,7 +416,7 @@
     end: number,
     direction?: 'forward' | 'backward' | 'none'
   ) {
-    inputElement?.setSelectionRange(start, end, direction);
+    editorElement?.setSelectionRange(start, end, direction);
   }
 </script>
 
@@ -384,7 +430,7 @@
 {#snippet control()}
   <input
     {...attributes}
-    bind:this={inputElement}
+    bind:this={() => editorElement, setControl}
     data-ant-input-node
     data-ant-input-prefix={hasCustomPrefix ? componentPrefix : undefined}
     id={id ?? field?.id}
@@ -415,17 +461,21 @@
         )
         || undefined}
     oninput={event => {
+        const notify = oninput;
         publish(event, event.currentTarget.value);
-        oninput?.(event);
+        notify?.(event);
       }}
     onkeydown={event => {
-        if (onPressEnter && event.key === 'Enter' && !keyLock && !event.isComposing) {
+        const notifyEnter = onPressEnter;
+        const notifyKeyDown = onKeyDown;
+        const notifyNative = onkeydown;
+        if (notifyEnter && event.key === 'Enter' && !keyLock && !event.isComposing) {
           keyLock = true;
-          onPressEnter(event);
+          notifyEnter(event);
         }
 
-        onKeyDown?.(event);
-        onkeydown?.(event);
+        notifyKeyDown?.(event);
+        notifyNative?.(event);
       }}
     onkeyup={event => {
         if (event.key === 'Enter')
@@ -435,10 +485,12 @@
         onkeyup?.(event);
       }}
     onfocus={event => {
+        const notify = onFocus;
+        const notifyNative = onfocus;
         focused = true;
         removePasswordAttribute();
-        onFocus?.(event);
-        onfocus?.(event);
+        notify?.(event);
+        notifyNative?.(event);
       }}
     onblur={handleBlur}
     oncompositionstart={event => {
@@ -447,10 +499,12 @@
         oncompositionstart?.(event);
       }}
     oncompositionend={event => {
+        const notify = onCompositionEnd;
+        const notifyNative = oncompositionend;
         composing = false;
         publish(event, event.currentTarget.value);
-        onCompositionEnd?.(event);
-        oncompositionend?.(event);
+        notify?.(event);
+        notifyNative?.(event);
       }}
     class={[
         componentPrefix,
@@ -508,6 +562,7 @@
             ]}
           style={inlineStyleText(contextStyles?.suffix, localStyles?.suffix)}>
           {#if clear}<button
+            bind:this={clearButton}
             type="button"
             aria-label={config.locale.clearText}
             class={[

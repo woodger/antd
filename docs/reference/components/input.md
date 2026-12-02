@@ -73,6 +73,14 @@ An unchanged compositionend leaves onChange untouched. If exceedFormatter
 changed the result, the change has type=compositionend. OnCompositionStart and
 onCompositionEnd are available alongside native callbacks.
 
+Input keeps the mounted editor when the owner replaces spread props. An
+edit, clear click, or Enter key uses the callbacks that started the action.
+An exceedFormatter that removes the editor ends the edit before a value
+request. If focusing the editor during clear removes it before a change can
+be reported, the original onClear still runs.
+[React measurements](../../../tests/reference/ant-design-input-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/input-owner.spec.ts)
+
 OnPressEnter runs once before keyup, is blocked by isComposing, and resets on
 blur or disabled. OnKeyDown and onKeyUp extend the native handlers. For
 type=password, as upstream, the value attribute is removed asynchronously on
