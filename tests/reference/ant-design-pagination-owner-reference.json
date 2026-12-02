@@ -1,0 +1,292 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcPagination": "1.4.0",
+    "rcSelect": "1.10.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "bundles": {
+      "react": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "reactDom": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antdUmd": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+    }
+  },
+  "cases": [
+    {
+      "profile": "replace",
+      "frames": [
+        {
+          "label": "Twenty",
+          "mounted": true,
+          "page": "10",
+          "size": "Twenty",
+          "callbacks": [
+            [
+              "size",
+              0,
+              13,
+              20
+            ],
+            [
+              "page",
+              0,
+              10,
+              20
+            ],
+            [
+              "select-change",
+              0,
+              20,
+              "twenty"
+            ],
+            [
+              "select",
+              0,
+              20,
+              "twenty"
+            ]
+          ]
+        },
+        {
+          "label": "Fifty",
+          "mounted": true,
+          "page": "4",
+          "size": "Fifty",
+          "callbacks": [
+            [
+              "size",
+              1,
+              10,
+              50
+            ],
+            [
+              "page",
+              1,
+              4,
+              50
+            ],
+            [
+              "select-change",
+              1,
+              50,
+              "fifty"
+            ],
+            [
+              "select",
+              1,
+              50,
+              "fifty"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "inherit",
+      "frames": [
+        {
+          "label": "Twenty",
+          "mounted": true,
+          "page": "10",
+          "size": "Twenty",
+          "callbacks": [
+            [
+              "size",
+              0,
+              13,
+              20
+            ],
+            [
+              "page",
+              0,
+              10,
+              20
+            ],
+            [
+              "select-change",
+              0,
+              20,
+              "twenty"
+            ],
+            [
+              "select",
+              0,
+              20,
+              "twenty"
+            ]
+          ]
+        },
+        {
+          "label": "Fifty",
+          "mounted": true,
+          "page": "4",
+          "size": "Fifty",
+          "callbacks": [
+            [
+              "size",
+              1,
+              10,
+              50
+            ],
+            [
+              "page",
+              1,
+              4,
+              50
+            ],
+            [
+              "select-change",
+              1,
+              50,
+              "fifty"
+            ],
+            [
+              "select",
+              1,
+              50,
+              "fifty"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "mutate",
+      "frames": [
+        {
+          "label": "Twenty",
+          "mounted": true,
+          "page": "10",
+          "size": "Twenty",
+          "callbacks": [
+            [
+              "size",
+              0,
+              13,
+              20
+            ],
+            [
+              "page",
+              0,
+              10,
+              20
+            ],
+            [
+              "select-change",
+              0,
+              20,
+              "twenty"
+            ],
+            [
+              "select",
+              0,
+              20,
+              "twenty"
+            ]
+          ]
+        },
+        {
+          "label": "Fifty",
+          "mounted": true,
+          "page": "4",
+          "size": "Fifty",
+          "callbacks": [
+            [
+              "size",
+              1,
+              10,
+              50
+            ],
+            [
+              "page",
+              1,
+              4,
+              50
+            ],
+            [
+              "select-change",
+              1,
+              50,
+              "fifty"
+            ],
+            [
+              "select",
+              1,
+              50,
+              "fifty"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "remove",
+      "frames": [
+        {
+          "label": "Twenty",
+          "mounted": false,
+          "page": null,
+          "size": null,
+          "callbacks": [
+            [
+              "size",
+              0,
+              13,
+              20
+            ],
+            [
+              "page",
+              0,
+              10,
+              20
+            ],
+            [
+              "select-change",
+              0,
+              20,
+              "twenty"
+            ],
+            [
+              "select",
+              0,
+              20,
+              "twenty"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "custom-remove",
+      "frames": [
+        {
+          "label": "Twenty",
+          "mounted": false,
+          "page": null,
+          "size": null,
+          "callbacks": [
+            [
+              "size",
+              0,
+              13,
+              20
+            ],
+            [
+              "page",
+              0,
+              10,
+              20
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

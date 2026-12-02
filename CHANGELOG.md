@@ -14,6 +14,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Fixed
 
 - Keep DatePicker's `aria-invalid` state when invalid typed text remains after closing.
+- Keep Pagination callbacks for the current action when the owner updates synchronously.
 
 ## [0.1.4]
 

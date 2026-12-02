@@ -4350,6 +4350,20 @@
           "note": "Auto threshold50, context/local override, numeric/string options и current size; прежние sorting/dedup/invalid filtering сохранены. onShowSizeChange перед onChange, затем Select callbacks; размер Pagination перекрывает Select size. Два совпадающих React 6.6.8 UMD-прогона подтверждают поля выбранной опции для local groups и унаследованного fieldNames, порядок callbacks при ограничении current и отсутствие Select onChange при повторе размера. Svelte onValueChange сообщает каждое числовое подтверждение до Select onChange. Components.sizeChanger получает snippet с value/disabled/class/options/onChange; параметры showSizeChanger принадлежат встроенному Select. Deprecated selectComponentClass удалён. Встроенный Select получает popupMatchSelectWidth=false и parent-container перед spread showSizeChanger: user props перекрывают defaults, own undefined наследует provider. Проверены шесть public nested cases, actual width/stretch и local/user/global container priority; существующий Native intrinsic nav layout сохранён."
         },
         {
+          "id": "size-callback-owner",
+          "title": "Page and size callbacks through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "tests/browser/fixtures/PaginationOwnerFixture.svelte",
+            "tests/reference/ant-design-pagination-owner-reference.json",
+            "tests/browser/pagination/pagination-owner.spec.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-pagination 1.4.0 and rc-select 1.10.1 cover replacement of local and inherited settings, edits to the same Select settings object, and removal from onShowSizeChange with built-in and custom changers. The page notification and delegated Select callbacks use the handlers installed at the action's start. The next selection uses the updated handlers. Svelte preserves the original option and method receiver, publishes its onValueChange in the existing position, and also retains handlers through functional page and pageSize binding updates."
+        },
+        {
           "id": "popup-style",
           "title": "Direct popupStyle and semantic layer precedence",
           "state": "supported",

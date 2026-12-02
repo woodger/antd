@@ -113,6 +113,13 @@ Select props. `components.sizeChanger` receives a Snippet with `value`,
 [React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
 [Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
 
+Each page or size action keeps the callbacks it started with.
+The size and page callbacks complete in order when `onShowSizeChange`
+synchronously updates the owner or removes the pager. The built-in
+size changer also completes its Select callbacks with the selected
+option. Later actions use the updated handlers.
+[Owner change measurements](../../../tests/reference/ant-design-pagination-owner-reference.json)
+
 `showSizeChanger.labelInValue` gives the built-in Select a labeled value.
 Pagination reads the selected key before calculating the page range. The page
 size and callbacks still use numbers, and the callbacks receive the original
