@@ -24,6 +24,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Tooltip, Popover, and Popconfirm callbacks with the visibility request or action that began them.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
+- Keep Tabs selection under the owner's control and deliver callbacks for the initiating activation.
 
 ## [0.1.4]
 

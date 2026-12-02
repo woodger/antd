@@ -165,7 +165,7 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   direction?: 'ltr' | 'rtl';
   /** The tab and panel records. An omitted or undefined value starts with an empty set. */
   items?: readonly TabsItem[];
-  /** Maintenances bind:activeKey. */
+  /** Controlled key. Use bind:activeKey to receive selection requests through a binding. */
   activeKey?: string | undefined;
   /** Initial local value. Later prop changes do not reinitialize state. */
   defaultActiveKey?: string;

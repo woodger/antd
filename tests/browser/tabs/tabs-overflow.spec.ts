@@ -339,6 +339,18 @@ test('More preserves popup style variables and dark RTL tokens in a custom conta
     await expect(popup.getByRole('option').first()).toHaveCSS('font-size', '12px');
   });
 
+test('More closes on blur when focus has no next target', async ({ page }) => {
+  await page.getByLabel('More trigger', { exact: true }).selectOption('focus');
+  const more = page.locator('#tabs-overflow-main .ant-tabs-nav-more');
+  const menu = page.getByRole('listbox', { name: 'expanded dropdown', exact: true });
+  await more.focus();
+  await expect(menu).toBeVisible();
+
+  await more.evaluate(element => { if (element instanceof HTMLButtonElement) element.blur(); });
+
+  await expect(menu).toBeHidden();
+});
+
 test('More uses source Tab focus transfer and repairs focus when all tabs fit', async ({ page }) => {
   const more = page.locator('#tabs-overflow-main .ant-tabs-nav-more');
   await more.focus();

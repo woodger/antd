@@ -605,6 +605,11 @@
     "root": "tabs-fixture"
   },
   {
+    "id": "tabs-owner",
+    "module": "./TabsOwnerFixture.svelte",
+    "root": "tabs-owner-fixture"
+  },
+  {
     "id": "collapse",
     "module": "./CollapseFixtures.svelte",
     "root": "collapse-fixture"

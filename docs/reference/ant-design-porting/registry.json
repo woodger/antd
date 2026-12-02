@@ -5139,6 +5139,22 @@
           "note": "Сохранены native button tabs и именованные панели, bind/default activeKey, first-wins duplicates и пустые ключи, fallback к первой enabled без изменения owner value, lazy/forceRender/destroyOnHidden, FormData, controlled callbacks и cancellation. Manual arrows/Home/End, owned focus recovery и keyed state, RTL/sizes/native themes и mobile placement до 575px — согласованный v1; v1-ready не означает полный React API. Item destroyOnHidden имеет приоритет над общим флагом в согласованном Svelte v1; в rc-tabs 1.13.0 явно заданный общий флаг имеет приоритет над item."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Выбор Tabs при синхронной смене владельца и отклонении activeKey",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/Tabs.svelte",
+            "src/lib/tabs/TabsOverflow.svelte",
+            "tests/reference/ant-design-tabs-owner-reference.json",
+            "tests/browser/fixtures/TabsOwnerFixture.svelte",
+            "tests/browser/tabs/tabs-owner.spec.ts",
+            "tests/browser/tabs/tabs-overflow.spec.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены."
+        },
+        {
           "id": "overflow",
           "title": "More menu for hidden tabs",
           "state": "partial",
