@@ -28,6 +28,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor Card's top-level tab key and retain the accepted selection until the tabs remount.
 - Honor controlled Collapse keys and complete disclosure callbacks through synchronous owner updates.
 - Honor controlled Segmented values and restore the checked radio when a request is rejected.
+- Keep Steps callbacks, source indices, and focus through synchronous item updates.
 
 ## [0.1.4]
 

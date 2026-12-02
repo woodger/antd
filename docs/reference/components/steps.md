@@ -17,8 +17,9 @@ Steps shows the stages of a process. The owner controls the zero-based
 `current` index. `onChange` reports the requested index and leaves
 `current` to the owner, which can validate fields before accepting the
 transition. Selecting the current step again, disabled steps, and
-external updates leave the callback uncalled. Without `onChange`, the
-list is passive and adds no Tab stops. There is no `bind:current`.
+external updates leave the callback uncalled. A step is interactive with
+either the shared `onChange` or its own `item.onClick`. Other steps stay
+out of the Tab order. There is no `bind:current`.
 
 The existing `StepsItem` type retains a stable string `key` and a
 `title`. `StepsDataItem` also accepts an optional or numeric key and
@@ -116,12 +117,19 @@ clears the corresponding declaration from an earlier layer.
 `components.Icon` accepts its own style after the item icon layers.
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-steps-css-object-reference.json)
 
-Navigation arrows inherit
-`colorTextDisabled` from the active theme. A direct
-`--ant-steps-nav-arrow-color` takes precedence. `item.onClick` runs
-before `onChange`, including when the current step is selected
-again. Both callbacks are suppressed when disabled. Supply step
+Navigation arrows inherit `colorTextDisabled` from the active theme.
+A direct `--ant-steps-nav-arrow-color` takes precedence. Supply step
 content through `content`.
+
+`item.onClick` runs first, including when the current step is selected again.
+Steps uses the selection and `onChange` from the start of the click. The
+requested index stays tied to the original item even if its handler changes
+`current`, reorders the list, changes `initial`, or removes Steps. A disabled
+step triggers neither callback. When only `item.onClick` is supplied, Svelte
+calls it on its own. The React 6.6.8 recording captures a TypeError from
+the missing shared handler in that case.
+[React traces](../../../tests/reference/ant-design-steps-owner-reference.json) ·
+[Browser tests](../../../tests/browser/steps/steps-owner.spec.ts)
 
 `ConfigProvider.steps` sets shared `class`, `style`, `classNames`, and
 `styles` for ten slots. Configuration and local classes accumulate.

@@ -1,0 +1,1656 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcSteps": "1.2.3",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "titles": [
+    "Data",
+    "Review",
+    "Submit",
+    "Audit",
+    "Done",
+    "Archive",
+    "Final"
+  ],
+  "profiles": [
+    {
+      "scenario": {
+        "id": "owner-rejects",
+        "actions": [
+          "Review",
+          "Review",
+          "Data",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Data",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Data",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              2
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "owner-accepts",
+        "accept": true,
+        "actions": [
+          "Enter Review",
+          "Space Submit",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter Review",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Space Submit",
+          "mounted": true,
+          "active": [
+            "Submit"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            2,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              2
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Submit"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            2,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Submit",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-selects-target",
+        "update": {
+          "title": "Review",
+          "current": 1
+        },
+        "actions": [
+          "Review",
+          "Review",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              2
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-leaves-current",
+        "current": 1,
+        "update": {
+          "title": "Review",
+          "current": 2
+        },
+        "actions": [
+          "Review",
+          "Review",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Review"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          1,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Submit"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            2,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Submit"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            2,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Submit"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            2,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Submit",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-replaces-handler",
+        "update": {
+          "title": "Review"
+        },
+        "actions": [
+          "Review",
+          "Enter Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Enter Submit",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              2
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-removes-handler",
+        "update": {
+          "title": "Review",
+          "hasChange": false
+        },
+        "actions": [
+          "Review"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-removes-steps",
+        "update": {
+          "title": "Review",
+          "mounted": false
+        },
+        "actions": [
+          "Enter Review"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter Review",
+          "mounted": false,
+          "active": [],
+          "visible": [],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "compact-renumber",
+        "initial": 10,
+        "current": 13,
+        "maxCount": 3,
+        "update": {
+          "title": "Final",
+          "initial": 20,
+          "current": 26,
+          "order": "reverse"
+        },
+        "actions": [
+          "Space Final",
+          "Final",
+          "Data"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Audit"
+        ],
+        "visible": [
+          "Data",
+          "Audit",
+          "Final"
+        ],
+        "owner": [
+          0,
+          13,
+          10
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Space Final",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Final",
+            "Review",
+            "Data"
+          ],
+          "owner": [
+            1,
+            26,
+            20
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Final",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              16
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Final",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Final",
+            "Review",
+            "Data"
+          ],
+          "owner": [
+            1,
+            26,
+            20
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Final",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              20
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Data",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Final",
+            "Review",
+            "Data"
+          ],
+          "owner": [
+            1,
+            26,
+            20
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Data",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-drops-itself",
+        "current": 1,
+        "update": {
+          "title": "Submit",
+          "order": "drop-submit"
+        },
+        "actions": [
+          "Submit",
+          "Done"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Review"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          1,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              2
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Done",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Done",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              3
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-prevents-default",
+        "prevent": "Review",
+        "actions": [
+          "Review",
+          "Enter Review"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Enter Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "disabled-item",
+        "current": 1,
+        "disabled": "Submit",
+        "actions": [
+          "Disabled Submit",
+          "Review",
+          "Data"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Review"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          1,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Disabled Submit",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            1,
+            0
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Data",
+          "mounted": true,
+          "active": [
+            "Review"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            1,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Data",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-only",
+        "hasChange": false,
+        "handler": "Review",
+        "actions": [
+          "Review",
+          "Space Review"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": [
+            "onClick is not a function",
+            "onClick is not a function"
+          ]
+        },
+        {
+          "action": "Space Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            0,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": [
+            "onClick is not a function",
+            "onClick is not a function"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-installs-handler",
+        "hasChange": false,
+        "handler": "Review",
+        "update": {
+          "title": "Review",
+          "hasChange": true
+        },
+        "actions": [
+          "Enter Review",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ]
+          ],
+          "errors": [
+            "onClick is not a function",
+            "onClick is not a function"
+          ]
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              2
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "item-disables-itself",
+        "update": {
+          "title": "Review",
+          "disabled": "Review"
+        },
+        "actions": [
+          "Review",
+          "Disabled Review",
+          "Submit"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "active": [
+          "Data"
+        ],
+        "visible": [
+          "Data",
+          "Review",
+          "Submit",
+          "Audit",
+          "Done",
+          "Archive",
+          "Final"
+        ],
+        "owner": [
+          0,
+          0,
+          0
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "Review",
+              "click",
+              false
+            ],
+            [
+              "change",
+              0,
+              1
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Disabled Review",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Submit",
+          "mounted": true,
+          "active": [
+            "Data"
+          ],
+          "visible": [
+            "Data",
+            "Review",
+            "Submit",
+            "Audit",
+            "Done",
+            "Archive",
+            "Final"
+          ],
+          "owner": [
+            1,
+            0,
+            0
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "Submit",
+              "click",
+              false
+            ],
+            [
+              "change",
+              1,
+              2
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

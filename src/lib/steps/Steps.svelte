@@ -55,6 +55,7 @@
   const componentTheme = useComponentTheme('Steps');
   const composition = useStepsComposition();
   const generatedId = $props.id();
+  let root = $state<HTMLOListElement>();
   let mobile = $state(false);
   let rootId = $derived(id ?? `ant-steps-${generatedId}`);
   let items = $derived(stepsDataItems(sourceItems));
@@ -153,18 +154,27 @@
     return () => media.removeEventListener('change', update);
   });
   $effect(() => {
-    if (nativeElement) {
-      return connectStepsFocus(nativeElement);
+    const node = root;
+    if (node) {
+      return connectStepsFocus(node);
     }
   });
+
+  function setRoot(node: HTMLOListElement | undefined) {
+    // Keep the focus observer on the same list through prop spread updates.
+    root = node;
+    nativeElement = node;
+  }
 
   function choose(event: MouseEvent, item: NormalizedStepsDataItem, index: number) {
     if ((disabled ?? config.componentDisabled) || item.disabled) {
       return;
     }
+
+    // The item handler can update the current step or unmount Steps during this click.
+    const notify = index === selected ? undefined : onChange;
     item.onClick?.(event);
-    if (index !== selected)
-      onChange?.(index);
+    notify?.(index);
   }
 </script>
 
@@ -186,7 +196,7 @@
   }
 </style>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`steps-prefix:${componentPrefix}`} />{/if}<ol {...rest} bind:this={nativeElement} data-ant-steps-root=""
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`steps-prefix:${componentPrefix}`} />{/if}<ol {...rest} bind:this={() => root, setRoot} data-ant-steps-root=""
   data-ant-steps-prefix={hasCustomPrefix ? componentPrefix : undefined}
   data-ant-steps-orientation={layout.vertical ? 'vertical' : 'horizontal'}
   id={composition?.timeline ? id : rootId} role="list" aria-label={ariaLabel

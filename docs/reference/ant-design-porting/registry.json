@@ -4800,6 +4800,20 @@
           "note": "MaxCount считает реальные шаги, исключая ellipses; номера и callbacks относятся к исходному индексу. Percent подавлен для inline."
         },
         {
+          "id": "change-callback-owner",
+          "title": "Запрос смены шага при синхронном обновлении из item.onClick",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/steps/Steps.svelte",
+            "tests/reference/ant-design-steps-owner-reference.json",
+            "tests/browser/fixtures/StepsOwnerFixture.svelte",
+            "tests/browser/steps/steps-owner.spec.ts",
+            "docs/reference/components/steps.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 и rc-steps 1.2.3 дали 14 профилей и 34 действия. item.onClick идёт перед первоначальным onChange. Значение current при активации определяет необходимость запроса, исходный индекс сохраняется при смене initial, maxCount-окна и списка, в том числе при удалении шага или Steps. Mouse, Enter, Space, disabled и preventDefault покрыты. При таких же обновлениях Svelte сохраняет фокус на существующем шаге, восстанавливает соседний при отключении или удалении и освобождает ref при unmount. В исходнике одиночный item.onClick вызывает TypeError после callback; в Svelte самостоятельный обработчик рабочий."
+        },
+        {
           "id": "global-config",
           "title": "ConfigProvider.steps: общие классы и semantic styles",
           "state": "supported",

@@ -720,6 +720,11 @@
     "root": "steps-fixture"
   },
   {
+    "id": "steps-owner",
+    "module": "./StepsOwnerFixture.svelte",
+    "root": "steps-owner-fixture"
+  },
+  {
     "id": "tag",
     "module": "./TagFixtures.svelte",
     "root": "tag-fixture"
