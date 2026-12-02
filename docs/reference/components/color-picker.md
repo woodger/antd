@@ -31,6 +31,22 @@ the cached gradient until the single color changes. DisabledAlpha preserves
 the upstream condition that the current alpha is accounted for at the next
 change.
 
+A preset, field edit, or mode change completes with the handler captured for
+that action. Clearing calls `onChange`, `onChangeComplete`, and `onClear` in
+order. Keyboard deletion of a gradient stop sends the two completion calls
+made by the source wrapper and gradient control. Both retain the initiating
+handler when the owner synchronously changes props or removes the picker.
+
+Palette moves use the current color and `onChange`. On release, the last
+pointer color combines with the mode and stops from the start of the drag,
+and the captured `onChangeComplete` receives the result. The hue, alpha, and
+gradient sliders read the current completion handler at the end of their
+gesture. Unmount releases an active drag or skips setup when it happens during
+the first change. In React 6.6.8 the latter case leaves document handlers
+that read the removed element and report a late completion.
+[React traces](../../../tests/reference/ant-design-color-picker-owner-reference.json) ·
+[Browser checks](../../../tests/browser/color-picker/color-picker-owner.spec.ts)
+
 Presets accept colors or gradients, keys, a label, and initial defaultOpen.
 Labels can combine text, numbers, and snippets in nested arrays. The heading
 remains focusable, and updating a keyed label preserves its expanded state.

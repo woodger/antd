@@ -7724,6 +7724,22 @@
           "note": "Mode options сортируются single/gradient; переключение кеширует gradient до изменения single color. Drag сохраняет raw identity и цвета, добавляет interpolated stop, удаляет после 130px. Keyboard Delete сохраняет исходную возможность удалить последние точки и порядок callbacks."
         },
         {
+          "id": "interaction-callback-owner",
+          "title": "ColorPicker callback ownership and pointer cleanup",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "src/lib/color-picker/ColorPickerPicker.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/reference/ant-design-color-picker-owner-reference.json",
+            "tests/browser/fixtures/ColorPickerOwnerFixture.svelte",
+            "tests/browser/color-picker/color-picker-owner.spec.ts",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures at 984592267de88fbf9cdaecc96a56629e721c709d record 23 profiles and 41 actions. Discrete edits retain originating completion and clear callbacks, including both completions after gradient stop deletion. Palette changes use live props while release uses the initiating handler, mode, and stops. Hue and gradient slider releases read the current handler. The native palette keyboard completes an initiated edit. The React pointer-start unmount cases leave callbacks that read a null getBoundingClientRect target and send late completion. Key deletion also reads a null hideHelp target after its callbacks. The Svelte teardown cancels pending pointer input and delivers the already initiated discrete callbacks. Raw React errors remain in the reference."
+        },
+        {
           "id": "controlled-lifecycle",
           "title": "Controlled/default value, open/format, callbacks, SSR и cleanup",
           "state": "supported",

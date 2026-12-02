@@ -1,0 +1,2188 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "preset-local",
+        "action": "preset",
+        "local": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "preset",
+          "rendered": "false:rgb(255,136,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "preset-replaces",
+        "action": "preset",
+        "update": {
+          "phase": "change",
+          "value": "#bc2449"
+        },
+        "repeat": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "preset",
+          "rendered": "false:rgb(188,36,73)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#bc2449",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "second preset",
+          "rendered": "false:rgb(188,36,73)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              "rgb(51,136,170)",
+              false,
+              "rgb(51,136,170)"
+            ],
+            [
+              "complete",
+              1,
+              "rgb(51,136,170)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#bc2449",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "preset-unmounts",
+        "action": "preset",
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "preset",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "preset-installs-completion",
+        "action": "preset",
+        "notify": false,
+        "update": {
+          "phase": "change",
+          "notify": true
+        },
+        "repeat": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": false,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "preset",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "second preset",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "change",
+              1,
+              "rgb(51,136,170)",
+              false,
+              "rgb(51,136,170)"
+            ],
+            [
+              "complete",
+              1,
+              "rgb(51,136,170)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "preset-removes-completion",
+        "action": "preset",
+        "update": {
+          "phase": "change",
+          "notify": false
+        },
+        "repeat": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "preset",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": false,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "second preset",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,136,0)",
+              false,
+              "rgb(255,136,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(255,136,0)",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              "rgb(51,136,170)",
+              false,
+              "rgb(51,136,170)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": false,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-replaces",
+        "action": "clear",
+        "update": {
+          "phase": "change",
+          "value": "#bc2449"
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "rendered": "false:rgb(188,36,73)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              "rgba(22,119,255,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              true
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#bc2449",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-unmounts-on-change",
+        "action": "clear",
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              "rgba(22,119,255,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              true
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-unmounts-on-complete",
+        "action": "clear",
+        "update": {
+          "phase": "complete",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              "rgba(22,119,255,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              true
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-accepts",
+        "action": "clear",
+        "accept": true,
+        "repeat": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "clear",
+          "rendered": "true:rgba(22,119,255,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              "rgba(22,119,255,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              true
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "rgba(22,119,255,0)",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "clear again",
+          "rendered": "true:rgba(22,119,255,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              "rgba(22,119,255,0)"
+            ],
+            [
+              "complete",
+              0,
+              "rgba(22,119,255,0)",
+              true,
+              true
+            ],
+            [
+              "clear",
+              0
+            ]
+          ],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "rgba(22,119,255,0)",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hex-replaces",
+        "action": "hex",
+        "update": {
+          "phase": "change",
+          "value": "#bc2449"
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "hex",
+          "rendered": "false:rgb(188,36,73)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(51,102,153)",
+              false,
+              "rgb(51,102,153)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(51,102,153)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#bc2449",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hex-unmounts",
+        "action": "hex",
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(22,119,255)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "hex",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(51,102,153)",
+              false,
+              "rgb(51,102,153)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(51,102,153)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#1677ff",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "mode-keeps-gradient",
+        "action": "mode",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "accept": true,
+        "update": {
+          "phase": "change"
+        },
+        "repeat": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "single",
+          "rendered": "false:rgb(239,48,48)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(239,48,48)",
+              false,
+              "rgb(239,48,48)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(239,48,48)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "rgb(239,48,48)",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "gradient",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(239,48,48)",
+              false,
+              "rgb(239,48,48)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(239,48,48)",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              1,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "mode-unmounts",
+        "action": "mode",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "single",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(239,48,48)",
+              false,
+              "rgb(239,48,48)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(239,48,48)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "delete-replaces",
+        "action": "delete",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change",
+          "disabledAlpha": true
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "delete",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "delete-replaces-on-complete",
+        "action": "delete",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "complete",
+          "disabledAlpha": true
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "delete",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "delete-unmounts",
+        "action": "delete",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "delete",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgba(20,85,234,0.6) 100%)",
+              false,
+              true
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'hideHelp')",
+            "Cannot read properties of null (reading 'hideHelp')"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "palette-replaces",
+        "action": "palette",
+        "start": "#ff0000",
+        "update": {
+          "phase": "change"
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ],
+            [
+              "change",
+              1,
+              "rgb(128,53,53)",
+              false,
+              "rgb(128,53,53)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "up",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ],
+            [
+              "change",
+              1,
+              "rgb(128,53,53)",
+              false,
+              "rgb(128,53,53)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(128,53,53)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "palette-replaces-gradient",
+        "action": "palette",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change",
+          "value": [
+            {
+              "percent": 0,
+              "color": "#6534bd"
+            },
+            {
+              "percent": 50,
+              "color": "#ddd"
+            },
+            {
+              "percent": 100,
+              "color": "#111"
+            }
+          ]
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": "false:linear-gradient(90deg, rgb(101,52,189) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#6534bd"
+              },
+              {
+                "percent": 50,
+                "color": "#ddd"
+              },
+              {
+                "percent": 100,
+                "color": "#111"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": "false:linear-gradient(90deg, rgb(101,52,189) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "change",
+              1,
+              "linear-gradient(90deg, rgb(79,53,128) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(79,53,128) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#6534bd"
+              },
+              {
+                "percent": 50,
+                "color": "#ddd"
+              },
+              {
+                "percent": 100,
+                "color": "#111"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "up",
+          "rendered": "false:linear-gradient(90deg, rgb(101,52,189) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(128,64,64) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "change",
+              1,
+              "linear-gradient(90deg, rgb(79,53,128) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(79,53,128) 0%, rgb(221,221,221) 50%, rgb(17,17,17) 100%)"
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(79,53,128) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#6534bd"
+              },
+              {
+                "percent": 50,
+                "color": "#ddd"
+              },
+              {
+                "percent": 100,
+                "color": "#111"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "palette-installs-completion",
+        "action": "palette",
+        "start": "#ff0000",
+        "notify": false,
+        "update": {
+          "phase": "change",
+          "notify": true
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": false,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ],
+            [
+              "change",
+              1,
+              "rgb(128,53,53)",
+              false,
+              "rgb(128,53,53)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "up",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ],
+            [
+              "change",
+              1,
+              "rgb(128,53,53)",
+              false,
+              "rgb(128,53,53)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "palette-unmounts",
+        "action": "palette",
+        "start": "#ff0000",
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'getBoundingClientRect')"
+          ]
+        },
+        {
+          "action": "up",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(128,64,64)",
+              false,
+              "rgb(128,64,64)"
+            ],
+            [
+              "complete",
+              0,
+              "rgb(128,64,64)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'getBoundingClientRect')"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "gradient-drag-replaces",
+        "action": "gradient",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change"
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "change",
+              1,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 59%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 59%, rgba(20,85,234,0.6) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "up",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "change",
+              1,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 59%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 59%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              1,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "gradient-drag-unmounts",
+        "action": "gradient",
+        "start": [
+          {
+            "percent": 0,
+            "color": "#ef3030"
+          },
+          {
+            "percent": 50,
+            "color": "#24af55"
+          },
+          {
+            "percent": 100,
+            "color": "#1455ea99"
+          }
+        ],
+        "update": {
+          "phase": "change",
+          "mounted": false
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "move",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'getBoundingClientRect')"
+          ]
+        },
+        {
+          "action": "up",
+          "rendered": null,
+          "events": [
+            [
+              "change",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)"
+            ],
+            [
+              "complete",
+              0,
+              "linear-gradient(90deg, rgb(239,48,48) 0%, rgb(36,175,85) 50%, rgba(20,85,234,0.6) 100%)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "value": [
+              {
+                "percent": 0,
+                "color": "#ef3030"
+              },
+              {
+                "percent": 50,
+                "color": "#24af55"
+              },
+              {
+                "percent": 100,
+                "color": "#1455ea99"
+              }
+            ],
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'getBoundingClientRect')"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hue-key-replaces",
+        "action": "hue",
+        "start": "#ff0000",
+        "update": {
+          "phase": "change"
+        }
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [],
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "keydown",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,4,0)",
+              false,
+              "rgb(255,4,0)"
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        },
+        {
+          "action": "keyup",
+          "rendered": "false:rgb(255,0,0)",
+          "events": [
+            [
+              "change",
+              0,
+              "rgb(255,4,0)",
+              false,
+              "rgb(255,4,0)"
+            ],
+            [
+              "complete",
+              1,
+              "rgb(255,4,0)",
+              false,
+              false
+            ]
+          ],
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "value": "#ff0000",
+            "notify": true,
+            "disabledAlpha": false
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

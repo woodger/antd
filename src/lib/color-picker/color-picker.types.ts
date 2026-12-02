@@ -98,6 +98,9 @@ export interface ColorPickerLocale {
   gradientColor: string;
 }
 
+/** The source distinguishes a deferred drag from a stop deletion with two completions. */
+export type ColorPickerChangeSource = 'drag' | 'delete';
+
 /** Private panelRender composition boundary. Each Picker manages its own drag and preview state. */
 export interface ColorPickerPanelProps {
   prefixCls: string;
@@ -108,8 +111,8 @@ export interface ColorPickerPanelProps {
   props: ColorPickerProps;
   activeIndex?: number;
   dragging?: boolean;
-  onChange: (color: AggregationColor, drag?: boolean) => void;
-  onComplete: (color: AggregationColor) => void;
+  onChange: (color: AggregationColor, source?: ColorPickerChangeSource) => void;
+  prepareComplete: () => (color: AggregationColor) => void;
   onMode: (mode: ColorMode) => void;
   onFormat: (format: ColorFormat) => void;
 }

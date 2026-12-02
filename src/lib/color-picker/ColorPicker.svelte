@@ -20,7 +20,9 @@
   import { genAlphaColor, generateColor, getColorAlpha, getColorModes, getColorText,
     type ColorMode, type ColorFormat, type ColorValue } from './color-picker.engine';
   import type { AggregationColor } from '../color/color';
-  import type { ColorPickerProps, ColorPickerSlots, ColorPickerStyles } from './color-picker.types';
+  import type {
+    ColorPickerChangeSource, ColorPickerProps, ColorPickerSlots, ColorPickerStyles
+  } from './color-picker.types';
   import { createColorPickerAlignment } from './color-picker-alignment.dom';
   import { colorPickerRuRU } from './color-picker.locale';
   import ColorPickerPanel from './ColorPickerPanel.svelte';
@@ -289,33 +291,38 @@
     portalMarker?.remove();
   });
 
-  function complete(
-    next: AggregationColor,
-    opaque = props.disabledAlpha && getColorAlpha(color) < 100
-  ) {
-    props.onChangeComplete?.(opaque ? genAlphaColor(next) : next);
+  // An action can synchronously update the owner before its completion is sent.
+  function prepareComplete(opaque = props.disabledAlpha && getColorAlpha(color) < 100) {
+    const notify = props.onChangeComplete;
+    return (next: AggregationColor) => {
+      notify?.call(props, opaque ? genAlphaColor(next) : next);
+    };
   }
 
-  function change(next: AggregationColor, fromDrag = false) {
+  function change(next: AggregationColor, source?: ColorPickerChangeSource) {
     const opaque = props.disabledAlpha && getColorAlpha(color) < 100;
     const result = opaque ? genAlphaColor(next) : next;
+    const finish = source === 'drag' ? undefined : prepareComplete(opaque);
+
     innerValue = result;
     cachedColor = result;
     cachedGradient = null;
     props.onChange?.(result, result.toCssString());
-    if (!fromDrag) complete(result, opaque);
+
+    finish?.(result);
+    if (source === 'delete') finish?.(next);
   }
 
   function changeMode(next: ColorMode) {
     innerMode = next;
     const previous = color;
-    if (next === 'single' && color.isGradient()) {
+    if (next === 'single' && previous.isGradient()) {
       activeIndex = 0;
-      change(generateColor(color.getColors()[0].color));
-      cachedGradient = previous;
+      change(generateColor(previous.getColors()[0].color));
+      if (mounted) cachedGradient = previous;
     }
-    else if (next === 'gradient' && !color.isGradient()) {
-      const base = getColorAlpha(color) < 100 ? genAlphaColor(color) : color;
+    else if (next === 'gradient' && !previous.isGradient()) {
+      const base = getColorAlpha(previous) < 100 ? genAlphaColor(previous) : previous;
       change(generateColor(cachedGradient || [{ percent: 0, color: base }, {
         percent: 100,
         color: base
@@ -458,7 +465,7 @@
 {/snippet}
 {#snippet paletteContent()}
   <ColorPickerPanel {prefixCls} value={color} {mode} {modes} {format} props={mergedProps}
-    bind:activeIndex bind:dragging onChange={change} onComplete={complete}
+    bind:activeIndex bind:dragging onChange={change} {prepareComplete}
     onMode={changeMode} onFormat={changeFormat} />
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"

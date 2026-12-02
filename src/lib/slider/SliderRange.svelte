@@ -255,17 +255,22 @@
     const startX = event.pageX;
     const startY = event.pageY;
     const startDirection = direction;
+    const target = event.currentTarget as HTMLElement;
     cache = origin;
     active = true;
     draggingIndex = index;
     draggingValue = origin[index];
     locked = handle;
     if (index >= 0) inputs[index]?.focus();
+    if (!mounted) return;
+
     tooltipDismissed = false;
     internal?.onDragStart?.({
       rawValues: origin, draggingIndex: index, draggingValue: origin[index]
     });
-    gesture = connectSliderRangeDrag(event.currentTarget as HTMLElement, event, move => {
+    if (!mounted) return;
+
+    gesture = connectSliderRangeDrag(target, event, move => {
       const node = root;
       if (!node) {
         return;

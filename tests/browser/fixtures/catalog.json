@@ -1486,6 +1486,11 @@
     "root": "color-picker-fixture"
   },
   {
+    "id": "color-picker-owner",
+    "module": "./ColorPickerOwnerFixture.svelte",
+    "root": "color-owner-fixture"
+  },
+  {
     "id": "color-picker-viewport",
     "module": "./ColorPickerViewportFixtures.svelte",
     "root": "color-picker-viewport-fixture"
