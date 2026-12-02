@@ -164,10 +164,13 @@ and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
 
 In the single-value editor, Enter and Tab handle confirmation before
-`onKeyDown`. Escape restores the accepted time before reporting the key and
-then requests closure. The active key keeps its handler through synchronous
-owner updates, including when the editor is removed. `onKeyDown` also receives
-keys from a replacement textarea.
+`onKeyDown`. Escape rolls back the calendar, reports the key with the draft
+text and validation still in the editor, and requests closure. When a synchronous
+owner update changes the value or format, the editor displays the replacement
+after the key callback. The initiating handler still receives the event if the
+owner removes the editor. `onKeyDown`
+also receives keys from a replacement textarea.
+[Single editor Escape measurements](../../../tests/reference/ant-design-scalar-picker-escape-reference.json)
 
 `event.preventDefault()` in `onKeyDown` can cancel the fallback opening
 request when Enter starts with the panel closed. The native input's

@@ -16,6 +16,8 @@
     reactionWhen?: string;
     needConfirm?: boolean;
     prevent?: string;
+    preserve?: boolean;
+    validation?: boolean;
   }
 </script>
 
@@ -30,6 +32,7 @@
   let { profile, native = false }: { profile: PickerKeyboardProfile; native?: boolean; } = $props();
   const first = dayjs('2024-06-19 15:26:37');
   const last = dayjs('2024-06-22 17:28:39');
+  const replacement = dayjs('2024-06-25 15:26:37');
   const pair: [typeof first, typeof first] = [first, last];
   const clockPair: [typeof first, typeof first] = [
     dayjs('2024-06-19 10:00:00'), dayjs('2024-06-19 18:00:00')
@@ -38,9 +41,13 @@
   let events = $state<unknown[][]>([]);
   let version = $state(0);
   let mounted = $state(true);
+  let ownerValue = $state<typeof first>();
+  let controlledValue = $derived(profile.reaction === 'value' ? ownerValue ?? first : undefined);
+  let shortFormat = $state(false);
+  let textFormat = $derived(shortFormat ? 'HH:mm' : profile.time ? 'HH:mm:ss'
+    : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD');
   let format = $derived<string | DatePickerFormatConfig>(
-    profile.mask ? { format: profile.time ? 'HH:mm:ss' : 'YYYY-MM-DD', type: 'mask' }
-      : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : profile.time ? 'HH:mm:ss' : 'YYYY-MM-DD'
+    profile.mask ? { format: textFormat, type: 'mask' } : textFormat
   );
   let onKeyDown = $derived.by(() => {
     const receiverVersion = version;
@@ -49,6 +56,7 @@
   let common = $derived({
     onKeyDown, onkeydown: native ? onNativeKey : undefined, open: profile.open,
     format, class: 'probe-owner', name: 'chosen', showTime: profile.showTime,
+    preserveInvalidOnBlur: profile.preserve,
     onChange: change, onCalendarChange: calendarChange, onOpenChange: openChange
   });
 
@@ -63,8 +71,9 @@
       throw new Error('Expected a keyboard event from the picker editor');
     }
 
+    const validation = profile.validation ? [input.getAttribute('aria-invalid') === 'true'] : [];
     record(name, event.key, input.id, input.localName, event.defaultPrevented, input.value,
-      revision, args.length, event.isComposing);
+      revision, args.length, event.isComposing, ...validation);
     if (event.key === profile.prevent) {
       event.preventDefault();
     }
@@ -87,15 +96,29 @@
     if (event !== (profile.reactionWhen ?? 'change')) return;
     if (profile.reaction === 'replace') flushSync(() => { version = 1; });
     if (profile.reaction === 'remove') flushSync(() => { mounted = false; });
+    if (profile.reaction === 'value') {
+      flushSync(() => {
+        ownerValue = replacement;
+        version = 1;
+      });
+    }
+    if (profile.reaction === 'format') {
+      flushSync(() => {
+        shortFormat = true;
+        version = 1;
+      });
+    }
   }
 
   function calendarChange(
     _value: unknown, text: unknown, info: { range?: RangePickerPart; source?: string; }
   ) {
     record('calendar', text, info.range ?? null);
-    if (profile.reactionWhen !== 'rollback' || !Array.isArray(text)) return;
+    if (profile.reactionWhen !== 'rollback') return;
     const initialTexts = profile.time ? ['10:00:00', '18:00:00'] : ['2024-06-19', '2024-06-22'];
-    if (text[0] === initialTexts[0] && text[1] === initialTexts[1]) {
+    const initialText = Array.isArray(text)
+      ? text[0] === initialTexts[0] && text[1] === initialTexts[1] : text === initialTexts[0];
+    if (initialText) {
       reactToEvent('rollback');
     }
   }
@@ -161,8 +184,9 @@
       {:else if profile.multiple}
         <DatePicker multiple {...common} showTime={false} {panelRender} id="probe-start"
           defaultValue={pair} />
-      {:else}
-        <DatePicker {...common} {panelRender} id="probe-start" defaultValue={first}
+      {:else if mounted}
+        <DatePicker {...common} {panelRender} id="probe-start"
+          value={controlledValue} defaultValue={controlledValue === undefined ? first : undefined}
           picker={profile.time ? 'time' : undefined}
           components={profile.textarea ? { input: 'textarea' } : undefined} />
       {/if}

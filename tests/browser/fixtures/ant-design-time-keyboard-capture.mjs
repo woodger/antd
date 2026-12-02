@@ -116,6 +116,47 @@ const calendarProfiles = [
     ['fill', 'end', '2024-06-27 19:15:16'], ['key', 'end', 'Enter']
   ] }
 ];
+const invalidDate = ['fill', 'start', '2024-02-30'];
+const invalidTime = ['fill', 'start', '25:00:00'];
+const escape = ['key', 'start', 'Escape'];
+const outside = ['outside', 'start'];
+const readHandler = ['key', 'start', 'F2'];
+const reopenAndConfirmDate = [['click', 'start'], ['key', 'start', 'Enter']];
+const invalidDateEscape = [['click', 'start'], invalidDate, escape, ...reopenAndConfirmDate, outside];
+const invalidTimeEscape = [['click', 'start'], invalidTime, escape, outside];
+const scalarProfiles = [
+  { id: 'single-date-invalid-escape', steps: invalidDateEscape },
+  { id: 'single-date-invalid-escape-preserve', preserve: true, steps: [
+    ...invalidDateEscape, ...editDate, ['key', 'start', 'Enter']
+  ] },
+  { id: 'single-date-empty-escape', steps: [
+    ['click', 'start'], ['fill', 'start', ''], escape, ...reopenAndConfirmDate, outside
+  ] },
+  { id: 'single-date-textarea-invalid-rollback', textarea: true, preserve: true,
+    reaction: 'replace', reactionWhen: 'rollback', steps: [
+      ...editDate, invalidDate, escape, readHandler, outside
+    ] },
+  { id: 'single-date-escape-remove', reaction: 'remove', reactionWhen: 'rollback', steps: [
+    ...editDate, escape
+  ] },
+  { id: 'single-date-escape-revalue', reaction: 'value', reactionWhen: 'rollback', steps: [
+    ...editDate, escape, readHandler
+  ] },
+  { id: 'single-date-enter-remove', reaction: 'remove', steps: [...editDate, ['key', 'start', 'Enter']] },
+  { id: 'single-time-escape-replace', clock: true, time: true, reaction: 'replace',
+    reactionWhen: 'rollback', steps: [...editClock, escape, readHandler] },
+  { id: 'single-time-mask-escape-reformat', clock: true, time: true, mask: true,
+    reaction: 'format', reactionWhen: 'rollback', steps: [
+      ['focus', 'start'], ['key', 'start', 'ArrowUp'], escape, readHandler
+    ] },
+  { id: 'single-time-member-escape-remove', clock: true, time: true, dateMember: true,
+    reaction: 'remove', reactionWhen: 'rollback', steps: [...editClock, escape] },
+  { id: 'single-time-mode-invalid-rollback', clock: true, time: true, dateMode: true,
+    reaction: 'replace', reactionWhen: 'rollback', steps: [...editClock, invalidTime, escape, readHandler] },
+  { id: 'single-time-invalid-escape', clock: true, time: true, steps: invalidTimeEscape },
+  { id: 'single-time-invalid-escape-preserve', clock: true, time: true, preserve: true,
+    steps: invalidTimeEscape }
+];
 
 /** Checks the bytes of the official archive and its script before using the bundle. */
 function readBundle({ name, member, sha256, scriptSha256 }) {
@@ -157,6 +198,7 @@ async function mount(page, scripts, profile) {
     const textFormat = profile.time ? 'HH:mm:ss'
       : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD';
     const initialTexts = values.map(value => value.format(textFormat));
+    const replacement = dayjs('2024-06-25 15:26:37');
     const format = profile.mask ? { format: textFormat, type: 'mask' } : textFormat;
     window.takeRangeKeys = () => events.splice(0);
 
@@ -164,18 +206,34 @@ async function mount(page, scripts, profile) {
     function Fixture() {
       const [revision, setRevision] = useState(0);
       const [mounted, setMounted] = useState(true);
+      const [value, setValue] = useState(profile.reaction === 'value' ? values[0] : undefined);
+      const [shortFormat, setShortFormat] = useState(false);
+      const editorFormat = shortFormat ? { format: 'HH:mm', type: 'mask' } : format;
 
       /** Applies the configured reaction on the event selected by the profile. */
       function reactToEvent(event) {
         if (event !== (profile.reactionWhen ?? 'change')) return;
         if (profile.reaction === 'replace') ReactDOM.flushSync(() => setRevision(1));
         if (profile.reaction === 'remove') ReactDOM.flushSync(() => setMounted(false));
+        if (profile.reaction === 'value') {
+          ReactDOM.flushSync(() => {
+            setValue(replacement);
+            setRevision(1);
+          });
+        }
+        if (profile.reaction === 'format') {
+          ReactDOM.flushSync(() => {
+            setShortFormat(true);
+            setRevision(1);
+          });
+        }
       }
 
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         h('form', { onSubmit: event => { event.preventDefault(); events.push(['submit']); } },
           mounted && h(Picker, {
-            id, defaultValue, format, multiple: profile.multiple,
+            id, value, defaultValue: value === undefined ? defaultValue : undefined,
+            format: editorFormat, multiple: profile.multiple, preserveInvalidOnBlur: profile.preserve,
             picker: profile.dateMode ? 'time' : undefined,
             showTime: profile.showTime, disabled: profile.disabledStart ? [true, false] : undefined,
             open: profile.open, needConfirm: profile.needConfirm,
@@ -184,9 +242,11 @@ async function mount(page, scripts, profile) {
             panelRender: panel => h('div', { id: 'probe-panel' }, panel),
             onCalendarChange: (_, text, info) => {
               events.push(['calendar', text, info.range ?? null]);
-              const rollback = profile.reactionWhen === 'rollback' && Array.isArray(text)
-                && text[0] === initialTexts[0] && text[1] === initialTexts[1];
-              if (rollback) reactToEvent('rollback');
+              if (profile.reactionWhen !== 'rollback') return;
+
+              const initialText = Array.isArray(text)
+                ? text[0] === initialTexts[0] && text[1] === initialTexts[1] : text === initialTexts[0];
+              if (initialText) reactToEvent('rollback');
             },
             onOpenChange: open => events.push(['open', open]),
             onChange: (_, text) => {
@@ -196,8 +256,10 @@ async function mount(page, scripts, profile) {
             onKeyDown: (...args) => {
               const [event] = args;
               const input = event.currentTarget;
+              const validation = profile.validation
+                ? [input.getAttribute('aria-invalid') === 'true'] : [];
               events.push(['key', event.key, input.id, input.localName, event.defaultPrevented,
-                input.value, revision, args.length, event.nativeEvent.isComposing]);
+                input.value, revision, args.length, event.nativeEvent.isComposing, ...validation]);
               if (event.key === profile.prevent) event.preventDefault();
               reactToEvent(event.key);
             }
@@ -222,28 +284,38 @@ async function recordFrame(page, profile, step) {
     case 'click': await editor.click(); break;
     case 'fill': await editor.fill(value); break;
     case 'key': await editor.press(value); break;
+    case 'outside': await page.locator('#probe-outside').click(); break;
     case 'holder': await page.locator('.ant-picker-multiple').click(); break;
     default: throw new Error(`Unexpected keyboard action ${action}`);
   }
-  const frame = await page.evaluate(async () => {
+  const frame = await page.evaluate(async validation => {
     for (let frame = 0; frame < 5; frame++) {
       await new Promise(resolve => requestAnimationFrame(resolve));
     }
     const editors = document.querySelectorAll('#probe-start, #probe-end, .ant-picker-multiple-input');
-    return {
+    const state = {
       focused: document.activeElement?.id || document.activeElement?.localName,
       open: Boolean(document.querySelector('.ant-picker-dropdown:not(.ant-picker-dropdown-hidden)')),
       values: Array.from(editors, editor => editor.value),
       events: window.takeRangeKeys()
     };
-  });
+    if (!validation) return state;
+
+    const invalid = Array.from(editors, editor => editor.getAttribute('aria-invalid') === 'true');
+    return { ...state, invalid };
+  }, profile.validation);
   return { step, ...frame };
 }
 
 const output = process.argv[2];
 const group = process.argv[3] ?? 'range';
-const groups = { range: rangeProfiles, clock: clockProfiles, calendar: calendarProfiles };
-assert.ok(output && Object.hasOwn(groups, group), 'Pass the output path and range, clock, or calendar');
+const groups = {
+  range: { profiles: rangeProfiles, flags: { range: true, time: true } },
+  clock: { profiles: clockProfiles, flags: { clock: true, time: true } },
+  calendar: { profiles: calendarProfiles, flags: { range: true } },
+  scalar: { profiles: scalarProfiles, flags: { validation: true } }
+};
+assert.ok(output && Object.hasOwn(groups, group), 'Pass the output path and a valid profile group');
 const [react, reactDOM, antd] = pinned.archives.map(readBundle);
 const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
 assert.equal(hash(dayjs), dayjsPin.sha256);
@@ -263,9 +335,9 @@ try {
     if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text());
   });
   const samples = [];
-  for (const { steps, ...profile } of groups[group]) {
-    const options = group === 'calendar' ? { ...profile, range: true }
-      : { ...profile, [group]: true, time: true };
+  const { profiles, flags } = groups[group];
+  for (const { steps, ...profile } of profiles) {
+    const options = { ...profile, ...flags };
     await mount(page, [react, reactDOM, dayjs, antd], options);
     const frames = [];
     for (const step of [['initial', 'start'], ...steps]) {

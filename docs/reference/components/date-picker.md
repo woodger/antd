@@ -83,9 +83,12 @@ editor. Its mount leaves focus on the previous element.
 editor, including a replacement textarea. `currentTarget` is the editor
 element. In a single-value editor, Enter or Tab confirms an accepted draft
 before `onKeyDown`. Tab from an untouched editor keeps the panel available in
-the tab order as focus moves inside the picker. In an open picker, Escape resets
-the draft, calls `onKeyDown`, and then requests closure. The editor can confirm
-typed text while `open={false}` holds the panel closed.
+the tab order as focus moves inside the picker. Escape rolls back the calendar,
+reports the key with the draft text and its validation still in the editor, and
+requests closure. If rollback leaves the same formatted value, the focused field
+keeps its raw text. A retained empty or invalid draft is ineligible for Enter
+confirmation. On blur, `preserveInvalidOnBlur` controls whether to keep the raw
+text. The editor can confirm typed text while `open={false}` holds the panel closed.
 
 `event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
 closed single picker and moving to the native panel with ArrowDown. The
@@ -95,6 +98,7 @@ handler. The picker consumes Enter's browser default in forms and textareas.
 Composing keys report the event and skip picker actions. The focusable editor
 in multiple mode reports the key before handling its picker action.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-keyboard-reference.json)
+[Single editor Escape measurements](../../../tests/reference/ant-design-scalar-picker-escape-reference.json)
 
 ## Selector mouse callbacks
 

@@ -409,6 +409,7 @@
       : picker === 'year' ? actualLocale.yearPlaceholder : actualLocale.placeholder));
   let displayText = $derived(hoverValue
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
+  let escapeEditor = $state.raw<{ text: string; invalid: boolean; calendarText?: string; }>();
   let formattedTimeDraft = $derived(time
     ? formatPicker(draft, actualLocale.locale, formats) : undefined);
   let committedInputDraft = untrack(captureInputDraft);
@@ -416,7 +417,7 @@
 
   let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   const maskInput = createPickerMaskInput(() => ({
-    text: displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
+    text: escapeEditor?.text ?? displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parsePicker(next, actualLocale.locale, formats),
     acceptInput: next => inputChange(next, true),
@@ -516,7 +517,10 @@
         setDraft(mergedValue, 'date');
         syncDatePanel(false);
       }
-      resetText();
+      const previousText = escapeEditor?.calendarText;
+      const keepText = !destroyed && previousText !== undefined
+        && previousText === formattedDateValue;
+      resetDateEditor(keepText);
     }
   });
 
@@ -688,7 +692,7 @@
   $effect(() => {
     if (blocked) {
       internalOpen = false;
-      if (!time) resetText();
+      if (!time) resetDateEditor();
     }
   });
   /** Keeps the original adapter value when the editor shows a formatted calendar date. */
@@ -789,12 +793,14 @@
     invalidTimeInput = false;
   }
 
-  function resetText() {
+  function resetDateEditor(keepEditorText = false) {
     if (destroyed) {
       return;
     }
     retainedDateSelection = undefined;
-    setFormattedText(formatPicker(mergedValue, actualLocale.locale, formats));
+    if (!keepEditorText) {
+      setFormattedText(formatPicker(mergedValue, actualLocale.locale, formats));
+    }
     dirty = false;
     draft = mergedValue;
   }
@@ -859,7 +865,7 @@
     dirty = false;
     if (changed)
       onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!destroyed && !time && !keepEditorText) void tick().then(resetText);
+    if (!destroyed && !time && !keepEditorText) void tick().then(() => resetDateEditor());
     return true;
   }
   /** A typed value keeps its editor display even if the owner declines the submitted value. */
@@ -927,7 +933,7 @@
       }
     }
     if (!preserveInvalidOnBlur || !invalid)
-      resetText();
+      resetDateEditor();
     requestOpen(false);
   }
 
@@ -971,7 +977,7 @@
       if (value !== undefined && !visible && draft !== mergedValue) {
         setDraft(mergedValue, 'date');
       }
-      resetText();
+      resetDateEditor();
     }
   }
 
@@ -1631,22 +1637,33 @@
   /** Selector rollback precedes the callback, and the close request follows it. */
   function cancelEditorOnEscape(event: PickerEditorEvent<KeyboardEvent>, notify: typeof onKeyDown) {
     const close = time || visible || retainedDateSelection ? captureClose() : undefined;
-    if (time) {
-      timeInteraction.trigger(0, 'esc');
-    }
-    else if (close) {
-      dateSelectionInteraction.trigger(0, 'esc');
-    }
-    else {
+    if (!close) {
       dateSelectionInteraction.reset();
+      notify?.(event);
+      return;
     }
 
-    notify?.(event);
-    if (close) {
-      event.preventDefault();
-      event.stopPropagation();
-      completeClose(close);
+    // A synchronous owner update during rollback can render before the key is reported.
+    const previousEscape = escapeEditor;
+    const calendarText = !time && draftSource === 'input' && !readOnly
+      ? formatPicker(draft, actualLocale.locale, formats) : undefined;
+    escapeEditor = previousEscape ?? { text: displayText, invalid, calendarText };
+    try {
+      if (time) {
+        timeInteraction.trigger(0, 'esc');
+      }
+      else {
+        dateSelectionInteraction.trigger(0, 'esc');
+      }
+      notify?.(event);
     }
+    finally {
+      escapeEditor = previousEscape;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    completeClose(close);
   }
 
   /** Tab first confirms the current selection, then lets the browser move focus. */
@@ -1678,6 +1695,11 @@
     if (maskKey && !maskKey.enterValid) {
       return;
     }
+    // A cancelled edit can still be visible until blur.
+    if (!dirty && (text === '' || invalid)) {
+      return;
+    }
+
     const typed = dirty && draftSource === 'input' && text !== '';
     if (typed && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
       if (!parsedDateInput || picker === 'date' && invalid) {
@@ -1767,6 +1789,7 @@
   function editorAttributes(): DatePickerEditorAttributes {
     const nativeAttributes: object = attributes;
     const describedBy = [attributes['aria-describedby'], field?.describedBy].filter(Boolean);
+    const editorInvalid = escapeEditor?.invalid ?? invalid;
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(autofocusRequest),
@@ -1779,7 +1802,7 @@
       'aria-haspopup': 'dialog',
       'aria-expanded': visible,
       'aria-controls': `ant-picker-${generatedId}`,
-      'aria-invalid': invalid || field?.invalid || resolvedStatus === 'error'
+      'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
       class: semantic?.classes.input,

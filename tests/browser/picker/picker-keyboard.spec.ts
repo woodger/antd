@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test';
 import calendarRangeReference from '../../reference/ant-design-calendar-range-keyboard-reference.json'
   with { type: 'json' };
 import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
+import scalarReference from '../../reference/ant-design-scalar-picker-escape-reference.json'
+  with { type: 'json' };
 import clockReference from '../../reference/ant-design-time-picker-keyboard-reference.json'
   with { type: 'json' };
 import timeRangeReference from '../../reference/ant-design-time-range-keyboard-reference.json'
@@ -16,6 +18,7 @@ test.use({
 
 const samples = [
   ...reference.samples, ...calendarRangeReference.samples, ...timeRangeReference.samples,
+  ...scalarReference.samples,
   ...clockReference.samples.filter(
     ({ profile }) => !profile.multiple
   )
@@ -43,6 +46,7 @@ async function act(page: Page, [kind, field, value]: string[]) {
     case 'focus': await editor.focus(); break;
     case 'fill': await editor.fill(value); break;
     case 'key': await page.keyboard.press(value); break;
+    case 'outside': await page.locator('#probe-outside').click(); break;
     case 'handler': await page.locator('#probe-replace').dispatchEvent('click'); break;
     case 'mousedown':
     case 'mouseup': await editor.dispatchEvent(kind, { bubbles: true }); break;
@@ -52,8 +56,8 @@ async function act(page: Page, [kind, field, value]: string[]) {
 }
 
 /** Observes the focused element, public callbacks, and actual panel and editor state. */
-function readFrame(page: Page) {
-  return page.evaluate(() => {
+function readFrame(page: Page, validation = false) {
+  return page.evaluate(validation => {
     const active = document.activeElement;
     const panel = document.getElementById('probe-panel');
     const focused = panel?.contains(active) ? 'panel' : active?.id || active?.localName;
@@ -62,25 +66,47 @@ function readFrame(page: Page) {
     );
     const output = document.getElementById('probe-events')?.textContent;
 
-    return {
+    const state = {
       focused,
       open: Boolean(panel?.getClientRects().length),
       values: Array.from(editors, editor => editor.value),
       events: JSON.parse(output ?? '[]')
     };
-  });
+    if (!validation) return state;
+
+    const invalid = Array.from(editors, editor => editor.getAttribute('aria-invalid') === 'true');
+    return { ...state, invalid };
+  }, validation);
 }
 
-/** Adapts the reference to the one-argument API and the Native Enter default. */
+const formattedAfterError: Partial<Record<string, string[]>> = {
+  'single-date-invalid-escape': ['outside'],
+  'single-date-textarea-invalid-rollback': ['Escape', 'F2', 'outside'],
+  'single-time-mode-invalid-rollback': ['Escape', 'F2'],
+  'single-time-invalid-escape': ['outside']
+};
+
+/** Replays the source with the native event API and the editor's validation contract. */
 function expectedFrame(id: string, frame: Frame) {
   const { step, events, ...state } = frame;
+  const action = step[0] === 'key' ? step[2] : step[0];
+  // React can leave aria-invalid after replacing the raw text with the accepted value.
+  const clearedError = formattedAfterError[id]?.includes(action);
   const callbacks: unknown[][] = events.filter(event => event[0] !== 'submit').map(event => {
     if (event[0] !== 'key') {
       return event;
     }
-    const [name, key, field, nodeName, prevented, text, version, _args, composing] = event;
-    return [name, key, field, nodeName, prevented, text, version, 1, composing];
+    const [name, key, field, nodeName, prevented, text, version, _args, composing, ...error] = event;
+    if (clearedError && key !== 'Escape') {
+      expect(error).toEqual([true]);
+      return [name, key, field, nodeName, prevented, text, version, 1, composing, false];
+    }
+    return [name, key, field, nodeName, prevented, text, version, 1, composing, ...error];
   });
+  if (clearedError && 'invalid' in state) {
+    expect(state.invalid).toEqual([true]);
+    return { ...state, invalid: [false], callbacks };
+  }
   if (id === 'date-textarea-enter' && step[0] === 'key') {
     // Native Enter confirms the value without a newline or reopening the popup.
     expect(callbacks.pop()).toEqual(['open', true]);
@@ -104,11 +130,12 @@ for (const { profile, frames } of samples) {
     const clockRange = 'time' in profile && profile.time && 'range' in profile && profile.range;
     const clockEditor = 'clock' in profile && profile.clock;
     const changesOwner = 'reaction' in profile;
+    const validation = 'validation' in profile && profile.validation;
 
     for (const frame of frames) {
       await test.step(frame.step.join(' '), async () => {
         await act(page, frame.step);
-        if ((clockRange || clockEditor || changesOwner) && frame.step[0] === 'key') {
+        if ((clockRange || clockEditor || changesOwner || validation) && frame.step[0] === 'key') {
           // Match the reference's sampling window for deferred focus and open requests.
           await page.evaluate(async () => {
             for (let frame = 0; frame < 5; frame++) await new Promise(requestAnimationFrame);
@@ -117,7 +144,7 @@ for (const { profile, frames } of samples) {
         const { callbacks, ...state } = expectedFrame(profile.id, frame);
         events.push(...callbacks);
 
-        await expect.poll(() => readFrame(page)).toEqual({ ...state, events });
+        await expect.poll(() => readFrame(page, validation)).toEqual({ ...state, events });
       });
     }
 

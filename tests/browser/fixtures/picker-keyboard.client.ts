@@ -2,6 +2,7 @@ import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
 import calendarRangeReference from '../../reference/ant-design-calendar-range-keyboard-reference.json';
 import reference from '../../reference/ant-design-picker-keyboard-reference.json';
+import scalarReference from '../../reference/ant-design-scalar-picker-escape-reference.json';
 import clockReference from '../../reference/ant-design-time-picker-keyboard-reference.json';
 import timeRangeReference from '../../reference/ant-design-time-range-keyboard-reference.json';
 import PickerKeyboardFixture from './PickerKeyboardFixture.svelte';
@@ -13,6 +14,7 @@ const sample = [
   ...reference.samples,
   ...reference.observations,
   ...calendarRangeReference.samples,
+  ...scalarReference.samples,
   ...timeRangeReference.samples,
   ...clockReference.samples
 ].find(sample => sample.profile.id === profileId);
