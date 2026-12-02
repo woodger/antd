@@ -14,6 +14,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Fixed
 
 - Keep DatePicker's `aria-invalid` state when invalid typed text remains after closing.
+- Keep RangePicker endpoint errors while invalid text remains and clear them when a valid date is restored.
 - Keep Pagination callbacks for the current action when the owner updates synchronously.
 - Keep Table pagination callbacks and rows consistent through synchronous owner updates.
 - Keep Table filter callbacks and requested rows consistent through synchronous owner updates.

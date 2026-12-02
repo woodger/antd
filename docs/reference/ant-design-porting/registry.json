@@ -8750,6 +8750,20 @@
           "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
         },
         {
+          "id": "range-editor-validation",
+          "title": "Validation of preserved date range text",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-range-editor-validation-reference.json",
+            "tests/browser/fixtures/ant-design-range-editor-validation-capture.mjs",
+            "tests/browser/picker/range-picker.spec.ts",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error."
+        },
+        {
           "id": "authored-panel-pointer-focus",
           "title": "Pointer focus in authored picker popup controls",
           "state": "supported",

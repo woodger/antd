@@ -264,7 +264,11 @@
   let submit = $state.raw<RangePickerValue<DateType>>(untrack(() => [...calendar]));
   let texts = $state<[string, string]>(untrack(() => dateTexts(calendar)));
   let rawInvalid = $state<[boolean, boolean]>([false, false]);
-  let quarterInputValues = $state.raw<[DateType | null | undefined, DateType | null | undefined]>([undefined, undefined]);
+  // An editor can keep its parsed input after the calendar draft is reset.
+  // Undefined denotes formatted calendar text, and null denotes an unsuccessful parse.
+  let parsedDateInputs = $state.raw<[
+    DateType | null | undefined, DateType | null | undefined
+  ]>([undefined, undefined]);
   let revision = $state(0);
   const interaction = createRangeInteraction<DateType>({
     fieldCount: () => blocked.filter(item => !item).length,
@@ -279,7 +283,6 @@
     isMounted: () => !destroyed,
     flushSubmit: submitField,
     resetValue: index => {
-      resetQuarterInput(index);
       if (index === undefined) {
         changeCalendar(committed);
         submit = [...committed];
@@ -566,7 +569,7 @@
     }
 
     if (!time && !modelChanged) {
-      texts = dateTexts(calendar);
+      setFormattedTexts(dateTexts(calendar));
       previousDateStartText = start;
       previousDateEndText = end;
       return;
@@ -574,8 +577,7 @@
 
     calendar = [...committed];
     submit = [...committed];
-    texts = time ? dateTexts(committed) : [start ?? '', end ?? ''];
-    resetQuarterInput();
+    setFormattedTexts(time ? dateTexts(committed) : [start ?? '', end ?? '']);
     previousCommitted = committed;
     previousDateValue = value;
     previousDateStartText = start;
@@ -600,8 +602,9 @@
     const next = visible;
     if (previousVisible && !next) {
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
-      if (!destroyed && !time && !preserveInvalidOnBlur)
-        texts = dateTexts(calendar);
+      if (!destroyed && !time && !preserveInvalidOnBlur) {
+        setFormattedTexts(dateTexts(calendar));
+      }
     }
     previousVisible = next;
   });
@@ -679,7 +682,7 @@
       interaction.reset();
       revision = untrack(() => revision + 1);
       calendar = [...committed];
-      texts = dateTexts(committed);
+      setFormattedTexts(dateTexts(committed));
     }
   });
   $effect(() => {
@@ -904,12 +907,17 @@
     const part = sameDate(calendar[0], next[0]) ? 'end' : 'start';
     if (changed) {
       const nextTexts: [string, string] = [...texts];
+      const nextParsedInputs: typeof parsedDateInputs | undefined = time
+        ? undefined : [...parsedDateInputs];
       for (const index of [0, 1]) {
-        if (!sameDate(calendar[index], next[index]))
+        if (!sameDate(calendar[index], next[index])) {
           nextTexts[index] = formatPicker(next[index], lang.locale, formats);
+          if (nextParsedInputs) nextParsedInputs[index] = undefined;
+        }
       }
       calendar = [...next];
       texts = nextTexts;
+      if (nextParsedInputs) parsedDateInputs = nextParsedInputs;
     }
     if (changed) {
       const notify = () => publishRangeAction(
@@ -948,7 +956,6 @@
         (date, index, reference) => invalid(date, index, reference, picker,
           picker === 'date' && index === 0), picker, lang.locale));
     if (passed) {
-      resetQuarterInput();
       const previous = accepted ?? committed;
       const changed = time ? !sameTimeRange(pair, previous) : !sameRange(pair, previous);
       if (time || value === undefined)
@@ -1273,6 +1280,7 @@
     copy[index] = formatPicker(calendar[index], settings?.locale ?? lang.locale,
       settings?.formats ?? formats);
     texts = copy;
+    if (!time) setParsedDateInput(index, undefined);
   }
 
   function clearClockInputError(index: number) {
@@ -1388,7 +1396,6 @@
       return;
     }
     const event = panelSnapshot();
-    resetQuarterInput(event.index);
     if (mode !== picker) {
       selectIntermediateDate(date, event);
       return;
@@ -1517,7 +1524,6 @@
     const currentMode = event.modes[event.index];
     const nextMode = nextPickerPanelMode(terminalMode, currentMode);
     const source = !showTime && currentMode === terminalMode ? 'panel-final' : 'panel-intermediate';
-    resetQuarterInput(event.index);
     selectPanelValue(date, event, source, { offset, nextMode, authored: true });
   }
 
@@ -1666,9 +1672,7 @@
     const next = !time && picker === 'date' && parsed && current
       && timePickerSameValue(parsed, current) ? current : parsed;
     if (!time && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
-      const values: typeof quarterInputValues = [...quarterInputValues];
-      values[index] = next;
-      quarterInputValues = values;
+      setParsedDateInput(index, next);
     }
     if (time) {
       const errors: [boolean, boolean] = [...rawInvalid];
@@ -1689,26 +1693,26 @@
       send(index, 'input');
     }
   }
-  function resetQuarterInput(index?: number) {
-    if (time || picker !== 'date' && picker !== 'quarter' && picker !== 'week') {
-      return;
-    }
-    if (index === undefined) {
-      quarterInputValues = [undefined, undefined];
-    }
-    else {
-      const values: typeof quarterInputValues = [...quarterInputValues];
-      values[index] = undefined;
-      quarterInputValues = values;
-    }
+  /** Synchronizes both editors to calendar text and drops their previous parses. */
+  function setFormattedTexts(next: [string, string]) {
+    texts = next;
+    parsedDateInputs = [undefined, undefined];
   }
+
+  /** Changes validation for the edited endpoint without altering the other field. */
+  function setParsedDateInput(index: number, next: DateType | null | undefined) {
+    const inputs: typeof parsedDateInputs = [...parsedDateInputs];
+    inputs[index] = next;
+    parsedDateInputs = inputs;
+  }
+
   function inputInvalid(index: number) {
     if (time) {
       return rawInvalid[index] || !!calendar[index]
         && timeRangeInvalid(calendar[index]!, time, clock, index);
     }
     if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      const typed = quarterInputValues[index];
+      const typed = parsedDateInputs[index];
       const candidate = typed === undefined ? calendar[index] : typed;
       return !readOnly && !!texts[index]
         && (!candidate || invalid(candidate, index, undefined, picker, true));
@@ -2005,7 +2009,6 @@
     publishRangeAction(() => notifyClear?.());
   }
   function presetValue(next: RangePickerValue<DateType>) {
-    resetQuarterInput();
     interaction.reset();
     revision++;
     if (commit(next))

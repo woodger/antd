@@ -102,6 +102,13 @@ editor restores the selected date unless `preserveInvalidOnBlur` is
 enabled. The clear button still clears the selected range.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
 
+An endpoint with invalid text keeps `aria-invalid="true"` across Escape,
+reopening, and blur when `preserveInvalidOnBlur` keeps its text. Each
+endpoint is validated independently. Restoring or replacing its text with
+a valid date clears the editor error. React 6.6.8 can keep that error after
+an endpoint switch or a controlled replacement has restored valid text.
+[React measurements](../../../tests/reference/ant-design-range-editor-validation-reference.json)
+
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
 use shared DatePicker mechanisms. ShowTime.defaultOpenValue accepts a time

@@ -310,6 +310,79 @@ test(
   }
 );
 
+for (const part of ['start', 'end'] as const) {
+  test(`RangePicker keeps the ${part} error while preserved text remains`, async ({ page }) => {
+    await page.getByLabel('Preserve invalid range text', { exact: true }).check();
+    const editor = part === 'start' ? start(page) : end(page);
+    const other = part === 'start' ? end(page) : start(page);
+    const outside = page.getByRole('button', { name: 'Read range FormData', exact: true });
+    const panel = page.getByRole('dialog');
+
+    await editor.fill('2025-02-29');
+    await expect(editor).toHaveAttribute('aria-invalid', 'true');
+    await expect(other).not.toHaveAttribute('aria-invalid', 'true');
+
+    await editor.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue('2025-02-29');
+    await expect(editor).toHaveAttribute('aria-invalid', 'true');
+
+    await editor.click();
+    await expect(panel).toBeVisible();
+    await outside.click();
+    await expect(panel).toHaveCount(0);
+    await expect(outside).toBeFocused();
+    await expect(editor).toHaveValue('2025-02-29');
+    await expect(editor).toHaveAttribute('aria-invalid', 'true');
+    await expect(other).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel('Range value', { exact: true }))
+      .toHaveText('["2026-10-10","2026-10-20"]');
+
+    await page.getByRole('button', { name: 'Replace range owner', exact: true }).click();
+    await expect(start(page)).toHaveValue('2028-02-29');
+    await expect(end(page)).toHaveValue('2028-03-05');
+    await expect(editor).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel('Range changes', { exact: true })).toHaveText('[]');
+    await expect(page.getByLabel('Range calendars', { exact: true })).toHaveText('[]');
+  });
+
+  test(`RangePicker clears the ${part} error when switching restores its text`, async ({ page }) => {
+    const editor = part === 'start' ? start(page) : end(page);
+    const other = part === 'start' ? end(page) : start(page);
+
+    await editor.fill('2025-02-29');
+    await expect(editor).toHaveAttribute('aria-invalid', 'true');
+
+    await other.click();
+    await expect(other).toBeFocused();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(editor).toHaveValue(part === 'start' ? '2026-10-10' : '2026-10-20');
+    await expect(editor).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel('Range changes', { exact: true })).toHaveText('[]');
+  });
+}
+
+test('RangePicker validates a corrected draft independently of the other endpoint', async ({ page }) => {
+  await page.getByLabel('Preserve invalid range text', { exact: true }).check();
+  const first = start(page);
+  const last = end(page);
+  await first.fill('2025-02-29');
+  await last.fill('2025-02-30');
+  await expect(first).toHaveAttribute('aria-invalid', 'true');
+  await expect(last).toHaveAttribute('aria-invalid', 'true');
+
+  await last.fill('2026-10-22');
+
+  await expect(first).toHaveValue('2025-02-29');
+  await expect(first).toHaveAttribute('aria-invalid', 'true');
+  await expect(last).toHaveValue('2026-10-22');
+  await expect(last).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByLabel('Range calendars', { exact: true }))
+    .toHaveText('["end:2026-10-10,2026-10-22"]');
+  await expect(page.getByLabel('Range changes', { exact: true })).toHaveText('[]');
+});
+
 for (const timezoneId of ['America/New_York', 'Pacific/Kiritimati']) {
   test.describe(`RangePicker in ${timezoneId}`, () => {
     test.use({ timezoneId });
