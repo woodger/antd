@@ -279,8 +279,20 @@ export interface TreeProps<Data extends object = TreeDataNode> extends Omit<
   switcherLoadingIcon?: Snippet<[TreeEventNode<Data>]>;
   titleRender?: Snippet<[Data]>;
   filterTreeNode?: (node: TreeEventNode<Data>) => boolean;
+  /** The selector's tab index. A native tabindex takes precedence. @defaultValue 0 */
+  tabIndex?: number;
   /** @defaultValue true */
   focusable?: boolean;
+  /** Reports native focus on the selector after its active row is resolved. */
+  onFocus?: HTMLAttributes<HTMLDivElement>['onfocus'];
+  /** Reports native blur on the selector. */
+  onBlur?: HTMLAttributes<HTMLDivElement>['onblur'];
+  /** Reports a native keydown after the tree handles the key. */
+  onKeyDown?: HTMLAttributes<HTMLDivElement>['onkeydown'];
+  /** Runs on the selector before a row press moves focus. */
+  onMouseDown?: HTMLAttributes<HTMLDivElement>['onmousedown'];
+  /** Runs on the selector after the node's onRightClick callback. */
+  onContextMenu?: HTMLAttributes<HTMLDivElement>['oncontextmenu'];
   /** Restriction viewport; undefined/0 render all disclosed strings without limiting the height. */
   height?: number;
   /** The new value redefines the score of Tree tokens; the actual strings are measured separately. */

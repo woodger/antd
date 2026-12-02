@@ -26364,6 +26364,21 @@
           "note": "Один tree tab stop и aria-activedescendant, логические level/pos/setsize, Up/Down/Home/End, physical Left/Right даже в RTL, Enter/Space. Disabled не исключает строки из навигации и сохраняет pointer expansion switcher. Native buttons вместо React span handlers; showLine/icons/titleRender/filterTreeNode, 98 CSS-правил без TreeSelect/collapse motion."
         },
         {
+          "id": "selector-events",
+          "title": "Selector tab index and native focus, keyboard, and mouse callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree.types.ts",
+            "src/lib/tree/Tree.svelte",
+            "tests/reference/ant-design-tree-events-reference.json",
+            "tests/browser/tree/tree-events.spec.ts",
+            "tests/package/tree/tree.ssr.test.ts",
+            "docs/reference/components/tree.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-tree 1.4.0 cover Tree and DirectoryTree tab order, disabled and unfocusable selectors, and focus, keyboard, mouse, and context-menu events. Arrow navigation and selection run before onKeyDown, onMouseDown can prevent the focus move while the click still selects, and onContextMenu follows onRightClick. The Svelte selector uses native events and retains its active row across blur. Native tabindex takes precedence, and lowercase mouse handlers keep their DOM receiver. SSR renders only the DOM attributes without running event callbacks."
+        },
+        {
           "id": "virtual-drag-directory",
           "title": "Drag/drop",
           "state": "supported",

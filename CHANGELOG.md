@@ -7,6 +7,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Added
+
+- Support the selector tab index and focus, keyboard, and mouse callbacks in Tree and DirectoryTree.
+
 ### Fixed
 
 - Keep DatePicker's `aria-invalid` state when invalid typed text remains after closing.

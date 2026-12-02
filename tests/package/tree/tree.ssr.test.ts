@@ -85,4 +85,38 @@ describe('Tree SSR', () => {
       expect(body).toContain('aria-label="Enabled override tree"');
     }
   );
+  it('renders the shared selector tab index without invoking event handlers', () => {
+    const notify = vi.fn();
+    const props = {
+      tabIndex: 4, onFocus: notify, onBlur: notify, onKeyDown: notify,
+      onMouseDown: notify, onContextMenu: notify
+    };
+
+    for (const Component of [Tree, Tree.DirectoryTree]) {
+      const body = render(Component, { props }).body;
+      const surface = body.match(/<div\b[^>]*role="tree"[^>]*>/)?.[0];
+
+      expect(surface).toContain('tabindex="4"');
+      expect(surface).not.toContain('tabIndex');
+      expect(body).not.toMatch(/on(Focus|Blur|KeyDown|MouseDown|ContextMenu)=/);
+    }
+    expect(notify).not.toHaveBeenCalled();
+  });
+  it('respects native tabindex, focusable and disabled in the server markup', () => {
+    const overrides = [
+      { tabindex: -2, expected: '-2' },
+      { tabindex: null, expected: null },
+      { focusable: false, expected: null },
+      { disabled: true, expected: null }
+    ];
+
+    for (const { expected, ...props } of overrides) {
+      const body = render(Tree, { props: { tabIndex: 4, ...props } }).body;
+      const surface = body.match(/<div\b[^>]*role="tree"[^>]*>/)?.[0] ?? '';
+
+      expect(surface).toContain('role="tree"');
+      const tabindex = surface.match(/\btabindex="([^"]*)"/)?.[1] ?? null;
+      expect(tabindex).toBe(expected);
+    }
+  });
 });

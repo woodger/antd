@@ -1066,6 +1066,11 @@
     "root": "tree-fixture"
   },
   {
+    "id": "tree-events",
+    "module": "./TreeEventsFixtures.svelte",
+    "root": "tree-events-fixture"
+  },
+  {
     "id": "tree-prefix",
     "module": "./TreePrefixFixtures.svelte",
     "root": "tree-prefix-fixture"

@@ -105,6 +105,19 @@ roles and level, position, and set size describe the logical
 tree. `bind:nativeElement` gives the root. `bind:this` provides
 `focus(options)`, `blur()`, and `scrollTo(config)`.
 
+Tree and DirectoryTree accept `tabIndex` on the `role=tree`
+surface. Native `tabindex` takes precedence. Disabled and
+unfocusable trees omit the tab stop.
+
+`onFocus` and `onBlur` receive native events from the selector.
+`onKeyDown` runs after keyboard navigation or selection.
+`onMouseDown` runs before a row press moves focus, so
+`preventDefault()` can cancel the focus move. `onContextMenu`
+follows the node's `onRightClick`. Native lowercase handlers remain
+available alongside these callbacks. Reentering the tree after blur
+resumes navigation from its active row.
+[React measurements](../../../tests/reference/ant-design-tree-events-reference.json) · [Browser tests](../../../tests/browser/tree/tree-events.spec.ts)
+
 Tree supports `blockNode`, `showLine`, `showLine={{showLeafIcon:true}}`,
 `showIcon`, `icon`, `switcherIcon`, `switcherLoadingIcon`,
 `titleRender`, and `filterTreeNode`. Icon and title Snippets receive
