@@ -976,31 +976,62 @@
     };
   }
 
-  function notifySortChange(requested?: readonly TableSortState[]) {
-    scrollport.resetAfterChange();
-    if (!onChange) {
-      return;
+  /** Takes the sort request before the tooltip or binding can replace its owner. */
+  function prepareSortChange(column: TableColumn<Row>, next: TableSorter | null) {
+    if (resolvedDisabled) {
+      return undefined;
     }
 
-    const data = requested ? readTableData(requested, appliedFilters) : tableData;
-    onChange(formatTableChange('sort', paging, data, multipleSort, hasFilters));
+    const useRootSorter = !controlledSorts.length && (sorter !== undefined || !multipleSort);
+    let requested: TableSortState[];
+    if (useRootSorter) {
+      // The function binding can change the value it receives.
+      requested = next ? [{ ...next }] : [];
+    }
+    else {
+      requested = changeTableSorts(dataColumns, activeSorts, column, next?.order ?? null);
+    }
+    const publish = captureSortChange(requested);
+
+    return () => {
+      if (!destroyed) {
+        if (useRootSorter) {
+          sorter = next;
+        }
+        else {
+          localSorts = requested;
+        }
+      }
+
+      if (!destroyed) {
+        scrollport.resetAfterChange();
+      }
+      publish?.();
+    };
   }
 
-  function changeSort(column: TableColumn<Row>, next: TableSorter | null) {
-    if (resolvedDisabled) {
-      return;
+  /** Reports the requested rows with the settings that received the action. */
+  function captureSortChange(requested: readonly TableSortState[]) {
+    const notify = onChange;
+    if (!notify) {
+      return undefined;
     }
 
-    if (!controlledSorts.length && (sorter !== undefined || !multipleSort)) {
-      sorter = next;
-      notifySortChange();
-      return;
-    }
-
-    const requested = changeTableSorts(dataColumns, activeSorts, column, next?.order ?? null);
-    localSorts = requested;
-    // A controlled column displays the owner's order. Its event describes the requested order.
-    notifySortChange(controlledSorts.length ? requested : undefined);
+    const source = tableSource;
+    const selected = appliedFilters;
+    const page = paging;
+    const multiple = multipleSort;
+    const includeFilters = hasFilters;
+    return () => {
+      const sameSource = !destroyed && source === tableSource && selected === appliedFilters;
+      const displayed = sameSource ? activeSorts : undefined;
+      const accepted = displayed?.length === requested.length && displayed.every((sort, index) => {
+        const criterion = requested[index];
+        return sort.columnKey === criterion.columnKey && sort.order === criterion.order;
+      });
+      const data = accepted ? tableData : readTableData(requested, selected, source);
+      notify(formatTableChange('sort', page, data, multiple, includeFilters));
+    };
   }
 
   // Both pagers take the handlers for the current render before notifying the owner.
@@ -1660,7 +1691,7 @@
             wholeCell={!hasColumnFilter}
             description={sortDescription(nextSort?.order)}
             disabled={resolvedDisabled}
-            onSort={() => changeSort(column, nextSort)}
+            prepareSort={() => prepareSortChange(column, nextSort)}
           />
         {:else if hasTitleContent}
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>

@@ -2333,6 +2333,11 @@
     "root": "table-sorter-fixture"
   },
   {
+    "id": "table-sort-owner",
+    "module": "./TableSortOwnerFixture.svelte",
+    "root": "table-sort-owner-fixture"
+  },
+  {
     "id": "table-sorter-tooltip",
     "module": "./TableSorterTooltipFixture.svelte",
     "root": "table-sorter-tooltip-fixture"

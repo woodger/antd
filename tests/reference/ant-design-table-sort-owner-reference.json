@@ -1,0 +1,919 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTable": "1.11.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antdUmd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "initialData": [
+    {
+      "key": "a0",
+      "rank": 5,
+      "team": "keep"
+    },
+    {
+      "key": "a1",
+      "rank": 1,
+      "team": "keep"
+    },
+    {
+      "key": "a2",
+      "rank": 3,
+      "team": "skip"
+    },
+    {
+      "key": "a3",
+      "rank": 4,
+      "team": "keep"
+    },
+    {
+      "key": "a4",
+      "rank": 2,
+      "team": "keep"
+    },
+    {
+      "key": "a5",
+      "rank": 7,
+      "team": "keep"
+    },
+    {
+      "key": "a6",
+      "rank": 6,
+      "team": "skip"
+    }
+  ],
+  "replacementData": [
+    {
+      "key": "b0",
+      "rank": 3,
+      "bucket": "new"
+    },
+    {
+      "key": "b1",
+      "rank": 4,
+      "bucket": "old"
+    },
+    {
+      "key": "b2",
+      "rank": 2,
+      "bucket": "new"
+    },
+    {
+      "key": "b3",
+      "rank": 6,
+      "bucket": "new"
+    },
+    {
+      "key": "b4",
+      "rank": 1,
+      "bucket": "new"
+    }
+  ],
+  "cases": [
+    {
+      "profile": "accept-order",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "ascending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a0"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "descend"
+                }
+              ],
+              "records": [
+                "a5",
+                "a0",
+                "a3",
+                "a4",
+                "a1"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "click",
+          "mounted": true,
+          "order": null,
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [],
+              "records": [
+                "a0",
+                "a1",
+                "a3",
+                "a4",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "reject-order",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": null,
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": null,
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "reject-clear",
+      "initialOrder": "descend",
+      "initial": {
+        "mounted": true,
+        "order": "descending",
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [],
+              "records": [
+                "a0",
+                "a1",
+                "a3",
+                "a4",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "normalize-order",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": null,
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "a3",
+            "a4"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [],
+              "records": [
+                "a0",
+                "a1",
+                "a3",
+                "a4",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "replace-owner",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "ascending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b0"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b2"
+          ],
+          "callbacks": [
+            {
+              "owner": 1,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 1,
+                "total": 4
+              },
+              "filters": {
+                "bucket": [
+                  "new"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "descend"
+                }
+              ],
+              "records": [
+                "b4",
+                "b2",
+                "b0",
+                "b3"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "remove-owner",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": false,
+          "order": null,
+          "pages": [],
+          "rows": [],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "drop-notification",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "ascending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b0"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "install-notification",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "ascending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b0"
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b2"
+          ],
+          "callbacks": [
+            {
+              "owner": 1,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 1,
+                "total": 4
+              },
+              "filters": {
+                "bucket": [
+                  "new"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "descend"
+                }
+              ],
+              "records": [
+                "b4",
+                "b2",
+                "b0",
+                "b3"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "tooltip-replace",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": true,
+          "order": "ascending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b0"
+          ],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "tooltip",
+              "open": true
+            },
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "mounted": true,
+          "order": "descending",
+          "pages": [
+            "2"
+          ],
+          "rows": [
+            "b2"
+          ],
+          "callbacks": [
+            {
+              "owner": 1,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 1,
+                "total": 4
+              },
+              "filters": {
+                "bucket": [
+                  "new"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "descend"
+                }
+              ],
+              "records": [
+                "b4",
+                "b2",
+                "b0",
+                "b3"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "tooltip-remove",
+      "initialOrder": null,
+      "initial": {
+        "mounted": true,
+        "order": null,
+        "pages": [
+          "2"
+        ],
+        "rows": [
+          "a3",
+          "a4"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "mounted": false,
+          "order": null,
+          "pages": [],
+          "rows": [],
+          "callbacks": [
+            {
+              "owner": 0,
+              "action": "tooltip",
+              "open": true
+            },
+            {
+              "owner": 0,
+              "action": "sort",
+              "pagination": {
+                "current": 2,
+                "pageSize": 2,
+                "total": 5
+              },
+              "filters": {
+                "team": [
+                  "keep"
+                ]
+              },
+              "sorts": [
+                {
+                  "columnKey": "rank",
+                  "order": "ascend"
+                }
+              ],
+              "records": [
+                "a1",
+                "a4",
+                "a3",
+                "a0",
+                "a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

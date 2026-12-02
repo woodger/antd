@@ -1552,6 +1552,15 @@ state, `defaultSorter` takes precedence over
 `column.defaultSortOrder`. Both are read at table creation.
 A removed criterion is skipped while its column is absent.
 
+The setter for `bind:sorter` can reject or adjust the displayed
+order. The original `onChange` still receives the requested sort
+using the data, columns, filters, and page at the start of the
+action. When the same click opens the sort tooltip, its
+`onOpenChange` runs first. Replacing or removing the Table
+from the setter or tooltip callback preserves the current sort event.
+[Reference](../../../tests/reference/ant-design-table-sort-owner-reference.json) ·
+[Chromium](../../../tests/browser/table/table-sort-owner.spec.ts)
+
 For sorting multiple columns, set a numeric `multiple` in
 their configuration. Selecting a single-sort column replaces
 the list. Selecting a multi-sort column moves its criterion

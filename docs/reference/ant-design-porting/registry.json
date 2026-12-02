@@ -24493,6 +24493,23 @@
           "note": "Ant Design 6.6.8, rc-table 1.11.1. Два одинаковых UMD-прогона 15 профилей дают 63 состояния и 15 серверных снимков. Проверены sortDirections таблицы и колонки, повторы и пустой список, defaultSortOrder, sortOrder с null и снятием управления, приоритеты multiple включая ноль, порядок критериев события, дерево, responsive, удалённая сортировка и sortIcon. Компаратор получает направление. Событие передаёт запрошенные строки при управляемом sortOrder. Native сохраняет скалярный bind:sorter и кнопку с Enter и Space. Полный список доступен через onChange.sorters. Строгая гидратация сохраняет DOM и фокус."
         },
         {
+          "id": "sorter-callback-owner",
+          "title": "Обработчик и данные Table при синхронном обновлении из сортировки",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "src/lib/table/TableSortButton.svelte",
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/reference/ant-design-table-sort-owner-reference.json",
+            "tests/browser/fixtures/TableSortOwnerFixture.svelte",
+            "tests/browser/table/table-sort-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали десять профилей и 17 действий мышью и Enter. Управляемая колонка сообщает запрошенное направление и строки при принятии, отклонении и изменении запроса владельцем. При замене источника, фильтра, пейджера, обработчика или удалении Table завершается исходное событие. onOpenChange подсказки срабатывает перед сортировкой, включая замену и удаление таблицы. В Svelte те же запросы проверены с функцией bind:sorter. Записи в привязку и операции с DOM прекращаются после удаления."
+        },
+        {
           "id": "sorter-tooltip",
           "title": "Области и параметры подсказки сортировки",
           "state": "supported",
