@@ -16194,11 +16194,26 @@
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-time-range-keyboard-reference.json",
-            "tests/browser/fixtures/ant-design-time-range-keyboard-capture.mjs",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
             "tests/browser/picker/picker-keyboard.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "Two identical Ant Design 6.6.8 captures cover 12 profiles and 59 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure. Enter while held closed records the key's fallback request and the focus transition's independent request. Cancellation suppresses only the fallback. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+        },
+        {
+          "id": "single-editor-keyboard",
+          "title": "Single clock keyboard confirmation and callback ownership",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/time-picker-props.engine.ts",
+            "tests/reference/ant-design-time-picker-keyboard-reference.json",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 14 profiles and 53 frames. The scalar replays cover TimePicker, DatePicker in time mode, and DatePicker.TimePicker, including confirmation before onKeyDown, Escape rollback, textareas, masks, held visibility, and synchronous callback replacement or unmount. Svelte consumes Enter's browser default and retains early onkeydown cancellation on the native input. React hides the multiple selector's input and does not report its keys. Svelte retains its focusable multiple editor and reports each key before the native picker action."
         },
         {
           "id": "extra-footer-mode",

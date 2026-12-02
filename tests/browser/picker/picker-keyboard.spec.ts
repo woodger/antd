@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
+import clockReference from '../../reference/ant-design-time-picker-keyboard-reference.json'
+  with { type: 'json' };
 import timeRangeReference from '../../reference/ant-design-time-range-keyboard-reference.json'
   with { type: 'json' };
 import { expect, test } from '../test';
@@ -10,7 +12,11 @@ test.use({
   timezoneId: reference.reference.timeZone
 });
 
-const samples = [...reference.samples, ...timeRangeReference.samples];
+const samples = [
+  ...reference.samples, ...timeRangeReference.samples, ...clockReference.samples.filter(
+    ({ profile }) => !profile.multiple
+  )
+];
 type Capture = typeof samples[number];
 type Frame = Capture['frames'][number];
 const today = new Date('2024-06-19T16:00:00Z');
@@ -92,11 +98,12 @@ for (const { profile, frames } of samples) {
     const original = await editor.elementHandle();
     const events: unknown[][] = [];
     const clockRange = 'time' in profile && profile.time && 'range' in profile && profile.range;
+    const clockEditor = 'clock' in profile && profile.clock;
 
     for (const frame of frames) {
       await test.step(frame.step.join(' '), async () => {
         await act(page, frame.step);
-        if (clockRange && frame.step[0] === 'key') {
+        if ((clockRange || clockEditor) && frame.step[0] === 'key') {
           // Match the reference's sampling window for deferred focus and open requests.
           await page.evaluate(async () => {
             for (let frame = 0; frame < 5; frame++) await new Promise(requestAnimationFrame);
@@ -193,6 +200,42 @@ test('Time range Escape leaves an active composition and the clock draft alone',
     events: [
       ['open', true], ['calendar', ['11:15:00', '18:00:00'], 'start'],
       ['key', 'Escape', 'probe-start', 'input', false, '11:15:00', 0, 1, true]
+    ]
+  });
+});
+
+test('The clock native key callback can prevent confirmation before any value is published', async ({ page }) => {
+  await open(page, 'clock-enter-cancel', true);
+  await act(page, ['click', 'start']);
+  await act(page, ['fill', 'start', '11:15:00']);
+  await act(page, ['key', 'start', 'Enter']);
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', open: true, values: ['11:15:00'],
+    events: [
+      ['open', true], ['calendar', '11:15:00', null],
+      ['native', 'Enter', 'probe-start', 'input', false, '11:15:00', 0, 1, false]
+    ]
+  });
+});
+
+test('The focusable multiple clock editor reports Enter before opening and confirming', async ({ page }) => {
+  await open(page, 'clock-multiple-editor');
+  const editor = page.locator('#probe-start');
+  await editor.focus();
+  await editor.press('Enter');
+  await expect(page.locator('#probe-panel')).toBeVisible();
+
+  await page.getByRole('button', { name: 'hour 16', exact: true }).click();
+  await editor.press('Enter');
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', open: false, values: ['10:00:00,16:00:00,18:00:00'],
+    events: [
+      ['key', 'Enter', 'probe-start', 'input', false, '10:00:00,18:00:00', 0, 1, false],
+      ['open', true], ['calendar', ['10:00:00', '16:00:00', '18:00:00'], null],
+      ['key', 'Enter', 'probe-start', 'input', false, '10:00:00,16:00:00,18:00:00', 0, 1, false],
+      ['change', ['10:00:00', '16:00:00', '18:00:00']], ['open', false]
     ]
   });
 });

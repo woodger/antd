@@ -1,0 +1,1230 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "date": "2024-06-19T16:00:00Z",
+    "viewport": {
+      "width": 1050,
+      "height": 800
+    },
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "browser": "158.0.8127.88"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "clock-enter",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-enter-cancel",
+        "prevent": "Enter",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-enter-replace",
+        "reaction": "replace",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-enter-remove",
+        "reaction": "remove",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-tab",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-escape",
+        "prevent": "Escape",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "10:00:00",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-closed-enter",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-closed-enter-cancel",
+        "prevent": "Enter",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-held-remove",
+        "open": false,
+        "reaction": "remove",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-mask-enter",
+        "mask": true,
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              "11:00:00",
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:00:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:00:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-textarea-key",
+        "textarea": true,
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "textarea",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-date-mode-enter-replace",
+        "dateMode": true,
+        "reaction": "replace",
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-date-member-enter",
+        "dateMember": true,
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "change",
+              "11:15:00"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "clock-multiple-editor",
+        "multiple": true,
+        "clock": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00,18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "holder",
+            "start"
+          ],
+          "focused": "body",
+          "open": true,
+          "values": [
+            "10:00:00,18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": true,
+          "values": [
+            "10:00:00,18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00,18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostics": []
+}

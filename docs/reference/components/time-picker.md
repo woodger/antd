@@ -158,6 +158,18 @@ icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
 
+In the single-value editor, Enter and Tab handle confirmation before
+`onKeyDown`. Escape restores the accepted time before reporting the key and
+then requests closure. The active key keeps its handler through synchronous
+owner updates, including when the editor is removed. `onKeyDown` also receives
+keys from a replacement textarea.
+
+`event.preventDefault()` in `onKeyDown` can cancel the fallback opening
+request when Enter starts with the panel closed. The native input's
+`onkeydown` takes precedence when supplied and can cancel picker handling
+before confirmation. The focusable multiple editor reports the key before
+handling its own opening or confirmation. [React keyboard measurements](../../../tests/reference/ant-design-time-picker-keyboard-reference.json)
+
 The fixture is `?fixture=time-picker`. [Engine](../../../src/lib/picker/time-picker.engine.test.ts) · [SSR](../../../src/lib/picker/time-picker.ssr.test.ts) ·
 [Public package](../../../tests/package/picker/time-picker.ssr.test.ts) · [Browser](../../../tests/browser/picker/time-picker.spec.ts)
 

@@ -8,7 +8,9 @@
     showTime?: boolean;
     open?: boolean;
     time?: boolean;
+    clock?: boolean;
     dateMode?: boolean;
+    dateMember?: boolean;
     reaction?: string;
     needConfirm?: boolean;
     prevent?: string;
@@ -18,7 +20,8 @@
 <script lang="ts">
   import dayjs from 'dayjs';
   import { flushSync, type Snippet } from 'svelte';
-  import { ConfigProvider, DatePicker, RangePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import { ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, enUS }
+    from '@woodger/antd';
   import type { DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart }
     from '@woodger/antd';
 
@@ -118,6 +121,22 @@
       {:else if profile.range}
         <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
           defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined} />
+      {:else if profile.clock}
+        {#if mounted}
+          {#if profile.multiple}
+            <TimePicker multiple {...common} {panelRender} id="probe-start" defaultValue={clockPair}
+              previewValue={false} />
+          {:else if profile.dateMode}
+            <DatePicker {...common} picker="time" {panelRender} id="probe-start"
+              defaultValue={clockPair[0]} />
+          {:else if profile.dateMember}
+            <DatePicker.TimePicker {...common} {panelRender} id="probe-start"
+              defaultValue={clockPair[0]} />
+          {:else}
+            <TimePicker {...common} {panelRender} id="probe-start" defaultValue={clockPair[0]}
+              components={profile.textarea ? { input: 'textarea' } : undefined} />
+          {/if}
+        {/if}
       {:else if profile.multiple}
         <DatePicker multiple {...common} showTime={false} {panelRender} id="probe-start"
           defaultValue={pair} />

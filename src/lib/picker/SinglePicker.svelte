@@ -746,7 +746,7 @@
     return { allowed: !blocked, wasOpen: visible, notify: onOpenChange?.bind(callbackOwner) };
   }
 
-  /** Completes an opening requested by a click or edit, including after native removal. */
+  /** Completes the editor's opening request even if its owner removed it during the action. */
   function completeEditorOpen(preserveDraft = false) {
     if (!destroyed) {
       requestOpen(true, { preserveDraft });
@@ -1526,46 +1526,63 @@
     dirty = true;
     draftSource = 'input';
   }
+
+  /** Dispatches the native input callback before capturing the handler for this picker action. */
+  function captureEditorKey(event: PickerEditorEvent<KeyboardEvent>) {
+    const retained = onKeyDown;
+    const nativeKey = onkeydown;
+    if (!nativeKey || !isPickerInputEvent(event)) {
+      return retained;
+    }
+
+    const usesClockAlias = time && !rootTimeProps;
+    nativeKey(event);
+    if (usesClockAlias) {
+      return undefined;
+    }
+    return destroyed ? retained : onKeyDown;
+  }
+
   function keyboard(event: PickerEditorEvent<KeyboardEvent>) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
-      if (isPickerInputEvent(event)) {
-        onkeydown?.(event);
-      }
-      if (event.defaultPrevented || event.isComposing || blocked) {
-        onKeyDown?.(event);
+      const notify = captureEditorKey(event);
+      if (destroyed || event.defaultPrevented || event.isComposing || blocked) {
+        notify?.(event);
         return false;
       }
-      void keyboardAction(event, maskKey);
-      return true;
+      void keyboardAction(event, notify, maskKey);
+      return !destroyed;
     };
     if (!maskInput.keydown(event, shared)) shared(event);
   }
   async function keyboardAction(
     event: PickerEditorEvent<KeyboardEvent>,
+    notify: typeof onKeyDown,
     maskKey?: PickerMaskSharedKey
   ) {
     if (event.key === 'Enter') {
-      confirmEditorOnEnter(event, maskKey);
+      confirmEditorOnEnter(event, notify, maskKey);
       return;
     }
     if (event.key === 'Escape') {
-      cancelEditorOnEscape(event);
+      cancelEditorOnEscape(event, notify);
       return;
     }
     if (event.key === 'Tab') {
       confirmEditorOnTab();
-      onKeyDown?.(event);
+      notify?.(event);
       return;
     }
 
-    onKeyDown?.(event);
-    if (event.defaultPrevented || event.key !== 'ArrowDown' || maskKey) {
+    notify?.(event);
+    if (destroyed || event.defaultPrevented || event.key !== 'ArrowDown' || maskKey) {
       return;
     }
     if (time || picker === 'date' || providedMode !== undefined) {
       event.preventDefault();
       requestOpen(true);
       await tick();
+      if (destroyed) return;
       if (time) {
         focusTimePanel();
       }
@@ -1579,6 +1596,7 @@
   /** Confirms usable text before the callback. Only the fallback open is cancellable here. */
   function confirmEditorOnEnter(
     event: PickerEditorEvent<KeyboardEvent>,
+    notify: typeof onKeyDown,
     maskKey?: PickerMaskSharedKey
   ) {
     const opened = visible;
@@ -1601,33 +1619,33 @@
       dateSelectionInteraction.reset();
     }
 
-    onKeyDown?.(event);
+    notify?.(event);
     const openPanel = !opened && !event.defaultPrevented;
     // The picker owns Enter even when the editor is a textarea or belongs to a form.
     event.preventDefault();
     if (openPanel) {
-      requestOpen(true);
+      completeEditorOpen();
     }
   }
 
   /** Selector rollback precedes the callback, and the close request follows it. */
-  function cancelEditorOnEscape(event: PickerEditorEvent<KeyboardEvent>) {
-    const closePanel = Boolean(time || visible || retainedDateSelection);
+  function cancelEditorOnEscape(event: PickerEditorEvent<KeyboardEvent>, notify: typeof onKeyDown) {
+    const close = time || visible || retainedDateSelection ? captureClose() : undefined;
     if (time) {
       timeInteraction.trigger(0, 'esc');
     }
-    else if (closePanel) {
+    else if (close) {
       dateSelectionInteraction.trigger(0, 'esc');
     }
     else {
       dateSelectionInteraction.reset();
     }
 
-    onKeyDown?.(event);
-    if (closePanel) {
+    notify?.(event);
+    if (close) {
       event.preventDefault();
       event.stopPropagation();
-      requestOpen(false);
+      completeClose(close);
     }
   }
 
@@ -1993,10 +2011,10 @@
   async function multipleKeyboard(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
-    onkeydown?.(event);
-    const skipPickerUpdate = event.defaultPrevented || event.isComposing || blocked;
-    onKeyDown?.(event);
-    if (skipPickerUpdate || event.defaultPrevented) {
+    const notify = captureEditorKey(event);
+    const skipPickerUpdate = destroyed || event.defaultPrevented || event.isComposing || blocked;
+    notify?.(event);
+    if (skipPickerUpdate || destroyed || event.defaultPrevented) {
       return;
     }
     if (time && event.key === 'Escape' && visible) {
@@ -2023,6 +2041,7 @@
       event.preventDefault();
       requestOpen(true);
       await tick();
+      if (destroyed) return;
 
       if (time) {
         focusTimePanel();
