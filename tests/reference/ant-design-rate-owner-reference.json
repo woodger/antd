@@ -1,0 +1,2441 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcRate": "1.0.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "local-pointer",
+        "defaultValue": 1,
+        "half": true,
+        "actions": [
+          "Hover 4 .25",
+          "Click",
+          "Hover 4 .8",
+          "Leave",
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": null,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 4 .25",
+          "mounted": true,
+          "full": 3,
+          "half": 1,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 3,
+          "half": 1,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 4 .8",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 3,
+          "half": 1,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "leave",
+              0,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              4
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-clear-rejected",
+        "value": 2.5,
+        "half": true,
+        "actions": [
+          "Hover 3 .25",
+          "Click",
+          "Hover 3 .3",
+          "Hover 3 .8",
+          "Leave",
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 1,
+        "checked": 3,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2.5,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .25",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              2.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 3 .3",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              2.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 3 .8",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "leave",
+              0,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-replaces-change",
+        "value": 1,
+        "accept": true,
+        "update": {
+          "phase": "hover"
+        },
+        "actions": [
+          "Hover 3 .75",
+          "Click",
+          "Hover 4 .75",
+          "Click"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .75",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 4 .75",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 4,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "change",
+              1,
+              4
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-changes-clear-and-count",
+        "value": 2.5,
+        "half": true,
+        "update": {
+          "phase": "hover",
+          "value": 4,
+          "allowClear": false,
+          "count": 3
+        },
+        "actions": [
+          "Hover 3 .25",
+          "Click",
+          "Leave"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 1,
+        "checked": 3,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2.5,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .25",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              2.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 3,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 4,
+            "count": 3,
+            "keyboard": true,
+            "allowClear": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              0
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 3,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 4,
+            "count": 3,
+            "keyboard": true,
+            "allowClear": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "leave",
+              1,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-releases-value",
+        "value": 1,
+        "half": true,
+        "update": {
+          "phase": "hover",
+          "value": null
+        },
+        "actions": [
+          "Hover 3 .25",
+          "Click",
+          "Leave",
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .25",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              2.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              2.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 2,
+          "half": 1,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "leave",
+              1,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": null,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "key",
+              1,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-unmounts-click",
+        "value": 1,
+        "update": {
+          "phase": "hover",
+          "mounted": false
+        },
+        "actions": [
+          "Hover 3 .75",
+          "Click"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .75",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": false,
+          "full": 0,
+          "half": 0,
+          "checked": 0,
+          "count": 0,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-removes-change",
+        "value": 1,
+        "update": {
+          "phase": "hover",
+          "notify": false
+        },
+        "actions": [
+          "Hover 3 .75",
+          "Click",
+          "Hover 4 .75",
+          "Click"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .75",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 4 .75",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-installs-change",
+        "value": 1,
+        "notify": false,
+        "update": {
+          "phase": "hover",
+          "notify": true
+        },
+        "actions": [
+          "Hover 3 .75",
+          "Click",
+          "Hover 4 .75",
+          "Click"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": false
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 3 .75",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              3
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 4 .75",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "change",
+              1,
+              4
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-replaces-leave",
+        "value": 2,
+        "update": {
+          "phase": "hover",
+          "value": 3
+        },
+        "actions": [
+          "Hover 4 .75",
+          "Leave",
+          "Hover 5 .75",
+          "Leave"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 4 .75",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "leave",
+              0,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 5 .75",
+          "mounted": true,
+          "full": 5,
+          "half": 0,
+          "checked": 5,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "leave",
+              1,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hover-unmounts-leave",
+        "value": 2,
+        "update": {
+          "phase": "hover",
+          "mounted": false
+        },
+        "actions": [
+          "Hover 4 .75",
+          "Leave"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Hover 4 .75",
+          "mounted": true,
+          "full": 4,
+          "half": 0,
+          "checked": 4,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              4
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": false,
+          "full": 0,
+          "half": 0,
+          "checked": 0,
+          "count": 0,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "leave",
+              0,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-replaces-keydown",
+        "value": 2,
+        "half": true,
+        "update": {
+          "phase": "change",
+          "count": 3,
+          "value": 0.5
+        },
+        "actions": [
+          "ArrowRight",
+          "ArrowLeft",
+          "ArrowLeft"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 0,
+          "half": 1,
+          "checked": 1,
+          "count": 3,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 0.5,
+            "count": 3,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowLeft",
+          "mounted": true,
+          "full": 0,
+          "half": 1,
+          "checked": 1,
+          "count": 3,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 0.5,
+            "count": 3,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "key",
+              1,
+              "ArrowLeft",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowLeft",
+          "mounted": true,
+          "full": 0,
+          "half": 1,
+          "checked": 1,
+          "count": 3,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 0.5,
+            "count": 3,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "key",
+              1,
+              "ArrowLeft",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-unmounts",
+        "value": 2,
+        "update": {
+          "phase": "change",
+          "mounted": false
+        },
+        "actions": [
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight",
+          "mounted": false,
+          "full": 0,
+          "half": 0,
+          "checked": 0,
+          "count": 0,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-disables-during-change",
+        "value": 2,
+        "update": {
+          "phase": "change",
+          "disabled": true
+        },
+        "actions": [
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 2,
+          "half": 0,
+          "checked": 2,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": true,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-replaces-keydown",
+        "value": 2.5,
+        "half": true,
+        "update": {
+          "phase": "hover",
+          "value": 3
+        },
+        "actions": [
+          "Enter 3",
+          "Enter 3"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 1,
+        "checked": 3,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2.5,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter 3",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Enter 3",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              1,
+              null
+            ],
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-unmounts",
+        "value": 2.5,
+        "half": true,
+        "update": {
+          "phase": "hover",
+          "mounted": false
+        },
+        "actions": [
+          "Enter 3"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 1,
+        "checked": 3,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2.5,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter 3",
+          "mounted": false,
+          "full": 0,
+          "half": 0,
+          "checked": 0,
+          "count": 0,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 2.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-without-arrows",
+        "value": 1,
+        "accept": true,
+        "keyboard": false,
+        "half": true,
+        "actions": [
+          "ArrowRight",
+          "Enter 3",
+          "ArrowLeft"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 1,
+        "half": 0,
+        "checked": 1,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 1,
+          "count": 5,
+          "keyboard": false,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": false,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowRight",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Enter 3",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 3,
+            "count": 5,
+            "keyboard": false,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowLeft",
+          "mounted": true,
+          "full": 3,
+          "half": 0,
+          "checked": 3,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 3,
+            "count": 5,
+            "keyboard": false,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              false,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "rtl-halves-arrows",
+        "value": 4.8,
+        "accept": true,
+        "half": true,
+        "rtl": true,
+        "actions": [
+          "ArrowLeft",
+          "Hover 2 .75",
+          "Click",
+          "Leave",
+          "ArrowRight"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 4,
+        "half": 1,
+        "checked": 5,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 4.8,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowLeft",
+          "mounted": true,
+          "full": 5,
+          "half": 0,
+          "checked": 5,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 5.3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              5.3
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Hover 2 .75",
+          "mounted": true,
+          "full": 1,
+          "half": 1,
+          "checked": 2,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 5.3,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              1.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "mounted": true,
+          "full": 1,
+          "half": 1,
+          "checked": 2,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "change",
+              0,
+              1.5
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Leave",
+          "mounted": true,
+          "full": 1,
+          "half": 1,
+          "checked": 2,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 0,
+            "value": 1.5,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "hover",
+              0,
+              null
+            ],
+            [
+              "leave",
+              0,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              1
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "ref-after-replacement",
+        "value": 2,
+        "update": {
+          "phase": "change",
+          "value": 1
+        },
+        "actions": [
+          "Focus ref",
+          "ArrowRight",
+          "Blur ref",
+          "Focus ref"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "full": 2,
+        "half": 0,
+        "checked": 2,
+        "count": 5,
+        "rootFocused": false,
+        "owner": {
+          "revision": 0,
+          "value": 2,
+          "count": 5,
+          "keyboard": true,
+          "allowClear": true,
+          "disabled": false,
+          "mounted": true,
+          "notify": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Focus ref",
+          "mounted": true,
+          "full": 2,
+          "half": 0,
+          "checked": 2,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 0,
+            "value": 2,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              3
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              true,
+              "UL"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Blur ref",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": false,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Focus ref",
+          "mounted": true,
+          "full": 1,
+          "half": 0,
+          "checked": 1,
+          "count": 5,
+          "rootFocused": true,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "count": 5,
+            "keyboard": true,
+            "allowClear": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

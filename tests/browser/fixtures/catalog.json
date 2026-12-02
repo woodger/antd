@@ -1241,6 +1241,11 @@
     "root": "rate-fixture"
   },
   {
+    "id": "rate-owner",
+    "module": "./RateOwnerFixture.svelte",
+    "root": "rate-owner-fixture"
+  },
+  {
     "id": "rate-theme",
     "module": "./RateThemeFixtures.svelte",
     "root": "rate-theme-fixture"

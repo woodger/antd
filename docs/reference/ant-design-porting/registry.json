@@ -12981,6 +12981,20 @@
           "note": "Стрелки изменяют значение без перемещения фокуса, Enter выбирает полный star и работает при keyboard=false. Нативная кнопка добавляет Space; корневая ul получает radiogroup и видимый focus. Как rc-rate, aria-checked кумулятивный. Ручной focus/blur игнорируются при disabled; autoFocus только при mount."
         },
         {
+          "id": "interaction-callback-owner",
+          "title": "Rate сохраняет callbacks начатого действия при синхронной смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/Rate.svelte",
+            "tests/reference/ant-design-rate-owner-reference.json",
+            "tests/browser/fixtures/RateOwnerFixture.svelte",
+            "tests/browser/rate/rate-owner.spec.ts",
+            "docs/reference/components/rate.md"
+          ],
+          "note": "Два одинаковых захвата UMD 6.6.8 и rc-rate 1.0.1 дали 18 профилей и 58 действий. Hover reset передаёт управление исходному onChange или onMouseLeave после синхронной смены value, count, обработчика или unmount. Arrow и Enter сохраняют исходный onKeyDown после выбора. У Svelte onKeyDown/onkeydown и onMouseLeave/onmouseleave получают тот же native event с currentTarget=UL. Подавление повторного Enter на нативной кнопке и выбор по Space проверены отдельно от исходного div."
+        },
+        {
           "id": "appearance",
           "title": "Character/characterRender Snippets, tooltips, размеры, config, темы и motion",
           "state": "supported",

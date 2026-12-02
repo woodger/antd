@@ -22,6 +22,9 @@ AllowHalf defaults to false. With allowHalf, the half depends on the position
 relative to the original li, reversed in RTL. The exact midpoint selects the
 full rating. Hover shows a temporary selection without onChange. OnHoverChange
 also receives undefined on leave and before the click publishes its value.
+The click retains its requested value and `onChange` through synchronous owner
+updates in `onHoverChange`. A real pointer leave likewise retains its
+`onMouseLeave` and native `onmouseleave` callbacks.
 AllowClear=true clears a repeated selection to 0 and suppresses hover at that
 position until it moves or leaves. AllowClear=false publishes the same value
 again. External prop updates leave callbacks untouched. Changing controlled value
@@ -33,7 +36,12 @@ Focus stays in place. Arithmetic follows upstream without clamping. For example,
 an external 4.8 with count=5 and allowHalf=true increases to 5.3. OnKeyDown runs
 after the change. A handled arrow calls preventDefault. Keyboard=false disables
 arrows. Enter on a character still selects the full value and prevents a duplicate
-native click. Focus and blur callbacks follow bubbling focus changes.
+native click. Arrow and Enter actions deliver the originating `onKeyDown` and
+`onkeydown` after selection, including when the owner detaches Rate. Both receive
+the same native event with the list as `currentTarget`. Focus and blur callbacks
+follow bubbling focus changes.
+[React traces](../../../tests/reference/ant-design-rate-owner-reference.json) ·
+[Browser tests](../../../tests/browser/rate/rate-owner.spec.ts)
 
 Character accepts text, numbers, nested read-only arrays, or a
 Snippet<[RateCharacterInfo]>. A boolean or null renders an empty character.
@@ -83,8 +91,9 @@ registry records the observation. The native implementation keeps scale(1.1),
 which user CSS variables and styles can override. The full token CSSObject API,
 including the upstream _multi_value_ and _skip_check_ markers, is a separate gap.
 
-Bind:this provides focus() and blur(), which have no effect while disabled.
-Bind:nativeElement exposes the ul. AutoFocus runs after mount. SSR leaves the DOM
+`bind:this` provides `focus()` and `blur()` on the mounted list through prop
+updates. The methods have no effect while disabled. `bind:nativeElement` exposes
+the list and clears it on unmount. AutoFocus runs after mount. SSR leaves the DOM
 and callbacks alone. Native buttons with type=button supply Space activation.
 The root ul has radiogroup and visible focus. The upstream cumulative aria-checked,
 aria-posinset and aria-setsize, and separate Tab stops are preserved. Decorative

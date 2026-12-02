@@ -1,7 +1,7 @@
 <script lang="ts">
   // Maps pointer position or keys to a rating. Hover previews a value independently of the
   // committed rating.
-  import { onMount, untrack } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -13,6 +13,8 @@
   import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Tooltip from '../tooltip/Tooltip.svelte';
+
+  type ListEvent<E extends Event> = E & { currentTarget: HTMLUListElement; };
 
   let {
     prefixCls: customizePrefixCls,
@@ -58,9 +60,10 @@
       : `--ant-rate-star-hover-scale:var(--${tokens.state.prefix}-rate-star-hover-scale,scale(1.1))`;
   });
   const form = useForm();
+  let root = $state<HTMLUListElement>();
   const controlRef = {
     get nativeElement() {
-      return nativeElement;
+      return root;
     },
     focus, blur
   };
@@ -74,6 +77,10 @@
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
+  const blurHandlers = $derived({ blocked, onBlur, native: attributes.onfocusout });
+  let renderedBlur = untrack(() => blurHandlers);
+  const enterHandlers = new WeakMap<KeyboardEvent, (event: ListEvent<KeyboardEvent>) => void>();
+  let active = true;
   let resolvedSize = $derived(size ?? config.componentSize);
   let previous = untrack(() => value);
 
@@ -83,23 +90,52 @@
       innerValue = next;
     previous = next;
   });
+  $effect.pre(() => {
+    // A native blur can be dispatched while the rendered list is being removed.
+    renderedBlur = blurHandlers;
+  });
+
   onMount(() => {
     if (autoFocus)
       focus();
   });
+  onDestroy(() => { active = false; });
+
+  function setRoot(node: HTMLUListElement | undefined) {
+    root = node;
+    nativeElement = node;
+  }
 
   export function focus() {
-    if (!blocked)
-      nativeElement?.focus();
+    if (active && !blocked) root?.focus();
   }
   export function blur() {
-    if (!blocked)
-      nativeElement?.blur();
+    if (active && !blocked) root?.blur();
   }
 
-  function change(next: number) {
-    innerValue = next;
-    onChange?.(next);
+  function publishValue(next: number, notify: RateProps['onChange']) {
+    if (active) innerValue = next;
+    notify?.(next);
+  }
+
+  function handleFocusin(event: ListEvent<FocusEvent>) {
+    if (!active) return;
+
+    const native = attributes.onfocusin;
+    if (!blocked) {
+      focused = true;
+      onFocus?.();
+    }
+    native?.call(attributes, event);
+  }
+
+  function handleFocusout(event: ListEvent<FocusEvent>) {
+    const { blocked: wasBlocked, onBlur: notify, native } = renderedBlur;
+    if (!wasBlocked) {
+      if (active) focused = false;
+      notify?.();
+    }
+    native?.call(attributes, event);
   }
 
   function pointerValue(index: number, event: MouseEvent | KeyboardEvent) {
@@ -123,7 +159,7 @@
   }
 
   function handleHover(index: number, event: MouseEvent) {
-    if (blocked) {
+    if (!active || blocked) {
       return;
     }
     const next = pointerValue(index, event);
@@ -134,38 +170,70 @@
     onHoverChange?.(next);
   }
 
-  function leave() {
-    if (blocked) {
-      return;
-    }
+  function clearHover() {
     hoverValue = null;
     cleanedValue = null;
     onHoverChange?.(undefined);
   }
 
+  function handleMouseLeave(event: ListEvent<MouseEvent>) {
+    if (!active) return;
+
+    const notify = onMouseLeave;
+    const native = attributes.onmouseleave;
+    if (!blocked) clearHover();
+    notify?.(event);
+    native?.call(attributes, event);
+  }
+
   function handleClick(index: number, event: MouseEvent | KeyboardEvent) {
-    if (blocked) {
+    if (!active || blocked) {
       return;
     }
     const next = pointerValue(index, event);
     const reset = allowClear && next === actualValue;
-    leave();
-    change(reset ? 0 : next);
-    cleanedValue = reset ? next : null;
+    const notify = onChange;
+    clearHover();
+    publishValue(reset ? 0 : next, notify);
+    if (active) cleanedValue = reset ? next : null;
   }
 
-  function handleKeydown(event: KeyboardEvent) {
-    if (blocked) {
+  function handleKeydown(event: ListEvent<KeyboardEvent>) {
+    const fromStar = enterHandlers.get(event);
+    if (fromStar) {
+      enterHandlers.delete(event);
+      fromStar(event);
       return;
     }
-    const next = keyboard
-      ? getRateKeyValue(actualValue, count, allowHalf, event.key, config.direction === 'rtl')
-      : undefined;
-    if (next !== undefined) {
-      change(next);
-      event.preventDefault();
+    if (!active) return;
+
+    const native = attributes.onkeydown;
+    if (!blocked) {
+      const notify = onKeyDown;
+      const next = keyboard
+        ? getRateKeyValue(actualValue, count, allowHalf, event.key, config.direction === 'rtl')
+        : undefined;
+      if (next !== undefined) {
+        publishValue(next, onChange);
+        event.preventDefault();
+      }
+      notify?.(event);
     }
-    onKeyDown?.(event);
+    native?.call(attributes, event);
+  }
+
+  function handleStarKeydown(index: number, event: KeyboardEvent) {
+    if (event.key !== 'Enter' || !active || blocked) return;
+
+    // The same event reaches the list after the star handler may have replaced or removed it.
+    const notify = onKeyDown;
+    const native = attributes.onkeydown;
+    enterHandlers.set(event, rootEvent => {
+      notify?.(rootEvent);
+      native?.call(attributes, rootEvent);
+    });
+    event.preventDefault();
+    handleClick(index, event);
   }
 
   function handleStarHover(event: MouseEvent, index: number) {
@@ -210,7 +278,7 @@
   {:else}<span class="anticon anticon-star" aria-hidden="true"><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" focusable="false"><path d="M908.1 353.1l-253.9-36.9L540.7 86.1c-3.1-6.3-8.2-11.4-14.5-14.5-15.8-7.8-35-1.3-42.9 14.5L369.8 316.2l-253.9 36.9c-7 1-13.4 4.3-18.3 9.3a32.05 32.05 0 00.6 45.3l183.7 179.1-43.4 252.9a31.95 31.95 0 0046.4 33.7L512 754l227.1 119.4c6.2 3.3 13.4 4.4 20.3 3.2 17.4-3 29.1-19.5 26.1-36.9l-43.4-252.9 183.7-179.1c5-4.9 8.3-11.3 9.3-18.3 2.7-17.5-9.5-33.7-27-36.3z" /></svg></span>{/if}
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`rate-prefix:${componentPrefix}`} />{/if}<ul role="radiogroup" {...attributes} data-ant-rate data-ant-rate-prefix={componentPrefix} bind:this={nativeElement} tabindex={blocked ? -1 : tabIndex ?? attributes.tabindex ?? 0}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`rate-prefix:${componentPrefix}`} />{/if}<ul role="radiogroup" {...attributes} data-ant-rate data-ant-rate-prefix={componentPrefix} bind:this={() => root, setRoot} tabindex={blocked ? -1 : tabIndex ?? attributes.tabindex ?? 0}
   class={[
       `${componentPrefix} ant-rate-css-var`,
       componentTheme.className,
@@ -223,29 +291,8 @@
       config.rate?.class
     ]}
   style={inlineStyleText(componentTheme.style, transformFallback, config.rate?.style, style)}
-  onfocusin={event => {
-      if (!blocked) {
-        focused = true;
-        onFocus?.();
-      }
-      attributes.onfocusin?.(event);
-    }}
-  onfocusout={event => {
-      if (!blocked) {
-        focused = false;
-        onBlur?.();
-      }
-      attributes.onfocusout?.(event);
-    }}
-  onkeydown={event => {
-      handleKeydown(event);
-      attributes.onkeydown?.(event);
-    }}
-  onmouseleave={event => {
-      leave();
-      onMouseLeave?.(event);
-      attributes.onmouseleave?.(event);
-    }}>
+  onfocusin={handleFocusin} onfocusout={handleFocusout}
+  onkeydown={handleKeydown} onmouseleave={handleMouseLeave}>
   {#each Array(count).fill(0) as _, index (index)}
     {@const info: RateCharacterInfo = { index, count, value: shownValue, allowHalf, disabled: Boolean(blocked), focused, prefixCls: `${componentPrefix}-star`, onHover: handleStarHover, onClick: handleStarClick }}
     {#snippet star()}
@@ -254,12 +301,7 @@
           : undefined}>
         <button type="button" role="radio" aria-checked={shownValue !== undefined && shownValue > index} aria-posinset={index + 1} aria-setsize={count} aria-label={String(index + 1)} disabled={blocked} tabindex={blocked ? -1 : 0}
           onmousemove={event => handleHover(index, event)} onclick={event => handleClick(index, event)}
-          onkeydown={event => {
-              if (event.key === 'Enter' && !blocked) {
-                event.preventDefault();
-                handleClick(index, event);
-              }
-            }}>
+          onkeydown={event => handleStarKeydown(index, event)}>
           <span data-ant-rate-first class={`${componentPrefix}-star-first`} aria-hidden="true">{@render symbol(info)}</span>
           <span data-ant-rate-second class={`${componentPrefix}-star-second`} aria-hidden="true">{@render symbol(info)}</span>
         </button>
