@@ -23299,6 +23299,20 @@
           "note": "Начальное значение — первый option, включая disabled; удалённый/отсутствующий value не исправляется. Native radio без value сохраняет FormData=on, как rc-segmented 1.4.0. ConfigProvider.componentDisabled не применяется, как в upstream."
         },
         {
+          "id": "selection-owner",
+          "title": "Controlled Segmented, native radio и порядок onChange при смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/segmented/Segmented.svelte",
+            "tests/reference/ant-design-segmented-owner-reference.json",
+            "tests/browser/fixtures/SegmentedOwnerFixture.svelte",
+            "tests/browser/segmented/segmented-owner.spec.ts",
+            "docs/reference/components/segmented.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 дали 16 профилей и 57 действий. При отказе сохраняются checked, стили, FormData и исходный value для семантических callbacks. Снятие управления очищает выбор, дальнейший локальный выбор переживает обновление props и options. Function binding подтверждает запись до исходного onChange при замене props или unmount. Перестановка сохраняет фокус на доступном radio. Браузерные проверки закрепляют Svelte-контракты: один запрос на стрелку, восстановление фокуса при удалении, синхронизация checked после native reset и отказ binding при undefined."
+        },
+        {
           "id": "layout",
           "title": "Направления, размеры, block/round, snippets и semantic slots",
           "state": "supported",

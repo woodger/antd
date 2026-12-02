@@ -785,6 +785,11 @@
     "root": "segmented-fixture"
   },
   {
+    "id": "segmented-owner",
+    "module": "./SegmentedOwnerFixture.svelte",
+    "root": "segmented-owner-fixture"
+  },
+  {
     "id": "segmented-theme",
     "module": "./SegmentedThemeFixtures.svelte",
     "root": "segmented-theme-fixture"

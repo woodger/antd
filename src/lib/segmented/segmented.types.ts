@@ -46,9 +46,9 @@ export interface SegmentedProps<Value extends SegmentedValue = SegmentedValue> e
   'children' | 'class' | 'style' | 'onchange'
 > {
   options: readonly (Value | SegmentedOption<Value>)[];
-  /** Maintenances bind:value. */
+  /** Owner-supplied selection. A binding receives the write before onChange. */
   value?: Value;
-  /** Initial local value. Later prop changes do not reinitialize state. */
+  /** Initial local value. Releasing a controlled value clears the selection. */
   defaultValue?: Value;
   onChange?: (value: Value) => void;
   /** @defaultValue false */
