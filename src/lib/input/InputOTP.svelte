@@ -5,7 +5,7 @@
 <script lang="ts">
   // Manages the individual OTP cells and their focus. Emits the complete value once all cells are
   // filled.
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import InputOTPCell from './InputOTPCell.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
@@ -58,9 +58,10 @@
   let prefixCss = $derived(runtimeStyles && getInputOTPPrefixCss(componentPrefix));
   const variantContext = useVariant('otp', () => ({ variant }), 'input');
   const form = useForm();
+  let rootElement = $state<HTMLDivElement>();
   const controlRef = {
     get nativeElement() {
-      return nativeElement;
+      return rootElement;
     },
     focus, blur
   };
@@ -93,6 +94,8 @@
   });
   let cells = $state.raw<string[]>(initialCells);
   let elements = $state<(HTMLInputElement | undefined)[]>([]);
+  let alive = true;
+  let eventSettings = untrack(readEventSettings);
   let external = $derived({ value, resetKey: form?.resetKey });
   let resolvedSize = $derived(size ?? config.explicitComponentSize);
   let blocked = $derived(
@@ -150,25 +153,48 @@
     if (external.value !== undefined) cells = (external.value || '').split('');
   });
 
-  function handleCellInput(index: number, text: string): string {
-    const previous = cells;
-    const next = patchOTPCells(previous, index, text, length, formatter);
-    cells = next;
+  $effect.pre(() => {
+    // A focused cell can dispatch blur as the group and its props are disposed.
+    eventSettings = readEventSettings();
+  });
 
-    onInput?.(next);
-    if (isOTPCompleteChange(previous, next, length)) onChange?.(next.join(''));
+  onDestroy(() => { alive = false; });
+
+  function readEventSettings() {
+    return { length, formatter, onInput, onChange, onFocus, onBlur, onfocus };
+  }
+
+  function handleCellInput(index: number, text: string): string {
+    const edit = eventSettings;
+    const next = patchOTPCells(cells, index, text, edit.length, edit.formatter);
+    const nextIndex = Math.min(index + text.length, edit.length - 1);
+    publishCells(next);
 
     // The focus guard must see new cells before the DOM update.
-    const nextIndex = Math.min(index + text.length, length - 1);
-    if (nextIndex !== index && next[index] !== undefined) elements[nextIndex]?.focus();
+    if (alive && nextIndex !== index && next[index] !== undefined) {
+      elements[nextIndex]?.focus();
+    }
 
-    return next[index] || '';
+    return alive ? cells[index] || '' : '';
+  }
+
+  function publishCells(next: string[]) {
+    // A formatter may render new props before publication; onInput and onChange share that render.
+    const { length: completionLength, onInput: notifyInput, onChange: notifyChange } = eventSettings;
+    const previous = cells;
+    if (alive) cells = next;
+
+    notifyInput?.(next);
+    if (notifyChange && isOTPCompleteChange(previous, next, completionLength)) {
+      notifyChange(next.join(''));
+    }
   }
 
   function handleCellFocus(
     event: FocusEvent & { currentTarget: HTMLInputElement; },
     index: number
   ) {
+    const notify = eventSettings.onFocus;
     for (let previous = 0; previous < index; previous++) {
       if (!cells[previous]) {
         elements[previous]?.focus();
@@ -176,18 +202,25 @@
       }
     }
 
-    onFocus?.(event);
+    notify?.(event);
   }
 
   const handleCellBlur: NonNullable<InputOTPProps['onBlur']> = event => {
+    const notify = eventSettings.onBlur;
     field?.onBlur();
-    onBlur?.(event);
+    notify?.(event);
   };
 
   const handleRootFocus: NonNullable<InputOTPProps['onfocus']> = event => {
+    const notify = eventSettings.onfocus;
     if (field && !event.defaultPrevented && event.target === event.currentTarget) focus();
-    onfocus?.(event);
+    notify?.(event);
   };
+
+  function setRootElement(element: HTMLDivElement | undefined) {
+    rootElement = element;
+    nativeElement = element;
+  }
 
   /** Focuses the first cell, like upstream OTPRef.focus. */
   export function focus() {
@@ -196,14 +229,15 @@
 
   /** Blurs every cell. */
   export function blur() {
-    for (let index = 0; index < length; index++) elements[index]?.blur();
+    const cellCount = eventSettings.length;
+    for (let index = 0; alive && index < cellCount; index++) elements[index]?.blur();
   }
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-otp-prefix:${componentPrefix}`} />{/if}<!-- tabindex=-1 lets FormItem focus the group. An explicit native tabindex takes precedence. --><div
   {...(field ? { tabindex: -1 } : {})}
   {...attributes}
-  bind:this={nativeElement}
+  bind:this={() => rootElement, setRootElement}
   data-ant-otp-prefix={hasCustomPrefix ? componentPrefix : undefined}
   id={attributes.id ?? field?.id}
   role="group"

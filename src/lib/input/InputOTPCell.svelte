@@ -38,6 +38,7 @@
   }: CellProps = $props();
 
   let text = $state(untrack(() => value));
+  let alive = true;
   const selections = new Set<() => void>();
 
   $effect(() => {
@@ -50,10 +51,13 @@
   });
 
   onDestroy(() => {
+    alive = false;
     selections.forEach(cancel => cancel());
   });
 
   function syncSelection() {
+    if (!alive) return;
+
     const element = inputElement;
     const view = element?.ownerDocument.defaultView;
     if (!element || !view) {
@@ -99,11 +103,12 @@
     bind:inputElement
     class={[className, mask && `${otpPrefix}-mask-input`].filter(Boolean).join(' ')}
     oninput={event => {
-      text = onCellInput(index, event.currentTarget.value);
+      const next = onCellInput(index, event.currentTarget.value);
+      if (alive) text = next;
     }}
     onChange={event => {
       // OTP listens for native input. Upstream, clear in the shared Input config does not affect the cells.
-      if (event.type === 'click') text = value;
+      if (alive && event.type === 'click') text = value;
     }}
     onFocus={event => {
       onCellFocus(event, index);

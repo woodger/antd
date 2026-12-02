@@ -11605,6 +11605,20 @@
           "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
         },
         {
+          "id": "input-otp-editing-callbacks",
+          "title": "Input.OTP edits and focus through synchronous prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/InputOTP.svelte",
+            "src/lib/input/InputOTPCell.svelte",
+            "tests/browser/input/input-otp-owner.spec.ts",
+            "tests/reference/ant-design-input-otp-owner-reference.json",
+            "docs/reference/components/input-otp.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover 53 actions in 20 profiles. An edit uses the initiating length for patching and focus. Publication sees props and previous cells after a synchronous formatter update. The same render supplies both callbacks and completion length, including through removal. A value rendered by a callback reaches the cells and focus guard before advancing. Focus redirection retains the originating handler. Svelte's native blur and Form group registration are checked separately."
+        },
+        {
           "id": "input-subcomponents",
           "title": "Input.Password/Search/OTP",
           "state": "supported",

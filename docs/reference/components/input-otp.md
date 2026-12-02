@@ -29,6 +29,16 @@ the same full code leave onChange untouched. As upstream does, the component
 processes composing input immediately without a separate IME buffer. Prop changes
 leave onInput and onChange untouched.
 
+A native edit uses the initiating render's formatter and cell count to patch
+the cells and choose the next focus target. A synchronous render inside the
+formatter can update the callbacks and cell count used for completion.
+`onInput` and `onChange` then use the same render, including when the group is
+removed during the edit. Completion uses the cells reported by `onInput`,
+including changes it makes to the array. A `value`
+rendered by either callback takes effect before focus advances. Native focus
+redirection keeps the `onFocus` that received the event, and Form retains the
+mounted group ref through prop changes. [React 6.6.8 observations](../../../tests/reference/ant-design-input-otp-owner-reference.json)
+
 Value synchronizes when the prop changes. An unchanged value lets the local draft
 stand, and leaving controlled mode keeps the current cells. Use onChange for the
 complete value and onInput for a partial value. The API does not provide bind:value.

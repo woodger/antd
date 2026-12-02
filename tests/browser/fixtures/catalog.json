@@ -1246,6 +1246,11 @@
     "root": "input-otp-fixture"
   },
   {
+    "id": "input-otp-owner",
+    "module": "./InputOTPOwnerFixture.svelte",
+    "root": "otp-owner-fixture"
+  },
+  {
     "id": "rate",
     "module": "./RateFixtures.svelte",
     "root": "rate-fixture"
