@@ -144,6 +144,16 @@ Selection info adds `selectedKeys`. The deprecated React instance
 removes the selected key. `selectable=false` keeps `onClick` and
 popup dismissal without changing selection.
 
+As a command reaches an attached submenu or Menu, it uses the
+handlers current for that part of the path. If the owner removes
+the Menu or hides its Dropdown, the running command keeps the last
+rendered handlers. The root `onClick`, selection, and automatic
+submenu closing use the same settings. A change made by the root
+`onClick` applies to the next command while the current one finishes
+with its original selection and `onOpenChange` handlers. Controlled
+keys still determine the rendered selection and open submenus.
+[Ant Design 6.6.8 callback traces](../../../tests/reference/ant-design-dropdown-owner-reference.json)
+
 ### Hover
 
 `onMouseEnter` and `onMouseLeave` on an ordinary item apply to the

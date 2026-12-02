@@ -129,6 +129,8 @@
   let resumeFocus = false;
   let search = { text: '', time: 0 };
   let active = true;
+  const menuCommand = $derived({ keepOpen: Boolean(menu?.selectable && menu.multiple), onOpenChange });
+  let committedMenuCommand = untrack(() => menuCommand);
   let mounted = $state(false);
   let visited = $state(false);
   let reducedMotion = $state(false);
@@ -236,6 +238,8 @@
   }
 
   onMount(() => { mounted = true; });
+
+  $effect.pre(() => { committedMenuCommand = menuCommand; });
 
   $effect.pre(() => {
     // A forceRender panel prepared before its first open has not yet been retained.
@@ -543,21 +547,28 @@
 
     function apply() {
       pending = undefined;
-      if (!active
-        || next && (resolvedDisabled
-          || !(wanted() || retainedHover && alignPoint && supports('hover')))
-        || !requestAnchor?.isConnected
-        || requestAnchor !== anchor
-        || !Object.is(isOpen, ownerValue)) {
-        return;
+      if (!active) return;
+
+      if (source === 'trigger') {
+        const canOpen = !next || !resolvedDisabled
+          && (wanted() || retainedHover && alignPoint && supports('hover'));
+        if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor
+          || !Object.is(isOpen, ownerValue)) {
+          return;
+        }
       }
 
-      if (next !== isOpen) {
-        internalOpen = next;
-        open = next;
-        onOpenChange?.(next, { source });
+      const changed = next !== isOpen;
+      if (changed || source === 'menu') {
+        // A function binding can replace this listener before the request is delivered.
+        const notify = onOpenChange;
+        if (changed) {
+          internalOpen = next;
+          open = next;
+        }
+        notify?.(next, { source });
       }
-      if (next && visible && shown && focusPending) {
+      if (active && next && visible && shown && focusPending) {
         focusRequestedEdge();
       }
     }
@@ -652,11 +663,15 @@
   }
 
   function close(reason: 'escape' | 'outside' | 'trigger' | 'tab' | 'menu') {
+    if (!active) return;
+
     const previous = { clicked, dismissed, focusPending };
     clicked = false;
     dismissed = true;
     focusPending = null;
     request(false, 0, reason === 'menu' ? 'menu' : 'trigger');
+    if (!active) return;
+
     if (visible) {
       ({ clicked, dismissed, focusPending } = previous);
       return;
@@ -669,6 +684,19 @@
       && (anchor instanceof HTMLElement || anchor instanceof SVGElement)
       && anchor.isConnected) {
       restoreTriggerFocus(anchor);
+    }
+  }
+
+  function closeFromCommand() {
+    const { keepOpen, onOpenChange: notify } = active ? menuCommand : committedMenuCommand;
+    if (keepOpen) return;
+
+    // A dispatched command can still report closure after its owner removes the trigger.
+    if (active) {
+      close('menu');
+    }
+    else {
+      notify?.(false, { source: 'menu' });
     }
   }
 
@@ -957,9 +985,7 @@
       get themeStyle() { return componentTheme.style; },
       isFocused: element => menuFocused && (origin && !customContent || focusedMenu === element),
       canActivate: event => active && expanded && !event.defaultPrevented,
-      command() {
-        if (!(menu?.selectable && menu.multiple)) close('menu');
-      },
+      command: closeFromCommand,
       keydown: handleMenuKeydown,
       focusRow,
       registerMenu,

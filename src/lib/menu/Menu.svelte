@@ -152,6 +152,20 @@
   let rootEntries = $derived(responsive
     ? [...model.roots.slice(0, visibleCount), ...showMore ? [more.root] : []]
     : model.roots);
+  const commandState = $derived({
+    entries: model.entries,
+    overflowEntries: showMore ? more.entries : undefined,
+    selectedKeys: actualSelected,
+    selectable: isSelectable,
+    multiple,
+    closeSubmenus: !multiple && actualMode !== 'inline' && actualOpen.length > 0,
+    onClick,
+    onSelect,
+    onDeselect,
+    onOpenChange
+  });
+  let committedCommand = untrack(() => commandState);
+  let destroyed = false;
 
   let active = $state<string | null>(null);
   let dropdownFocusKey = $derived(dropdown ? resolveDropdownFocusKey(dropdown.activeKey ?? active)
@@ -169,6 +183,12 @@
   let overflowRevision = 0;
 
   onMount(() => { mounted = true; });
+
+  $effect.pre(() => {
+    // A retained Dropdown panel keeps its last visible Menu handlers while closed.
+    if (!dropdown || dropdown.visible) committedCommand = commandState;
+  });
+
   $effect(() => {
     const view = rootElement?.ownerDocument.defaultView;
     if (!view) {
@@ -184,6 +204,7 @@
   });
 
   onDestroy(() => {
+    destroyed = true;
     overflowRevision++;
     frames.forEach(frame => cancelAnimationFrame(frame));
     frames.clear();
@@ -350,11 +371,10 @@
 
   function click(entry: MenuEntry, event: MouseEvent | KeyboardEvent) {
     const item = menuItem(entry);
-    if (disabled || item.disabled || dropdown && !dropdown.canActivate(event)) {
+    if (destroyed || disabled || item.disabled || dropdown && !dropdown.canActivate(event)) {
       return;
     }
 
-    const before = [...actualSelected];
     const { onMouseEnter: _enter, onMouseLeave: _leave, ...itemData } = item;
     const info: MenuClickInfo = {
       key: entry.key,
@@ -364,19 +384,45 @@
     };
     item.onClick?.(info);
     for (let parent = entry.parent; parent; parent = parent.parent) {
-      if (dropdown && !dropdown.canActivate(event)) return;
-      menuSubMenu(parent).onClick?.(info);
+      if (dropdown && event.defaultPrevented) return;
+
+      const branch = currentCommandBranch(parent);
+      menuSubMenu(branch).onClick?.(info);
     }
-    if (dropdown && !dropdown.canActivate(event)) return;
-    onClick?.(info);
-    if (dropdown) {
-      if (!dropdown.canActivate(event)) return;
-      dropdown.command();
+    if (dropdown && event.defaultPrevented) return;
+
+    completeCommand(entry.key, info, event);
+  }
+
+  function currentCommandState() {
+    return destroyed || dropdown && !dropdown.visible ? committedCommand : commandState;
+  }
+
+  function currentCommandBranch(branch: MenuEntry) {
+    const { entries, overflowEntries } = currentCommandState();
+    const current = overflowEntries?.get(branch.key) ?? entries.get(branch.key);
+    if (current?.kind === 'submenu' && current.path.length === branch.path.length
+      && current.path.every((key, index) => key === branch.path[index])) {
+      return current;
     }
 
-    if (isSelectable) {
-      const next = menuSelection(before, entry.key, multiple);
-      selected = next.keys;
+    return branch;
+  }
+
+  function completeCommand(key: string, info: MenuClickInfo, event: MouseEvent | KeyboardEvent) {
+    // The root click and the selection it requests share one Menu render.
+    const {
+      selectable, selectedKeys, multiple, closeSubmenus, onClick, onSelect, onDeselect, onOpenChange
+    } = currentCommandState();
+    const previousSelection = selectable ? [...selectedKeys] : undefined;
+    onClick?.(info);
+    if (dropdown && event.defaultPrevented) return;
+
+    dropdown?.command();
+    if (previousSelection !== undefined) {
+      const next = menuSelection(previousSelection, key, multiple);
+      if (!destroyed) selected = next.keys;
+
       const detail = { ...info, selectedKeys: [...next.keys] };
       if (next.deselect) {
         onDeselect?.(detail);
@@ -385,8 +431,8 @@
         onSelect?.(detail);
       }
     }
-    if (!multiple && actualMode !== 'inline' && actualOpen.length) {
-      opened = [];
+    if (closeSubmenus) {
+      if (!destroyed) opened = [];
       onOpenChange?.([]);
     }
   }

@@ -575,6 +575,11 @@
     "root": "dropdown-menu-fixture"
   },
   {
+    "id": "dropdown-owner",
+    "module": "./DropdownOwnerFixture.svelte",
+    "root": "dropdown-owner-fixture"
+  },
+  {
     "id": "dropdown-placement",
     "module": "./DropdownPlacementFixtures.svelte",
     "root": "dropdown-placement-fixture"

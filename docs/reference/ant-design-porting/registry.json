@@ -3562,6 +3562,21 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d. Публичный DropdownOpenChangeInfo передаёт trigger или menu. Порядок команды сверяется с UMD: item, подменю, menu.onClick, onOpenChange(false, { source: 'menu' }), затем события выбора. Selectable multiple сохраняет панель открытой. Владельцы могут отклонить запрос, аргумент open и bind:open сохраняют прежнюю модель. Table передаёт только boolean от триггера и API фильтра. Source закрывает панель при preventDefault в item callback и дважды просит закрытие при Escape с отклонённым open. Svelte сохраняет отмену нативной команды и один запрос Escape. Обе особенности сняты в исходных журналах."
         },
         {
+          "id": "command-callback-owner",
+          "title": "Callbacks Dropdown при синхронном обновлении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/DropdownMenu.svelte",
+            "tests/reference/ant-design-dropdown-owner-reference.json",
+            "tests/browser/fixtures/DropdownOwnerFixture.svelte",
+            "tests/browser/dropdown/dropdown-owner.spec.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-dropdown 1.0.3, rc-trigger 3.10.1 и rc-menu 1.5.0 дают 15 профилей и 22 действия. Проверены смена и удаление владельца в onOpenChange или bind:open, замена обработчика во время hover delay, закрытие и удаление из item/menu callbacks. В React синхронная смена выполняется внутри onOpenChange; в Svelte отдельно проверен function binding setter, который вызывается раньше. Dropdown читает условия закрытия после menu.onClick, сообщает исходный source и не восстанавливает фокус при удалении. Начатая команда завершает уведомления даже при уже закрытой панели."
+        },
+        {
           "id": "extended-api",
           "title": "Глобальная конфигурация, классы открытия и ref",
           "state": "supported",
@@ -3824,6 +3839,20 @@
             "tests/browser/menu/menu.spec.ts"
           ],
           "note": "Single/multiple/selectable, selectedKeys/defaultSelectedKeys, item/parent/root onClick и onSelect/onDeselect. KeyPath идёт от листа к корню без групп; itemData сохраняет исходный numeric key. Повторный single click сохраняет выбранный key и вызывает onDeselect, как rc-menu 1.5.0. String/number/Snippet labels/extra, icons, danger и disabled. Native link Enter активирует callback один раз через native click; legacy React instance info.item не переносится."
+        },
+        {
+          "id": "command-callback-owner",
+          "title": "Выбор и закрытие подменю при синхронном обновлении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-dropdown-owner-reference.json",
+            "tests/browser/fixtures/DropdownOwnerFixture.svelte",
+            "tests/browser/dropdown/dropdown-owner.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Общий с Dropdown замер UMD 6.6.8 и rc-menu 1.5.0 проверяет отдельный Menu и Menu в Dropdown. Обработчики на пути команды обновляются по мере её продвижения. Корневой onClick, select/deselect и автоматическое закрытие подменю завершаются с настройками корневого Menu на момент входа. Удаление сохраняет оставшиеся вызовы и исключает запись локального состояния. Controlled selectedKeys продолжают управлять отображением."
         },
         {
           "id": "label-content",
