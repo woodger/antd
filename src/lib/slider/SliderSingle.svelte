@@ -124,6 +124,7 @@
   let tooltipFocused = $state(false);
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
+  let destroyed = false;
   let blurCallbacks: Pick<SliderSingleProps, 'onblur' | 'onBlur'> = {};
   let orientation = $derived(orientationProp ?? 'horizontal');
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
@@ -251,6 +252,7 @@
   });
 
   onDestroy(() => {
+    destroyed = true;
     cancelInteraction();
     for (const reset of resets)
       clearTimeout(reset);
@@ -308,13 +310,15 @@
       return;
     }
 
+    const ownerValue = value;
+    const notify = onValueChange;
     if (interaction) {
       interaction.changed = true;
       interaction.expectedValue = next;
     }
     onChange?.(next);
-    value = next;
-    onValueChange?.(next);
+    if (!destroyed && Object.is(value, ownerValue)) value = next;
+    notify?.(next);
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -325,9 +329,11 @@
 
     if (!interaction)
       begin('native');
+
+    const native = oninput;
     publish(formatValue(event.currentTarget.valueAsNumber));
-    event.currentTarget.value = String(resolvedValue);
-    oninput?.(event);
+    if (!destroyed) event.currentTarget.value = String(resolvedValue);
+    native?.(event);
   }
 
   function handleChange(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -489,9 +495,14 @@
     if (resolvedDisabled) {
       return;
     }
-    begin('native');
-    publish(formatValue(point));
-    finish();
+
+    // A mark click completes within the same action, even if its owner replaces the model.
+    const next = formatValue(point);
+    const notify = onChangeComplete;
+    const mark = begin('native');
+    publish(next);
+    if (interaction === mark) cancelInteraction();
+    notify?.(next);
   }
 </script>
 

@@ -193,17 +193,21 @@
     const result = [...next].sort((a, b) => a - b);
     const changed = result.length !== raw.length
       || result.some((entry, item) => entry !== raw[item]);
+    const ownerValue = value;
+    const notify = props.onValueChange;
+
     if (changed) props.onChange?.(result);
-    if (!internal?.controlled) value = result;
+    if (mounted && !internal?.controlled && value === ownerValue) value = result;
     if (changed) {
-      props.onValueChange?.(result);
-      if (index >= 0) dispatchNative('input', index);
+      notify?.call(props, result);
+      if (mounted && index >= 0) dispatchNative('input', index);
     }
   }
 
-  function complete(index = -1) {
-    const result = [...raw];
-    props.onChangeComplete?.(result);
+  function complete(result: number[], notify: SliderRangeProps['onChangeComplete'], index = -1) {
+    notify?.call(props, result);
+    if (!mounted) return;
+
     locked = false;
     if (index >= 0) dispatchNative('change', index);
   }
@@ -279,6 +283,8 @@
         cache = next.values;
         draggingValue = next.value;
         publish(draggingDelete ? cache.filter((_, item) => item !== index) : cache, index);
+        if (!mounted) return;
+
         internal?.onDragChange?.({
           rawValues: cache,
           draggingIndex: index,
@@ -288,7 +294,9 @@
       }
     }, () => {
       const target = draggingValue;
-      complete(index);
+      complete([...raw], props.onChangeComplete, index);
+      if (!mounted) return;
+
       cancel();
       if (target !== undefined) focusIndex(raw.lastIndexOf(target));
     }, cancel);
@@ -317,14 +325,21 @@
       next[index] = point;
     }
     if (!raw.length) next.push(point);
+
+    const notify = event ? undefined : props.onChangeComplete;
     publish(next, focus);
     if (event) {
+      if (!mounted) return;
+
       (nativeElement?.ownerDocument.activeElement as HTMLElement | null)?.blur?.();
+      if (!mounted) return;
+
       focusIndex(focus);
       start(event, focus, next, false, removeCount);
     }
     else {
-      complete(focus);
+      // The mark completion uses handle order. The change callback gets the sorted value.
+      complete(next, notify, focus);
     }
   }
 
@@ -375,12 +390,14 @@
       event.preventDefault();
       const next = offset.offset(raw, change, index);
       publish(next.values, index);
-      focusIndex(raw[index] === next.value ? index : raw.indexOf(next.value));
+      if (mounted) focusIndex(raw[index] === next.value ? index : raw.indexOf(next.value));
     }
     else if ((event.key === 'Delete' || event.key === 'Backspace')
       && editable && raw.length > settings.minCount) {
       const next = raw.filter((_, item) => item !== index);
       publish(next);
+      if (!mounted) return;
+
       focused = -1;
       focusIndex(Math.max(0, index - 1));
     }
@@ -388,8 +405,8 @@
 
   function handleKeyup(event: KeyboardEvent & { currentTarget: HTMLInputElement; }, index: number) {
     props.onkeyup?.(event);
-    if (!event.defaultPrevented && sliderRangeKey(event.key, direction) !== undefined) {
-      complete(index);
+    if (mounted && !event.defaultPrevented && sliderRangeKey(event.key, direction) !== undefined) {
+      complete([...raw], props.onChangeComplete, index);
     }
   }
 
@@ -397,21 +414,23 @@
     if (!mounted) {
       return;
     }
+    const native = props.oninput;
     if (!generated.has(event) && !sliderHandleDisabled(disabled, index)) {
       const next = offset.offset(
         raw, event.currentTarget.valueAsNumber - raw[index], index, 'dist'
       );
       publish(next.values);
     }
-    props.oninput?.(event);
+    native?.call(props, event);
   }
 
   function handleChange(event: Event & { currentTarget: HTMLInputElement; }) {
     if (!mounted) {
       return;
     }
-    if (!generated.has(event)) complete();
-    props.onchange?.(event);
+    const native = props.onchange;
+    if (!generated.has(event)) complete([...raw], props.onChangeComplete);
+    native?.call(props, event);
   }
 
   function handleEnter(event: PointerEvent & { currentTarget: HTMLInputElement; }, index: number) {

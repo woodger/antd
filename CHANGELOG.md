@@ -31,6 +31,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Steps callbacks, source indices, and focus through synchronous item updates.
 - Keep Transfer move and removal requests through synchronous selection and action callbacks.
 - Keep Rate hover, selection, and keyboard callbacks through synchronous owner updates.
+- Keep Slider mark completions and owner values through synchronous input callbacks.
 
 ## [0.1.4]
 

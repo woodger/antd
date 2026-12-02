@@ -67,6 +67,16 @@ the previously focused handle, so the next arrow key moves it.
 Marks and dots use the same native preset styling as range.
 A regular numeric Slider without divisions keeps its styling.
 
+In both modes, activating a mark calls the originating `onChangeComplete` with
+the requested value in the same action. It runs after `onChange` and
+`onValueChange` when the value changes. A second activation at the same value
+still completes. Synchronous owner updates keep the owner's replacement value
+and leave the pending callbacks with the action that started them. When a range
+`onChange` modifies its sorted array argument, mark completion retains the
+requested handle values.
+[React traces](../../../tests/reference/ant-design-slider-owner-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-owner.spec.ts)
+
 [React mark measurements](../../../tests/browser/fixtures/ant-design-slider-mark-content-reference.json) ·
 [Mark browser tests](../../../tests/browser/slider/slider-mark-content.spec.ts)
 
@@ -102,7 +112,9 @@ change, disabling, loss of capture, blur, or control removal
 cancels the active interaction with no late
 `onChangeComplete`. A new interaction is independent of the
 canceled one. Listeners and pending resets are cleaned up on
-removal.
+removal. When `onChange` detaches the Slider during a rail press,
+the native implementation stops the gesture before proceeding to capture or
+focus. React 6.6.8 attempts to focus the removed handle in this case.
 
 Single mode accepts upstream `ariaLabelForHandle`,
 `ariaLabelledByForHandle`, `ariaValueTextFormatterForHandle`,

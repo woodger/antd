@@ -1,0 +1,960 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "range": false,
+        "action": "mark",
+        "update": "replace"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [
+            24
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              45
+            ],
+            [
+              "complete",
+              0,
+              45
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 24,
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": false,
+        "action": "mark",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              45
+            ],
+            [
+              "complete",
+              0,
+              45
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": false,
+        "action": "mark-repeat",
+        "update": "accept"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [
+            45
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              45
+            ],
+            [
+              "complete",
+              0,
+              45
+            ]
+          ],
+          "owner": {
+            "version": 0,
+            "value": 45,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "repeat",
+          "wasFocused": -1,
+          "values": [
+            45
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              45
+            ],
+            [
+              "complete",
+              0,
+              45
+            ],
+            [
+              "complete",
+              0,
+              45
+            ]
+          ],
+          "owner": {
+            "version": 0,
+            "value": 45,
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": false,
+        "action": "key",
+        "update": "replace"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keydown",
+          "wasFocused": 0,
+          "values": [
+            24
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              21
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 24,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keyup",
+          "wasFocused": 0,
+          "values": [
+            24
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              21
+            ],
+            [
+              "complete",
+              1,
+              24
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 24,
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": false,
+        "action": "key",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keydown",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              21
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": []
+        },
+        {
+          "action": "keyup",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              21
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": false,
+        "action": "rail",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": 20,
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              50
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        },
+        {
+          "action": "move",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              50
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        },
+        {
+          "action": "up",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              50
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": 20,
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "mark",
+        "update": "replace"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [
+            24,
+            82
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              24,
+              82
+            ],
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "mark",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "mark-repeat",
+        "update": "accept"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [
+            45,
+            75
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 0,
+            "value": [
+              45,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "repeat",
+          "wasFocused": -1,
+          "values": [
+            45,
+            75
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 0,
+            "value": [
+              45,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "mark",
+        "update": "accept",
+        "mutate": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "mark",
+          "wasFocused": -1,
+          "values": [
+            28,
+            75
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                45,
+                75
+              ]
+            ],
+            [
+              "complete",
+              0,
+              [
+                45,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 0,
+            "value": [
+              28,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "key",
+        "update": "replace"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keydown",
+          "wasFocused": 0,
+          "values": [
+            24,
+            82
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                21,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              24,
+              82
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keyup",
+          "wasFocused": 0,
+          "values": [
+            24,
+            82
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                21,
+                75
+              ]
+            ],
+            [
+              "complete",
+              1,
+              [
+                24,
+                82
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              24,
+              82
+            ],
+            "mounted": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "key",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "keydown",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                21,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": []
+        },
+        {
+          "action": "keyup",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                21,
+                75
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "range": true,
+        "action": "rail",
+        "update": "unmount"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "wasFocused": -1,
+          "values": [
+            20,
+            75
+          ],
+          "events": [],
+          "owner": {
+            "version": 0,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": true
+          },
+          "errors": []
+        },
+        {
+          "action": "down",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                20,
+                50
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        },
+        {
+          "action": "move",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                20,
+                50
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        },
+        {
+          "action": "up",
+          "wasFocused": -1,
+          "values": [],
+          "events": [
+            [
+              "change",
+              0,
+              [
+                20,
+                50
+              ]
+            ]
+          ],
+          "owner": {
+            "version": 1,
+            "value": [
+              20,
+              75
+            ],
+            "mounted": false
+          },
+          "errors": [
+            "Cannot read properties of null (reading 'focus')",
+            "Cannot read properties of null (reading 'focus')"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1978,6 +1978,11 @@
     "root": "slider-scalar-fixture"
   },
   {
+    "id": "slider-owner",
+    "module": "./SliderOwnerFixture.svelte",
+    "root": "slider-owner-fixture"
+  },
+  {
     "id": "slider-prefix",
     "module": "./SliderPrefixFixtures.svelte",
     "root": "slider-prefix-fixture"
