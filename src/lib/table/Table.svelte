@@ -1,7 +1,7 @@
 <script lang="ts" generics="Row extends object">
   // Coordinates data, selection, and expansion. Headers, body, and summaries share a column grid.
   // The virtual window limits only body rows.
-  import { untrack, type Snippet } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
   import type { Attachment } from 'svelte/attachments';
   import { useConfig } from '../config-provider/config-context';
   import { getTablePrefixCss, getTableSpinTheme } from './table-prefix.engine';
@@ -322,6 +322,9 @@
 
   let resolvedDisabled = $derived((disabled ?? config.componentDisabled) || loadingRequested);
   const pagerDisabled = $derived(resolvedDisabled || Boolean(pagerOptions?.disabled));
+  let destroyed = false;
+  onDestroy(() => { destroyed = true; });
+
   let selectionOptions = $derived(typeof rowSelection === 'object' ? rowSelection : undefined);
   const selection = createTableSelection({
     enabled: () => Boolean(rowSelection),
@@ -959,6 +962,24 @@
     return readTableData(requested.sorts ?? activeSorts, requested.filters ?? appliedFilters);
   }
 
+  function formatTableChange(
+    action: TableChange<Row>['action'],
+    page: TableChange<Row>['pagination'],
+    data: ReturnType<typeof readTableData>,
+    multiple: boolean,
+    selected: TableFilters | undefined
+  ): TableChange<Row> {
+    const showSorters = multiple || data.sorters.length > 1;
+    return {
+      action,
+      pagination: { current: page.current, pageSize: page.pageSize, total: page.total },
+      sorter: data.sorter ? { ...data.sorter } : null,
+      ...(showSorters ? { sorters: data.sorters.map(state => ({ ...state })) } : {}),
+      ...(selected ? { filters: selected } : {}),
+      currentDataSource: data.rows.map(row => row.record)
+    };
+  }
+
   function notifyChange(action: TableChange<Row>['action'], requested?: TableChangeRequest) {
     scrollport.resetAfterChange();
     if (!onChange) {
@@ -966,16 +987,9 @@
     }
 
     const data = requested?.data ?? getChangeData(requested);
-    const showSorters = multipleSort || data.sorters.length > 1;
     const page = requested?.pagination ?? paging;
-    onChange({
-      action,
-      pagination: { current: page.current, pageSize: page.pageSize, total: page.total },
-      sorter: data.sorter ? { ...data.sorter } : null,
-      ...(showSorters ? { sorters: data.sorters.map(state => ({ ...state })) } : {}),
-      ...(hasFilters ? { filters: getTableFilters(resolvedColumns, data.filters, mode) } : {}),
-      currentDataSource: data.rows.map(row => row.record)
-    });
+    const selected = hasFilters ? getTableFilters(resolvedColumns, data.filters, mode) : undefined;
+    onChange(formatTableChange(action, page, data, multipleSort, selected));
   }
 
   function changeSort(column: TableColumn<Row>, next: TableSorter | null) {
@@ -995,32 +1009,69 @@
     notifyChange('sort', controlledSorts.length ? { sorts: requested } : undefined);
   }
 
-  function changePage(page: number, size: number) {
+  // Both pagers take the handlers for the current render before notifying the owner.
+  const pagerCallbacks = $derived.by(() => {
     if (pagerDisabled) {
+      return {};
+    }
+
+    const options = pagerOptions;
+    const publish = capturePagerChange();
+    return {
+      onShowSizeChange(previous: number, size: number) {
+        options?.onShowSizeChange?.(previous, size);
+      },
+      onChange(page: number, size: number) {
+        // Read the method on the captured settings object so it retains its receiver.
+        options?.onChange?.(page, size);
+        applyPageRequest(page, size);
+        publish?.(page, size);
+      }
+    };
+  });
+
+  /** Keeps the root callback and its data together through synchronous owner changes. */
+  function capturePagerChange() {
+    const notify = onChange;
+    if (!notify) {
+      return undefined;
+    }
+
+    const data = tableData;
+    const { total } = paging;
+    const multiple = multipleSort;
+    const includeFilters = hasFilters;
+    return (page: number, size: number) => {
+      const pagination = { current: page, pageSize: size, total };
+      const selected = includeFilters ? Object.fromEntries(
+        Object.entries(data.filters).map(([key, values]) => [key, [...values]])
+      ) : undefined;
+      notify(formatTableChange('paginate', pagination, data, multiple, selected));
+    };
+  }
+
+  /** Each write can call a function binding that destroys this instance. */
+  function applyPageRequest(page: number, size: number) {
+    if (destroyed) {
       return;
     }
 
-    // A pager handler can replace rows and total synchronously.
-    const request = {
-      data: tableData,
-      pagination: { current: page, pageSize: size, total: paging.total }
-    };
-    const options = pagerOptions;
-    options?.onChange?.(page, size);
     current = page;
+    if (destroyed) {
+      return;
+    }
+
     pageSize = size;
+    if (destroyed) {
+      return;
+    }
+
     localPage = { current: page, pageSize: size };
-    notifyChange('paginate', request);
+    scrollport.resetAfterChange();
   }
 
   // Pager changes go through onChange so both instances read the same page.
   function keepPageRequest() {}
-
-  function changePagerSize(previous: number, size: number) {
-    if (!pagerDisabled) {
-      pagerOptions?.onShowSizeChange?.(previous, size);
-    }
-  }
 
   function changeFilter(columnKey: string, values: TableFilterValue[]) {
     if (resolvedDisabled) {
@@ -1762,8 +1813,8 @@
     size={pagerSize}
     class={[`${prefix}-pagination ${prefix}-pagination-${alignment}`, pagerOptions?.class]
       .filter(Boolean).join(' ')}
-    onChange={changePage}
-    onShowSizeChange={changePagerSize}
+    onChange={pagerCallbacks.onChange}
+    onShowSizeChange={pagerCallbacks.onShowSizeChange}
   />
 {/snippet}
 

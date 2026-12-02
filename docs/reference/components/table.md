@@ -246,10 +246,12 @@ of `medium` or `small` uses a compact pager if `pagination.size` is
 omitted. Each quick-jump editor keeps its own text. A size change
 calls `pagination.onShowSizeChange`, then `pagination.onChange`, then
 `Table.onChange`. Applying a filter passes page 1 to
-`pagination.onChange` before `Table.onChange`. On page changes,
-`Table.onChange` receives the rows and total at request time even
-if a pager handler immediately replaces the data. Placement changes
-and external prop updates alone emit no events.
+`pagination.onChange` before `Table.onChange`. A page or size change
+calls the original `Table.onChange` with the rows, total, filters, and
+sorters from the start of the action, even if a pager handler replaces
+the settings or removes the table. The next request uses the updated
+settings. Placement changes and external prop updates alone emit no
+events.
 [Pagination](./pagination.md)
 
 Client total defaults to the root record count after filtering.
@@ -263,6 +265,9 @@ SSR snapshots from Ant Design 6.6.8. Hydration and placement updates
 keep the row editor, draft, and selection.
 [React snapshots](../../../tests/browser/fixtures/ant-design-table-pagination-reference.json) · [Chromium](../../../tests/browser/table/table-pagination.spec.ts) ·
 [Hydration](../../../tests/browser/table/table-column-layout-hydration.spec.ts) · [SSR](../../../tests/package/table/table-pagination.ssr.test.ts)
+
+Synchronous callback and binding updates are covered by nine browser tests.
+[React snapshots](../../../tests/reference/ant-design-table-pager-owner-reference.json) · [Chromium](../../../tests/browser/table/table-pager-owner.spec.ts)
 
 ## Row selection settings
 

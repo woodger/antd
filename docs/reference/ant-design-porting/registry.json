@@ -24274,6 +24274,20 @@
           "note": "Два одинаковых прогона Ant Design 6.6.8, rc-table 1.11.1 и rc-pagination 1.4.0 дают 58 состояний и 24 SSR-снимка. Перенесены шесть положений, none, пустой список, первый вариант на каждой стороне, RTL и три независимых префикса. Два nav используют одну страницу и размер. Проверены default, принятие и отклонение вложенных current/pageSize, размер, порядок onShowSizeChange → pagination.onChange → Table.onChange, фильтрация, trim, скрытие при нуле и hideOnSinglePage, simple с локальным текстом, быстрый переход с клавиатуры, семантические стили, внешнее total и снимок события при синхронной замене строк. Native props/bindings и total режима server имеют приоритет, загруженные строки server сохраняются. Строгая гидратация проверяет оба пейджера и сохранение редактора. Deprecated pagination.position исключён."
         },
         {
+          "id": "pager-callback-owner",
+          "title": "Обработчики и данные Table при синхронном обновлении из пейджера",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "tests/reference/ant-design-table-pager-owner-reference.json",
+            "tests/browser/fixtures/TablePagerOwnerFixture.svelte",
+            "tests/browser/table/table-pager-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали семь профилей и десять действий. Смена страницы и размера завершает исходную цепочку вызовов с прежними строками, total, фильтрами и сортировкой при обновлении владельца, отключении или скрытии пейджера и удалении таблицы. При изменении полей сохранённого объекта pagination следующий вызов его метода использует новое поле и тот же receiver. Следующее действие берёт обновлённые настройки. Девять браузерных тестов включают два сценария Svelte с функциями bind:current и bind:pageSize. Удаление таблицы прекращает записи в её привязки."
+        },
+        {
           "id": "local-locale",
           "title": "Локальный словарь Table и содержимое пустой ячейки",
           "state": "supported",

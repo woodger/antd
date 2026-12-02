@@ -2293,6 +2293,11 @@
     "root": "table-pagination-fixture"
   },
   {
+    "id": "table-pager-owner",
+    "module": "./TablePagerOwnerFixture.svelte",
+    "root": "table-pager-owner-fixture"
+  },
+  {
     "id": "table-locale",
     "module": "./TableLocaleFixture.svelte",
     "root": "table-locale-fixture"
