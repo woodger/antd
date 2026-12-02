@@ -1533,6 +1533,11 @@
     "root": "input-number-features-fixture"
   },
   {
+    "id": "input-number-owner",
+    "module": "./InputNumberOwnerFixture.svelte",
+    "root": "input-number-owner-fixture"
+  },
+  {
     "id": "radio-features",
     "module": "./RadioFeaturesFixtures.svelte",
     "root": "radio-features-fixture"

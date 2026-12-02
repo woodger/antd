@@ -368,7 +368,7 @@ test(
 );
 
 test(
-  'InputNumber can unmount synchronously inside onChange without starting a later repeat',
+  'InputNumber completes the current step and cancels repeats when onChange unmounts it',
   async ({ page }) => {
     const input = sourceNumber(page);
     await page.getByLabel('Remove source number on change', { exact: true }).check();
@@ -387,7 +387,9 @@ test(
     await page.clock.runFor(2000);
 
     await expect(input).toHaveCount(0);
-    await expect(page.getByLabel('Source number events', { exact: true })).toHaveText('change:1.3');
+    await expect(page.getByLabel('Source number refs', { exact: true })).toHaveText('false');
+    await expect(page.getByLabel('Source number events', { exact: true }))
+      .toHaveText('change:1.3|step:handler');
   }
 );
 

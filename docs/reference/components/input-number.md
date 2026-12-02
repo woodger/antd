@@ -120,6 +120,18 @@ direction, and offset. `onPressEnter` runs after commit. Use a
 function binding with a getter and setter to let the owner reject
 updates.
 
+When a callback synchronously changes the field settings, the current
+input, Enter, or step completes with its original callbacks. Enter uses
+the draft from the start of the key event. A step reports the value and
+offset it used, and the next step reads the new settings. Removing the
+field during `onChange` still completes the current notification and
+cancels pending step repeats and text normalization. A blur during a
+value callback commits the draft after the callback if the input is
+still mounted. Focus, blur, and cursor selection keep using the same
+input after a props update.
+[React measurements](../../../tests/reference/ant-design-input-number-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input-number/input-number-owner.spec.ts)
+
 Variants are `outlined`, `filled`, `borderless`, and `underlined`.
 InputNumber supports `mode="spinner"`, `prefix`, `suffix`, and
 custom icons in `controls.upIcon` and `controls.downIcon`. These slots

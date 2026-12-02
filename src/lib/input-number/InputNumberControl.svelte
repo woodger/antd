@@ -38,6 +38,7 @@
   import type {
     InputNumberFocusOptions,
     InputNumberProps,
+    InputNumberRef,
     InputNumberSlots,
     InputNumberStepInfo,
     InputNumberValue
@@ -57,7 +58,10 @@
   const componentTheme = useComponentTheme('InputNumber');
   const compact = useCompact();
   const form = useForm();
-  const field = useFormField(() => ref);
+  let control = $state<HTMLInputElement>();
+  let controlRoot = $state<HTMLDivElement>();
+  let controlRef = $state.raw<InputNumberRef>();
+  const field = useFormField(() => ref ?? controlRef);
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
   const generatedId = $props.id();
@@ -66,10 +70,11 @@
   let focused = $state(false);
   let composing = false;
   let alive = true;
+  let publishing = false;
   let userTyping = false;
   let shiftKey = false;
   let cursor: ReturnType<typeof recordInputNumberCursor>;
-  let frame: number | undefined;
+  let frame: { view: Window; id: number; } | undefined;
   let previousValue = untrack(() => value);
   let previousPrecision = untrack(() => props.precision);
   let previousFormatter = untrack(() => props.formatter);
@@ -108,7 +113,7 @@
   let parsed = $derived(parseInputNumberValue(editor.text, props));
   let outOfRange = $derived(!decimal.isInvalidate() && !isInputNumberValueInRange(decimal, options)
     || !parsed.isInvalidate() && !isInputNumberValueInRange(parsed, options));
-  let blurState = untrack(captureBlurState);
+  let blurState = untrack(captureCommitState);
   let info = $derived({ props: {
     ...props,
     value,
@@ -178,7 +183,7 @@
   $effect.pre(() => {
     // Native blur on DOM removal precedes teardown of the outer keyed block. Like the
     // rc-input-number closure, the handler uses the last live render.
-    blurState = captureBlurState();
+    blurState = captureCommitState();
   });
 
   $effect.pre(() => {
@@ -208,20 +213,24 @@
   });
 
   $effect(() => {
-    const input = inputElement;
-    const root = nativeElement;
+    const input = control;
+    const root = controlRoot;
     if (!input || !root) {
       return;
     }
 
     const handle = createInputNumberRef(input, root);
     ref = handle;
+    if (alive) controlRef = untrack(() => ref ?? handle);
 
-    return () => { if (ref === handle) ref = undefined; };
+    return () => {
+      controlRef = undefined;
+      if (ref === handle) ref = undefined;
+    };
   });
 
   $effect(() => {
-    const input = inputElement;
+    const input = control;
     if (!input) {
       return;
     }
@@ -235,12 +244,12 @@
   $effect(() => {
     void editor.text;
     untrack(() => {
-      if (props.formatter && focused) restoreInputNumberCursor(inputElement, cursor);
+      if (props.formatter && focused) restoreInputNumberCursor(control, cursor);
     });
   });
 
   $effect(() => {
-    const input = inputElement;
+    const input = control;
     if (!props.changeOnWheel || !focused || !input) {
       return;
     }
@@ -258,15 +267,25 @@
   onDestroy(() => {
     alive = false;
     for (const reset of resets) clearTimeout(reset);
-    if (frame !== undefined) inputElement?.ownerDocument.defaultView?.cancelAnimationFrame(frame);
+    cancelInputFrame();
   });
 
+  function setControl(node: HTMLInputElement | undefined) {
+    control = node;
+    inputElement = node;
+  }
+
+  function setControlRoot(node: HTMLDivElement | undefined) {
+    controlRoot = node;
+    nativeElement = node;
+  }
+
   export function focus(options?: InputNumberFocusOptions) {
-    focusInputNumber(inputElement, options);
+    if (alive) focusInputNumber(control, options);
   }
 
   export function blur() {
-    inputElement?.blur();
+    if (alive) control?.blur();
   }
 
   function formatValue(current: MiniDecimal, typing = false, input?: string): string {
@@ -275,7 +294,7 @@
     if (props.formatter) {
       return props.formatter(text, {
         userTyping: typing,
-        input: input ?? untrack(() => inputElement?.value ?? '')
+        input: input ?? untrack(() => control?.value ?? '')
       });
     }
     if (typing) {
@@ -297,82 +316,108 @@
     return toFixed(text, props.decimalSeparator || '.', digits);
   }
 
-  function captureBlurState() {
-    return { props: { ...props }, decimal, options, disabled, readonly, resolvedValue };
+  function captureCommitState(receiver?: typeof props) {
+    const currentProps = { ...props };
+    return {
+      props: currentProps, decimal, options, disabled, readonly,
+      publish: prepareValueChange(receiver ?? currentProps)
+    };
   }
 
-  function publish(next: MiniDecimal, snapshot?: ReturnType<typeof captureBlurState>) {
-    const currentProps = snapshot?.props ?? props;
-    const current = snapshot ? snapshot.resolvedValue : resolvedValue;
-    const result = inputNumberValue(next, currentProps.stringMode ?? false) as Value | null;
-    if (result === current) {
-      return;
-    }
+  function prepareValueChange(receiver = props) {
+    const { stringMode, onChange, onValueChange } = receiver;
+    const current = resolvedValue;
 
-    value = result;
-    previousValue = snapshot ? result : value;
-    currentProps.onChange?.(result);
-    if (alive) currentProps.onValueChange?.(result);
+    return (next: MiniDecimal, fromBlur = false) => {
+      const result = inputNumberValue(next, stringMode ?? false) as Value | null;
+      if (result === current) return result;
+
+      const wasPublishing = publishing;
+      publishing = true;
+      try {
+        if (alive) {
+          value = result;
+          if (alive) previousValue = fromBlur ? result : value;
+        }
+
+        onChange?.call(receiver, result);
+        if (alive) onValueChange?.call(receiver, result);
+      }
+      finally {
+        publishing = wasPublishing;
+      }
+
+      return result;
+    };
   }
 
   function collect(text: string) {
-    cursor = recordInputNumberCursor(inputElement);
+    const onInput = props.onInput;
+    cursor = recordInputNumberCursor(control);
     editor = { text, dirty: true };
 
     if (!composing) {
-      const next = commitInputNumberValue(parseInputNumberValue(text, props), options, true);
+      const publish = prepareValueChange();
+      const currentOptions = options;
+      const parsed = parseInputNumberValue(text, props);
+      const next = commitInputNumberValue(parsed, currentOptions, true);
 
       if (next) {
         publish(next);
-        if (!alive) {
-          return;
-        }
 
-        if (props.formatter
+        if (alive && props.formatter
           && inputNumberValue(next, props.stringMode ?? false) === resolvedValue) {
           editor = { text: formatValue(next, true, text), dirty: true };
         }
       }
     }
 
-    if (!alive) {
-      return;
-    }
-    blurState = captureBlurState();
-    props.onInput?.(text);
+    if (alive) blurState = captureCommitState();
+    onInput?.call(props, text);
     if (!alive) {
       return;
     }
 
-    const view = inputElement?.ownerDocument.defaultView;
+    const view = control?.ownerDocument.defaultView;
     if (!view) {
       return;
     }
-    if (frame !== undefined) view.cancelAnimationFrame(frame);
+    cancelInputFrame();
 
-    frame = view.requestAnimationFrame(() => {
+    const id = view.requestAnimationFrame(() => {
       frame = undefined;
-      if (!props.parser && text.includes('。')) collect(text.replace(/。/g, '.'));
+      if (alive && !props.parser && text.includes('。')) collect(text.replace(/。/g, '.'));
     });
+    frame = { view, id };
   }
 
-  function flush(snapshot?: ReturnType<typeof captureBlurState>, input?: HTMLInputElement) {
-    const current = snapshot ?? captureBlurState();
-    if (!editor.dirty && !current.props.stringMode || composing
+  function cancelInputFrame() {
+    if (!frame) return;
+
+    frame.view.cancelAnimationFrame(frame.id);
+    frame = undefined;
+  }
+
+  function flush(
+    current: ReturnType<typeof captureCommitState>,
+    draft: typeof editor,
+    input?: HTMLInputElement
+  ) {
+    if (!draft.dirty && !current.props.stringMode || composing
       || current.disabled || current.readonly) {
       return;
     }
 
-    const next = parseInputNumberValue(editor.text, current.props);
+    const next = parseInputNumberValue(draft.text, current.props);
     const committed = commitInputNumberValue(next.isNaN() ? current.decimal : next,
       current.options, false);
 
-    if (committed) publish(committed, snapshot);
+    if (committed) current.publish(committed, input !== undefined);
     if (!alive) {
       return;
     }
 
-    if (snapshot && input) {
+    if (input) {
       editor = { text: editor.text, dirty: false };
       queueMicrotask(() => {
         if (!alive || !input.isConnected) {
@@ -389,32 +434,34 @@
   }
 
   function changeStep(direction: 1 | -1, emitter: InputNumberStepInfo['emitter']) {
-    if (disabled || readonly || composing) {
+    if (!alive || disabled || readonly || composing) {
       return;
     }
 
-    const next = stepInputNumberValue(decimal, direction, options, shiftKey);
+    const shifted = shiftKey;
+    const currentOptions = options;
+    const next = stepInputNumberValue(decimal, direction, currentOptions, shifted);
     if (!next) {
       return;
     }
 
-    userTyping = false;
-    publish(next);
-    if (!alive) {
-      return;
-    }
-
-    editor = { text: formatValue(decimal), dirty: false };
-    props.onStep?.(inputNumberValue(next, props.stringMode ?? false) as Value, {
-      offset: shiftKey ? getDecupleSteps(options.step) : options.step,
+    const publish = prepareValueChange();
+    const onStep = props.onStep;
+    const info: InputNumberStepInfo = {
+      offset: shifted ? getDecupleSteps(currentOptions.step) : currentOptions.step,
       type: direction === 1 ? 'up' : 'down',
       emitter
-    });
-    if (alive) inputElement?.focus();
+    };
+
+    userTyping = false;
+    const result = publish(next);
+    if (alive) editor = { text: formatValue(decimal), dirty: false };
+    onStep?.call(props, result as Value, info);
+    if (alive) control?.focus();
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
-    if (disabled || readonly) {
+    if (!alive || disabled || readonly) {
       return;
     }
 
@@ -425,6 +472,9 @@
   function handleKeydown(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
+    const keyboard = props.keyboard;
+    const enter = event.key === 'Enter' ? { state: captureCommitState(props), draft: editor } : undefined;
+
     props.onKeyDown?.(event);
     if (!alive) {
       return;
@@ -438,16 +488,13 @@
 
     userTyping = true;
     shiftKey = event.shiftKey;
-    if (event.key === 'Enter') {
+    if (enter) {
       userTyping = false;
-      flush();
-      if (!alive) {
-        return;
-      }
-
-      props.onPressEnter?.(event);
+      flush(enter.state, enter.draft);
+      enter.state.props.onPressEnter?.call(props, event);
+      return;
     }
-    if (props.keyboard !== false && ['Up', 'Down', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+    if (keyboard !== false && ['Up', 'Down', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
       event.preventDefault();
       changeStep(event.key === 'Up' || event.key === 'ArrowUp' ? 1 : -1, 'keyboard');
     }
@@ -470,13 +517,29 @@
     if (alive) props.onfocus?.(event);
   }
 
+  function commitOnBlur(current: ReturnType<typeof captureCommitState>, input: HTMLInputElement) {
+    if (current.props.changeOnBlur === false) return;
+
+    const draft = editor;
+    if (!publishing) {
+      flush(current, draft, input);
+      return;
+    }
+
+    // Removing a focused input can dispatch blur before Svelte runs its cleanup.
+    queueMicrotask(() => {
+      if (!alive || !input.isConnected || input !== control || focused) return;
+      if (props.changeOnBlur !== false) flush(captureCommitState(), draft, input);
+    });
+  }
+
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     if (!alive || !event.currentTarget.isConnected) {
       return;
     }
 
     const current = blurState;
-    if (current.props.changeOnBlur !== false) flush(current, event.currentTarget);
+    commitOnBlur(current, event.currentTarget);
     if (!alive) {
       return;
     }
@@ -489,14 +552,14 @@
   }
 
   function handleReset(event: Event) {
-    const input = inputElement;
+    const input = control;
     if (!input || event.target !== input.form) {
       return;
     }
 
     const reset = setTimeout(() => {
       resets.delete(reset);
-      if (event.defaultPrevented || !input.isConnected || input !== inputElement) {
+      if (event.defaultPrevented || !input.isConnected || input !== control) {
         return;
       }
 
@@ -543,7 +606,7 @@
 {/snippet}
 
 <svelte:document onreset={handleReset} />
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-number-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events, a11y_mouse_events_have_key_events (The root receives mouse callbacks. The native input handles keyboard input and focus.) --><div bind:this={nativeElement} class={[
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-number-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events, a11y_mouse_events_have_key_events (The root receives mouse callbacks. The native input handles keyboard input and focus.) --><div bind:this={() => controlRoot, setControlRoot} class={[
   prefixCls, 'ant-input-number-css-var', 'input-number-root', `${prefixCls}-${variant}`,
   `${prefixCls}-mode-${mode}`, disabled && `${prefixCls}-disabled`, readonly && `${prefixCls}-readonly`,
   focused && !disabled && `${prefixCls}-focused`, focused && `${prefixCls}-mode-${mode}-focused`,
@@ -560,8 +623,9 @@
   onmousedown={event => {
     if (!alive) return;
 
-    if (inputElement && event.target !== inputElement) {
-      inputElement.focus();
+    const input = control;
+    if (input && event.target !== input) {
+      input.focus();
       event.preventDefault();
     }
     if (alive) props.onMouseDown?.(event);
@@ -589,7 +653,8 @@
       value={props.prefix} /></div>
   {/if}
   <!-- svelte-ignore a11y_autofocus (Public autoFocus and HTML autofocus honor the consumer's choice.) -->
-  <input {...attributes} {...numericAria} bind:this={inputElement} id={controlId} type={props.type ?? 'text'}
+  <input {...attributes} {...numericAria} bind:this={() => control, setControl}
+    id={controlId} type={props.type ?? 'text'}
     role="spinbutton" class={[`${prefixCls}-input`, 'input-number-input', classes.input]}
     style={styles.input} value={editor.text}
     inputmode={props.inputmode ?? (precision === 0 ? 'numeric' : 'decimal')}

@@ -11963,6 +11963,19 @@
           "note": "Native buttons, исходные 600ms/200ms hold, mouse/touch и cleanup, Shift x10, opt-in focused wheel, keyboard/changeOnBlur, onChange/onInput/onPressEnter/onStep. Emitter keyboard соответствует реализации rc-input-number, а не опечатке keydown в таблице Ant Design."
         },
         {
+          "id": "action-callback-owner",
+          "title": "InputNumber input, Enter, and stepping through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/InputNumberControl.svelte",
+            "tests/browser/input-number/input-number-owner.spec.ts",
+            "tests/reference/ant-design-input-number-owner-reference.json",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover typed drafts, IME, Enter, Shift, wheel, keyboard and held steps. The initiating action retains onChange, onInput, onPressEnter, onStep and the applied step metadata. An onKeyDown change to keyboard applies to subsequent key events. The step reads the live configuration when it begins. Svelte supplies the native input as the Enter event currentTarget, and mount-sensitive bindings and DOM work keep their Svelte lifecycle. Separately, the source schedules 600ms/200ms repeats and a full-width dot replay when onChange removes the field. Svelte completes the original notification and cancels later work. When onKeyDown sets the value to 7 while Enter commits a draft of 99, both emit the original clamped request of 10. React displays the old text 1 with aria-valuenow 7. Svelte displays the current owner value."
+        },
+        {
           "id": "lifecycle-forms",
           "title": "Bindings, refs, SSR, native формы и жизненный цикл",
           "state": "supported",
