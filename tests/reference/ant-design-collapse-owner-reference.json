@@ -1,0 +1,951 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcCollapse": "1.2.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "controls": {
+    "release": "#release",
+    "rerender": "#rerender",
+    "accordion": "#accordion",
+    "normal": "#normal"
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "controlled-reject",
+        "owner": "prop",
+        "initial": "alpha",
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Beta",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "\"alpha\"",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "\"alpha\"",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "\"alpha\"",
+          "events": [
+            [
+              "change",
+              0,
+              []
+            ],
+            [
+              "item",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "accordion-reject",
+        "owner": "prop",
+        "accordion": true,
+        "initial": 0,
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Zero",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Zero"
+        ],
+        "input": "0",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Zero"
+          ],
+          "input": "0",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Zero"
+          ],
+          "input": "0",
+          "events": [
+            [
+              "change",
+              0,
+              []
+            ],
+            [
+              "item",
+              0,
+              "0"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Zero"
+          ],
+          "input": "0",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "controlled-accept",
+        "owner": "prop",
+        "initial": [
+          0,
+          "unknown"
+        ],
+        "actions": [
+          "Beta",
+          "Zero",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Zero"
+        ],
+        "input": "[0,\"unknown\"]",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Zero",
+            "Beta"
+          ],
+          "input": "[\"0\",\"unknown\",\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "0",
+                "unknown",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Beta"
+          ],
+          "input": "[\"unknown\",\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "unknown",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "0"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [],
+          "input": "[\"unknown\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "unknown"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "release-controlled-default",
+        "owner": "prop",
+        "initial": "beta",
+        "defaultKey": "alpha",
+        "reject": true,
+        "actions": [
+          "Zero",
+          "release",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Beta"
+        ],
+        "input": "\"beta\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Beta"
+          ],
+          "input": "\"beta\"",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "beta",
+                "0"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "0"
+            ]
+          ]
+        },
+        {
+          "action": "release",
+          "mounted": true,
+          "open": [],
+          "input": "none",
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "none",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "rerender-local",
+        "defaultKey": "alpha",
+        "actions": [
+          "Beta",
+          "rerender",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "none",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "none",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "rerender",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "none",
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "open": [
+            "Beta"
+          ],
+          "input": "none",
+          "events": [
+            [
+              "change",
+              1,
+              [
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              1,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "accordion-external",
+        "owner": "prop",
+        "initial": [
+          "alpha",
+          "beta"
+        ],
+        "reject": true,
+        "actions": [
+          "accordion",
+          "normal",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha",
+          "Beta"
+        ],
+        "input": "[\"alpha\",\"beta\"]",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "accordion",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "[\"alpha\",\"beta\"]",
+          "events": []
+        },
+        {
+          "action": "normal",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\"]",
+          "events": []
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-replaces",
+        "owner": "binding",
+        "initial": "alpha",
+        "update": "binding",
+        "actions": [
+          "Beta",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Zero",
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\",\"0\"]",
+          "events": [
+            [
+              "change",
+              1,
+              [
+                "alpha",
+                "beta",
+                "0"
+              ]
+            ],
+            [
+              "item",
+              1,
+              "0"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-rejects",
+        "owner": "binding",
+        "initial": "alpha",
+        "update": "binding",
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "\"alpha\"",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "\"alpha\"",
+          "events": [
+            [
+              "change",
+              1,
+              [
+                "alpha",
+                "0"
+              ]
+            ],
+            [
+              "item",
+              1,
+              "0"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-removes",
+        "owner": "binding",
+        "initial": "alpha",
+        "update": "binding",
+        "remove": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": false,
+          "open": [],
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "change-replaces-items",
+        "owner": "prop",
+        "initial": "alpha",
+        "update": "change",
+        "actions": [
+          "Beta",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "open": [
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "open": [
+            "Zero",
+            "Alpha",
+            "Beta"
+          ],
+          "input": "[\"alpha\",\"beta\",\"0\"]",
+          "events": [
+            [
+              "change",
+              1,
+              [
+                "alpha",
+                "beta",
+                "0"
+              ]
+            ],
+            [
+              "item",
+              1,
+              "0"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "change-removes",
+        "owner": "prop",
+        "initial": "alpha",
+        "update": "change",
+        "remove": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Alpha"
+        ],
+        "input": "\"alpha\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": false,
+          "open": [],
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha",
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-external-clear",
+        "owner": "binding",
+        "initial": "beta",
+        "defaultKey": "alpha",
+        "actions": [
+          "release",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Beta"
+        ],
+        "input": "\"beta\"",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "release",
+          "mounted": true,
+          "open": [],
+          "input": "none",
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "open": [
+            "Alpha"
+          ],
+          "input": "[\"alpha\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "keyboard-binder",
+        "owner": "binding",
+        "accordion": true,
+        "initial": [
+          0
+        ],
+        "update": "binding",
+        "actions": [
+          "Enter Beta",
+          "Enter Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Zero"
+        ],
+        "input": "[0]",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter Beta",
+          "mounted": true,
+          "open": [
+            "Beta"
+          ],
+          "input": "[\"beta\"]",
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "beta"
+              ]
+            ],
+            [
+              "item",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Enter Zero",
+          "mounted": true,
+          "open": [
+            "Zero"
+          ],
+          "input": "[\"0\"]",
+          "events": [
+            [
+              "change",
+              1,
+              [
+                "0"
+              ]
+            ],
+            [
+              "item",
+              1,
+              "0"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

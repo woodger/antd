@@ -26,6 +26,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 - Keep Tabs selection under the owner's control and deliver callbacks for the initiating activation.
 - Honor Card's top-level tab key and retain the accepted selection until the tabs remount.
+- Honor controlled Collapse keys and complete disclosure callbacks through synchronous owner updates.
 
 ## [0.1.4]
 

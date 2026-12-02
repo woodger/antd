@@ -83,7 +83,7 @@ export interface CollapseConfig extends Pick<
 /** Independent collapsible panels or an accordion controlled through activeKey. */
 export interface CollapseProps {
   items?: readonly CollapseItem[];
-  /** Supports bind:activeKey. Numeric keys are compared by their string representation. */
+  /** Controlled keys. Supports bind:activeKey. Numeric keys compare as strings. */
   activeKey?: CollapseActiveKey | undefined;
   /** Initial local value. Later prop changes do not reinitialize state. */
   defaultActiveKey?: CollapseActiveKey;

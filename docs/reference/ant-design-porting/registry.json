@@ -20994,6 +20994,20 @@
           "note": "Сохранены readonly items, первый duplicate, пустой/неизвестный key, activation order и bind перед onChange с отдельными массивами. Defaults читаются один раз; accordion использует первый key без перезаписи owner. Native heading/button, ARIA links/regions, Enter/Space, independent extra и focus repair. Retain/destroy/forceRender, FormData, reorder/removal/unmount, nested/modal и touch проверяются отдельно."
         },
         {
+          "id": "disclosure-callback-owner",
+          "title": "Controlled Collapse и порядок callbacks при синхронной смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/collapse/Collapse.svelte",
+            "tests/reference/ant-design-collapse-owner-reference.json",
+            "tests/browser/fixtures/CollapseOwnerFixture.svelte",
+            "tests/browser/collapse/collapse-owner.spec.ts",
+            "docs/reference/components/collapse.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8 и rc-collapse 1.2.0 дают 13 профилей и 30 действий. При отказе обычного activeKey или binding остаются панели владельца, включая accordion, числовой 0 и скрытые ключи. Семантический callback видит переданный prop. Снятие управления закрывает панели, defaultActiveKey действует при первом unbound mount. Новый локальный выбор переживает spread. onChange и item.onItemClick завершают исходное раскрытие при замене настроек или unmount, function binding отдельно подтверждает запись до callbacks и сохранение согласованных отдельных массивов. Enter проходит тот же путь."
+        },
+        {
           "id": "source-content-config",
           "title": "Scalar/array content, numeric/index keys, ConfigProvider.collapse",
           "state": "supported",

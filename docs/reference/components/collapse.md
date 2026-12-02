@@ -33,15 +33,21 @@ the toggle button, so its actions leave the panel state intact. `id`,
 `class`, and `style` apply to the root. Name the group with `aria-label`
 or `aria-labelledby`.
 
-`bind:activeKey` accepts a string, number, or readonly array of those
-keys. User activation writes a new array to the binding, then calls
-`onChange` with a separate array. Mutating the callback array leaves the
-owner's value intact. `item.onItemClick` then receives the string key.
+`activeKey` accepts a string, number, or readonly array of those keys
+and controls which panels are open. An activation reports its requested
+keys even if the owner keeps the current value. Semantic callbacks receive
+the key supplied by the owner. `bind:activeKey` writes a new array to the
+binding, then `onChange` receives a separate array. Mutating the callback
+array leaves the owner's value intact. `item.onItemClick` then receives
+the string key. The activating handlers finish the request when a binding
+setter replaces them or removes Collapse.
+
 Keys are deduplicated in activation order. `defaultActiveKey` is read at
 creation. Without an initial value, all panels are closed, including in
-accordion mode. To use the binding, set the initial value in the owner
-and omit `defaultActiveKey`. External changes, defaults, and toggling
-`accordion` leave `onChange` uncalled.
+accordion mode. Releasing a controlled key closes the panels. To use the
+binding, set the initial value in the owner and omit `defaultActiveKey`.
+External changes, defaults, and toggling `accordion` leave `onChange`
+uncalled. [Ant Design 6.6.8 ownership traces](../../../tests/reference/ant-design-collapse-owner-reference.json)
 
 Without `accordion`, multiple panels can open. In accordion mode, only
 the first requested key is displayed. Activating it again closes it.

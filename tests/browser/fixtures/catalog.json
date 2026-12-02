@@ -615,6 +615,11 @@
     "root": "collapse-fixture"
   },
   {
+    "id": "collapse-owner",
+    "module": "./CollapseOwnerFixture.svelte",
+    "root": "collapse-owner-fixture"
+  },
+  {
     "id": "collapse-source",
     "module": "./CollapseSourceFixtures.svelte",
     "root": "collapse-source-fixture"

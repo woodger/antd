@@ -27,6 +27,7 @@
 
   let {
     activeKey = $bindable<CollapseActiveKey | undefined>(),
+    activeKey: providedActiveKey,
     nativeElement = $bindable(),
     ref = $bindable(),
     ...props
@@ -59,7 +60,10 @@
   const componentTheme = useComponentTheme('Collapse');
   const tokens = useToken();
   const generatedId = $props.id();
-  const initialDefault = untrack(() => getCollapseKeys(defaultActiveKey));
+  let localKeys = $state.raw<string[]>(untrack(() =>
+    providedActiveKey === undefined ? getCollapseKeys(defaultActiveKey) : []
+  ));
+  const requestedKeys = $derived(providedActiveKey ?? localKeys);
   let root = $state<HTMLDivElement>();
   let reducedMotion = $state(false);
   let repairFocus = false;
@@ -78,7 +82,7 @@
     name.startsWith('aria-') || name.startsWith('data-')
   )));
   let semantics = $derived.by(() => {
-    const info = { props: { ...props, activeKey, size: resolvedSize, bordered,
+    const info = { props: { ...props, activeKey: providedActiveKey, size: resolvedSize, bordered,
       expandIconPlacement: placement } };
     const contextClasses = config.collapse?.classNames;
     const contextStyles = config.collapse?.styles;
@@ -105,7 +109,7 @@
   });
   let rootId = $derived(id ?? `ant-collapse-${generatedId}`);
   let items = $derived(normalizeCollapseItems(sourceItems ?? []));
-  let openKeys = $derived(getCollapseKeys(activeKey ?? initialDefault, accordion));
+  let openKeys = $derived(getCollapseKeys(requestedKeys, accordion));
   let resolvedSize = $derived(size ?? config.componentSize);
   let region = $derived(accordion || items.length <= 6);
 
@@ -224,6 +228,11 @@
     }
   });
 
+  $effect.pre(() => {
+    // A released owner leaves an empty local selection. Defaults belong to the initial mount.
+    if (providedActiveKey !== undefined) localKeys = [];
+  });
+
   onMount(() => {
     ref = root;
 
@@ -274,18 +283,26 @@
   }
 
   function toggle(key: string, event?: MouseEvent, sourceItem?: CollapseItem) {
+    if (!active || event?.defaultPrevented) return;
+
     const item = items.find((entry) => entry.key === key);
-    if (!active
-      || event?.defaultPrevented
-      || !item
-      || getCollapseTrigger(item, collapsible) === 'disabled') {
+    if (!item || getCollapseTrigger(item, collapsible) === 'disabled') {
       return;
     }
 
-    const next = toggleCollapseKey(activeKey ?? initialDefault, key, accordion);
-    activeKey = [...next];
-    onChange?.(next);
-    (sourceItem ?? item).onItemClick?.(key);
+    const clickedItem = sourceItem ?? item;
+    const next = toggleCollapseKey(requestedKeys, key, accordion);
+    const boundKeys = [...next];
+    const notify = onChange;
+    const uncontrolled = providedActiveKey === undefined;
+
+    activeKey = boundKeys;
+    // An unbound prop retains the array through a proxy. A binding can keep it undefined.
+    if (active && uncontrolled && providedActiveKey === undefined && activeKey !== undefined) {
+      localKeys = boundKeys;
+    }
+    notify?.(next);
+    clickedItem.onItemClick?.(key);
   }
 </script>
 
