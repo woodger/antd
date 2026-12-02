@@ -1,0 +1,858 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTable": "1.11.1",
+    "rcPagination": "1.4.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antdUmd": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+    }
+  },
+  "cases": [
+    {
+      "profile": "replace-on-page",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        },
+        {
+          "column": "Bucket",
+          "option": "Archive",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              1
+            ],
+            [
+              "page",
+              1,
+              1,
+              3,
+              6
+            ],
+            [
+              "table",
+              1,
+              "filter",
+              1,
+              3,
+              6,
+              {
+                "bucket": [
+                  "archive"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "ascend"
+                ]
+              ],
+              [
+                "b6",
+                "b7"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "drop-table-change",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        },
+        {
+          "column": "Bucket",
+          "option": "Archive",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              1
+            ],
+            [
+              "page",
+              1,
+              1,
+              3,
+              6
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "attach-table-change",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "column": "Bucket",
+          "option": "Archive",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              1
+            ],
+            [
+              "page",
+              1,
+              1,
+              3,
+              6
+            ],
+            [
+              "table",
+              1,
+              "filter",
+              1,
+              3,
+              6,
+              {
+                "bucket": [
+                  "archive"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "ascend"
+                ]
+              ],
+              [
+                "b6",
+                "b7"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "remove-on-page",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": false,
+          "pages": [],
+          "rows": [],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "replace-on-close",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        },
+        {
+          "column": "Bucket",
+          "option": "Archive",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              1
+            ],
+            [
+              "page",
+              1,
+              1,
+              3,
+              6
+            ],
+            [
+              "table",
+              1,
+              "filter",
+              1,
+              3,
+              6,
+              {
+                "bucket": [
+                  "archive"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "ascend"
+                ]
+              ],
+              [
+                "b6",
+                "b7"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "remove-on-close",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": false,
+          "pages": [],
+          "rows": [],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "mutate-pager-on-close",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              1,
+              1,
+              2,
+              6
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        },
+        {
+          "column": "Bucket",
+          "option": "Archive",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "callbacks": [
+            [
+              "close",
+              1
+            ],
+            [
+              "page",
+              1,
+              1,
+              3,
+              6
+            ],
+            [
+              "table",
+              1,
+              "filter",
+              1,
+              3,
+              6,
+              {
+                "bucket": [
+                  "archive"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "ascend"
+                ]
+              ],
+              [
+                "b6",
+                "b7"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "clear-remove-on-page",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Clear and close",
+          "mounted": false,
+          "pages": [],
+          "rows": [],
+          "callbacks": [
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": null
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a10",
+                "a8",
+                "a7",
+                "a5",
+                "a4",
+                "a2",
+                "a1"
+              ]
+            ],
+            [
+              "close",
+              0
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "keep-owner",
+      "initial": {
+        "mounted": true,
+        "pages": [
+          "2",
+          "2"
+        ],
+        "rows": [
+          "a4",
+          "a2"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "column": "Score",
+          "option": "Odd",
+          "mounted": true,
+          "pages": [
+            "1",
+            "1"
+          ],
+          "rows": [
+            "a10",
+            "a8"
+          ],
+          "callbacks": [
+            [
+              "close",
+              0
+            ],
+            [
+              "page",
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              "table",
+              0,
+              "filter",
+              1,
+              2,
+              4,
+              {
+                "group": [
+                  "keep"
+                ],
+                "score": [
+                  "odd"
+                ]
+              },
+              [
+                [
+                  "rank",
+                  "descend"
+                ]
+              ],
+              [
+                "a11",
+                "a7",
+                "a5",
+                "a1"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

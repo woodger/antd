@@ -2253,6 +2253,11 @@
     "root": "table-filter-state-fixture"
   },
   {
+    "id": "table-filter-owner",
+    "module": "./TableFilterOwnerFixture.svelte",
+    "root": "table-filter-owner-fixture"
+  },
+  {
     "id": "table-column-defaults",
     "module": "./TableColumnDefaultsFixture.svelte",
     "root": "table-column-defaults-fixture"

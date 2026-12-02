@@ -24349,6 +24349,21 @@
           "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона девяти профилей дают 29 состояний и девять SSR-снимков. Проверены filteredValue с null, переходы к управлению и обратно, начальный defaultFilteredValue, forced filtered и восстановление черновика при reset с подтверждением. Скрытые и responsive колонки сохраняют участие в обработке данных. При управлении только колонками учитываются заданные владельцем критерии. При сочетании с filters или defaultFilters карты Table задают остальные колонки, bind:filters передаёт запрос. onChange получает нормализованные активные критерии и запрошенные строки, включая server mode с переданной страницей. Строгая гидратация сохраняет кнопку и фокус, клавиатура подтверждает один запрос, обновление владельца закрывает устаревший черновик."
         },
         {
+          "id": "filter-callback-owner",
+          "title": "Обработчики и данные Table при синхронном обновлении из фильтра",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "src/lib/table/TableFilter.svelte",
+            "tests/reference/ant-design-table-filter-owner-reference.json",
+            "tests/browser/fixtures/TableFilterOwnerFixture.svelte",
+            "tests/browser/table/table-filter-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали девять профилей и 14 действий. onOpenChange или pagination.onChange могут заменить данные, сортировку, фильтры и обработчики или удалить таблицу. onChange завершает исходное действие со строками под запрошенным фильтром. confirm запрашивает закрытие до сброса страницы, clearFilters с confirm и closeDropdown запрашивает закрытие после события. Обновление метода того же объекта pagination сохраняет receiver. В Native фильтры события содержат только активные критерии, в исходном снимке для сброса также есть null. Четыре дополнительные проверки Svelte покрывают замену и удаление в bind:filters, удаление в bind:current и отклонённый фильтр. Записи в привязки прекращаются после удаления."
+        },
+        {
           "id": "filter-option-content",
           "title": "Числовые и составные подписи вариантов фильтра Table",
           "state": "supported",

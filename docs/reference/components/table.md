@@ -1388,9 +1388,15 @@ active criteria. Without them, the existing event shape
 is preserved. `TableChange.filters` is optional. In client
 mode, `currentDataSource` contains processed rows before
 pagination under the requested criteria. A controlled
-column displays rows from the owner's `filteredValue`.
+column or filter binding displays the criteria the owner
+accepts.
 `pagination.total` is the displayed result count before
 pagination.
+
+If closing the panel, writing a binding, or resetting the pager
+synchronously updates the table, the filter action keeps its original
+data source, sorting, and callbacks. The next action uses the updated
+settings. [React snapshots](../../../tests/reference/ant-design-table-filter-owner-reference.json) · [Chromium](../../../tests/browser/table/table-filter-owner.spec.ts)
 
 External changes to `filters`, `dataSource`, or `columns`
 leave callbacks and the owner's page untouched. Duplicate

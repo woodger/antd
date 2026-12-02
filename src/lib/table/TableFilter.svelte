@@ -1,7 +1,7 @@
 <script lang="ts">
   // Keeps the draft and connects panel actions to the applied Table filter. A configured panel uses
   // Dropdown for positioning, its portal, and focus.
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
@@ -28,7 +28,7 @@
     prefixCls, dropdownPrefix, rootClassName, title, titleReference, options, value, filtered, resetValues,
     multiple, disabled, strings,
     filterMode = 'menu', filterSearch = false, filterDropdown, filterDropdownProps,
-    filterOnClose = false, filterIcon, getPopupContainer, onApply
+    filterOnClose = false, filterIcon, getPopupContainer, prepareApply
   }: {
     prefixCls: string;
     dropdownPrefix: string;
@@ -49,7 +49,7 @@
     filterOnClose?: boolean;
     filterIcon?: TableColumn<object>['filterIcon'];
     getPopupContainer?: DropdownProps['getPopupContainer'];
-    onApply: (values: TableFilterValue[]) => void;
+    prepareApply: (values: TableFilterValue[]) => (() => void) | undefined;
   } = $props();
 
   const config = useConfig();
@@ -61,6 +61,9 @@
   let content = $state<HTMLDivElement>();
   let nativeOpen = $state(false);
   let requestedOpen = $state(false);
+  let destroyed = false;
+  onDestroy(() => { destroyed = true; });
+
   const tableContainer = $derived(getPopupContainer ?? config.getPopupContainer);
   const hasPanelOptions = $derived(Boolean(filterDropdown || filterDropdownProps || filterOnClose));
   let retainedDropdown = $state(untrack(() => Boolean(tableContainer)));
@@ -277,9 +280,11 @@
     }
   }
 
-  function requestDropdownOpen(nextOpen: boolean) {
-    requestedOpen = nextOpen;
-    filterDropdownProps?.onOpenChange?.(nextOpen);
+  function requestDropdownOpen(nextOpen: boolean, options: TableFilterDropdownOptions | undefined) {
+    if (!destroyed) {
+      requestedOpen = nextOpen;
+    }
+    options?.onOpenChange?.(nextOpen);
   }
 
   function handleDropdownOpenChange(nextOpen: boolean, { source }: DropdownOpenChangeInfo) {
@@ -297,48 +302,65 @@
       return;
     }
 
-    requestDropdownOpen(nextOpen);
+    requestDropdownOpen(nextOpen, filterDropdownProps);
   }
 
   function setSelectedKeys(keys: readonly TableFilterValue[]) {
     draft = [...keys];
   }
 
-  function close() {
+  /** A reset can replace the owner before it asks the original panel to close. */
+  function captureClose() {
     if (usesDropdown) {
-      requestDropdownOpen(false);
+      const options = filterDropdownProps;
+      return () => requestDropdownOpen(false, options);
+    }
+
+    return () => {
+      if (!destroyed) {
+        panel?.hidePopover();
+        trigger?.focus();
+      }
+    };
+  }
+
+  function close() {
+    if (destroyed) {
       return;
     }
 
-    panel?.hidePopover();
-    trigger?.focus();
+    const finish = captureClose();
+    finish();
   }
 
   function confirm({ closeDropdown }: TableFilterConfirmOptions = { closeDropdown: true }) {
-    if (blocked) {
+    if (destroyed || blocked) {
       return;
     }
 
+    const apply = prepareApply([...draft]);
     if (closeDropdown) {
       close();
     }
-    onApply([...draft]);
+    apply?.();
   }
 
   function clearFilters({ confirm, closeDropdown }: TableFilterResetOptions = {}) {
-    if (blocked) {
+    if (destroyed || blocked) {
       return;
     }
 
+    const finish = closeDropdown ? captureClose() : undefined;
     if (confirm) {
-      onApply([]);
+      const apply = prepareApply([]);
+      apply?.();
     }
-    if (closeDropdown) {
-      close();
-    }
+    finish?.();
 
-    query = '';
-    draft = [...resetValue];
+    if (!destroyed) {
+      query = '';
+      draft = [...resetValue];
+    }
   }
 
   function reset() {
