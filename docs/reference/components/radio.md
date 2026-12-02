@@ -181,6 +181,12 @@ from children. Use a function binding with a getter and setter to
 let the owner reject a selection. Native checked state is restored
 from typed values, including the distinction between 0 and `'0'`.
 
+An option callback can replace the options, change the controlled value, or
+unmount the group. The original group `onChange` still receives the same
+event. Binding updates and `onValueChange` require the group to be mounted.
+[React measurements](../../../tests/reference/ant-design-checkable-owner-reference.json) ·
+[Browser tests](../../../tests/browser/selection-control-owner.spec.ts)
+
 The existing native fieldset, defaults and reset, required and group
 disabled rules, unique names, primitive types, and option deduplication
 are preserved. These differ from React's arbitrary values, controlled

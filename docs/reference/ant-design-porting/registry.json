@@ -7446,6 +7446,19 @@
           "note": "CheckboxChangeEvent сохраняет тип target.value/checked, stopPropagation/preventDefault вызывают DOM методы; lowercase native events сохранены. Общий с Radio label click lock очищает RAF при unmount. AutoFocus при mount, tabIndex, bindable input/span/ref и bind:this focus/blur. Function binding восстанавливает отклонённый выбор по typed registration, не смешивая 0 и строковый 0. Callback может синхронно удалить controls; blur keyed removal не читает уничтоженный parent render."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Grouped Checkbox selection through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "tests/browser/selection-control-owner.spec.ts",
+            "tests/reference/ant-design-checkable-owner-reference.json",
+            "docs/reference/components/checkbox-group.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d capture option and authored child changes. The original Group.onChange receives the initiating selection after the child changes options, skipGroup, disabled or value, or unmounts the group. The native binding and onValueChange run only while the group is mounted. Mounted children keep their input refs and registration through spread props updates. The typed-keys observation records the upstream duplicate key for values 0 and '0'. Removing Beta and reordering Gamma before Alpha leaves a second Alpha in the DOM. Svelte keeps one option per typed key."
+        },
+        {
           "id": "native-boundary",
           "title": "Preserved Svelte and native contracts with React conventions tracked separately",
           "state": "partial",
@@ -12773,6 +12786,19 @@
             "tests/browser/radio/radio.spec.ts"
           ],
           "note": "RadioChangeEvent target/value сохраняет тип, option/Radio onChange предшествует Group.onChange и onValueChange. Native events сохранены; stopPropagation/preventDefault вызывают DOM методы. Label bubble lock как useBubbleLock с RAF cleanup; autoFocus при mount, tabIndex, refs input/span и bind:this focus/blur. Group ref — fieldset, onFocus/onBlur всплывают от inputs. Function binding восстанавливает отклонённый native выбор по типизированным участникам, без смешения 0 и строкового 0; callback может синхронно удалить controls."
+        },
+        {
+          "id": "selection-callback-owner",
+          "title": "Grouped Radio selection through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/selection-control-owner.spec.ts",
+            "tests/reference/ant-design-checkable-owner-reference.json",
+            "docs/reference/components/radio.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover pointer and native Radio.Button arrow selection. The original Group.onChange receives the member's event through synchronous option, controlled value, and lifecycle changes. Native binding and onValueChange require a mounted group. The mounted Radio and RadioButton keep their input refs through spread props updates. The typed-keys observation records how stringifying numeric 0 and string '0' leaves a duplicate Alpha after reordering and can check Alpha when another option owns the selection. Svelte uses typed keys and restores the checked input from the accepted value."
         },
         {
           "id": "orientation",

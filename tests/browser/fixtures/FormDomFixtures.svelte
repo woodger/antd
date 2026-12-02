@@ -18,11 +18,15 @@
     { tag: 'removable', name: 'removable' }
   ];
   const initialValues = { people: ['Anna', 'Bob'] };
-  const unboundSliders = new URLSearchParams(globalThis.location?.search).has('unbound-sliders');
+  const query = new URLSearchParams(globalThis.location?.search);
+  const unboundSliders = query.has('unbound-sliders');
+  const unboundCheckables = query.has('unbound-checkables');
   let form = $state(createForm({ initialValues }));
   let updatedSliders = $state(false);
+  let updatedCheckables = $state(false);
   const scalarProps = $derived({ value: updatedSliders ? 24 : 20 });
   const rangeProps = $derived({ value: updatedSliders ? [24, 82] : [20, 75] });
+  const checkableProps = $derived({ checked: updatedCheckables });
   let shown = $state(true);
   let removable = $state(true);
   let checkbox = $state<CheckboxRef>();
@@ -102,6 +106,9 @@
     {#if unboundSliders}
       <button type="button" onclick={() => { updatedSliders = true; }}>Update Slider props</button>
     {/if}
+    {#if unboundCheckables}
+      <button type="button" onclick={() => { updatedCheckables = true; }}>Update checkable props</button>
+    {/if}
     <button type="button" onclick={reset}>Reset DOM input</button>
     <button type="button" onclick={() => { removable = !removable; }}>Toggle DOM field</button>
     <button type="button" onclick={() => { shown = !shown; }}>Toggle DOM form</button>
@@ -120,6 +127,8 @@
               {:else if item.tag === 'search'}<InputSearch />
               {:else if item.tag === 'textarea'}<TextArea />
               {:else if item.tag === 'number'}<InputNumber bind:ref={number} />
+              {:else if item.tag === 'checkbox' && unboundCheckables}<Checkbox {...checkableProps} />
+              {:else if item.tag === 'radio' && unboundCheckables}<Radio {...checkableProps} />
               {:else if item.tag === 'checkbox'}<Checkbox bind:ref={checkbox} />
               {:else if item.tag === 'radio'}<Radio bind:ref={radio} />
               {:else if item.tag === 'switch'}<Switch bind:ref={switchRef} />

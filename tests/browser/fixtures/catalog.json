@@ -1543,6 +1543,11 @@
     "root": "checkbox-features-fixture"
   },
   {
+    "id": "checkable-owner",
+    "module": "./CheckableOwnerFixture.svelte",
+    "root": "checkable-owner-fixture"
+  },
+  {
     "id": "switch-features",
     "module": "./SwitchFeaturesFixtures.svelte",
     "root": "switch-features-fixture"

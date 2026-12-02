@@ -86,6 +86,26 @@ test('Form keeps unbound Slider instances through owner prop updates in both mod
   }
 });
 
+test('Form keeps unbound Checkbox and Radio instances through props updates', async ({ page }) => {
+  await page.goto('/?fixture=form-dom&unbound-checkables');
+  await act(page, 'Focus checkbox');
+  await act(page, 'Focus radio');
+
+  await act(page, 'Update checkable props');
+
+  const snapshot = page.getByRole('status', { name: 'DOM snapshot', exact: true });
+  for (const tag of ['checkbox', 'radio']) {
+    await act(page, 'Focus ' + tag);
+
+    const input = page.locator(`[data-dom-field="${tag}"] input`);
+    await expect(input).toBeFocused();
+    await expect(input).toBeChecked();
+    expect(JSON.parse((await snapshot.textContent()) ?? 'null')).toMatchObject({
+      tag, instance: true, stable: true
+    });
+  }
+});
+
 test('Form keeps literal and typed paths distinct when their upstream ref keys collide', async ({ page }) => {
   await page.goto('/?fixture=form-dom');
   for (const tag of ['nested', 'literal', 'numeric', 'string']) {

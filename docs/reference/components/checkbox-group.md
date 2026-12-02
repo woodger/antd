@@ -85,6 +85,13 @@ of state. Options retain the sorting and normalization above. A getter and
 setter function binding lets the owner decline a change, restoring native checked
 from typed values without conflating 0 and '0'.
 
+The checkbox callback runs before the group's original `onChange`. The
+request uses the option order and selection from the start of the action,
+even if the checkbox callback replaces the options or removes the group.
+Binding updates and `onValueChange` require the group to be mounted.
+[React measurements](../../../tests/reference/ant-design-checkable-owner-reference.json) ·
+[Browser tests](../../../tests/browser/selection-control-owner.spec.ts)
+
 SkipGroup keeps Checkbox standalone with its own checked, name, and callbacks.
 An outer native fieldset's disabled still applies. Nested groups have isolated
 contexts. Table row selection uses skipGroup as upstream does. Group.nativeElement

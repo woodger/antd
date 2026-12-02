@@ -103,27 +103,7 @@
 
       return () => { members.delete(input); };
     },
-    select(next, event) {
-      const option = items.find((item) => item.value === next);
-
-      if ((items.length && !option) || resolvedDisabled || option?.disabled || selected === next) {
-        return;
-      }
-
-      useDefault = false;
-      value = next;
-      onChange?.(event as RadioChangeEvent<Value>);
-      if (alive) onValueChange?.(next);
-      if (!alive) {
-        return;
-      }
-
-      // A function binding's owner can reject selection after native radio activation. Member
-      // values retain their types because 0 and '0' share the same DOM value.
-      if (selected !== next) {
-        for (const [input, optionValue] of members) input.checked = optionValue === selected;
-      }
-    }
+    prepareSelection
   });
 
   onDestroy(() => {
@@ -132,6 +112,36 @@
     for (const reset of resets)
       clearTimeout(reset);
   });
+
+  function prepareSelection(next: Value, event: RadioChangeEvent<Value>) {
+    const option = items.find(item => item.value === next);
+    if ((items.length && !option) || resolvedDisabled || option?.disabled || selected === next) {
+      return;
+    }
+
+    // The member callback can synchronously change the group's props or unmount it.
+    const notify = onChange;
+    const notifyValue = onValueChange;
+
+    return () => {
+      if (alive) {
+        useDefault = false;
+        value = next;
+      }
+
+      notify?.(event);
+      if (!alive) return;
+
+      notifyValue?.(next);
+      if (!alive) return;
+
+      // Restore a rejected native activation. Member values retain their original types.
+      const accepted = selected;
+      if (accepted !== next) {
+        for (const [input, optionValue] of members) input.checked = optionValue === accepted;
+      }
+    };
+  }
 
   function handleFocus(event: FocusEvent & { currentTarget: EventTarget & HTMLFieldSetElement; }) {
     if (!event.defaultPrevented && event.target === event.currentTarget) {

@@ -35,6 +35,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Retain Slider refs and range drags through owner prop updates.
 - Retain ColorPicker completion callbacks and cancel pointer input when the panel is removed.
 - Retain Switch callbacks and its native button through synchronous owner updates.
+- Complete CheckboxGroup and RadioGroup selections when a child callback changes or removes the group.
 
 ## [0.1.4]
 

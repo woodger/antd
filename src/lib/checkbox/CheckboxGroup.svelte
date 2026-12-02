@@ -94,7 +94,7 @@
         registeredValues = registeredValues.filter(item => item !== optionValue);
       };
     },
-    toggle: change
+    prepareToggle
   });
 
   onDestroy(() => {
@@ -109,7 +109,7 @@
     for (const [input, optionValue] of members) input.checked = selected.has(optionValue);
   }
 
-  function change(optionValue: Value, checked: boolean) {
+  function prepareToggle(optionValue: Value, checked: boolean) {
     if (resolvedDisabled) {
       return;
     }
@@ -144,10 +144,18 @@
       values = next.callbackValue;
     }
 
-    value = [...nextValue];
-    onChange?.([...values]);
-    if (alive) onValueChange?.(values);
-    if (alive) syncMembers();
+    // The child can replace the group before this selection reaches its callbacks.
+    const notify = onChange;
+    const notifyValue = onValueChange;
+
+    return () => {
+      if (alive) value = [...nextValue];
+      notify?.([...values]);
+      if (!alive) return;
+
+      notifyValue?.(values);
+      if (alive) syncMembers();
+    };
   }
 
   function handleFocus(event: FocusEvent & { currentTarget: EventTarget & HTMLFieldSetElement; }) {
