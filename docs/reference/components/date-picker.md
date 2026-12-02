@@ -301,6 +301,14 @@ the selected period. Sorting still compares full timestamps.
 With a disabled endpoint, it leaves endpoint order intact and
 allows reversed hidden dates within the same period.
 
+`locale.lang.monthBeforeYear` sets the button order in date and
+week headings. The month button uses `monthFormat` or the locale's
+short month names. `yearFormat` applies to the year and to both
+ends of decade and century headings. Heading formats use the
+calendar panel date, including the time supplied by
+`showTime.defaultOpenValue`. Updating the header locale keeps the
+open panel, editor focus and selection. [React measurements](../../../tests/reference/ant-design-picker-header-locale-reference.json) · [Browser comparison](../../../tests/browser/picker/picker-header-locale.spec.ts)
+
 `picker="quarter"` uses `YYYY-[Q]Q` and four quarters in a row.
 Locale supplies `fieldQuarterFormat`, `cellQuarterFormat`,
 `quarterPlaceholder`, and `rangeQuarterPlaceholder`. Range shows

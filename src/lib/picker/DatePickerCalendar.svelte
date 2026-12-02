@@ -108,6 +108,8 @@
   });
   let datePanel = $derived(mode === 'date' || mode === 'week');
   let weekPanel = $derived(mode === 'week');
+  const headerOrder = $derived(locale.monthBeforeYear ? ['month', 'year'] : ['year', 'month']);
+  const yearHeading = $derived(formatYearHeading());
   let weekPrefix = $derived(datePanel && (showWeek ?? weekPanel));
   let width = $derived(datePanel ? 7 : mode === 'quarter' ? 4 : 3);
   let weeks = $derived(locale.shortWeekDays ?? adapter.locale.getShortWeekDays?.(locale.locale) ?? []);
@@ -138,6 +140,23 @@
     return mode === 'decade'
       ? `${text}-${adapter.locale.format(locale.locale, fields.addYear(date, 9), format)}` : text;
   }
+
+  /** Formats the header with the panel date, including both endpoints of a decade or century. */
+  function formatYearHeading() {
+    const format = locale.yearFormat ?? 'YYYY';
+    const span = mode === 'year' ? 10 : mode === 'decade' ? 100 : 1;
+    if (span === 1) {
+      return adapter.locale.format(locale.locale, cellPanel, format);
+    }
+
+    const firstYear = Math.floor(fields.getYear(cellPanel) / span) * span;
+    const start = fields.setYear(cellPanel, firstYear);
+    const end = fields.addYear(start, span - 1);
+    const startText = adapter.locale.format(locale.locale, start, format);
+    const endText = adapter.locale.format(locale.locale, end, format);
+    return `${startText}-${endText}`;
+  }
+
   function move(amount: number, large = false) {
     onNavigate(
       datePanel
@@ -317,23 +336,34 @@
   {:else if typeof icon === 'function'}{@render icon()}
   {:else if typeof icon !== 'boolean'}{icon ?? ''}{/if}
 {/snippet}
+{#snippet monthHeader()}
+  {@const format = locale.monthFormat}
+  {@const text = format
+    ? adapter.locale.format(locale.locale, cellPanel, format) : months[fields.getMonth(cellPanel)]}
+  <button type="button" tabindex="-1" class={`${prefixCls}-month-btn`}
+    aria-label={locale.monthSelect} onclick={() => onModeChange('month', cellPanel)}>{text}</button>
+{/snippet}
+{#snippet yearHeader()}
+  {@const part = mode === 'year' && (picker !== 'date' || periodNavigation) ? 'decade' : 'year'}
+  {@const nextMode = mode === 'year' || mode === 'decade' ? 'decade' : 'year'}
+  <button type="button" tabindex="-1" class={`${prefixCls}-${part}-btn`}
+    aria-label={nextMode === 'decade' ? locale.decadeSelect : locale.yearSelect}
+    onclick={() => onModeChange(nextMode, cellPanel)}>{yearHeading}</button>
+{/snippet}
 <div bind:this={root} class={[`${prefixCls}-${mode}-panel`, datePanel && showWeek && `${prefixCls}-${mode}-panel-show-week`]}>
   <div class={[`${prefixCls}-header`, classNames?.header]} style={styles?.header}>
     <button type="button" tabindex="-1" class={[`${prefixCls}-header-super-prev-btn`, headerDisabled(-1, true) && `${prefixCls}-header-super-prev-btn-disabled`]} disabled={headerDisabled(-1, true)} style:visibility={showPrevious ? undefined : 'hidden'} aria-label={locale.previousYear} onclick={() => move(-1, true)}>{@render navigationIcon(superPrevIcon, 'super-prev')}</button>
     {#if datePanel}<button type="button" tabindex="-1" class={[`${prefixCls}-header-prev-btn`, headerDisabled(-1) && `${prefixCls}-header-prev-btn-disabled`]} disabled={headerDisabled(-1)} style:visibility={showPrevious ? undefined : 'hidden'} aria-label={locale.previousMonth} onclick={() => move(-1)}>{@render navigationIcon(prevIcon, 'prev')}</button>{/if}
     <div class={`${prefixCls}-header-view`}>
-      {#if datePanel}<button type="button" tabindex="-1" class={`${prefixCls}-month-btn`} aria-label={locale.monthSelect} onclick={() => onModeChange('month', cellPanel)}>{locale.monthFormat
-          ? adapter.locale.format(locale.locale, panel, locale.monthFormat) : months[fields.getMonth(panel)]}</button>{/if}{#if (picker !== 'date' || periodNavigation) && mode === 'decade'}{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100), locale.yearFormat ?? 'YYYY')}-{adapter.locale.format(locale.locale, fields.setYear(panel, Math.floor(fields.getYear(panel) / 100) * 100 + 99), locale.yearFormat ?? 'YYYY')}{:else}<button type="button" tabindex="-1" class={`${prefixCls}-${(picker !== 'date' || periodNavigation) && mode === 'year' ? 'decade' : 'year'}-btn`} aria-label={mode === 'year' || mode === 'decade'
-          ? locale.decadeSelect
-          : locale.yearSelect} onclick={() => onModeChange(
-              datePanel || mode === 'month' || mode === 'quarter' ? 'year' : 'decade', cellPanel
-            )}>{mode === 'year'
-            ? `${Math.floor(fields.getYear(panel) / 10) * 10}-${Math.floor(fields.getYear(panel) / 10) * 10 + 9}`
-            : mode === 'decade'
-              ? `${Math
-                .floor(fields.getYear(panel) / 100) * 100}-${Math
-                    .floor(fields.getYear(panel) / 100) * 100 + 99}`
-              : adapter.locale.format(locale.locale, panel, locale.yearFormat ?? 'YYYY')}</button>{/if}
+      {#if datePanel}
+        {#each headerOrder as part (part)}
+          {#if part === 'month'}{@render monthHeader()}{:else}{@render yearHeader()}{/if}
+        {/each}
+      {:else if mode === 'decade' && (picker !== 'date' || periodNavigation)}
+        {yearHeading}
+      {:else}
+        {@render yearHeader()}
+      {/if}
     </div>
     {#if datePanel}<button type="button" tabindex="-1" class={[`${prefixCls}-header-next-btn`, headerDisabled(1) && `${prefixCls}-header-next-btn-disabled`]} disabled={headerDisabled(1)} style:visibility={showNext ? undefined : 'hidden'} aria-label={locale.nextMonth} onclick={() => move(1)}>{@render navigationIcon(nextIcon, 'next')}</button>{/if}
     <button type="button" tabindex="-1" class={[`${prefixCls}-header-super-next-btn`, headerDisabled(1, true) && `${prefixCls}-header-super-next-btn-disabled`]} disabled={headerDisabled(1, true)} style:visibility={showNext ? undefined : 'hidden'} aria-label={locale.nextYear} onclick={() => move(1, true)}>{@render navigationIcon(superNextIcon, 'super-next')}</button>

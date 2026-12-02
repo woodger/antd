@@ -1011,6 +1011,11 @@
     "root": "date-picker-panel-mode-fixture"
   },
   {
+    "id": "picker-header-locale",
+    "module": "./PickerHeaderLocaleFixture.svelte",
+    "root": "picker-header-fixture"
+  },
+  {
     "id": "picker-components",
     "module": "./PickerComponentsFixtures.svelte",
     "root": "picker-components-fixture"

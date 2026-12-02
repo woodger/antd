@@ -8399,6 +8399,20 @@
           "note": "Ant Design 6.6.8, rc-picker 1.12.2. 15 независимо повторённых браузерных профилей и 92 действия сверяют принятие и отклонение mode, заголовки, активную границу, независимый pickerValue, переходы дат/периодов, time/showTime, multiple и ограничения. onPickerValueChange сохраняет снимок прежних режимов, onPanelChange сообщает предложенный режим. Смена mode оставляет поле, текст, выбор и portal. При снятии mode Native использует picker. Raw Source переключает день на decade после снятия mode у одиночного поля и выбрасывает TypeError у диапазона. Native focus и source в onCalendarChange сохранены. Девять DOM-free SSR профилей сверяют поля, открытый Svelte shell сохраняет свою панель. Strict hydration проверяет оба редактора, каретку, FormData и очистку. Публичные React TimePicker/TimeRangePicker принудительно передают mode=undefined."
         },
         {
+          "id": "calendar-header-locale",
+          "title": "Localized order and formats in calendar headings",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "tests/reference/ant-design-picker-header-locale-reference.json",
+            "tests/browser/fixtures/PickerHeaderLocaleFixture.svelte",
+            "tests/browser/picker/picker-header-locale.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 12 profiles and 20 states. Date and week headings follow monthBeforeYear, including Japanese and Korean provider locales and live local overrides. The month and year formats use the panel date and its template time. Decade and century labels format both endpoints with the date adapter, including leap-day clamping. The comparison covers single and range date, datetime, month, quarter, year, and calendar navigation. Reordering retains the buttons, popup, editor, focus, and selection. Header updates and navigation emit no value changes."
+        },
+        {
           "id": "component-editors",
           "title": "Пользовательский редактор и кнопка подтверждения",
           "state": "supported",

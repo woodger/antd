@@ -1,0 +1,795 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcPicker": "1.12.2",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "clock": "2024-02-29T14:35:56Z",
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "ja": "93e9ea15b7405c0cccb50e3d6267e2802128fb61a38ee268569b76301d3074ac",
+      "ko": "6b1d41fb525eb9898c19b374bf5277891c232e35fc2be129e3eb9b6d1e60a64f",
+      "antdUmd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "date-ja",
+        "picker": "date",
+        "provider": "ja_JP"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "2024年2月",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "年を選択",
+                    "text": "2024年"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "月を選択",
+                    "text": "2月"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-ko",
+        "picker": "date",
+        "provider": "ko_KR",
+        "range": true
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "2024년2월",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "연 선택",
+                    "text": "2024년"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "달 선택",
+                    "text": "2월"
+                  }
+                ]
+              },
+              {
+                "text": "2024년3월",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "연 선택",
+                    "text": "2024년"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "달 선택",
+                    "text": "3월"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29",
+              "2024-03-01"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-live",
+        "picker": "date",
+        "live": true
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Month 02Year 2024",
+                "buttons": [
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "Month 02"
+                  },
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Year 2024"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "week-live",
+        "picker": "week",
+        "live": true
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-9th"
+            ],
+            "changes": []
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Month 02Year 2024",
+                "buttons": [
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "Month 02"
+                  },
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Year 2024"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-9th"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-9th"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-date-live",
+        "picker": "date",
+        "range": true,
+        "live": true
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              },
+              {
+                "text": "Y 2024M 03",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 03"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29",
+              "2024-03-01"
+            ],
+            "changes": []
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Month 02Year 2024",
+                "buttons": [
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "Month 02"
+                  },
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Year 2024"
+                  }
+                ]
+              },
+              {
+                "text": "Month 03Year 2024",
+                "buttons": [
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "Month 03"
+                  },
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Year 2024"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29",
+              "2024-03-01"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        },
+        {
+          "action": "update",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              },
+              {
+                "text": "Y 2024M 03",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 03"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29",
+              "2024-03-01"
+            ],
+            "changes": []
+          },
+          "identity": {
+            "editor": true,
+            "surface": true,
+            "buttons": true,
+            "focus": true,
+            "selection": [
+              1,
+              4,
+              "backward"
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "datetime-template",
+        "picker": "date",
+        "config": "datetime"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024 07:25M 02 07:25",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024 07:25"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02 07:25"
+                  }
+                ]
+              },
+              {
+                "text": "14:35:56",
+                "buttons": []
+              }
+            ],
+            "fields": [
+              "2024-02-29 14:35:56"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-datetime-template",
+        "picker": "date",
+        "range": true,
+        "config": "datetime"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024 07:25M 02 07:25",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024 07:25"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02 07:25"
+                  }
+                ]
+              },
+              {
+                "text": "14:35:56",
+                "buttons": []
+              }
+            ],
+            "fields": [
+              "2024-02-29 14:35:56",
+              "2024-03-01 14:35:56"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "month-format",
+        "picker": "month",
+        "config": "period"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024-02-29 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024-02-29 00:00"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-quarter-format",
+        "picker": "quarter",
+        "range": true,
+        "config": "period"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024-02-29 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024-02-29 00:00"
+                  }
+                ]
+              },
+              {
+                "text": "Y 2025-02-28 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2025-02-28 00:00"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-Q1",
+              "2024-Q1"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "year-format",
+        "picker": "year",
+        "config": "period"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-decade-btn",
+                    "name": "Choose a decade",
+                    "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-year-format",
+        "picker": "year",
+        "range": true,
+        "config": "period"
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-decade-btn",
+                    "name": "Choose a decade",
+                    "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00"
+                  }
+                ]
+              },
+              {
+                "text": "Y 2030-02-28 00:00-Y 2039-02-28 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-decade-btn",
+                    "name": "Choose a decade",
+                    "text": "Y 2030-02-28 00:00-Y 2039-02-28 00:00"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024",
+              "2024"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-descent",
+        "picker": "date",
+        "config": "period",
+        "descend": true
+      },
+      "frames": [
+        {
+          "action": "open",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2024-02-29 00:00M 02",
+                "buttons": [
+                  {
+                    "className": "ant-picker-year-btn",
+                    "name": "Choose a year",
+                    "text": "Y 2024-02-29 00:00"
+                  },
+                  {
+                    "className": "ant-picker-month-btn",
+                    "name": "Choose a month",
+                    "text": "M 02"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          }
+        },
+        {
+          "action": "year",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00",
+                "buttons": [
+                  {
+                    "className": "ant-picker-decade-btn",
+                    "name": "Choose a decade",
+                    "text": "Y 2020-02-29 00:00-Y 2029-02-28 00:00"
+                  }
+                ]
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          }
+        },
+        {
+          "action": "decade",
+          "state": {
+            "headers": [
+              {
+                "text": "Y 2000-02-29 00:00-Y 2099-02-28 00:00",
+                "buttons": []
+              }
+            ],
+            "fields": [
+              "2024-02-29"
+            ],
+            "changes": []
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
