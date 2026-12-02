@@ -291,7 +291,15 @@ touched handling.
 
 `ref.focus()` and `ref.blur()` work in both modes.
 `bind:nativeElement` and `ref.nativeElement` give the outer
-`div`. Unmount clears pointer and touch listeners, capture,
+`div`. Prop changes within either mode preserve the mounted root
+and Form's registered instance, including when the owner leaves
+`bind:ref` unset. An active range drag keeps its pointer origin through a
+synchronous owner value replacement. Later moves keep requesting
+values, and release completes with the current owner value.
+[React traces](../../../tests/reference/ant-design-slider-root-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-root.spec.ts)
+
+Unmount clears pointer and touch listeners, capture,
 reset timers, and the ref. SSR does not measure DOM, focus
 controls, or start callbacks or timers. Light, dark, compact
 modes, and the three existing primary colors are set by

@@ -14887,6 +14887,22 @@
           "note": "Two matching Ant Design 6.6.8 UMD captures cover mark, arrow, and rail actions in both modes. A mark keeps the original completion and requested value through synchronous owner replacement and unmount. Repeating a mark completes without an extra change. In range mode completion retains the requested handle values when onChange edits its separate sorted argument. The Svelte onValueChange belongs to the same request and follows binding updates. Single mode retains cancellation on synchronous value replacement during a keyboard gesture. Both modes detach safely during a rail press. The React capture records a failed focus call on the removed handle."
         },
         {
+          "id": "owner-root-lifetime",
+          "title": "Slider root refs and range drags through owner prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/reference/ant-design-slider-root-reference.json",
+            "tests/browser/fixtures/SliderRootFixture.svelte",
+            "tests/browser/slider/slider-root.spec.ts",
+            "tests/browser/form/form-dom.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two matching UMD 6.6.8 captures cover element identity and focus/blur in single and range, including repeated real pointer moves after a range rail or handle callback synchronously replaces the model. Svelte uses the mounted root for range geometry, native form reset, and the public ref. The bound-ref scenarios leave bind:nativeElement unset. Form.getFieldInstance retains the same Slider ref and native root through updates when the consumer omits bind:ref."
+        },
+        {
           "id": "native-adapter",
           "title": "Boundary between native controls and the React event and instance API",
           "state": "partial",

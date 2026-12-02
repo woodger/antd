@@ -1983,6 +1983,11 @@
     "root": "slider-owner-fixture"
   },
   {
+    "id": "slider-root",
+    "module": "./SliderRootFixture.svelte",
+    "root": "slider-root-fixture"
+  },
+  {
     "id": "slider-prefix",
     "module": "./SliderPrefixFixtures.svelte",
     "root": "slider-prefix-fixture"

@@ -37,7 +37,18 @@
   const componentTheme = useComponentTheme('Slider');
   const internal = useSliderInternal();
   const form = useForm();
-  const field = useFormField(() => ref);
+  // The mounted root outlives updates to the optional nativeElement binding.
+  let root = $state<HTMLDivElement>();
+  // Form and a reactive bind:ref share the same proxy for the lifetime of the control.
+  const controlRef = $state({
+    get nativeElement() { return root; },
+    focus: () => { if (mounted) inputs[0]?.focus(); },
+    blur: () => {
+      const element = root?.ownerDocument.activeElement;
+      if (element instanceof HTMLElement && root?.contains(element)) element.blur();
+    }
+  });
+  const field = useFormField(() => controlRef);
   const initialDefault = untrack(() => props.defaultValue);
   const autoFocus = untrack(() => props.autoFocus ?? props.autofocus);
   let inputs = $state<HTMLInputElement[]>([]);
@@ -255,10 +266,11 @@
       rawValues: origin, draggingIndex: index, draggingValue: origin[index]
     });
     gesture = connectSliderRangeDrag(event.currentTarget as HTMLElement, event, move => {
-      if (!nativeElement) {
+      const node = root;
+      if (!node) {
         return;
       }
-      const rect = nativeElement.getBoundingClientRect();
+      const rect = node.getBoundingClientRect();
       const x = move.pageX - startX;
       const y = move.pageY - startY;
       const vertical = startDirection === 'btt' || startDirection === 'ttb';
@@ -331,7 +343,7 @@
     if (event) {
       if (!mounted) return;
 
-      (nativeElement?.ownerDocument.activeElement as HTMLElement | null)?.blur?.();
+      (root?.ownerDocument.activeElement as HTMLElement | null)?.blur?.();
       if (!mounted) return;
 
       focusIndex(focus);
@@ -344,11 +356,12 @@
   }
 
   function handleRootPointer(event: PointerEvent) {
-    if (event.defaultPrevented) {
+    const node = root;
+    if (event.defaultPrevented || !node) {
       return;
     }
     event.preventDefault();
-    const rect = nativeElement!.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();
     const ratio = direction === 'rtl' ? (rect.right - event.clientX) / rect.width
       : direction === 'btt' ? (rect.bottom - event.clientY) / rect.height
       : direction === 'ttb' ? (event.clientY - rect.top) / rect.height
@@ -475,8 +488,8 @@
   }
 
   function handleReset(event: Event) {
-    const owner = props.form == null ? nativeElement?.closest('form')
-      : nativeElement?.ownerDocument.getElementById(props.form);
+    const owner = props.form == null ? root?.closest('form')
+      : root?.ownerDocument.getElementById(props.form);
     if (event.target !== owner || owner?.nodeName !== 'FORM') {
       return;
     }
@@ -493,16 +506,14 @@
 
   onMount(() => {
     mounted = true;
-    ref = {
-      get nativeElement() { return nativeElement; },
-      focus: () => { if (mounted) inputs[0]?.focus(); },
-      blur: () => {
-        const element = nativeElement?.ownerDocument.activeElement;
-        if (element instanceof HTMLElement && nativeElement?.contains(element)) element.blur();
-      }
-    };
+    ref = controlRef;
     if (autoFocus) inputs[0]?.focus();
   });
+
+  function setRoot(node: HTMLDivElement | undefined) {
+    root = node;
+    nativeElement = node;
+  }
 
   onDestroy(() => {
     mounted = false;
@@ -597,7 +608,7 @@
 </style>
 
 <svelte:document onreset={handleReset} />
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions (The root routes the original click and drag along the track.) --><div bind:this={nativeElement} class={[prefixCls, 'ant-slider-css-var', componentTheme.className, 'range-root',
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions (The root routes the original click and drag along the track.) --><div bind:this={() => root, setRoot} class={[prefixCls, 'ant-slider-css-var', componentTheme.className, 'range-root',
   `${prefixCls}-${orientation}`, (internal?.direction ?? config.direction) === 'rtl' && `${prefixCls}-rtl`,
   disabledState[0] && `${prefixCls}-disabled`, marks.length && `${prefixCls}-with-marks`,
   locked && `${prefixCls}-lock`, props.class, config.slider?.class, props.rootClassName, classNames.root]}

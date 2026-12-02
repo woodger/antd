@@ -100,13 +100,17 @@
     ...attributes
   } = $derived(props);
   const initialAutoFocus = untrack(() => autoFocus ?? props.autofocus);
+  // The mounted root outlives updates to the optional nativeElement binding.
+  let root = $state<HTMLDivElement>();
+  // Form and a reactive bind:ref share the same proxy for the lifetime of the control.
+  const controlRef = $state({
+    get nativeElement() { return root; },
+    focus: () => control?.focus(),
+    blur: () => control?.blur()
+  });
 
   onMount(() => {
-    ref = {
-      get nativeElement() { return nativeElement; },
-      focus: () => control?.focus(),
-      blur: () => control?.blur()
-    };
+    ref = controlRef;
     if (initialAutoFocus) control?.focus();
     return () => { ref = undefined; };
   });
@@ -114,7 +118,7 @@
   const config = useConfig();
   const componentTheme = useComponentTheme('Slider');
   const form = useForm();
-  const field = useFormField(() => ref);
+  const field = useFormField(() => controlRef);
   const initialDefault = untrack(() => defaultValue);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   let control = $state<HTMLInputElement>();
@@ -210,6 +214,11 @@
       ? config.direction === 'rtl' ? 'left' : 'right'
       : 'top')
   );
+
+  function setRoot(node: HTMLDivElement | undefined) {
+    root = node;
+    nativeElement = node;
+  }
 
   function runtime() {
     return {
@@ -581,7 +590,7 @@
 <svelte:document onreset={handleReset} />
 <svelte:window onpointerup={handlePointerup} onpointercancel={handlePointercancel} />
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefix}`} />{/if}<div bind:this={nativeElement} class={[
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefix}`} />{/if}<div bind:this={() => root, setRoot} class={[
     prefix,
     (componentTheme.className || hasDecorations || customPrefix) && 'ant-slider-css-var',
     componentTheme.className,
