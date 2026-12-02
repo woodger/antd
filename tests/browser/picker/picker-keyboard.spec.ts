@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test';
+import calendarRangeReference from '../../reference/ant-design-calendar-range-keyboard-reference.json'
+  with { type: 'json' };
 import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
 import clockReference from '../../reference/ant-design-time-picker-keyboard-reference.json'
   with { type: 'json' };
@@ -13,7 +15,8 @@ test.use({
 });
 
 const samples = [
-  ...reference.samples, ...timeRangeReference.samples, ...clockReference.samples.filter(
+  ...reference.samples, ...calendarRangeReference.samples, ...timeRangeReference.samples,
+  ...clockReference.samples.filter(
     ({ profile }) => !profile.multiple
   )
 ];
@@ -93,17 +96,19 @@ function expectedFrame(id: string, frame: Frame) {
 
 for (const { profile, frames } of samples) {
   test(`Picker keyboard callbacks follow React for ${profile.id}`, async ({ page }) => {
-    await open(page, profile.id);
-    const editor = page.locator('#probe-start');
-    const original = await editor.elementHandle();
+    const textarea = 'textarea' in profile && profile.textarea;
+    await open(page, profile.id, textarea);
+    const editors = page.locator('#probe-start, #probe-end');
+    const original = await editors.elementHandles();
     const events: unknown[][] = [];
     const clockRange = 'time' in profile && profile.time && 'range' in profile && profile.range;
     const clockEditor = 'clock' in profile && profile.clock;
+    const changesOwner = 'reaction' in profile;
 
     for (const frame of frames) {
       await test.step(frame.step.join(' '), async () => {
         await act(page, frame.step);
-        if ((clockRange || clockEditor) && frame.step[0] === 'key') {
+        if ((clockRange || clockEditor || changesOwner) && frame.step[0] === 'key') {
           // Match the reference's sampling window for deferred focus and open requests.
           await page.evaluate(async () => {
             for (let frame = 0; frame < 5; frame++) await new Promise(requestAnimationFrame);
@@ -117,10 +122,14 @@ for (const { profile, frames } of samples) {
     }
 
     if ('reaction' in profile && profile.reaction === 'remove') {
-      await expect(editor).toHaveCount(0);
+      await expect(editors).toHaveCount(0);
     }
     else {
-      expect(await editor.evaluate((node, previous) => node === previous, original)).toBe(true);
+      await expect(editors).toHaveCount(original.length);
+      for (const [index, editor] of original.entries()) {
+        expect(await editors.nth(index).evaluate((node, original) => node === original, editor))
+          .toBe(true);
+      }
     }
   });
 }
@@ -183,6 +192,22 @@ test('Time range native key cancellation prevents confirmation and retains the e
     events: [
       ['open', true], ['calendar', ['11:15:00', '18:00:00'], 'start'],
       ['native', 'Enter', 'probe-start', 'input', false, '11:15:00', 0, 1, false]
+    ]
+  });
+});
+
+test('Calendar range reports native cancellation without confirming the edited endpoint', async ({ page }) => {
+  await open(page, 'range-enter-cancel', true);
+  await act(page, ['click', 'start']);
+  await act(page, ['fill', 'start', '2024-06-20']);
+  await act(page, ['key', 'start', 'Enter']);
+
+  await expect.poll(() => readFrame(page)).toEqual({
+    focused: 'probe-start', open: true, values: ['2024-06-20', '2024-06-22'],
+    events: [
+      ['open', true], ['calendar', ['2024-06-20', '2024-06-22'], 'start'],
+      ['native', 'Enter', 'probe-start', 'input', false, '2024-06-20', 0, 1, false],
+      ['key', 'Enter', 'probe-start', 'input', true, '2024-06-20', 0, 1, false]
     ]
   });
 });

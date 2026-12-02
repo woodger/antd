@@ -1,4 +1,4 @@
-// Records the keyboard events from the public clock editors in the pinned React bundle.
+// Records keyboard events from the public calendar and clock editors in the pinned React bundle.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -16,6 +16,12 @@ const enter = [
   ['click', 'start'], ['fill', 'start', '11:15:00'], ['key', 'start', 'Enter'],
   ['fill', 'end', '19:45:00'], ['key', 'end', 'Enter']
 ];
+const enterHeldClockRange = [
+  ['focus', 'end'], ['fill', 'end', '19:45:00'], ['key', 'end', 'Enter']
+];
+const escapeClockRange = [
+  ['click', 'start'], ['fill', 'start', '11:15:00'], ['key', 'start', 'Escape']
+];
 const rangeProfiles = [
   { id: 'time-range-enter', steps: enter },
   { id: 'time-range-enter-cancel', prevent: 'Enter', steps: enter },
@@ -30,15 +36,22 @@ const rangeProfiles = [
   { id: 'time-range-invalid-enter', steps: [
     ['click', 'end'], ['fill', 'end', '25:00:00'], ['key', 'end', 'Enter']
   ] },
-  { id: 'time-range-escape', prevent: 'Escape', steps: [
-    ['click', 'start'], ['fill', 'start', '11:15:00'], ['key', 'start', 'Escape']
-  ] },
+  { id: 'time-range-escape', prevent: 'Escape', steps: escapeClockRange },
   { id: 'time-range-tab', needConfirm: false, steps: enter.map(step =>
     step[0] === 'key' ? ['key', step[1], 'Tab'] : step) },
   { id: 'time-range-mask-enter', mask: true, steps: [
     ['focus', 'start'], ['key', 'start', 'ArrowUp'], ['key', 'start', 'Enter'],
     ['key', 'end', 'ArrowUp'], ['key', 'end', 'Enter']
-  ] }
+  ] },
+  { id: 'time-range-held-enter-remove', open: false, disabledStart: true, reaction: 'remove',
+    steps: enterHeldClockRange },
+  { id: 'time-range-held-enter-remove-cancel', open: false, disabledStart: true, reaction: 'remove',
+    prevent: 'Enter', steps: enterHeldClockRange },
+  { id: 'time-range-escape-replace', reaction: 'replace', reactionWhen: 'rollback', steps: [
+    ...escapeClockRange, ['key', 'start', 'F2']
+  ] },
+  { id: 'time-range-escape-remove', reaction: 'remove', reactionWhen: 'rollback',
+    steps: escapeClockRange }
 ];
 const editClock = [['click', 'start'], ['fill', 'start', '11:15:00']];
 const enterClock = [...editClock, ['key', 'start', 'Enter']];
@@ -66,6 +79,43 @@ const clockProfiles = [
     ['holder', 'start'], ['key', 'start', 'Enter'], ['key', 'start', 'Escape']
   ] }
 ];
+const editDate = [['click', 'start'], ['fill', 'start', '2024-06-20']];
+const enterCalendarRange = [
+  ...editDate, ['key', 'start', 'Enter'], ['focus', 'end'],
+  ['fill', 'end', '2024-06-27'], ['key', 'end', 'Enter']
+];
+const tabCalendarRange = enterCalendarRange.map(step =>
+  step[0] === 'key' ? ['key', step[1], 'Tab'] : step);
+const escapeCalendarRange = [...editDate, ['key', 'start', 'Escape']];
+const calendarProfiles = [
+  { id: 'calendar-range-enter-replace', reaction: 'replace', steps: [
+    ...enterCalendarRange, ['key', 'end', 'F2']
+  ] },
+  { id: 'calendar-range-enter-remove', reaction: 'remove', steps: enterCalendarRange },
+  { id: 'calendar-range-textarea-tab-replace', textarea: true, reaction: 'replace', steps: [
+    ...tabCalendarRange, ['focus', 'end'], ['key', 'end', 'F2']
+  ] },
+  { id: 'calendar-range-tab-remove', reaction: 'remove', steps: tabCalendarRange },
+  { id: 'calendar-range-escape-replace', reaction: 'replace', reactionWhen: 'rollback', steps: [
+    ...escapeCalendarRange, ['key', 'start', 'F2']
+  ] },
+  { id: 'calendar-range-escape-remove', reaction: 'remove', reactionWhen: 'rollback',
+    steps: escapeCalendarRange },
+  { id: 'calendar-range-key-remove', reaction: 'remove', reactionWhen: 'Escape',
+    steps: escapeCalendarRange },
+  { id: 'calendar-range-held-enter-remove', open: false, disabledStart: true,
+    reaction: 'remove', steps: [
+      ['focus', 'end'], ['fill', 'end', '2024-06-27'], ['key', 'end', 'Enter']
+    ] },
+  { id: 'calendar-range-mask-enter-replace', mask: true, disabledStart: true,
+    reaction: 'replace', steps: [
+      ['focus', 'end'], ['key', 'end', 'ArrowUp'], ['key', 'end', 'Enter'], ['key', 'end', 'F2']
+    ] },
+  { id: 'calendar-range-datetime-enter-replace', showTime: true, reaction: 'replace', steps: [
+    ['click', 'start'], ['fill', 'start', '2024-06-20 18:14:15'], ['key', 'start', 'Tab'],
+    ['fill', 'end', '2024-06-27 19:15:16'], ['key', 'end', 'Enter']
+  ] }
+];
 
 /** Checks the bytes of the official archive and its script before using the bundle. */
 function readBundle({ name, member, sha256, scriptSha256 }) {
@@ -81,7 +131,7 @@ function hash(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
-/** Mounts a fresh owner so every profile starts with its original clock values. */
+/** Mounts a fresh owner with the original values for the calendar or clock editor. */
 async function mount(page, scripts, profile) {
   await page.goto('about:blank');
   await page.setContent('<div id="root"></div>');
@@ -90,7 +140,8 @@ async function mount(page, scripts, profile) {
     const { antd, dayjs, React, ReactDOM } = window;
     const { createElement: h, useState } = React;
     const events = [];
-    const Family = profile.dateMode || profile.dateMember ? antd.DatePicker : antd.TimePicker;
+    const Family = !profile.time || profile.dateMode || profile.dateMember
+      ? antd.DatePicker : antd.TimePicker;
     let Picker = Family;
     if (profile.range) {
       Picker = Family.RangePicker;
@@ -98,31 +149,49 @@ async function mount(page, scripts, profile) {
     else if (profile.dateMember) {
       Picker = Family.TimePicker;
     }
-    const values = [dayjs('2024-06-19 10:00:00'), dayjs('2024-06-19 18:00:00')];
+    const values = profile.time
+      ? [dayjs('2024-06-19 10:00:00'), dayjs('2024-06-19 18:00:00')]
+      : [dayjs('2024-06-19 15:26:37'), dayjs('2024-06-22 17:28:39')];
     const defaultValue = profile.range || profile.multiple ? values : values[0];
     const id = profile.range ? { start: 'probe-start', end: 'probe-end' } : 'probe-start';
-    const format = profile.mask ? { format: 'HH:mm:ss', type: 'mask' } : 'HH:mm:ss';
+    const textFormat = profile.time ? 'HH:mm:ss'
+      : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD';
+    const initialTexts = values.map(value => value.format(textFormat));
+    const format = profile.mask ? { format: textFormat, type: 'mask' } : textFormat;
     window.takeRangeKeys = () => events.splice(0);
 
-    /** Changes the consumer synchronously when the confirmed value reaches its owner. */
+    /** Changes the owner before the picker finishes delivering the current event. */
     function Fixture() {
       const [revision, setRevision] = useState(0);
       const [mounted, setMounted] = useState(true);
+
+      /** Applies the configured reaction on the event selected by the profile. */
+      function reactToEvent(event) {
+        if (event !== (profile.reactionWhen ?? 'change')) return;
+        if (profile.reaction === 'replace') ReactDOM.flushSync(() => setRevision(1));
+        if (profile.reaction === 'remove') ReactDOM.flushSync(() => setMounted(false));
+      }
+
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         h('form', { onSubmit: event => { event.preventDefault(); events.push(['submit']); } },
           mounted && h(Picker, {
             id, defaultValue, format, multiple: profile.multiple,
             picker: profile.dateMode ? 'time' : undefined,
+            showTime: profile.showTime, disabled: profile.disabledStart ? [true, false] : undefined,
             open: profile.open, needConfirm: profile.needConfirm,
             previewValue: profile.multiple ? false : undefined,
             components: profile.textarea ? { input: 'textarea' } : undefined,
             panelRender: panel => h('div', { id: 'probe-panel' }, panel),
-            onCalendarChange: (_, text, info) => events.push(['calendar', text, info.range ?? null]),
+            onCalendarChange: (_, text, info) => {
+              events.push(['calendar', text, info.range ?? null]);
+              const rollback = profile.reactionWhen === 'rollback' && Array.isArray(text)
+                && text[0] === initialTexts[0] && text[1] === initialTexts[1];
+              if (rollback) reactToEvent('rollback');
+            },
             onOpenChange: open => events.push(['open', open]),
             onChange: (_, text) => {
               events.push(['change', text]);
-              if (profile.reaction === 'replace') ReactDOM.flushSync(() => setRevision(1));
-              if (profile.reaction === 'remove') ReactDOM.flushSync(() => setMounted(false));
+              reactToEvent('change');
             },
             onKeyDown: (...args) => {
               const [event] = args;
@@ -130,6 +199,7 @@ async function mount(page, scripts, profile) {
               events.push(['key', event.key, input.id, input.localName, event.defaultPrevented,
                 input.value, revision, args.length, event.nativeEvent.isComposing]);
               if (event.key === profile.prevent) event.preventDefault();
+              reactToEvent(event.key);
             }
           }),
           h('button', { id: 'probe-outside', type: 'button' }, 'Outside')));
@@ -172,7 +242,8 @@ async function recordFrame(page, profile, step) {
 
 const output = process.argv[2];
 const group = process.argv[3] ?? 'range';
-assert.ok(output && ['range', 'clock'].includes(group), 'Pass the output JSON path and range or clock');
+const groups = { range: rangeProfiles, clock: clockProfiles, calendar: calendarProfiles };
+assert.ok(output && Object.hasOwn(groups, group), 'Pass the output path and range, clock, or calendar');
 const [react, reactDOM, antd] = pinned.archives.map(readBundle);
 const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
 assert.equal(hash(dayjs), dayjsPin.sha256);
@@ -192,9 +263,9 @@ try {
     if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text());
   });
   const samples = [];
-  const profiles = group === 'range' ? rangeProfiles : clockProfiles;
-  for (const { steps, ...profile } of profiles) {
-    const options = { ...profile, [group]: true, time: true };
+  for (const { steps, ...profile } of groups[group]) {
+    const options = group === 'calendar' ? { ...profile, range: true }
+      : { ...profile, [group]: true, time: true };
     await mount(page, [react, reactDOM, dayjs, antd], options);
     const frames = [];
     for (const step of [['initial', 'start'], ...steps]) {

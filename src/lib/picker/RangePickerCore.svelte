@@ -407,8 +407,13 @@
     };
   });
   let renderedPanel = $derived(readPanelView());
+  let escapeEditorTexts = $state.raw<[string, string]>();
   let displayedTexts = $derived.by(() => {
-    const pair = presetHover && previewValue ? dateTexts(presetHover) : [...texts];
+    if (escapeEditorTexts) {
+      return escapeEditorTexts;
+    }
+
+    const pair: [string, string] = presetHover && previewValue ? dateTexts(presetHover) : [...texts];
     if (hover && previewValue)
       pair[active] = formatPicker(hover, lang.locale, formats);
     return pair;
@@ -1883,20 +1888,31 @@
     index: number
   ) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
-      if (time) {
-        return clockEditorKey(time, event, index, maskKey);
-      }
-      if (isPickerInputEvent(event)) {
-        onkeydown?.(event);
-      }
-      if (event.defaultPrevented || event.isComposing || blocked[index]) {
-        onKeyDown?.(event);
-        return false;
-      }
-      void keyboardAction(event, index, maskKey);
-      return true;
+      return time ? clockEditorKey(time, event, index, maskKey)
+        : calendarEditorKey(event, index, maskKey);
     };
     if (!maskInputs[index].keydown(event, shared)) shared(event);
+  }
+
+  /** Captures the calendar handler after the native gate and before any picker action. */
+  function calendarEditorKey(
+    event: PickerEditorEvent<KeyboardEvent>,
+    index: number,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const retained = onKeyDown;
+    if (isPickerInputEvent(event)) {
+      onkeydown?.(event);
+    }
+
+    const notify = (destroyed ? retained : onKeyDown)?.bind(callbackOwner);
+    if (destroyed || event.defaultPrevented || event.isComposing || blocked[index]) {
+      notify?.(event);
+      return false;
+    }
+
+    void calendarEditorAction(event, index, notify, maskKey);
+    return !destroyed;
   }
 
   /** Retains the clock editor's handler across confirmation, including owner removal. */
@@ -1927,12 +1943,7 @@
       return !destroyed;
     }
     if (event.key === 'Escape') {
-      const close = captureClose();
-      send(active, 'esc');
-      notify?.(event);
-      event.preventDefault();
-      event.stopPropagation();
-      completeClose(close);
+      cancelRangeOnEscape(event, active, notify);
       return false;
     }
     if (event.key === 'Tab') {
@@ -1962,10 +1973,7 @@
       send(index, 'keyboard-submit');
     }
 
-    notify?.(event);
-    const openPanel = !opened && !event.defaultPrevented;
-    event.preventDefault();
-    if (!destroyed && openPanel) requestOpen(true);
+    completeRangeEnter(event, notify, opened);
   }
 
   /** Moves keyboard focus into the mounted clock or its authored replacement. */
@@ -1990,44 +1998,45 @@
     button?.focus();
   }
 
-  async function keyboardAction(
+  async function calendarEditorAction(
     event: PickerEditorEvent<KeyboardEvent>,
     index: number,
+    notify: typeof onKeyDown,
     maskKey?: PickerMaskSharedKey
   ) {
     if (event.key === 'Escape') {
-      send(index, 'esc');
-      onKeyDown?.(event);
-      event.preventDefault();
-      event.stopPropagation();
-      requestOpen(false);
+      cancelRangeOnEscape(event, index, notify);
       return;
     }
     if (event.key === 'Enter') {
-      confirmRangeOnEnter(event, index, maskKey);
+      confirmRangeOnEnter(event, index, notify, maskKey);
       return;
     }
     if (event.key === 'Tab') {
       if (!inputInvalid(index)) {
         send(index, 'keyboard-submit-weak');
       }
-      onKeyDown?.(event);
+      notify?.(event);
       return;
     }
 
-    onKeyDown?.(event);
-    if (!event.defaultPrevented && event.key === 'ArrowDown' && !maskKey
+    notify?.(event);
+    if (!destroyed && !event.defaultPrevented && event.key === 'ArrowDown' && !maskKey
       && (picker === 'date' || providedMode !== undefined)) {
       event.preventDefault();
       requestOpen(true);
       await tick();
-      focusPickerPanel(popup, mode, dates.formatKey(view, 'YYYY-MM-DD', lang.locale));
+      if (!destroyed) {
+        const date = dates.formatKey(view, 'YYYY-MM-DD', lang.locale);
+        focusPickerPanel(popup, mode, date);
+      }
     }
   }
   /** Submits before reporting Enter. Forward focus is independent of the fallback open. */
   function confirmRangeOnEnter(
     event: PickerEditorEvent<KeyboardEvent>,
     index: number,
+    notify: typeof onKeyDown,
     maskKey?: PickerMaskSharedKey
   ) {
     const opened = visible;
@@ -2036,7 +2045,7 @@
       focused = true;
       applyRangeAction(index, 'field-switch');
     }
-    if ((!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
+    if (!destroyed && (!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
       const validText = opened || maskKey?.enterValid
         || parseFieldInput(event.currentTarget.value, calendar[index]);
       if (validText) {
@@ -2044,14 +2053,42 @@
       }
     }
 
-    onKeyDown?.(event);
+    completeRangeEnter(event, notify, opened);
+    focusNextRangeField(heldClosed);
+  }
+
+  /** The Enter that began in a closed editor can still request opening after owner removal. */
+  function completeRangeEnter(
+    event: PickerEditorEvent<KeyboardEvent>, notify: typeof onKeyDown, opened: boolean
+  ) {
+    notify?.(event);
     const openPanel = !opened && !event.defaultPrevented;
     event.preventDefault();
     if (openPanel) {
-      requestOpen(true);
+      completeEditorOpen();
     }
-    focusNextRangeField(heldClosed);
   }
+
+  /** Keeps the DOM draft readable during Escape even if the rollback flushes the owner. */
+  function cancelRangeOnEscape(
+    event: PickerEditorEvent<KeyboardEvent>, index: number, notify: typeof onKeyDown
+  ) {
+    const close = captureClose();
+    const previousTexts = escapeEditorTexts;
+    escapeEditorTexts = displayedTexts;
+    try {
+      send(index, 'esc');
+      notify?.(event);
+    }
+    finally {
+      escapeEditorTexts = previousTexts;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    completeClose(close);
+  }
+
   /** Clearing the selection cannot reopen the panel through the selector. */
   function clear(event: MouseEvent) {
     event.stopPropagation();

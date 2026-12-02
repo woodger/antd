@@ -46,12 +46,14 @@ that choice can reopen the second panel as in upstream useFocusLock.
 process confirmation before reporting the key. The final confirmation can
 emit `onChange` and request closure before the initiating key handler runs,
 including when the owner replaces the handler or removes the picker.
-Escape rolls back the draft, reports the key, and requests closure.
+Escape publishes the rollback, reports the key with the draft text still in
+the editor, and requests closure.
 
 Calling `event.preventDefault()` in `onKeyDown` cancels the fallback open
-when Enter starts with a closed panel. Moving focus after endpoint
-confirmation can make its own open request. The native input's `onkeydown`
-takes precedence when supplied and can cancel the picker action itself.
+when Enter starts with a closed panel, including when confirmation removes the
+picker. Moving focus after endpoint confirmation can make its own open request.
+The native input's `onkeydown` takes precedence when supplied and can cancel
+the picker action itself.
 Keys during composition are reported without confirming or closing the range.
 [React keyboard measurements](../../../tests/reference/ant-design-time-range-keyboard-reference.json)
 

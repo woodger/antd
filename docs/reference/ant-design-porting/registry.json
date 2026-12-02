@@ -8657,12 +8657,14 @@
             "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-keyboard-reference.json",
+            "tests/reference/ant-design-calendar-range-keyboard-reference.json",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
             "tests/browser/picker/picker-keyboard.spec.ts",
             "tests/package/picker/picker-keyboard.ssr.test.ts",
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Ten additional calendar range profiles with 59 frames verify the initiating handler across synchronous replacement or removal, including datetime, masked, and authored textarea editors. Escape still exposes the draft text during the key callback. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
         },
         {
           "id": "panel-date-ownership",
@@ -16198,7 +16200,7 @@
             "tests/browser/picker/picker-keyboard.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Two identical Ant Design 6.6.8 captures cover 12 profiles and 59 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure. Enter while held closed records the key's fallback request and the focus transition's independent request. Cancellation suppresses only the fallback. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+          "note": "Two identical Ant Design 6.6.8 captures cover 16 profiles and 76 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure with the original draft text still in the editor. Enter while held closed records the key's fallback request and the focus transition's independent request. The fallback can run after the editor is removed and cancellation suppresses it. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
         },
         {
           "id": "clock-editor-validation",

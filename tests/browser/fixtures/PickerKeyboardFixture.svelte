@@ -11,7 +11,9 @@
     clock?: boolean;
     dateMode?: boolean;
     dateMember?: boolean;
+    disabledStart?: boolean;
     reaction?: string;
+    reactionWhen?: string;
     needConfirm?: boolean;
     prevent?: string;
   }
@@ -66,6 +68,9 @@
     if (event.key === profile.prevent) {
       event.preventDefault();
     }
+    if (name === 'key') {
+      reactToEvent(event.key);
+    }
   }
 
   function onNativeKey(event: KeyboardEvent) {
@@ -74,6 +79,12 @@
 
   function change(_value: unknown, text: unknown) {
     record('change', text);
+    reactToEvent('change');
+  }
+
+  /** Applies the configured owner reaction during the selected callback. */
+  function reactToEvent(event: string) {
+    if (event !== (profile.reactionWhen ?? 'change')) return;
     if (profile.reaction === 'replace') flushSync(() => { version = 1; });
     if (profile.reaction === 'remove') flushSync(() => { mounted = false; });
   }
@@ -82,6 +93,11 @@
     _value: unknown, text: unknown, info: { range?: RangePickerPart; source?: string; }
   ) {
     record('calendar', text, info.range ?? null);
+    if (profile.reactionWhen !== 'rollback' || !Array.isArray(text)) return;
+    const initialTexts = profile.time ? ['10:00:00', '18:00:00'] : ['2024-06-19', '2024-06-22'];
+    if (text[0] === initialTexts[0] && text[1] === initialTexts[1]) {
+      reactToEvent('rollback');
+    }
   }
 
   function openChange(open: boolean) {
@@ -111,16 +127,21 @@
           {#if profile.dateMode}
             <DatePicker.RangePicker {...common} picker="time" {panelRender}
               id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
-              needConfirm={profile.needConfirm} />
+              needConfirm={profile.needConfirm}
+              disabled={profile.disabledStart ? [true, false] : undefined} />
           {:else}
             <TimeRangePicker {...common} {panelRender}
               id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
-              needConfirm={profile.needConfirm} />
+              needConfirm={profile.needConfirm}
+              disabled={profile.disabledStart ? [true, false] : undefined} />
           {/if}
         {/if}
       {:else if profile.range}
-        <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
-          defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined} />
+        {#if mounted}
+          <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
+            defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined}
+            disabled={profile.disabledStart ? [true, false] : undefined} />
+        {/if}
       {:else if profile.clock}
         {#if mounted}
           {#if profile.multiple}

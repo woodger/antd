@@ -1,0 +1,1466 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "date": "2024-06-19T16:00:00Z",
+    "viewport": {
+      "width": 1050,
+      "height": 800
+    },
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "browser": "158.0.8127.88"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "calendar-range-enter-replace",
+        "reaction": "replace",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "F2"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-enter-remove",
+        "reaction": "remove",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-textarea-tab-replace",
+        "textarea": true,
+        "reaction": "replace",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-end",
+              "textarea",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "F2"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-end",
+              "textarea",
+              false,
+              "2024-06-27",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-tab-remove",
+        "reaction": "remove",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Tab"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-escape-replace",
+        "reaction": "replace",
+        "reactionWhen": "rollback",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2024-06-22"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-escape-remove",
+        "reaction": "remove",
+        "reactionWhen": "rollback",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2024-06-22"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-key-remove",
+        "reaction": "remove",
+        "reactionWhen": "Escape",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20",
+            "2024-06-22"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20",
+                "2024-06-22"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2024-06-22"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-held-enter-remove",
+        "open": false,
+        "disabledStart": true,
+        "reaction": "remove",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-27"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2024-06-27"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-19",
+                "2024-06-27"
+              ]
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-mask-enter-replace",
+        "mask": true,
+        "disabledStart": true,
+        "reaction": "replace",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2024-06-22"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "ArrowUp"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-19",
+            "2025-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-22",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19",
+                "2025-06-22"
+              ],
+              "end"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2025-06-22"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-19",
+                "2025-06-22"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2025-06-22",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "F2"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-19",
+            "2025-06-22"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-end",
+              "input",
+              false,
+              "2025-06-22",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "calendar-range-datetime-enter-replace",
+        "showTime": true,
+        "reaction": "replace",
+        "range": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19 15:26:37",
+            "2024-06-22 17:28:39"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19 15:26:37",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20 18:14:15"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-22 17:28:39"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-22 17:28:39"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20 18:14:15",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "2024-06-27 19:15:16"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-27 19:15:16"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-27 19:15:16"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "2024-06-20 18:14:15",
+            "2024-06-27 19:15:16"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "2024-06-20 18:14:15",
+                "2024-06-27 19:15:16"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "2024-06-27 19:15:16",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostics": []
+}

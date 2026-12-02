@@ -131,11 +131,17 @@ supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 `autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
 and `autoComplete`. [Editor options](date-picker.md#editor-options)
 
-`onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
-a valid endpoint and move focus to the next one. That focus transfer can open a
+`onKeyDown(event)` reports keys from either calendar editor. Enter and Tab can
+confirm a valid endpoint before reporting the key. The initiating handler
+receives that key even if confirmation replaces the handler or removes the
+picker. Escape publishes the rollback, reports the key with the draft text
+still in the editor, and requests closure.
+
+Enter can move focus to the next endpoint. That focus transfer can open a
 closed range even when the handler cancels the key's browser default. When the
 owner holds `open={false}`, cancellation removes the key's opening request and
 preserves the separate request from a confirmed focus transfer.
+[React range keyboard measurements](../../../tests/reference/ant-design-calendar-range-keyboard-reference.json)
 [Editor keyboard callbacks](date-picker.md#editor-keyboard-callbacks)
 
 Clicking the selector, including its separator or suffix, keeps the focused
