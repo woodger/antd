@@ -1276,6 +1276,11 @@
     "root": "calendar-fixture"
   },
   {
+    "id": "calendar-owner",
+    "module": "./CalendarOwnerFixture.svelte",
+    "root": "calendar-owner-fixture"
+  },
+  {
     "id": "calendar-theme",
     "module": "./CalendarThemeFixtures.svelte",
     "root": "calendar-theme-fixture"

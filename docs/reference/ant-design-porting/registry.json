@@ -20181,6 +20181,20 @@
           "note": "Value/mode props + callbacks, начальные defaultValue/getNow/month, очистка при controlled release; отдельный pickerValue при отклонённом value. Порядок panel/change/select и date/month/year/customize sources сохранены; time/milliseconds/UTC не нормализуются. Это объём текущего этапа, не полный API React и его зависимостей."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Обработчики Calendar при синхронной замене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/calendar/CalendarCore.svelte",
+            "tests/reference/ant-design-calendar-owner-reference.json",
+            "tests/browser/fixtures/CalendarOwnerFixture.svelte",
+            "tests/browser/calendar/calendar-owner.spec.ts",
+            "docs/reference/components/calendar.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-picker 1.12.2 дают 11 профилей и 16 действий. Проверены замена и добавление обработчиков, синхронная подмена value и mode, удаление Calendar, выбор даты и месяца в сетке, год в стандартном заголовке, пользовательский headerRender и переключатель режима. Исходные обработчики завершают выбор в порядке panel → change → select с теми же timestamp и source. После клика по ячейке сетка следует выбранной дате, а заголовок отображает текущий value. Новый выбор использует обновлённые обработчики."
+        },
+        {
           "id": "ranges-header",
           "title": "ValidRange, disabledDate, year/month Select и RadioButton header",
           "state": "supported",

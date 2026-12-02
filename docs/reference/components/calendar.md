@@ -38,6 +38,13 @@ uses the shared Day.js adapter without application-level serialization
 or normalization. UTC, timezone offset, time, and milliseconds are
 covered by tests.
 
+A selection keeps its original callbacks through synchronous prop
+updates and unmount. If a callback supplies a different `value`
+during a grid selection, the header reflects that value and the grid
+follows the clicked cell after the callbacks finish.
+[React measurements](../../../tests/reference/ant-design-calendar-owner-reference.json) ·
+[Chromium](../../../tests/browser/calendar/calendar-owner.spec.ts)
+
 `validRange` compares full timestamps inclusively before calling
 `disabledDate`. Whether a month is disabled is calculated from its
 first and last days with their time preserved. Dates within the month
