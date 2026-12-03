@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import reference from '../../browser/fixtures/ant-design-layout-prefix-reference.json';
 import sections from '../../browser/fixtures/ant-design-layout-section-prefix-observation.json';
 import LayoutPrefixFixtures from '../../browser/fixtures/LayoutPrefixFixtures.svelte';
+import SiderIconPrefixFixtures from '../../browser/fixtures/SiderIconPrefixFixtures.svelte';
 import type { LayoutConfigSample } from '../../browser/fixtures/layout-config-cases';
 
 describe('Layout and Sider local prefix public package', () => {
@@ -61,5 +62,16 @@ describe('Layout and Sider local prefix public package', () => {
     expect(body).toContain('sidebar-zero-width-trigger');
     expect(body).toMatch(/sidebar-children[^>]* inert/);
     expect(body).toContain('aria-expanded="false"');
+  });
+
+  it('renders the stock Sider controls with their icon namespace and provider nonce', () => {
+    const { body, head } = render(SiderIconPrefixFixtures);
+
+    expect(body).toMatch(/class="glyph glyph-left\b/);
+    expect(body).toMatch(/class="glyph glyph-right\b/);
+    expect(body).toMatch(/class="glyph glyph-bars\b/);
+    expect(body).toContain('data-authored-sider-icon');
+    expect(body).toContain('aria-expanded="false"');
+    expect(head).toMatch(/data-ant-svelte-theme="icon-prefix:glyph"[^>]*nonce="sider-icon-nonce"/);
   });
 });

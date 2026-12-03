@@ -1944,6 +1944,22 @@
           "note": "Trigger — нативная кнопка; trigger Snippet содержит пассивное содержимое, trigger=null позволяет собственный внешний control. Нулевая ширина делает children inert с переносом фокуса; DOM и черновики сохраняются."
         },
         {
+          "id": "sider-icon-prefix",
+          "title": "Inherited icon namespace and artwork for the built-in Sider triggers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/layout/LayoutSider.svelte",
+            "src/lib/icon/OutlinedIcon.svelte",
+            "tests/reference/ant-design-sider-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-sider-icon-prefix-capture.mjs",
+            "tests/browser/layout/sider-icon-prefix.spec.ts",
+            "tests/package/layout/layout-prefix.ssr.test.ts",
+            "docs/reference/components/layout.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover canonical LTR, local RTL, and compact Sider. The arrows measure 14 px by default and 12 px in compact mode. BarsOutlined measures 20 px by default and 16 px in compact mode. Direction and reverseArrow determine the expanded and collapsed glyphs, and the zero-width trigger follows the requested side. Both implementations retain the trigger, glyph, editor, focus, draft, and selection during an icon namespace change. Clicks match collapse requests and panel width. The Svelte button keeps keyboard activation and focus in the zero-width state. SSR checks the nonce and classes, and Chromium verifies the prebuilt stylesheet."
+        },
+        {
           "id": "responsive",
           "title": "Breakpoints и cleanup Sider",
           "state": "supported",

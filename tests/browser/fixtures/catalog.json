@@ -920,6 +920,11 @@
     "root": "layout-fixture"
   },
   {
+    "id": "sider-icon-prefix",
+    "module": "./SiderIconPrefixFixtures.svelte",
+    "root": "sider-icon-fixture"
+  },
+  {
     "id": "layout-config",
     "module": "./LayoutConfigFixtures.svelte",
     "root": "layout-config-fixture"

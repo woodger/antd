@@ -171,6 +171,7 @@ and collapsed-range icons.
 DatePicker and TimePicker use it for their suffix and clear icons, along with
 the range separators and the remove icons in multiple selection.
 Image and PreviewGroup use it for their built-in preview controls.
+Layout.Sider uses it for the default arrows and the zero-width trigger icon.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -211,7 +212,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Collapse and Steps icon measurements](../../tests/reference/ant-design-navigation-icon-prefix.json) ·
 [Date and time picker icon measurements](../../tests/reference/ant-design-picker-icon-prefix.json) ·
 [Mentions clear and loading measurements](../../tests/reference/ant-design-mentions-loading.json) ·
-[Image preview icon measurements](../../tests/reference/ant-design-image-viewer-icons.json)
+[Image preview icon measurements](../../tests/reference/ant-design-image-viewer-icons.json) ·
+[Sider trigger icon measurements](../../tests/reference/ant-design-sider-icon-prefix.json)
 
 ## Style nonce
 

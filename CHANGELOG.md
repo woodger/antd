@@ -30,6 +30,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to date and time picker icons, including range separators and tag removal.
 - Use the configured clear glyph and small Spin for Mentions.
 - Apply the ConfigProvider icon prefix to Image and PreviewGroup controls.
+- Match the built-in Sider arrows and zero-width glyph in the configured icon namespace.
 
 ### Fixed
 

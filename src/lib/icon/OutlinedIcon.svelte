@@ -4,11 +4,12 @@
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from './icon-prefix.engine';
   import {
-    calendarIconPath, checkIconPath, clockCircleIconPaths, leftIconPath,
+    barsIconPath, calendarIconPath, checkIconPath, clockCircleIconPaths, leftIconPath,
     rightIconPath, swapRightIconPath
   } from './outline-icon-paths';
 
   const paths = {
+    bars: [barsIconPath],
     calendar: [calendarIconPath],
     check: [checkIconPath],
     'clock-circle': clockCircleIconPaths,
@@ -22,7 +23,9 @@
   } = $props();
   const config = useConfig();
   const iconClass = $derived(prefixedIconClass(config.iconPrefixCls, name));
-  const viewBox = $derived(name === 'swap-right' ? '0 0 1024 1024' : '64 64 896 896');
+  const viewBox = $derived(
+    name === 'bars' || name === 'swap-right' ? '0 0 1024 1024' : '64 64 896 896'
+  );
   const transform = $derived(rotate === undefined ? undefined : `rotate(${rotate}deg)`);
 </script>
 

@@ -55,6 +55,11 @@ an actual width of zero, the children become `inert`, and focus moves from
 them to the trigger or a nearby accessible control. This is a Svelte
 accessibility adaptation. React Sider leaves hidden focus targets active.
 
+The built-in arrows and the zero-width trigger icon use
+`ConfigProvider.iconPrefixCls`. The stock arrow follows direction, collapse
+state, and `reverseArrow`. Changing the icon prefix preserves the trigger
+and sidebar draft. [React icon measurements](../../../tests/reference/ant-design-sider-icon-prefix.json)
+
 `breakpoint` subscribes to one `MediaQueryList`, reports the initial and
 updated state through `onBreakpoint`, and calls `onCollapse` when needed.
 The listener is cleaned up when the breakpoint changes or the component

@@ -12,7 +12,7 @@
   import { serializeCssProperties } from '../style/inline-style.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { focusAfterNotice } from '../notice/notice.dom';
-  import Icon from '../icon/Icon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import { ruRU } from '../types';
   import type { LayoutCollapseType, LayoutSiderProps } from './layout.types';
 
@@ -60,6 +60,15 @@
   let zeroTrigger = $derived(Number.parseFloat(String(collapsedWidth || 0)) === 0);
   let showTrigger = $derived(trigger !== null && (collapsible || below && zeroTrigger));
   let reverseIcon = $derived((config.direction === 'rtl') === !reverseArrow);
+  const triggerIcon = $derived.by(() => {
+    if (zeroTrigger) {
+      return 'bars';
+    }
+    if (selected) {
+      return reverseIcon ? 'left' : 'right';
+    }
+    return reverseIcon ? 'right' : 'left';
+  });
   let strings = $derived({ ...ruRU.layout, ...config.locale.layout });
   let info = $derived(
     {
@@ -177,10 +186,6 @@
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: -2px;
   }
-  svg {
-    width: 1em;
-    height: 1em;
-  }
   [data-ant-layout-compact] [data-ant-layout-zero-trigger] { font-size: 16px; }
   @media (prefers-reduced-motion: reduce) { [data-ant-layout-sider], button, button::after { transition: none; } }
 </style>
@@ -217,11 +222,9 @@
           : `${componentPrefix}-trigger`}
       style={zeroTrigger ? triggerStyle : `width:${actualWidth}`}
       onclick={() => collapse(!selected, 'clickTrigger')}>
-      {#if typeof trigger === 'function'}{@render trigger()}{:else if trigger}{trigger}
-      {:else if zeroTrigger}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>
-      {:else}<Icon name={selected
-          ? reverseIcon ? 'left' : 'right'
-          : reverseIcon ? 'right' : 'left'} />{/if}
+      {#if typeof trigger === 'function'}{@render trigger()}
+      {:else if trigger}{trigger}
+      {:else}<OutlinedIcon name={triggerIcon} />{/if}
     </button>
   {/if}
 </aside>
