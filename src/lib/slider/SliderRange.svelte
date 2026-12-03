@@ -30,6 +30,7 @@
   import RenderContent from '../RenderContent.svelte';
   import type { SliderRangeProps } from './slider-range.types';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderFocusRelease } from './slider-handle.dom';
 
   let { value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
     SliderRangeProps = $props();
@@ -64,6 +65,7 @@
   let cache = $state.raw<number[]>([]);
   let hovered = $state(-1);
   let focused = $state(-1);
+  const focusRelease = createSliderFocusRelease(() => { focused = -1; });
   let activeTooltip = $state(-1);
   let tooltipDismissed = $state(false);
   let locked = $state(false);
@@ -309,13 +311,15 @@
           deleteIndex: draggingDelete ? index : -1
         });
       }
-    }, () => {
+    }, release => {
       const target = draggingValue;
       complete([...raw], props.onChangeComplete, index);
       if (!mounted) return;
 
       cancel();
       if (target !== undefined) focusIndex(raw.lastIndexOf(target));
+      // The canceled pointerdown prevents the browser from sending a compatibility mouseup.
+      if (release.pointerType === 'mouse') focusRelease.schedule();
     }, cancel);
   }
 
@@ -473,6 +477,7 @@
     if (!mounted) {
       return;
     }
+    focusRelease.cancelPending();
     focused = index;
     activeTooltip = index;
     tooltipDismissed = false;
@@ -486,7 +491,10 @@
     if (!mounted || !event.currentTarget.isConnected) {
       return;
     }
-    if (focused === index) focused = -1;
+    if (focused === index) {
+      focusRelease.cancelPending();
+      focused = -1;
+    }
     field?.onBlur();
     blurCallbacks.onBlur?.(event);
     blurCallbacks.onblur?.(event);
@@ -525,6 +533,12 @@
     cancel();
     for (const timer of resetTimers) clearTimeout(timer);
     ref = undefined;
+  });
+
+  $effect(() => {
+    if (root) {
+      return focusRelease.connect(root.ownerDocument);
+    }
   });
 
   $effect(() => {

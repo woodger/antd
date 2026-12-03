@@ -29,6 +29,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderFocusRelease } from './slider-handle.dom';
 
   interface Interaction {
     kind: 'pointer' | 'key' | 'native';
@@ -126,6 +127,7 @@
   let dragging = $state(false);
   let handleHovered = $state(false);
   let tooltipFocused = $state(false);
+  const focusRelease = createSliderFocusRelease(() => { tooltipFocused = false; });
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
   let destroyed = false;
@@ -242,6 +244,12 @@
       && active.direction === current.direction && active.resetKey === current.resetKey
       && (active.kind !== 'key' || current.keyboard);
   }
+
+  $effect(() => {
+    if (root) {
+      return focusRelease.connect(root.ownerDocument);
+    }
+  });
 
   $effect(() => {
     const input = control;
@@ -435,6 +443,7 @@
   }
 
   function handleFocus(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    focusRelease.cancelPending();
     tooltipFocused = true;
     tooltipState = { ...tooltipState, dismissed: false };
     onFocus?.(event);
@@ -442,6 +451,7 @@
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    focusRelease.cancelPending();
     tooltipFocused = false;
     cancelInteraction(true);
     field?.onBlur();

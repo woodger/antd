@@ -1,4 +1,4 @@
-// Measures the visible handle and its CSS hit area behind the scalar native input.
+// Measures the handle's hit area and connects DOM events for its tooltip.
 import type { PopupPoint } from '../popup/popup-geometry.dom';
 
 /** Uses the same half-open viewport intervals as a CSS box. */
@@ -70,5 +70,58 @@ export function observeSliderHandle(handle: HTMLElement, root: HTMLElement, upda
     resize?.disconnect();
     view.removeEventListener('resize', update);
     view.removeEventListener('scroll', update, true);
+  };
+}
+
+/** Releases the tooltip's focus state after mouseup while leaving DOM focus in place. */
+export function createSliderFocusRelease(clearFocus: () => void) {
+  let scheduleRelease: (() => void) | undefined;
+  let cancelRelease: (() => void) | undefined;
+
+  /** A new focus event supersedes the deferred update already queued for the second frame. */
+  function cancelPending() {
+    cancelRelease?.();
+    cancelRelease = undefined;
+  }
+
+  /** Listens in the handle's document and owns every frame until this connection is disposed. */
+  function connect(owner: Document) {
+    const view = owner.defaultView;
+    if (!view) {
+      return;
+    }
+
+    const firstFrames = new Set<number>();
+
+    /** Matches the upstream mouseup frame followed by the delayed focus state update. */
+    const releaseAfterMouseUp = () => {
+      const firstFrame = view.requestAnimationFrame(() => {
+        firstFrames.delete(firstFrame);
+        cancelPending();
+        const releaseFrame = view.requestAnimationFrame(() => {
+          cancelRelease = undefined;
+          clearFocus();
+        });
+        cancelRelease = () => view.cancelAnimationFrame(releaseFrame);
+      });
+      firstFrames.add(firstFrame);
+    };
+
+    scheduleRelease = releaseAfterMouseUp;
+    owner.addEventListener('mouseup', releaseAfterMouseUp);
+    return () => {
+      owner.removeEventListener('mouseup', releaseAfterMouseUp);
+      scheduleRelease = undefined;
+      for (const frame of firstFrames) view.cancelAnimationFrame(frame);
+      firstFrames.clear();
+      cancelPending();
+    };
+  }
+
+  return {
+    connect,
+    cancelPending,
+    /** Uses the same frames when a finished mouse drag suppresses mouseup. */
+    schedule: () => scheduleRelease?.()
   };
 }

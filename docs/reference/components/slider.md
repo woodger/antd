@@ -167,6 +167,13 @@ error. Tooltip display does not call numeric callbacks.
 [React measurements](../../../tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json) ·
 [Browser tests](../../../tests/browser/slider/slider-formatted-tooltip.spec.ts)
 
+After mouseup or the end of a captured mouse drag, Slider clears the
+tooltip's focus state on the second animation frame. The handle stays
+focused. Hover and `open: true` can keep the tooltip visible. A new
+focus event supersedes a close queued for the second frame. Tooltip
+close actions can still request closure on an outside press.
+[Focus release comparison](../../../tests/browser/slider/slider-focus-release.spec.ts)
+
 `tooltip.alignPoint` uses the pointer-entry position for single
 and pinned range tooltips. The point stays fixed as the pointer
 moves inside the control or the value changes. Another entry
@@ -325,8 +332,7 @@ resolves from `tooltip.getPopupContainer`, then
 `ConfigProvider.getPopupContainer`, then
 `tooltip.getTooltipContainer`. The local getters go inside
 `tooltip` for both single and range modes. The rest of
-`SliderTooltipProps` and the upstream focus release rules remain
-in the migration audit.
+`SliderTooltipProps` remains in the migration audit.
 [Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,

@@ -2048,6 +2048,11 @@
     "root": "slider-tooltip-fixture"
   },
   {
+    "id": "slider-focus-release",
+    "module": "./SliderFocusReleaseFixture.svelte",
+    "root": "slider-focus-release-fixture"
+  },
+  {
     "id": "divider-theme",
     "module": "./DividerThemeFixtures.svelte",
     "root": "divider-theme-fixture"

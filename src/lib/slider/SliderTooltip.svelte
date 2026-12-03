@@ -298,7 +298,7 @@
 
   function dismiss(reason: 'escape' | 'outside') {
     if (!delegated) {
-      onDismiss();
+      if (reason === 'escape') onDismiss();
       return;
     }
     if (reason === 'escape' || clickToHide || actions.hide.has('touch')) request(false);
