@@ -1339,6 +1339,16 @@
   function loadPanel(node: TreeEventNode) {
     return loadData?.(panelNode(node)) ?? Promise.resolve();
   }
+  // Tree captures this callback at request start. Controlled keys are checked at settlement.
+  const onPanelLoad = $derived.by(() => {
+    const notify = onTreeLoad;
+    return (keys: TreeKey[]) => {
+      notify?.(keys);
+      if (treeLoadedKeys === undefined) {
+        loaded = keys;
+      }
+    };
+  });
   function preserveEditorFocus(event: MouseEvent) {
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
@@ -1919,11 +1929,8 @@
       styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
       aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
         active = key;
-      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded} onLoad={(keys) => {
-          onTreeLoad?.(keys);
-          if (treeLoadedKeys === undefined)
-            loaded = keys;
-        }} loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
+      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
+      onLoad={onPanelLoad} loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
           search
           && String(
             index.values.has(node.key as TreeSelectRawValue)

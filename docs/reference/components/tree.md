@@ -80,16 +80,22 @@ Full list motion remains outside this comparison.
 to `treeData`. Loading is deduplicated by key. The pointer switcher
 waits for completion, while the keyboard can collapse a pending
 branch. `onLoad(keys,{event:'load',node})` runs before local
-`loadedKeys` updates. The owner accepts new controlled `loadedKeys`.
+`loadedKeys` updates. It calls the handler from the start of the
+request with the original node. The key is appended to the current
+loaded keys, preserving the owner's order and other entries. The
+owner accepts new controlled `loadedKeys`.
 Loading also starts for an initially expanded, visible, unloaded
 branch. A node with children does not load again. `isLeaf=true`
 prevents loading. `isLeaf=false` retains the switcher even on an
 empty loaded branch. Rejection clears loading and collapses the
 uncontrolled branch without `onLoad`. Expanding again allows retry.
+If the owner keeps a controlled branch expanded, loading retries
+when its pending request clears.
 After 10 failures, loading stops and the key is marked loaded
 without a successful `onLoad`. As upstream, the consumer handles
 errors in `loadData`, with no separate `onError` or public error
 state. Results after unmount leave state and callbacks untouched.
+[Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 Keyboard navigation uses one Tab stop on `role=tree` and
 `aria-activedescendant`. Up and Down cycle visible rows. Home and End

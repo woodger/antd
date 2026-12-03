@@ -305,17 +305,17 @@
   });
   const loader = createTreeLoader<Data>({
     load: node => loadData?.(node),
+    onLoad: () => onLoad,
     fieldNames: () => fieldNames,
     loaded: () => actualLoaded,
     loading: () => loading,
     setLoading: keys => {
       loading = keys;
     },
-    finish: (keys, node, success) => {
-      if (success)
-        onLoad?.(keys, { event: 'load', node });
-      if (loadedKeys === undefined)
+    setLoaded: keys => {
+      if (loadedKeys === undefined) {
         loaded = keys;
+      }
     },
     fail: key => {
       if (expandedKeys === undefined)

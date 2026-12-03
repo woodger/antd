@@ -447,10 +447,13 @@ Removing the field cancels a pending token close.
 consumer adds children. `treeDefaultExpandAll` and
 `treeDefaultExpandedKeys` set initial expansion. TreeSelect
 stores panel expansion outside Tree. After load rejection,
-an expanded branch can retry up to Tree's upstream limit.
+loading retries while the branch stays expanded, up to Tree's
+upstream limit. `onTreeLoad(keys)` uses the handler from the
+start of the request and the loaded keys current at completion.
 There is no separate error callback or slot. A closed popup
 starts no new loads. An existing Promise can finish and call
 `onTreeLoad`. Results after unmount are ignored.
+[Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 `treeExpandAction=false | 'click' | 'doubleClick'` enables title
 expansion through the existing Tree and defaults to `false`.
