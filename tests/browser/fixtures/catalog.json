@@ -1166,6 +1166,11 @@
     "root": "upload-prefix-fixture"
   },
   {
+    "id": "upload-icon-prefix",
+    "module": "./UploadIconPrefixFixtures.svelte",
+    "root": "upload-icon-prefix-fixture"
+  },
+  {
     "id": "tree",
     "module": "./TreeFixtures.svelte",
     "root": "tree-fixture"

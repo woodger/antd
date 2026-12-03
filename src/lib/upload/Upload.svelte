@@ -2,6 +2,7 @@
   // Connects file selection, drag, and paste to the Upload controller. The controller prepares
   // batches, invokes callbacks, and cancels transport.
   import { onDestroy, untrack } from 'svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getUploadPrefixCss } from './upload-prefix.engine';
@@ -75,8 +76,12 @@
     ? { ...config.upload?.progress, ...progress } : undefined);
   let componentPrefix = $derived(config.getPrefixCls('upload', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getUploadPrefixCss(componentPrefix, rootPrefix));
+  const prefixCss = $derived(runtimeStyles && getUploadPrefixCss(componentPrefix, rootPrefix, iconPrefix));
+  const prefixScope = $derived(`upload-prefix:${componentPrefix}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   // The browser retains upstream string attributes. SSR canonicalizes the boolean attribute.
   let directoryAttributes = $derived<Record<string, string>>(directory
     ? { directory: 'directory', webkitdirectory: 'webkitdirectory' } : {});
@@ -333,7 +338,9 @@
     class={[sharedClasses.trigger, semanticClasses.trigger].filter(Boolean).join(' ') || undefined}
     style={triggerStyle} children={trigger} />
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`upload-prefix:${componentPrefix}`} />{/if}<span data-ant-upload-root data-ant-upload-prefix={componentPrefix} bind:this={nativeElement} dir={config.direction} style={rootStyle} class={[
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<span data-ant-upload-root
+  data-ant-upload-prefix={componentPrefix} data-ant-upload-icon-prefix={iconPrefix}
+  bind:this={nativeElement} dir={config.direction} style={rootStyle} class={[
     `${componentPrefix}-wrapper ant-upload-css-var`,
     componentTheme.className,
     config.direction === 'rtl' && `${componentPrefix}-rtl`,

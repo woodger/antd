@@ -153,6 +153,8 @@ default overflow icon, and Dropdown uses it for submenu arrows. Tabs
 uses it for the overflow, add, and remove icons. Tree uses it for
 switchers, loading indicators, and drag handles. It also applies to
 the file and folder icons in DirectoryTree and the switchers in TreeSelect.
+Upload uses it for file, loading, and action icons. Dragger styles
+authored glyphs in that namespace.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -179,7 +181,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Transfer icon measurements](../../tests/reference/ant-design-transfer-icon-prefix.json) ·
 [Menu and Dropdown icon measurements](../../tests/reference/ant-design-menu-icon-prefix.json) ·
 [Tabs edit icon measurements](../../tests/reference/ant-design-tabs-edit-icon-prefix.json) ·
-[Tree icon measurements](../../tests/reference/ant-design-tree-icon-prefix.json)
+[Tree icon measurements](../../tests/reference/ant-design-tree-icon-prefix.json) ·
+[Upload icon measurements](../../tests/reference/ant-design-upload-icon-prefix.json)
 
 ## Style nonce
 

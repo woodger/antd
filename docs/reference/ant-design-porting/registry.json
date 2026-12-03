@@ -33563,6 +33563,23 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Svelte matches the icon classes, SVG artwork, switcher rotation, and line alignment, and keeps the same pending glyph and focused TreeSelect at a prefix change. Its established internal TreeSelect classes, inferred DirectoryTree file icons, one request per pending branch, and slower reduced-motion spinner are retained. Raw observations include the React folder glyph on an inferred leaf and React TreeSelect calling a stable loader twice after one click. With a synchronous owner state update, the separate probe records 53 calls and React error 185. SSR checks canonical and custom glyphs and the CSP nonce."
         },
         {
+          "id": "upload-icon-prefix",
+          "title": "Inherited icon namespace for Upload lists and authored Dragger glyphs",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/upload/Upload.svelte",
+            "src/lib/upload/UploadIcon.svelte",
+            "src/lib/upload/upload-prefix.engine.ts",
+            "tests/reference/ant-design-upload-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-upload-icon-prefix-capture.mjs",
+            "tests/browser/upload/upload-icon-prefix.spec.ts",
+            "tests/package/upload/upload-icon-prefix.ssr.test.ts",
+            "docs/reference/components/upload.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Text, picture, picture-card, and picture-circle report the same artwork, icon sizes, colors, and vertical alignment after a provider update. Dragger applies the inherited namespace to authored glyphs and respects its disabled color. The live file keeps the same request, loading SVG, row, input, and focused action, then completes with the same callback sequence. Chromium also checks a literal icon class with punctuation, sibling scope isolation, and one slower spinner under reduced motion with prebuilt styles. SSR checks both default and custom glyphs and the provider's CSP nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

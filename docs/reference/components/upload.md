@@ -228,12 +228,19 @@ variables, including a different `cssVar.prefix`, override
 calculated theme values on that area.
 
 Theme updates preserve the controller, requests, `fileList`,
-native input, and focus. Canonical icon classes apply
-upstream action dimensions and colors. The error Tooltip
-wrapper keeps the full card height. The fixture
+native input, and focus. The error Tooltip wrapper keeps
+the full card height. The fixture
 `?fixture=upload-theme` covers 16 official UMD themes and
 list states. SSR starts neither uploads nor browser timers.
 [UMD theme reference](../../../tests/browser/upload/upload-theme.spec.ts) · [SSR tests](../../../tests/package/upload/upload-theme.ssr.test.ts)
+
+File, loading, and action icons follow `ConfigProvider.iconPrefixCls`.
+Upload applies the thumbnail sizes, status colors, and card action
+styles to that namespace. Dragger also applies its size and enabled
+or disabled color to authored icons in a `p` with the component's
+`-drag-icon` class. Changing the icon prefix during a request keeps
+the same list row, file input, and focused action.
+[React icon and request measurements](../../../tests/reference/ant-design-upload-icon-prefix.json)
 
 In styles shared with upstream, `pictureCardSize: 0` overlaps
 cards. The first card's center can hit the next card's preview.

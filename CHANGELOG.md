@@ -16,6 +16,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Menu and Dropdown glyphs and the default Tabs overflow icon.
 - Apply the ConfigProvider icon prefix to editable Tabs controls, including the remove icon in the overflow menu.
 - Apply the ConfigProvider icon prefix to Tree and DirectoryTree icons and the switchers inside TreeSelect.
+- Apply the ConfigProvider icon prefix to Upload list icons and the authored icon styling in Dragger.
 
 ### Fixed
 
