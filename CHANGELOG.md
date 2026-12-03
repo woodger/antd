@@ -19,6 +19,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Upload list icons and the authored icon styling in Dragger.
 - Apply the ConfigProvider icon prefix to FloatButton, Group, and BackTop icons and the sizing of authored glyphs in icon-only buttons.
 - Apply the ConfigProvider icon prefix to both layers of Rate's default star.
+- Apply the ConfigProvider icon prefix to the default close icon in Tour portals.
 
 ### Fixed
 

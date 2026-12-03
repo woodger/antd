@@ -2248,6 +2248,11 @@
     "root": "tour-prefix-fixture"
   },
   {
+    "id": "tour-icon-prefix",
+    "module": "./TourIconPrefixFixtures.svelte",
+    "root": "tour-icon-prefix-fixture"
+  },
+  {
     "id": "mentions-theme",
     "module": "./MentionsThemeFixtures.svelte",
     "root": "mentions-theme-fixture"

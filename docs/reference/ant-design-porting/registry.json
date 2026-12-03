@@ -33612,6 +33612,21 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Both active and background SVG layers match the glyph classes and artwork, logical clipping, sizes of 20, 29, and 15 px, authored character classes, and explicit default reset. Renaming keeps the focused radio, both SVGs, and the 1.5 rating, then the direction-aware arrow commits 2 and emits the same callbacks. The React list carries its supplied label with role null. Svelte exposes the labelled radiogroup and numbered radios. Chromium also checks built-in alignment with prebuilt styles, and package SSR checks the provider's CSP nonce."
         },
         {
+          "id": "tour-icon-prefix",
+          "title": "Inherited icon namespace for the Tour close glyph in the portal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tour/TourCloseIcon.svelte",
+            "tests/reference/ant-design-tour-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-tour-icon-prefix-capture.mjs",
+            "tests/browser/tour/tour-icon-prefix.spec.ts",
+            "tests/package/tour/tour-icon-prefix.ssr.test.ts",
+            "docs/reference/components/tour.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. The portalled glyph matches the inherited icon classes, the component close class, and the SVG artwork. The measured glyph is 18 px and the themed button is 28 px. Renaming the provider keeps the same popup, button, focused step and SVG. Enter reports step 1, and reopening checks the authored close icon and explicit anticon reset. Chromium also checks the custom glyph with prebuilt styles, and package SSR checks the CSP nonce before any Tour portal mounts."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",
