@@ -1753,6 +1753,11 @@
     "root": "tabs-editable-fixture"
   },
   {
+    "id": "tabs-edit-icon-prefix",
+    "module": "./TabsEditIconPrefixFixtures.svelte",
+    "root": "tabs-edit-icon-prefix-fixture"
+  },
+  {
     "id": "tabs-layout",
     "module": "./TabsLayoutFixtures.svelte",
     "root": "tabs-layout-fixture"

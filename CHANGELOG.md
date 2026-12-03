@@ -14,6 +14,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to paging arrows and ellipses in Pagination, Table, and Transfer.
 - Apply the ConfigProvider icon prefix to Transfer's search, selection, move, and removal glyphs.
 - Apply the ConfigProvider icon prefix to Menu and Dropdown glyphs and the default Tabs overflow icon.
+- Apply the ConfigProvider icon prefix to editable Tabs controls, including the remove icon in the overflow menu.
 
 ### Fixed
 

@@ -5323,6 +5323,7 @@
             "tools/ant-design-css-recipes.json",
             "tests/package/tabs/tabs-editable.ssr.test.ts",
             "tests/browser/tabs/tabs-editable.spec.ts",
+            "tests/browser/tabs/tabs-edit-icon-prefix.spec.ts",
             "tests/browser/fixtures/ant-design-tabs-editable-metrics.json"
           ],
           "note": "OnEdit получает native event для add и строковый key для remove; items/selection меняет owner, edit не вызывает onTabClick/onChange. Source getRemovable: disabled/closable=false запрещают, closeIcon=null/false скрывают только при undefined closable; truthy item closeIcon перекрывает removeIcon, falsy removeIcon даёт ×, nullish — CloseOutlined, falsy addIcon — PlusOutlined. Delete/Backspace/middle mouse запрашивают удаление и смещают focus по enabled tabs даже при отказе owner; обычный close не активирует tab. Native sibling buttons без nested controls, action locale labels, passive SVG paths icons-svg 4.6.0, 13 CSS rules из pinned archive. Официальный UMD содержит эталон 25 сочетаний controls и 24 layouts/sizes LTR/RTL. Сохранены keyed panes, drafts/FormData, native form behavior и owner focus; focused add остаётся видимым при добавлении в scroll viewport."
@@ -33525,6 +33526,22 @@
             "docs/reference/components/menu.md"
           ],
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Menu and Tabs overflow ellipses follow the provider. Menu applies token sizes and minimum widths to authored glyphs in normal, collapsed, and external submenu surfaces. Dropdown matches the measured arrow artwork, RTL direction, and disabled color, and applies the down glyph size to a direct trigger with the shared Button prefix. Live updates keep a focused submenu item and its arrow DOM while its branch stays open. The nested command fires once. Chromium also checks literal punctuation in icon prefixes, and package SSR checks the inherited CSP nonce on both stylesheets."
+        },
+        {
+          "id": "tabs-edit-icon-prefix",
+          "title": "Inherited icon namespace for editable Tabs and their More menu",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsEditIcon.svelte",
+            "src/lib/tabs/tabs-prefix.engine.ts",
+            "tests/reference/ant-design-tabs-edit-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-tabs-edit-icon-prefix-capture.mjs",
+            "tests/browser/tabs/tabs-edit-icon-prefix.spec.ts",
+            "tests/package/tabs/tabs-edit-icon-prefix.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Plus and close glyphs share the inherited icon namespace in the header and the external More menu. Authored glyphs retain the measured label margins and close alignment after the prefix changes. The focused remove button and its SVG stay in place. The raw capture records Enter on the remove button selecting the same overflow tab and emitting onTabClick and onChange in React. The native button requests removal and retains the current selection. Package SSR checks prefix scopes and the CSP nonce. Chromium also checks a literal prefix with punctuation and built-in alignment under prebuilt styles."
         },
         {
           "id": "native-legacy-prefix-namespace",

@@ -4,6 +4,7 @@
   import TabsEditIcon from './TabsEditIcon.svelte';
   import TabsNav from './TabsNav.svelte';
   import EllipsisIcon from '../icon/EllipsisIcon.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTabsPrefixCss } from './tabs-prefix.engine';
@@ -77,9 +78,14 @@
   const componentTheme = useComponentTheme('Tabs');
   let prefixCls = $derived(config.getPrefixCls('tabs', customizePrefixCls));
   let rootPrefixCls = $derived(config.getPrefixCls());
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
-  const hasCustomPrefix = $derived(prefixCls !== 'ant-tabs' || rootPrefixCls !== 'ant');
-  let prefixCss = $derived(runtimeStyles && getTabsPrefixCss(prefixCls, rootPrefixCls));
+  const hasCustomPrefix = $derived(prefixCls !== 'ant-tabs' || rootPrefixCls !== 'ant'
+    || iconPrefix !== undefined);
+  const prefixCss = $derived(runtimeStyles && getTabsPrefixCss(prefixCls, rootPrefixCls, iconPrefix));
+  const prefixScope = $derived(`tabs-prefix:${prefixCls}:${rootPrefixCls}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   const designTokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => defaultActiveKey);
@@ -341,9 +347,10 @@
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
   dir={navigationDirection} data-ant-tabs-root
   data-ant-tabs-prefix={hasCustomPrefix ? prefixCls : undefined}
+  data-ant-tabs-icon-prefix={iconPrefix}
   data-ant-tabs-global={hasCustomPrefix ? rootPrefixCls : undefined} class={[
     prefixCls,
     'ant-tabs-css-var',

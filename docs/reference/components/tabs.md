@@ -300,6 +300,15 @@ PlusOutlined. Boolean `true` leaves an empty icon and retains
 the button's accessible name. Icons are passive TabsContent
 or Snippets.
 
+The built-in add and remove icons follow `ConfigProvider.iconPrefixCls`,
+including the remove icon in the More menu. Authored glyphs in that
+namespace receive the Tabs spacing and close alignment rules. Changing
+the prefix keeps an open menu and its focused remove button in place.
+In React 6.6.8, pressing Enter on that button also selects the target
+tab and emits `onTabClick` and `onChange`. The Svelte button sends the
+edit request. The owner still controls selection.
+[React icon and keyboard measurements](../../../tests/reference/ant-design-tabs-edit-icon-prefix.json)
+
 Delete, Backspace, and middle-click request removal and move
 focus forward, or backward for the last available tab, skipping
 disabled tabs. This still happens if the owner rejects the
