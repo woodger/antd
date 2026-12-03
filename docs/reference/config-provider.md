@@ -160,7 +160,7 @@ glyphs in their icon-only buttons.
 Rate uses it on both layers of the default star. Tour uses it on the default
 close icon in its portal. Popconfirm uses it on the default warning glyph and
 for sizing and spacing icons that carry the active class. QRCode uses it on the
-refresh glyph in the expired cover.
+refresh glyph in the expired cover. Switch uses it on its loading indicator.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -193,7 +193,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Rate icon measurements](../../tests/reference/ant-design-rate-icon-prefix.json) ·
 [Tour icon measurements](../../tests/reference/ant-design-tour-icon-prefix.json) ·
 [Popconfirm icon measurements](../../tests/reference/ant-design-popconfirm-icon-prefix.json) ·
-[QRCode icon measurements](../../tests/reference/ant-design-qrcode-icon-prefix.json)
+[QRCode icon measurements](../../tests/reference/ant-design-qrcode-icon-prefix.json) ·
+[Switch icon measurements](../../tests/reference/ant-design-switch-icon-prefix.json)
 
 ## Style nonce
 

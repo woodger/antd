@@ -33659,6 +33659,22 @@
           "note": "Two captures of Ant Design 6.6.8 cover canvas and SVG paired with canonical, shared RTL, and local component prefixes. The reload glyph matches the source classes, viewBox, path and measured 18 px size. Renaming keeps the same focused refresh control, glyph and drawing. The painted canvas data and SVG paths are compared before and after within each browser. Enter sends one refresh before the root click and exposes the active drawing. An authored status renderer uses its own icon and the same refresh callback. Reopening under a nested provider verifies the explicit anticon reset. Browser checks cover prebuilt styles, and package SSR checks the inherited classes, CSP nonce and the absence of a glyph without a refresh handler."
         },
         {
+          "id": "switch-icon-prefix",
+          "title": "Inherited loading glyph, size, offset, and rotation for Switch",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/switch/Switch.svelte",
+            "src/lib/switch/switch-prefix.engine.ts",
+            "tests/reference/ant-design-switch-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-switch-icon-prefix-capture.mjs",
+            "tests/browser/switch/switch-icon-prefix.spec.ts",
+            "tests/package/switch/switch-icon-prefix.ssr.test.ts",
+            "docs/reference/components/switch.md"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 cover canonical, shared RTL, and local component prefixes. The medium unchecked and small checked spinners match the loading SVG, namespace and semantic classes, muted or primary color, 16 px or 10.5 px size, and 2 px or 0.75 px offset. Renaming keeps the buttons and SVGs, and a nested provider resets the classes to anticon. Loading suppresses clicks, and the first enabled Enter emits change and click once each. The wrapper rotates once per second in both React motion preferences. Svelte uses a two-second cycle under reduced motion. Chromium verifies prebuilt styling and SSR verifies the CSP nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

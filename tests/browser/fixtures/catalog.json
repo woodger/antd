@@ -490,6 +490,11 @@
     "root": "switch-prefix-fixture"
   },
   {
+    "id": "switch-icon-prefix",
+    "module": "./SwitchIconPrefixFixtures.svelte",
+    "root": "switch-icon-prefix-fixture"
+  },
+  {
     "id": "input-number",
     "module": "./InputNumberFixtures.svelte",
     "root": "input-number-fixture"

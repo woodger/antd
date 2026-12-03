@@ -1,0 +1,247 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 840,
+      "height": 420
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "root": "ant",
+        "component": "ant-switch",
+        "direction": "ltr"
+      },
+      {
+        "id": "shared-rtl",
+        "root": "suite",
+        "component": "suite-switch",
+        "direction": "rtl"
+      },
+      {
+        "id": "local",
+        "root": "suite",
+        "component": "work-switch",
+        "direction": "ltr"
+      }
+    ],
+    "reducedMotionProfile": "canonical"
+  },
+  "result": {
+    "initial": {
+      "icons": {
+        "medium": {
+          "classes": [
+            "glyph",
+            "glyph-loading",
+            "glyph-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "2px",
+          "color": "rgba(0, 0, 0, 0.65)",
+          "fontSize": "16px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "16px",
+          "height": "16px",
+          "svgAnimation": "none"
+        },
+        "small": {
+          "classes": [
+            "glyph",
+            "glyph-loading",
+            "glyph-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "0.75px",
+          "color": "rgb(22, 119, 255)",
+          "fontSize": "10.5px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "10.5px",
+          "height": "10.5px",
+          "svgAnimation": "none"
+        }
+      },
+      "buttons": [
+        {
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    "moved": {
+      "icons": {
+        "medium": {
+          "classes": [
+            "moved",
+            "moved-loading",
+            "moved-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "2px",
+          "color": "rgba(0, 0, 0, 0.65)",
+          "fontSize": "16px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "16px",
+          "height": "16px",
+          "svgAnimation": "none"
+        },
+        "small": {
+          "classes": [
+            "moved",
+            "moved-loading",
+            "moved-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "0.75px",
+          "color": "rgb(22, 119, 255)",
+          "fontSize": "10.5px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "10.5px",
+          "height": "10.5px",
+          "svgAnimation": "none"
+        }
+      },
+      "buttons": [
+        {
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    "retained": [
+      {
+        "button": true,
+        "svg": true
+      },
+      {
+        "button": true,
+        "svg": true
+      }
+    ],
+    "reset": {
+      "icons": {
+        "medium": {
+          "classes": [
+            "anticon",
+            "anticon-loading",
+            "anticon-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "2px",
+          "color": "rgba(0, 0, 0, 0.65)",
+          "fontSize": "16px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "16px",
+          "height": "16px",
+          "svgAnimation": "none"
+        },
+        "small": {
+          "classes": [
+            "anticon",
+            "anticon-loading",
+            "anticon-spin"
+          ],
+          "part": true,
+          "name": "loading",
+          "viewBox": "0 0 1024 1024",
+          "path": "M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z",
+          "top": "0.75px",
+          "color": "rgb(22, 119, 255)",
+          "fontSize": "10.5px",
+          "position": "relative",
+          "verticalAlign": "top",
+          "animationName": "loadingCircle",
+          "animationDuration": "1s",
+          "width": "10.5px",
+          "height": "10.5px",
+          "svgAnimation": "none"
+        }
+      },
+      "buttons": [
+        {
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    "blockedEvents": "[]",
+    "enabled": {
+      "sameButton": true,
+      "focus": true,
+      "checked": "true",
+      "disabled": false,
+      "glyphRemoved": true
+    },
+    "events": "[\"change:true\",\"click:true\"]"
+  }
+}
