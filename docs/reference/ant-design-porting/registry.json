@@ -33733,6 +33733,25 @@
           "note": "Two Ant Design 6.6.8 captures cover canonical and local RTL component namespaces in App's separate portals. Message status glyphs are 16 px and Notification status glyphs are 24 px with the default tokens. The active namespace, artwork and status color update in place. A nested provider can restore anticon, and replacing a loading message by key keeps the notice while stopping its animation. Notification retains its focused close button and emits one close callback. An authored icon keeps its mark and semantic slot styling. The ready-made CSS uses the single wrapper animation, and SSR verifies decorative markup, the CSP nonce and timer-free queues. React also keeps the one-second spinner under reduced motion. Svelte stops it in that mode."
         },
         {
+          "id": "navigation-icon-prefix",
+          "title": "Inherited icon namespace for Collapse arrows and Steps status and ellipsis icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/collapse/CollapseItemView.svelte",
+            "src/lib/steps/StepItem.svelte",
+            "src/lib/icon/OutlinedIcon.svelte",
+            "tests/reference/ant-design-navigation-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-navigation-icon-prefix-capture.mjs",
+            "tests/browser/steps/navigation-icon-prefix.spec.ts",
+            "tests/browser/collapse/collapse.spec.ts",
+            "tests/package/steps/navigation-icon-prefix.ssr.test.ts",
+            "docs/reference/components/collapse.md",
+            "docs/reference/components/steps.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures cover canonical LTR and local RTL component prefixes. The 12 px Collapse arrow uses the configured RightOutlined and the component arrow class. Expansion rotates the SVG by 90 degrees in LTR and by minus 90 degrees inside the 180-degree RTL wrapper. Steps uses the 14 px status outlines with finish and error classes in both layouts and the 24 px ellipsis for maxCount. The authored SVG keeps its own dimensions. Context changes keep the glyphs, trigger, and focus. A nested provider can restore anticon. Enter and step selection retain the observed request sequence. Chromium verifies prebuilt styles and disabled motion on both arrow layers. SSR checks the closed pane, the glyph classes and the CSP nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

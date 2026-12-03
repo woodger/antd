@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Menu and Tabs share one decorative glyph. Their buttons supply its accessible name.
+  // Menu, Tabs, and Steps share this decorative glyph. Its host supplies the accessible name.
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from './icon-prefix.engine';
   import { ellipsisIconPath } from './outline-icon-paths';

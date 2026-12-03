@@ -690,6 +690,11 @@
     "root": "collapse-fixture"
   },
   {
+    "id": "navigation-icon-prefix",
+    "module": "./NavigationIconPrefixFixtures.svelte",
+    "root": "navigation-icon-prefix-fixture"
+  },
+  {
     "id": "collapse-owner",
     "module": "./CollapseOwnerFixture.svelte",
     "root": "collapse-owner-fixture"

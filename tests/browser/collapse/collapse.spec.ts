@@ -600,14 +600,12 @@ test(
 
     await profile(page).click();
 
-    await expect(profile(page).locator('.ant-collapse-arrow')).toHaveCSS(
-      'transform',
-      'matrix(0, 1, -1, 0, 0, 0)'
-    );
-    await expect(profile(page).locator('.ant-collapse-arrow')).toHaveCSS(
-      'transition-duration',
-      '0s'
-    );
+    const arrowWrapper = profile(page).locator('.ant-collapse-arrow');
+    const arrowGlyph = arrowWrapper.locator('svg');
+    await expect(arrowWrapper).toHaveCSS('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
+    await expect(arrowGlyph).toHaveCSS('transform', 'matrix(0, -1, 1, 0, 0, 0)');
+    await expect(arrowWrapper).toHaveCSS('transition-duration', '0s');
+    await expect(arrowGlyph).toHaveCSS('transition-duration', '0s');
     await expect(profile(page)).toHaveCSS('font-size', '12px');
     await expect(header(page, 'Locked section')).toHaveCSS('color', 'rgba(255, 255, 255, 0.25)');
     await expect(await panel(page, 'Profile section')).toHaveCSS(

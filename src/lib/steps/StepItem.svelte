@@ -1,6 +1,8 @@
 <script lang="ts">
   import Tooltip from '../tooltip/Tooltip.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
+  import EllipsisIcon from '../icon/EllipsisIcon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import StepIcon from './StepIcon.svelte';
   import { setStepsIcon } from './steps-icon-context';
   import { useWave } from '../wave/wave.svelte';
@@ -108,11 +110,11 @@
 {/snippet}
 {#snippet originalIcon()}
   <StepIcon>
-    {#if ellipsis}<svg aria-hidden="true" viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" focusable="false"><path d="M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z" /></svg>
+    {#if ellipsis}<EllipsisIcon />
     {:else if item.icon}{@render value(item.icon)}
     {:else if dot}<!-- Source CSS paints the empty icon host. -->
-    {:else if status === 'finish'}<Icon name="check" />
-    {:else if status === 'error'}<Icon name="close" />
+    {:else if status === 'finish'}<OutlinedIcon name="check" class={`${prefixCls}-item-icon-finish`} />
+    {:else if status === 'error'}<CloseOutlined class={`${prefixCls}-item-icon-error`} />
     {:else}
       {#if progress}
         <svg class={`${prefixCls}-item-progress-icon-svg`} viewBox="0 0 100 100" width="100%" height="100%" role="progressbar" aria-valuemax="100" aria-valuemin="0" aria-valuenow={percent}>

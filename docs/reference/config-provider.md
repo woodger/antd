@@ -166,6 +166,8 @@ their decorative icon wrappers. It also applies to Drawer and Modal close
 icons and the built-in status icons in Modal confirmations.
 Message and Notification use it in contextual holders, including those
 inside App. Notification also applies it to the default close glyph.
+Collapse uses it for its default arrow. Steps uses it for finish, error,
+and collapsed-range icons.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -202,7 +204,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Switch icon measurements](../../tests/reference/ant-design-switch-icon-prefix.json) ·
 [Tag icon measurements](../../tests/reference/ant-design-tag-icon-prefix.json) ·
 [Drawer and Modal icon measurements](../../tests/reference/ant-design-dialog-icon-prefix.json) ·
-[Message and Notification icon measurements](../../tests/reference/ant-design-feedback-icon-prefix.json)
+[Message and Notification icon measurements](../../tests/reference/ant-design-feedback-icon-prefix.json) ·
+[Collapse and Steps icon measurements](../../tests/reference/ant-design-navigation-icon-prefix.json)
 
 ## Style nonce
 

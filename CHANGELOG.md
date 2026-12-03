@@ -26,6 +26,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Tag icons and preserve authored SVG dimensions in Tag and CheckableTag.
 - Apply the ConfigProvider icon prefix to Drawer and Modal close icons and Modal confirmation icons.
 - Apply the ConfigProvider icon prefix to Message and Notification icons inside App and holders.
+- Apply the ConfigProvider icon prefix and upstream artwork to Collapse and Steps icons.
 
 ### Fixed
 

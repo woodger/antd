@@ -158,6 +158,12 @@ layers retain precedence. The fixture is `?fixture=steps-config`.
 [36 upstream cases and four updates](../../../tests/browser/fixtures/ant-design-steps-config-reference.json) · [Browser tests](../../../tests/browser/steps/steps-config.spec.ts)
 · [Public types and SSR](../../../tests/package/steps/steps-config.ssr.test.ts)
 
+The built-in finish and error markers use `CheckOutlined` and `CloseOutlined`.
+Steps hidden by `maxCount` use `EllipsisOutlined`. Each glyph follows the nearest
+provider's `iconPrefixCls`, including in the navigation layout. The status
+classes follow the Steps component prefix independently.
+[React icon measurements](../../../tests/reference/ant-design-navigation-icon-prefix.json)
+
 `iconRender` is a `Snippet<[originalIcon, info]>`. `info` contains
 `index`, `active`, `item`, and `components.Icon`. Render the original
 Snippet or the supplied Svelte Icon component. `bind:nativeElement`
