@@ -4836,6 +4836,21 @@
           "note": "Сохранён существующий ol/li/button v1, first-wins string keys, clamp current, responsive 532px и componentDisabled; это согласованные адаптации к Svelte."
         },
         {
+          "id": "structured-content",
+          "title": "Structured titles, subtitles, content, and icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/steps/steps-data.engine.ts",
+            "src/lib/steps/StepItem.svelte",
+            "tests/browser/fixtures/ant-design-steps-content-capture.mjs",
+            "tests/reference/ant-design-steps-content.json",
+            "tests/browser/steps/steps-content.spec.ts",
+            "tests/package/steps/steps-content.ssr.test.ts"
+          ],
+          "note": "The shared content renderer accepts nested arrays of snippets and scalars. The source uses a content slot for a defined empty string and retains falsy numbered-icon fallback. A live update keeps the authored field, draft, focus, and selection."
+        },
+        {
           "id": "variants",
           "title": "Dot/inline/navigation/panel, outlined и semantic slots",
           "state": "supported",
@@ -25900,6 +25915,20 @@
             "tests/browser/timeline/timeline.spec.ts"
           ],
           "note": "Текущие title/content/icon/placement, loading items и mode=start/end/alternate. Alternate назначает стороны до reverse; railFollowPrevStatus сохранён. Deprecated item aliases, pending/pendingDot и mode=left/right удалены. React Timeline.Item был JSX sugar без собственного runtime; используется items."
+        },
+        {
+          "id": "structured-content",
+          "title": "Structured event titles, content, and dot icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/timeline/timeline.types.ts",
+            "src/lib/steps/StepItem.svelte",
+            "tests/reference/ant-design-steps-content.json",
+            "tests/browser/steps/steps-content.spec.ts",
+            "tests/package/steps/steps-content.ssr.test.ts"
+          ],
+          "note": "Timeline uses the Steps content renderer for nested arrays and keeps zero dot icons and defined empty slots. Live updates and strict hydration retain an edited field with focus and selection."
         },
         {
           "id": "presentation",

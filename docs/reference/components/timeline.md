@@ -19,10 +19,11 @@ control moves to an available neighbor.
 
 Items support key, title, content, icon, loading, color, placement, class,
 style, and local semantic classNames and styles. Title, content, and icon
-accept text, numbers, booleans, or snippets. Zero is visible, and a boolean is
-present but empty. React Timeline.Item served as JSX shorthand without its
-own runtime. In Svelte, supply items directly. Use stable keys to control
-state preservation.
+accept text, numbers, booleans, snippets, and nested readonly arrays.
+Zero renders as text, including in a dot icon. An explicit empty string
+keeps an empty content slot. React Timeline.Item served as JSX shorthand
+without its own runtime. In Svelte, supply items directly. Use stable keys
+to control state preservation. [React content measurements](../../../tests/reference/ant-design-steps-content.json)
 
 Mode accepts start, end, or alternate. Item.placement takes precedence over mode.
 Alternate assigns sides before reverse. In vertical orientation, at least

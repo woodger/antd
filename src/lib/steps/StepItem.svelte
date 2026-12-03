@@ -3,13 +3,13 @@
   import CloseOutlined from '../icon/CloseOutlined.svelte';
   import EllipsisIcon from '../icon/EllipsisIcon.svelte';
   import OutlinedIcon from '../icon/OutlinedIcon.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import StepIcon from './StepIcon.svelte';
   import { setStepsIcon } from './steps-icon-context';
   import { useWave } from '../wave/wave.svelte';
   import { stepsDataHasContent } from './steps-data.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { encodeDomIdKey } from '../dom-id';
-  import type { StepsDataContent } from './steps-data.engine';
   import type { StepItemViewProps } from './steps-expanded.types';
   let {
     prefixCls = 'ant-steps',
@@ -105,14 +105,10 @@
   }
 </style>
 
-{#snippet value(node: StepsDataContent)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
-{/snippet}
 {#snippet originalIcon()}
   <StepIcon>
     {#if ellipsis}<EllipsisIcon />
-    {:else if item.icon}{@render value(item.icon)}
-    {:else if dot}<!-- Source CSS paints the empty icon host. -->
+    {:else if dot || item.icon}<RenderContent value={item.icon} />
     {:else if status === 'finish'}<OutlinedIcon name="check" class={`${prefixCls}-item-icon-finish`} />
     {:else if status === 'error'}<CloseOutlined class={`${prefixCls}-item-icon-error`} />
     {:else}
@@ -128,14 +124,17 @@
   </StepIcon>
 {/snippet}
 {#snippet title()}
-  {#if stepsDataHasContent(item.title)}<svelte:element this={composed ? 'div' : 'span'} data-ant-step-part="title" class={[`${prefixCls}-item-title`, classes.itemTitle, localClasses.title]} style={inlineStyleText(slots.itemTitle, localStyles.title)}>{@render value(item.title)}</svelte:element>{/if}
+  {#if stepsDataHasContent(item.title)}<svelte:element this={composed ? 'div' : 'span'}
+    data-ant-step-part="title" class={[`${prefixCls}-item-title`, classes.itemTitle, localClasses.title]}
+    style={inlineStyleText(slots.itemTitle, localStyles.title)}><RenderContent value={item.title} /></svelte:element>{/if}
   {#if stepsDataHasContent(item.subTitle)}<svelte:element this={composed ? 'div' : 'span'} data-ant-step-part="subtitle" class={[
       `${prefixCls}-item-subtitle`,
       classes.itemSubtitle,
       localClasses.subtitle
-    ]} style={inlineStyleText(slots.itemSubtitle, localStyles.subtitle)} title={typeof item.subTitle === 'string' ? item.subTitle : undefined}>{@render value(item.subTitle)}</svelte:element>{/if}
+    ]} style={inlineStyleText(slots.itemSubtitle, localStyles.subtitle)}
+      title={typeof item.subTitle === 'string' ? item.subTitle : undefined}><RenderContent value={item.subTitle} /></svelte:element>{/if}
 {/snippet}
-{#snippet tooltipContent()}{@render value(item.content)}{/snippet}
+{#snippet tooltipContent()}<RenderContent value={item.content} />{/snippet}
 {#snippet wrapper()}
   <div data-ant-step-part="wrapper" class={[`${prefixCls}-item-wrapper`, classes.itemWrapper, localClasses.wrapper]} style={inlineStyleText(slots.itemWrapper, localStyles.wrapper)}>
     {#if iconRender}{@render iconRender(
@@ -166,11 +165,11 @@
           ]} style={inlineStyleText(slots.itemRail, localStyles.rail)} aria-hidden="true"></span>{/if}
       </div>
       {#if statusText}<span data-ant-step-part="status" class={`${prefixCls}-item-status`} id={statusId}>{statusText}</span>{/if}
-      {#if item.content || stepsDataHasContent(item.content) && typeof item.content !== 'string'}<div data-ant-step-part="content" class={[
+      {#if stepsDataHasContent(item.content)}<div data-ant-step-part="content" class={[
           `${prefixCls}-item-content`,
           classes.itemContent,
           localClasses.content
-        ]} id={composed ? undefined : contentId} style={inlineStyleText(slots.itemContent, localStyles.content)}>{@render value(item.content)}</div>{/if}
+        ]} id={composed ? undefined : contentId} style={inlineStyleText(slots.itemContent, localStyles.content)}><RenderContent value={item.content} /></div>{/if}
     </div>
   </div>
 {/snippet}

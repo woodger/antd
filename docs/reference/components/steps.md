@@ -38,11 +38,12 @@ and `wait` after it. `status` sets the current step to `wait`, `process`,
 Root `disabled` inherits `ConfigProvider.componentDisabled`. Explicit
 `false` overrides that while preserving `items.disabled`.
 
-The existing `StepsItem` accepts strings or Snippets for `title`,
-`subTitle`, and `content`. `StepsDataItem` also accepts numbers,
-booleans, and `null`. Zero is displayed and booleans produce no text.
-`icon` can be text, a number, or a decorative Snippet. Strings are
-escaped. Title and subtitle are inside the native selection button.
+`title`, `subTitle`, `content`, and `icon` accept text, numbers,
+booleans, snippets, and nested readonly arrays of content. A defined
+empty string keeps its content slot. Zero renders as text in titles,
+content, and dot icons. Booleans leave a blank slot. A falsy icon in
+numbered Steps uses the default icon. Strings are escaped. Title and
+subtitle are inside the native selection button.
 Use only text or phrasing content without nested controls for them.
 `content` is separate and accepts block markup. The owner handles
 panels with fields and actions. Icons and lines are `aria-hidden`,
@@ -50,6 +51,7 @@ and the icon is also `inert`. Check and close use the existing Icon.
 The selected step has `aria-current="step"`. Its button's accessible
 description includes the localized status and content. Steps adds
 no live region or autofocus.
+[React content measurements](../../../tests/reference/ant-design-steps-content.json)
 
 The list uses `ol` with list semantics. Buttons use native Tab,
 Shift+Tab, Enter, and Space. The owner controls content and transitions,

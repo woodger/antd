@@ -39,6 +39,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept snippets, numbers, and nested content in Select placeholders.
 - Render rich placeholder content in the standard AutoComplete editor.
 - Accept nested snippets, scalars, and booleans in AutoComplete and Mentions empty suggestions.
+- Render composed titles, descriptions, and icons in Steps and Timeline.
 
 ### Fixed
 
