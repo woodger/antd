@@ -587,24 +587,29 @@
       "id": "icon",
       "name": "Icon",
       "category": "general",
-      "scope": "candidate",
-      "scopeReason": "Внешний пакет @ant-design/icons; внутренние служебные иконки уже есть, публичный набор требует отдельного решения.",
+      "scope": "excluded",
+      "scopeReason": "The catalog documents the standalone @ant-design/icons package. Built-in glyphs belong to the antd components that render them and use ConfigProvider's icon namespace.",
       "upstreamPath": "components/icon",
-      "reviewedRevision": null,
+      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
       "exports": [],
       "dependencies": [],
       "upstreamPackages": [],
       "priority": "unassigned",
       "effort": "unknown",
-      "evidence": [],
+      "evidence": [
+        "docs/reference/ant-design-porting/readme.md",
+        "docs/reference/config-provider.md"
+      ],
       "features": [
         {
-          "id": "core-v1",
-          "title": "Detailed audit of the agreed v1 API",
-          "state": "unreviewed",
+          "id": "external-icon-package",
+          "title": "Standalone icons belong to @ant-design/icons",
+          "state": "missing",
           "requiredForV1": true,
-          "evidence": [],
-          "note": "Объём v1 требует согласования; публичный аналог отсутствует."
+          "evidence": [
+            "docs/reference/ant-design-porting/readme.md"
+          ],
+          "note": "The checksum-verified antd 6.6.8 archive's ES module, CommonJS entry, and root declarations confirm the package boundary for Icon, the icon-font factory, and the two-tone helpers. The excluded entry preserves the upstream catalog."
         }
       ]
     },

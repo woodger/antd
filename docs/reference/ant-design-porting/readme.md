@@ -95,6 +95,14 @@ Other entries list public exports and known limitations, and use unreviewed
 for an outstanding detailed audit. An unreviewed entry can still have a
 working v1 implementation.
 
+The catalog's Icon page documents the separate `@ant-design/icons` package,
+including its icon-font factory and two-tone helpers. The `antd` 6.6.8
+manifest lists that package as a dependency.
+The port tracks built-in glyphs under the components that render them and
+the shared namespace under ConfigProvider.
+[Pinned Icon documentation](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/icon/index.en-US.md) ·
+[ConfigProvider](../config-provider.md)
+
 Shared upstream fields define version, Git revision, npm archive URL, and
 SHA-256. An entry includes upstreamPath, exports, known dependencies,
 evidence references, priority, and effort. UpstreamPackages records the range
