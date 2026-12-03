@@ -18,7 +18,8 @@
     DatePickerCellRenderInfo, DatePickerPopupSlots } from './date-picker.types';
   let {
     dateOperations, prefixCls, value, selectedValue, config, format, locale, disabledTime,
-    onSelect, onHover, scrollMemory, cellRender, cellRange, now, classNames, styles, showColumns = true
+    onSelect, onHover, scrollMemory, cellRender, cellRange, now, classNames, styles,
+    showColumns = true, scrollActive = true
   }: {
     dateOperations: PickerDateOperations<DateType>;
     prefixCls: string;
@@ -37,6 +38,7 @@
     classNames?: DatePickerPopupSlots;
     styles?: DatePickerPopupSlots;
     showColumns?: boolean;
+    scrollActive?: boolean;
   } = $props();
   const dates = untrack(() => dateOperations);
   const { generateConfig: adapter, fields } = dates;
@@ -124,6 +126,9 @@
 
   /** Records the position while suppressing selection during restore or alignment. */
   function handleColumnScroll(column: HTMLUListElement) {
+    if (!scrollActive) {
+      return;
+    }
     rememberColumn(column);
     const selection = scrollSelections.get(column);
     if (alignedPositions.get(column) === column.scrollTop) {
@@ -176,8 +181,11 @@
   }
   // The parent records scroll position before removing the popup. The cache holds no DOM nodes.
   export function captureScroll() {
-    for (const column of root?.querySelectorAll<HTMLUListElement>(':scope > div > ul') ?? [])
+    for (const column of root?.querySelectorAll<HTMLUListElement>(':scope > div > ul') ?? []) {
       rememberColumn(column);
+      // A pending scroll event may arrive after reopening the same surface during leave.
+      alignedPositions.set(column, column.scrollTop);
+    }
   }
   $effect(() => {
     void value;
@@ -314,7 +322,7 @@
   <div class={[`${prefixCls}-content`, classNames?.content]} style={styles?.content}>
     {#each columns as column (column.unit)}
       <ul class={`${prefixCls}-time-panel-column`} aria-label={column.unit}
-        {@attach config.changeOnScroll ? node => watchColumnScroll(node, column.unit) : undefined}
+        {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, column.unit) : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each items(column) as item (item)}
           {@const unavailable = blocked(column.unit, item)}
@@ -351,7 +359,7 @@
     {/each}
     {#if showColumns && config.use12Hours}
       <ul class={`${prefixCls}-time-panel-column`} aria-label="meridiem"
-        {@attach config.changeOnScroll ? node => watchColumnScroll(node, 'meridiem') : undefined}
+        {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, 'meridiem') : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each [0, 12] as hour}
           {@const unavailable = timePickerOptions(24, config.hourStep, restrictions.disabledHours?.())

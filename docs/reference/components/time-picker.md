@@ -93,13 +93,17 @@ PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
 selects the nearest allowed unit 300 ms after scrolling. Programmatic
 alignment leaves user input untouched. Selection changes and panel removal
-clear animation frames, scroll listeners, and delayed callbacks.
+clear animation frames, scroll listeners, and delayed callbacks. Closing
+cancels a pending scroll selection as the panel starts to leave.
 
 Reopening a built-in time column restores its manual scroll when the selected
 time unit, template unit, and options match. A changed column with a matching
 row aligns to that row. If no row matches, the manual offset is retained.
-Restoration leaves the time value unchanged with `changeOnScroll` enabled.
-[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+Closing captures the column's position even before the browser delivers a
+scroll event. Restoring that position leaves the time value unchanged with
+`changeOnScroll` enabled, including when reopening interrupts the leave.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json) ·
+[Scroll and close measurements](../../../tests/reference/ant-design-picker-close-scroll-observation.json)
 
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS

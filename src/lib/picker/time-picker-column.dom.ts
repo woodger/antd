@@ -63,14 +63,14 @@ export function connectTimePickerColumn(
   changeOnScroll: () => boolean | undefined,
   onChange: (value: TimePickerOption['value']) => void,
   scroll?: TimeColumnScroll
-): () => void {
+) {
   const view = column.ownerDocument.defaultView!;
   let frame = 0;
   let scrolling = false;
   let distance: number | null = null;
   let attempts = 0;
   let disposed = false;
-  let restoredTop: number | undefined;
+  let ignoredTop: number | undefined;
 
   const selection = createTimeColumnScrollSelection(
     column,
@@ -138,17 +138,17 @@ export function connectTimePickerColumn(
     }
 
     column.scrollTop = top;
-    restoredTop = column.scrollTop;
-    scroll?.remember(restoredTop);
+    ignoredTop = column.scrollTop;
+    scroll?.remember(ignoredTop);
   }
 
-  /** Software alignment does not start the selection of an element. */
+  /** Ignores events from an already captured position, including a late event on reopen. */
   function handleScroll() {
     const top = column.scrollTop;
     if (scroll && column.getClientRects().length) scroll.remember(top);
-    const restored = restoredTop === top;
-    if (!restored) restoredTop = undefined;
-    if (scrolling || restored || !changeOnScroll()) {
+    const unchanged = ignoredTop === top;
+    if (!unchanged) ignoredTop = undefined;
+    if (scrolling || unchanged || !changeOnScroll()) {
       selection.cancel();
       return;
     }
@@ -159,11 +159,19 @@ export function connectTimePickerColumn(
   column.addEventListener('scroll', handleScroll);
   align();
 
+  /** Cancels the closing session's selection and marks its last position as handled. */
+  function pauseSelection() {
+    selection.cancel();
+    ignoredTop = column.scrollTop;
+  }
+
   /** Removes the handler and cancels the delayed operations when the column is changed. */
-  return () => {
+  function disconnect() {
     disposed = true;
     stopScroll();
     selection.cancel();
     column.removeEventListener('scroll', handleScroll);
-  };
+  }
+
+  return { disconnect, pauseSelection };
 }

@@ -8215,10 +8215,13 @@
             "src/lib/picker/DatePickerTimePanel.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/reference/ant-design-picker-close-scroll-observation.json",
+            "tests/browser/fixtures/ant-design-picker-close-scroll-capture.mjs",
             "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "tests/browser/picker/picker-close-scroll.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Two byte-identical Ant Design 6.6.8 captures include six datetime profiles with a trusted wheel event, scalar and both range endpoints, an endpoint switch, an owner value update, and an off-grid value after a constraint change. The reopened column restores its physical scroll position unless a changed column can align to a matching row. Chromium checks visible offsets, selected and disabled rows, field text, focus, and callback order. The native popup removes its DOM and restores the measured column position on reopen."
+          "note": "Two byte-identical Ant Design 6.6.8 captures include six datetime profiles with a trusted wheel event, scalar and both range endpoints, an endpoint switch, an owner value update, and an off-grid value after a constraint change. The reopened column restores its physical scroll position unless a changed column can align to a matching row. Chromium checks visible offsets, selected and disabled rows, field text, focus, and callback order. The native popup removes its DOM and restores the measured column position on reopen. Two additional runs at 984592267de88fbf9cdaecc96a56629e721c709d cover closing in the same task as a minute scroll and closing before the 300 ms selection delay, with and without interrupting leave. React can publish a calendar draft from the old scroll after the close or reopening. Both callback sequences are retained. Svelte cancels the old gesture at close, restores its physical offset, and verifies a new scroll against the source."
         },
         {
           "id": "structured-preset-labels",
@@ -16341,11 +16344,14 @@
             "src/lib/picker/time-picker-column.dom.ts",
             "src/lib/picker/PickerTimeColumn.svelte",
             "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/reference/ant-design-picker-close-scroll-observation.json",
+            "tests/browser/fixtures/ant-design-picker-close-scroll-capture.mjs",
             "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "tests/browser/picker/picker-close-scroll.spec.ts",
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout."
+          "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout. Two additional runs at 984592267de88fbf9cdaecc96a56629e721c709d verify the offset when an owner closes before the scroll event. They also record stale React calendar callbacks when the owner closes before the 300 ms timeout or reopens during leave. Svelte cancels the pending selection on close and resumes selection only on a new scroll. The complete source callback sequences are retained."
         },
         {
           "id": "advanced-api",

@@ -549,11 +549,11 @@
     get enabled() { return tokens.token.motion; }
   });
 
-  let dateTimePanel = $state<{ captureScroll: () => void }>();
+  let timePanel = $state<{ captureScroll: () => void }>();
   const timeScroll = createPickerTimeScrollMemory(() => ({
     open: visible, target: container.target, mode, clock: Boolean(time),
     showTime: Boolean(showTime), replacement: Boolean(panelReplacement)
-  }), () => dateTimePanel?.captureScroll());
+  }), () => timePanel?.captureScroll());
 
   $effect(() => {
     nativeElement = rootElement;
@@ -2558,8 +2558,9 @@
             {#if dateTime}
               <DatePickerTimePanel
                 dateOperations={dates}
-                bind:this={dateTimePanel}
+                bind:this={timePanel}
                 scrollMemory={timeScroll}
+                scrollActive={visible}
                 classNames={dateSemantic?.classes.popup}
                 styles={dateSemantic?.styles.popup}
                 prefixCls={prefix}
@@ -2681,6 +2682,7 @@
 {/snippet}
 {#snippet timePanelBody()}
   {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
+    bind:this={timePanel}
     value={renderedPanel.clockValue}
     pickerValue={renderedPanel.date}
     scrollMemory={timeScroll}

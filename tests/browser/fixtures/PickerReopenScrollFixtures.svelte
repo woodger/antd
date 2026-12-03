@@ -5,6 +5,7 @@
   const query = new URLSearchParams(globalThis.location?.search);
   const kind = query.get('kind') ?? 'date';
   const minuteStep = query.get('offgrid') === 'true' ? 15 : 1;
+  const transitionName = query.get('leave') === 'true' ? 'audit-scroll-exit' : '';
   const initial = dayjs('2024-06-19T08:09:10');
   const end = dayjs('2024-06-24T18:19:20');
   const ids = { start: 'start', end: 'end' };
@@ -12,7 +13,7 @@
   let rangeValue = $state.raw<[Dayjs, Dayjs]>([initial, end]);
   let open = $state(false);
   let restricted = $state(false);
-  let changeOnScroll = $state(false);
+  let changeOnScroll = $state(query.get('scroll') === 'true');
   const events = $state<unknown[][]>([]);
 
   /** Includes the original full dates in records from either field type. */
@@ -26,7 +27,7 @@
     disabledTime: restricted ? () => ({ disabledMinutes: () => [0] }) : undefined
   });
   const options = $derived({
-    open, needConfirm: true, transitionName: '',
+    open, needConfirm: true, transitionName,
     classNames: { popup: { root: 'lifetime-audit' } },
     previewValue: false as const,
     /** A controlled open request leaves the actual picker field focused. */

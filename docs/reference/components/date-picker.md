@@ -366,8 +366,9 @@ reference until the mode changes.
 flags, steps, `use12Hours`, `hideDisabledOptions`, `disabledTime`,
 and `changeOnScroll` can go on the field or in `showTime`. Nested
 settings take precedence. `showTime.format` sets the panel format.
-`changeOnScroll` selects the nearest available cell 300ms after
-manual scroll. `needConfirm` defaults on for datetime and off
+`changeOnScroll` selects the nearest available cell 300 ms after
+manual scroll. Closing cancels a pending scroll selection as
+the panel starts to leave. `needConfirm` defaults on for datetime and off
 for date. Selection changes the draft and calls
 `onCalendarChange`. OK reports the draft via `onOk` before
 `onChange` and closing. RangePicker calls `onOk` for each endpoint.
@@ -526,8 +527,12 @@ strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-
 [Transition captures](../../../tests/browser/fixtures/ant-design-date-picker-preset-transitions-source-manifest.json)
 
 Datetime column scroll persists between openings when values,
-time template, and rows stay the same. Changing the actual
-popup container creates new columns. A different function
+time template, and rows stay the same. A close in the same
+task as a scroll captures its final position before the browser
+delivers the scroll event. Reopening during leave uses the same
+position. [Scroll and close measurements](../../../tests/reference/ant-design-picker-close-scroll-observation.json)
+
+Changing the actual popup container creates new columns. A different function
 returning the same container keeps them. On datetime reset,
 `onPickerValueChange` accounts for time and milliseconds.
 Date-only compares calendar dates. If selected time is off

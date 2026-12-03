@@ -347,7 +347,7 @@
   let previousDateCalendar = untrack(() => draft);
   let panelWasOpen = false;
   const panelUpdates = createPickerPanelUpdates(() => !destroyed);
-  let dateTimePanel = $state<{ captureScroll: () => void }>();
+  let timePanel = $state<{ captureScroll: () => void }>();
   let actualVariant = $derived(time && standaloneTime ? timeVariant.variant : dateVariant.variant);
   let pickerConfig = $derived(time && !rootTimeProps ? config.timePicker : config.datePicker);
   let dateSemantic = $derived.by(() => {
@@ -544,7 +544,7 @@
   const timeScroll = createPickerTimeScrollMemory(() => ({
     open: visible, target: container.target, mode, clock: Boolean(time),
     showTime: Boolean(showTime), replacement: Boolean(panelReplacement)
-  }), () => dateTimePanel?.captureScroll());
+  }), () => timePanel?.captureScroll());
   $effect(() => {
     nativeElement = rootElement;
     return () => { nativeElement = undefined; };
@@ -2223,8 +2223,9 @@
               dateOperations={dates}
               classNames={dateSemantic?.classes.popup}
               styles={dateSemantic?.styles.popup}
-              bind:this={dateTimePanel}
+              bind:this={timePanel}
               scrollMemory={timeScroll}
+              scrollActive={visible}
               prefixCls={prefix}
               value={renderedPanel.dateTimeValue}
               selectedValue={renderedPanel.selected}
@@ -2345,6 +2346,7 @@
 
 {#snippet timePanelBody()}
   {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
+    bind:this={timePanel}
     value={renderedPanel.clockValue}
     pickerValue={renderedPanel.date}
     scrollMemory={timeScroll}

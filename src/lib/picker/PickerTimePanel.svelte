@@ -4,7 +4,7 @@
   import PickerTimeColumn from './PickerTimeColumn.svelte';
   import { createTimePickerEngine } from './time-picker.engine';
   import type { DatePickerTimeConfig } from './date-picker.types';
-  import type { TimePickerProps } from './time-picker.types';
+  import type { TimePickerColumnType, TimePickerProps } from './time-picker.types';
   import type { PickerLocale } from './picker-locale.types';
   import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
 
@@ -53,6 +53,12 @@
   const dates = untrack(() => dateOperations);
   const { timePickerPanel, timePickerColumnDate, timePickerColumnValue } = createTimePickerEngine(dates);
   let panel = $derived(timePickerPanel(value, pickerValue, config, disabledTime, locale, now));
+  let columns = $state<Partial<Record<TimePickerColumnType, { captureScroll: () => void; }>>>({});
+
+  /** Captures the currently mounted columns before the popup leaves. */
+  export function captureScroll() {
+    for (const column of Object.values(columns)) column?.captureScroll();
+  }
 
   $effect(() => {
     if (!scrollMemory || !scrollActive) return;
@@ -67,7 +73,7 @@
 <div class={`${prefixCls}-time-panel`}>
   <div class={[`${prefixCls}-content`, className]} {style}>
     {#each panel.columns as column (column.type)}
-      <PickerTimeColumn {prefixCls}
+      <PickerTimeColumn {prefixCls} bind:this={columns[column.type]}
         type={column.type}
         options={column.options}
         value={timePickerColumnValue(value, column.type)}
