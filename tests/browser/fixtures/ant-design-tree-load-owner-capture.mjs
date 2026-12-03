@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import keyboard from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
 import editor from '../../reference/ant-design-picker-editor-options-reference.json' with { type: 'json' };
-import { observeTreeLoadOwner, treeLoadCases, treeLoadWidgets } from '../tree/tree-load-owner-driver.ts';
+import { observeTreeLoadOwner, treeLoadCases } from '../tree/tree-load-owner-driver.ts';
 
 const { version, revision, archives, locale, timeZone } = keyboard.reference;
 const { dayjs: dayjsPin } = editor.reference;
@@ -35,6 +35,7 @@ async function mount(page, scripts, widget) {
     const { createElement: h, useState } = React;
     const requests = new Map();
     const events = [];
+    let originalA;
 
     // Appends one trace entry without requesting an owner render.
     function record(event) {
@@ -60,6 +61,7 @@ async function mount(page, scripts, widget) {
       const [owner, setOwner] = useState(0);
       const [expanded, setExpanded] = useState([]);
       const [loaded, setLoaded] = useState(['known-0']);
+      const [query, setQuery] = useState('');
       const treeData = [0, 'b', 'r'].map(key => ({
         key, value: key, title: `Branch ${key}/${owner}`, payload: `payload-${key}/${owner}`
       }));
@@ -68,6 +70,9 @@ async function mount(page, scripts, widget) {
       function loadData(node) {
         const request = Promise.withResolvers();
         requests.set(node.key, request);
+        if (node.key === 0) {
+          originalA ??= request;
+        }
         record(['start', owner, ...recordNode(node)]);
         return request.promise;
       }
@@ -92,7 +97,8 @@ async function mount(page, scripts, widget) {
         ? h(antd.Tree, { treeData, loadData, onLoad, expandedKeys: expanded, loadedKeys: loaded,
           motion: false, virtual: false })
         : h(antd.TreeSelect, { treeData, loadData, onTreeLoad: onLoad, treeExpandedKeys: expanded,
-          treeLoadedKeys: loaded, open: true, virtual: false });
+          treeLoadedKeys: loaded, open: true, virtual: false,
+          showSearch: { searchValue: query }, notFoundContent: 'No matching branches' });
 
       return h('main', null,
         h(antd.ConfigProvider, { theme: { token: { motion: false } } }, widgetElement),
@@ -110,6 +116,9 @@ async function mount(page, scripts, widget) {
         h('button', { id: 'reject-retry', onClick: () => settle('r', new Error('Request rejected')) },
           'Reject first attempt'),
         h('button', { id: 'finish-retry', onClick: () => settle('r') }, 'Finish retry'),
+        h('button', { id: 'filter-branches', onClick: () => setQuery('missing') }, 'Filter branches'),
+        h('button', { id: 'restore-branches', onClick: () => setQuery('') }, 'Restore branches'),
+        h('button', { id: 'finish-original-a', onClick: () => originalA?.resolve() }, 'Finish original branch'),
         h('output', { id: 'tree-load-events', hidden: true }));
     }
 
@@ -162,10 +171,8 @@ try {
   const runs = [];
   for (let run = 0; run < 2; run++) {
     const samples = [];
-    for (const widget of treeLoadWidgets) {
-      for (const scenario of treeLoadCases) {
-        samples.push(await capture(browser, scripts, widget, scenario));
-      }
+    for (const { widget, scenario } of treeLoadCases) {
+      samples.push(await capture(browser, scripts, widget, scenario));
     }
     runs.push(samples);
   }

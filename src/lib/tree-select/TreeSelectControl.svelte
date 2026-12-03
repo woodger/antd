@@ -26,6 +26,7 @@
     toggleTreeSelect
   } from './tree-select.engine';
   import { expandTreeParents, treeCheckDisabled } from '../tree/tree.engine';
+  import { appendLoadedTreeKey } from '../tree/tree-load.engine';
   import { treeSelectChildren, treeSelectData, treeSelectNodeValue } from './tree-select-data.engine';
   import { treeSelectLimit } from './tree-select-limit.engine';
   import { treeSelectPastedSearch, treeSelectTokenSearch } from './tree-select-token.engine';
@@ -479,6 +480,7 @@
   let searchExpanded = $state.raw<TreeKey[]>([]);
   let expandedByUser = false;
   let loaded = $state.raw<TreeKey[]>([]);
+  const pendingLoads = new Map<TreeKey, Promise<void>>();
   let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : expanded));
   let initialized = untrack(() => defaultOpen || open === true);
   function initializePanel() {
@@ -496,6 +498,7 @@
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
+    pendingLoads.clear();
     searchKeyLock.clear();
     clearCloseOnRemoval = clearingSelection && pendingClose?.source === 'clear';
     cancelClose();
@@ -1337,18 +1340,40 @@
     } as TreeEventNode<Data>;
   }
   function loadPanel(node: TreeEventNode) {
-    return loadData?.(panelNode(node)) ?? Promise.resolve();
-  }
-  // Tree captures this callback at request start. Controlled keys are checked at settlement.
-  const onPanelLoad = $derived.by(() => {
+    if (componentDestroyed) {
+      return Promise.resolve();
+    }
+    const { key } = node;
+    const pending = pendingLoads.get(key);
+    if (pending) {
+      return pending;
+    }
+
+    // Filtering can replace the Tree with the empty view before the request settles.
     const notify = onTreeLoad;
-    return (keys: TreeKey[]) => {
-      notify?.(keys);
-      if (treeLoadedKeys === undefined) {
-        loaded = keys;
-      }
-    };
-  });
+    const response = loadData?.(panelNode(node));
+    const request = Promise.resolve(response).then(
+      () => completePanelLoad(key, notify)
+    ).finally(() => {
+      pendingLoads.delete(key);
+    });
+    if (!componentDestroyed) {
+      pendingLoads.set(key, request);
+    }
+    return request;
+  }
+
+  function completePanelLoad(key: TreeKey, notify: TreeSelectProps['onTreeLoad']) {
+    if (componentDestroyed) {
+      return;
+    }
+    const keys = appendLoadedTreeKey(treeLoadedKeys ?? loaded, key);
+    notify?.(keys);
+
+    if (!componentDestroyed && treeLoadedKeys === undefined) {
+      loaded = keys;
+    }
+  }
   function preserveEditorFocus(event: MouseEvent) {
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
@@ -1930,7 +1955,7 @@
       aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
         active = key;
       }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
-      onLoad={onPanelLoad} loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
+      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
           search
           && String(
             index.values.has(node.key as TreeSelectRawValue)

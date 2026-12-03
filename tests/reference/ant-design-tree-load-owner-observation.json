@@ -71,6 +71,14 @@
         {"step":"second-attempt","events":[["start",0,"r","payload-r/0",true,false,false],["start",0,"r","payload-r/0",true,false,false]]},
         {"step":"retry-finished","events":[["start",0,"r","payload-r/0",true,false,false],["start",0,"r","payload-r/0",true,false,false],["finish",0,["known-0","r"],"load","r","payload-r/0",true,false,false]]}
       ]
+    },
+    {
+      "widget": "tree-select", "scenario": "filtered",
+      "steps": [
+        {"step":"first-pending","events":[["start",0,0,"payload-0/0",true,false,false]]},
+        {"step":"finished-while-empty","events":[["start",0,0,"payload-0/0",true,false,false],["finish",0,["known-0",0],"load",0,"payload-0/0",true,false,false]]},
+        {"step":"restored-after-finish","events":[["start",0,0,"payload-0/0",true,false,false],["finish",0,["known-0",0],"load",0,"payload-0/0",true,false,false]]}
+      ]
     }
   ]
 }

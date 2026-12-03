@@ -8,9 +8,11 @@
   let revision = $state(0);
   let expanded = $state.raw<TreeKey[]>([]);
   let loaded = $state.raw<TreeKey[]>(['known-0']);
+  let query = $state('');
   let output: HTMLOutputElement;
   const events: unknown[][] = [];
   const requests = new Map<TreeKey, PromiseWithResolvers<void>>();
+  let originalA: PromiseWithResolvers<void> | undefined;
   const theme = { token: { motion: false } };
   const treeData = $derived<Branch[]>([0, 'b', 'r'].map(key => ({
     key, value: key, title: `Branch ${key}/${revision}`, payload: `payload-${key}/${revision}`
@@ -35,6 +37,9 @@
     return (node: TreeEventNode<Branch>) => {
       const request = Promise.withResolvers<void>();
       requests.set(node.key, request);
+      if (node.key === 0) {
+        originalA ??= request;
+      }
       record(['start', owner, ...recordNode(node)]);
       return request.promise;
     };
@@ -87,7 +92,8 @@
       motion={false} virtual={false} />
   {:else}
     <TreeSelect {treeData} treeExpandedKeys={expanded} treeLoadedKeys={loaded}
-      {loadData} {onTreeLoad} open virtual={false} />
+      {loadData} {onTreeLoad} open virtual={false}
+      showSearch={{ searchValue: query }} notFoundContent="No matching branches" />
   {/if}
 </ConfigProvider>
 <button id="start-a" onclick={() => { expanded = [0]; }}>Expand first branch</button>
@@ -103,4 +109,7 @@
   Reject first attempt
 </button>
 <button id="finish-retry" onclick={() => settle('r')}>Finish retry</button>
+<button id="filter-branches" onclick={() => { query = 'missing'; }}>Filter branches</button>
+<button id="restore-branches" onclick={() => { query = ''; }}>Restore branches</button>
+<button id="finish-original-a" onclick={() => originalA?.resolve()}>Finish original branch</button>
 <output id="tree-load-events" bind:this={output} hidden></output>

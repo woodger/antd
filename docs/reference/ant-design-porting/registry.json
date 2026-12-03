@@ -17303,7 +17303,7 @@
             "tests/reference/ant-design-tree-load-owner-observation.json",
             "tests/browser/tree/tree-load-owner.spec.ts"
           ],
-          "note": "Панель — существующий Tree с native popover, input сохраняет focus и aria-activedescendant. Во время поиска loadData отключён; закрытый popup не начинает новые загрузки. TreeExpanded/Loaded keys и callbacks, onPopupScroll/listHeight. onTreeLoad сохраняет обработчик со старта и получает текущие keys при завершении; удерживаемая раскрытой ветка повторяет загрузку после отказа. Два UMD 6.6.8 сценария сверяют параллельные запросы и повтор. Raw trace хранит дополнительный аргумент rc-tree; контракт TreeSelect объявляет keys. Form raw values/required/reset, locale, themes/RTL и Compact. 92 CSS-правила; prefix внутренних узлов нормализован к общему Tree."
+          "note": "Панель — существующий Tree с native popover, input сохраняет focus и aria-activedescendant. Во время поиска loadData отключён; закрытый popup не начинает новые загрузки. TreeExpanded/Loaded keys и callbacks, onPopupScroll/listHeight. onTreeLoad сохраняет обработчик со старта и получает текущие keys при завершении; удерживаемая раскрытой ветка повторяет загрузку после отказа. Три UMD 6.6.8 сценария сверяют параллельные запросы, повтор и завершение при пустой выдаче поиска. Native сохраняет один запрос при восстановлении ветки до его завершения; размонтирование всего TreeSelect отменяет публикацию результата. Raw trace хранит дополнительный аргумент rc-tree; контракт TreeSelect объявляет keys. Form raw values/required/reset, locale, themes/RTL и Compact. 92 CSS-правила; prefix внутренних узлов нормализован к общему Tree."
         },
         {
           "id": "data-schema",

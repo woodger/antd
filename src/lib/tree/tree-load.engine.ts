@@ -2,6 +2,15 @@
 import { getTreeChildren } from './tree.engine';
 import type { TreeDataNode, TreeEventNode, TreeFieldNames, TreeKey, TreeProps } from './tree.types';
 
+// Append only the completed key, preserving the owner's other entries and their order.
+export function appendLoadedTreeKey(keys: readonly TreeKey[], key: TreeKey): TreeKey[] {
+  const next = keys.slice();
+  if (!next.includes(key)) {
+    next.push(key);
+  }
+  return next;
+}
+
 // onNodeLoad rc-tree 1.4.0; MIT, vendor/LICENSE.rc-tree.
 export function createTreeLoader<Data extends object = TreeDataNode>(options: {
   load: (node: TreeEventNode<Data>) => PromiseLike<unknown> | undefined;
@@ -16,15 +25,6 @@ export function createTreeLoader<Data extends object = TreeDataNode>(options: {
   let disposed = false;
   const pending = new Map<TreeKey, Promise<void>>();
   const retries = new Map<TreeKey, number>();
-
-  // Append only the completed key, preserving the owner's other entries and their order.
-  function loadedWith(key: TreeKey) {
-    const keys = [...options.loaded()];
-    if (!keys.includes(key)) {
-      keys.push(key);
-    }
-    return keys;
-  }
 
   // A still-expanded branch can retry as soon as observers see that loading has cleared.
   function clearLoading(key: TreeKey) {
@@ -57,7 +57,7 @@ export function createTreeLoader<Data extends object = TreeDataNode>(options: {
       if (disposed) {
         return;
       }
-      const keys = loadedWith(key);
+      const keys = appendLoadedTreeKey(options.loaded(), key);
       notify?.(keys, { event: 'load', node });
 
       if (!disposed) {
@@ -73,7 +73,7 @@ export function createTreeLoader<Data extends object = TreeDataNode>(options: {
       clearLoading(key);
 
       if (retry >= 10) {
-        options.setLoaded(loadedWith(key));
+        options.setLoaded(appendLoadedTreeKey(options.loaded(), key));
       }
       else {
         options.fail(key);

@@ -452,7 +452,10 @@ upstream limit. `onTreeLoad(keys)` uses the handler from the
 start of the request and the loaded keys current at completion.
 There is no separate error callback or slot. A closed popup
 starts no new loads. An existing Promise can finish and call
-`onTreeLoad`. Results after unmount are ignored.
+`onTreeLoad` while the popup is closed or showing the empty
+search result. Restoring a filtered branch uses the settled
+keys or the same in-flight request. Results after TreeSelect
+unmount are ignored.
 [Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 `treeExpandAction=false | 'click' | 'doubleClick'` enables title
