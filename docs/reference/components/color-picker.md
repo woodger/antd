@@ -125,6 +125,10 @@ algorithms, dark and compact modes, cssVar prefix, and nested themes. ColorPicke
 theme. Popover, preset Collapse, and fields keep independent themes and upstream
 CSS precedence. The preset bright state uses global colorBgElevated.
 
+Preset arrows use `ConfigProvider.iconPrefixCls` and follow the Collapse
+rotation in both directions. Updating the icon namespace preserves the open
+palette, preset expansion, and focus. [Icon measurements](../../../tests/reference/ant-design-color-picker-preset-icons.json)
+
 The palette inherits the owner layer and passes the computed context to trigger
 and content. A local `z-index` in `styles.popup.root` sets the palette layer.
 [Owner layer](../theme-context.md#layering-nested-panels)

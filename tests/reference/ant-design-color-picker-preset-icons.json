@@ -1,0 +1,215 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "root": "ant",
+        "picker": "ant-color-picker",
+        "collapse": "ant-collapse",
+        "direction": "ltr"
+      },
+      {
+        "id": "local-rtl",
+        "root": "suite",
+        "picker": "work-color-picker",
+        "collapse": "suite-collapse",
+        "direction": "rtl"
+      }
+    ]
+  },
+  "samples": {
+    "canonical": {
+      "initial": {
+        "closed": {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "icon": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgba(0, 0, 0, 0.25)",
+          "ownerRotation": 0,
+          "glyphRotation": 0
+        },
+        "opened": {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "icon": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgba(0, 0, 0, 0.25)",
+          "ownerRotation": 0,
+          "glyphRotation": 90
+        }
+      },
+      "moved": [
+        "moved",
+        "moved-right"
+      ],
+      "retained": {
+        "control": true,
+        "popup": true,
+        "glyph": true,
+        "focus": true,
+        "expanded": "false"
+      },
+      "open": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "icon": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 12,
+        "height": 12,
+        "color": "rgba(0, 0, 0, 0.25)",
+        "ownerRotation": 0,
+        "glyphRotation": 90
+      },
+      "closed": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "icon": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 12,
+        "height": 12,
+        "color": "rgba(0, 0, 0, 0.25)",
+        "ownerRotation": 0,
+        "glyphRotation": 0
+      },
+      "selection": "[\"#112233\"]"
+    },
+    "local-rtl": {
+      "initial": {
+        "closed": {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "icon": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgba(0, 0, 0, 0.25)",
+          "ownerRotation": 180,
+          "glyphRotation": 0
+        },
+        "opened": {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "icon": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgba(0, 0, 0, 0.25)",
+          "ownerRotation": 180,
+          "glyphRotation": 270
+        }
+      },
+      "moved": [
+        "moved",
+        "moved-right"
+      ],
+      "retained": {
+        "control": true,
+        "popup": true,
+        "glyph": true,
+        "focus": true,
+        "expanded": "false"
+      },
+      "open": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "icon": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 12,
+        "height": 12,
+        "color": "rgba(0, 0, 0, 0.25)",
+        "ownerRotation": 180,
+        "glyphRotation": 270
+      },
+      "closed": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "icon": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 12,
+        "height": 12,
+        "color": "rgba(0, 0, 0, 0.25)",
+        "ownerRotation": 180,
+        "glyphRotation": 0
+      },
+      "selection": "[\"#112233\"]"
+    }
+  }
+}

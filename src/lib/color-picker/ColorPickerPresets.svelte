@@ -9,7 +9,7 @@
   import type { AggregationColor } from '../color/color';
   import type { ColorPickerPreset } from './color-picker.types';
   import CollapsePanel from '../collapse/CollapsePanel.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import { getCollapsePrefixCss } from '../collapse/collapse-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -28,6 +28,7 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomCollapsePrefix = $derived(collapsePrefix !== 'ant-collapse');
   let collapseCss = $derived(runtimeStyles && getCollapsePrefixCss(collapsePrefix));
+  const openAngle = $derived(config.direction === 'rtl' ? -90 : 90);
   let opened = $state(untrack(() => presets.flatMap((preset, index) =>
     preset.defaultOpen === false ? [] : [`panel-${preset.key ?? index}`])));
   let locale = $derived({ ...colorPickerRuRU, ...config.locale.colorPicker });
@@ -61,7 +62,12 @@
     border: 0;
     background-color: transparent;
   }
-  @media (prefers-reduced-motion: reduce) { .preset-arrow { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .preset-heading > .preset-trigger > span :global([data-ant-color-preset-arrow]),
+    .preset-heading > .preset-trigger > span :global([data-ant-color-preset-arrow] > svg) {
+      transition: none;
+    }
+  }
 </style>
 
 {#if collapseCss}<ThemeScopeStyle css={collapseCss} scope={`collapse-prefix:${collapsePrefix}`} />{/if}<div class={`${prefixCls}-presets`}>
@@ -83,10 +89,8 @@
                 if (!event.defaultPrevented) opened = toggleCollapseKey(opened, key, false);
               }}>
               <span class={`${collapsePrefix}-expand-icon`} aria-hidden="true">
-                <span class={[`${collapsePrefix}-arrow`, 'preset-arrow']}
-                  style={`transform:rotate(${open ? 90 : config.direction === 'rtl' ? 180 : 0}deg)`}>
-                  <Icon name="right" />
-                </span>
+                <OutlinedIcon name="right" class={`${collapsePrefix}-arrow`}
+                  data-ant-color-preset-arrow rotate={open ? openAngle : undefined} />
               </span>
               <span class={`${prefixCls}-presets-label`}>
                 {#if typeof preset.label === 'function'}{@render preset.label()}

@@ -31,6 +31,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Use the configured clear glyph and small Spin for Mentions.
 - Apply the ConfigProvider icon prefix to Image and PreviewGroup controls.
 - Match the built-in Sider arrows and zero-width glyph in the configured icon namespace.
+- Apply the ConfigProvider icon prefix and Collapse artwork to ColorPicker preset arrows.
 
 ### Fixed
 

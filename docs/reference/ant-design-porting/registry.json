@@ -7855,6 +7855,22 @@
           "note": "Одиночные/gradient presets, initial collapse state, native buttons и typed panelRender Picker/Presets snippets. Вложенные массивы preset.label сохраняют порядок текста/чисел/snippets. В LTR/RTL сверены состояние раскрытия, фокус и DOM заголовка при обновлении подписи, выбор цвета и порядок onChange → onChangeComplete. SSR проверяет прямую композицию по публичным типам. ConfigProvider.colorPicker, semantic layers/styles, inherited size и compact; существующие theme presets, en/ru и ColorPicker locale alias."
         },
         {
+          "id": "preset-icon-prefix",
+          "title": "Inherited icon namespace and Collapse rotation for ColorPicker presets",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPickerPresets.svelte",
+            "src/lib/icon/OutlinedIcon.svelte",
+            "tests/reference/ant-design-color-picker-preset-icons.json",
+            "tests/browser/fixtures/ant-design-color-picker-preset-icons-capture.mjs",
+            "tests/browser/color-picker/color-picker-preset-icons.spec.ts",
+            "tests/package/color-picker/preset-content.ssr.test.ts",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover canonical LTR and local RTL palettes. The preset triggers use the 12 px RightOutlined glyph. The RTL wrapper rotates 180 degrees, and the open SVG rotates minus 90 degrees in RTL and 90 degrees in LTR. The active icon namespace changes without replacing the popup, focused control, or SVG, and the initial expansion state persists. Both libraries emit the same preset color selection. SSR checks namespaced markup for both initial states and the CSP nonce. In prebuilt CSS, reduced motion disables the wrapper and SVG transitions."
+        },
+        {
           "id": "native-boundary",
           "title": "Native trigger and popup, and the React node and event boundary",
           "state": "partial",

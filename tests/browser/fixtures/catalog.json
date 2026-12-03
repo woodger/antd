@@ -1641,6 +1641,11 @@
     "root": "color-picker-fixture"
   },
   {
+    "id": "color-picker-preset-icons",
+    "module": "./ColorPickerPresetIconsFixtures.svelte",
+    "root": "preset-icon-fixture"
+  },
+  {
     "id": "color-picker-owner",
     "module": "./ColorPickerOwnerFixture.svelte",
     "root": "color-owner-fixture"
