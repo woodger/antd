@@ -3353,6 +3353,23 @@
           "note": "Local nonempty prefix wins, empty/undefined наследуют ConfigProvider prefix. Root/item/link/overlay/separator classes и 21 CSS rule подключены с canonical token marker и anticon namespace. Raw semantic props, nested/sibling scopes, RTL, tokens, cssVar prefix, menu-last и explicit separators сверяются с official UMD. Source separator omission записан отдельно; полная layout сверка использует public semantic separator class. Native Dropdown wrappers/source label color/baseline и link decoration states сохранены. Live transitions сохраняют root/link/trigger, focus и navigation; open menu update сохраняет commands и Escape/selection focus. Dropdown/Menu own API и prefix подключаются отдельно."
         },
         {
+          "id": "breadcrumb-icon-prefix",
+          "title": "Inherited icon namespace for Breadcrumb arrows and authored titles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/breadcrumb/Breadcrumb.svelte",
+            "src/lib/breadcrumb/BreadcrumbEntry.svelte",
+            "src/lib/breadcrumb/breadcrumb-prefix.engine.ts",
+            "tests/reference/ant-design-breadcrumb-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-breadcrumb-icon-prefix-capture.mjs",
+            "tests/browser/breadcrumb/breadcrumb-icon-prefix.spec.ts",
+            "tests/package/breadcrumb/breadcrumb-prefix.ssr.test.ts",
+            "docs/reference/components/breadcrumb.md"
+          ],
+          "note": "Two repeated official UMD profiles compare the DownOutlined path, active classes, distinct arrow and title icon sizes, and logical label margins. LTR and a local RTL component prefix cover a live icon namespace change with a focused open menu and stable selection. SSR checks the CSP nonce and scoped rules. The stock arrow also keeps its configured classes and geometry with prebuilt CSS."
+        },
+        {
           "id": "source-local-separator-prefix",
           "title": "Local owner prefix inheritance by separators",
           "state": "partial",

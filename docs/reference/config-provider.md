@@ -173,6 +173,8 @@ the range separators and the remove icons in multiple selection.
 Image and PreviewGroup use it for their built-in preview controls.
 Layout.Sider uses it for the default arrows and the zero-width trigger icon.
 ColorPicker uses it for the preset disclosure arrows.
+Breadcrumb uses it for the default menu arrow and for sizing and spacing
+authored icons in the active namespace.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -215,7 +217,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Mentions clear and loading measurements](../../tests/reference/ant-design-mentions-loading.json) ·
 [Image preview icon measurements](../../tests/reference/ant-design-image-viewer-icons.json) ·
 [Sider trigger icon measurements](../../tests/reference/ant-design-sider-icon-prefix.json) ·
-[ColorPicker preset icon measurements](../../tests/reference/ant-design-color-picker-preset-icons.json)
+[ColorPicker preset icon measurements](../../tests/reference/ant-design-color-picker-preset-icons.json) ·
+[Breadcrumb icon measurements](../../tests/reference/ant-design-breadcrumb-icon-prefix.json)
 
 ## Style nonce
 

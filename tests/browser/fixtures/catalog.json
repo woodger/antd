@@ -965,6 +965,11 @@
     "root": "breadcrumb-fixture"
   },
   {
+    "id": "breadcrumb-icon-prefix",
+    "module": "./BreadcrumbIconPrefixFixtures.svelte",
+    "root": "breadcrumb-icon-fixture"
+  },
+  {
     "id": "breadcrumb-menu",
     "module": "./BreadcrumbMenuFixtures.svelte",
     "root": "breadcrumb-menu-fixture"

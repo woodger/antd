@@ -32,6 +32,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Image and PreviewGroup controls.
 - Match the built-in Sider arrows and zero-width glyph in the configured icon namespace.
 - Apply the ConfigProvider icon prefix and Collapse artwork to ColorPicker preset arrows.
+- Use the Ant Design dropdown arrow and apply icon sizing and spacing in Breadcrumb's configured icon namespace.
 
 ### Fixed
 

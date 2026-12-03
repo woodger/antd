@@ -740,6 +740,10 @@
       {
         "pattern": "\\.ant-breadcrumb(?![-\\w])",
         "replacement": ".ant-breadcrumb:where(.ant-breadcrumb-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-breadcrumb:where\\(\\.ant-breadcrumb-css-var\\))(?=.*\\.anticon(?:$|[^\\w-]))",
+        "replacement": "$1:where(:not([data-ant-breadcrumb-icon-prefix]))"
       }
     ],
     "keyframes": [],
@@ -761,6 +765,10 @@
       {
         "pattern": "\\.ant-breadcrumb(?![-\\w])",
         "replacement": ".ant-breadcrumb:where(.ant-breadcrumb-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-breadcrumb:where\\(\\.ant-breadcrumb-css-var\\))(?=.*\\.anticon(?:$|[^\\w-]))",
+        "replacement": "$1:where(:not([data-ant-breadcrumb-icon-prefix]))"
       }
     ],
     "keyframes": [],

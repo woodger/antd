@@ -1,6 +1,8 @@
 <script lang="ts" generics="Params extends Record<string, unknown> = Record<string, unknown>">
   import Dropdown from '../dropdown/Dropdown.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import { useConfig } from '../config-provider/config-context';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import RenderContent from '../RenderContent.svelte';
   import { breadcrumbAttributes, breadcrumbDropdownMenu } from './breadcrumb.engine';
   import { focusPopover } from '../popover/popover.dom';
@@ -26,6 +28,8 @@
     classes: BreadcrumbSlots;
     styles: BreadcrumbSlots;
   } = $props();
+  const config = useConfig();
+  const usesDefaultIcons = $derived(config.iconPrefixCls === defaultIconPrefix);
   let attributes = $derived(breadcrumbAttributes(entry.item));
   let menu = $derived(breadcrumbDropdownMenu(entry.item.menu, entry.href));
 </script>
@@ -46,10 +50,11 @@
   }
   /* The Svelte Dropdown wrapper preserves the baseline of adjacent items. */
   [data-ant-breadcrumb-item] > :global(.breadcrumb-dropdown-trigger) { vertical-align: baseline; }
-  .breadcrumb-arrow {
-    display: inline-flex;
+  /* Keep the stock size and baseline with prebuilt styles as well. */
+  [data-ant-breadcrumb-item] :global(.breadcrumb-arrow) {
     margin-inline-start: var(--ant-margin-xxs);
     font-size: var(--ant-font-size-icon);
+    vertical-align: baseline;
   }
   /* Upstream, the link text and arrow inherit their colors from different elements. */
   :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay] { color: inherit; }
@@ -62,13 +67,18 @@
     margin-inline: calc(var(--ant-margin-xxs) * -1);
   }
   :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay]:hover, :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay]:hover > .breadcrumb-overlay-title { color: var(--ant-breadcrumb-link-hover-color); }
-  :global(.ant-breadcrumb-source-theme) .breadcrumb-arrow { vertical-align: -0.125em; }
+  :global(.ant-breadcrumb-source-theme) [data-ant-breadcrumb-item] :global(.breadcrumb-arrow) {
+    vertical-align: -0.125em;
+  }
   .breadcrumb-overlay-title > :global(svg) {
     display: inline-block;
     vertical-align: middle;
     margin-block-end: 0.2em;
   }
-  .breadcrumb-overlay-title > :global(.anticon + span), .breadcrumb-overlay-title > :global(.anticon + a), .breadcrumb-overlay-title > :global(svg + span), .breadcrumb-overlay-title > :global(svg + a) { margin-inline-start: var(--ant-margin-xxs); }
+  .breadcrumb-overlay-title:where(.breadcrumb-default-icons) > :global(.anticon + :is(span, a)),
+  .breadcrumb-overlay-title > :global(svg + :is(span, a)) {
+    margin-inline-start: var(--ant-margin-xxs);
+  }
   :global(.ant-breadcrumb-source-theme) :is(a, button)[data-ant-breadcrumb-overlay] > :global(svg) {
     display: inline;
     vertical-align: baseline;
@@ -82,8 +92,11 @@
   {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
 {#snippet arrow()}
-  {#if dropdownIcon === undefined || dropdownIcon === null}<span class="breadcrumb-arrow" aria-hidden="true"><Icon name="down" /></span>
+  {#if dropdownIcon === undefined || dropdownIcon === null}<OutlinedIcon name="down" class="breadcrumb-arrow" />
   {:else}{@render value(dropdownIcon)}{/if}
+{/snippet}
+{#snippet overlayTitle()}
+  <span class="breadcrumb-overlay-title" class:breadcrumb-default-icons={usesDefaultIcons}>{@render value(entry.title)}</span>
 {/snippet}
 {#snippet link(overlay: boolean)}
   {#if itemRender}
@@ -98,13 +111,13 @@
         `${prefixCls}-link`,
         overlay && `${prefixCls}-overlay-link`,
         entry.item.class
-      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}<span class="breadcrumb-overlay-title">{@render value(entry.title)}</span>{@render arrow()}{:else}{@render value(entry.title)}{/if}</a>
+      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</a>
   {:else if overlay || entry.item.onClick}
     <button {...attributes} type="button" class={[
         `${prefixCls}-link`,
         overlay && `${prefixCls}-overlay-link`,
         entry.item.class
-      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}<span class="breadcrumb-overlay-title">{@render value(entry.title)}</span>{@render arrow()}{:else}{@render value(entry.title)}{/if}</button>
+      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</button>
   {:else}<span {...attributes} class={[`${prefixCls}-link`, entry.item.class]}>{@render value(entry.title)}</span>{/if}
 {/snippet}
 <li class={[`${prefixCls}-item`, classes.item]} style={styles.item} data-ant-breadcrumb-item>

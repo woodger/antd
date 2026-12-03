@@ -412,12 +412,6 @@
   animation-iteration-count:infinite;
   animation-timing-function:linear;
 }
-.ant-breadcrumb .anticon{font-size:var(--ant-breadcrumb-icon-font-size);}
-.ant-breadcrumb .ant-breadcrumb-link >.anticon+span,.ant-breadcrumb .ant-breadcrumb-link >.anticon+a,.ant-breadcrumb .ant-breadcrumb-link >svg+span,.ant-breadcrumb .ant-breadcrumb-link >svg+a{margin-inline-start:var(--ant-margin-xxs);}
-.ant-breadcrumb .ant-breadcrumb-overlay-link >.anticon {
-  margin-inline-start:var(--ant-margin-xxs);
-  font-size:var(--ant-font-size-icon);
-}
 .ant-card .ant-card-actions>li >span a:not(.ant-card-btn),.ant-card .ant-card-actions>li >span >.anticon {
   display:inline-block;
   width:100%;

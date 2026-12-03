@@ -1,7 +1,8 @@
 <script lang="ts" generics="Params extends Record<string, unknown> = Record<string, unknown>">
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { getBreadcrumbPrefixCss } from './breadcrumb-prefix.engine';
+  import { getBreadcrumbIconPrefixCss, getBreadcrumbPrefixCss } from './breadcrumb-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -32,6 +33,8 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(componentPrefix !== 'ant-breadcrumb');
   let prefixCss = $derived(runtimeStyles && getBreadcrumbPrefixCss(componentPrefix));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const iconCss = $derived(runtimeStyles && getBreadcrumbIconPrefixCss(componentPrefix, iconPrefix));
   const componentTheme = useComponentTheme('Breadcrumb');
   let mergedSeparator = $derived(separator ?? config.breadcrumb?.separator ?? '/');
   let mergedDropdownIcon = $derived(dropdownIcon ?? config.breadcrumb?.dropdownIcon);
@@ -70,7 +73,8 @@
   {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`breadcrumb-prefix:${componentPrefix}`} />{/if}<nav {...rest} bind:this={nativeElement} dir={config.direction} class={[
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`breadcrumb-prefix:${componentPrefix}`} />{/if}
+{#if iconCss}<ThemeScopeStyle css={iconCss} scope={`breadcrumb-icons:${componentPrefix}:${iconPrefix}`} />{/if}<nav {...rest} bind:this={nativeElement} dir={config.direction} class={[
     `${componentPrefix} ant-breadcrumb-css-var`,
     componentTheme.className,
     componentTheme.className && 'ant-breadcrumb-source-theme',
@@ -81,6 +85,7 @@
     classes.root
   ]} data-ant-breadcrumb-root
   data-ant-breadcrumb-prefix={hasCustomPrefix ? componentPrefix : undefined}
+  data-ant-breadcrumb-icon-prefix={iconPrefix === defaultIconPrefix ? undefined : iconPrefix}
   style={[componentTheme.style, slots.root].filter(Boolean).join(';')}>
   <ol>{#each entries as entry, index (entry.item.key ?? index)}
     {#if entry.item.type === 'separator'}

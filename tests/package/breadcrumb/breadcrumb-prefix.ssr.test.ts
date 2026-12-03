@@ -4,6 +4,7 @@ import { Breadcrumb, type BreadcrumbProps } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-breadcrumb-prefix-reference.json';
 import BreadcrumbPrefixSSRFixtures from '../../browser/fixtures/BreadcrumbPrefixSSRFixtures.svelte';
+import BreadcrumbIconPrefixFixtures from '../../browser/fixtures/BreadcrumbIconPrefixFixtures.svelte';
 
 describe('Breadcrumb local and shared prefixes in the public package', () => {
   it('pins source geometry, stable identities and the raw separator namespace observation', () => {
@@ -69,5 +70,15 @@ describe('Breadcrumb local and shared prefixes in the public package', () => {
     expect(rendered.body).toContain('trail-separator');
     expect(rendered.head).toContain('breadcrumb-prefix:suite-breadcrumb');
     expect(rendered.head).toContain('breadcrumb-prefix:trail');
+  });
+
+  it('renders the configured arrow and nonce-bearing icon rules during SSR', () => {
+    const rendered = render(BreadcrumbIconPrefixFixtures);
+
+    expect(rendered.body).toContain('data-ant-breadcrumb-icon-prefix="glyph"');
+    expect(rendered.body).toMatch(/class="glyph glyph-down breadcrumb-arrow[^"\n]*" aria-hidden="true"/);
+    expect(rendered.body).toContain('viewBox="64 64 896 896" data-icon="down"');
+    expect(rendered.head).toContain('data-ant-svelte-theme="breadcrumb-icons:ant-breadcrumb:glyph" nonce="breadcrumb-icon-nonce"');
+    expect(rendered.head).toContain('.ant-breadcrumb-overlay-link >[class~="glyph"]');
   });
 });

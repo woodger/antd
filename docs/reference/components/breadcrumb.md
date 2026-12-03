@@ -95,6 +95,14 @@ Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
 [React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
 [Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
 
+The standard arrow follows `ConfigProvider.iconPrefixCls` and uses the global
+`fontSizeIcon` token. A title icon with the active class uses Breadcrumb's
+`iconFontSize` and adds `marginXXS` before a following `span` or `a`. Changing
+the namespace keeps the menu open and retains the focused command. In
+zero-runtime mode, supply prebuilt rules for authored icons in a custom
+namespace. The standard arrow keeps its size, spacing, and configured classes.
+[React reference](../../../tests/reference/ant-design-breadcrumb-icon-prefix.json) · [Browser tests](../../../tests/browser/breadcrumb/breadcrumb-icon-prefix.spec.ts)
+
 `undefined` inherits the parent configuration record. An explicit object,
 including `{}`, replaces it in full. Updating styles, separator, icon, or
 items preserves key DOM nodes, native `href`, focus, and callbacks. Icons and

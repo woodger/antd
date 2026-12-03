@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getBreadcrumbPrefixCss } from './breadcrumb-prefix.engine';
+import { getBreadcrumbIconPrefixCss, getBreadcrumbPrefixCss } from './breadcrumb-prefix.engine';
 
 describe('Breadcrumb prefix stylesheet', () => {
   it('keeps the existing default stylesheet', () => {
@@ -22,5 +22,16 @@ describe('Breadcrumb prefix stylesheet', () => {
     expect(getBreadcrumbPrefixCss('ant-breadcrumb-link')).not.toContain('link-link-link');
     expect(getBreadcrumbPrefixCss('trail-$&')).toContain('.trail-$&-separator');
     expect(getBreadcrumbPrefixCss('trail-</style><script>')).not.toContain('</style');
+  });
+
+  it('uses the active icon class without rewriting the component alias or bare SVG rules', () => {
+    const css = getBreadcrumbIconPrefixCss('anticon', 'glyph:$&');
+
+    expect(css).toContain('.anticon:where(.ant-breadcrumb-css-var:where(');
+    expect(css).toContain('[data-ant-breadcrumb-icon-prefix="glyph:$&"]');
+    expect(css).toContain('.anticon-overlay-link >[class~="glyph:$&"]');
+    expect(css).not.toContain('>svg');
+    expect(getBreadcrumbIconPrefixCss('trail', 'anticon')).toBeUndefined();
+    expect(getBreadcrumbIconPrefixCss('trail', '</style>')).not.toContain('</style');
   });
 });

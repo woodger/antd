@@ -4,7 +4,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from './icon-prefix.engine';
   import {
-    barsIconPath, calendarIconPath, checkIconPath, clockCircleIconPaths, leftIconPath,
+    barsIconPath, calendarIconPath, checkIconPath, clockCircleIconPaths, downIconPath, leftIconPath,
     rightIconPath, swapRightIconPath
   } from './outline-icon-paths';
 
@@ -13,6 +13,7 @@
     calendar: [calendarIconPath],
     check: [checkIconPath],
     'clock-circle': clockCircleIconPaths,
+    down: [downIconPath],
     left: [leftIconPath],
     right: [rightIconPath],
     'swap-right': [swapRightIconPath]
