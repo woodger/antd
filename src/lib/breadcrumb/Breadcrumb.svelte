@@ -73,8 +73,9 @@
   {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`breadcrumb-prefix:${componentPrefix}`} />{/if}
-{#if iconCss}<ThemeScopeStyle css={iconCss} scope={`breadcrumb-icons:${componentPrefix}:${iconPrefix}`} />{/if}<nav {...rest} bind:this={nativeElement} dir={config.direction} class={[
+{#if prefixCss}<ThemeScopeStyle
+  css={prefixCss} scope={`breadcrumb-prefix:${componentPrefix}`} />{/if}{#if iconCss}<ThemeScopeStyle
+  css={iconCss} scope={`breadcrumb-icons:${componentPrefix}:${iconPrefix}`} />{/if}<nav {...rest} bind:this={nativeElement} dir={config.direction} class={[
     `${componentPrefix} ant-breadcrumb-css-var`,
     componentTheme.className,
     componentTheme.className && 'ant-breadcrumb-source-theme',

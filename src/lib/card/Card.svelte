@@ -172,8 +172,9 @@
   {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}
-{#if actionIconCss}<ThemeScopeStyle css={actionIconCss} scope={`card-action-icons:${prefixCls}:${iconPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
+{#if prefixCss}<ThemeScopeStyle
+  css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}{#if actionIconCss}<ThemeScopeStyle
+  css={actionIconCss} scope={`card-action-icons:${prefixCls}:${iconPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
   data-ant-card-root data-ant-card-loading={loading || undefined}
   data-ant-card-prefix={hasCustomPrefix ? prefixCls : undefined}
   data-ant-card-global={hasCustomPrefix ? rootPrefixCls : undefined}
