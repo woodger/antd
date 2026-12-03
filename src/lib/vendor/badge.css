@@ -15,7 +15,7 @@
 .ant-badge:where(.ant-badge-css-var) .ant-badge-multiple-words bdi{unicode-bidi:plaintext;}
 .ant-badge:where(.ant-badge-css-var) .ant-badge-dot{z-index:var(--ant-badge-indicator-z-index);width:var(--ant-badge-dot-size);min-width:var(--ant-badge-dot-size);height:var(--ant-badge-dot-size);background:var(--ant-color-error);border-radius:100%;box-shadow:0 0 0 var(--ant-line-width) var(--ant-color-border-bg);}
 .ant-badge:where(.ant-badge-css-var) .ant-badge-count,.ant-badge:where(.ant-badge-css-var) .ant-badge-dot{position:absolute;top:0;inset-inline-end:0;transform:translate(50%, -50%);transform-origin:100% 0%;}
-.ant-badge:where(.ant-badge-css-var) .ant-badge-count.anticon-spin,.ant-badge:where(.ant-badge-css-var) .ant-badge-dot.anticon-spin{animation-name:antBadgeLoadingCircle;animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:linear;}
+.ant-badge:where(.ant-badge-css-var):where(:not([data-ant-badge-icon-prefix])) >.ant-badge-count.anticon-spin,.ant-badge:where(.ant-badge-css-var):where(:not([data-ant-badge-icon-prefix])) >.ant-badge-dot.anticon-spin{animation-name:antBadgeLoadingCircle;animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:linear;}
 .ant-badge:where(.ant-badge-css-var).ant-badge-status{line-height:inherit;vertical-align:baseline;}
 .ant-badge:where(.ant-badge-css-var).ant-badge-status .ant-badge-status-dot{position:relative;top:-1px;display:inline-block;width:var(--ant-badge-status-size);height:var(--ant-badge-status-size);vertical-align:middle;border-radius:50%;}
 .ant-badge:where(.ant-badge-css-var).ant-badge-status .ant-badge-status-success{background-color:var(--ant-color-success);}

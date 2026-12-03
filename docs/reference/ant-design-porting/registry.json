@@ -20408,6 +20408,22 @@
           "note": "Аудит v1 Badge/BadgeRibbon выполнен по закреплённым Badge.tsx, ScrollNumber/SingleNumber, Ribbon, style, demos, tests и index.en-US.md. Покрыты числовые/string/boolean/Snippet count, overflow/zero/dot/status, title/text/size/offset, config/semantics/colors/ref/events, source token preparation, digit и zoom lifecycle, локальные prefixes, Ribbon, темы/RTL, SSR/hydration и cleanup. Существующие native numeric normalization, BadgeContext, style/root/доступность и CSS scope сохранены; ReactNode/Snippet и глобальный ConfigProvider.prefixCls boundaries описаны отдельно. V1-ready не означает совпадение всех React-specific surfaces или общий завершённый перенос библиотеки."
         },
         {
+          "id": "badge-spin-icon-prefix",
+          "title": "Positioned indicator animation in the configured icon namespace",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/badge/Badge.svelte",
+            "src/lib/badge/badge-prefix.engine.ts",
+            "tests/reference/ant-design-badge-spin-prefix.json",
+            "tests/browser/fixtures/ant-design-badge-spin-prefix-capture.mjs",
+            "tests/browser/badge/badge-spin-prefix.spec.ts",
+            "tests/package/badge/badge-prefix.ssr.test.ts",
+            "docs/reference/components/badge.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 UMD measurements at revision 984592267de88fbf9cdaecc96a56629e721c709d compare rotations and offsets at 250 and 750ms for numeric, dot, custom, and standalone indicators in canonical LTR and local RTL. Regular icon spin and explicitly overridden ScrollNumber remain distinct from the positioned animation. React retains the positioned rule on the old glyph class after switching to moved. Svelte follows the fresh moved document while retaining indicator identity, anchor focus, and activation. Package SSR checks the nonce and the scoped rule."
+        },
+        {
           "id": "gap-1",
           "title": "Строковый и Snippet count",
           "state": "supported",

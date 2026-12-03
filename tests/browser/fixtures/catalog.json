@@ -840,6 +840,11 @@
     "root": "badge-fixture"
   },
   {
+    "id": "badge-spin-prefix",
+    "module": "./BadgeSpinPrefixFixtures.svelte",
+    "root": "badge-spin-prefix-fixture"
+  },
+  {
     "id": "avatar",
     "module": "./AvatarFixtures.svelte",
     "root": "avatar-fixture"

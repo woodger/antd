@@ -158,6 +158,10 @@
       {
         "pattern": "\\.ant-badge(?![-\\w])",
         "replacement": ".ant-badge:where(.ant-badge-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-badge:where\\(\\.ant-badge-css-var\\)) (?=\\.(?:ant-badge-(?:count|dot)|ant-scroll-number-custom-component)\\.anticon-spin$)",
+        "replacement": "$1:where(:not([data-ant-badge-icon-prefix])) >"
       }
     ],
     "keyframes": [
@@ -186,6 +190,10 @@
       {
         "pattern": "\\.ant-badge(?![-\\w])",
         "replacement": ".ant-badge:where(.ant-badge-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-badge:where\\(\\.ant-badge-css-var\\)) (?=\\.(?:ant-badge-(?:count|dot)|ant-scroll-number-custom-component)\\.anticon-spin$)",
+        "replacement": "$1:where(:not([data-ant-badge-icon-prefix])) >"
       }
     ],
     "keyframes": [
@@ -212,6 +220,10 @@
       {
         "pattern": "\\.ant-badge(?![-\\w])",
         "replacement": ".ant-badge:where(.ant-badge-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-badge:where\\(\\.ant-badge-css-var\\)) (?=\\.ant-scroll-number-custom-component\\.anticon-spin$)",
+        "replacement": "$1:where(:not([data-ant-badge-icon-prefix])) >"
       }
     ],
     "keyframes": [

@@ -177,6 +177,7 @@ Breadcrumb uses it for the default menu arrow and for sizing and spacing
 authored icons in the active namespace.
 Card uses it to style authored action icons, including their width and hover color.
 Avatar uses it to reset margins on authored icons.
+Badge uses it for the positioned spin of numeric, dot, and custom indicators.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -222,7 +223,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [ColorPicker preset icon measurements](../../tests/reference/ant-design-color-picker-preset-icons.json) ·
 [Breadcrumb icon measurements](../../tests/reference/ant-design-breadcrumb-icon-prefix.json) ·
 [Card action icon measurements](../../tests/reference/ant-design-card-action-icons.json) ·
-[Avatar icon measurements](../../tests/reference/ant-design-avatar-icon-prefix.json)
+[Avatar icon measurements](../../tests/reference/ant-design-avatar-icon-prefix.json) ·
+[Badge spinner measurements](../../tests/reference/ant-design-badge-spin-prefix.json)
 
 ## Style nonce
 

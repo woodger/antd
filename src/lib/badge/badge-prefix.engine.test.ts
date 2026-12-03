@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getBadgePrefixCss } from './badge-prefix.engine';
+import { getBadgePrefixCss, getBadgeSpinCss } from './badge-prefix.engine';
 
 describe('Badge prefix stylesheet', () => {
   it('uses the existing stylesheet for the default prefix', () => {
@@ -43,5 +43,17 @@ describe('Badge prefix stylesheet', () => {
     expect(css).toContain('.suite-scroll-number-only');
     expect(getBadgePrefixCss('badge', 'root-$&')).toContain('.root-$&-scroll-number-only');
     expect(getBadgePrefixCss('badge', '</style><script>')).not.toContain('</style');
+  });
+
+  it('targets the indicators owned by the configured Badge and icon namespaces', () => {
+    const css = getBadgeSpinCss('ant-scroll-number', 'suite', 'glyph:$&');
+
+    expect(css).toContain('.ant-scroll-number:where(.ant-badge-css-var)');
+    expect(css).toContain('[data-ant-badge-icon-prefix="glyph:$&"]');
+    expect(css).toContain('>.ant-scroll-number-count[class~="glyph:$&-spin"]');
+    expect(css).toContain('>.suite-scroll-number-custom-component[class~="glyph:$&-spin"]');
+    expect(css).not.toContain('@keyframes');
+    expect(getBadgeSpinCss('panel', 'suite', 'anticon')).toBeUndefined();
+    expect(getBadgeSpinCss('panel', 'suite', '</style>')).not.toContain('</style');
   });
 });

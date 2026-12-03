@@ -403,12 +403,6 @@
   color:inherit;
   pointer-events:none;
 }
-.ant-badge .ant-badge-count.anticon-spin,.ant-badge .ant-badge-dot.anticon-spin,.ant-badge .ant-scroll-number-custom-component.anticon-spin {
-  animation-name:antBadgeLoadingCircle;
-  animation-duration:1s;
-  animation-iteration-count:infinite;
-  animation-timing-function:linear;
-}
 .ant-cascader-dropdown.ant-select-dropdown{padding:0;}
 .ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-steppers.ant-input-number {
   font-size:var(--ant-font-size-sm);

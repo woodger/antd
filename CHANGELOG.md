@@ -35,6 +35,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Use the Ant Design dropdown arrow and apply icon sizing and spacing in Breadcrumb's configured icon namespace.
 - Apply Card's action sizing and hover colors in the configured icon namespace.
 - Reset Avatar icon margins in the configured icon namespace.
+- Apply the configured icon namespace to the positioned Badge spinner.
 
 ### Fixed
 
