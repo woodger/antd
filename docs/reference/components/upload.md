@@ -89,8 +89,15 @@ rejecting a Promise blocks transport but keeps the file without
 `uploading` status. `UPLOAD_LIST_IGNORE` also excludes it from
 the list. A Blob or File replaces the payload and preserves
 the original UID. `action` and `data` receive the original file.
-The batch starts after all `beforeUpload`, `action`, and `data`
-processing. For upstream compatibility, a `false` result gives
+Each file reads `action` after `beforeUpload` finishes and `data`
+after its action resolves. The batch begins once all files are
+ready. Its initial `onChange` notifications follow selection
+order and share the handler and `maxCount` from the start of
+publication. Requests then start in selection order with the
+transport settings current at each dispatch.
+[Batch measurements](../../../tests/reference/ant-design-upload-batch-owner-observation.json)
+
+For upstream compatibility, a `false` result gives
 a native File with UID in `onChange.file`, while its item in
 `fileList` has `originFileObj`. The callback type reflects the
 difference. `maxCount=1` keeps the last file. Higher counts keep

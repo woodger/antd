@@ -18643,11 +18643,15 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/upload/upload-controller.engine.ts",
             "src/lib/upload/upload-controller.engine.test.ts",
             "src/lib/upload/upload-request.dom.test.ts",
-            "tests/browser/upload/upload.spec.ts"
+            "tests/browser/upload/upload.spec.ts",
+            "tests/browser/upload/upload-batch-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-upload-batch-owner-capture.mjs",
+            "tests/reference/ant-design-upload-batch-owner-observation.json"
           ],
-          "note": "Async action/data, method/headers/withCredentials, progress/success/error; customRequest(options,{defaultRequest}). beforeUpload=false оставляет ручную отправку потребителю как upstream. MaxCount ограничивает список, не транспорт. Удаление/unmount abort активных запросов; browser/file APIs только в lifecycle. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) синхронный unmount внутри customRequest оставляет возвращённый транспорт без отмены. Svelte вызывает abort для незавершённого транспорта, как только фабрика возвращает его после unmount."
+          "note": "Async action/data, method/headers/withCredentials, progress/success/error; customRequest(options,{defaultRequest}). beforeUpload=false оставляет ручную отправку потребителю как upstream. MaxCount ограничивает список, не транспорт. Удаление/unmount abort активных запросов; browser/file APIs только в lifecycle. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) синхронный unmount внутри customRequest оставляет возвращённый транспорт без отмены. Svelte вызывает abort для незавершённого транспорта, как только фабрика возвращает его после unmount. Four identical repeated captures from that runtime and rc-upload 1.1.1 cover concurrent signing, object and function data replacement, a transformed payload, and owner updates during selection and imperative batch callbacks. Each file reads data after action completes and retains its result. The initial handler and maxCount apply across one publication. Each request reads current transport props when dispatched."
         },
         {
           "id": "presentation",
