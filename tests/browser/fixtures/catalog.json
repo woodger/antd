@@ -152,6 +152,11 @@
     "root": "pagination-icon-prefix-fixture"
   },
   {
+    "id": "transfer-icon-prefix",
+    "module": "./TransferIconPrefixFixtures.svelte",
+    "root": "transfer-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",

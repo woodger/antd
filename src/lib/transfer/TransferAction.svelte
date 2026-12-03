@@ -1,6 +1,6 @@
 <script lang="ts">
   import Button from '../button/Button.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import TransferIcon from './TransferIcon.svelte';
   import type { TransferAction, TransferActionInfo, TransferDirection } from './transfer.types';
 
   let { action, direction, rtl, disabled = false, onMove, extra = false }: {
@@ -33,7 +33,7 @@
   }
 </script>
 
-{#snippet icon()}<Icon name={arrow} />{/snippet}
+{#snippet icon()}<TransferIcon name={arrow} />{/snippet}
 
 {#if typeof content === 'function'}
   {@render content(info)}

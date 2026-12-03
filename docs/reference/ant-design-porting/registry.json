@@ -33493,6 +33493,22 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Single and double arrows and the ellipsis match the measured shapes and namespaces. The ellipsis uses sizeLG under both runtime and prebuilt styles, and the jump arrow and ellipsis retain the hover and keyboard focus states. Simple Pagination, Table, and Transfer inherit the icon prefix from their providers. Empty and explicit default scopes, live updates, focused quick-jumper draft and selection, native paging callbacks, and authored icons are checked in Chromium. SSR verifies glyph classes and CSP nonces on icon resets."
         },
         {
+          "id": "transfer-icon-prefix",
+          "title": "Inherited icon namespaces for Transfer search, selection, and actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/TransferIcon.svelte",
+            "src/lib/transfer/transfer-prefix.engine.ts",
+            "tests/reference/ant-design-transfer-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-transfer-icon-prefix-capture.mjs",
+            "tests/browser/transfer/transfer-icon-prefix.spec.ts",
+            "tests/package/transfer/transfer-icon-prefix.ssr.test.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local Transfer prefixes. Search, down, left, right, and delete use the measured artwork and active namespace. Scoped rules apply the disabled text color to search and the icon size token to glyphs inside an action Button, including caller markup with the active class. Raw header and remove sizes are recorded. For the native comparison, public CSS applies the source header token to the trigger and inherits the row font for removal. Live updates preserve a focused query, its backward selection, a selected row, and an open selection menu. Browser checks also cover punctuation in prefixes, followed by move and remove actions. SSR verifies scoped selectors and inherited CSP nonces."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

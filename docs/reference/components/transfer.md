@@ -143,6 +143,21 @@ compact mode, RTL, and status are supported. The upstream
 without separate styles. An empty status inherits from FormItem.
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-transfer-css-object-reference.json)
 
+The built-in search, selection menu, move, and removal glyphs follow
+`ConfigProvider.iconPrefixCls` independently of the Transfer `prefixCls`.
+An authored glyph in an action Button receives the Transfer icon size
+when it uses the active namespace. Authored glyphs supply their own
+classes, and RTL mirrors the move arrows. A prefix change keeps the
+focused search input, its text and selection, and the open selection menu.
+
+The raw React trigger uses the Dropdown class and inherits the header font.
+The reference applies the source header icon token to the trigger for comparison with
+the Svelte button. It records the browser font on the raw React remove
+button and applies the row font in the native control comparison.
+[React measurements](../../../tests/reference/ant-design-transfer-icon-prefix.json) ·
+[Browser scenarios](../../../tests/browser/transfer/transfer-icon-prefix.spec.ts) ·
+[SSR](../../../tests/package/transfer/transfer-icon-prefix.ssr.test.ts)
+
 Only `aria-*` and `data-*` attributes pass to the root.
 `nativeElement` binds to the `div`. Internal checkboxes and search
 fields receive no outer FormItem name or ID and do not serialize keys.

@@ -1,0 +1,1337 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1180,
+      "height": 860
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "rootPrefix": "ant",
+        "prefix": "ant-transfer",
+        "direction": "ltr"
+      },
+      {
+        "id": "provider-rtl",
+        "rootPrefix": "suite",
+        "prefix": "suite-transfer",
+        "direction": "rtl"
+      },
+      {
+        "id": "local",
+        "rootPrefix": "suite",
+        "prefix": "lists",
+        "direction": "ltr"
+      }
+    ]
+  },
+  "directions": {
+    "ltr": {
+      "rawSizes": {
+        "menuWidth": "16px",
+        "removeWidth": "13.3281px"
+      },
+      "observation": {
+        "initial": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "glyph",
+                "glyph-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "glyph",
+                "glyph-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+            }
+          ],
+          "oneway": [
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "glyph",
+                "glyph-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(154, 171, 186)",
+              "viewBox": "64 64 896 896",
+              "path": "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "glyph",
+                "glyph-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "glyph",
+                "glyph-down"
+              ],
+              [
+                "glyph",
+                "glyph-down"
+              ],
+              [
+                "glyph",
+                "glyph-right"
+              ],
+              [
+                "glyph",
+                "glyph-left"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-right"
+              ],
+              [
+                "local",
+                "local-left"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "glyph",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "draft": {
+          "value": "Al",
+          "focus": true,
+          "sameField": true,
+          "sameGlyph": true,
+          "selection": [
+            0,
+            1,
+            "backward"
+          ]
+        },
+        "beforeMenu": [
+          true,
+          false
+        ],
+        "moved": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "moved",
+                "moved-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "moved",
+                "moved-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(255, 255, 255)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "oneway": [
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "moved",
+                "moved-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(154, 171, 186)"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "moved",
+                "moved-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "moved",
+                "moved-down"
+              ],
+              [
+                "moved",
+                "moved-down"
+              ],
+              [
+                "moved",
+                "moved-right"
+              ],
+              [
+                "moved",
+                "moved-left"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-right"
+              ],
+              [
+                "local",
+                "local-left"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "moved",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "sameMenu": true,
+        "reset": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "anticon",
+                "anticon-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "anticon",
+                "anticon-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "anticon",
+                "anticon-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "anticon",
+                "anticon-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "anticon",
+                "anticon-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(255, 255, 255)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "anticon",
+                "anticon-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-right"
+              ],
+              [
+                "local",
+                "local-left"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "anticon",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "actions": {
+          "requests": "[\"right\",[\"a\",\"b\"],[\"a\",\"b\",\"t\"]]|[\"left\",[\"t\"],[\"z\"]]",
+          "movedTitles": [
+            "Alpha",
+            "Alpine",
+            "Target"
+          ],
+          "remainingTitles": [
+            "Locked"
+          ],
+          "disabledRemove": true
+        }
+      }
+    },
+    "rtl": {
+      "rawSizes": {
+        "menuWidth": "16px",
+        "removeWidth": "13.3281px"
+      },
+      "observation": {
+        "initial": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "glyph",
+                "glyph-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "glyph",
+                "glyph-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+            }
+          ],
+          "oneway": [
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "glyph",
+                "glyph-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "viewBox": "64 64 896 896",
+              "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "glyph",
+                "glyph-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "glyph",
+                "glyph-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(154, 171, 186)",
+              "viewBox": "64 64 896 896",
+              "path": "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "glyph",
+                "glyph-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)",
+              "viewBox": "64 64 896 896",
+              "path": "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "glyph",
+                "glyph-down"
+              ],
+              [
+                "glyph",
+                "glyph-down"
+              ],
+              [
+                "glyph",
+                "glyph-left"
+              ],
+              [
+                "glyph",
+                "glyph-right"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-left"
+              ],
+              [
+                "local",
+                "local-right"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "glyph",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "draft": {
+          "value": "Al",
+          "focus": true,
+          "sameField": true,
+          "sameGlyph": true,
+          "selection": [
+            0,
+            1,
+            "backward"
+          ]
+        },
+        "beforeMenu": [
+          true,
+          false
+        ],
+        "moved": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "moved",
+                "moved-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "moved",
+                "moved-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(255, 255, 255)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "oneway": [
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "moved",
+                "moved-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "moved",
+                "moved-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "moved",
+                "moved-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(154, 171, 186)"
+            },
+            {
+              "part": "remove",
+              "classes": [
+                "moved",
+                "moved-delete"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "moved",
+                "moved-down"
+              ],
+              [
+                "moved",
+                "moved-down"
+              ],
+              [
+                "moved",
+                "moved-left"
+              ],
+              [
+                "moved",
+                "moved-right"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-left"
+              ],
+              [
+                "local",
+                "local-right"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "moved",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "sameMenu": true,
+        "reset": {
+          "main": [
+            {
+              "part": "search",
+              "classes": [
+                "anticon",
+                "anticon-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "search",
+              "classes": [
+                "anticon",
+                "anticon-search"
+              ],
+              "width": "16px",
+              "height": "16px",
+              "color": "rgb(101, 109, 120)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "anticon",
+                "anticon-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "menu",
+              "classes": [
+                "anticon",
+                "anticon-down"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "anticon",
+                "anticon-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(255, 255, 255)"
+            },
+            {
+              "part": "action",
+              "classes": [
+                "anticon",
+                "anticon-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(101, 109, 120)"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "inherit": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-down"
+              ],
+              [
+                "local",
+                "local-left"
+              ],
+              [
+                "local",
+                "local-right"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-down"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ]
+          },
+          "authored": [
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "anticon",
+                "own-action"
+              ],
+              "fontSize": "14px"
+            },
+            {
+              "classes": [
+                "own-menu"
+              ],
+              "fontSize": "14px"
+            }
+          ]
+        },
+        "actions": {
+          "requests": "[\"right\",[\"a\",\"b\"],[\"a\",\"b\",\"t\"]]|[\"left\",[\"t\"],[\"z\"]]",
+          "movedTitles": [
+            "Alpha",
+            "Alpine",
+            "Target"
+          ],
+          "remainingTitles": [
+            "Locked"
+          ],
+          "disabledRemove": true
+        }
+      }
+    }
+  }
+}
