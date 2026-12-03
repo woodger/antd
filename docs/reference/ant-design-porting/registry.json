@@ -4851,6 +4851,20 @@
           "note": "The shared content renderer accepts nested arrays of snippets and scalars. The source uses a content slot for a defined empty string and retains falsy numbered-icon fallback. A live update keeps the authored field, draft, focus, and selection."
         },
         {
+          "id": "inline-tooltip-lifetime",
+          "title": "Inline tooltip content lifetime",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/steps/StepItem.svelte",
+            "tests/browser/fixtures/ant-design-steps-inline-tooltip-capture.mjs",
+            "tests/reference/ant-design-steps-inline-tooltip.json",
+            "tests/browser/steps/steps-inline-tooltip.spec.ts",
+            "tests/package/steps/steps-inline-tooltip.ssr.test.ts"
+          ],
+          "note": "Ant Design 6.6.8 sets destroyOnHidden on the inline Steps tooltip. The recorded tooltip field mounts at first open, is removed at close, and is recreated with the initial value at reopen. The inline row keeps its original field. The server renders only the row field."
+        },
+        {
           "id": "variants",
           "title": "Dot/inline/navigation/panel, outlined и semantic slots",
           "state": "supported",

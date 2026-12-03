@@ -191,6 +191,6 @@
   ]}
   style={itemStyle} aria-current={!composed && !onChoose && active ? 'step' : undefined}
   data-steps-key={item.key}>
-  {#if inline && item.content}<Tooltip title={tooltipContent}>{@render wrapper()}</Tooltip>{:else}{@render wrapper()}{/if}
+  {#if inline && item.content}<Tooltip destroyOnHidden title={tooltipContent}>{@render wrapper()}</Tooltip>{:else}{@render wrapper()}{/if}
   {#if panel}<svg aria-hidden="true" class={`${prefixCls}-panel-arrow`} viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 0 0 L 100 50 L 0 100" /></svg>{/if}
 </li>

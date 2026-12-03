@@ -43,6 +43,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Unmount inline Steps tooltip content after closing.
 - Render rich Select group headings and search rich labels in Select, AutoComplete, and TreeSelect.
 - Keep selected text when confirming a Typography edit with Enter.
 - Use the disabled text color for arrows on disabled Dropdown submenus.

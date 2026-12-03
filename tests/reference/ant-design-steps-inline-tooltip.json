@@ -1,0 +1,12 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "states": {
+    "beforeOpen": 0,
+    "firstDraft": "initial draft",
+    "afterClose": 0,
+    "reopenedDraft": "initial draft",
+    "recreated": true,
+    "retainedRow": true
+  }
+}

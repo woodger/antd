@@ -90,6 +90,10 @@ A title Snippet preserves rich content. Escape closes the tooltip
 without moving focus. The Tooltip wrapper sits inside the `li` to
 preserve native list semantics.
 
+Inline tooltip content mounts on opening and unmounts after the
+leave transition. The row keeps its content and DOM through each
+opening. [Tooltip lifetime measurements](../../../tests/reference/ant-design-steps-inline-tooltip.json)
+
 `initial` shifts numbering, `current`, and `onChange` into the upstream
 index space. Existing normalization of `current` and first-wins keys
 is preserved. `maxCount>=3` limits the actual visible steps. It keeps
