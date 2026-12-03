@@ -28,6 +28,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Message and Notification icons inside App and holders.
 - Apply the ConfigProvider icon prefix and upstream artwork to Collapse and Steps icons.
 - Apply the ConfigProvider icon prefix to date and time picker icons, including range separators and tag removal.
+- Use the configured clear glyph and small Spin for Mentions.
 
 ### Fixed
 

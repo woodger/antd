@@ -140,7 +140,7 @@ enabled scope that inherits the configured size. [React measurements](../../test
 `iconPrefixCls` sets the classes of the built-in icons in `Select`,
 `AutoComplete`, the selectors in `TreeSelect` and `Cascader`, and
 the option columns in `Cascader` and `CascaderPanel`. It also applies to
-the clear icons in Input and TextArea, the visibility toggle in
+the clear icons in Input, TextArea, and Mentions, the visibility toggle in
 Input.Password, the search icon in Input.Search, InputNumber steppers,
 Button loading icons, and Form feedback and label tooltip icons. It sets
 the status and dismiss icons in Alert, the status indicators in Progress,
@@ -208,7 +208,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Drawer and Modal icon measurements](../../tests/reference/ant-design-dialog-icon-prefix.json) ·
 [Message and Notification icon measurements](../../tests/reference/ant-design-feedback-icon-prefix.json) ·
 [Collapse and Steps icon measurements](../../tests/reference/ant-design-navigation-icon-prefix.json) ·
-[Date and time picker icon measurements](../../tests/reference/ant-design-picker-icon-prefix.json)
+[Date and time picker icon measurements](../../tests/reference/ant-design-picker-icon-prefix.json) ·
+[Mentions clear and loading measurements](../../tests/reference/ant-design-mentions-loading.json)
 
 ## Style nonce
 

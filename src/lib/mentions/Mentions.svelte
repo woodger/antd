@@ -34,7 +34,9 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
   import { useCompact } from '../space/space-compact-context';
+  import Spin from '../spin/Spin.svelte';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -42,7 +44,6 @@
     type MentionsListboxOwner, type MentionsListboxRef
   } from './MentionsListbox.svelte';
   import MentionsPopupContent from './MentionsPopupContent.svelte';
-  import Icon from '../icon/Icon.svelte';
 
   type EditorEvent<T extends Event = Event> = T & { currentTarget: HTMLTextAreaElement; };
 
@@ -822,11 +823,15 @@
     `${componentPrefix}-clear ${componentPrefix}-clear-icon`, feedback.hasFeedback && `${componentPrefix}-clear-icon-has-suffix`
   ]} aria-label={config.locale.clearText}
     disabled={clearConfig.disabled} onpointerdown={event => event.preventDefault()} onclick={clear}>
-    {#if clearConfig.clearIcon === undefined}<Icon name="close" />{:else}<RenderContent value={clearConfig.clearIcon} />{/if}
+    {#if clearConfig.clearIcon === undefined}
+      <FeedbackIcon name="close-circle-filled" />
+    {:else}
+      <RenderContent value={clearConfig.clearIcon} />
+    {/if}
   </button>{/if}
 {/snippet}
 
-{#snippet searching()}<Icon name="loading" />{/snippet}
+{#snippet searching()}<Spin size="small" aria-hidden={true} />{/snippet}
 
 {#snippet menu(overrides: Partial<MentionsPopupRenderInfo> = {})}
   {@const menuPrefix = overrides.prefixCls ?? menuInfo.prefixCls}

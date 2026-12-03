@@ -52,9 +52,11 @@ separately from `nativeEmpty`, a measurement with public
 Search runs on keyup, as in rc-mentions. Changing `value` programmatically
 does not start it. `onSearch(text,prefix)` lets the owner update
 `options` or `loading`. Mentions itself performs no network requests.
-Loading shows a disabled spinner in place of results and blocks
-Enter by default. `silent` controls Enter blocking while the list is
-open. With `silent={false}`, Enter closes a list of unavailable options.
+Loading shows the small Spin in a disabled option in place of results.
+It uses the provider's Spin theme and indicator, and the list signals its
+busy state with `aria-busy`. Enter is blocked by default.
+`silent` controls Enter blocking while the list is open. With
+`silent={false}`, Enter closes a list of unavailable options.
 `notFoundContent` replaces the localized empty state.
 
 Selection inserts prefix, value, and split at the caret, adds split
@@ -241,8 +243,12 @@ leaves change callbacks idle. [React editor measurements](../../../tests/browser
 · [SSR and type tests](../../../tests/package/mentions/mentions.ssr.test.ts)
 
 `allowClear` accepts a boolean or `{ clearIcon, disabled }`. Clearing
-calls change with `''` and then `onClear`. Size, status, variant, native
-`name`, `required`, `maxlength`, FormItem, validation, reset, Form and
+calls change with `''` and then `onClear`. The built-in clear glyph uses
+`ConfigProvider.iconPrefixCls`. Updating the namespace keeps the focused
+editor, caret, and open loading row. [React measurements](../../../tests/reference/ant-design-mentions-loading.json)
+
+Size, status, variant, native `name`, `required`, `maxlength`, FormItem,
+validation, reset, Form and
 ConfigProvider disabled state, locale, themes, compact density, and RTL
 are supported. Focus, blur, and `bind:nativeElement` are the current ref
 API. Get the field with `nativeElement.querySelector('textarea')`.

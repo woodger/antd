@@ -1271,6 +1271,11 @@
     "root": "mentions-fixture"
   },
   {
+    "id": "mentions-loading",
+    "module": "./MentionsLoadingFixtures.svelte",
+    "root": "mentions-loading-fixture"
+  },
+  {
     "id": "image-theme",
     "module": "./ImageThemeFixtures.svelte",
     "root": "image-theme-fixture"

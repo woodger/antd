@@ -12358,7 +12358,8 @@
       "dependencies": [
         "config-provider",
         "form",
-        "space"
+        "space",
+        "spin"
       ],
       "upstreamPackages": [
         {
@@ -12679,6 +12680,23 @@
             "tests/package/mentions/mentions-semantics.ssr.test.ts"
           ],
           "note": "Слоты принимают карты и callbacks, классы объединяются, стили получают исходные приоритеты. Локальный false выключает наследуемый allowClear, пустой объект провайдера заменяет родительский record. Live стили сохраняют редактор, выделение и popup в portal с z-index=0, включая обновление измерения каретки. В Ant Design 6.6.8 / RcMentions 1.12.0 при allowClear BaseInput не получает корневой style, а suffix получает классы без styles.suffix. Svelte применяет оба объявленных стиля. The public types accept CSS text and CSS objects in direct and semantic styles. The live reference runs in both formats, including the provider update, zero z-index, caret metrics, and selection."
+        },
+        {
+          "id": "default-clear-and-loading",
+          "title": "Inherited clear icon namespace and the small Spin in Mentions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/Mentions.svelte",
+            "src/lib/mentions/MentionsListbox.svelte",
+            "src/lib/spin/Spin.svelte",
+            "tests/reference/ant-design-mentions-loading.json",
+            "tests/browser/fixtures/ant-design-mentions-loading-capture.mjs",
+            "tests/browser/mentions/mentions-loading.spec.ts",
+            "tests/package/mentions/mentions.ssr.test.ts",
+            "docs/reference/components/mentions.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures per profile cover canonical LTR and local RTL. The clear glyph uses CloseCircleFilled with the live icon prefix. The 14 px small Spin shows four dots in the theme's primary color and accepts the provider indicator on the open row. Both implementations retain the editor, caret, clear SVG and loading row while renaming icons, block Enter during loading, and emit the same search, selection and clear callbacks. The Svelte clear button uses the text-quaternary token. The raw React clear fill is black in these captures. The Svelte list uses aria-busy and its disabled loading option owns the decorative Spin. SSR verifies the icon prefix and nonce on a timer-free closed field. Chromium checks prebuilt CSS with runtime icon styles disabled."
         },
         {
           "id": "render-empty",

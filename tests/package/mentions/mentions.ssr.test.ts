@@ -8,6 +8,7 @@ import {
   type RenderEmptyContent
 } from '@woodger/antd';
 import MentionsFixtures from '../../browser/fixtures/MentionsFixtures.svelte';
+import MentionsLoadingFixtures from '../../browser/fixtures/MentionsLoadingFixtures.svelte';
 
 describe('Mentions SSR', () => {
   it('renders native textarea text and constraints without measuring or opening a popup', () => {
@@ -28,6 +29,23 @@ describe('Mentions SSR', () => {
     expect(body).not.toContain('seed');
     expect(body).toContain('readonly');
     expect(body).toContain('aria-expanded="false"');
+  });
+
+  it('renders the clear glyph namespace and nonce while the loading list is closed', () => {
+    vi.useFakeTimers();
+    try {
+      const { body, head } = render(MentionsLoadingFixtures);
+
+      expect(body).toMatch(/class="glyph glyph-close-circle\b/);
+      expect(body).toContain('data-authored-mentions-clear');
+      expect(head).toMatch(/data-ant-svelte-theme="icon-prefix:glyph"[^>]*nonce="mentions-loading-nonce"/);
+      expect(body).not.toContain('role="listbox"');
+      expect(body).not.toContain('data-ant-spin-root');
+      expect(vi.getTimerCount()).toBe(0);
+    }
+    finally {
+      vi.useRealTimers();
+    }
   });
 
   it('renders an independent count limit without truncating server-provided text', () => {
