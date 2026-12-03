@@ -3,7 +3,8 @@
   // restored before inert is set and before DOM removal.
   import { onDestroy, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import { inheritedComponentThemeStyle } from '../theme/theme-component-style.engine';
@@ -381,7 +382,7 @@
           slotClasses('icon')
         ]} style={slotStyle('icon')} aria-hidden="true"
         >{#if customIcon}<RenderContent value={notice.icon} />
-          {:else if notice.type}<Icon name={icons[notice.type]} />{/if}</span>
+          {:else if notice.type}<FeedbackIcon name={icons[notice.type]} />{/if}</span>
         {@render textContent()}
       </div>
     {:else}{@render textContent()}{/if}
@@ -397,8 +398,8 @@
         aria-label={closeConfig?.['aria-label'] ?? config.locale.closeText}
         aria-labelledby={closeConfig?.['aria-labelledby']} aria-describedby={closeConfig?.['aria-describedby']}
         onclick={handleClose}
-      ><span aria-hidden="true">{#if customCloseIcon}<RenderContent value={closeIcon} />
-          {:else}<Icon name="close" />{/if}</span></button>
+      >{#if customCloseIcon}<span aria-hidden="true"><RenderContent value={closeIcon} /></span>
+        {:else}<CloseOutlined class={`${prefixCls}-notice-close-icon`} />{/if}</button>
     {/if}
     {#if progress}
       <progress data-ant-notification-notice-progress

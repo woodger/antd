@@ -110,6 +110,11 @@ Theme, compact mode, and RTL inherit from ConfigProvider.
 `theme.components.Notification` configures `width`, `zIndexPopup`,
 status backgrounds, aliases, and component algorithms.
 
+Built-in status icons and `CloseOutlined` follow the nearest provider's
+`iconPrefixCls`. Changing that setting updates visible cards in place and
+preserves focus on the close button.
+[React icon measurements](../../../tests/reference/ant-design-feedback-icon-prefix.json)
+
 `NotificationHolder.prefixCls` changes the namespace of all placement
 lists and cards. An empty string inherits `ConfigProvider.prefixCls`.
 In App, pass it through `notification`. Canonical component tokens

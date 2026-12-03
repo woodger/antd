@@ -164,6 +164,8 @@ refresh glyph in the expired cover. Switch uses it on its loading indicator.
 Tag uses it on the default close glyph, and Tag and CheckableTag apply it to
 their decorative icon wrappers. It also applies to Drawer and Modal close
 icons and the built-in status icons in Modal confirmations.
+Message and Notification use it in contextual holders, including those
+inside App. Notification also applies it to the default close glyph.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -199,7 +201,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [QRCode icon measurements](../../tests/reference/ant-design-qrcode-icon-prefix.json) ·
 [Switch icon measurements](../../tests/reference/ant-design-switch-icon-prefix.json) ·
 [Tag icon measurements](../../tests/reference/ant-design-tag-icon-prefix.json) ·
-[Drawer and Modal icon measurements](../../tests/reference/ant-design-dialog-icon-prefix.json)
+[Drawer and Modal icon measurements](../../tests/reference/ant-design-dialog-icon-prefix.json) ·
+[Message and Notification icon measurements](../../tests/reference/ant-design-feedback-icon-prefix.json)
 
 ## Style nonce
 

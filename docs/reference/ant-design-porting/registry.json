@@ -33713,6 +33713,26 @@
           "note": "Two Ant Design 6.6.8 captures cover canonical and local RTL component namespaces in document.body. The close glyph is 16 px in the default theme, and the four status glyphs are 22 px with a 12 px inline-end gap. The live update keeps the portal, button, status and close SVGs, and focus. A nested provider can restore anticon. The static update reads the separate global namespace and retains the configured warning color. Each Enter dismisses once. Prebuilt styles preserve built-in sizing, color and spacing with a custom icon namespace. SSR checks the closed shells and the CSP nonce. The source capture records the warning about static context."
         },
         {
+          "id": "feedback-icon-prefix",
+          "title": "Inherited icon namespace for contextual Message and Notification in App",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/FeedbackIcon.svelte",
+            "src/lib/icon/CloseOutlined.svelte",
+            "src/lib/message/MessageNotice.svelte",
+            "src/lib/notification/NotificationNotice.svelte",
+            "tests/reference/ant-design-feedback-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-feedback-icon-prefix-capture.mjs",
+            "tests/browser/app/feedback-icon-prefix.spec.ts",
+            "tests/browser/message/message.spec.ts",
+            "tests/package/message/feedback-icon-prefix.ssr.test.ts",
+            "docs/reference/components/message.md",
+            "docs/reference/components/notification.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures cover canonical and local RTL component namespaces in App's separate portals. Message status glyphs are 16 px and Notification status glyphs are 24 px with the default tokens. The active namespace, artwork and status color update in place. A nested provider can restore anticon, and replacing a loading message by key keeps the notice while stopping its animation. Notification retains its focused close button and emits one close callback. An authored icon keeps its mark and semantic slot styling. The ready-made CSS uses the single wrapper animation, and SSR verifies decorative markup, the CSP nonce and timer-free queues. React also keeps the one-second spinner under reduced motion. Svelte stops it in that mode."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

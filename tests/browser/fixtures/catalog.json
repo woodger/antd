@@ -755,6 +755,11 @@
     "root": "message-prefix-fixture"
   },
   {
+    "id": "feedback-icon-prefix",
+    "module": "./FeedbackIconPrefixFixtures.svelte",
+    "root": "feedback-icon-prefix-fixture"
+  },
+  {
     "id": "notification",
     "module": "./NotificationFixtures.svelte",
     "root": "notification-fixture"

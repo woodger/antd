@@ -5,7 +5,7 @@
   import { on } from 'svelte/events';
   import type { Attachment } from 'svelte/attachments';
   import RenderContent from '../RenderContent.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import { inheritedComponentThemeStyle } from '../theme/theme-component-style.engine';
   import { messageHolderKey, type MessageNotice } from './message.model.svelte.js';
@@ -231,7 +231,7 @@
         ]} style={inlineStyleText(appearance.styles.icon, notice.styles?.icon) || undefined}
           aria-hidden="true"
         >{#if icon !== undefined}<RenderContent value={icon} />
-          {:else if typeIcon}<Icon name={typeIcon} />{/if}</span>
+          {:else if typeIcon}<FeedbackIcon name={typeIcon} />{/if}</span>
         {@render title()}
       </div>
     {:else}
