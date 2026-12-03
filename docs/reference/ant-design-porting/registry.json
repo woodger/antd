@@ -33693,6 +33693,26 @@
           "note": "Two captures of Ant Design 6.6.8 cover canonical, shared RTL, and local component prefixes. The default close glyph uses the same outline, 10 px size and color. Authored glyphs keep their size and 7 px content gap, including bare 18 by 16 px SVGs with the source alignment under a global reset. Icon prefix updates keep the close control, focus and glyph, and support the nested anticon reset. The native close button retains a 20 px minimum hit area and supports canceled and confirmed close. CheckableTag still toggles from Space. Browser checks cover prebuilt styles and package SSR verifies decorative wrappers and the CSP nonce."
         },
         {
+          "id": "dialog-icon-prefix",
+          "title": "Inherited close and confirmation glyphs in Drawer and Modal portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/CloseOutlined.svelte",
+            "src/lib/drawer/DrawerPanel.svelte",
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/ModalConfirmation.svelte",
+            "src/lib/modal/modal-prefix.engine.test.ts",
+            "tests/reference/ant-design-dialog-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-dialog-icon-prefix-capture.mjs",
+            "tests/browser/modal/dialog-icon-prefix.spec.ts",
+            "tests/package/modal/dialog-icon-prefix.ssr.test.ts",
+            "docs/reference/components/drawer.md",
+            "docs/reference/components/modal.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures cover canonical and local RTL component namespaces in document.body. The close glyph is 16 px in the default theme, and the four status glyphs are 22 px with a 12 px inline-end gap. The live update keeps the portal, button, status and close SVGs, and focus. A nested provider can restore anticon. The static update reads the separate global namespace and retains the configured warning color. Each Enter dismisses once. Prebuilt styles preserve built-in sizing, color and spacing with a custom icon namespace. SSR checks the closed shells and the CSP nonce. The source capture records the warning about static context."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

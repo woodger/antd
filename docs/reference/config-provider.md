@@ -162,7 +162,8 @@ close icon in its portal. Popconfirm uses it on the default warning glyph and
 for sizing and spacing icons that carry the active class. QRCode uses it on the
 refresh glyph in the expired cover. Switch uses it on its loading indicator.
 Tag uses it on the default close glyph, and Tag and CheckableTag apply it to
-their decorative icon wrappers.
+their decorative icon wrappers. It also applies to Drawer and Modal close
+icons and the built-in status icons in Modal confirmations.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -197,7 +198,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Popconfirm icon measurements](../../tests/reference/ant-design-popconfirm-icon-prefix.json) ·
 [QRCode icon measurements](../../tests/reference/ant-design-qrcode-icon-prefix.json) ·
 [Switch icon measurements](../../tests/reference/ant-design-switch-icon-prefix.json) ·
-[Tag icon measurements](../../tests/reference/ant-design-tag-icon-prefix.json)
+[Tag icon measurements](../../tests/reference/ant-design-tag-icon-prefix.json) ·
+[Drawer and Modal icon measurements](../../tests/reference/ant-design-dialog-icon-prefix.json)
 
 ## Style nonce
 
@@ -224,6 +226,6 @@ calls. An empty prefix string restores the default.
 
 The snippet receives the standard content and can render it inside its own
 provider. The provider can set RTL, a shared prefix, locale, or `modal` button
-options. `iconPrefixCls` sets the class for the standard confirmation icon.
+options. The default confirmation status and close icons use `iconPrefixCls`.
 Ordinary providers continue using their own context. Global call settings are
 stored only in the browser. [Global confirmations](components/modal.md#global-confirmations)

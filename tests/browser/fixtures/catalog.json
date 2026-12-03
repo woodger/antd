@@ -340,6 +340,11 @@
     "root": "modal-prefix-fixture"
   },
   {
+    "id": "dialog-icon-prefix",
+    "module": "./DialogIconPrefixFixtures.svelte",
+    "root": "dialog-icon-prefix-fixture"
+  },
+  {
     "id": "checkbox-pagination",
     "module": "./CheckboxPagination.svelte",
     "root": "checkbox-fixture"

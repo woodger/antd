@@ -31,7 +31,8 @@
   import type { ModalButtonProps, ModalContent, ModalProps as ModalComponentProps } from './modal.types';
   import ModalActionButton from './ModalActionButton.svelte';
   import ModalFooterScope from './ModalFooterScope.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import Skeleton from '../skeleton/Skeleton.svelte';
 
   export type ModalProps = ModalComponentProps;
@@ -111,7 +112,7 @@
   let componentPrefix = $derived(config.getPrefixCls('modal', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const iconPrefix = $derived(config.iconPrefixCls);
-  const customIconPrefix = $derived(iconPrefix === 'anticon' ? undefined : iconPrefix);
+  const customIconPrefix = $derived(iconPrefix === defaultIconPrefix ? undefined : iconPrefix);
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(
     runtimeStyles && getModalPrefixCss(componentPrefix, rootPrefix, iconPrefix)
@@ -806,7 +807,8 @@
 </style>
 
 {#snippet CloseIcon(icon: ModalContent | undefined)}
-  {#if icon === undefined}<Icon name="close" />{:else}<RenderContent value={icon} />{/if}
+  {#if icon === undefined}<CloseOutlined class={`${componentPrefix}-close-icon`} />
+  {:else}<RenderContent value={icon} />{/if}
 {/snippet}
 
 {#snippet OkBtn()}
