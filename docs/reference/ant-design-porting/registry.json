@@ -33421,6 +33421,24 @@
           "note": "Two repeated captures of Ant Design 6.6.8 cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. The built-in clear, password, search, stepper, Form feedback, Form tooltip, and Button loading glyphs follow their nearest icon namespace. Feedback and label tooltip glyphs can read different providers. Chromium checks the password editor and loading SVG identity, focus, selection, spinner activity, and Button alignment and sizes after a live prefix change. The documented native Input.Search enterButton=true layout is measured against the official icon-only Button, and the raw React Input.Search measurement remains in the reference. SSR checks glyph classes and CSP nonces on icon and Button styles."
         },
         {
+          "id": "status-icon-prefix",
+          "title": "Inherited icon namespaces for Alert, Progress, and Result",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/alert/Alert.svelte",
+            "src/lib/progress/Progress.svelte",
+            "src/lib/result/Result.svelte",
+            "src/lib/icon/icon-prefix.engine.ts",
+            "tests/reference/ant-design-status-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-status-icon-prefix-capture.mjs",
+            "tests/browser/config-provider/status-icon-prefix.spec.ts",
+            "tests/package/config-provider/status-icon-prefix.ssr.test.ts",
+            "docs/reference/config-provider.md#icon-namespace"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. Alert status and dismiss glyphs preserve their sizes, hover color, and disabled pointer behavior. Progress line, step, circle, and dashboard glyphs use their measured sizes and colors. A tiny dark Progress tooltip retains its visible named icon when the namespace changes, and the focused Alert close button keeps its node and focus. Result glyphs and authored content marked with the active namespace use the configured size. The exception illustrations retain their own markup. SSR verifies icon classes and the inherited CSP nonce on component rules."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

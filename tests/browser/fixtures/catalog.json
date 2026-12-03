@@ -132,6 +132,11 @@
     "root": "form-icon-prefix-fixture"
   },
   {
+    "id": "status-icon-prefix",
+    "module": "./StatusIconPrefixFixtures.svelte",
+    "root": "status-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",

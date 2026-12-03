@@ -4,6 +4,7 @@
   import ProgressCircle from './ProgressCircle.svelte';
   import { progressCircleIcons } from './progress-circle-icons';
   import { statusIcons } from '../icon/status-icons';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -71,7 +72,8 @@
   let prefix = $derived(config.getPrefixCls('progress', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefix !== 'ant-progress');
-  let prefixCss = $derived(runtimeStyles && getProgressPrefixCss(prefix));
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix ? undefined : config.iconPrefixCls);
+  let prefixCss = $derived(runtimeStyles && getProgressPrefixCss(prefix, iconPrefix));
   let size = $derived(providedSize ?? 'medium');
   let value = $derived(normalizeProgressPercent(percent));
   let successValue = $derived(progressSuccessPercent(success));
@@ -216,7 +218,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .anticon {
+  [data-ant-progress-glyph] {
     display: inline-flex;
     line-height: 0;
     vertical-align: -0.125em;
@@ -256,7 +258,15 @@
     data-ant-progress-icon={Boolean(statusIcon) || undefined}
     style={inlineStyleText(semantics.styles.indicator)}
     title={typeof text === 'function' || Array.isArray(text) ? undefined : valueText}
-    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}<span class="anticon" role="img" aria-label={statusIcon}><svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" fill-rule={type === 'line' && resolvedStatus === 'exception' ? 'evenodd' : undefined} aria-hidden="true" focusable="false"><path d={type === 'line' ? statusIcons[resolvedStatus === 'success' ? 'check-circle-filled' : 'close-circle-filled'] : progressCircleIcons[resolvedStatus === 'success' ? 'success' : 'exception']} /></svg></span>{:else if typeof text === 'function'}{@render text()}
+    dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}
+      {@const result = resolvedStatus === 'success' ? 'success' : 'exception'}
+      {@const filledIcon = result === 'success' ? 'check-circle-filled' : 'close-circle-filled'}
+      {@const path = type === 'line' ? statusIcons[filledIcon] : progressCircleIcons[result]}
+      <span class={iconPrefix ? prefixedIconClass(iconPrefix, statusIcon) : defaultIconPrefix}
+        data-ant-progress-glyph role="img" aria-label={statusIcon}><svg
+          viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor"
+          fill-rule={type === 'line' && result === 'exception' ? 'evenodd' : undefined}
+          aria-hidden="true" focusable="false"><path d={path} /></svg></span>{:else if typeof text === 'function'}{@render text()}
     {:else if Array.isArray(text)}<RenderContent value={text} />
     {:else if typeof text !== 'boolean'}{text}{/if}</span>
 {/snippet}
@@ -269,6 +279,7 @@
   dir={config.direction} data-ant-progress-root data-ant-progress-type={type}
   data-ant-progress-steps={Boolean(steps) || undefined}
   data-ant-progress-prefix={hasCustomPrefix ? prefix : undefined}
+  data-ant-progress-icon-prefix={iconPrefix}
   data-ant-progress-direction={config.direction}
   data-ant-progress-active={resolvedStatus === 'active' || undefined}
   class={[

@@ -11,6 +11,44 @@ export function iconClassSelector(className: string): string {
   return `[class~=${JSON.stringify(className)}]`;
 }
 
+/** Prepares the flat status component stylesheet and its icon-dependent rules. */
+export function createStatusPrefixStyles(
+  template: string,
+  component: 'alert' | 'progress' | 'result',
+  rootStates: ReadonlySet<string>
+) {
+  const baseClass = `ant-${component}`;
+  const iconRules = template.match(/[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g)?.join('') ?? '';
+  const selector = new RegExp(`\\.${baseClass}([-\\w]*)|\\.anticon(?!\\w)([-\\w]*)|"( ?)${baseClass}"`, 'g');
+
+  /** Scopes the active rules and substitutes both namespaces in one pass. */
+  return function statusPrefixStyles(prefix: string, iconPrefix = defaultIconPrefix): string | undefined {
+    const customComponent = prefix !== baseClass;
+    const customIcons = iconPrefix !== defaultIconPrefix;
+    if (!customComponent && !customIcons) {
+      return undefined;
+    }
+
+    const owner = customComponent ? `[data-ant-${component}-prefix]` : '';
+    const iconMarker = `data-ant-${component}-icon-prefix`;
+    const icons = customIcons ? `[${iconMarker}=${JSON.stringify(iconPrefix)}]` : `:not([${iconMarker}])`;
+    const scope = `:where(${owner}${icons})`;
+    const rules = customComponent ? template : iconRules;
+    return rules.replace(selector, (
+      match, suffix: string | undefined, glyphSuffix: string | undefined, leadingSpace: string | undefined
+    ) => {
+      if (suffix !== undefined) {
+        return suffix === '-css-var' ? `.${baseClass}-css-var${scope}`
+          : `.${prefix}${suffix}${rootStates.has(suffix) ? scope : ''}`;
+      }
+      if (glyphSuffix !== undefined) {
+        return customIcons ? iconClassSelector(`${iconPrefix}${glyphSuffix}`) : match;
+      }
+      return `"${leadingSpace ?? ''}${prefix}"`;
+    }).replace(/<\/style/gi, '<\\/style');
+  };
+}
+
 /** The default reset and loadingCircle keyframes already ship in styles.css. */
 export function getIconPrefixCss(prefix: string): string | undefined {
   if (prefix === defaultIconPrefix) {

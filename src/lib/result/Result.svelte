@@ -10,6 +10,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import Icon from '../icon/Icon.svelte';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
   import ResultImage from './ResultImage.svelte';
   import type { ResultContent, ResultProps, ResultSemanticSlots } from './result.types';
 
@@ -50,7 +51,8 @@
   let prefix = $derived(config.getPrefixCls('result', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefix !== 'ant-result');
-  let prefixCss = $derived(runtimeStyles && getResultPrefixCss(prefix));
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix ? undefined : config.iconPrefixCls);
+  let prefixCss = $derived(runtimeStyles && getResultPrefixCss(prefix, iconPrefix));
   let kind = $derived(
     String(status) as 'success' | 'error' | 'info' | 'warning' | '403' | '404' | '500'
   );
@@ -156,6 +158,7 @@
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`result-prefix:${prefix}`} />{/if}<div
   {...attributes} bind:this={host} {id} data-ant-result
   data-ant-result-prefix={hasCustomPrefix ? prefix : undefined}
+  data-ant-result-icon-prefix={iconPrefix}
   role={role ?? (ariaLabel || ariaLabelledby ? 'group' : undefined)}
   aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby}
   dir={config.direction} class={[
@@ -169,9 +172,10 @@
     style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true" inert>
     {#if exception}<ResultImage status={exception} />
     {:else if isRenderable(icon)}<RenderContent value={icon} />
-    {:else}<span class={['anticon', `anticon-${icons[kind as keyof typeof icons].replace('-filled', '')}`]}>
-      <Icon name={icons[kind as keyof typeof icons]} />
-    </span>{/if}
+    {:else}{@const name = icons[kind as keyof typeof icons]}
+      <span class={prefixedIconClass(config.iconPrefixCls, name.replace('-filled', ''))}>
+        <Icon {name} />
+      </span>{/if}
   </div>{/if}
   {#if isRenderable(title)}<svelte:element this={`h${headingLevel}`}
     class={[`${prefix}-title`, semantics.classes.title]} data-ant-result-part="title"

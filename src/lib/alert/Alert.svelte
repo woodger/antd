@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
   import Icon from '../icon/Icon.svelte';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
@@ -55,11 +56,14 @@
   let prefix = $derived(config.getPrefixCls('alert', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefix !== 'ant-alert');
-  let prefixCss = $derived(runtimeStyles && getAlertPrefixCss(prefix));
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix ? undefined : config.iconPrefixCls);
+  let prefixCss = $derived(runtimeStyles && getAlertPrefixCss(prefix, iconPrefix));
   let resolvedVariant = $derived(variant ?? config.alert?.variant ?? 'outlined');
   let resolvedType = $derived(type ?? (banner ? 'warning' : 'info'));
   let hasIcon = $derived(banner && showIcon === undefined ? true : showIcon);
   let closeConfig = $derived(resolveAlertClose(props, config.alert));
+  let hasDefaultCloseIcon = $derived(closeConfig.icon === true || closeConfig.icon === undefined);
+  let defaultCloseClass = $derived(iconPrefix ? prefixedIconClass(iconPrefix, 'close') : 'anticon-close');
   let resolvedIcon = $derived(icon ?? config.alert?.[`${resolvedType}Icon`]);
   let attributes = $derived(Object.fromEntries(Object.entries(props).filter(([name]) =>
     name.startsWith('aria-') || name.startsWith('data-')
@@ -168,8 +172,10 @@
     color: var(--ant-color-icon);
   }
   [data-ant-alert-part="close"]:hover:not(:disabled) { color: var(--ant-color-icon-hover); }
-  .anticon-close { display: inline-flex; }
-  [data-ant-alert-part="close"]:hover:not(:disabled) .anticon-close { color: var(--ant-color-icon-hover); }
+  [data-ant-alert-close-glyph] { display: inline-flex; }
+  [data-ant-alert-part="close"]:hover:not(:disabled) [data-ant-alert-close-glyph] {
+    color: var(--ant-color-icon-hover);
+  }
   @media (max-width: 575px) {
     [data-ant-alert] {
       flex-wrap: wrap;
@@ -183,12 +189,15 @@
       margin-block-start: var(--ant-margin-xs);
     }
   }
-  @media (prefers-reduced-motion: reduce) { [data-ant-alert-part="close"] .anticon-close { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ant-alert-part="close"] [data-ant-alert-close-glyph] { transition: none; }
+  }
 </style>
 
 {#if phase !== 'closed'}
   {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`alert-prefix:${prefix}`} />{/if}<div {...attributes} bind:this={root} {id} {role} data-ant-alert
-    data-ant-alert-prefix={hasCustomPrefix ? prefix : undefined} dir={config.direction}
+    data-ant-alert-prefix={hasCustomPrefix ? prefix : undefined}
+    data-ant-alert-icon-prefix={iconPrefix} dir={config.direction}
     aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby}
     aria-live={ariaLive} aria-atomic={ariaAtomic}
     aria-hidden={phase === 'closing' ? true : ariaHidden}
@@ -203,7 +212,7 @@
     {#if hasIcon}<span class={[`${prefix}-icon`, semantics.classes.icon]}
       data-ant-alert-part="icon" style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true">
       {#if resolvedIcon !== undefined && resolvedIcon !== null}<RenderContent value={resolvedIcon} />
-      {:else}<Icon name={statusIcon[resolvedType]} />{/if}
+      {:else}{@const name = statusIcon[resolvedType]}<Icon {name} iconName={name.replace('-filled', '')} />{/if}
     </span>{/if}
     <div class={[`${prefix}-section`, semantics.classes.section]} data-ant-alert-part="section"
       style={inlineStyleText(semantics.styles.section) || undefined}>
@@ -223,9 +232,10 @@
       disabled={phase === 'closing' || closeConfig.disabled}
       aria-label={closeConfig.attributes['aria-label'] ?? config.locale.closeText}
       onclick={handleClose}><span
-        class={closeConfig.icon === true || closeConfig.icon === undefined ? 'anticon-close' : undefined}
+        class={hasDefaultCloseIcon ? defaultCloseClass : undefined}
+        data-ant-alert-close-glyph={hasDefaultCloseIcon || undefined}
         aria-hidden="true">
-        {#if closeConfig.icon === true || closeConfig.icon === undefined}<Icon name="close" />
+        {#if hasDefaultCloseIcon}<Icon name="close" />
         {:else}<RenderContent value={closeConfig.icon} />{/if}
       </span></button>{/if}
   </div>

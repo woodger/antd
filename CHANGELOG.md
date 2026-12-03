@@ -11,6 +11,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Support the selector tab index and focus, keyboard, and mouse callbacks in Tree and DirectoryTree.
 - Apply the ConfigProvider icon prefix to the built-in icons in Input, TextArea, Input.Password, Input.Search, InputNumber, Form, and loading Button.
+- Apply the ConfigProvider icon prefix to Alert, Progress, and Result status icons and Alert dismissal icons.
 
 ### Fixed
 
