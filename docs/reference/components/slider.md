@@ -201,6 +201,14 @@ request reads the current `open` and `tooltip.onOpenChange` when its
 timer fires. The owner can install the listener during the delay.
 [Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+A blur with a new focus target handles the close request during the event.
+A blur without a target uses the rendered close settings and checks that the
+handle is still mounted in a microtask. A removed handle drops its request.
+A retained handle keeps the selected delay if the owner changes its options
+in `onBlur`. The request then uses the latest callback.
+[React blur measurements](../../../tests/reference/ant-design-slider-blur-lifetime.json) ·
+[Browser checks](../../../tests/browser/slider/slider-blur-lifetime.spec.ts)
+
 `tooltip.afterOpenChange(next)` runs after the actual transition
 of a separate tooltip. A pinned range reports each thumb's
 transition. The active range uses one tooltip, and

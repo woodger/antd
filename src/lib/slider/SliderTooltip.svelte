@@ -53,7 +53,13 @@
   let anchorPoint = $state.raw<PopupPoint>();
   let lastInput: HTMLInputElement | undefined;
   let pending: ReturnType<typeof setTimeout> | undefined;
+  let renderedBlurRequest: ReturnType<typeof readBlurRequest>;
   let active = true;
+
+  $effect.pre(() => {
+    // Removing a focused input can dispatch blur before the node is detached.
+    renderedBlurRequest = listenToInput ? readBlurRequest() : undefined;
+  });
 
   $effect(() => {
     const input = trigger;
@@ -75,6 +81,18 @@
   function cancelRequest() {
     if (pending !== undefined) clearTimeout(pending);
     pending = undefined;
+  }
+
+  /** Resolves the close settings for the rendered focus action. */
+  function readBlurRequest() {
+    if (!actions.hide.has('focus')) {
+      return undefined;
+    }
+
+    const current = open;
+    const delay = getTooltipDelay(tooltip?.blurDelay, 0);
+
+    return { current, delay };
   }
 
   function notify(next: boolean, current: boolean) {
@@ -190,19 +208,24 @@
     }
 
     function blur(event: FocusEvent) {
-      if (!input.isConnected || !actions.hide.has('focus')) {
+      if (!input.isConnected) {
         return;
       }
-      const current = open;
-      const delay = getTooltipDelay(tooltip?.blurDelay, 0);
-      if (event.relatedTarget) {
-        request(false, delay, current);
+
+      const related = event.relatedTarget;
+      const settings = related === null ? renderedBlurRequest : readBlurRequest();
+      if (!settings) {
+        return;
+      }
+      if (related === null) {
+        queueMicrotask(() => {
+          if (connected && input.isConnected) {
+            request(false, settings.delay, settings.current);
+          }
+        });
       }
       else {
-        // A native blur also fires when the focused input is removed.
-        queueMicrotask(() => {
-          if (connected && input.isConnected) request(false, delay, current);
-        });
+        request(false, settings.delay, settings.current);
       }
     }
 

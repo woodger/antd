@@ -15378,6 +15378,19 @@
           "note": "The documented vertical prop uses the axis selected by explicit orientation first. Two matching Ant Design 6.6.8 captures verify five prop combinations in single and range mode. Semantic callbacks receive the supplied orientation and resolved vertical flag. Axis updates preserve the focused range handle and values. ArrowRight follows each new axis in RTL. Package SSR uses the same axis and semantic values."
         },
         {
+          "id": "tooltip-blur-lifetime",
+          "title": "Slider tooltip blur during focus changes and handle removal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-slider-blur-lifetime-capture.mjs",
+            "tests/reference/ant-design-slider-blur-lifetime.json",
+            "tests/browser/slider/slider-blur-lifetime.spec.ts",
+            "tests/browser/slider/slider-owner.spec.ts"
+          ],
+          "note": "Two Ant Design 6.6.8 captures cover focus moving to a neighbor, programmatic blur, a pinned range tooltip with a delay, updated hide actions before blur, and synchronous removal. A native blur without a related target retains the rendered close settings until the microtask confirms that the input survives. This keeps the Svelte callback after native onBlur for a zero-delay programmatic blur. A delayed request calls the current listener after the captured delay, and removal drops the request before it reads disposed state."
+        },
+        {
           "id": "native-adapter",
           "title": "Boundary between native controls and the React event and instance API",
           "state": "partial",

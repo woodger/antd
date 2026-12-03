@@ -1,0 +1,112 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "cases": [
+    {
+      "id": "single-neighbor",
+      "observation": {
+        "settled": {
+          "events": [
+            [
+              "request",
+              0,
+              false
+            ],
+            [
+              "blur",
+              0,
+              true
+            ]
+          ],
+          "outsideFocused": true,
+          "handles": 1
+        }
+      }
+    },
+    {
+      "id": "single-programmatic",
+      "observation": {
+        "settled": {
+          "events": [
+            [
+              "request",
+              0,
+              false
+            ],
+            [
+              "blur",
+              0,
+              false
+            ]
+          ],
+          "outsideFocused": false,
+          "handles": 1
+        }
+      }
+    },
+    {
+      "id": "range-programmatic-delay",
+      "observation": {
+        "beforeDeadline": {
+          "events": [
+            [
+              "blur",
+              0,
+              false
+            ]
+          ],
+          "outsideFocused": false,
+          "handles": 2
+        },
+        "settled": {
+          "events": [
+            [
+              "blur",
+              0,
+              false
+            ],
+            [
+              "request",
+              1,
+              false
+            ]
+          ],
+          "outsideFocused": false,
+          "handles": 2
+        }
+      }
+    },
+    {
+      "id": "settings-updated-before-blur",
+      "observation": {
+        "settled": {
+          "events": [
+            [
+              "blur",
+              1,
+              false
+            ]
+          ],
+          "outsideFocused": false,
+          "handles": 1
+        }
+      }
+    },
+    {
+      "id": "focused-removal",
+      "observation": {
+        "settled": {
+          "events": [
+            [
+              "change",
+              0,
+              26
+            ]
+          ],
+          "outsideFocused": false,
+          "handles": 0
+        }
+      }
+    }
+  ]
+}
