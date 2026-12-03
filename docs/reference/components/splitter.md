@@ -18,9 +18,10 @@ styling. [Props and callbacks](../../../src/lib/splitter/splitter.types.ts)
 </Splitter>
 ```
 
-Use `Splitter.Panel` declarations or an `items` array with scalar or snippet
-children. An explicit `items` array takes precedence, including `[]`. Before
-rendering the measured root, Splitter collects declarations in a hidden sibling.
+Use `Splitter.Panel` declarations or an `items` array. Panel children support
+scalars, snippets, and nested readonly arrays rendered in order. An explicit
+`items` array takes precedence, including `[]`. Before rendering the measured
+root, Splitter collects declarations in a hidden sibling.
 The same `SplitterPanelProps` control sizing and collapse in both forms.
 Splitter reads `defaultSize` at initialization. Setting `size` on any panel
 controls the group and skips the other defaults. Accept a proposed resize by
@@ -89,8 +90,11 @@ Dragger classes accept a string or default and active. Styles.dragger applies
 only default as upstream does. A local CSS object replaces the corresponding
 dragger style slot, including when the object is empty. CSS text values cascade
 when both layers use text. Semantic callbacks receive resolved orientation
-and vertical. Collapsible.icon sets collapse icons. An empty object keeps
-defaults. Null or false icon values leave an empty custom wrapper.
+and vertical. `draggerIcon` and the start and end entries of `collapsible.icon`
+accept the same content as panels. Omit a slot to use its default icon.
+Explicit empty icon content keeps an empty custom wrapper.
+[React comparison](../../../tests/browser/splitter/splitter-content.spec.ts)
+
 [Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-splitter-css-object-reference.json) · [Browser test](../../../tests/browser/splitter/splitter-masonry-css-object.spec.ts)
 
 The splitter and splitter-prefix recipes reproduce all 59 reference rules,

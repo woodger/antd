@@ -2774,6 +2774,20 @@
           "note": "Collapse/expand rechecks limits, resize→end→collapse, physical RTL и true/auto/false visibility. Panel destroy override; retained DOM по умолчанию. Как в pinned upstream, retained controls остаются в Tab-порядке и доступном дереве: нет inert/aria-hidden или переноса фокуса; destroyOnHidden удаляет потомков и сбрасывает uncontrolled state при раскрытии. Native type=button заменяет div role=button с исходными Enter/Space и English labels. Collapsible.icon задаёт иконки; null/false icons сохраняются. CSS reduced motion и отключение transition во время drag."
         },
         {
+          "id": "composed-content",
+          "title": "Composed Splitter panel children and custom bar icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-splitter-content-capture.mjs",
+            "tests/reference/ant-design-splitter-content.json",
+            "tests/browser/splitter/splitter-content.spec.ts",
+            "tests/browser/splitter/splitter-panels-hydration.spec.ts",
+            "tests/package/splitter/splitter-panels.ssr.test.ts"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures verify nested panel content and dragger, start, and end icons through collapse and restore. Both Svelte panel declarations and items match the observed fragments, retained draft, selection, focus, and remount of the destroyed panel. SSR renders panel and dragger fragments before measurement. Strict hydration retains the focused editor and renders the collapse controls after measuring."
+        },
+        {
           "id": "ssr-lifecycle",
           "title": "Исходные SSR размеры, observer dedup, ref и cleanup",
           "state": "supported",

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Registers settings and content so the visible panel can render the snippet on demand.
+  // Registers settings and children so the visible panel can render the content on demand.
   import { onDestroy } from 'svelte';
   import { useSplitterPanelScope } from './splitter-panel-context';
   import type { SplitterPanelProps } from './splitter.types';

@@ -49,6 +49,16 @@ it('uses the explicit items array even when it is empty', () => {
   expect(body).not.toContain('data-declared-label');
 });
 
+it.each(['panels', 'items'] as const)('renders composed %s and the dragger before measurement', source => {
+  const { body } = render(SplitterPanelFixtures, { props: { composed: true, source } });
+  const markup = body.replaceAll(/<!--[\s\S]*?-->/g, '');
+
+  expect(markup).toContain('Panel 0: <strong data-declared-label="alpha">Alpha</strong>');
+  expect(markup).toContain('Panel 0: <strong data-declared-label="beta">Beta</strong>');
+  expect(markup).toContain('0 <strong data-splitter-fragment="Drag">Drag</strong>');
+  expect(markup).not.toMatch(/data-splitter-fragment="(?:Fold|Expand)"/);
+});
+
 it('collects nested panels only for their own splitter', () => {
   const { body } = render(SplitterPanelFixtures, { props: { nested: true } });
 

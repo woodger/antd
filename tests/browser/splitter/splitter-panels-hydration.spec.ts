@@ -3,10 +3,12 @@ import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { expect, test } from '../test';
 
-test('Splitter.Panel hydrates the measured root around a focused server editor', async ({ page }) => {
+/** Hydrates the selected content form after a native edit to the server-rendered panel. */
+async function checkPanelHydration(page: Page, composed: boolean) {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-splitter-panels-'));
   let server: ViteDevServer | undefined;
 
@@ -19,8 +21,9 @@ test('Splitter.Panel hydrates the measured root around a focused server editor',
     });
     const fixture = new URL('../fixtures/splitter-panels-hydration.server.ts', import.meta.url);
     const { renderSplitterPanelFixture } = await server.ssrLoadModule(fileURLToPath(fixture));
-    const { body, head } = renderSplitterPanelFixture();
-    await page.goto('/select-components-hydration.html');
+    const { body, head } = renderSplitterPanelFixture(composed);
+    const query = composed ? '?composed' : '';
+    await page.goto(`/select-components-hydration.html${query}`);
     await page.addScriptTag({ type: 'module', url: '/splitter-panels-hydration.client.ts' });
     const target = page.locator('#root');
     await expect(target).toHaveAttribute('data-hydration-ready', 'true');
@@ -49,9 +52,24 @@ test('Splitter.Panel hydrates the measured root around a focused server editor',
     ])).toEqual([1, 6]);
     await expect(target.getByLabel('Panel ref')).toHaveText('DIV');
     await expect(target.getByLabel('Panel events')).toHaveText('[]');
+
+    if (composed) {
+      await expect(panel).toContainText('Panel 0: Alpha');
+      await expect(target.locator('.ant-splitter-bar-dragger-icon')).toHaveText('0 Drag');
+      await expect(target.getByRole('button', { name: 'Toggle start panel' })).toHaveText('0 Fold');
+      await expect(target.getByRole('button', { name: 'Toggle end panel' })).toHaveText('0 Expand');
+    }
   }
   finally {
     await server?.close();
     await rm(cacheDir, { recursive: true, force: true });
   }
+}
+
+test('Splitter.Panel hydrates the measured root around a focused server editor', async ({ page }) => {
+  await checkPanelHydration(page, false);
+});
+
+test('Splitter hydrates composed panels and custom icons around the same editor', async ({ page }) => {
+  await checkPanelHydration(page, true);
 });

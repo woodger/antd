@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RenderContent from '../RenderContent.svelte';
   import { splitterPanelHidden, type SplitterPanel } from './splitter.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeCssProperties } from '../style/inline-style.engine';
@@ -47,6 +48,6 @@
   style={panelStyle}
 >
   {#if !(destroyOnHidden && hidden)}
-    {#if typeof panel.children === 'function'}{@render panel.children()}{:else if typeof panel.children !== 'boolean'}{panel.children ?? ''}{/if}
+    <RenderContent value={panel.children} />
   {/if}
 </div>

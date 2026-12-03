@@ -1,9 +1,10 @@
 import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type SplitterOrientation = 'horizontal' | 'vertical';
 export type SplitterSize = number | string;
-export type SplitterContent = string | number | boolean | null | Snippet;
+export type SplitterContent = Exclude<RenderEmptyContent, undefined>;
 export type SplitterIconVisibility = boolean | 'auto';
 
 /** Panel settings for both items and Splitter.Panel. Panels retain their state by position. */
@@ -77,7 +78,7 @@ export interface SplitterProps {
     motion?: boolean;
     icon?: { start?: SplitterContent; end?: SplitterContent; };
   };
-  /** undefined leaves the original spinner; null/false creates an empty custom wrapper. */
+  /** An omitted icon uses the standard dragger. Explicit empty content keeps the custom wrapper. */
   draggerIcon?: SplitterContent;
   /** Is also caused by resizable = false; the second mousedown within 300ms does not start drag. */
   onDraggerDoubleClick?: (index: number) => void;
