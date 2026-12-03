@@ -7,9 +7,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.5]
+
 ### Added
 
 - Support the selector tab index and focus, keyboard, and mouse callbacks in Tree and DirectoryTree.
+- Apply the ConfigProvider icon prefix to Select, AutoComplete, TreeSelect, Cascader, and CascaderPanel icons.
 - Apply the ConfigProvider icon prefix to the built-in icons in Input, TextArea, Input.Password, Input.Search, InputNumber, Form, and loading Button.
 - Apply the ConfigProvider icon prefix to Alert, Progress, and Result status icons and Alert dismissal icons.
 
@@ -20,6 +23,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Report TimeRangePicker keyboard callbacks in confirmation and cancellation order.
 - Report TimePicker keyboard callbacks from native and replacement editors in confirmation order.
 - Clear clock parse errors when formatted text is restored and retain independent range edits.
+- Preserve invalid date text and its error state on Escape when configured to retain invalid input.
+- Complete range keyboard callbacks when the owner updates or removes the picker during the event.
+- Restore time-column scroll after closing and reopening, and keep the value stable during automatic alignment.
 - Keep Pagination callbacks for the current action when the owner updates synchronously.
 - Keep Table pagination callbacks and rows consistent through synchronous owner updates.
 - Keep Table filter callbacks and requested rows consistent through synchronous owner updates.
@@ -28,8 +34,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor calendar navigation bounds and retain explicit opening views in date pickers.
 - Keep Calendar selection callbacks consistent through synchronous owner updates.
 - Keep Tooltip, Popover, and Popconfirm callbacks with the visibility request or action that began them.
+- Use the current open state when delayed overlay requests run, and align Dropdown hover timing with Ant Design.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
+- Cancel stale Menu keyboard focus requests when their target is replaced.
 - Keep Tabs selection under the owner's control and deliver callbacks for the initiating activation.
 - Honor Card's top-level tab key and retain the accepted selection until the tabs remount.
 - Honor controlled Collapse keys and complete disclosure callbacks through synchronous owner updates.
@@ -39,6 +47,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Rate hover, selection, and keyboard callbacks through synchronous owner updates.
 - Keep Slider mark completions and owner values through synchronous input callbacks.
 - Retain Slider refs and range drags through owner prop updates.
+- Release Slider tooltip focus after mouse gestures and keep delayed requests across listener updates.
 - Retain ColorPicker completion callbacks and cancel pointer input when the panel is removed.
 - Retain Switch callbacks and its native button through synchronous owner updates.
 - Complete CheckboxGroup and RadioGroup selections when a child callback changes or removes the group.
@@ -47,6 +56,14 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Complete Input.OTP edits and preserve focus and Form refs through synchronous prop updates.
 - Keep TextArea edits, refs, and autosizing through prop updates and emit one `onChange` per multiline insert.
 - Run Input affix callbacks before focusing and keep Input.Password requests with the rendered toggle.
+- Preserve nested checkbox and radio group values and field IDs in Form.
+- Retry failed Tree loads for expanded branches, and keep pending TreeSelect loads through empty search results.
+- Preserve Select and AutoComplete macOS Option shortcuts, and prevent repeated Select activation from a held key.
+- Keep Select Escape events within their intended boundaries and allow interaction with authored popup content.
+- Close Select and TreeSelect after blur from popup padding when focus stays outside.
+- Resolve current Upload settings at each stage of a batch.
+- Dispose inactive Typography ellipsis tooltips when editing starts or ellipsis is disabled.
+- Keep the npm component catalog link working across README filename changes.
 
 ## [0.1.4]
 
