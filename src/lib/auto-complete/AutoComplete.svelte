@@ -306,11 +306,8 @@
     hydrated
     && !blocked
     && !readonly
-    && (open
-      ?? innerOpen)
-    && Boolean(
-      entries.length || notFoundContent
-    )
+    && (open ?? innerOpen)
+    && (entries.length > 0 || Boolean(notFoundContent))
   );
   let active = $state(-1);
   let preview = $state<string>();
@@ -1639,7 +1636,10 @@
     bind:listElement={menuElement}
     {direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
     onScroll={onPopupScroll} />
-{:else}<div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox" id={`${controlId}_list`} aria-label={listLabel}>{#if typeof notFoundContent === 'function'}{@render notFoundContent()}{:else}{notFoundContent ?? ''}{/if}</div>{/if}
+{:else}
+  <div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox"
+    id={`${controlId}_list`} aria-label={listLabel}><RenderContent value={notFoundContent} /></div>
+{/if}
 {/snippet}
 
 {#snippet downIcon()}<SelectIcon name="down" />{/snippet}

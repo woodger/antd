@@ -38,6 +38,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the configured icon namespace to the positioned Badge spinner.
 - Accept snippets, numbers, and nested content in Select placeholders.
 - Render rich placeholder content in the standard AutoComplete editor.
+- Accept nested snippets, scalars, and booleans in AutoComplete and Mentions empty suggestions.
 
 ### Fixed
 

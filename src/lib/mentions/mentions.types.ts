@@ -91,7 +91,8 @@ export interface MentionsProps extends Omit<
   validateSearch?: (text: string, split?: string) => boolean;
   /** @defaultValue false */
   loading?: boolean;
-  notFoundContent?: string | number | Snippet | null;
+  /** Content of the empty suggestion row. Undefined inherits the provider or localized fallback. */
+  notFoundContent?: RenderEmptyContent;
   /** @defaultValue 'bottom' */
   placement?: 'top' | 'bottom';
   /** Selects the popup binding side to the prefix. The textarea direction sets the dir. */

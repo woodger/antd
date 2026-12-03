@@ -25,13 +25,14 @@ a Svelte snippet for markup. [RenderEmptyContent return types](../../src/lib/typ
 | Cascader / CascaderPanel | Cascader | notFoundContent !== undefined | `||`, small Empty with simple image |
 | Mentions | Mentions | notFoundContent !== undefined | `||`, small Empty with simple image |
 | Transfer | Transfer | locale.notFoundContent after computing the default | `||`, small Empty with simple image |
-| Table | Table | Existing empty snippet | `||`, Empty with simple image |
+| Table | Table | `empty` snippet, then `locale.emptyText` | `||`, Empty with simple image |
 | Table filter | Table.filter | — | `??`, localized Empty with image height=24px |
 | AutoComplete | — | notFoundContent | Uses the local result as in the upstream combobox |
 
-In Select, TreeSelect, Cascader, and Mentions, local null, an empty string, and 0 take
-precedence without calling the global callback. Table retains its native empty
-snippet. The full `locale.emptyText` API is outside the current port.
+In Select, TreeSelect, Cascader, and Mentions, any local value other than `undefined`
+takes precedence without calling the global callback. `notFoundContent` accepts
+`RenderEmptyContent`, including nested readonly arrays with snippets and numbers.
+Table uses its `empty` snippet before `locale.emptyText`. [Table locale](components/table.md#table-locale)
 
 For most consumers, a global callback result of null, undefined, false, 0, or an
 empty string selects the upstream preset. True and an empty array are truthy and
@@ -60,6 +61,11 @@ the upstream presets apply. Local `notFoundContent=0` still displays 0 in Select
 TreeSelect. The upstream popup is hidden for those cases. This is checked separately
 against a fresh build of the native baseline. [Baseline 8847e8d](../../tests/browser/fixtures/render-empty-native-reference.json)
 
+AutoComplete opens an empty list only when the local `notFoundContent` is truthy.
+`true` and `[]` open a blank list, and `0` and `false` leave it hidden. Mentions
+opens the empty row when a search has no matches, displays a local `0`, and keeps
+the row blank for local booleans or `null`.
+
 The content renders without an extra DOM wrapper. A stable returned snippet keeps
 its DOM and state when the function that produces it changes. Select allows focus
 in controls within the empty content. Moving focus outside closes the list. The
@@ -78,9 +84,11 @@ this porting stage.
 
 - The shared renderer and its presets. [RenderEmpty](../../src/lib/empty/RenderEmpty.svelte) ·
   [DefaultRenderEmpty](../../src/lib/empty/DefaultRenderEmpty.svelte)
-- The pinned UMD reference has 151 official scenarios and a Select interaction trace.
-  The checks compare 149 scenarios directly and two against the native baseline.
-  [Reference data](../../tests/browser/fixtures/ant-design-render-empty-reference.json)
+- The pinned UMD reference has 142 scenarios and a Select interaction trace.
+  The checks compare 140 scenarios directly and two against the native baseline.
+  In 40 AutoComplete and Mentions cases, the capture records a visible blank list
+  separately from a hidden one. Mentions opens from the `@missing` keystrokes.
+  [Reference data](../../tests/browser/fixtures/ant-design-render-empty-reference.json) · [Capture](../../tests/browser/fixtures/ant-design-combobox-empty-capture.mjs)
 - [Browser checks](../../tests/browser/empty/render-empty.spec.ts) ·
   [Public package SSR](../../tests/package/empty/render-empty.ssr.test.ts)
 - [Upstream defaultRenderEmpty](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/config-provider/defaultRenderEmpty.tsx)

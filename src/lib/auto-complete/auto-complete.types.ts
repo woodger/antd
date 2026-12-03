@@ -191,7 +191,8 @@ export interface AutoCompleteProps<
   defaultActiveFirstOption?: boolean;
   /** @defaultValue false */
   allowClear?: boolean | SelectAllowClear;
-  notFoundContent?: string | number | Snippet | null;
+  /** Local empty suggestions. A falsy value keeps the empty combobox closed. */
+  notFoundContent?: RenderEmptyContent;
   /** @defaultValue true */
   popupMatchSelectWidth?: boolean | number;
   /** @defaultValue 256 */

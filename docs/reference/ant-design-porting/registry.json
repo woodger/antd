@@ -5952,7 +5952,23 @@
             "tests/package/empty/render-empty.ssr.test.ts",
             "tests/browser/fixtures/ant-design-render-empty-reference.json"
           ],
-          "note": "Как в pinned Select mode=combobox, AutoComplete не вызывает ConfigProvider.renderEmpty и не открывает default Empty popup при отсутствии options/notFoundContent. Собственный notFoundContent сохраняет прежний API."
+          "note": "AutoComplete uses only local notFoundContent in combobox mode. An empty result with no local content keeps the popup closed, regardless of ConfigProvider.renderEmpty."
+        },
+        {
+          "id": "local-empty-content",
+          "title": "Rich notFoundContent and empty popup visibility",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/browser/fixtures/ant-design-combobox-empty-capture.mjs",
+            "tests/browser/fixtures/ant-design-render-empty-reference.json",
+            "tests/browser/empty/render-empty.spec.ts",
+            "tests/package/empty/render-empty.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "The public prop accepts RenderEmptyContent. Nested arrays render snippets and zero in order. Truthy blank content opens the listbox, and falsy content keeps it closed with empty options. Changing content keeps the query and editor. SSR defers the popup to mount."
         },
         {
           "id": "inherited-variants",
@@ -12792,13 +12808,14 @@
             "src/lib/empty/RenderEmpty.svelte",
             "tests/package/empty/render-empty.ssr.test.ts",
             "tests/browser/empty/render-empty.spec.ts",
+            "tests/browser/fixtures/ant-design-combobox-empty-capture.mjs",
             "tests/browser/fixtures/ant-design-render-empty-reference.json",
             "tests/browser/fixtures/render-empty-native-reference.json",
             "docs/reference/render-empty.md",
             "tests/browser/fixtures/ant-design-mentions-prefix-reference.json",
             "tests/browser/mentions/mentions-prefix.spec.ts"
           ],
-          "note": "Local notFoundContent !== undefined имеет приоритет; falsy callback выбирает simple small Empty. Без callback сохраняется native locale.emptyText; loading option остаётся отдельной веткой. Raw Source default Small Empty и public notFoundContent counterpart для прежнего plain native текста записаны отдельно в prefix reference."
+          "note": "Local notFoundContent accepts RenderEmptyContent and takes precedence when defined. A falsy provider result selects the small simple Empty, and an absent provider uses the native localized text. The loading option has its own branch. React captures after typing @missing verify local and provider content including nested nodes, zero, and the blank row. The prefix reference records the raw default Small Empty and the public equivalent of the native plain text."
         },
         {
           "id": "inherited-variants",

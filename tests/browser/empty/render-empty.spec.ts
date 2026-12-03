@@ -11,7 +11,7 @@ async function choose(page: Page, name: string, component: string) {
     await page.getByRole('combobox', { name: 'Empty Select', exact: true }).click();
   }
   else if (component === 'Mentions') {
-    await page.locator('[data-render-empty-frame] textarea').fill('@missing');
+    await page.locator('[data-render-empty-frame] textarea').pressSequentially('@missing');
   }
   else if (component === 'Table.filter') {
     await page.getByRole('button', { name: 'Filter: Name', exact: true }).click();
@@ -35,8 +35,50 @@ for (const sample of reference.cases) {
   test(title, async ({ page }) => {
     await choose(page, sample.name, sample.component);
 
+    if (sample.popupVisible !== undefined) {
+      const listbox = page.getByRole('listbox', { name: `Empty ${sample.component}`, exact: true });
+      if (sample.popupVisible) {
+        await expect(listbox).toBeVisible();
+      }
+      else {
+        await expect(listbox).toBeHidden();
+      }
+    }
     await expect.poll(() => page.evaluate(snapshotRenderEmpty, sample.component))
       .toEqual(native?.snapshot ?? sample.snapshot);
+  });
+}
+
+for (const component of ['AutoComplete', 'Mentions']) {
+  test(`${component} keeps the query and editor when local empty content changes`, async ({ page }) => {
+    await choose(page, `${component}-local-array`, component);
+    const editor = page.getByRole('combobox', { name: `Empty ${component}`, exact: true });
+    const listbox = page.getByRole('listbox', { name: `Empty ${component}`, exact: true });
+    const marker = listbox.locator('[data-render-empty-local]');
+    const toggle = page.getByRole('button', { name: 'Toggle local empty content', exact: true });
+    const query = component === 'AutoComplete' ? 'missing' : '@missing';
+    if (component === 'AutoComplete') {
+      await editor.fill(query);
+    }
+    const nativeEditor = await editor.elementHandle();
+
+    await expect(marker).toHaveText('Local custom');
+    await toggle.dispatchEvent('click');
+    if (component === 'AutoComplete') {
+      await expect(listbox).toBeHidden();
+    }
+    else {
+      await expect(listbox).toBeVisible();
+      await expect(listbox).toHaveText('');
+    }
+
+    await toggle.dispatchEvent('click');
+    await expect(marker).toHaveText('Local custom');
+    await expect(editor).toHaveValue(query);
+    await expect(editor).toBeFocused();
+    expect(await editor.evaluate((node, previous) => node === previous, nativeEditor)).toBe(true);
+    await page.getByRole('button', { name: 'Read empty calls', exact: true }).dispatchEvent('click');
+    await expect(page.getByLabel('Render empty calls', { exact: true })).toHaveText('[]');
   });
 }
 

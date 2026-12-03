@@ -48,11 +48,15 @@ suffix, item, itemContent, and itemRemove slots, which are absent in AutoComplet
 Consumers own data loading, debounce, and stale-response protection.
 [Owner layer](../theme-context.md#layering-nested-panels) · [Select reference](select.md#popup-and-semantic-styling)
 
-Open and defaultOpen control popup visibility. Without options or nonempty
-notFoundContent, it stays hidden even with open=true. SSR leaves it closed
-until mount like rc-select useOpen. OnOpenChange reports requested changes,
-including a request declined by controlled open=false. Include `'focus'` in
-`showAction` to request opening before `onFocus`. [Focus action](select.md#list-visibility)
+`open` and `defaultOpen` request popup visibility. An empty result opens only
+with truthy local `notFoundContent`. This prop accepts `RenderEmptyContent`,
+including snippets in nested readonly arrays. For example, `[0, message]`
+renders the number and the snippet. `true` and an empty array open a blank
+listbox. `false`, `null`, `undefined`, `''`, and `0` keep an empty result closed.
+AutoComplete uses local content only. SSR leaves the popup closed until mount.
+`onOpenChange` reports requested changes, including a request declined by
+controlled `open={false}`. Include `'focus'` in `showAction` to request opening
+before `onFocus`. [Empty states](../render-empty.md) · [Focus action](select.md#list-visibility)
 
 `autoFocus` and `tabIndex` follow Select. They also apply to a textarea
 provided through `components.input` or a registered `children` editor.

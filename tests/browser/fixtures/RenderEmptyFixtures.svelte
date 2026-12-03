@@ -6,17 +6,20 @@
 
   let selected = $state('Select-text');
   let renderer = $state<string>();
+  let suppressLocal = $state(false);
   let alternate = $state(false);
   let suffix = $state('');
   let observedText = $state('[]');
   const observed: (RenderEmptyComponent | undefined)[] = [];
   let sample = $derived.by((): RenderEmptySample => {
     const original = reference.cases.find(item => item.name === selected)! as RenderEmptySample;
-    return { ...original, ...(renderer ? { renderer } : {}) };
+    return { ...original, ...(renderer ? { renderer } : {}),
+      local: suppressLocal ? 'false' : original.local };
   });
 
   function reset() {
     renderer = undefined;
+    suppressLocal = false;
     alternate = false;
     suffix = '';
     observed.length = 0;
@@ -33,6 +36,7 @@
   <button type="button" onclick={() => alternate = !alternate}>Replace empty producer</button>
   <button type="button" onclick={() => suffix += '!'}>Change empty producer value</button>
   <button type="button" onclick={() => renderer = 'absent'}>Remove empty producer</button>
+  <button type="button" onclick={() => suppressLocal = !suppressLocal}>Toggle local empty content</button>
   <button type="button" onclick={() => observedText = JSON.stringify(observed)}>Read empty calls</button>
   <button type="button">Before render empty</button>
   {#key selected}<RenderEmptyCase {sample} {alternate} {suffix} {observed} />{/key}

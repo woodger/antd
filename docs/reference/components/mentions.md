@@ -57,7 +57,10 @@ It uses the provider's Spin theme and indicator, and the list signals its
 busy state with `aria-busy`. Enter is blocked by default.
 `silent` controls Enter blocking while the list is open. With
 `silent={false}`, Enter closes a list of unavailable options.
-`notFoundContent` replaces the localized empty state.
+A defined `notFoundContent` takes precedence over `ConfigProvider.renderEmpty` and the
+localized empty state. It accepts `RenderEmptyContent`, including snippets in
+nested readonly arrays. The empty row displays numeric `0` and stays visible
+with blank content for `false`, `true`, or `null`. [Empty states](../render-empty.md)
 
 Selection inserts prefix, value, and split at the caret, adds split
 before the token when needed, removes a matching suffix without
