@@ -58,6 +58,7 @@
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { getTreeSelectPrefixCss } from './tree-select-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -188,9 +189,12 @@
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let treePrefix = $derived(config.getPrefixCls('tree-select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
-  let selectPrefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  let selectPrefixCss = $derived(runtimeStyles
+    && getSelectPrefixCss(prefix, rootPrefix, customIconPrefix));
   let treePrefixCss = $derived(runtimeStyles && getTreeSelectPrefixCss(treePrefix, rootPrefix));
   let popupMotionName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
   let popupMotionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
@@ -1755,6 +1759,7 @@
   <TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
 {:else}
 <div data-ant-tree-choice-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+  data-ant-select-icon-prefix={customIconPrefix}
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
   data-ant-tree-choice-source-theme={Boolean(selectTheme.className) || undefined}
   data-ant-tree-choice-multiple={isMultiple || undefined}
@@ -1830,7 +1835,8 @@
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
               aria-label={`${config.locale.removeText ?? 'Remove'} ${tagText(item)}`}
               onpointerdown={event => event.preventDefault()} onclick={() => choose(item.value, 'selection')}>
-              {#if removeIcon === undefined}<Icon name="close" />{:else}<RenderContent value={removeIcon ?? '×'} />{/if}
+              {#if removeIcon === undefined}<Icon name="close" iconName="close" />
+              {:else}<RenderContent value={removeIcon ?? '×'} />{/if}
             </button>{/if}
         {/if}
       </span>
@@ -1906,7 +1912,9 @@
       {#if typeof suffix === 'function'}{@render suffix({ searchValue: search, open: visible,
           focused: editorFocused, showSearch: suffixSearch, loading })}
       {:else if suffix != null}<RenderContent value={suffix} />
-      {:else if defaultSuffix}<Icon name={loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'} />
+      {:else if defaultSuffix}
+        {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
+        <Icon name={glyph} iconName={glyph} />
       {:else}<RenderContent value={suffixIcon} />{/if}{#if suffix == null && feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
     </div>
   {/if}
@@ -1918,7 +1926,7 @@
         if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
       }}
       onmousedown={clearMouseDown} onclick={clear}>
-      {#if allowClear === true}<Icon name="close-circle-filled" />
+      {#if allowClear === true}<Icon name="close-circle-filled" iconName="close-circle" />
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
   {/if}

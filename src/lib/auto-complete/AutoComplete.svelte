@@ -46,6 +46,7 @@
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
@@ -167,9 +168,11 @@
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix, customIconPrefix));
   const popupName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
   const motionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('select', () => ({ variant }));
@@ -1643,6 +1646,7 @@
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`auto-complete-prefix:${prefix}:${rootPrefix}`} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`select-popup-motion:${prefix}:${rootPrefix}`} />{/if}
 {#if rootSlot}<SelectComponent component={rootSlot} context={rootContext} root />{@render componentPopup(view)}{:else}
 <!-- svelte-ignore a11y_no_static_element_interactions (The root forwards mouse focus to the native input, which handles the keyboard.) --><div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+  data-ant-select-icon-prefix={customIconPrefix}
   data-ant-auto-complete-source-theme={Boolean(componentTheme.className) || undefined}
   title={attributes.title}
   {...{ loadingIcon: selectIconAttribute(loadingIcon) }}

@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { useConfig } from '../config-provider/config-context';
+  import { prefixedIconClass } from '../icon/icon-prefix.engine';
+
   // Ant Design 6.6.8 / @ant-design/icons-svg; MIT, vendor/LICENSE.ant-design-icons.
   // Pinned revision 984592267de88fbf9cdaecc96a56629e721c709d.
   const icons = {
@@ -29,14 +32,16 @@
   } as const;
 
   let { name, spin = false }: { name: keyof typeof icons; spin?: boolean; } = $props();
+  const config = useConfig();
   let icon = $derived(icons[name]);
+  let iconClass = $derived(prefixedIconClass(config.iconPrefixCls, name, spin || name === 'loading'));
 </script>
 
 {#key name}
   <span {...{
     role: 'img',
     'aria-label': name,
-    class: `anticon anticon-${name}${spin || name === 'loading' ? ' anticon-spin' : ''}`
+    class: iconClass
   }}><svg {...icon.attrs} data-icon={name} width="1em" height="1em" fill="currentColor"
     aria-hidden="true"><path d={icon.path} /></svg></span>
 {/key}

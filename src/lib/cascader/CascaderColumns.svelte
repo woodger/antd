@@ -224,12 +224,14 @@
             </span>
             {#if pending && loadingIcon !== false}
               <span data-ant-cascader-loading-icon class={`${prefixCls}-menu-item-loading-icon`} aria-hidden="true">
-                {#if loadingIcon == null}<Icon name="loading" />
+                {#if loadingIcon == null}<Icon name="loading" iconName="loading" />
                 {:else}<RenderContent value={loadingIcon} />{/if}
               </span>
             {:else if !pending && !row.leaf && expandIcon !== false}
               <span data-ant-cascader-expand-icon class={`${prefixCls}-menu-item-expand-icon`} aria-hidden="true">
-                {#if expandIcon == null}<Icon name={rtl ? 'left' : 'right'} />
+                {#if expandIcon == null}
+                  {@const glyph = rtl ? 'left' : 'right'}
+                  <Icon name={glyph} iconName={glyph} />
                 {:else}<RenderContent value={expandIcon} />{/if}
               </span>
             {/if}

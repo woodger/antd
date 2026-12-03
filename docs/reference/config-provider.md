@@ -135,6 +135,25 @@ submission, the hook still reports the configured state while native
 controls follow the submission lock. The ordinary Modal footer has an
 enabled scope that inherits the configured size. [React measurements](../../tests/browser/fixtures/ant-design-config-use-config-reference.json)
 
+## Icon namespace
+
+`iconPrefixCls` sets the classes of the built-in icons in `Select`,
+`AutoComplete`, the selectors in `TreeSelect` and `Cascader`, and
+the option columns in `Cascader` and `CascaderPanel`. It is independent
+of the component classes set by `prefixCls`. For example, the loading
+icon uses `glyph`, `glyph-loading`, and `glyph-spin` under
+`iconPrefixCls="glyph"`.
+
+An omitted or empty icon prefix inherits from the enclosing provider.
+The default is `anticon`, which can also be set explicitly in a nested
+provider. Authored icon snippets supply their own classes. Changing the
+icon prefix updates an open Select's selected-option icon in its portal
+and preserves the editor's focus and the option node.
+
+With runtime styles enabled, a custom namespace receives the icon reset
+and loading animation on the server and in the browser. The styles use
+the provider's CSP nonce. [Ant Design 6.6.8 measurements](../../tests/reference/ant-design-selection-icon-prefix.json)
+
 ## Style nonce
 
 Pass `csp={{ nonce }}` to ConfigProvider to apply the document policy nonce to

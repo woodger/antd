@@ -6,6 +6,7 @@
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from './select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -201,9 +202,11 @@
   let effectiveVirtual = $derived(Object.hasOwn(attributes, 'virtual') ? virtual : config.virtual);
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  let prefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix, customIconPrefix));
   const popupName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
   const motionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
   const variantContext = useVariant('select', () => ({ variant }));
@@ -2547,6 +2550,7 @@
     onkeyup={handleKeyUp}
     bind:this={defaultReference}
     data-ant-select-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+    data-ant-select-icon-prefix={customIconPrefix}
     data-ant-select-source-theme={Boolean(componentTheme.className) || undefined}
     data-ant-select-single={!multiple || undefined} data-ant-select-multiple={multiple || undefined}
     data-ant-select-responsive-tags={responsiveTags || undefined}

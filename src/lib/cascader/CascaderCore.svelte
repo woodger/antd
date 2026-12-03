@@ -45,6 +45,7 @@
   import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { getCascaderPrefixCss } from './cascader-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useForm, useFormField } from '../form/form-context';
@@ -187,10 +188,12 @@
   let selectPrefix = $derived(config.getPrefixCls('select', prefixCls));
   let cascaderPrefix = $derived(config.getPrefixCls('cascader', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
   let selectPrefixCss = $derived(
-    runtimeStyles && !panel && getSelectPrefixCss(selectPrefix, rootPrefix)
+    runtimeStyles && !panel && getSelectPrefixCss(selectPrefix, rootPrefix, customIconPrefix)
   );
   let cascaderPrefixCss = $derived(
     runtimeStyles && getCascaderPrefixCss(cascaderPrefix, selectPrefix, rootPrefix)
@@ -1554,6 +1557,7 @@
   </div>
 {:else}
   <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix} data-ant-path-choice-control
+    data-ant-select-icon-prefix={customIconPrefix}
     data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
     data-ant-path-choice-single={!children && !isMultiple || undefined}
     data-ant-path-choice-multiple={!children && isMultiple || undefined}
@@ -1648,7 +1652,7 @@
                         event.stopPropagation();
                         removeTag(item.path);
                       }}>
-                      {#if remove === undefined}<Icon name="close" />
+                      {#if remove === undefined}<Icon name="close" iconName="close" />
                       {:else}<RenderContent value={remove} />{/if}
                     </button>
                   {/if}
@@ -1736,14 +1740,17 @@
       {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
         aria-label={clearLabel} onmousedown={event => event.preventDefault()}
         onclick={clickClear}>
-        {#if clearIcon === undefined}<Icon name="close-circle-filled" />
+        {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
       {#if !authoredSuffix && fallbackHasSuffix}
         <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
           style={css.suffix} aria-hidden="true">
           {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
-          {:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+          {:else}
+            {@const glyph = loading ? 'loading' : visible && canSearch ? 'search' : 'down'}
+            <Icon name={glyph} iconName={glyph} />
+          {/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     {/if}
