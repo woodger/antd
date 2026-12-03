@@ -40,6 +40,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Keep selected text when confirming a Typography edit with Enter.
 - Use the disabled text color for arrows on disabled Dropdown submenus.
+- Keep TreeSelect text boundaries when registering prefix and popup styles.
 
 ## [0.1.5]
 

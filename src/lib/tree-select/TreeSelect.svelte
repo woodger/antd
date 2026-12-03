@@ -25,5 +25,4 @@
 
 {#if props.treeData == null && props.children}
   <div hidden data-ant-tree-select-declarations {@attach nodes.observe}>{@render props.children()}</div>
-{/if}
-{@render field()}
+{/if}{@render field()}

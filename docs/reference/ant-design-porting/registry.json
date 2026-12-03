@@ -17662,7 +17662,20 @@
             "src/lib/tree-select/tree-select.types.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Непустой prefixCls задаёт оба локальных owner namespaces Select и TreeSelect, пустой наследует независимые общие select/tree-select prefixes. Select data module оформляет control/tags, новый TreeSelect module воспроизводит прежние 92 правила dropdown/checkbox/RTL. Canonical variables/markers и внутренние ant-tree classes Native adapter сохраняются; Row selector следует общему prefix. 26 неизменённых UMD конфигураций в normal/nested/reset scopes и три live transitions сверяют размеры/variants/status/aliases/multiple/checkable и открытое дерево. Native DOM/ref/IDs, input query/caret/focus, form/selection/tag removal, portalled popup и незавершённая загрузка сохраняются. Local Source tree style omission записан отдельно; только tree/nodes сравниваются с public counterpart без local override, control/popup остаются raw. Existing defaultOpen SSR выводит скрытый popup без loadData или browser resources."
+          "note": "Непустой prefixCls задаёт оба локальных owner namespaces Select и TreeSelect, пустой наследует независимые общие select/tree-select prefixes. Select data module оформляет control/tags, новый TreeSelect module воспроизводит прежние 92 правила dropdown/checkbox/RTL. Canonical variables/markers и внутренние ant-tree classes Native adapter сохраняются; Row selector следует общему prefix. 26 неизменённых UMD конфигураций в normal/nested/reset scopes и три live transitions сверяют размеры/variants/status/aliases/multiple/checkable и открытое дерево. Native DOM/ref/IDs, input query/caret/focus, form/selection/tag removal, portalled popup и незавершённая загрузка сохраняются. Local Source tree style omission записан отдельно; только tree/nodes сравниваются с public counterpart без local override, control/popup остаются raw. Existing defaultOpen SSR выводит скрытый popup без loadData или browser resources. CSS в head сохраняет границы текста нативного и заменённого корня."
+        },
+        {
+          "id": "control-text-boundaries",
+          "title": "Text boundaries around native and replacement TreeSelect roots",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelect.svelte",
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
+            "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+          ],
+          "note": "Head-only styles, form inputs, and the popup boundary retain the consumer's text layout. Package SSR checks native and replacement roots with default and local prefixes. Chromium checks the native field during live provider prefix changes."
         },
         {
           "id": "source-local-tree-prefix-style",

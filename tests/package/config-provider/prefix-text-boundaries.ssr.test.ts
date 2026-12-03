@@ -99,6 +99,13 @@ const cases: Record<string, (prefixCls?: string) => ReturnType<typeof render>> =
   } }),
   Tag: prefixCls => render(UI.Tag, { props: { prefixCls, children: content } }),
   Timeline: prefixCls => render(UI.Timeline, { props: { prefixCls, items: [{ title: 'One' }] } }),
+  TreeSelect: prefixCls => render(UI.TreeSelect, { props: {
+    prefixCls, treeData: [{ value: 'one', title: 'One' }]
+  } }),
+  TreeSelectCustomRoot: prefixCls => render(UI.TreeSelect, { props: {
+    prefixCls, treeData: [{ value: 'one', title: 'One' }],
+    components: { root: content }, name: 'choice', defaultValue: 'one'
+  } }),
   TypographyText: prefixCls => render(UI.TypographyText, { props: { prefixCls, children: 'Text' } }),
   TypographyParagraph: prefixCls => render(UI.TypographyParagraph, { props: {
     prefixCls, children: 'Text'

@@ -1782,11 +1782,12 @@
     style={serializeInlineStyleLayers([placeholderQuery ? 'visibility:hidden' : undefined, css.placeholder])}
     aria-hidden={placeholderText !== undefined || undefined}><RenderContent value={placeholder} /></div>
 {/snippet}
-{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`tree-select-control-prefix:${prefix}:${rootPrefix}`} />{/if}{#if treePrefixCss}<ThemeScopeStyle css={treePrefixCss} scope={`tree-select-prefix:${treePrefix}:${rootPrefix}`} />{/if}
-{#if popupMotionCss}<ThemeScopeStyle css={popupMotionCss} scope={`tree-select-popup-motion:${prefix}:${rootPrefix}`} />{/if}
-{#if renderRoot}
-  {#if name ?? field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
-  <TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
+{#if selectPrefixCss}<ThemeScopeStyle
+  css={selectPrefixCss} scope={`tree-select-control-prefix:${prefix}:${rootPrefix}`} />{/if}{#if treePrefixCss}<ThemeScopeStyle
+  css={treePrefixCss} scope={`tree-select-prefix:${treePrefix}:${rootPrefix}`} />{/if}{#if popupMotionCss}<ThemeScopeStyle
+  css={popupMotionCss} scope={`tree-select-popup-motion:${prefix}:${rootPrefix}`} />{/if}{#if renderRoot}
+  {#if name ?? field?.name}{#each display as item(item.value)}<input type="hidden"
+    name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}<TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
 {:else}
 <div data-ant-tree-choice-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-select-icon-prefix={customIconPrefix}
@@ -1960,9 +1961,7 @@
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
   {/if}
-</div>
-{/if}
-<NoCompactStyle>{#if mounted}
+</div>{/if}<NoCompactStyle>{#if mounted}
 {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-tree-select-motion

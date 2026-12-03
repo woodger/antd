@@ -808,6 +808,9 @@ the shared namespace, and canonical token names persist.
 The shared native Tree adapter retains internal `ant-tree`
 classes and generated IDs. Prefix changes preserve search,
 selection, refs, focus, form values, and the open tree.
+Server rendering keeps the text boundaries of the native and replacement
+roots. The native field also preserves its boundaries during live prefix
+changes.
 Browser and SSR tests check 26 UMD configurations in normal,
 nested, and reset scopes. [26 UMD configurations](../../../tests/browser/fixtures/ant-design-tree-select-prefix-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-prefix.spec.ts) · [SSR tests](../../../tests/package/tree-select/tree-select-prefix.ssr.test.ts)
