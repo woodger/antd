@@ -19805,7 +19805,23 @@
             "docs/reference/components/avatar.md",
             "docs/reference/components/avatar-group.md"
           ],
-          "note": "Root/modifier/string/group/RTL/popover classes и наследуемый provider fallback (по умолчанию ant-avatar). Prefix группы не передаётся участникам/счётчику; индивидуальные prefixes и их border rules сохраняют исходное поведение. CSS data module извлекает 24 правила закреплённого архива, включая Image, anticon и Popover; runtime ограничивает shared reset/variables текущим prefix без изменения specificity и global variable names. SSR head, обратимые обновления, cleanup stylesheet, соседние custom tokens, native text fit/focus, image/caller state и открытый overflow описаны 37 UMD-эталонами и browser cases. Native group/items/layout/a11y contracts сохранены; полный оставшийся Group API указан отдельно."
+          "note": "Root/modifier/string/group/RTL/popover classes и наследуемый provider fallback (по умолчанию ant-avatar). Prefix группы не передаётся участникам/счётчику; индивидуальные prefixes и их border rules сохраняют исходное поведение. CSS data module извлекает 21 правило закреплённого архива, включая Image и Popover. Runtime ограничивает shared reset/variables текущим prefix без изменения specificity и global variable names. Правила отступов иконок зависят от отдельного iconPrefixCls. SSR head, обратимые обновления, cleanup stylesheet, соседние custom tokens, native text fit/focus, image/caller state и открытый overflow описаны 37 UMD-эталонами и browser cases. Native group/items/layout/a11y contracts сохранены; полный оставшийся Group API указан отдельно."
+        },
+        {
+          "id": "avatar-icon-prefix",
+          "title": "Inherited namespace for the Avatar icon margin reset",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/Avatar.svelte",
+            "src/lib/avatar/avatar-prefix.engine.ts",
+            "tests/reference/ant-design-avatar-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-avatar-icon-prefix-capture.mjs",
+            "tests/browser/avatar/avatar-icon-prefix.spec.ts",
+            "tests/package/avatar/avatar-prefix.ssr.test.ts",
+            "docs/reference/components/avatar.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 UMD measurements at revision 984592267de88fbf9cdaecc96a56629e721c709d cover named sizes, Group size, image failure, direct interactive src with icon fallback, plain src, nested icons, inline margins, LTR and local RTL. After changing glyph to moved, React keeps the old glyph margin at 0px in the live document. A fresh moved document restores 3px 7px 11px 13px to the old glyph. Svelte matches the fresh destination and retains source control identity, focus, and one activation. The decorative icon wrapper, prebuilt default CSS and SSR nonce are covered separately."
         },
         {
           "id": "group-max",

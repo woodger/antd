@@ -403,9 +403,6 @@
   color:inherit;
   pointer-events:none;
 }
-.ant-avatar.ant-avatar-icon >.anticon{margin:0;}
-.ant-avatar-lg.ant-avatar-icon >.anticon{margin:0;}
-.ant-avatar-sm.ant-avatar-icon >.anticon{margin:0;}
 .ant-badge .ant-badge-count.anticon-spin,.ant-badge .ant-badge-dot.anticon-spin,.ant-badge .ant-scroll-number-custom-component.anticon-spin {
   animation-name:antBadgeLoadingCircle;
   animation-duration:1s;

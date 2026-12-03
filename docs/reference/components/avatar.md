@@ -30,6 +30,17 @@ with no visible content. At a responsive size, authored fallback content
 such as zero also uses half the resolved width as its font size.
 [Structured content tests](../../../tests/browser/avatar/avatar-content.spec.ts)
 
+Avatar resets the margin of a direct icon element that carries the active
+`ConfigProvider.iconPrefixCls` class. When `icon` supplies a fallback, the
+same reset can apply to the direct root of a `src` Snippet. Inline margins
+take precedence, and nested elements use the caller's margins. For a custom
+namespace in `zeroRuntime` mode, supply prebuilt icon rules.
+
+In React 6.6.8, the old class still receives the reset after a live namespace
+change. A fresh document with the new namespace gives the old class its
+authored margins. Svelte matches the fresh-document result after the change.
+[React measurements](../../../tests/reference/ant-design-avatar-icon-prefix.json)
+
 A `src` Snippet renders directly, even when empty, and takes precedence
 over icon and children. Its DOM, attributes, events, and interactivity
 belong to the caller. Avatar leaves `srcSet`, `draggable`, `crossOrigin`,
@@ -140,9 +151,9 @@ variants. [UMD snapshots](../../../tests/browser/fixtures/ant-design-avatar-sour
 `AvatarProps`, `AvatarShape`, `AvatarSize`, and `AvatarConfig` are
 exported through `index.ts`. Local `prefixCls` changes root, modifier,
 and string classes. Omission or an empty string inherits
-`ConfigProvider.prefixCls` (`ant-avatar` by default). CSS variable,
-Image, and `anticon` names stay shared. The template from 24 original
-rules is scoped to the current prefix and preserves fonts and aliases
+`ConfigProvider.prefixCls` (`ant-avatar` by default). CSS variables and
+Image use shared names. The component prefix template scopes 21
+extracted rules to the current prefix and preserves fonts and aliases
 for nearby default Avatars. Prefix changes preserve root, image,
 text fitting, the `src` Snippet, focus, and refs. The stylesheet
 lives with the instance and is also emitted in the SSR head.

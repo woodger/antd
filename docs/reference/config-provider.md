@@ -176,6 +176,7 @@ ColorPicker uses it for the preset disclosure arrows.
 Breadcrumb uses it for the default menu arrow and for sizing and spacing
 authored icons in the active namespace.
 Card uses it to style authored action icons, including their width and hover color.
+Avatar uses it to reset margins on authored icons.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -220,7 +221,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Sider trigger icon measurements](../../tests/reference/ant-design-sider-icon-prefix.json) ·
 [ColorPicker preset icon measurements](../../tests/reference/ant-design-color-picker-preset-icons.json) ·
 [Breadcrumb icon measurements](../../tests/reference/ant-design-breadcrumb-icon-prefix.json) ·
-[Card action icon measurements](../../tests/reference/ant-design-card-action-icons.json)
+[Card action icon measurements](../../tests/reference/ant-design-card-action-icons.json) ·
+[Avatar icon measurements](../../tests/reference/ant-design-avatar-icon-prefix.json)
 
 ## Style nonce
 

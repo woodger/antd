@@ -26,11 +26,13 @@
   {
     "id": "avatar-prefix",
     "output": "src/lib/vendor/avatar-prefix.css.js",
-    "expectedRules": 24,
+    "expectedRules": 21,
     "include": [
       "\\.ant-avatar(?![\\w])"
     ],
-    "exclude": [],
+    "exclude": [
+      "\\.anticon"
+    ],
     "replacements": [
       {
         "pattern": "\\.css-var-_R_0_\\.ant-avatar-css-var",
@@ -42,7 +44,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Avatar prefix template: размеры, image/icon, Group и Popover.\n * CSS data module сохраняет marker, Image/anticon selectors и имена CSS variables.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Avatar prefix template: размеры, image/icon, Group и Popover.\n * Сохраняет marker, Image selectors и имена CSS variables. Icon margins обрабатывает Avatar.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
     "format": "module"
   },
   {

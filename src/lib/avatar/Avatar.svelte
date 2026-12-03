@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -9,7 +10,7 @@
   import RenderContent from '../RenderContent.svelte';
   import { resolveAvatarSize, normalizeAvatarGap } from './avatar.engine';
   import { connectAvatarText } from './avatar.dom';
-  import { getAvatarPrefixCss } from './avatar-prefix.engine';
+  import { getAvatarIconMarginCss, getAvatarPrefixCss } from './avatar-prefix.engine';
   import { useAvatarGroup } from './avatar-group-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { AvatarProps } from './avatar.types';
@@ -62,6 +63,9 @@
   let failed = $state.raw<typeof source>();
   let hasImage = $derived(Boolean(imageSnippet) || Boolean(source.src) && failed !== source);
   let hasIcon = $derived(isAvatarContent(icon));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  // The head style blocks stay adjacent in the template to avoid whitespace beside the Avatar.
+  const iconMarginCss = $derived(runtimeStyles && hasIcon && getAvatarIconMarginCss(iconPrefix));
   let hasChildren = $derived(isAvatarContent(children));
   let resolvedSize = $derived(resolveAvatarSize(size ?? group?.size, config.componentSize));
   let resolvedShape = $derived(shape ?? group?.shape ?? 'circle');
@@ -151,6 +155,11 @@
     width: 1em;
     height: 1em;
   }
+  /* The source reset reaches either a direct src or the direct child of our icon wrapper. */
+  [data-ant-avatar-icon-prefix="anticon"] > :global(.anticon),
+  [data-ant-avatar-icon-prefix="anticon"] > :where(.ant-avatar-icon-content) > :global(.anticon) {
+    margin: 0;
+  }
   @media (prefers-reduced-motion: reduce) {
     .ant-avatar-css-var, [data-ant-avatar-string] {
       animation: none;
@@ -159,11 +168,14 @@
   }
 </style>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`avatar-prefix:${prefix}`} />{/if}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions (Avatar.onClick keeps the span. The owner supplies keyboard behavior.) --><span {...attributes} bind:this={nativeElement} {id} {title}
+{#if prefixCss}<ThemeScopeStyle
+  css={prefixCss} scope={`avatar-prefix:${prefix}`} />{/if}{#if iconMarginCss}<ThemeScopeStyle
+  css={iconMarginCss} scope={`avatar-icons:${iconPrefix}`} />{/if}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions (Avatar.onClick keeps the span. The owner supplies keyboard behavior.) --><span {...attributes} bind:this={nativeElement} {id} {title}
   role={role ?? (!hidden && named ? imageSnippet ? 'group' : 'img' : undefined)}
   aria-label={ariaLabel ?? (ariaLabelledby ? undefined : alt || undefined)}
   aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby}
   aria-hidden={hidden || undefined} inert={inert || imageSnippet && ariaHidden || undefined}
+  data-ant-avatar-icon-prefix={hasIcon ? iconPrefix : undefined}
   dir={dir ?? config.direction} onclick={onclick ?? onClick} class={[
     prefix,
     'ant-avatar-css-var',

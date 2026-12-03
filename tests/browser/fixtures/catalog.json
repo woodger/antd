@@ -845,6 +845,11 @@
     "root": "avatar-fixture"
   },
   {
+    "id": "avatar-icon-prefix",
+    "module": "./AvatarIconPrefixFixtures.svelte",
+    "root": "avatar-icon-prefix-fixture"
+  },
+  {
     "id": "avatar-group",
     "module": "./AvatarGroupFixtures.svelte",
     "root": "avatar-group-fixture"
