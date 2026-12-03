@@ -129,11 +129,14 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
-The standard selector and the popup each deliver `onMouseDown` with their
-own DOM `currentTarget`. The popup delivers it before selection and preserves
-editor focus when pressing a tree option. Authored popup controls can take
-focus. A popup mounted inside the trigger still has its own public event
-boundary. Native handlers on a replacement root follow the physical DOM path.
+The standard selector and the popup content deliver `onMouseDown` with their
+own DOM `currentTarget`. Pressing a tree option preserves editor focus, and
+the popup delivers the callback before selection. Authored popup controls
+can take focus. A press on the outer padding allows the editor to blur.
+Closing after blur waits until the next task and is canceled if focus
+returns to the selector or enters the popup. A popup mounted inside the
+trigger still has its own public event boundary. Native handlers on a
+replacement root follow the physical DOM path.
 Selecting an option in single mode issues one close request even with an
 embedded popup. A controlled owner can keep it open.
 [Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
@@ -332,7 +335,7 @@ custom content.
 `popupRender` accepts `Snippet<[Snippet]>`. Call
 `{@render menu()}` within your Snippet to keep the tree or empty
 state in the panel. Nested fields can receive focus. Clicking the
-background keeps the panel and query. The panel boundary clears
+background of authored content keeps the panel and query. The panel boundary clears
 outer FormItem binding and status and Space.Compact context.
 Content mounts on first open and retains state between openings.
 Escape also closes the panel with a replaced or empty menu. With

@@ -18019,7 +18019,7 @@
             "tests/package/tree-select/tree-select-trigger.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup onMouseDown runs before selection with the popup as currentTarget and the field focused. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
+          "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup content reports onMouseDown before selection with the popup as currentTarget and the field focused. An outer padding press allows blur. The deferred close checks the active element of the current selector and popup before requesting closure. Captures from Ant Design 6.6.8 cover padding with and without a press callback and focus returning before the pending close. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
         },
         {
           "id": "selection-callback-owner",

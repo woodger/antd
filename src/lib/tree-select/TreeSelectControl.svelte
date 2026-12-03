@@ -279,7 +279,8 @@
       ? String(maxTagPlaceholder) : undefined);
   let tagContent = $state<HTMLDivElement>();
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
-  let pendingClose: { channel: MessageChannel; source?: 'clear'; } | undefined;
+  type CloseReason = { source: 'clear' } | { source: 'blur'; owner: HTMLElement };
+  let pendingClose: { channel: MessageChannel; source?: CloseReason['source']; } | undefined;
   let selectorMouseDown: MessageChannel | undefined;
   let componentDestroyed = false;
   let clearingSelection = false;
@@ -1201,7 +1202,7 @@
   }
   function clearMouseDown(event: MouseEvent) {
     event.preventDefault();
-    if (!isMultiple && visible) scheduleClose('clear');
+    if (!isMultiple && visible) scheduleClose({ source: 'clear' });
   }
   function isPopupEvent(event: Event) {
     // The dispatch path survives a synchronous detach during option selection.
@@ -1249,17 +1250,22 @@
       }
     }
   }
-  function scheduleClose(source?: 'clear') {
+  function scheduleClose(reason?: CloseReason) {
     cancelClose();
     // rc-select useOpen defers false through MessageChannel until after click and close callbacks.
     const channel = new MessageChannel();
-    const request = { channel, source };
+    const request = { channel, source: reason?.source };
     pendingClose = request;
     channel.port1.onmessage = () => {
       if (pendingClose !== request) {
         return;
       }
-      requestOpen(false);
+      if (reason?.source === 'blur') {
+        closeAfterBlur(reason.owner);
+      }
+      else {
+        requestOpen(false);
+      }
     };
     channel.port2.postMessage(null);
   }
@@ -1379,6 +1385,10 @@
     }
   }
   function preserveEditorFocus(event: MouseEvent) {
+    if (event.target === popup) {
+      return false;
+    }
+
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
       && !(treeElement ?? menuElement)?.contains(event.target)) {
@@ -1396,7 +1406,8 @@
     }
   }
   function popupMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
-    if (!visible) {
+    // rc-select attaches the press handler to the popup content, inside the padded shell.
+    if (!visible || event.target === event.currentTarget) {
       return;
     }
 
@@ -1408,6 +1419,23 @@
 
     clearTimeout(popupMouseDownTimer);
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
+  }
+  function hasOwnedFocus(element: HTMLElement) {
+    const target = getPopupActiveElement(element);
+    const popupTarget = popup && getPopupActiveElement(popup);
+    return target && element.contains(target) || popupTarget && popup?.contains(popupTarget);
+  }
+  function closeAfterBlur(element: HTMLElement) {
+    // Focus can return before the deferred close runs, including in a popup owned by this selector.
+    if (componentDestroyed || !element.isConnected || root !== element || hasOwnedFocus(element)) {
+      cancelClose();
+      return;
+    }
+
+    requestOpen(false);
+    if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot) {
+      internalSearch = '';
+    }
   }
   function blurWithin(event: FocusEvent) {
     if (componentDestroyed) {
@@ -1430,10 +1458,7 @@
       if (componentDestroyed || !element.isConnected || root !== element) {
         return;
       }
-      const target = getPopupActiveElement(element);
-      const popupTarget = popup && getPopupActiveElement(popup);
-      if (target && element.contains(target)
-        || popupTarget && popup?.contains(popupTarget)) {
+      if (hasOwnedFocus(element)) {
         return;
       }
       focused = false;
@@ -1441,9 +1466,12 @@
       if (componentDestroyed || mouseDownInPopup) {
         return;
       }
-      requestOpen(false);
-      if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot)
-        internalSearch = '';
+      if (visible) {
+        scheduleClose({ source: 'blur', owner: element });
+      }
+      else {
+        closeAfterBlur(element);
+      }
     });
   }
   function inputKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {

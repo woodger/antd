@@ -623,5 +623,77 @@
       ],
       "diagnostics": []
     }
-  ]
+  ],
+  "popupPadding": [
+    {
+      "listen": true,
+      "focused": "body",
+      "expanded": false,
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "down",
+          "selector",
+          false,
+          "source-search"
+        ],
+        [
+          "click",
+          "selector",
+          false,
+          "source-search"
+        ],
+        [
+          "open",
+          false
+        ]
+      ]
+    },
+    {
+      "listen": false,
+      "focused": "body",
+      "expanded": false,
+      "events": [
+        [
+          "open",
+          true
+        ],
+        [
+          "click",
+          "selector",
+          false,
+          "source-search"
+        ],
+        [
+          "open",
+          false
+        ]
+      ]
+    }
+  ],
+  "focusReturnBeforeClose": {
+    "focused": "editor",
+    "expanded": true,
+    "events": [
+      [
+        "open",
+        true
+      ],
+      [
+        "down",
+        "selector",
+        false,
+        "source-search"
+      ],
+      [
+        "click",
+        "selector",
+        false,
+        "source-search"
+      ]
+    ]
+  }
 }

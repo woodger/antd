@@ -80,7 +80,7 @@
     getPopupContainer={nested ? popupContainer : undefined}
     defaultOpen={hover}
     open={profile === 'controlled' ? ownerOpen : undefined}
-    {onClick} {onMouseDown} {onOpenChange}
+    {onClick} onMouseDown={profile === 'without-press-callback' ? undefined : onMouseDown} {onOpenChange}
     onMouseEnter={hover ? onMouseEnter : undefined}
     onMouseLeave={hover ? onMouseLeave : undefined}
     onChange={value => events.push(['change', value ?? null])} />
