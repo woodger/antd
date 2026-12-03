@@ -33456,6 +33456,25 @@
           "note": "Repeated Ant Design 6.6.8 captures cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. All five built-in action glyphs use the icon namespace independently of the editor prefix. Renaming it preserves the pending copy button, spinner, and open tooltip, as well as the active editor node, focus, draft, and backward selection. The copy writes the measured text to the real clipboard and shows its success icon until the reset. Authored icons keep their classes. Chromium checks the native reduced-motion duration with runtime and prebuilt styles, and SSR checks inherited CSP nonces on icon styles."
         },
         {
+          "id": "table-icon-prefix",
+          "title": "Inherited icon namespaces for Table headers and filter search",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableIcon.svelte",
+            "src/lib/table/TableSortButton.svelte",
+            "src/lib/table/TableFilter.svelte",
+            "src/lib/table/TableFilterOptions.svelte",
+            "src/lib/table/TableSelectionMenu.svelte",
+            "tests/reference/ant-design-table-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-table-icon-prefix-capture.mjs",
+            "tests/browser/table/table-icon-prefix.spec.ts",
+            "tests/package/table/table-icon-prefix.ssr.test.ts",
+            "docs/reference/components/table.md#table-prefixes"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles give identical measurements across canonical, provider, and local Table component prefixes. The five Table glyphs match the measured artwork, classes, sizes, and colors. Sibling and nested namespaces, empty inheritance, and explicit resets remain independent. Two live updates keep the external filter popup, search glyph, focused editor, backward text selection, and draft option. Sorting and filter confirmation deliver one action each, and authored icons retain their classes. SSR checks glyph classes and the inherited CSP nonce. Native buttons and unthemed CSS sort arrows retain their contracts."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

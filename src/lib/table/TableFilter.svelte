@@ -19,10 +19,10 @@
   } from './table.types';
   import Button from '../button/Button.svelte';
   import Dropdown from '../dropdown/Dropdown.svelte';
-  import Icon from '../icon/Icon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import TableFilterCustomContent from './TableFilterCustomContent.svelte';
   import TableFilterOptions from './TableFilterOptions.svelte';
+  import TableIcon from './TableIcon.svelte';
 
   let {
     prefixCls, dropdownPrefix, rootClassName, title, titleReference, options, value, filtered, resetValues,
@@ -429,6 +429,9 @@
     background: transparent;
     font: inherit;
   }
+  [data-ant-table-filter-part="trigger"] :global(.table-filter-icon) {
+    font-size: var(--ant-font-size-sm);
+  }
   [data-ant-table-filter-part="trigger"]:disabled { cursor: not-allowed; }
   [data-ant-table-filter-part="trigger"]:focus-visible {
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
@@ -501,7 +504,7 @@
         {:else}<RenderContent value={filterIcon} />{/if}
       </span>
     {:else}
-      <Icon name="filter" />
+      <TableIcon name="filter" class="table-filter-icon" />
     {/if}
   </button>
 {/snippet}

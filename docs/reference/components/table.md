@@ -1028,6 +1028,17 @@ draft, focus, and IDs. An expanded row keeps its editor,
 selection, and FormData. [Browser tests](../../../tests/browser/table/table-prefix.spec.ts) ·
 [SSR tests](../../../tests/package/table/table-prefix.ssr.test.ts)
 
+The sort arrows, filter trigger, filter search, and selection menu arrow use
+`ConfigProvider.iconPrefixCls` independently of `prefixCls` and
+`dropdownPrefixCls`. The selection arrow and filter glyphs use Table's color and
+size tokens. An open filter keeps its search text, selection, and focused input
+when the icon prefix changes, including in an external popup container.
+`sortIcon` and `filterIcon` snippets supply their own classes. Svelte keeps its
+named buttons and the CSS sort arrows used without a source theme.
+[React measurements](../../../tests/reference/ant-design-table-icon-prefix.json) ·
+[Browser scenarios](../../../tests/browser/table/table-icon-prefix.spec.ts) ·
+[SSR](../../../tests/package/table/table-icon-prefix.ssr.test.ts)
+
 ## Table component theme
 
 `ConfigProvider.theme.components.Table` applies upstream

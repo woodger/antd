@@ -22,6 +22,7 @@
   import RenderContent from '../RenderContent.svelte';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import Tree from '../tree/Tree.svelte';
+  import TableIcon from './TableIcon.svelte';
 
   let {
     prefixCls, dropdownPrefix, label, labelledby, id, options, mode, search, multiple, disabled, open,
@@ -166,7 +167,9 @@
     padding: var(--ant-padding-xs);
     border-bottom: var(--ant-line-width) solid var(--ant-color-border-secondary);
   }
-  .filter-search :global(svg) { color: var(--ant-color-text-disabled); }
+  .filter-search :global(.table-filter-search-icon) {
+    color: var(--ant-color-text-disabled);
+  }
   .filter-tree { padding: var(--ant-padding-xs) var(--ant-padding-xs) 0; }
   .filter-tree :global([data-ant-tree-root]) { padding: 0; }
   .filter-tree :global([role="treeitem"][aria-checked="true"] > [data-ant-tree-content]) {
@@ -209,7 +212,7 @@
       + 'padding:16px 0'} />
 {/snippet}
 
-{#snippet searchIcon()}<Icon name="search" />{/snippet}
+{#snippet searchIcon()}<TableIcon name="search" class="table-filter-search-icon" />{/snippet}
 
 {#snippet mark(info: MenuItemIconInfo)}
   <span aria-hidden="true" class="menu-option-mark" class:checked={info.isSelected}

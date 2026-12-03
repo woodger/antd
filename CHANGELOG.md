@@ -10,6 +10,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Added
 
 - Apply the ConfigProvider icon prefix to the built-in copy, edit, and confirmation icons in Typography.
+- Apply the ConfigProvider icon prefix to Table's sort arrows, filter trigger, filter search, and selection menu arrow.
 
 ### Fixed
 
