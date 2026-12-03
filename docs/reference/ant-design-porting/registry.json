@@ -6058,12 +6058,15 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-auto-complete-press-events-observation.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
             "tests/browser/auto-complete/auto-complete-press-events.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
             "tests/package/auto-complete/auto-complete-press-events.ssr.test.ts",
             "docs/reference/components/auto-complete.md"
           ],
-          "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal."
+          "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility."
         },
         {
           "id": "selection-callback-owner",
@@ -6952,14 +6955,17 @@
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
             "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-cascader-control-events-observation.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
             "tests/browser/cascader/cascader-control-events.spec.ts",
             "tests/browser/cascader/cascader-editor.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
             "tests/package/cascader/cascader-control-events.ssr.test.ts",
             "tests/package/cascader/cascader-control-events.types.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Four pinned React profiles replay in the package with the original event order and the native selector or forwarded trigger as currentTarget. The popup press reaches onMouseDown once before selection, including nested containers and touch, and uses the native popover as currentTarget. The old editor keyboard prevention and explicit trigger arrow navigation remain. Native onclick can veto click opening. Escape reaches onKeyDown before close and stays inside the selector. Additional checks cover clear, controlled opening rejection, replacing a callback while open, SSR attributes, and strict hydration."
+          "note": "Four pinned React profiles replay in the package with the original event order and the native selector or forwarded trigger as currentTarget. The popup press reaches onMouseDown once before selection, including nested containers and touch, and uses the native popover as currentTarget. The old editor keyboard prevention and explicit trigger arrow navigation remain. Native onclick can veto click opening. Escape reaches onKeyDown before close and stays inside the selector. Additional checks cover clear, controlled opening rejection, replacing a callback while open, SSR attributes, and strict hydration. Seven repeated profiles with consumer-supplied popup padding verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility."
         },
         {
           "id": "selection-owner-close",
@@ -14362,13 +14368,16 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-select-press-events-observation.json",
             "tests/reference/ant-design-select-press-surfaces-reference.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
             "tests/browser/select/select-press-events.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
             "tests/package/select/select-press-events.ssr.test.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR."
+          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility."
         },
         {
           "id": "selection-callback-owner",

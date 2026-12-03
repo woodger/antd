@@ -2,7 +2,6 @@
   // Connects selection, search, and list visibility to the Select editor and popup. The label cache
   // is separate from options, and handlers emit events.
   import { onMount, onDestroy, tick, untrack, type Snippet } from 'svelte';
-  import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from './select-prefix.engine';
@@ -90,6 +89,7 @@
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from './select-mouse-boundary.dom';
+  import { connectSelectPopupPress, hasSelectOwnedFocus } from './select-popup-boundary.dom';
   import { createSelectSearchKeyLock } from './select-search-key-lock.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
@@ -318,6 +318,7 @@
   });
   let list = $state<HTMLDivElement>();
   const ownedPopups = new WeakSet<EventTarget>();
+  let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   $effect(() => {
     const popup = list;
     if (!popup) {
@@ -325,15 +326,11 @@
     }
 
     ownedPopups.add(popup);
-    if (!onMouseDown) {
-      return;
-    }
-
-    const preserveFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
-    const reportPress = on(popup, 'mousedown', popupMouseDown);
+    const connection = connectSelectPopupPress(popup, preservePopupMouseFocus, popupMouseDown);
+    popupPress = connection;
     return () => {
-      reportPress();
-      preserveFocus();
+      connection.disconnect();
+      popupPress = undefined;
     };
   });
   $effect(() => {
@@ -787,7 +784,7 @@
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => expanded); },
       // With a press listener, cancel native focus on mousedown so the browser still emits it.
-      preserveFocus: event => !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: event => event.target !== popup && !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -1012,12 +1009,13 @@
       return;
     }
     cancelComponentClose();
+    const blurOwner = fromBlur ? reference : undefined;
     const close = () => {
-      if (!reference?.isConnected) {
+      const selector = reference;
+      if (!selector?.isConnected) {
         return;
       }
-      const active = reference.ownerDocument.activeElement;
-      if (fromBlur && active && (reference.contains(active) || list?.contains(active))) {
+      if (fromBlur && (selector !== blurOwner || hasSelectOwnedFocus(selector, list))) {
         return;
       }
       setOpen(false, fromBlur);
@@ -1533,13 +1531,17 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (preservesPopupFocus(event)) event.preventDefault();
+    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {
-    if (!componentDestroyed && expanded) {
+    if (componentDestroyed || !expanded) {
+      return;
+    }
+    const notify = onMouseDown;
+    if (notify) {
       cancelComponentClose();
-      onMouseDown?.(event);
+      notify(event);
     }
   }
 
@@ -2136,7 +2138,7 @@
         if (!clearingSelection) submitTag(state.search);
       }
       else if (state.multiple) internalSearch = '';
-      setOpen(false, true);
+      closeFromNativeBlur(state.expanded);
     }
     field?.onBlur();
     committedBlur?.(event);
@@ -2155,6 +2157,15 @@
       if (!clearingSelection) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
+    closeFromNativeBlur(state.expanded);
+  }
+
+  function closeFromNativeBlur(wasOpen: boolean) {
+    // Let a press on the padded shell finish its focus transition before closing.
+    if (wasOpen && !componentDestroyed && popupPress?.isPaddingPress(list)) {
+      scheduleComponentClose(true, true);
+      return;
+    }
     setOpen(false, true);
   }
 

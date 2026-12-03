@@ -56,15 +56,18 @@ provided through `components.input` or a registered `children` editor.
 suggestions counts as leaving the selector. [Mouse boundary](select.md#mouse-boundary)
 
 `onMouseDown` runs after the selector handles opening and before a popup
-press becomes a selection. `onClick` reports selector or replacement-root
-clicks. The popup owns its events even when its DOM is inside the selector.
-Authored native listeners follow their physical DOM path.
+content press becomes a selection. Pressing the outer padding lets the editor
+blur. The close request follows `onBlur` if focus stays outside the selector
+and popup. `onClick` reports selector or replacement-root clicks. The popup
+owns its events even when its DOM is inside the selector. Authored native
+listeners follow their physical DOM path.
 
 `onSelect` uses the option record and callback from the start of the selection.
 It keeps them if `onChange` synchronously removes or replaces the option or
 installs a new `onSelect`. If `onChange` removes the focused field, native blur
 can request close before the selection callback runs.
 [Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
 [Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
 
 An edit keeps its original `showSearch.onSearch` when `onChange` synchronously

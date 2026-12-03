@@ -65,6 +65,7 @@
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
   import {
     blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
     selectComponentInputElement
@@ -344,6 +345,7 @@
   });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
+  let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   let alignedPopupPlacement = $state<string>();
   const alignment: {
     open: boolean;
@@ -517,15 +519,16 @@
     };
   });
   $effect(() => {
-    if (!popup || !onMouseDown) {
+    const surface = popup;
+    if (!surface) {
       return;
     }
 
-    const releaseFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
-    const releasePress = on(popup, 'mousedown', popupMouseDown);
+    const connection = connectSelectPopupPress(surface, preservePopupMouseFocus, popupMouseDown);
+    popupPress = connection;
     return () => {
-      releasePress();
-      releaseFocus();
+      connection.disconnect();
+      popupPress = undefined;
     };
   });
   $effect(() => {
@@ -640,7 +643,7 @@
       getAnchorWidth: () => source.width,
       // With a public mousedown listener, preserve focus in that event instead. Canceling
       // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
-      preserveFocus: () => !children && !onMouseDown,
+      preserveFocus: event => event.target !== surface && !children && !onMouseDown,
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -710,7 +713,7 @@
   }
 
   /** Complete the event before dismissal. A subsequent request supersedes this close. */
-  function scheduleClose() {
+  function scheduleClose(blurOwner?: HTMLElement) {
     if (disposed) {
       return;
     }
@@ -718,7 +721,12 @@
     cancelScheduledClose();
     closeTimer = setTimeout(() => {
       closeTimer = undefined;
-      requestOpen(false);
+      if (!blurOwner) {
+        requestOpen(false);
+      }
+      else if (root === blurOwner && blurOwner.isConnected && !hasSelectOwnedFocus(blurOwner, popup)) {
+        closeFromBlur();
+      }
     }, 0);
   }
   function publish(next: CascaderInternalPath[]) {
@@ -1165,7 +1173,7 @@
 
   /** Preserve focus even when popup content stops its own mousedown from bubbling. */
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (!children) event.preventDefault();
+    if (onMouseDown && !children) event.preventDefault();
   }
 
   /** Options report a press before the click that publishes the new path. */
@@ -1207,6 +1215,11 @@
       callback?.(event);
     }
   }
+  function closeFromBlur() {
+    requestOpen(false);
+    if (isMultiple) internalSearch = '';
+  }
+
   function blurWithin(event: FocusEvent) {
     const element = root;
     if (!element) {
@@ -1216,21 +1229,23 @@
     if (target instanceof Node && (element.contains(target) || popup?.contains(target))) {
       return;
     }
+    const paddingPress = popupPress?.isPaddingPress(popup);
     queueMicrotask(() => {
       if (root !== element || !element.isConnected) {
         return;
       }
-      const current = getPopupActiveElement(element);
-      const popupTarget = popup && getPopupActiveElement(popup);
-      if (current && element.contains(current)
-        || popupTarget && popup?.contains(popupTarget)) {
+      if (hasSelectOwnedFocus(element, popup)) {
         return;
       }
       focused = false;
       enterHeld = false;
       field?.onBlur();
-      requestOpen(false);
-      if (isMultiple) internalSearch = '';
+      if (paddingPress && visible) {
+        scheduleClose(element);
+      }
+      else {
+        closeFromBlur();
+      }
     });
   }
   let enterHeld = false;

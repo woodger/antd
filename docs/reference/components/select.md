@@ -400,8 +400,9 @@ Include `'focus'` in `showAction` to request opening before `onFocus`.
 Pointer and keyboard actions retain their own triggers. A pointer press
 on a closed standard selector can request opening twice, through focus
 and through the press. A replacement root keeps its click toggle, which
-can close a popup just opened by focus. The default editor reports a close
-caused by blur before it calls `onBlur`.
+can close a popup just opened by focus. For ordinary native blur, the default
+editor reports the close before `onBlur`. Presses on the
+[popup padding](#mouse-boundary) defer the close until focus settles.
 [React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
 ```svelte
@@ -475,17 +476,23 @@ DOM boundary.
 [React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
 
 `onMouseDown` reports a press at the standard selector after opening
-logic, and at the native popover before option selection. A selector
+logic, and inside the popover content before option selection. A selector
 press that closes the menu reports the press before the close. Mouse and
 touch selection keep focus in the editor. Focusable content supplied by
 `popupRender` can receive focus, and native editor handlers keep their
 own targets and cancellation.
 
+Pressing the popover's outer padding lets the editor blur. If focus stays
+outside the selector and popup, `onOpenChange(false)` follows `onBlur`.
+Returning focus before the pending close keeps the popup open. Only popover
+content emits a popup `onMouseDown`.
+
 `onClick` belongs to the selector or the registered replacement root,
 including when `getPopupContainer` mounts the popover inside it. Authored
 native handlers follow the popover's physical DOM path.
 [Original gap measurements](../../../tests/reference/ant-design-select-press-events-observation.json) ·
-[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json)
+[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json) ·
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json)
 
 ## Option content
 

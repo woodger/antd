@@ -68,6 +68,7 @@
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
@@ -346,6 +347,7 @@
     : inputSlot ? customInput && selectComponentInputElement(customInput.registration) : defaultEditor) as HTMLInputElement | HTMLTextAreaElement | undefined);
   let popup = $state<HTMLDivElement>();
   const ownedPopups = new WeakSet<EventTarget>();
+  let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   $effect(() => {
     const surface = popup;
     if (!surface) {
@@ -353,15 +355,11 @@
     }
 
     ownedPopups.add(surface);
-    if (!onMouseDown) {
-      return;
-    }
-
-    const preserveFocus = on(surface, 'mousedown', preservePopupMouseFocus, { capture: true });
-    const reportPress = on(surface, 'mousedown', popupMouseDown);
+    const connection = connectSelectPopupPress(surface, preservePopupMouseFocus, popupMouseDown);
+    popupPress = connection;
     return () => {
-      reportPress();
-      preserveFocus();
+      connection.disconnect();
+      popupPress = undefined;
     };
   });
   $effect(() => {
@@ -544,7 +542,7 @@
       get interactive() { return untrack(() => visible); },
       get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
       // Deliver the native mousedown before canceling its focus action.
-      preserveFocus: event => !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: event => event.target !== node && !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -732,13 +730,17 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (preservesPopupFocus(event)) event.preventDefault();
+    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {
-    if (!componentDestroyed && visible) {
+    if (componentDestroyed || !visible) {
+      return;
+    }
+    const notify = onMouseDown;
+    if (notify) {
       cancelClearClose();
-      onMouseDown?.(event);
+      notify(event);
     }
   }
 
@@ -746,7 +748,7 @@
     event.preventDefault();
   }
 
-  function scheduleClose(synchronizeSearch = false) {
+  function scheduleClose(synchronizeSearch = false, blurOwner?: HTMLElement) {
     if (componentDestroyed) {
       return;
     }
@@ -760,7 +762,14 @@
       // its ports.
       channel.port1.close();
       channel.port2.close();
-      if (!componentDestroyed && pendingClearClose === channel) requestOpen(false);
+      if (componentDestroyed || pendingClearClose !== channel) {
+        return;
+      }
+      if (blurOwner && (root !== blurOwner || !blurOwner.isConnected || hasSelectOwnedFocus(blurOwner, popup))) {
+        cancelClearClose();
+        return;
+      }
+      requestOpen(false);
     };
     channel.port2.postMessage(null);
   }
@@ -958,10 +967,12 @@
     preview = undefined;
     const target = event.relatedTarget;
     if (!state.customPopup || !(target instanceof Node && state.popup?.contains(target))) {
-      cancelClearClose();
-      const notifyOpen = state.onOpenChange;
-      if (state.visible) notifyOpen?.(false);
-      innerOpen = false;
+      if (!state.visible || !schedulePaddingBlurClose(state.popup)) {
+        cancelClearClose();
+        const notifyOpen = state.onOpenChange;
+        if (state.visible) notifyOpen?.(false);
+        innerOpen = false;
+      }
     }
     field?.onBlur();
     const notifyBlur = state.onBlur;
@@ -978,7 +989,20 @@
     focused = false;
     enterLock = false;
     preview = undefined;
-    requestOpen(false);
+    if (!schedulePaddingBlurClose(popup)) requestOpen(false);
+  }
+
+  function schedulePaddingBlurClose(surface: HTMLDivElement | undefined) {
+    if (componentDestroyed || !popupPress?.isPaddingPress(surface)) {
+      return false;
+    }
+
+    const selector = root;
+    if (!selector?.isConnected) {
+      return false;
+    }
+    scheduleClose(false, selector);
+    return true;
   }
   /** The native event path retains an owned popup after synchronous option selection. */
   function isPopupEvent(event: Event) {
@@ -1154,7 +1178,10 @@
     focused = false;
     enterLock = false;
     preview = undefined;
-    if (state.visible && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))) scheduleClose();
+    if (state.visible && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
+      && !schedulePaddingBlurClose(state.popup)) {
+      scheduleClose();
+    }
     if (!state.blocked) {
       field?.onBlur();
       state.onBlur?.(event);
