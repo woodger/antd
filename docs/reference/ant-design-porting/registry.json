@@ -33644,6 +33644,21 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. The built-in exclamation-circle SVG follows the inherited icon prefix and uses the measured 18 px size and 12 px inline-end margin. A matching authored mark receives the same sizing and spacing, and a plain mark keeps its 26 px line height and 0 px margin. Renaming retains the popup, SVG and focus. The same action stays pending through a second rename and closes once after it resolves. The inherited default namespace can be reset explicitly. Svelte retains decorative numeric zero inside its icon slot. Package SSR checks custom classes and the CSP nonce, and Chromium checks isolated namespace styles and prebuilt sizing."
         },
         {
+          "id": "qrcode-icon-prefix",
+          "title": "Inherited refresh glyph in the expired QRCode cover",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/qr-code/QRCode.svelte",
+            "tests/reference/ant-design-qrcode-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-qrcode-icon-prefix-capture.mjs",
+            "tests/browser/qr-code/qrcode-icon-prefix.spec.ts",
+            "tests/package/qr-code/qrcode-icon-prefix.ssr.test.ts",
+            "docs/reference/components/qr-code.md"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 cover canvas and SVG paired with canonical, shared RTL, and local component prefixes. The reload glyph matches the source classes, viewBox, path and measured 18 px size. Renaming keeps the same focused refresh control, glyph and drawing. The painted canvas data and SVG paths are compared before and after within each browser. Enter sends one refresh before the root click and exposes the active drawing. An authored status renderer uses its own icon and the same refresh callback. Reopening under a nested provider verifies the explicit anticon reset. Browser checks cover prebuilt styles, and package SSR checks the inherited classes, CSP nonce and the absence of a glyph without a refresh handler."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

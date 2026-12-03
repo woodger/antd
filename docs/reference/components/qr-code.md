@@ -51,6 +51,12 @@ root. StatusRender receives status, locale, and onRefresh and replaces the
 entire cover contents, including an empty result. Locale.qrcode merges field
 by field. Russian and English labels come from the pinned Ant Design dictionaries.
 
+The default refresh glyph uses the nearest `ConfigProvider.iconPrefixCls`.
+Changing the namespace keeps the focused button and the canvas or SVG drawing
+in place. A nested provider can select `anticon`. A custom StatusRender supplies
+its own icon and can call the received refresh handler.
+[React icon measurements](../../../tests/reference/ant-design-qrcode-icon-prefix.json)
+
 Role=img and aria-* apply to canvas or SVG. Native id, title, data-*, and event
 handlers apply to the root. Title stays on the root, and children is omitted.
 Name the drawing with aria-label or aria-labelledby. Bind:nativeElement exposes

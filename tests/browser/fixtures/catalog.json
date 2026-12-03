@@ -1416,6 +1416,11 @@
     "root": "qrcode-theme-fixture"
   },
   {
+    "id": "qrcode-icon-prefix",
+    "module": "./QRCodeIconPrefixFixtures.svelte",
+    "root": "qrcode-icon-prefix-fixture"
+  },
+  {
     "id": "radio-button",
     "module": "./RadioButtonFixtures.svelte",
     "root": "radio-button-fixture"

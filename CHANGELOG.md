@@ -21,6 +21,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to both layers of Rate's default star.
 - Apply the ConfigProvider icon prefix to the default close icon in Tour portals.
 - Match the Popconfirm warning glyph and apply icon sizing and spacing in the configured namespace.
+- Apply the ConfigProvider icon prefix to the expired QRCode refresh glyph.
 
 ### Fixed
 
