@@ -346,6 +346,9 @@ The owner's array is left intact.
 
 The remove button or Backspace with empty search removes an
 enabled selection. Backspace uses the last available selection.
+After a keydown with a nonempty query, tag removal waits for
+250 ms without keydowns. This also applies when confirming an
+option with Enter clears the query.
 Disabled options cannot be selected or removed individually,
 even if already selected. `allowClear` shows a clear button for
 all values. A user change sends a new callback array. Mutating
@@ -1010,7 +1013,10 @@ uncontrolled closed list, native behavior opens and selects the first
 option on the same Enter. With controlled `open`, Enter when closed
 first submits nonempty trimmed input, then calls `onInputKeyDown`
 and requests opening, as in upstream input submission. Selecting an
-already selected active option again deselects it.
+already selected active option again deselects it. Holding Enter
+confirms the active option once until key release or editor blur.
+The public keyboard callbacks still receive repeated keydowns.
+[Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)
 
 Blur adds the trimmed string without a duplicate. Escape closes
 the list and preserves input. Upstream preserves whitespace when

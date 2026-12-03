@@ -88,6 +88,7 @@
   import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from './select-mouse-boundary.dom';
+  import { createSelectSearchKeyLock } from './select-search-key-lock.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from './select-editor-focus.dom';
@@ -348,6 +349,8 @@
   let typeahead = '';
   let lastTyped = 0;
   let composing = false;
+  let enterLocked = false;
+  const searchKeyLock = createSelectSearchKeyLock();
   let mouseActivated = false;
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
   let pastedText: string | undefined;
@@ -959,8 +962,7 @@
       return;
     }
     focused = false;
-    composing = false;
-    pastedText = undefined;
+    resetEditorKeyState();
     const state = committedBlurState;
     const disabled = state.componentInput ? componentInputBlurDisabled : state.disabled;
     if (state.tagMode) {
@@ -999,6 +1001,7 @@
   onDestroy(() => {
     componentDestroyed = true;
     cancelComponentClose();
+    searchKeyLock.clear();
   });
   function scheduleComponentClose(fromBlur = false, useMessageChannel = false) {
     if (componentDestroyed) {
@@ -1047,14 +1050,15 @@
   }
   function componentRootKeyboard(event: KeyboardEvent) {
     const wasOpen = expanded;
+    const searchLocked = !componentDestroyed && searchKeyLock.observe(Boolean(search));
     if (event.key === 'Enter' || event.key === ' ') {
       if (event.key === 'Enter' || !canSearch) event.preventDefault();
       if (!wasOpen) setOpen(true);
     }
     if (wasOpen && event.key !== ' ') {
-      handleKeyboardNavigation(event);
+      handleKeyboardNavigation(event, searchLocked);
     }
-    else if (event.key === 'Backspace' && multiple && !search) {
+    else if (event.key === 'Backspace' && multiple && !search && !searchLocked) {
       const last = [...tags].reverse().find(tag => !tag.disabled);
       if (last) remove(last.value, false);
     }
@@ -1150,7 +1154,7 @@
     const generated = { ...componentDOMAttributes(),
       ...(rootTitle !== undefined ? { title: rootTitle } : {}),
       onfocusin: componentFocus, onfocusout: componentBlur, onkeydown: componentRootKeyboard,
-      onkeyup: (event: KeyboardEvent) => onKeyUp?.(event),
+      onkeyup: handleKeyUp,
       onclick: componentRootClick
     };
     return {
@@ -1205,10 +1209,7 @@
         restoreComponentInput(event.currentTarget as HTMLInputElement);
       },
       onkeydown: (event: KeyboardEvent) => handleKeydown(event as KeyboardEvent & { currentTarget: HTMLInputElement }),
-      onblur: () => {
-        composing = false;
-        pastedText = undefined;
-      },
+      onblur: resetEditorKeyState,
       onpaste: (event: ClipboardEvent) => handlePaste(event as ClipboardEvent & { currentTarget: HTMLInputElement }),
       oncompositionstart: (event: CompositionEvent) => handleCompositionStart(event as CompositionEvent & { currentTarget: HTMLInputElement }),
       oncompositionend: (event: CompositionEvent) => handleCompositionEnd(event as CompositionEvent & { currentTarget: HTMLInputElement }),
@@ -1768,6 +1769,7 @@
     if (alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
       return;
     }
+    const searchLocked = !componentDestroyed && !event.cancelBubble && searchKeyLock.observe(Boolean(search));
     if (closedTagSubmit) {
       event.preventDefault();
       // Original submits at the input before its public hook; both input and
@@ -1800,7 +1802,18 @@
     if (expanded && event.cancelBubble) {
       return;
     }
-    handleKeyboardNavigation(event);
+    handleKeyboardNavigation(event, searchLocked);
+  }
+
+  function handleKeyUp(event: KeyboardEvent) {
+    if (event.key === 'Enter') enterLocked = false;
+    onKeyUp?.(event);
+  }
+
+  function resetEditorKeyState() {
+    enterLocked = false;
+    composing = false;
+    pastedText = undefined;
   }
 
   function opensFromInputKey(event: KeyboardEvent) {
@@ -1810,7 +1823,16 @@
       && !(keyCode >= 112 && keyCode <= 123);
   }
 
-  function handleKeyboardNavigation(event: KeyboardEvent) {
+  function handleKeyboardNavigation(event: KeyboardEvent, searchLocked: boolean) {
+    const isEnter = event.key === 'Enter';
+    if (isEnter && expanded) {
+      if (enterLocked) {
+        event.preventDefault();
+        return;
+      }
+      enterLocked = true;
+    }
+
     if (expanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',
       'Enter', 'Escape', 'Tab'].includes(event.key) || event.key === ' ' && !canSearch)) {
       // BaseSelect preserves input-level prevention. Without an OptionList, Escape neither selects
@@ -1837,12 +1859,15 @@
         ? 'first'
         : 'last'), true);
     }
-    else if (event.key === 'Enter' || (event.key === ' ' && !canSearch)) {
+    else if (isEnter || (event.key === ' ' && !canSearch)) {
       event.preventDefault();
 
       if (!expanded) {
         openList();
-        if (tagMode && event.key === 'Enter' && activeIndex >= 0) choose(filtered[activeIndex]);
+        if (tagMode && isEnter && !enterLocked && activeIndex >= 0) {
+          enterLocked = true;
+          choose(filtered[activeIndex]);
+        }
       }
       else if (activeIndex >= 0) {
         choose(filtered[activeIndex]);
@@ -1859,6 +1884,7 @@
     else if (multiple
       && event.key === 'Backspace'
       && !search
+      && !searchLocked
       && !event.ctrlKey
       && !event.metaKey
       && !event.altKey) {
@@ -2072,8 +2098,7 @@
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     focused = false;
-    composing = false;
-    pastedText = undefined;
+    resetEditorKeyState();
     const next = event.relatedTarget;
     const state = committedBlurState;
 
@@ -2493,7 +2518,7 @@
     onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
     onfocusout={inputSlot ? componentBlur : onBlur ? componentPublicBlur : undefined}
     onkeydown={inputSlot ? componentInputRootKeyboard : onKeyDown ? event => onKeyDown?.(event) : undefined}
-    onkeyup={onKeyUp ? event => onKeyUp?.(event) : undefined}
+    onkeyup={handleKeyUp}
     bind:this={defaultReference}
     data-ant-select-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
     data-ant-select-source-theme={Boolean(componentTheme.className) || undefined}

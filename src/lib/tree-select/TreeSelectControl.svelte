@@ -39,6 +39,7 @@
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { createSelectSearchKeyLock } from '../select/select-search-key-lock.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
@@ -335,6 +336,7 @@
   const cancelledKeys = new WeakSet<Event>();
   const openingKeys = new WeakSet<Event>();
   const forwardedKeys = new WeakSet<Event>();
+  const searchKeyLock = createSelectSearchKeyLock();
   let enterLocked = false;
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement>();
@@ -494,6 +496,7 @@
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
+    searchKeyLock.clear();
     clearCloseOnRemoval = clearingSelection && pendingClose?.source === 'clear';
     cancelClose();
     selectorMouseDown?.port1.close();
@@ -899,20 +902,21 @@
   }
   function customRootKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & RootElement; }) {
     const wasOpen = visible;
+    const searchLocked = !componentDestroyed && searchKeyLock.observe(Boolean(search));
     if (event.key === 'Enter' || event.key === ' ') {
       if (event.key === 'Enter' || !suffixSearch) event.preventDefault();
       if (!wasOpen) {
         requestOpen(true, true);
       }
       else {
-        handleKeyboard(event, true);
+        handleKeyboard(event, true, searchLocked);
       }
     }
-    else if (event.key === 'Backspace' && isMultiple && !search) {
+    else if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
       const last = [...display].reverse().find(item => !item.disabled);
       if (last) choose(last.value, 'selection', false);
     }
-    else if (wasOpen) handleKeyboard(event, true);
+    else if (wasOpen) handleKeyboard(event, true, searchLocked);
     onKeyDown?.(event);
   }
   function componentRootContext(): TreeSelectRootContext<RootElement> {
@@ -1437,12 +1441,15 @@
     if (!componentDestroyed && event.target === editor && !cancelledKeys.has(event)
       && !event.isComposing && (!blocked || inputSlot)) {
       if (inputSlot && openingKeys.has(event) && visible && (event.key === 'Enter' || event.key === ' ')) onOpenChange?.(true);
-      if (!componentDestroyed) handleKeyboard(event, visible && !openingKeys.has(event));
+      if (!componentDestroyed) {
+        const searchLocked = searchKeyLock.observe(Boolean(search));
+        handleKeyboard(event, visible && !openingKeys.has(event), searchLocked);
+      }
     }
     const notify = componentDestroyed ? committedControl?.onKeyDown : onKeyDown;
     notify?.(event);
   }
-  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean) {
+  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean) {
     if (event.key === 'Escape') {
       if (wasOpen) {
         event.preventDefault();
@@ -1455,7 +1462,7 @@
       requestOpen(false);
       return;
     }
-    if (event.key === 'Backspace' && isMultiple && !search) {
+    if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
       const last = [...display].reverse().find(item => !item.disabled);
       if (last) {
         event.preventDefault();

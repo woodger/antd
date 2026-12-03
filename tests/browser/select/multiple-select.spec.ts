@@ -51,6 +51,7 @@ test(
     const fixture = page.locator('#multiple-select-fixture');
     const input = page.getByRole('combobox', { name: 'Multiple numbers', exact: true });
 
+    await page.clock.install();
     await input.fill('thReE');
     await input.press('Enter');
 
@@ -59,6 +60,7 @@ test(
     await expect(fixture.getByRole('status', { name: 'Multiple owner', exact: true }))
       .toHaveText('[0,3]');
 
+    await page.clock.fastForward(250);
     await input.press('Backspace');
 
     await expect(fixture.getByRole('status', { name: 'Multiple owner', exact: true }))

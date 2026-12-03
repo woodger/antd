@@ -14329,6 +14329,21 @@
           "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
         },
         {
+          "id": "held-keys",
+          "title": "Enter confirmation and Backspace after search during repeated keydown",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-search-key-lock.dom.ts",
+            "tests/reference/ant-design-select-held-keys-observation.json",
+            "tests/browser/fixtures/ant-design-select-held-keys-capture.mjs",
+            "tests/browser/select/select-held-keys.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 confirm once per held Enter in the open list. Keyup and editor blur release the lock while input and root callbacks continue receiving repeats. Keydowns extend the 250 ms Backspace lock after a query, including when Enter clears the query. The capture records repeated and separate presses, custom input, disabled tag order, and remount. The existing uncontrolled tags shortcut still opens and chooses on the initial Enter."
+        },
+        {
           "id": "focus-action",
           "title": "Opening from the inherited showAction focus trigger",
           "state": "supported",
@@ -17978,6 +17993,21 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
+        },
+        {
+          "id": "held-keys",
+          "title": "Backspace recovery after editing the TreeSelect search",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/select/select-search-key-lock.dom.ts",
+            "tests/reference/ant-design-select-held-keys-observation.json",
+            "tests/browser/fixtures/ant-design-select-held-keys-capture.mjs",
+            "tests/browser/select/select-held-keys.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "The Ant Design 6.6.8 runtime uses the rc-select 1.10.1 search lock in TreeSelect. The default and authored editors protect selected tags after erasing the query. Repeated and separate Backspace presses during the quiet period leave the tags alone while still delivering key callbacks. After the pause, Backspace removes the last enabled tag. A new mount starts without the previous editor's timer."
         },
         {
           "id": "inherited-scrollbar",

@@ -474,6 +474,9 @@ The native combobox retains focus during panel actions. Arrow
 keys navigate and expand through Tree's keyboard engine. Enter
 selects the active node. Escape and Tab close the popup.
 Backspace removes the last available tag in empty search.
+After a keydown with a nonempty query, tag removal waits for
+250 ms without keydowns. This also applies to a custom editor.
+[Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)
 Single closes after selection and multiple stays open.
 `listHeight` bounds the tree viewport, defaulting to 256px.
 `onPopupScroll` receives viewport scroll events. `virtual`
