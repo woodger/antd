@@ -33752,6 +33752,25 @@
           "note": "Two Ant Design 6.6.8 captures cover canonical LTR and local RTL component prefixes. The 12 px Collapse arrow uses the configured RightOutlined and the component arrow class. Expansion rotates the SVG by 90 degrees in LTR and by minus 90 degrees inside the 180-degree RTL wrapper. Steps uses the 14 px status outlines with finish and error classes in both layouts and the 24 px ellipsis for maxCount. The authored SVG keeps its own dimensions. Context changes keep the glyphs, trigger, and focus. A nested provider can restore anticon. Enter and step selection retain the observed request sequence. Chromium verifies prebuilt styles and disabled motion on both arrow layers. SSR checks the closed pane, the glyph classes and the CSP nonce."
         },
         {
+          "id": "picker-icon-prefix",
+          "title": "Inherited icon namespace for date and time picker suffixes, clear, separators, and tag removal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/OutlinedIcon.svelte",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/DatePickerSelectionTags.svelte",
+            "tests/reference/ant-design-picker-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-picker-icon-prefix-capture.mjs",
+            "tests/browser/picker/picker-icon-prefix.spec.ts",
+            "tests/package/picker/picker-icon-prefix.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover the canonical LTR and local RTL component namespaces. The calendar, clock, and clear icons measure 14 px with the default tokens. The 16 px range separator mirrors in RTL, and the 10 px tag remove icon aligns at minus 2 px. Changing iconPrefixCls preserves the range editor, its focused draft and selection, and its SVG. A nested provider can restore anticon. The browser checks authored icons, single removal and clear callbacks, and prebuilt CSS without runtime icon styles. SSR checks the namespaced markup and the provider nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

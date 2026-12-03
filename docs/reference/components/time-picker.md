@@ -120,6 +120,9 @@ text and CSS objects. Control slots merge CSS objects by property. A local
 CSS object replaces its popup slot and leaves the other slots inherited.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
+`ConfigProvider.iconPrefixCls` sets the namespace for the built-in clock and
+clear icons and the range separator. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
+
 Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
 and renderExtraFooter accept Svelte snippets. `renderExtraFooter(mode)`
 receives the current panel mode, which is `time` for the standard time panel.

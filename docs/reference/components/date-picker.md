@@ -765,6 +765,11 @@ follow the same rules with a clock and
 for existing `class`, `style`, `variant`, and `separator`.
 Suffix updates preserve the field and focus.
 
+`ConfigProvider.iconPrefixCls` sets the namespace for the default calendar,
+clear, range separator, and multiple selection remove icons. The separator
+mirrors in RTL. A live prefix change preserves the focused editor, its text,
+and its selection. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
+
 Semantic style updates preserve the field and open panel DOM,
 focus, selection, and draft. Slot precedence is compared with
 React 6.6.8. [Browser tests](../../../tests/browser/picker/date-picker-provider.spec.ts) · [SSR tests](../../../tests/package/picker/date-picker-provider.ssr.test.ts)

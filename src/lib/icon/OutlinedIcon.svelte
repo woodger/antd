@@ -3,15 +3,24 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from './icon-prefix.engine';
-  import { checkIconPath, rightIconPath } from './outline-icon-paths';
+  import {
+    calendarIconPath, checkIconPath, clockCircleIconPaths, rightIconPath, swapRightIconPath
+  } from './outline-icon-paths';
 
-  const paths = { check: checkIconPath, right: rightIconPath };
+  const paths = {
+    calendar: [calendarIconPath],
+    check: [checkIconPath],
+    'clock-circle': clockCircleIconPaths,
+    right: [rightIconPath],
+    'swap-right': [swapRightIconPath]
+  };
   let { name, rotate, class: className, ...attributes }: HTMLAttributes<HTMLSpanElement> & {
     name: keyof typeof paths;
     rotate?: number;
   } = $props();
   const config = useConfig();
   const iconClass = $derived(prefixedIconClass(config.iconPrefixCls, name));
+  const viewBox = $derived(name === 'swap-right' ? '0 0 1024 1024' : '64 64 896 896');
   const transform = $derived(rotate === undefined ? undefined : `rotate(${rotate}deg)`);
 </script>
 
@@ -30,5 +39,6 @@
 </style>
 
 <span {...attributes} class={[iconClass, className]} aria-hidden="true"><svg
-  viewBox="64 64 896 896" data-icon={name} width="1em" height="1em" fill="currentColor"
-  style:transform={transform} focusable="false" aria-hidden="true"><path d={paths[name]} /></svg></span>
+  {viewBox} data-icon={name} width="1em" height="1em" fill="currentColor"
+  style:transform={transform} focusable="false" aria-hidden="true"
+>{#each paths[name] as path}<path d={path} />{/each}</svg></span>

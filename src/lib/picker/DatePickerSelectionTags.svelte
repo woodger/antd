@@ -4,7 +4,7 @@
   import { onMount } from 'svelte';
   import type { DatePickerMultipleProps } from './date-picker.types';
   import { connectSelectTagOverflow } from '../select/select-tag-overflow.dom';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
 
   let {
     prefix, input, values, format, dateKey, disabled, placeholder, clearLabel,
@@ -92,7 +92,8 @@
                 onclick={event => onRemove(tag.value, event)}
               >
                 {#if typeof removeIcon === 'function'}{@render removeIcon()}
-                {:else if removeIcon === true || removeIcon === undefined}<Icon name="close" />
+                {:else if removeIcon === true || removeIcon === undefined}
+                  <CloseOutlined class="ant-svelte-picker-tag-remove-glyph" />
                 {:else if typeof removeIcon !== 'boolean'}{removeIcon}{/if}
               </button>
             {/if}
@@ -130,6 +131,10 @@
     border:0;
     padding:0;
     font:inherit;
+  }
+  /* Upstream aligns the glyph using .anticon. Apply that alignment under any icon prefix. */
+  [data-picker-tag-remove] > :global(.ant-svelte-picker-tag-remove-glyph) {
+    vertical-align: -0.2em;
   }
   /* The field can receive focus. The selection wrapper displays its text and border. */
   :global([data-ant-picker-prefix]) [data-picker-tag-selector] + :global(input[data-picker-multiple-input]) {

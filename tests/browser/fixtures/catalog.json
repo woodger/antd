@@ -2983,6 +2983,11 @@
     "root": "picker-prefix-fixture"
   },
   {
+    "id": "picker-icon-prefix",
+    "module": "./PickerIconPrefixFixtures.svelte",
+    "root": "picker-icon-prefix-fixture"
+  },
+  {
     "id": "prefix-default-styling",
     "module": "./PrefixDefaultStylingFixtures.svelte",
     "root": "prefix-default-styling-fixture"

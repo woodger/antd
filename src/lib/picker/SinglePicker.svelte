@@ -47,9 +47,8 @@
   import DatePickerSelectionTags from './DatePickerSelectionTags.svelte';
   import DatePickerTimePanel from './DatePickerTimePanel.svelte';
   import { createPickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
-  import Icon from '../icon/Icon.svelte';
-  import PickerCalendarIcon from './PickerCalendarIcon.svelte';
-  import PickerClockIcon from './PickerClockIcon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import PickerTimePanel from './PickerTimePanel.svelte';
   import { createRangeInteraction } from './range-picker-interaction.engine';
   import {
@@ -2378,7 +2377,7 @@
     {:else if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
     {:else if clearContent !== undefined}{clearContent}
-    {:else}<Icon name="close-circle-filled" />{/if}</button>
+    {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
 {/snippet}{#snippet pickerSuffix()}
   {#if suffixContent !== false && suffixContent !== null && suffixContent !== ''}
@@ -2387,7 +2386,7 @@
       style={semantic?.styles.suffix}
       aria-hidden="true"
     >
-      {#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}{#if time}<PickerClockIcon />{:else}<PickerCalendarIcon />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}
+      {#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}<OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}
     </span>
   {/if}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div

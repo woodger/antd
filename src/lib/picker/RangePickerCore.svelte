@@ -54,10 +54,8 @@
   import DatePickerCalendar from './DatePickerCalendar.svelte';
   import DatePickerTimePanel from './DatePickerTimePanel.svelte';
   import { createPickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
-  import Icon from '../icon/Icon.svelte';
-  import PickerCalendarIcon from './PickerCalendarIcon.svelte';
-  import PickerRangeSeparator from './PickerRangeSeparator.svelte';
-  import PickerClockIcon from './PickerClockIcon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import PickerTimePanel from './PickerTimePanel.svelte';
   import {
     createTimePickerEngine, datePickerClock, timePickerFormats, timePickerLang
@@ -2751,7 +2749,7 @@
       <input {...editorAttributes(0)} bind:this={nativeStart} {@attach maskInputs[0].attach} />
     {/if}
   </div>
-  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else}<span class={`${prefix}-separator`} aria-hidden={time && resolvedSeparator !== undefined ? undefined : 'true'}>{#if typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else if resolvedSeparator !== undefined}{resolvedSeparator}{:else}<PickerRangeSeparator />{/if}</span>{/if}</div>
+  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else}<span class={`${prefix}-separator`} aria-hidden={time && resolvedSeparator !== undefined ? undefined : 'true'}>{#if typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else if resolvedSeparator !== undefined}{resolvedSeparator}{:else}<OutlinedIcon name="swap-right" />{/if}</span>{/if}</div>
   <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
@@ -2773,7 +2771,7 @@
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
       style={semantic?.styles.suffix}
       aria-hidden="true"
-    >{#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}{#if time}<PickerClockIcon />{:else}<PickerCalendarIcon />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}</span>
+    >{#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}<OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}</span>
   {/if}
   {#if clearEnabled && (time ? calendar : committed)
       .some((date, index) => (date || time && previewValue
@@ -2787,7 +2785,7 @@
     {:else if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
     {:else if clearContent !== undefined}{clearContent}
-    {:else}<Icon name="close-circle-filled" />{/if}</button>
+    {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
 </div><NoCompactStyle>{#key container.target}{#if container.present}
     {@const initialPopupStyle = untrack(() => container.style)}
