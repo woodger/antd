@@ -33404,6 +33404,23 @@
           "note": "Two repeated captures of Ant Design 6.6.8 cover canonical and custom component prefixes, sibling and nested icon namespaces, empty-string inheritance and an explicit anticon reset. Select, AutoComplete, TreeSelect control, Cascader control and panel use the same observed glyph classes. Native SVG glyphs receive the classes on their existing elements. A live prefix change preserves focus and the selected option in an external portal. Chromium checks scoped icon alignment and active loading animations. SSR verifies that the icon reset uses the inherited CSP nonce."
         },
         {
+          "id": "form-icon-prefix",
+          "title": "Inherited icon namespaces for form controls and loading buttons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/Icon.svelte",
+            "src/lib/button/button-prefix.engine.ts",
+            "src/lib/form/FormFeedbackIcon.svelte",
+            "tests/reference/ant-design-form-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-form-icon-prefix-capture.mjs",
+            "tests/browser/config-provider/form-icon-prefix.spec.ts",
+            "tests/package/config-provider/form-icon-prefix.ssr.test.ts",
+            "docs/reference/config-provider.md#icon-namespace"
+          ],
+          "note": "Two repeated captures of Ant Design 6.6.8 cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. The built-in clear, password, search, stepper, Form feedback, Form tooltip, and Button loading glyphs follow their nearest icon namespace. Feedback and label tooltip glyphs can read different providers. Chromium checks the password editor and loading SVG identity, focus, selection, spinner activity, and Button alignment and sizes after a live prefix change. The documented native Input.Search enterButton=true layout is measured against the official icon-only Button, and the raw React Input.Search measurement remains in the reference. SSR checks glyph classes and CSP nonces on icon and Button styles."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

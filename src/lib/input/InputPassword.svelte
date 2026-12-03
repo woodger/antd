@@ -13,6 +13,7 @@
   import { useForm, useFormField } from '../form/form-context';
   import { inputPasswordIcons } from './input-password-icons';
   import { getInputPasswordPrefixCss } from './input-password-prefix.engine';
+  import { prefixedIconClass } from '../icon/icon-prefix.engine';
   import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -206,7 +207,7 @@
     background: transparent;
     font: inherit;
   }
-  .anticon {
+  [data-ant-input-password-glyph] {
     display: inline-flex;
     align-items: center;
     line-height: 0;
@@ -239,9 +240,11 @@
       {#if renderer}
         {#if typeof icon === 'function'}{@render icon()}{:else if icon !== true && icon !== false}{icon ?? ''}{/if}
       {:else}
-        <span class={['anticon', visible ? 'anticon-eye' : 'anticon-eye-invisible']} aria-hidden="true">
+        {@const glyph = visible ? 'eye' : 'eye-invisible'}
+        <span class={prefixedIconClass(config.iconPrefixCls, glyph)} data-ant-input-password-glyph
+          aria-hidden="true">
           <svg viewBox="64 64 896 896" fill="currentColor" focusable="false" aria-hidden="true">
-            {#each inputPasswordIcons[visible ? 'eye' : 'eye-invisible'] as path}<path d={path} />{/each}
+            {#each inputPasswordIcons[glyph] as path}<path d={path} />{/each}
           </svg>
         </span>
       {/if}

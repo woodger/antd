@@ -127,6 +127,11 @@
     "root": "selection-icon-prefix-fixture"
   },
   {
+    "id": "form-icon-prefix",
+    "module": "./FormIconPrefixFixtures.svelte",
+    "root": "form-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",

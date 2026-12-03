@@ -112,5 +112,5 @@
     ontransitioncancel={cancel}
     onanimationend={end}
     {@attach node => on(node, 'animationcancel', cancel)}
-  ><Icon name="loading" /></span>
+  ><Icon name="loading" iconName="loading" /></span>
 {/if}

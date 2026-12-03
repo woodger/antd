@@ -573,7 +573,9 @@
             style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
-            {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
+            {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}
+            {:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
+            {:else}{clear.clearIcon || '✖'}{/if}
           </button>{/if}{#if counter.show}<span
             class={[
                 `${componentPrefix}-show-count-suffix`,

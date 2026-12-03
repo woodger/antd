@@ -1,7 +1,7 @@
 <script lang="ts">
   import { statusIcons } from './status-icons';
   import { useConfig } from '../config-provider/config-context';
-  import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { defaultIconPrefix, prefixedIconClass } from './icon-prefix.engine';
 
   let { name, iconName }: {
@@ -18,10 +18,11 @@
     | 'plus'
     | 'minus'
     | keyof typeof statusIcons;
-    /** Public glyph name when the owning selector uses a custom icon namespace. */
+    /** Public glyph name under a custom icon namespace. */
     iconName?: string;
   } = $props();
   const config = useConfig();
+  const runtimeStyles = useRuntimeStyles();
   let iconClass = $derived(iconName !== undefined && config.iconPrefixCls !== defaultIconPrefix
     ? prefixedIconClass(config.iconPrefixCls, iconName, name === 'loading') : undefined);
   let statusPath = $derived(
@@ -57,7 +58,7 @@
   focusable="false"
   data-ant-icon-name={iconClass ? iconName : undefined}
   class={iconClass}
-  class:loading={name === 'loading' && !iconClass}
+  class:loading={name === 'loading' && (!iconClass || !runtimeStyles)}
 >
   {#if statusPath}
     <path d={statusPath} />

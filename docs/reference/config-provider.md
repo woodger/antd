@@ -139,20 +139,27 @@ enabled scope that inherits the configured size. [React measurements](../../test
 
 `iconPrefixCls` sets the classes of the built-in icons in `Select`,
 `AutoComplete`, the selectors in `TreeSelect` and `Cascader`, and
-the option columns in `Cascader` and `CascaderPanel`. It is independent
-of the component classes set by `prefixCls`. For example, the loading
-icon uses `glyph`, `glyph-loading`, and `glyph-spin` under
-`iconPrefixCls="glyph"`.
+the option columns in `Cascader` and `CascaderPanel`. It also applies to
+the clear icons in Input and TextArea, the visibility toggle in
+Input.Password, the search icon in Input.Search, InputNumber steppers,
+Button loading icons, and Form feedback and label tooltip icons.
+Icon classes are independent of the component classes set by `prefixCls`.
+For example, the loading icon uses `glyph`, `glyph-loading`, and
+`glyph-spin` under `iconPrefixCls="glyph"`.
 
 An omitted or empty icon prefix inherits from the enclosing provider.
 The default is `anticon`, which can also be set explicitly in a nested
-provider. Authored icon snippets supply their own classes. Changing the
-icon prefix updates an open Select's selected-option icon in its portal
-and preserves the editor's focus and the option node.
+provider. Authored icon snippets supply their own classes. Form feedback
+reads the provider around its control, and a label tooltip reads the
+provider around its FormItem. Changing the icon prefix preserves editor
+focus and selection and updates icons in place, including an open Select's
+selected-option icon in its portal.
 
 With runtime styles enabled, a custom namespace receives the icon reset
 and loading animation on the server and in the browser. The styles use
-the provider's CSP nonce. [Ant Design 6.6.8 measurements](../../tests/reference/ant-design-selection-icon-prefix.json)
+the provider's CSP nonce. Button applies its icon-only size tokens to
+the configured namespace. [Selection control measurements](../../tests/reference/ant-design-selection-icon-prefix.json) ·
+[Form control measurements](../../tests/reference/ant-design-form-icon-prefix.json)
 
 ## Style nonce
 
