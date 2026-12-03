@@ -3938,6 +3938,20 @@
           "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-menu 1.5.0 и rc-trigger 3.10.1 охватывают 20 профилей и 40 действий. Click-popup запрашивает ключи до onTitleClick, включая Dropdown. Inline сначала вызывает заголовок, потом применяет исходное направление переключения к текущим openKeys. Проверены controlled accept/reject, обновление соседней ветки, сохранение/удаление вложенных ключей, hover, disabled и удаление во время callback. Enter, стрелка RTL и Escape сохраняют исходный onkeydown и фокус, пока меню подключено. Сверены события, aria-expanded и видимость подписанных пунктов."
         },
         {
+          "id": "keyboard-submenu-focus",
+          "title": "Keyboard focus when entering a popup submenu",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-menu-keyboard-focus-observation.json",
+            "tests/browser/fixtures/ant-design-menu-keyboard-focus-capture.mjs",
+            "tests/browser/menu/menu-keyboard-focus.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Ten profiles recorded twice from the published Ant Design 6.6.8 bundle (rc-menu 1.5.0) match callback order, aria-expanded and focused rows in Menu and Dropdown. The first available child is resolved after five animation frames and focused on the following frame. A later move takes precedence, including a key pressed between lookup and focus. A root parent arrow retains the pending move. The traces cover deferred and rejected controlled keys, disabled children, horizontal navigation and vertical LTR/RTL navigation."
+        },
+        {
           "id": "keyboard-contexts",
           "title": "Клавиатура, native links, SSR, темы/RTL и refs",
           "state": "supported",

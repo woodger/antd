@@ -184,6 +184,8 @@ start of that click and applies it to the latest `openKeys`. If the
 handler already supplied the requested keys, Menu skips the duplicate
 request. If it removed Menu, the request uses its last rendered settings.
 
+### Keyboard disclosure
+
 Keyboard disclosure updates `openKeys` without `onTitleClick`.
 The `onkeydown` handler that was active when the key was pressed
 receives the native event after the open request. Removing Menu
@@ -192,6 +194,14 @@ closes all popup submenus, while multiple selection keeps them open.
 Closing an inline submenu preserves descendant `openKeys`, and closing
 a popup removes them.
 [Ant Design 6.6.8 submenu traces](../../../tests/reference/ant-design-menu-disclosure-reference.json)
+
+When a key opens a popup submenu, Menu looks for the first available
+command after five animation frames and moves focus on the following
+frame. The owner can commit controlled `openKeys` during that window.
+If the owner declines the request, focus stays on the title. Later
+navigation with a focus target supersedes the pending move. A parent
+arrow at the root leaves it pending.
+[Ant Design 6.6.8 keyboard focus traces](../../../tests/reference/ant-design-menu-keyboard-focus-observation.json)
 
 ### Horizontal overflow
 

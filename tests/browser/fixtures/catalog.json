@@ -1171,6 +1171,11 @@
     "root": "menu-disclosure-fixture"
   },
   {
+    "id": "menu-keyboard-focus",
+    "module": "./MenuKeyboardFocusFixture.svelte",
+    "root": "menu-keyboard-focus-fixture"
+  },
+  {
     "id": "auto-complete",
     "module": "./AutoCompleteFixtures.svelte",
     "root": "auto-complete-fixture"

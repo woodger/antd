@@ -177,7 +177,8 @@
   const elements = new Map<string, HTMLElement>();
   const hoverHandlers = new Map<string, MenuBranchHover>();
   const handledKeys = new WeakSet<KeyboardEvent>();
-  const frames = new Set<number>();
+  let keyboardFocusFrame: number | undefined;
+  let keyboardFocusRevision = 0;
   let previous = untrack(() => ({ selectedKeys, openKeys, mode: actualMode, collapsed }));
   let inlineCache = untrack(() => [...actualOpen]);
   let overflowRevision = 0;
@@ -206,8 +207,7 @@
   onDestroy(() => {
     destroyed = true;
     overflowRevision++;
-    frames.forEach(frame => cancelAnimationFrame(frame));
-    frames.clear();
+    cancelKeyboardFocus();
     hoverHandlers.clear();
   });
 
@@ -538,6 +538,61 @@
     return position & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1;
   }
 
+  function cancelKeyboardFocus() {
+    keyboardFocusRevision++;
+    if (keyboardFocusFrame !== undefined) {
+      cancelAnimationFrame(keyboardFocusFrame);
+      keyboardFocusFrame = undefined;
+    }
+  }
+
+  function enterKeyboardSubmenu(entry: MenuEntry) {
+    cancelKeyboardFocus();
+    const revision = keyboardFocusRevision;
+    setOpen(entry, true);
+    if (destroyed || revision !== keyboardFocusRevision) {
+      return;
+    }
+
+    // rc-menu waits five frames for the list and moves DOM focus on the following frame.
+    let remainingFrames = 5;
+
+    function findChild() {
+      keyboardFocusFrame = undefined;
+      if (destroyed || revision !== keyboardFocusRevision) {
+        return;
+      }
+
+      remainingFrames--;
+      if (remainingFrames > 0) {
+        keyboardFocusFrame = requestAnimationFrame(findChild);
+        return;
+      }
+
+      if (!actualOpen.includes(entry.key)) {
+        return;
+      }
+
+      const child = visibleLevel(menuLevel(entry.children), entry)[0];
+      if (!child) {
+        return;
+      }
+
+      const target = elements.get(child.key);
+      keyboardFocusFrame = requestAnimationFrame(() => {
+        keyboardFocusFrame = undefined;
+        if (destroyed || revision !== keyboardFocusRevision || !actualOpen.includes(entry.key)
+          || elements.get(child.key) !== target) {
+          return;
+        }
+
+        focusItem(child.key);
+      });
+    }
+
+    keyboardFocusFrame = requestAnimationFrame(findChild);
+  }
+
   async function keyboard(entry: MenuEntry | null, event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || disabled
       || dropdown && !isDropdownMenuKey(event)) {
@@ -554,6 +609,7 @@
     if (!action && !boundary) {
       return;
     }
+
     if (event.key.startsWith('Arrow') || boundary)
       event.preventDefault();
 
@@ -569,40 +625,36 @@
       const target = event.key === 'Home'
         ? candidates[0]
         : event.key === 'End' ? candidates.at(-1) : candidates[index];
-      if (target)
+      if (target) {
+        cancelKeyboardFocus();
         focusItem(target.key);
+      }
     }
     else if (entry.kind === 'submenu' && (action === 'children' || action === 'toggle')) {
-      if (event.key === 'Enter')
+      if (event.key === 'Enter') {
         event.preventDefault();
-      setOpen(entry, action === 'toggle' ? !actualOpen.includes(entry.key) : true);
+      }
 
       if (action === 'children') {
-        await tick();
-        if (destroyed) return;
-
-        await new Promise<void>(resolve => {
-          const frame = requestAnimationFrame(() => {
-            frames.delete(frame);
-            resolve();
-          });
-          frames.add(frame);
-        });
-        if (destroyed) return;
-
-        const first = visibleLevel(menuLevel(entry.children), entry)[0];
-        if (first && actualOpen.includes(entry.key))
-          focusItem(first.key);
+        enterKeyboardSubmenu(entry);
+      }
+      else {
+        setOpen(entry, !actualOpen.includes(entry.key));
       }
     }
     else if (action === 'parent' && entry.parent) {
+      cancelKeyboardFocus();
+      const focusRevision = keyboardFocusRevision;
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
       }
+
       setOpen(entry.parent, false);
       await tick();
-      if (!destroyed) focusItem(entry.parent.key);
+      if (!destroyed && focusRevision === keyboardFocusRevision) {
+        focusItem(entry.parent.key);
+      }
     }
   }
 

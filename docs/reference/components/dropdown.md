@@ -119,6 +119,10 @@ Escape and command selection restore focus to the trigger if it
 was inside the menu. If the action removes the trigger, the
 owner sets the new focus.
 
+The built-in menu uses Menu's keyboard focus rules for entering
+submenus, including when `menu.openKeys` is controlled.
+[Menu keyboard disclosure](menu.md#keyboard-disclosure)
+
 Pass one native focusable control in `children`, usually Button.
 Dropdown connects the first child element to the menu with
 `aria-haspopup="menu"`, `aria-controls`, and `aria-expanded`, preserving
