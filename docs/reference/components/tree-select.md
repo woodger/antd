@@ -398,6 +398,11 @@ boolean, content, or node-state Snippet. A branch shows the
 loading indicator while loading. The owner sets classes inside
 its Snippet.
 
+The built-in switchers, line glyphs, and loading indicator use
+`ConfigProvider.iconPrefixCls`, including in an external popup container.
+Changing the icon prefix keeps the open panel, focused combobox, and
+pending request. [Icon namespace measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
+
 24 UMD scenarios and 24 server renders record slots, style order,
 panel size, configuration scope, and switchers.
 [UMD reference](../../../tests/browser/fixtures/ant-design-tree-select-semantic-reference.json) · [Upstream SSR](../../../tests/browser/fixtures/ant-design-tree-select-semantic-ssr-reference.json) ·
@@ -463,6 +468,13 @@ keys or the same in-flight request. Results after TreeSelect
 unmount are ignored.
 [Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
+In a separate React 6.6.8 probe, one click on a lazy branch invokes a
+stable `loadData` twice with the same pending promise. A synchronous
+owner counter update inside that callback produces 53 calls and
+React's maximum update depth error. The Svelte probe updates a
+reactive counter and records one call per pending branch.
+[Raw loader measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
+
 `treeExpandAction=false | 'click' | 'doubleClick'` enables title
 expansion through the existing Tree and defaults to `false`.
 In click mode, `onTreeExpand` precedes `onChange` and
@@ -474,10 +486,8 @@ expand through its title and cannot be selected, as upstream.
 Switcher, checkbox, and keyboard keep their actions. The owner
 accepts controlled expanded keys. Changing the action preserves
 DOM, refs, input focus, and active IDs. Tests compare visible
-tree and callback order. A separate raw observation records
-two React `loadData` calls for one pending node. Svelte keeps
-Tree's one-Promise-per-node guard and skips callbacks after
-unmount. SSR starts no load or timers, even with an initially
+tree and callback order, including Tree's one-Promise-per-node
+guard. SSR starts no load or timers, even with an initially
 open shell. [28 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-expand-action-reference.json) · [Browser tests](../../../tests/browser/tree-select/tree-select-expand-action.spec.ts)
 · [SSR tests](../../../tests/package/tree-select/tree-select-expand-action.ssr.test.ts)
 

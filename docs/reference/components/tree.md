@@ -258,6 +258,12 @@ switcher. Row content retains inherited alignment.
 [14 raw UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-node-renderers-reference.json) · [Browser tests](../../../tests/browser/tree/tree-node-renderers.spec.ts)
 · [SSR tests](../../../tests/package/tree/tree-node-renderers.ssr.test.ts)
 
+Built-in switchers, loading indicators, and drag handles use
+`ConfigProvider.iconPrefixCls`. Tree keeps the component classes for
+styling the switcher and drag handle. The spinner rotates once per
+second, or once per two seconds when reduced motion is requested.
+[Icon namespace and loading measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
+
 `prefixCls` sets the namespace for the tree, nodes, checkbox,
 switcher, and lines. The empty string inherits
 `ConfigProvider.prefixCls`. Canonical Tree tokens and generated
@@ -520,9 +526,11 @@ with those names are supported. [Upstream UMD reference](../../../tests/browser/
 The separate `DirectoryTree` export corresponds to React's
 `Tree.DirectoryTree` and uses the existing Tree. Defaults are
 `expandAction='click'`, `showIcon=true`, and `blockNode=true`.
-These props can be overridden. A leaf gets a file icon and
-a branch gets an open or closed folder. An `icon` Snippet
-replaces the default icon.
+These props can be overridden. A branch gets an open or closed folder.
+Explicit and inferred leaves get the file icon. In the React capture,
+the default icon for an inferred leaf is a folder. The built-in icons
+use `ConfigProvider.iconPrefixCls`. An `icon` Snippet replaces the
+default icon. [Icon namespace measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
 
 ```svelte
 <script lang="ts">

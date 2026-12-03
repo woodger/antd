@@ -150,7 +150,9 @@ search, and selection menu arrow. Paging arrows and ellipses in Pagination,
 Table, and Transfer also follow this setting. Transfer uses it for its
 search, selection menu, move, and removal glyphs. Menu uses it for its
 default overflow icon, and Dropdown uses it for submenu arrows. Tabs
-uses it for the overflow, add, and remove icons.
+uses it for the overflow, add, and remove icons. Tree uses it for
+switchers, loading indicators, and drag handles. It also applies to
+the file and folder icons in DirectoryTree and the switchers in TreeSelect.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -176,7 +178,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Paging icon measurements](../../tests/reference/ant-design-pagination-icon-prefix.json) ·
 [Transfer icon measurements](../../tests/reference/ant-design-transfer-icon-prefix.json) ·
 [Menu and Dropdown icon measurements](../../tests/reference/ant-design-menu-icon-prefix.json) ·
-[Tabs edit icon measurements](../../tests/reference/ant-design-tabs-edit-icon-prefix.json)
+[Tabs edit icon measurements](../../tests/reference/ant-design-tabs-edit-icon-prefix.json) ·
+[Tree icon measurements](../../tests/reference/ant-design-tree-icon-prefix.json)
 
 ## Style nonce
 

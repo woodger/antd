@@ -33544,6 +33544,25 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Plus and close glyphs share the inherited icon namespace in the header and the external More menu. Authored glyphs retain the measured label margins and close alignment after the prefix changes. The focused remove button and its SVG stay in place. The raw capture records Enter on the remove button selecting the same overflow tab and emitting onTabClick and onChange in React. The native button requests removal and retains the current selection. Package SSR checks prefix scopes and the CSP nonce. Chromium also checks a literal prefix with punctuation and built-in alignment under prebuilt styles."
         },
         {
+          "id": "tree-widget-icon-prefix",
+          "title": "Inherited icon namespace for Tree, DirectoryTree, and TreeSelect switchers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/TreeIcon.svelte",
+            "src/lib/tree/Tree.svelte",
+            "src/lib/tree/DirectoryTree.svelte",
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/reference/ant-design-tree-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-tree-icon-prefix-capture.mjs",
+            "tests/browser/tree/tree-icon-prefix.spec.ts",
+            "tests/package/tree/tree-icon-prefix.ssr.test.ts",
+            "docs/reference/components/tree.md",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Svelte matches the icon classes, SVG artwork, switcher rotation, and line alignment, and keeps the same pending glyph and focused TreeSelect at a prefix change. Its established internal TreeSelect classes, inferred DirectoryTree file icons, one request per pending branch, and slower reduced-motion spinner are retained. Raw observations include the React folder glyph on an inferred leaf and React TreeSelect calling a stable loader twice after one click. With a synchronous owner state update, the separate probe records 53 calls and React error 185. SSR checks canonical and custom glyphs and the CSP nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

@@ -753,7 +753,7 @@
     {#if draggable && !(typeof draggable === 'object' && draggable.icon === false)}
       <span data-ant-tree-drag-handle class={`${componentPrefix}-draggable-icon`}>
         {#if typeof draggable === 'object' && draggable.icon}{@render draggable.icon()}
-        {:else}<TreeIcon name="holder" class="anticon-holder" />{/if}
+        {:else}<TreeIcon name="holder" />{/if}
       </span>
     {/if}
     {#if isLeaf}<span data-ant-tree-switcher class={[`${componentPrefix}-switcher ${componentPrefix}-switcher-noop`, classes.itemSwitcher]} style={slots.itemSwitcher} aria-hidden="true">{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if showLine}{#if typeof showLine === 'object' && typeof showLine.showLeafIcon === 'function'}{@render showLine.showLeafIcon({ ...node, isLeaf })}{:else if typeof showLine === 'object' && showLine.showLeafIcon}<TreeIcon name="file" class={`${componentPrefix}-switcher-line-icon`} />{:else}<span class={`${componentPrefix}-switcher-leaf-line`}></span>{/if}{/if}</span>
@@ -763,7 +763,9 @@
         classes.itemSwitcher
       ]} style={slots.itemSwitcher} aria-label={node.expanded
           ? config.locale.tree?.collapse ?? 'Collapse'
-          : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded} onmousedown={rowMouseDown} onclick={event => expand(entry, event)}>{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if node.loading}{#if switcherLoadingIcon}{@render switcherLoadingIcon(node)}{:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}{:else if switcherIcon}{@render switcherIcon({ ...node, isLeaf })}{:else}<TreeIcon name={showLine ? node.expanded ? 'minus' : 'plus' : 'caret'} class={showLine
+          : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded} onmousedown={rowMouseDown} onclick={event => expand(entry, event)}>{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if node.loading}{#if switcherLoadingIcon}{@render switcherLoadingIcon(node)}{:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}{:else if switcherIcon}{@render switcherIcon({ ...node, isLeaf })}{:else}<TreeIcon name={showLine
+            ? (node.expanded ? 'minus-square' : 'plus-square')
+            : 'caret-down'} class={showLine
             ? `${componentPrefix}-switcher-line-icon`
             : `${componentPrefix}-switcher-icon`} />{/if}</button>{/if}
     {#if hasCheck}<button type="button" data-ant-tree-checkbox role="checkbox" tabindex="-1" aria-checked={node.halfChecked ? 'mixed' : node.checked} aria-labelledby={`${nodeId(entry.key)}-title`} disabled={unavailable || entry.node.disableCheckbox} class={[

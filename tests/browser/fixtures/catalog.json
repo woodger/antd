@@ -1181,6 +1181,11 @@
     "root": "tree-prefix-fixture"
   },
   {
+    "id": "tree-icon-prefix",
+    "module": "./TreeIconPrefixFixtures.svelte",
+    "root": "tree-icon-prefix-fixture"
+  },
+  {
     "id": "tree-theme",
     "module": "./TreeThemeFixtures.svelte",
     "root": "tree-theme-fixture"
