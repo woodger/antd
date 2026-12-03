@@ -500,6 +500,11 @@
     "root": "overlay-owner-fixture"
   },
   {
+    "id": "overlay-delay-owner",
+    "module": "./OverlayDelayOwnerFixture.svelte",
+    "root": "overlay-delay-owner-fixture"
+  },
+  {
     "id": "tooltip-unique",
     "module": "./TooltipUniqueFixtures.svelte",
     "root": "tooltip-unique-fixture"

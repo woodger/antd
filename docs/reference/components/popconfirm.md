@@ -89,7 +89,8 @@ Popconfirm aliases. Theme changes preserve a pending confirmation.
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the Svelte
 model. `defaultOpen` is read once. External `open` changes leave
-`onOpenChange` uncalled. Only the confirm button calls
+`onOpenChange` uncalled. A pending trigger action uses the current
+`open` and `onOpenChange` when its delay elapses. Only the confirm button calls
 `onConfirm(event)`. Synchronous completion and a resolved Promise
 close the card. Without `onConfirm`, confirmation simply closes it.
 Only the cancel button calls `onCancel(event)`. Escape, outside click,

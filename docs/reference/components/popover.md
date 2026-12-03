@@ -105,7 +105,9 @@ the existing native focus transfer and retention apply. Blur
 without `relatedTarget` waits a microtask to check connectivity
 and cleanup. Focus restoration before hiding or removing
 content is a native adaptation. Updating or removing action
-props leaves an already running delay intact. Uncontrolled
+props leaves an already running delay intact. A delayed trigger
+compares its request with the current `open` and uses the current
+`onOpenChange` when the delay elapses. Uncontrolled
 `open` persists across spread prop updates. [Tooltip](tooltip.md#tooltip)
 
 `Popover.disabled` hides the panel and open class while

@@ -570,7 +570,6 @@
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
-    const ownerValue = providedOpen;
     // Removing overrides does not cancel an upstream action already in progress.
     const independentActions = actionOverrides;
 
@@ -581,10 +580,6 @@
         && !available
         || !target?.isConnected
         || target !== anchor
-        || !Object.is(
-          providedOpen,
-          ownerValue
-        )
         || !independentActions && !actionOverrides && next
         && !wanted()) {
         return;

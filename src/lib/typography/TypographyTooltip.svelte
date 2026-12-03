@@ -97,7 +97,6 @@
 
     function request(next: boolean, delay = 0) {
       cancelPending();
-      const owner = options.open;
       // Removing overrides does not cancel an upstream action already in progress.
       const independentActions = actionOverrides;
       const apply = () => {
@@ -106,7 +105,7 @@
           return;
         }
         // As in rc-trigger, when text does not truncate, the popup stays hidden and raw onOpenChange still applies.
-        if (!available || !Object.is(owner, options.open)
+        if (!available
           || !independentActions && !actionOverrides && next && !wanted()
           || next === (options.open ?? open)) {
           return;

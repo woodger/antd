@@ -1,0 +1,65 @@
+import type { Page } from '@playwright/test';
+
+export const delayOwnerWidgets = ['tooltip', 'typography', 'popover', 'popconfirm'] as const;
+export const delayOwnerProfiles = [
+  { id: 'claim-enter', action: 'enter', defaultOpen: false, initialOpen: undefined, nextOpen: false },
+  { id: 'claim-blur', action: 'blur', defaultOpen: true, initialOpen: undefined, nextOpen: true },
+  { id: 'reopen', action: 'enter', defaultOpen: true, initialOpen: true, nextOpen: false },
+  { id: 'already-open', action: 'enter', defaultOpen: false, initialOpen: undefined, nextOpen: true }
+] as const;
+export type DelayOwnerProfile = (typeof delayOwnerProfiles)[number];
+export const delayOwnerText = 'A long Typography paragraph used to measure an ellipsis before the overlay action.';
+export const delayOwnerSeconds = 0.45;
+
+// Schedules the real trigger event, changes its owner, and reads both sides of the deadline.
+export async function observeDelayOwner(page: Page, profile: DelayOwnerProfile) {
+  const trigger = page.locator('#delay-trigger');
+  await trigger.waitFor();
+  const start = new Date('2026-01-01T00:00:00Z');
+  const pause = new Date('2026-01-01T00:00:01Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(pause);
+
+  // Let CSS ellipsis measure while the trigger actions are still disabled.
+  await trigger.hover();
+  await page.mouse.move(4, 4);
+  await page.clock.runFor(100);
+  await page.locator('#arm-delay').dispatchEvent('click');
+  if (profile.action === 'blur') {
+    await trigger.focus();
+    await page.locator('#delay-outside').focus();
+  }
+  else {
+    await trigger.hover();
+  }
+  await page.clock.runFor(150);
+  const queued = await snapshot(page);
+
+  await page.locator('#take-control').dispatchEvent('click');
+  await page.clock.runFor(250);
+  const reassigned = await snapshot(page);
+
+  await page.clock.runFor(150);
+  const settled = await snapshot(page);
+  return [
+    { step: 'queued', ...queued },
+    { step: 'reassigned', ...reassigned },
+    { step: 'settled', ...settled }
+  ];
+}
+
+// Reads observable visibility, DOM focus, and the owner's callback sequence together.
+function snapshot(page: Page) {
+  return page.evaluate(() => {
+    const popupVisible = Array.from(document.querySelectorAll('.delay-owner-popup')).some(
+      element => element.getClientRects().length > 0
+        && getComputedStyle(element).visibility === 'visible'
+    );
+
+    return {
+      visible: popupVisible,
+      outsideFocused: document.activeElement?.id === 'delay-outside',
+      events: JSON.parse(document.getElementById('delay-events')?.textContent ?? '[]') as unknown[][]
+    };
+  });
+}

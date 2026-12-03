@@ -77,9 +77,10 @@ success title, and entering edit mode retain their normal behavior.
 The ellipsis tooltip also accepts `destroyOnHidden`. Closing removes its
 content while preserving text measurement and the native shell. As in
 upstream, `onOpenChange` reports the raw open state even for text without
-truncation, while the tooltip itself stays hidden. Native CSS ellipsis
-first needs a hover measurement. JavaScript ellipsis is measured
-independently of the Tooltip trigger.
+truncation, while the tooltip itself stays hidden. A delayed trigger
+uses the current visibility owner and listener when the delay elapses.
+Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
+is measured independently of the Tooltip trigger.
 
 Scalar children and arrays provide exact text boundaries for SSR. A
 Snippet in an array remains an atomic item. A plain-text children Snippet
