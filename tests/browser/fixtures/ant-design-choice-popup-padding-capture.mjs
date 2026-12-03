@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { choicePopupReactReference, loadChoicePopupReactScripts } from './choice-popup-react-source.mjs';
+import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
   observePopupPadding, paddingFields, paddingOptions, paddingProfiles
 } from '../popup/choice-popup-padding-driver.ts';
 
-const { version, revision, archives, dayjs: dayjsPin, locale, timeZone } = choicePopupReactReference;
+const { version, revision, archives, dayjs: dayjsPin, locale, timeZone } = antDesignReactReference;
 const viewport = { width: 980, height: 640 };
 const unfocusedWarning = 'Note: `defaultOpen` makes Select open without focus which means it will not close by click outside. You can set `autoFocus` if needed.';
 
@@ -92,7 +92,7 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
-const scripts = loadChoicePopupReactScripts();
+const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']

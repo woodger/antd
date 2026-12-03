@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { choicePopupReactReference, loadChoicePopupReactScripts } from './choice-popup-react-source.mjs';
+import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
   contentFields, contentOptions, contentProfiles, contentTree, observePopupContent
 } from '../popup/choice-popup-content-driver.ts';
 
-const { version, locale, timeZone } = choicePopupReactReference;
+const { version, locale, timeZone } = antDesignReactReference;
 const viewport = { width: 980, height: 640 };
 
 /** Mounts a matched authored popup and records the event values in its public callbacks. */
@@ -112,7 +112,7 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
-const scripts = loadChoicePopupReactScripts();
+const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
@@ -120,7 +120,7 @@ const browser = await chromium.launch({
 try {
   const cases = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), cases);
-  const reference = { ...choicePopupReactReference, viewport, browser: browser.version(), repeat: 2 };
+  const reference = { ...antDesignReactReference, viewport, browser: browser.version(), repeat: 2 };
   writeFileSync(output, JSON.stringify({ reference, cases }, null, 2) + '\n');
 }
 finally {

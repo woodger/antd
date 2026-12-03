@@ -114,6 +114,8 @@
     italic
   }));
   let tooltip = $derived(typographyTooltip(clip.tooltip, edit.text ?? children));
+  // The trigger owns its raw open state even while the enabled text fits.
+  let hasEllipsisTooltip = $derived(enabled && (Boolean(tooltip.title) || tooltip.title === 0));
   let nativeMeasure = $derived(css && Boolean(tooltip.title));
   let truncated = $derived(enabled && (css ? nativeMeasure && nativeEllipsis : jsEllipsis));
   let ariaText = $derived(!ellipsis || css ? undefined :
@@ -365,8 +367,10 @@
       }
     }}>
     <TypographyEllipsis {text} {width} rows={clip.rows ?? 1} enableMeasure={enabled && !css}
-      {expanded} {placement} onEllipsis={onJsEllipsis} children={renderContent} /><TypographyTooltip target={nativeElement} title={tooltip.title} options={tooltip.options}
-      enabled={(Boolean(tooltip.title) || tooltip.title === 0) && truncated && !hoverActions} /><TypographyTooltip target={editButton} title={edit.tooltip === false ? undefined : editTitle} />
+      {expanded} {placement} onEllipsis={onJsEllipsis} children={renderContent} />{#if hasEllipsisTooltip}<TypographyTooltip
+      target={nativeElement} title={tooltip.title} options={tooltip.options}
+      enabled={truncated && !hoverActions} />{/if}<TypographyTooltip target={editButton}
+      title={edit.tooltip === false ? undefined : editTitle} />
     <TypographyTooltip target={copyButton} title={copyTitle} />
   </TypographyElement>
 {/if}

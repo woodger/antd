@@ -1,4 +1,4 @@
-// Verifies the official browser builds used for comparison of choice popup events.
+// Verifies the official browser builds used for comparisons with Ant Design React.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -8,7 +8,7 @@ import editor from '../../reference/ant-design-picker-editor-options-reference.j
 
 const { version, revision, archives, locale, timeZone } = keyboard.reference;
 const { dayjs: dayjsPin } = editor.reference;
-export const choicePopupReactReference = { version, revision, archives, dayjs: dayjsPin, locale, timeZone };
+export const antDesignReactReference = { version, revision, archives, dayjs: dayjsPin, locale, timeZone };
 
 /** Identifies the archive and executable bytes independently. */
 function digest(data) {
@@ -25,7 +25,7 @@ function readScript({ name, member, sha256, scriptSha256 }) {
 }
 
 /** Returns the verified source scripts in their browser load order. */
-export function loadChoicePopupReactScripts() {
+export function loadAntDesignReactScripts() {
   const [react, reactDOM, antd] = archives.map(readScript);
   const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
   assert.equal(digest(dayjs), dayjsPin.sha256);
