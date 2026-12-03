@@ -95,8 +95,11 @@ prevents the drag. A label, FormItem, `aria-label`, or
 units. Focus stays on the input, and its visible thumb
 displays a keyboard focus ring.
 
-`orientation` accepts `horizontal` or `vertical`. Set a height for
-a vertical Slider, for example `style="height: 160px"`. `min`
+`orientation` accepts `horizontal` or `vertical` and takes precedence over
+`vertical`. With `orientation` omitted, `vertical={true}` selects the vertical
+axis in both single and range mode. Semantic callbacks receive the supplied
+`orientation` and the resolved boolean `vertical`. Set a height for a vertical
+Slider, for example `style="height: 160px"`. `min`
 is at the bottom by default. `reverse` changes direction.
 In a horizontal RTL Slider, minimum is on the right, and
 `reverse` flips it back. RTL leaves vertical direction intact.
@@ -104,6 +107,8 @@ Arrow keys follow the layout: Right moves the thumb right
 and Up moves it up. In horizontal mode, Up increases the
 number. It supports light and dark themes, primary colors,
 compact mode, and `prefers-reduced-motion`.
+[React orientation measurements](../../../tests/reference/ant-design-slider-orientation.json) ·
+[Browser comparison](../../../tests/browser/slider/slider-orientation.spec.ts)
 
 `disabled` inherits from Form, FormItem, and ConfigProvider.
 `disabled=false` overrides inheritance. Disabled removes the

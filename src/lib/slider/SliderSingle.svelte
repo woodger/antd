@@ -6,6 +6,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { spaceOrientation } from '../space/space.engine';
   import {
     getSliderDirection,
     getSliderKeyValue,
@@ -61,6 +62,7 @@
     included = true,
     track,
     orientation: orientationProp,
+    vertical,
     autoFocus,
     reverse = false,
     keyboard = true,
@@ -132,7 +134,7 @@
   let interaction: Interaction | null = null;
   let destroyed = false;
   let blurCallbacks: Pick<SliderSingleProps, 'onblur' | 'onBlur'> = {};
-  let orientation = $derived(orientationProp ?? 'horizontal');
+  let orientation = $derived(spaceOrientation(orientationProp, vertical));
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
   let customPrefix = $derived(prefix !== 'ant-slider');
   const runtimeStyles = useRuntimeStyles();
@@ -161,7 +163,7 @@
   let resolvedDisabled = $derived(typeof mergedDisabled === 'boolean'
     ? mergedDisabled : mergedDisabled[0] ?? false);
   let semantics = $derived(sliderSemantics<SliderSingleProps>({
-    ...props, value, disabled: mergedDisabled
+    ...props, value, disabled: mergedDisabled, vertical: orientation === 'vertical'
   }, config.slider, classNames, semanticStyles));
   let classes = $derived(semantics.classNames);
   let styles = $derived(semantics.styles);

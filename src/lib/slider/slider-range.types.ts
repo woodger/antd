@@ -66,6 +66,8 @@ export interface SliderRangeProps extends Omit<
   /** Anyone shut-off point blocks editable and draggableTrack. */
   disabled?: boolean | readonly boolean[] | null;
   orientation?: 'horizontal' | 'vertical';
+  /** Selects the vertical axis when orientation is omitted. */
+  vertical?: boolean;
   reverse?: boolean;
   keyboard?: boolean;
   autoFocus?: boolean;
