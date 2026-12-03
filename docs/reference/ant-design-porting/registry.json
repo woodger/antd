@@ -33617,7 +33617,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/tour/TourCloseIcon.svelte",
+            "src/lib/icon/CloseOutlined.svelte",
             "tests/reference/ant-design-tour-icon-prefix.json",
             "tests/browser/fixtures/ant-design-tour-icon-prefix-capture.mjs",
             "tests/browser/tour/tour-icon-prefix.spec.ts",
@@ -33673,6 +33673,24 @@
             "docs/reference/components/switch.md"
           ],
           "note": "Two captures of Ant Design 6.6.8 cover canonical, shared RTL, and local component prefixes. The medium unchecked and small checked spinners match the loading SVG, namespace and semantic classes, muted or primary color, 16 px or 10.5 px size, and 2 px or 0.75 px offset. Renaming keeps the buttons and SVGs, and a nested provider resets the classes to anticon. Loading suppresses clicks, and the first enabled Enter emits change and click once each. The wrapper rotates once per second in both React motion preferences. Svelte uses a two-second cycle under reduced motion. Chromium verifies prebuilt styling and SSR verifies the CSP nonce."
+        },
+        {
+          "id": "tag-icon-prefix",
+          "title": "Inherited Tag close glyph and spacing for authored Tag and CheckableTag icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/CloseOutlined.svelte",
+            "src/lib/tag/Tag.svelte",
+            "src/lib/tag/CheckableTag.svelte",
+            "src/lib/tag/TagIcon.svelte",
+            "tests/reference/ant-design-tag-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-tag-icon-prefix-capture.mjs",
+            "tests/browser/tag/tag-icon-prefix.spec.ts",
+            "tests/package/tag/tag-icon-prefix.ssr.test.ts",
+            "docs/reference/components/tag.md"
+          ],
+          "note": "Two captures of Ant Design 6.6.8 cover canonical, shared RTL, and local component prefixes. The default close glyph uses the same outline, 10 px size and color. Authored glyphs keep their size and 7 px content gap, including bare 18 by 16 px SVGs with the source alignment under a global reset. Icon prefix updates keep the close control, focus and glyph, and support the nested anticon reset. The native close button retains a 20 px minimum hit area and supports canceled and confirmed close. CheckableTag still toggles from Space. Browser checks cover prebuilt styles and package SSR verifies decorative wrappers and the CSP nonce."
         },
         {
           "id": "native-legacy-prefix-namespace",

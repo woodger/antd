@@ -23,6 +23,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Match the Popconfirm warning glyph and apply icon sizing and spacing in the configured namespace.
 - Apply the ConfigProvider icon prefix to the expired QRCode refresh glyph.
 - Apply the ConfigProvider icon prefix and upstream glyph to loading Switch controls.
+- Apply the ConfigProvider icon prefix to Tag icons and preserve authored SVG dimensions in Tag and CheckableTag.
 
 ### Fixed
 

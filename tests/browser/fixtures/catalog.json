@@ -815,6 +815,11 @@
     "root": "tag-close-fixture"
   },
   {
+    "id": "tag-icon-prefix",
+    "module": "./TagIconPrefixFixtures.svelte",
+    "root": "tag-icon-prefix-fixture"
+  },
+  {
     "id": "badge",
     "module": "./BadgeFixtures.svelte",
     "root": "badge-fixture"

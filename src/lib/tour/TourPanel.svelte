@@ -5,7 +5,7 @@
   import { hasTourContent, tourStyleText } from './tour.engine';
   import Button from '../button/Button.svelte';
   import TourContent from './TourContent.svelte';
-  import TourCloseIcon from './TourCloseIcon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
 
   let {
     info,
@@ -76,7 +76,7 @@
     {#if closable}
       <button type="button" onclick={() => info.onClose?.()}
         class={[`${prefixCls}-close`, classNames.close]} style={tourStyleText(styles.close)}
-        aria-label={closeLabel} {...pickCloseButtonAttributes(closable)}>{#if closable.closeIcon}<TourContent value={closable.closeIcon} />{:else}<TourCloseIcon class={`${prefixCls}-close-icon`} />{/if}</button>
+        aria-label={closeLabel} {...pickCloseButtonAttributes(closable)}>{#if closable.closeIcon}<TourContent value={closable.closeIcon} />{:else}<CloseOutlined class={`${prefixCls}-close-icon`} />{/if}</button>
     {/if}
     {#if hasTourContent(cover)}
       <div class={[`${prefixCls}-cover`, classNames.cover]} style={tourStyleText(styles.cover)}>

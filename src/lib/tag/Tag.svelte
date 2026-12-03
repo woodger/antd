@@ -13,7 +13,8 @@
   import { useWave } from '../wave/wave.svelte';
   import { connectWaveLink } from '../wave/wave.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
+  import TagIcon from './TagIcon.svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { TagProps, TagSemantic } from './tag.types';
@@ -299,16 +300,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ant-tag-icon {
-    box-sizing: border-box;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-  }
-  .ant-tag-icon :global(svg) {
-    max-width: 1em;
-    max-height: 1em;
-  }
   /* The native button needs explicit letter-spacing, which the upstream span inherits. */
   [data-ant-tag-close] {
     display: inline-flex;
@@ -323,6 +314,9 @@
     font: inherit;
     letter-spacing: inherit;
   }
+  [data-ant-tag-close][data-ant-tag-default-close] {
+    font-size: calc(var(--ant-font-size-icon) - var(--ant-line-width) * 2);
+  }
   [data-ant-tag-close]:focus-visible {
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: -2px;
@@ -334,13 +328,12 @@
 </style>
 
 {#snippet tagContent()}
-  {#if icon}<span
-    class={['ant-tag-icon anticon', contextClasses.icon, localClasses.icon]}
+  {#if icon}<TagIcon
+    {icon}
+    class={[contextClasses.icon, localClasses.icon]}
     style={untrack(() => iconStyle)}
-    {@attach iconStyles}
-    aria-hidden="true"
-    inert
-  >{@render icon()}</span>{/if}<span
+    attach={iconStyles}
+  />{/if}<span
     class={['ant-tag-content', icon && contextClasses.content, icon && localClasses.content]}
     style={untrack(() => icon ? contentStyle : undefined)}
     {@attach contentStyles}
@@ -351,6 +344,7 @@
     type="button"
     class={[`${prefix}-close-icon`, contextClasses.close, localClasses.close]}
     data-ant-tag-close=""
+    data-ant-tag-default-close={close.icon === undefined ? '' : undefined}
     style={untrack(() => closeStyle)}
     {@attach closeStyles}
     disabled={blocked}
@@ -361,7 +355,7 @@
     aria-disabled={'aria-disabled' in close.attributes
       ? close.attributes['aria-disabled'] : blocked || undefined}
     {@attach connectClose}
-  ><span aria-hidden="true" inert>{#if typeof close.icon === 'function'}{@render close.icon()}{:else if close.icon === undefined}<Icon name="close" />{:else if typeof close.icon !== 'boolean'}{close.icon ?? ''}{/if}</span></button>{/if}
+  ><span aria-hidden="true" inert>{#if typeof close.icon === 'function'}{@render close.icon()}{:else if close.icon === undefined}<CloseOutlined />{:else if typeof close.icon !== 'boolean'}{close.icon ?? ''}{/if}</span></button>{/if}
 {/snippet}
 
 <!-- Explicit a and span branches keep the SSR root in place during hydration and preserve focus. -->

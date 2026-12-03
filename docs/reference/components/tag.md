@@ -212,6 +212,13 @@ in the pinned upstream. `prefixCls` neither becomes an HTML attribute
 nor renames CSS variables. The internal content and icon wrappers
 and native dark class are preserved.
 
+The default close graphic uses `CloseOutlined` in the nearest provider's
+`iconPrefixCls` and keeps the native close button's hit area. Tag and
+CheckableTag use that namespace on their decorative icon wrappers.
+Authored SVGs keep their dimensions. A bare SVG uses middle alignment
+with a `0.2em` block-end margin, including under a global `svg` reset.
+[React icon measurements](../../../tests/reference/ant-design-tag-icon-prefix.json)
+
 A custom prefix uses a template of 90 upstream CSS rules. It is
 emitted in the SSR head and updates with props. Prefix changes
 keep the root, close control, and group items mounted. Removing or
