@@ -65,6 +65,7 @@
   let resolvedOrientation = $derived(spaceOrientation(orientation, vertical));
   let controlId = $derived(id ?? field?.id ?? `ant-radio-group-${generatedId}`);
   let nativeName = $derived(name ?? field?.name ?? `ant-radio-name-${generatedId}`);
+  let previousName = untrack(() => nativeName);
   let selected = $derived(value ?? (useDefault ? initialDefault : undefined));
   let items = $derived(getRadioOptions(options ?? []));
   let resolvedSize = $derived(size ?? config.componentSize);
@@ -86,6 +87,9 @@
     get name() {
       return nativeName;
     },
+    get formFieldId() {
+      return field?.id;
+    },
     get disabled() {
       return resolvedDisabled;
     },
@@ -106,12 +110,32 @@
     prepareSelection
   });
 
+  $effect(() => {
+    const currentName = nativeName;
+    if (currentName === previousName) {
+      return;
+    }
+
+    previousName = currentName;
+    // A list move can briefly give two radio groups the same name while the DOM updates.
+    // Once the names settle, restore selection from the typed value of each renamed field.
+    if (name == null && field?.name !== undefined) {
+      untrack(() => syncMembers(selected));
+    }
+  });
+
   onDestroy(() => {
     alive = false;
     members.clear();
     for (const reset of resets)
       clearTimeout(reset);
   });
+
+  function syncMembers(selection: Value | undefined) {
+    for (const [input, optionValue] of members) {
+      input.checked = optionValue === selection;
+    }
+  }
 
   function prepareSelection(next: Value, event: RadioChangeEvent<Value>) {
     const option = items.find(item => item.value === next);
@@ -138,7 +162,7 @@
       // Restore a rejected native activation. Member values retain their original types.
       const accepted = selected;
       if (accepted !== next) {
-        for (const [input, optionValue] of members) input.checked = optionValue === accepted;
+        syncMembers(accepted);
       }
     };
   }

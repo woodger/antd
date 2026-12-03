@@ -5,6 +5,7 @@ interface CheckboxGroupContext<Value extends CheckboxGroupValue = CheckboxGroupV
   readonly value: readonly Value[];
   readonly defaultValue: readonly Value[];
   readonly name?: string;
+  readonly formFieldId?: string;
   readonly form?: string | null;
   readonly disabled: boolean;
   register(input: HTMLInputElement, value: Value): () => void;

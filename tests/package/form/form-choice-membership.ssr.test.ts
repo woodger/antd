@@ -25,3 +25,16 @@ it('renders Checkbox and Radio wrapper classes through the matching FormItem lay
 
   expect(result).toEqual(reference.react);
 });
+
+it('assigns group field ids once and keeps the ids of independently named child fields', () => {
+  const { body } = render(FormChoiceMembershipFixtures);
+  const fields = Array.from(body.matchAll(/<(fieldset|input)\b[^>]*\sid="(group-fields_[^"]+)"/g),
+    ([, tag, id]) => [tag, id]);
+
+  expect(fields).toEqual([
+    ['fieldset', 'group-fields_choices_flags'],
+    ['input', 'group-fields_choices_flag'],
+    ['fieldset', 'group-fields_choices_tone'],
+    ['input', 'group-fields_choices_radio']
+  ]);
+});

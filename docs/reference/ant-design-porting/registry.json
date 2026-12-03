@@ -7502,7 +7502,7 @@
           "evidence": [
             "docs/reference/theme-context.md"
           ],
-          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API. Вложенные Form NamePath остаются отдельным пробелом."
+          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API."
         },
         {
           "id": "source-wave",
@@ -10864,6 +10864,25 @@
           "note": "Eighteen server-rendered Ant Design 6.6.8 cases cover standalone controls, named and nameless styled items, standalone and nested noStyle fields, and hidden noStyle items. The earlier Svelte build gave standalone noStyle controls a styled item class. The wrappers now follow FormItem layout context. Browser checks also switch the global prefix and verify the same named, checked, focused checkbox input remains mounted."
         },
         {
+          "id": "choice-control-name-path",
+          "title": "CheckboxGroup and RadioGroup in nested FormList fields",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/checkbox/Checkbox.svelte",
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "src/lib/radio/Radio.svelte",
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/fixtures/FormChoicePathsFixture.svelte",
+            "tests/browser/fixtures/ant-design-form-choice-paths-capture.mjs",
+            "tests/reference/ant-design-form-choice-paths-observation.json",
+            "tests/browser/form/form-choice-paths.spec.ts",
+            "tests/package/form/form-choice-membership.ssr.test.ts"
+          ],
+          "note": "The FormItem control adapter connects authored and options-based groups at a list path. Eight steps from two Ant Design 6.6.8 runs cover typed values and callback order, external writes, row movement, exact-path reset, and submission. The fieldset owns the field ID and SSR preserves the ID of a separately named child field. Native FormData uses the full path. The React move frame shows a cleared radio with its value still selected in the store. Svelte restores checked state after the inherited native names change. The browser check also activates the FormItem label and verifies input focus."
+        },
+        {
           "id": "rule-transform",
           "title": "ValidationRule.transform: значение для отдельного правила",
           "state": "supported",
@@ -12949,7 +12968,7 @@
           "evidence": [
             "docs/reference/theme-context.md"
           ],
-          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API. Вложенные Form NamePath остаются отдельным пробелом."
+          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API."
         },
         {
           "id": "source-wave",

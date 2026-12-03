@@ -79,6 +79,9 @@
     get name() {
       return name ?? field?.name;
     },
+    get formFieldId() {
+      return field?.id;
+    },
     get form() {
       return attributes.form;
     },

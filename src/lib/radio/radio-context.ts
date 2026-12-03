@@ -5,6 +5,7 @@ interface RadioGroupContext<Value extends RadioValue = RadioValue> {
   readonly value: Value | undefined;
   readonly defaultValue: Value | undefined;
   readonly name: string;
+  readonly formFieldId?: string;
   readonly disabled: boolean;
   readonly required: boolean;
   readonly optionType?: 'default' | 'button';

@@ -56,6 +56,8 @@
       ? group.disabled || Boolean(props.disabled)
       : props.disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
+  let fieldId = $derived(field?.id);
+  let inputId = $derived(props.id ?? (fieldId === group?.formFieldId ? undefined : fieldId));
   let nativeGroup = $derived({ name: group?.name ?? props.name ?? field?.name, form: props.form });
   let info = $derived({ props: {
     ...props,
@@ -269,7 +271,7 @@
       bind:this={() => control, setControl}
       type="radio"
       class={`${prefix}-input`}
-      id={props.id ?? field?.id}
+      id={inputId}
       name={nativeGroup.name}
       form={nativeGroup.form}
       value={String(value)}

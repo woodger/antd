@@ -60,6 +60,9 @@ aria-label, or aria-labelledby. A validation error or label activation focuses
 the first available option. An empty group can receive focus without an extra
 Tab stop.
 
+For a nested path, connect the group through the [FormItem control snippet](../forms.md#control-adapters).
+The fieldset owns the FormItem ID and options can supply their own IDs.
+
 Nonempty normalized options take priority over children. Empty options leave the
 snippet, including Checkbox inside Row, Col, or other containers.
 

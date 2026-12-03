@@ -58,6 +58,8 @@
     && group!.defaultValue.includes(groupValue) : initialDefault);
   let resolvedDisabled = $derived(Boolean(group?.disabled || (props.disabled ?? group?.disabled
     ?? field?.disabled ?? form?.disabled ?? config.componentDisabled)));
+  let fieldId = $derived(field?.id);
+  let inputId = $derived(props.id ?? (fieldId === group?.formFieldId ? undefined : fieldId));
   let nativeName = $derived(inGroup ? group?.name : props.name ?? field?.name);
   let nativeForm = $derived(props.form ?? (inGroup ? group?.form : undefined));
   let info = $derived({
@@ -235,7 +237,7 @@
     style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input {...attributes} bind:this={() => control, setControl} type="checkbox" class={`${prefix}-input`}
-      id={props.id ?? field?.id} name={nativeName} form={nativeForm}
+      id={inputId} name={nativeName} form={nativeForm}
       value={typeof value === 'boolean' ? String(value) : value} defaultChecked={resolvedDefault}
       bind:checked={() => resolvedChecked, next => { checked = next; }}
       bind:indeterminate={() => indeterminate ?? false, next => { indeterminate = next; }}

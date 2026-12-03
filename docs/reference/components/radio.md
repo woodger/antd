@@ -193,10 +193,13 @@ are preserved. These differ from React's arbitrary values, controlled
 state, and child Radio disabled precedence. Upstream Radio tokens
 and separate theme algorithms apply to Radio, RadioButton, and
 RadioGroup. Native-only themes keep their styling. Local and shared
-prefix CSS and Wave are included. React diagnostics and statics and
-nested Form `NamePath` support remain pending. The additional
+prefix CSS and Wave are included. React diagnostics and statics remain pending. The additional
 fixture is `?fixture=radio-features`. [Browser tests](../../../tests/browser/radio/radio-features.spec.ts) ·
 [Package SSR tests](../../../tests/package/radio/radio-features.ssr.test.ts)
+
+Connect RadioGroup to a nested path through the [FormItem control snippet](../forms.md#control-adapters).
+The fieldset owns the FormItem ID. When a keyed FormList row moves, the inputs
+use the new path's native name and keep the row's selected value.
 
 `?fixture=radio-prefix` compares prefixes with the official UMD.
 [Browser test](../../../tests/browser/radio/radio-prefix.spec.ts)

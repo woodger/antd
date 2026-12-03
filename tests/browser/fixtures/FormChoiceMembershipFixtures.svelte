@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Checkbox, ConfigProvider, Form, FormItem, Radio, RadioButton } from '@woodger/antd';
+  import {
+    Checkbox, CheckboxGroup, ConfigProvider, Form, FormItem, Radio, RadioButton, RadioGroup
+  } from '@woodger/antd';
 
   const controls = ['checkbox', 'radio', 'radio-button'] as const;
   type Control = typeof controls[number];
@@ -43,6 +45,24 @@
           </FormItem>
         </section>
       {/each}
+    </Form>
+    <Form name="group-fields">
+      <FormItem name={['choices', 'flags']} htmlFor="group-fields_choices_flags">
+        <CheckboxGroup>
+          <Checkbox skipGroup>Same field</Checkbox>
+          <FormItem name={['choices', 'flag']} htmlFor="group-fields_choices_flag" noStyle>
+            <Checkbox skipGroup>Independent checkbox</Checkbox>
+          </FormItem>
+        </CheckboxGroup>
+      </FormItem>
+      <FormItem name={['choices', 'tone']} htmlFor="group-fields_choices_tone">
+        <RadioGroup>
+          <Radio>Group radio</Radio>
+          <FormItem name={['choices', 'radio']} htmlFor="group-fields_choices_radio" noStyle>
+            <Radio value="second">Independent radio</Radio>
+          </FormItem>
+        </RadioGroup>
+      </FormItem>
     </Form>
   </ConfigProvider>
 </div>

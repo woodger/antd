@@ -251,6 +251,16 @@ Editors sharing a path use the adapter of the editor that emitted the event.
 Validation requested by that editor checks the registered rules at the
 shared path. [React observations](../../tests/browser/fixtures/ant-design-form-control-adapters-observation.json)
 
+The same adapter works for `CheckboxGroup` and `RadioGroup` at nested paths.
+The fieldset owns the FormItem identifier and clicking the label focuses an
+available option. Options can have their own IDs, including through an
+independently named FormItem. In a keyed FormList move, events and native
+names follow the current index, and checked radios stay in sync with the form
+model after the inputs have been renamed. The React capture shows a radio
+losing its check during that move while its model value remains selected.
+[React observations](../../tests/reference/ant-design-form-choice-paths-observation.json) ·
+[Browser test](../../tests/browser/form/form-choice-paths.spec.ts)
+
 ## Conditional rendering
 
 A `Form` can receive a named `render` snippet. It supplies the live

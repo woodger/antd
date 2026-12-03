@@ -214,6 +214,11 @@
     "root": "form-choice-membership-fixture"
   },
   {
+    "id": "form-choice-paths",
+    "module": "./FormChoicePathsFixture.svelte",
+    "root": "form-choice-paths-fixture"
+  },
+  {
     "id": "form-item-row",
     "module": "./FormItemRowFixtures.svelte",
     "root": "form-item-row-fixture"
