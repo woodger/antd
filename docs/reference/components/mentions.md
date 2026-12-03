@@ -250,7 +250,8 @@ leaves change callbacks idle. [React editor measurements](../../../tests/browser
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)
 · [SSR and type tests](../../../tests/package/mentions/mentions.ssr.test.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon, disabled }`. Clearing
+`allowClear` accepts a boolean or `{ clearIcon, disabled }`. The icon can
+contain text, numbers, snippets, and nested readonly arrays. Clearing
 calls change with `''` and then `onClear`. The built-in clear glyph uses
 `ConfigProvider.iconPrefixCls`. Updating the namespace keeps the focused
 editor, caret, and open loading row. [React measurements](../../../tests/reference/ant-design-mentions-loading.json)

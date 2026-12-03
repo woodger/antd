@@ -8372,6 +8372,21 @@
           "note": "Dayjs|null, строгий формат/массив форматов, defaultValue, open, pickerValue, onChange(value,dateString), date/month/year/decade навигация панели, min/max/disabledDate, native name. Picker выбора только date; дополнительные picker modes отдельно."
         },
         {
+          "id": "composed-affixes",
+          "title": "Composed date picker affixes, range separators, and navigation icons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-input-affix-content-capture.mjs",
+            "tests/reference/ant-design-input-affix-content.json",
+            "tests/browser/input/input-affix-content.spec.ts",
+            "tests/package/input/input-affix-content.ssr.test.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 runs cover nested prefix, suffixIcon, allowClear.clearIcon, range separator, all four navigation icons, and removeIcon. They verify date selection in the next month, clear and removal callbacks, and the focused range draft through a live content replacement. SSR checks zero and false separators. Strict hydration retains the original range editor and prefix. The native date range keeps its existing decorative string separator and direct snippet rendering."
+        },
+        {
           "id": "presets-preview",
           "title": "Single presets и hover preview",
           "state": "supported",
@@ -11741,6 +11756,20 @@
           "note": "Two matching Ant Design 6.6.8 captures verify nested formatter content, including a visible zero, with the native maximum and a custom soft-limit strategy. Svelte passes live InputCountInfo to each snippet. Editing retains the native control, focus, selection, callbacks, and FormData. Package SSR and strict hydration both render the authored fragments."
         },
         {
+          "id": "composed-affixes",
+          "title": "Composed Input prefixes, suffixes, and control content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-input-affix-content-capture.mjs",
+            "tests/reference/ant-design-input-affix-content.json",
+            "tests/browser/input/input-affix-content.spec.ts",
+            "tests/package/input/input-affix-content.ssr.test.ts",
+            "docs/reference/components/input.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 runs cover nested Input and Input.Password affixes, Input and TextArea clear icons, the password icon renderer, and both an inherited Input.Search icon and a local composed button label. Replacing content retains the focused field, draft and selection. Native controls report clear, visibility and search through their existing callbacks. SSR and strict hydration retain the authored prefix around the current editor."
+        },
+        {
           "id": "input-css-objects",
           "title": "CSS objects in Input family styles",
           "state": "supported",
@@ -12897,6 +12926,18 @@
             "docs/reference/components/mentions.md"
           ],
           "note": "Two Ant Design 6.6.8 captures per profile cover canonical LTR and local RTL. The clear glyph uses CloseCircleFilled with the live icon prefix. The 14 px small Spin shows four dots in the theme's primary color and accepts the provider indicator on the open row. Both implementations retain the editor, caret, clear SVG and loading row while renaming icons, block Enter during loading, and emit the same search, selection and clear callbacks. The Svelte clear button uses the text-quaternary token. The raw React clear fill is black in these captures. The Svelte list uses aria-busy and its disabled loading option owns the decorative Spin. SSR verifies the icon prefix and nonce on a timer-free closed field. Chromium checks prebuilt CSS with runtime icon styles disabled."
+        },
+        {
+          "id": "composed-clear-content",
+          "title": "Composed Mentions clear icon",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-input-affix-content.json",
+            "tests/browser/input/input-affix-content.spec.ts",
+            "tests/package/input/input-affix-content.ssr.test.ts"
+          ],
+          "note": "The shared InputAllowClear type accepts nested arrays. A provider clear icon renders the authored fragments in order on the server and during a live update. The same action clears the native value and invokes onClear as in the two Ant Design 6.6.8 runs."
         },
         {
           "id": "render-empty",
@@ -16319,6 +16360,19 @@
             "tests/browser/picker/time-picker.spec.ts"
           ],
           "note": "Общий SinglePicker без изменения текущих DatePicker contracts. Draft, owner и pickerValue независимы; пустой input не получает now/defaultOpenValue автоматически. Переходы rc-picker: panel intermediate, Tab/Enter/OK, Escape/close; onOk перед change, Calendar info={}, clear onChange(null,null). Now/presets применяются сразу."
+        },
+        {
+          "id": "composed-affixes",
+          "title": "Composed TimePicker and TimeRangePicker affixes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-input-affix-content.json",
+            "tests/browser/input/input-affix-content.spec.ts",
+            "tests/package/input/input-affix-content.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 runs verify nested prefixes, inherited clock and clear icons, and the inherited range separator. Visible content, native values and clear callbacks match after a live provider update. The shared picker renderers provide the same composed slots on the server."
         },
         {
           "id": "columns-format",

@@ -127,8 +127,12 @@ CSS object replaces its popup slot and leaves the other slots inherited.
 `ConfigProvider.iconPrefixCls` sets the namespace for the built-in clock and
 clear icons and the range separator. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
 
-Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-and renderExtraFooter accept Svelte snippets. `renderExtraFooter(mode)`
+Prefix, suffixIcon, and allowClear.clearIcon accept text, numbers, snippets,
+and nested readonly arrays. TimeRangePicker uses the shared RangePicker
+separator settings. [RangePicker separator](range-picker.md)
+
+CellRender, panelRender, and renderExtraFooter accept Svelte snippets.
+`renderExtraFooter(mode)`
 receives the current panel mode, which is `time` for the standard time panel.
 The same argument is passed when the open panel is rendered on the server.
 A snippet may omit the parameter.

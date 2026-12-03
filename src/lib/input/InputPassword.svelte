@@ -7,6 +7,7 @@
   // editor.
   import { onDestroy, untrack } from 'svelte';
   import Input from './Input.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { createInputValue } from './input-value.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
@@ -238,7 +239,7 @@
       onmouseover={action === 'hover' ? handleVisibleChange : undefined}
     >
       {#if renderer}
-        {#if typeof icon === 'function'}{@render icon()}{:else if icon !== true && icon !== false}{icon ?? ''}{/if}
+        <RenderContent value={icon} />
       {:else}
         {@const glyph = visible ? 'eye' : 'eye-invisible'}
         <span class={prefixedIconClass(config.iconPrefixCls, glyph)} data-ant-input-password-glyph
@@ -249,7 +250,7 @@
         </span>
       {/if}
     </button>
-  {/if}{#if typeof suffix === 'function'}{@render suffix()}{:else if suffix !== true && suffix !== false}{suffix ?? ''}{/if}
+  {/if}<RenderContent value={suffix} />
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-password-prefix:${inputPrefix}:${componentPrefix}`} />{/if}<Input

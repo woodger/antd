@@ -3,6 +3,7 @@
   // excluded from keyboard navigation.
   import { onMount } from 'svelte';
   import type { DatePickerMultipleProps } from './date-picker.types';
+  import RenderContent from '../RenderContent.svelte';
   import { connectSelectTagOverflow } from '../select/select-tag-overflow.dom';
   import CloseOutlined from '../icon/CloseOutlined.svelte';
 
@@ -91,10 +92,9 @@
                 onmousedown={event => event.preventDefault()}
                 onclick={event => onRemove(tag.value, event)}
               >
-                {#if typeof removeIcon === 'function'}{@render removeIcon()}
-                {:else if removeIcon === true || removeIcon === undefined}
+                {#if removeIcon === true || removeIcon === undefined}
                   <CloseOutlined class="ant-svelte-picker-tag-remove-glyph" />
-                {:else if typeof removeIcon !== 'boolean'}{removeIcon}{/if}
+                {:else}<RenderContent value={removeIcon} />{/if}
               </button>
             {/if}
           </span>

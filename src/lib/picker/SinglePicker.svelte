@@ -2379,10 +2379,9 @@
       data-picker-clear class={`${prefix}-clear`}
       aria-label={actualLocale.clear}
       onclick={clearSelection}
-    >{#if typeof clearContent === 'function'}{@render clearContent()}
-    {:else if clearContent === null
+    >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
-    {:else if clearContent !== undefined}{clearContent}
+    {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
 {/snippet}{#snippet pickerSuffix()}
@@ -2392,7 +2391,9 @@
       style={semantic?.styles.suffix}
       aria-hidden="true"
     >
-      {#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}<OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}
+      {#if suffixContent === undefined || suffixContent === true}
+        <OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+      {:else}<RenderContent value={suffixContent} />{/if}
     </span>
   {/if}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
@@ -2427,8 +2428,7 @@
     <div
       class={[`${prefix}-prefix`, semantic?.classes.prefix]}
       style={semantic?.styles.prefix}
-    >{#if typeof leadingContent === 'function'}{@render leadingContent()}
-      {:else if leadingContent !== true}{leadingContent}{/if}</div>
+    ><RenderContent value={leadingContent} /></div>
   {/if}
   {#if multipleOptions}
     <DatePickerSelectionTags

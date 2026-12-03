@@ -728,8 +728,8 @@ if the date request removed the field.
 ### Semantic styling and provider settings
 
 DatePicker and RangePicker accept `prefix`, `classNames`, and
-`styles`. `prefix` renders a string, number, or Snippet
-before the editor. `classNames` and `styles` support `root`,
+`styles`. `prefix` renders text, numbers, snippets, or nested readonly
+arrays before the editor. `classNames` and `styles` support `root`,
 `prefix`, `input`, `suffix`, and `popup` roles `root`, `header`,
 `body`, `content`, `item`, `footer`, and `container`. A string
 `popup` applies to `popup.root`. `style` and `styles` accept CSS
@@ -755,7 +755,8 @@ omitted setting. An explicit object, including `{}`, replaces
 the parent setting in full.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon }`. The local
+`allowClear` accepts a boolean or `{ clearIcon }`. The icon accepts the
+same content as `prefix`. The local
 value overrides the provider. When enabled, a local icon
 takes precedence and an omitted icon inherits. Clearing is
 enabled by default. The button retains an accessible name
@@ -765,13 +766,18 @@ DatePicker and RangePicker support `suffixIcon`. The local prop
 overrides `ConfigProvider.datePicker.suffixIcon`. `true` or
 `undefined` shows the calendar and Form feedback.
 `null`, `false`, and the empty string hide the entire suffix.
-A string, number including 0, or Snippet replaces the
-generated suffix and feedback. TimePicker and TimeRangePicker
+Text, a number including 0, a snippet, or a nested readonly array replaces
+the generated suffix and feedback. TimePicker and TimeRangePicker
 follow the same rules with a clock and
 `ConfigProvider.timePicker`. RangePicker uses shared
 `datePicker` configuration for the icon and `rangePicker`
 for existing `class`, `style`, `variant`, and `separator`.
 Suffix updates preserve the field and focus.
+
+`prevIcon`, `nextIcon`, `superPrevIcon`, and `superNextIcon` customize
+the calendar navigation buttons. These icons and `removeIcon` for multiple
+selections accept the same content as `prefix`.
+[React comparison and hydration](../../../tests/browser/input/input-affix-content.spec.ts)
 
 `ConfigProvider.iconPrefixCls` sets the namespace for the default calendar,
 clear, range separator, and multiple selection remove icons. The separator

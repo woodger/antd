@@ -81,8 +81,8 @@ showCount, including explicitly passed show:undefined. Both formatters receive
 receives the current formatter data. The counter adds no live region.
 [React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
-AllowClear accepts a boolean or { disabled, clearIcon }. The icon accepts a
-scalar or snippet. Omitted icon and disabled settings inherit
+AllowClear accepts a boolean or { disabled, clearIcon }. The icon accepts text,
+numbers, snippets, and nested readonly arrays. Omitted icon and disabled settings inherit
 ConfigProvider.textArea.allowClear. Explicit false disables clearing, and an
 object with disabled=false overrides context disabled. As upstream does, the
 button stays mounted with a hidden class for an empty, disabled, or readonly

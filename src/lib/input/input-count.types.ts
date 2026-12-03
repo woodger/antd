@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { RenderEmptyContent } from '../types';
 
 export interface InputCountInfo {
   value: string;
@@ -30,7 +31,7 @@ export interface InputCountConfig {
 /** Clear button settings; disabled hides the button by saving it in DOM. */
 export interface InputAllowClear {
   disabled?: boolean;
-  clearIcon?: string | number | false | null | Snippet;
+  clearIcon?: Exclude<RenderEmptyContent, true | undefined>;
 }
 
 export type InputShowCount = boolean | { formatter: InputCountFormatter; };

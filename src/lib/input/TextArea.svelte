@@ -3,6 +3,7 @@
   // textarea.
   import { onDestroy, tick, untrack } from 'svelte';
   import type { HTMLTextareaAttributes } from 'svelte/elements';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -570,9 +571,8 @@
           localClasses?.clear
         ]} style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
         onpointerdown={event => event.preventDefault()} onclick={handleClear}>
-        {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}
-        {:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
-        {:else}{clear.clearIcon || '✖'}{/if}
+        {#if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
+        {:else}<RenderContent value={clear.clearIcon || '✖'} />{/if}
       </button>{/if}{#if feedback.hasFeedback}<span class={`${componentPrefix}-textarea-suffix`}>{#if feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if counter.show}<span class={[
           `${componentPrefix}-data-count`,
           contextClasses?.count,

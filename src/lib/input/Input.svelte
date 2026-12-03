@@ -7,6 +7,7 @@
   // delegates to the same input.
   import { onDestroy, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -24,7 +25,7 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import type { InputProps, InputContent } from './input.types';
+  import type { InputProps } from './input.types';
   import Icon from '../icon/Icon.svelte';
 
   let {
@@ -423,9 +424,6 @@
   @media (prefers-reduced-motion: reduce) { input, [data-ant-input-affix] { transition: none; } }
 </style>
 
-{#snippet content(node: InputContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
-{/snippet}
 {#snippet control()}
   <input
     {...attributes}
@@ -550,7 +548,7 @@
             localClasses?.prefix
           ]}
         style={inlineStyleText(contextStyles?.prefix, localStyles?.prefix)}
-      >{@render content(prefix)}</span>{/if}
+      ><RenderContent value={prefix} /></span>{/if}
       {@render control()}
       {#if suffix || counter.show || clear || feedback.hasFeedback}
         <span
@@ -574,9 +572,8 @@
             style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
-            {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}
-            {:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
-            {:else}{clear.clearIcon || '✖'}{/if}
+            {#if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
+            {:else}<RenderContent value={clear.clearIcon || '✖'} />{/if}
           </button>{/if}{#if counter.show}<span
             class={[
                 `${componentPrefix}-show-count-suffix`,
@@ -586,7 +583,7 @@
               ]}
             style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
             <InputCountDisplay value={counter.content} info={counter.info} />
-          </span>{/if}{@render content(suffix)}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+          </span>{/if}<RenderContent value={suffix} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     </span>

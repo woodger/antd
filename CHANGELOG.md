@@ -44,6 +44,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept nested content in Masonry items.
 - Render composed descriptions and children in Spin.
 - Accept nested content from Input and TextArea count formatters.
+- Render composed affixes and icons in Input, Mentions, and the date and time pickers.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 

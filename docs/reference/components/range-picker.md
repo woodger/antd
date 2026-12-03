@@ -10,6 +10,11 @@ semantic classes and styles, the suffix icon, and clear settings from
 `ConfigProvider.datePicker`. Local `prefix`, `classNames`, and `styles` follow the
 shared picker rules. [DatePicker rules](date-picker.md#semantic-styling-and-provider-settings)
 
+`separator` accepts text, numbers, snippets, and nested readonly arrays.
+A null or omitted value uses `ConfigProvider.rangePicker.separator`, with
+the built-in arrow as the final fallback. Zero stays visible and `false`
+leaves the separator empty.
+
 ```svelte
 <script lang="ts">
   import dayjs from 'dayjs';

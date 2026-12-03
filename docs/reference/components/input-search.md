@@ -30,9 +30,11 @@ sequence stays with the original event through synchronous props updates.
 [React measurements](../../../tests/reference/ant-design-input-owner-reference.json) ·
 [Browser tests](../../../tests/browser/input/input-owner.spec.ts)
 
-Boolean enterButton shows a normal or primary icon button. A scalar provides text
-for a primary button. SearchIcon is inherited from inputSearch configuration, with
-a local prop taking precedence. Null and false hide the icon. A boolean enterButton
+Boolean enterButton shows a normal or primary icon button. Text, a number, or
+a nested readonly array sets the primary button's contents. SearchIcon accepts
+text, numbers, snippets, and nested readonly arrays. The local prop takes
+precedence over inputSearch configuration.
+Null and false hide the icon. A boolean enterButton
 uses locale.searchText for its accessible name. Text buttons are named from their
 content. Provide a custom button as a snippet with InputSearchButtonContext.
 

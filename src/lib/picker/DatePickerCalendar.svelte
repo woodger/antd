@@ -3,6 +3,7 @@
   // custom cells share the same mode.
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import { tick, untrack, type Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { createDatePickerEngine } from './date-picker.engine';
   import type {
     DatePickerCalendarMode, DatePickerPicker, DatePickerProps,
@@ -337,8 +338,7 @@
 </style>
 {#snippet navigationIcon(icon: InputContent | undefined, part: string)}
   {#if icon === undefined}<span class={`${prefixCls}-${part}-icon`}></span>
-  {:else if typeof icon === 'function'}{@render icon()}
-  {:else if typeof icon !== 'boolean'}{icon ?? ''}{/if}
+  {:else}<RenderContent value={icon} />{/if}
 {/snippet}
 {#snippet navigationButton(
   part: 'super-prev' | 'prev' | 'next' | 'super-next',

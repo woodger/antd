@@ -438,7 +438,10 @@
   let resolvedStatus = $derived((time ? time.status : status)
     ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let resolvedVariant = $derived(variantContext.variant);
-  let resolvedSeparator = $derived(separator ?? config.rangePicker?.separator);
+  let resolvedSeparator = $derived(separator ?? config.rangePicker?.separator ?? undefined);
+  let separatorAriaHidden = $derived(
+    resolvedSeparator === undefined || (!time && typeof resolvedSeparator === 'string')
+  );
   let dateSemantic = $derived.by(() => {
     const settings = config.datePicker;
     const providerStyle = config.rangePicker?.style;
@@ -2733,8 +2736,7 @@
     <div
       class={[`${prefix}-prefix`, semantic?.classes.prefix]}
       style={semantic?.styles.prefix}
-    >{#if typeof leadingContent === 'function'}{@render leadingContent()}
-      {:else if leadingContent !== true}{leadingContent}{/if}</div>
+    ><RenderContent value={leadingContent} /></div>
   {/if}
   <div bind:this={startField} class={[
       `${prefix}-input ${prefix}-input-start`,
@@ -2749,7 +2751,11 @@
       <input {...editorAttributes(0)} bind:this={nativeStart} {@attach maskInputs[0].attach} />
     {/if}
   </div>
-  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else}<span class={`${prefix}-separator`} aria-hidden={time && resolvedSeparator !== undefined ? undefined : 'true'}>{#if typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else if resolvedSeparator !== undefined}{resolvedSeparator}{:else}<OutlinedIcon name="swap-right" />{/if}</span>{/if}</div>
+  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}
+    {@render resolvedSeparator()}
+  {:else}<span class={`${prefix}-separator`} aria-hidden={separatorAriaHidden || undefined}>{#if resolvedSeparator === undefined}
+      <OutlinedIcon name="swap-right" />
+    {:else}<RenderContent value={resolvedSeparator} />{/if}</span>{/if}</div>
   <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
@@ -2771,7 +2777,9 @@
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
       style={semantic?.styles.suffix}
       aria-hidden="true"
-    >{#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}<OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}</span>
+    >{#if suffixContent === undefined || suffixContent === true}
+      <OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+    {:else}<RenderContent value={suffixContent} />{/if}</span>
   {/if}
   {#if clearEnabled && (time ? calendar : committed)
       .some((date, index) => (date || time && previewValue
@@ -2781,10 +2789,9 @@
       data-picker-clear class={`${prefix}-clear`}
       aria-label={lang.clear}
       onclick={clear}
-    >{#if typeof clearContent === 'function'}{@render clearContent()}
-    {:else if clearContent === null
+    >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
-    {:else if clearContent !== undefined}{clearContent}
+    {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
 </div><NoCompactStyle>{#key container.target}{#if container.present}
