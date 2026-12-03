@@ -15139,9 +15139,11 @@
             "tests/browser/fixtures/SliderTooltipFixtures.svelte",
             "tests/browser/fixtures/ant-design-slider-tooltip-reference.json",
             "tests/browser/slider/slider-tooltip.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
             "tests/package/slider/slider-tooltip.ssr.test.ts"
           ],
-          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
+          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. Three additional UMD traces cover attaching onOpenChange during a pending hover or leave with explicit and default triggers. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
         },
         {
           "id": "component-theme-tokens",

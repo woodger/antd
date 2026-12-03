@@ -192,7 +192,9 @@ its tooltip on hover, focus, and drag when `open` is omitted.
 delays govern requests. With delegated actions, Escape and an
 enabled outside dismissal request closure. A zero-delay hover can
 report both the pointer and compatibility mouse events. A delayed
-request uses the current `open` state when its timer fires.
+request reads the current `open` and `tooltip.onOpenChange` when its
+timer fires. The owner can install the listener during the delay.
+[Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
 `tooltip.afterOpenChange(next)` runs after the actual transition
 of a separate tooltip. A pinned range reports each thumb's

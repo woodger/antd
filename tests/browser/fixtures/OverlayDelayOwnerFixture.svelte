@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Dropdown, Popconfirm, Popover, Tooltip, TypographyParagraph,
-    type DropdownOpenChangeInfo
+    ConfigProvider, Dropdown, Popconfirm, Popover, Slider, Tooltip, TypographyParagraph,
+    type DropdownOpenChangeInfo, type SliderTooltipConfig
   } from '@woodger/antd';
   import {
     delayOwnerProfiles, delayOwnerSeconds, delayOwnerText, delayOwnerWidgets
@@ -32,6 +32,13 @@
     blurDelay: delayOwnerSeconds,
     classNames: { root: 'delay-owner-popup' },
     onOpenChange: makeListener(revision)
+  });
+  const sliderTooltip = $derived<SliderTooltipConfig>({
+    open,
+    trigger: profile.id === 'attach-default-hover' ? undefined : 'hover',
+    mouseEnterDelay: delayOwnerSeconds,
+    mouseLeaveDelay: delayOwnerSeconds,
+    onOpenChange: revision ? options.onOpenChange : undefined
   });
   const { nextOpen } = profile;
 
@@ -69,6 +76,14 @@
         mouseEnterDelay={profile.id === 'default-enter' ? undefined : delayOwnerSeconds}
         classNames={options.classNames} onOpenChange={options.onOpenChange}
         bind:open={() => open, () => {}} children={trigger} />
+    {:else if widget === 'slider'}
+      <div id="delay-slider" style="width: 350px">
+        {#if profile.action === 'slider-leave'}
+          <Slider range defaultValue={[25, 75]} tooltip={sliderTooltip} />
+        {:else}
+          <Slider defaultValue={25} tooltip={sliderTooltip} />
+        {/if}
+      </div>
     {:else}
       <Popconfirm {...options} bind:open={() => open, () => {}} children={trigger} />
     {/if}

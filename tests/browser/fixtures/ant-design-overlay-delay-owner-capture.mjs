@@ -67,6 +67,19 @@ async function mount(page, scripts, widget, profile) {
             id: 'delay-trigger', tabIndex: 0, style: { width: 128 }, ellipsis: { tooltip: props }
           }, text);
         }
+        if (widget === 'slider') {
+          const range = profile.action === 'slider-leave';
+          return h('div', { id: 'delay-slider', style: { width: 350 } }, h(antd.Slider, {
+            range,
+            defaultValue: range ? [25, 75] : 25,
+            tooltip: {
+              open,
+              trigger: profile.id === 'attach-default-hover' ? undefined : 'hover',
+              mouseEnterDelay: seconds, mouseLeaveDelay: seconds,
+              onOpenChange: revision ? props.onOpenChange : undefined
+            }
+          }));
+        }
 
         const button = h('button', { id: 'delay-trigger', type: 'button' }, 'Trigger');
         if (widget === 'dropdown') {
@@ -138,9 +151,11 @@ try {
   for (let run = 0; run < 2; run++) {
     const samples = [];
     for (const widget of delayOwnerWidgets) {
-      const profiles = widget === 'dropdown'
-        ? delayOwnerProfiles.filter(profile => profile.id === 'reopen' || profile.id === 'default-enter')
-        : delayOwnerProfiles.filter(profile => profile.id !== 'default-enter');
+      const profiles = delayOwnerProfiles.filter(profile => {
+        if (widget === 'slider') return profile.action.startsWith('slider-');
+        if (widget === 'dropdown') return profile.id === 'reopen' || profile.id === 'default-enter';
+        return !profile.action.startsWith('slider-') && profile.id !== 'default-enter';
+      });
       for (const profile of profiles) {
         samples.push(await capture(browser, scripts, widget, profile));
       }
