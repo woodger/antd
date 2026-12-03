@@ -8755,6 +8755,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/picker/date-picker.engine.ts",
             "src/lib/picker/picker-editor.model.svelte.ts",
             "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/RangePickerCore.svelte",
@@ -8764,7 +8765,7 @@
             "tests/browser/picker/picker-field-format.spec.ts",
             "tests/package/picker/picker-field-format.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent React captures cover 25 calendar and clock profiles with default, localized, long, masked, and callable formats. Calendar inputs reserve at least ten characters plus two. Measured Svelte widths match all five React width samples in the same Chromium viewport, including 179 px for a date and 348 px for a range. A first formatter callback forces readonly even when inputReadOnly=false. Live updates change the intrinsic width and rendered value while preserving the editor and focus. Strict hydration retains both server inputs, focus, and selection."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent React captures cover 38 calendar and clock profiles with default, localized, long, masked, and callable formats. Empty locale format strings use the active mode's default for single and range fields, including date, datetime, week, month, quarter, and year. The browser replay confirms typed dates and both range endpoints and preserves the focused range input when a local format changes to an empty string. Calendar inputs reserve at least ten characters plus two. Measured Svelte widths match all five React width samples in the same Chromium viewport, including 179 px for a date and 348 px for a range. A first formatter callback forces readonly even when inputReadOnly=false. Live updates change the intrinsic width and rendered value while preserving the editor and focus. Strict hydration retains both server inputs, focus, and selection."
         },
         {
           "id": "editor-key-down",

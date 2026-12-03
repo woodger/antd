@@ -7,7 +7,7 @@
       "version": "1.11.23",
       "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
     },
-    "browser": "158.0.8127.36",
+    "browser": "158.0.8127.88",
     "archives": [
       {
         "name": "react-18.3.1.tgz",
@@ -93,7 +93,9 @@
         "id": "date-time-localized",
         "owner": "date",
         "picker": "time",
-        "fieldTimeFormat": "HH [hours] mm"
+        "localeLang": {
+          "fieldTimeFormat": "HH [hours] mm"
+        }
       },
       "server": [
         {
@@ -780,6 +782,459 @@
       ],
       "width": null,
       "update": null
+    },
+    {
+      "profile": {
+        "id": "date-empty-locale-format",
+        "owner": "date",
+        "picker": "date",
+        "localeLang": {
+          "fieldDateFormat": ""
+        },
+        "edit": [
+          {
+            "endpoint": "start",
+            "text": "2024-09-17"
+          }
+        ]
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        }
+      ],
+      "width": null,
+      "update": null,
+      "edited": [
+        "2024-09-17"
+      ]
+    },
+    {
+      "profile": {
+        "id": "range-date-empty-locale-format",
+        "owner": "range",
+        "picker": "date",
+        "localeLang": {
+          "fieldDateFormat": ""
+        },
+        "edit": [
+          {
+            "endpoint": "start",
+            "text": "2024-09-17"
+          },
+          {
+            "endpoint": "end",
+            "text": "2024-09-21"
+          }
+        ]
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-19"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-15"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09-19"
+        }
+      ],
+      "width": null,
+      "update": null,
+      "edited": [
+        [
+          "2024-09-17",
+          "2024-09-21"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "id": "datetime-empty-locale-format",
+        "owner": "date",
+        "picker": "date",
+        "showTime": true,
+        "localeLang": {
+          "fieldDateTimeFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "initial": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-datetime-empty-locale-format",
+        "owner": "range",
+        "picker": "date",
+        "showTime": true,
+        "localeLang": {
+          "fieldDateTimeFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        },
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-19 17:45:29"
+        }
+      ],
+      "initial": [
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-15 12:34:56"
+        },
+        {
+          "size": "21",
+          "readOnly": false,
+          "text": "2024-09-19 17:45:29"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "week-empty-locale-format",
+        "owner": "date",
+        "picker": "week",
+        "localeLang": {
+          "fieldWeekFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-week-empty-locale-format",
+        "owner": "range",
+        "picker": "week",
+        "localeLang": {
+          "fieldWeekFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-38th"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "month-empty-locale-format",
+        "owner": "date",
+        "picker": "month",
+        "localeLang": {
+          "fieldMonthFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-month-empty-locale-format",
+        "owner": "range",
+        "picker": "month",
+        "localeLang": {
+          "fieldMonthFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-09"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "quarter-empty-locale-format",
+        "owner": "date",
+        "picker": "quarter",
+        "localeLang": {
+          "fieldQuarterFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-quarter-empty-locale-format",
+        "owner": "range",
+        "picker": "quarter",
+        "localeLang": {
+          "fieldQuarterFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024-Q3"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "year-empty-locale-format",
+        "owner": "date",
+        "picker": "year",
+        "localeLang": {
+          "fieldYearFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-year-empty-locale-format",
+        "owner": "range",
+        "picker": "year",
+        "localeLang": {
+          "fieldYearFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "2024"
+        }
+      ],
+      "width": null,
+      "update": null
+    },
+    {
+      "profile": {
+        "id": "range-localized-to-empty-format",
+        "owner": "range",
+        "localeLang": {
+          "fieldDateFormat": "DD/MM/YYYY"
+        },
+        "updateLocaleLang": {
+          "fieldDateFormat": ""
+        }
+      },
+      "server": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "15/09/2024"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "19/09/2024"
+        }
+      ],
+      "initial": [
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "15/09/2024"
+        },
+        {
+          "size": "12",
+          "readOnly": false,
+          "text": "19/09/2024"
+        }
+      ],
+      "width": null,
+      "update": {
+        "fields": [
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024-09-15"
+          },
+          {
+            "size": "12",
+            "readOnly": false,
+            "text": "2024-09-19"
+          }
+        ],
+        "sameEditor": true,
+        "focused": true,
+        "events": []
+      }
     }
   ]
 }

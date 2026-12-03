@@ -27,12 +27,23 @@ function readFields(page: Page) {
   );
 }
 
-for (const { profile, initial, update } of reference.samples) {
+for (const { profile, initial, update, edited } of reference.samples) {
   test(`Picker editor format matches the pinned React behavior for ${profile.id}`, async ({ page }) => {
     await page.goto(fixture + '?profile=' + profile.id);
     await page.addScriptTag({ type: 'module', url: client });
 
     await expect.poll(() => readFields(page)).toEqual(initial);
+    if (profile.edit) {
+      for (const { endpoint, text } of profile.edit) {
+        const editor = page.locator(`#format-${endpoint}`);
+        await editor.fill(text);
+        await expect(editor).not.toHaveAttribute('aria-invalid', 'true');
+        await editor.press('Enter');
+      }
+
+      expect(edited).toHaveLength(1);
+      await expect(page.locator('#format-changes')).toHaveText(JSON.stringify(edited));
+    }
     if (!update) return;
 
     const editor = page.locator('#format-start');

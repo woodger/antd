@@ -17,17 +17,22 @@
   const theme = { hashed: false, token: { motion: false } };
   let updated = $state(false);
   let events = $state<Array<[string] | [string, boolean]>>([]);
+  let changes = $state<(string | string[] | null)[]>([]);
   let picker = $derived(pickerMode(profile.picker));
   let format = $derived(resolveFormat(updated ? profile.update : profile.format));
-  let locale = $derived(profile.fieldTimeFormat
-    ? { lang: { fieldTimeFormat: profile.fieldTimeFormat } } : undefined);
+  let localeLang = $derived(updated ? profile.updateLocaleLang ?? profile.localeLang
+    : profile.localeLang);
+  let locale = $derived(localeLang ? { lang: localeLang } : undefined);
   let common = $derived({
     format,
     locale,
     inputReadOnly: profile.inputReadOnly,
     onOpenChange: (open: boolean) => events.push(['open', open]),
     onCalendarChange: () => events.push(['calendar']),
-    onChange: () => events.push(['change'])
+    onChange: (_value: unknown, text: string | string[] | null) => {
+      events.push(['change']);
+      changes.push(text);
+    }
   });
   const id = { start: 'format-start', end: 'format-end' };
 
@@ -83,5 +88,8 @@
     {/if}
   </div>
   <output id="format-events">{JSON.stringify(events)}</output>
+  {#if profile.edit}
+    <output id="format-changes">{JSON.stringify(changes)}</output>
+  {/if}
   <button id="format-update" type="button" onclick={() => { updated = true; }}>Update format</button>
 </ConfigProvider>

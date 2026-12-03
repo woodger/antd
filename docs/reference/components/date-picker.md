@@ -249,7 +249,9 @@ callback, or an object `{ format: 'YYYY-MM-DD', type: 'mask' }`.
 Without `type`, the object acts like a format string. A callback in the
 first position makes the editor read-only, including with
 `inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
-showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
+showTime to `YYYY-MM-DD HH:mm:ss`. An empty locale format uses the active
+mode's default for display and manual input in DatePicker and RangePicker.
+An explicit `format` takes precedence. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
 reverts on blur. With `preserveInvalidOnBlur`, the editor keeps that text
 and reports `aria-invalid="true"` for as long as it remains invalid.

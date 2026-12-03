@@ -10,10 +10,29 @@ const reference = JSON.parse(readFileSync(
 )).reference;
 const initial = '2024-09-15T12:34:56.789Z';
 const final = '2024-09-19T17:45:29.123Z';
+const startEdit = { endpoint: 'start', text: '2024-09-17' };
+const endEdit = { endpoint: 'end', text: '2024-09-21' };
+const dateEdits = { date: [startEdit], range: [startEdit, endEdit] };
+const emptyLocaleFormats = [
+  { picker: 'date', field: 'fieldDateFormat' },
+  { picker: 'date', field: 'fieldDateTimeFormat', showTime: true },
+  { picker: 'week', field: 'fieldWeekFormat' },
+  { picker: 'month', field: 'fieldMonthFormat' },
+  { picker: 'quarter', field: 'fieldQuarterFormat' },
+  { picker: 'year', field: 'fieldYearFormat' }
+].flatMap(({ picker, field, showTime }) => ['date', 'range'].map(owner => ({
+  id: `${owner === 'range' ? 'range-' : ''}${showTime ? 'datetime' : picker}-empty-locale-format`,
+  owner,
+  picker,
+  showTime,
+  localeLang: { [field]: '' },
+  edit: field === 'fieldDateFormat' ? dateEdits[owner] : undefined
+})));
 const profiles = [
   { id: 'date', owner: 'date', widths: true },
   { id: 'date-time', owner: 'date', picker: 'time' },
-  { id: 'date-time-localized', owner: 'date', picker: 'time', fieldTimeFormat: 'HH [hours] mm' },
+  { id: 'date-time-localized', owner: 'date', picker: 'time',
+    localeLang: { fieldTimeFormat: 'HH [hours] mm' } },
   { id: 'datetime', owner: 'date', showTime: true, widths: true },
   { id: 'week', owner: 'date', picker: 'week' },
   { id: 'month', owner: 'date', picker: 'month' },
@@ -35,7 +54,10 @@ const profiles = [
   { id: 'datetime-first-function', owner: 'date', showTime: true, format: ['@display', 'YYYY-MM-DD HH:mm:ss'] },
   { id: 'time-first-function', owner: 'time', format: ['@display', 'HH:mm:ss'], inputReadOnly: false, update: ['HH:mm', '@display'] },
   { id: 'time-range-last-function', owner: 'time-range', format: ['HH:mm', '@display'], update: '@display' },
-  { id: 'explicit-readonly', owner: 'date', inputReadOnly: true }
+  { id: 'explicit-readonly', owner: 'date', inputReadOnly: true },
+  ...emptyLocaleFormats,
+  { id: 'range-localized-to-empty-format', owner: 'range',
+    localeLang: { fieldDateFormat: 'DD/MM/YYYY' }, updateLocaleLang: { fieldDateFormat: '' } }
 ];
 
 /** Verifies bundle members against the earlier editor capture. */
@@ -88,10 +110,11 @@ try {
       const create = React.createElement;
       const host = document.createElement('div');
       const events = [];
+      const changes = [];
       const display = date => 'Review cutoff ' + date.format('YYYY-MM-DD HH:mm:ss');
 
       /** Supplies identical controlled values when the owner changes only the format. */
-      function makePicker(format) {
+      function makePicker(format, localeLang) {
         const options = {
           ...(profile.picker ? { picker: profile.picker } : {}),
           showTime: profile.showTime,
@@ -99,14 +122,15 @@ try {
           inputReadOnly: profile.inputReadOnly,
           value,
           id: dateRange ? { start: 'format-start', end: 'format-end' } : 'format-start',
-          locale: profile.fieldTimeFormat
-            ? { lang: { fieldTimeFormat: profile.fieldTimeFormat } }
-            : undefined,
+          locale: localeLang ? { lang: localeLang } : undefined,
           format: Array.isArray(format) ? format.map(item => item === '@display' ? display : item)
             : format === '@display' ? display : format,
           onOpenChange: open => events.push(['open', open]),
           onCalendarChange: () => events.push(['calendar']),
-          onChange: () => events.push(['change'])
+          onChange: (_, text) => {
+            events.push(['change']);
+            changes.push(text);
+          }
         };
         return create(ConfigProvider, { theme: { hashed: false, token: { motion: false } } },
           create(sources[profile.owner], options));
@@ -121,19 +145,41 @@ try {
         }));
       }
 
+      /** Uses the native value setter so React observes the same input and Enter as the replay. */
+      async function editField({ endpoint, text }) {
+        const editor = host.querySelector(`#format-${endpoint}`);
+        const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+        editor.focus();
+        await new Promise(requestAnimationFrame);
+        ReactDOM.flushSync(() => {
+          descriptor.set.call(editor, text);
+          const input = new InputEvent('input', { bubbles: true, data: text });
+          editor.dispatchEvent(input);
+        });
+        ReactDOM.flushSync(() => {
+          const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true });
+          editor.dispatchEvent(enter);
+        });
+        await new Promise(requestAnimationFrame);
+      }
+
       const parser = document.createElement('div');
-      parser.innerHTML = ReactDOMServer.renderToString(makePicker(profile.format));
+      const picker = makePicker(profile.format, profile.localeLang);
+      parser.innerHTML = ReactDOMServer.renderToString(picker);
       const server = readFields(parser);
       document.body.append(host);
       const root = ReactDOM.createRoot(host);
-      ReactDOM.flushSync(() => root.render(makePicker(profile.format)));
+      ReactDOM.flushSync(() => root.render(picker));
       const initialFields = readFields(host);
       const width = profile.widths ? host.firstElementChild.getBoundingClientRect().width : null;
       const original = host.querySelector('input');
       let update = null;
-      if (profile.update) {
+      if (profile.update || profile.updateLocaleLang) {
         original.focus();
-        ReactDOM.flushSync(() => root.render(makePicker(profile.update)));
+        const next = makePicker(profile.update ?? profile.format,
+          profile.updateLocaleLang ?? profile.localeLang);
+        ReactDOM.flushSync(() => root.render(next));
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
         update = {
@@ -143,10 +189,15 @@ try {
           events: [...events]
         };
       }
+      for (const step of profile.edit ?? []) {
+        await editField(step);
+      }
+      const edited = profile.edit ? changes : undefined;
       ReactDOM.flushSync(() => root.unmount());
       host.remove();
-      return { profile, server, initial: initialFields, width, update };
+      return { profile, server, initial: initialFields, width, update, edited };
     }, { profile, initial, final });
+    if (profile.edit) assert.equal(observation.edited.length, 1, profile.id);
     samples.push(observation);
   }
   writeFileSync(process.argv[2], JSON.stringify({
