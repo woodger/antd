@@ -43,6 +43,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept nested content in Empty illustrations, descriptions, and footers.
 - Accept nested content in Masonry items.
 - Render composed descriptions and children in Spin.
+- Accept nested content from Input and TextArea count formatters.
 - Support Slider's `vertical` prop in single and range mode.
 
 ### Fixed

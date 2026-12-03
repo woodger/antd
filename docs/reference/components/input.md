@@ -61,9 +61,12 @@ ShowCount and count use UTF-16 length by default and accept a custom strategy.
 Count.show overrides showCount. MaxLength is a native hard limit. Count.max is
 a soft limit that marks out-of-range values, with 0 disabling it. Only
 count.exceedFormatter truncates user input after IME completion, preserving
-selection. External values are kept intact. Formatter receives
-{ value, count, maxLength } and returns a scalar or a Snippet<[info]> through
-a function that returns the snippet. The counter adds no live region.
+selection. External values are kept intact. The formatter receives
+`{ value, count, maxLength }`. It can return text, a number, a
+`Snippet<[InputCountInfo]>`, or a nested readonly array. Each snippet receives
+the current formatter data. Boolean, null, and undefined entries render empty.
+The counter adds no live region.
+[React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
 OnChange receives a native Event proxy with a stable cloned input in target and
 currentTarget and the nativeEvent. An input event uses type=change, and clearing

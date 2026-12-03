@@ -16,6 +16,7 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import InputCountDisplay from './InputCountDisplay.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from './input-count.engine';
   import { inputChangeEvent } from './input-event.dom';
   import { createInputValue } from './input-value.svelte';
@@ -584,7 +585,7 @@
                 localClasses?.count
               ]}
             style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
-            {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
+            <InputCountDisplay value={counter.content} info={counter.info} />
           </span>{/if}{@render content(suffix)}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}

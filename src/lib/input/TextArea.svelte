@@ -12,6 +12,7 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import InputCountDisplay from './InputCountDisplay.svelte';
   import {
     textAreaCountInfo,
     textAreaExceedValue,
@@ -577,7 +578,7 @@
           contextClasses?.count,
           localClasses?.count
         ]} style={inlineStyleText(contextStyles?.count, localStyles?.count)}>
-        {#if typeof counter.content === 'function'}{@render counter.content(counter.info)}{:else if counter.content !== false && counter.content !== true}{counter.content}{/if}
+        <InputCountDisplay value={counter.content} info={counter.info} />
       </span>{/if}
     </span>
   </span>

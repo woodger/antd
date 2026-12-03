@@ -1,0 +1,145 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "initial": {
+    "slots": [
+      {
+        "text": "Count 0: 3 / 12 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "3 / 12"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀x",
+            "text": "units"
+          }
+        ],
+        "live": null
+      },
+      {
+        "text": "Count 0: 2 / 4 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "2 / 4"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀x",
+            "text": "units"
+          }
+        ],
+        "live": null
+      }
+    ],
+    "values": [
+      "😀x",
+      "😀x"
+    ],
+    "edits": ""
+  },
+  "afterInput": {
+    "slots": [
+      {
+        "text": "Count 0: 5 / 12 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "5 / 12"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀cat",
+            "text": "units"
+          }
+        ],
+        "live": null
+      },
+      {
+        "text": "Count 0: 2 / 4 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "2 / 4"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀x",
+            "text": "units"
+          }
+        ],
+        "live": null
+      }
+    ],
+    "values": [
+      "😀cat",
+      "😀x"
+    ],
+    "edits": "input:😀cat"
+  },
+  "afterArea": {
+    "slots": [
+      {
+        "text": "Count 0: 5 / 12 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "5 / 12"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀cat",
+            "text": "units"
+          }
+        ],
+        "live": null
+      },
+      {
+        "text": "Count 0: 5 / 4 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "5 / 4"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀y\nzz",
+            "text": "units"
+          }
+        ],
+        "live": null
+      }
+    ],
+    "values": [
+      "😀cat",
+      "😀y\nzz"
+    ],
+    "edits": "input:😀cat|area:😀y\nzz"
+  },
+  "inputEditor": {
+    "retained": true,
+    "focused": true,
+    "selection": [
+      2,
+      4,
+      "backward"
+    ]
+  },
+  "areaEditor": {
+    "retained": true,
+    "focused": true,
+    "selection": [
+      2,
+      4,
+      "backward"
+    ]
+  }
+}
