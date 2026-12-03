@@ -3,6 +3,7 @@ import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
 import { createServer } from 'vite';
 import source from '../../reference/ant-design-input-count-content.json' with { type: 'json' };
 import { expect, test } from '../test';
@@ -12,14 +13,21 @@ const html = '/select-components-hydration.html';
 const script = { type: 'module', url: '/input-count-content.client.ts' };
 const { version: _version, revision: _revision, ...expected } = source;
 
-test('Input and TextArea render composed formatter output on edit', async ({ page }) => {
+test('Input, TextArea, and Mentions render composed formatter output on edit', async ({ page }) => {
   await page.goto(html);
   await page.addScriptTag(script);
 
   expect(await observeCountContent(page)).toEqual(expected);
 });
 
-test('Input and TextArea hydrate the original native field and count nodes', async ({ page }) => {
+const hydrationCases = [
+  { field: 'area', count: '.composed-count strong', summary: '2 / 4' },
+  { field: 'mentions', count: '.rc-textarea-data-count strong', summary: '2 / 5' }
+] as const;
+type HydrationCase = (typeof hydrationCases)[number];
+
+/** Verifies that updating the counter after hydration keeps the original focused textarea. */
+async function hydrateCount(page: Page, profile: HydrationCase) {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-count-content-'));
   let server: Awaited<ReturnType<typeof createServer>> | undefined;
 
@@ -39,9 +47,9 @@ test('Input and TextArea hydrate the original native field and count nodes', asy
       node.innerHTML = markup.body;
     }, { head, body });
 
-    const field = root.getByRole('textbox', { name: 'TextArea with composed count', exact: true });
-    const count = root.locator('.composed-count strong').last();
-    await expect(count).toHaveText('2 / 4');
+    const field = root.locator(`textarea[name="${profile.field}"]`);
+    const count = root.locator(profile.count).last();
+    await expect(count).toHaveText(profile.summary);
     const originalCount = await count.elementHandle();
     const originalField = await field.elementHandle();
     await field.focus();
@@ -64,4 +72,10 @@ test('Input and TextArea hydrate the original native field and count nodes', asy
     await server?.close();
     await rm(cacheDir, { recursive: true, force: true });
   }
-});
+}
+
+for (const profile of hydrationCases) {
+  test(`The ${profile.field} editor and count nodes hydrate in place`, async ({ page }) => {
+    await hydrateCount(page, profile);
+  });
+}

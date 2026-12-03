@@ -24,6 +24,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getInlineZIndex, useZIndex } from '../popup/z-index-context.svelte';
+  import InputCountDisplay from '../input/InputCountDisplay.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from '../input/input-count.engine';
   import { createNativeTextareaValue } from '../input/textarea-value.svelte';
   import { mergeComponentSemantics } from '../style/semantic-style.engine';
@@ -929,11 +930,7 @@
         data-count={typeof content === 'string' ? content : undefined}
       >{@render editorControl()}<span class="rc-textarea-suffix">
         <span class="rc-textarea-data-count">
-          {#if typeof content === 'function'}
-            {@render content(counter.info)}
-          {:else if typeof content !== 'boolean'}
-            {content}
-          {/if}
+          <InputCountDisplay value={content} info={counter.info} />
         </span>
       </span></span>
     {:else}

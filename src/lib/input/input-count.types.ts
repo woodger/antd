@@ -16,7 +16,7 @@ export type InputCountContent =
   | readonly InputCountContent[];
 export type InputCountFormatter = (info: InputCountInfo) => InputCountContent;
 
-/** The general configuration of the counter is Input and TextArea; by default it considers UTF-16 units code. */
+/** Input, TextArea, and Mentions share this counter. It counts UTF-16 code units by default. */
 export interface InputCountConfig {
   /** Soft limit with exceedance indication; 0 removes the limit. In itself, the input does not trim. */
   max?: number;

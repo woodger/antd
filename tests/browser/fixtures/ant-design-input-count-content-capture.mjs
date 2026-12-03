@@ -1,4 +1,4 @@
-// Measures the authored count fragments using the published React Input and Input.TextArea.
+// Measures count fragments using the published React Input, Input.TextArea, and Mentions.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -44,6 +44,11 @@ function renderCountContent(target) {
           const value = event.target.value;
           setEdits(entries => [...entries, `area:${value}`]);
         }
+      }),
+      h(antd.Mentions, {
+        defaultValue: '😀z', maxLength: 12, name: 'mentions',
+        'aria-label': 'Mentions with composed count', count: { ...count, max: 5 },
+        onChange: value => setEdits(entries => [...entries, `mentions:${value}`])
       }),
       h('p', { 'data-count-edits': '' }, edits.join('|')));
   }

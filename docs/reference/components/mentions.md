@@ -203,8 +203,9 @@ removes the shadow node, ResizeObserver, frames, and listeners.
 omitted, the counter uses the native limit. `count.max: 0` disables the
 soft limit. The counter measures UTF-16 length by default.
 `count.strategy` replaces the count, and `count.show` accepts a flag or
-formatter. The formatter receives `{ value, count, maxLength }` and
-can return a Svelte Snippet with the same arguments.
+formatter. The formatter can return text, numbers, snippets, and nested
+readonly arrays. Every snippet receives the current `{ value, count, maxLength }`.
+[React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
 `count.exceedFormatter` transforms user input beyond `count.max`.
 IME keeps intermediate text until `compositionend`. After truncation,

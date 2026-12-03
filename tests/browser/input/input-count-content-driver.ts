@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 /** Reads the authored count nodes and the values submitted by the original editors. */
 function readCounts(form: HTMLFormElement) {
   const data = new FormData(form);
-  const slots = [...form.querySelectorAll('.composed-count')].map(slot => ({
+  const slots = [...form.querySelectorAll('.composed-count, .rc-textarea-data-count')].map(slot => ({
     text: slot.textContent,
     children: [...slot.children].map(node => ({
       tag: node.tagName,
@@ -15,7 +15,7 @@ function readCounts(form: HTMLFormElement) {
 
   return {
     slots,
-    values: [data.get('input'), data.get('area')],
+    values: [data.get('input'), data.get('area'), data.get('mentions')],
     edits: form.querySelector('[data-count-edits]')?.textContent
   };
 }
@@ -46,6 +46,7 @@ export async function observeCountContent(page: Page) {
   const form = page.locator('form[data-count-content]');
   const input = form.getByRole('textbox', { name: 'Input with composed count', exact: true });
   const area = form.getByRole('textbox', { name: 'TextArea with composed count', exact: true });
+  const mentions = form.locator('textarea[name="mentions"]');
   const initial = await form.evaluate(readCounts);
 
   const inputEditor = await edit(input, '😀cat');
@@ -54,5 +55,8 @@ export async function observeCountContent(page: Page) {
   const areaEditor = await edit(area, '😀y\nzz');
   const afterArea = await form.evaluate(readCounts);
 
-  return { initial, afterInput, afterArea, inputEditor, areaEditor };
+  const mentionsEditor = await edit(mentions, '😀one\ntwo');
+  const afterMentions = await form.evaluate(readCounts);
+
+  return { initial, afterInput, afterArea, afterMentions, inputEditor, areaEditor, mentionsEditor };
 }

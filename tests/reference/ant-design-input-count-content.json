@@ -34,11 +34,28 @@
           }
         ],
         "live": null
+      },
+      {
+        "text": "Count 0: 2 / 5 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "2 / 5"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀z",
+            "text": "units"
+          }
+        ],
+        "live": null
       }
     ],
     "values": [
       "😀x",
-      "😀x"
+      "😀x",
+      "😀z"
     ],
     "edits": ""
   },
@@ -75,11 +92,28 @@
           }
         ],
         "live": null
+      },
+      {
+        "text": "Count 0: 2 / 5 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "2 / 5"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀z",
+            "text": "units"
+          }
+        ],
+        "live": null
       }
     ],
     "values": [
       "😀cat",
-      "😀x"
+      "😀x",
+      "😀z"
     ],
     "edits": "input:😀cat"
   },
@@ -116,13 +150,88 @@
           }
         ],
         "live": null
+      },
+      {
+        "text": "Count 0: 2 / 5 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "2 / 5"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀z",
+            "text": "units"
+          }
+        ],
+        "live": null
       }
     ],
     "values": [
       "😀cat",
-      "😀y\nzz"
+      "😀y\nzz",
+      "😀z"
     ],
     "edits": "input:😀cat|area:😀y\nzz"
+  },
+  "afterMentions": {
+    "slots": [
+      {
+        "text": "Count 0: 5 / 12 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "5 / 12"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀cat",
+            "text": "units"
+          }
+        ],
+        "live": null
+      },
+      {
+        "text": "Count 0: 5 / 4 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "5 / 4"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀y\nzz",
+            "text": "units"
+          }
+        ],
+        "live": null
+      },
+      {
+        "text": "Count 0: 8 / 5 units",
+        "children": [
+          {
+            "tag": "STRONG",
+            "value": null,
+            "text": "8 / 5"
+          },
+          {
+            "tag": "SPAN",
+            "value": "😀one\ntwo",
+            "text": "units"
+          }
+        ],
+        "live": null
+      }
+    ],
+    "values": [
+      "😀cat",
+      "😀y\nzz",
+      "😀one\ntwo"
+    ],
+    "edits": "input:😀cat|area:😀y\nzz|mentions:😀one\ntwo"
   },
   "inputEditor": {
     "retained": true,
@@ -134,6 +243,15 @@
     ]
   },
   "areaEditor": {
+    "retained": true,
+    "focused": true,
+    "selection": [
+      2,
+      4,
+      "backward"
+    ]
+  },
+  "mentionsEditor": {
     "retained": true,
     "focused": true,
     "selection": [
