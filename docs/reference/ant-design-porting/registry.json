@@ -6155,6 +6155,21 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-select 1.10.1. Two matching captures cover 25 browser and SSR profiles and 77 live frames. showAction focus requests opening before onFocus for a standard, authored or replacement editor; the controlled owner can decline and empty or disabled controls remain closed. Initial pointer activation of a standard selector keeps both observed open requests. A replacement root can close on click after its focus opens. Native direct blur retains its existing close-before-public-blur order; authored and replacement handlers keep their deferred close. SSR consumes the prop without firing callbacks or opening the popup."
         },
         {
+          "id": "placeholder-content",
+          "title": "Renderable placeholders and custom editor text attributes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/reference/ant-design-select-placeholder.json",
+            "tests/browser/fixtures/ant-design-select-placeholder-capture.mjs",
+            "tests/browser/select/select-placeholder.spec.ts",
+            "tests/package/select/select-placeholder.ssr.test.ts"
+          ],
+          "note": "Two identical React 6.6.8 captures cover five AutoComplete profiles alongside the Select profiles. The built-in editor renders an element, nested content and zero, and restores the hint after clearing the query or selection. In React a replacement editor serializes an element hint as [object Object]. Svelte passes scalar text to native attributes and leaves visible markup to the replacement editor. The SSR, browser and strict hydration tests verify both editor paths and a live hint change on the built-in editor."
+        },
+        {
           "id": "editor-length",
           "title": "Inherited maxLength and native editor precedence",
           "state": "supported",

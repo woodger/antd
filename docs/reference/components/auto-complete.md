@@ -23,6 +23,12 @@ on search input and is skipped on selection. A free value passes an empty
 object as the second onChange argument. Clearing the value list passes undefined.
 The Svelte API omits the React option.props wrapper.
 
+`placeholder` accepts text, numbers, Snippets, and nested arrays of content.
+The built-in editor shows that content while empty. Text and numbers
+also supply the native attribute. A replacement editor owns its markup
+and can set its own text placeholder.
+[React placeholder measurements](../../../tests/reference/ant-design-select-placeholder.json)
+
 `AutoCompleteOption.style` accepts CSS text and CSS objects. The option
 style applies after `styles.popup.listItem`. A property set to `null`
 clears its inline declaration. The AutoComplete wrapper forwards

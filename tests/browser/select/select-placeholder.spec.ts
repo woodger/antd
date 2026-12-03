@@ -3,9 +3,10 @@ import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
 import reference from '../../reference/ant-design-select-placeholder.json' with { type: 'json' };
-import { readSelectPlaceholder } from '../select-placeholder-metrics';
+import { expectedNativePlaceholder, readSelectPlaceholder } from '../select-placeholder-metrics';
 import { expect, test } from '../test';
 
 const url = '/select-components-hydration.html';
@@ -13,8 +14,9 @@ const script = { type: 'module', url: '/select-placeholder.client.ts' };
 
 test.use({ locale: 'en-US', timezoneId: 'UTC' });
 
-for (const { profile, initial, interaction } of reference.cases) {
-  test(`Select matches the rendered React placeholder for ${profile.id}`, async ({ page }) => {
+for (const { profile, initial, inputPlaceholder, interaction } of reference.cases) {
+  const owner = profile.autocomplete ? 'AutoComplete' : 'Select';
+  test(`${owner} matches the rendered React placeholder for ${profile.id}`, async ({ page }) => {
     await page.goto(`${url}?profile=${profile.id}`);
     await page.addScriptTag(script);
     const host = page.locator('#placeholder-select');
@@ -22,13 +24,14 @@ for (const { profile, initial, interaction } of reference.cases) {
     const read = () => host.evaluate(readSelectPlaceholder);
 
     await expect.poll(read).toEqual(initial);
-    if (profile.content === 'text' || profile.content === 'zero') {
-      await expect(editor).toHaveAttribute('placeholder', initial.text);
+    const expected = expectedNativePlaceholder(profile.content, initial, inputPlaceholder);
+    if (expected === null) {
+      await expect(editor).not.toHaveAttribute('placeholder');
     }
     else {
-      await expect(editor).not.toHaveAttribute('placeholder');
-      await expect(host.locator('[data-placeholder-marker]')).toHaveCount(1);
+      await expect(editor).toHaveAttribute('placeholder', expected);
     }
+    await expect(host.locator('[data-placeholder-marker]')).toHaveCount(initial?.marker ? 1 : 0);
     if (!interaction) {
       return;
     }
@@ -46,10 +49,11 @@ for (const { profile, initial, interaction } of reference.cases) {
   });
 }
 
-test('Select hydrates a rich placeholder and updates it beside the same focused input', async ({ page }) => {
-  const sample = reference.cases.find(item => item.profile.id === 'single-element');
+/** Replays the server markup and checks which nodes survive hydration and the live update. */
+async function expectRichPlaceholderHydration(page: Page, id: string) {
+  const sample = reference.cases.find(item => item.profile.id === id);
   if (!sample) {
-    throw new Error('Missing rich Select placeholder profile');
+    throw new Error(`Missing rich placeholder profile ${id}`);
   }
 
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-select-placeholder-'));
@@ -94,4 +98,9 @@ test('Select hydrates a rich placeholder and updates it beside the same focused 
     await server?.close();
     await rm(cacheDir, { recursive: true, force: true });
   }
-});
+}
+
+for (const id of ['single-element', 'auto-complete-element']) {
+  test(`Hydrates and updates ${id} beside the same focused input`, ({ page }) =>
+    expectRichPlaceholderHydration(page, id));
+}

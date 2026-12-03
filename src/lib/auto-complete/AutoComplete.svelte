@@ -162,7 +162,9 @@
   const requestedPlacement = $derived(
     placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
   );
-  let { virtual, ...nativeAttributes } = $derived(attributes);
+  let { virtual, placeholder, ...nativeAttributes } = $derived(attributes);
+  let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
+    ? String(placeholder) : undefined);
   let editorTabIndex = $derived(Object.hasOwn(attributes, 'tabindex') ? attributes.tabindex : tabIndex);
   let editorMaxLength = $derived(Object.hasOwn(attributes, 'maxlength')
     ? attributes.maxlength : maxLength);
@@ -416,7 +418,7 @@
   let matchedWidth = $derived(popupMatchSelectWidth ?? config.popupMatchSelectWidth ?? true);
   let realVirtual = $derived(effectiveVirtual !== false && matchedWidth !== false);
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
-  let listLabel = $derived(attributes['aria-label'] ?? attributes.placeholder ?? config.locale.searchText);
+  let listLabel = $derived(attributes['aria-label'] ?? placeholderText ?? config.locale.searchText);
   const popupRootStyle = $derived(
     resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
@@ -1075,7 +1077,7 @@
       id: controlId,
       value: searchText,
       name: name ?? field?.name,
-      placeholder: attributes.placeholder,
+      placeholder: placeholderText,
       ...(maxLength !== undefined ? { maxlength: editorMaxLength } : {}),
       ...selectEditorAutofocusAttributes(editorAutoFocus),
       ...(tabIndex !== undefined ? { tabindex: editorTabIndex } : {}),
@@ -1322,7 +1324,7 @@
     void semantics;
     void resolvedSuffix;
     void displayLabel;
-    const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
+    const { tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       ...remaining } = nativeAttributes;
     const generated = { ...remaining,
       ...(localDirection !== undefined && remaining.dir === undefined ? { dir: localDirection } : {}),
@@ -1357,7 +1359,7 @@
       'aria-controls': visible ? `${controlId}_list` : undefined,
       'aria-activedescendant': visible ? `${controlId}_list_${active}` : undefined };
     const own = ownComponentProps(inputSlot);
-    const fallback = typeof inputSlot === 'object' ? { placeholder: attributes.placeholder } : {};
+    const fallback = typeof inputSlot === 'object' ? { placeholder: placeholderText } : {};
     const attrs = mergeSelectComponentAttributes<Record<string, unknown>>(
       {},
       { ...fallback, ...generated },
@@ -1372,7 +1374,7 @@
     return own && Object.hasOwn(own, 'style') ? Reflect.get(own, 'style') as SelectStyle | undefined : semantics.styles.input;
   }
   function componentDefaultRootAttributes() {
-    const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
+    const { tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       onpaste: _onpaste, oncompositionstart: _oncompositionstart, oncompositionend: _oncompositionend,
       ...remaining } = nativeAttributes;
     return { ...Object.fromEntries(Object.entries(remaining).filter(([key]) => !key.startsWith('aria-'))),
@@ -1665,9 +1667,7 @@
       {@attach popupStyle.attach}
       {@attach popupMotion.attach}
       {@attach portal}
-      aria-label={attributes['aria-label']
-          ?? attributes.placeholder
-          ?? config.locale.searchText}>
+      aria-label={listLabel}>
       <SelectPopupContent value={view.content} origin={menu} active={visible} isolate={Boolean(popupRender)} />
     </div>
   {/if}
@@ -1726,7 +1726,7 @@
           title={selectedTitle}><RenderContent value={displayLabel} /></div>
         {:else}<RenderContent value={displayLabel} />{/if}
       {:else}{@const placeholderStyle = createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))}{@const initialPlaceholderStyle = untrack(placeholderStyle.initialStyle)}<div data-ant-auto-complete-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
-          {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}>{attributes.placeholder}</div>
+          {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}><RenderContent value={placeholder} /></div>
       {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}

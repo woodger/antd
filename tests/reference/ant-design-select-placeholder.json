@@ -110,6 +110,75 @@
         "visible": true
       },
       "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-element",
+        "content": "element",
+        "autocomplete": true,
+        "interactive": true
+      },
+      "initial": {
+        "text": "Choice",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null,
+      "interaction": {
+        "searched": null,
+        "selected": null,
+        "cleared": {
+          "text": "Choice",
+          "marker": "em",
+          "visible": true
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "auto-complete-nodes",
+        "content": "nodes",
+        "autocomplete": true
+      },
+      "initial": {
+        "text": "0 Choice!",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-zero",
+        "content": "zero",
+        "autocomplete": true
+      },
+      "initial": {
+        "text": "0",
+        "marker": null,
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-authored-input",
+        "content": "element",
+        "autocomplete": true,
+        "authored": true
+      },
+      "initial": null,
+      "inputPlaceholder": "[object Object]"
+    },
+    {
+      "profile": {
+        "id": "auto-complete-authored-text",
+        "content": "text",
+        "autocomplete": true,
+        "authored": true
+      },
+      "initial": null,
+      "inputPlaceholder": "Choose value"
     }
   ]
 }

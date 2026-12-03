@@ -37,6 +37,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Reset Avatar icon margins in the configured icon namespace.
 - Apply the configured icon namespace to the positioned Badge spinner.
 - Accept snippets, numbers, and nested content in Select placeholders.
+- Render rich placeholder content in the standard AutoComplete editor.
 
 ### Fixed
 

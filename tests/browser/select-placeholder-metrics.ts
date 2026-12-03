@@ -11,3 +11,10 @@ export function readSelectPlaceholder(host: Element) {
     visible: getComputedStyle(hint).visibility !== 'hidden'
   };
 }
+
+/** Only scalar hints become native attributes. A replacement editor can supply its own text. */
+export function expectedNativePlaceholder(
+  content: string, hint: ReturnType<typeof readSelectPlaceholder>, sourceAttribute: string | null
+) {
+  return content === 'text' || content === 'zero' ? hint?.text ?? sourceAttribute : null;
+}

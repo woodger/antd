@@ -5,12 +5,13 @@
 </script>
 
 <script lang="ts">
-  import { ConfigProvider, Select, enUS, type RenderEmptyContent } from '@woodger/antd';
+  import { AutoComplete, ConfigProvider, Select, enUS, type RenderEmptyContent } from '@woodger/antd';
 
   let { profile }: { profile: SelectPlaceholderProfile; } = $props();
   const theme = { token: { motion: false } };
   const options = [{ value: 'alpha', label: 'Alpha' }, { value: 'beta', label: 'Beta' }];
   const slot = { input: { element: 'input' } };
+  const allowClear = { label: 'Clear choice' };
   let updated = $state(false);
 
   const contents: Record<string, RenderEmptyContent> = {
@@ -30,8 +31,13 @@
 
 <ConfigProvider {theme} locale={enUS}>
   <div id="placeholder-select">
-    <Select {mode} {options} {placeholder} showSearch virtual={false}
-      allowClear={{ label: 'Clear choice' }} components={profile.authored ? slot : undefined} />
+    {#if profile.autocomplete}
+      <AutoComplete {options} {placeholder} {allowClear} showSearch virtual={false}
+        components={profile.authored ? slot : undefined} />
+    {:else}
+      <Select {mode} {options} {placeholder} {allowClear} showSearch virtual={false}
+        components={profile.authored ? slot : undefined} />
+    {/if}
   </div>
   <button type="button" onclick={() => { updated = true; }}>Update placeholder</button>
 </ConfigProvider>

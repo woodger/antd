@@ -1,4 +1,4 @@
-// Captures Select placeholders and input attributes through the pinned React component.
+// Captures Select and AutoComplete placeholder markup and input attributes from React.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -11,7 +11,12 @@ const profiles = [
   { id: 'tags-nodes', content: 'nodes', mode: 'tags', interactive: true },
   { id: 'authored-input', content: 'element', authored: true },
   { id: 'zero', content: 'zero' },
-  { id: 'text', content: 'text' }
+  { id: 'text', content: 'text' },
+  { id: 'auto-complete-element', content: 'element', autocomplete: true, interactive: true },
+  { id: 'auto-complete-nodes', content: 'nodes', autocomplete: true },
+  { id: 'auto-complete-zero', content: 'zero', autocomplete: true },
+  { id: 'auto-complete-authored-input', content: 'element', autocomplete: true, authored: true },
+  { id: 'auto-complete-authored-text', content: 'text', autocomplete: true, authored: true }
 ];
 const { version, revision } = antDesignReactReference;
 const browser = await chromium.launch({
@@ -32,7 +37,7 @@ try {
   const cases = [];
   for (const profile of profiles) {
     const root = await host.evaluateHandle((element, profile) => {
-      const { ConfigProvider, Select } = window.antd;
+      const { AutoComplete, ConfigProvider, Select } = window.antd;
       const { createElement } = window.React;
       const marker = createElement('em', { key: 'hint', 'data-placeholder-marker': '' }, 'Choice');
       const contents = {
@@ -54,8 +59,9 @@ try {
       }
 
       const root = window.ReactDOM.createRoot(element);
+      const Owner = profile.autocomplete ? AutoComplete : Select;
       const component = createElement(ConfigProvider, { theme: { token: { motion: false } } },
-        createElement(Select, props));
+        createElement(Owner, props));
       window.ReactDOM.flushSync(() => root.render(component));
       return root;
     }, profile);
@@ -80,7 +86,7 @@ try {
   }
 
   writeFileSync(process.argv[2], JSON.stringify({ version, revision, cases }, null, 2) + '\n');
-  console.log(`Captured ${cases.length} React Select placeholder profiles.`);
+  console.log(`Captured ${cases.length} React placeholder profiles.`);
 }
 finally {
   await browser.close();

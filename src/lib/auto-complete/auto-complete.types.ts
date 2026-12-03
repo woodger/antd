@@ -95,6 +95,7 @@ export interface AutoCompleteProps<
   | 'defaultValue'
   | 'size'
   | 'children'
+  | 'placeholder'
   | 'onchange'
   | 'onselect'
   | 'oninput'
@@ -110,6 +111,8 @@ export interface AutoCompleteProps<
   prefixCls?: string;
   /** Replaces the entire field or just the editor. children takes precedence over components.input. */
   components?: SelectComponents<RootElement, EditorElement>;
+  /** Visible hint for the built-in editor. Text and numbers also supply the native attribute. */
+  placeholder?: RenderEmptyContent;
   /** Affix content. Falsy scalars, including 0, produce no node. */
   prefix?: RenderEmptyContent;
   suffix?: SelectRenderNode<SelectSuffixInfo>;
