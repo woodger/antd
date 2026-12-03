@@ -41,6 +41,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept nested snippets, scalars, and booleans in AutoComplete and Mentions empty suggestions.
 - Render composed titles, descriptions, and icons in Steps and Timeline.
 - Accept nested content in Empty illustrations, descriptions, and footers.
+- Accept nested content in Masonry items.
 - Support Slider's `vertical` prop in single and range mode.
 
 ### Fixed

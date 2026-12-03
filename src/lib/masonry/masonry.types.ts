@@ -1,9 +1,10 @@
 import type { Snippet } from 'svelte';
 import type { GridGutter, GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type MasonryKey = string | number;
-export type MasonryContent = string | number | boolean | null | Snippet;
+export type MasonryContent = Exclude<RenderEmptyContent, undefined>;
 
 /** The data of one cell; the key should be unique after converting into a string. */
 export interface MasonryItemType<Data = unknown> {

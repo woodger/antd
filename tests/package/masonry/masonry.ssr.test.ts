@@ -7,13 +7,21 @@ import MasonryFixtures from '../../browser/fixtures/MasonryFixtures.svelte';
 describe('Masonry package SSR', () => {
   it('keeps the pinned empty server root and does not invoke item snippets or layout callbacks', () => {
     const events: string[] = [];
+    const cell = createRawSnippet(() => {
+      events.push('cell content');
+
+      return { render: () => '<p>Unused cell snippet</p>' };
+    });
     const props: MasonryProps<{ title: string }> = {
       children: createRawSnippet(() => {
         events.push('children');
 
         return { render: () => '<p>Unused root children</p>' };
       }),
-      items: [{ key: 'a', data: { title: 'Only after mount' } }],
+      items: [
+        { key: 'a', data: { title: 'Only after mount' } },
+        { key: 'b', data: { title: 'Composed cell' }, children: ['Composed cell', [0, cell]] }
+      ],
       itemRender: createRawSnippet(() => {
         events.push('render');
 
@@ -28,6 +36,8 @@ describe('Masonry package SSR', () => {
     expect(body).not.toContain('Only after mount');
     expect(body).not.toContain('ant-masonry-item');
     expect(body).not.toContain('Unused root children');
+    expect(body).not.toContain('Composed cell');
+    expect(body).not.toContain('Unused cell snippet');
     expect(events).toEqual([]);
   });
 

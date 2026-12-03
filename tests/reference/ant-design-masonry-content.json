@@ -1,0 +1,250 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "initial": [
+    {
+      "text": "Item 0: 0 editable",
+      "fragments": [
+        "label",
+        "draft",
+        "grow"
+      ],
+      "box": [
+        0,
+        0,
+        174,
+        64
+      ]
+    },
+    {
+      "text": "Summary 1:1",
+      "fragments": [
+        "fallback"
+      ],
+      "box": [
+        186,
+        0,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "Next item",
+      "fragments": [
+        "next"
+      ],
+      "box": [
+        0,
+        76,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "",
+      "fragments": [],
+      "box": [
+        186,
+        32,
+        174,
+        0
+      ]
+    },
+    {
+      "text": "0",
+      "fragments": [],
+      "box": [
+        186,
+        44,
+        174,
+        20
+      ]
+    }
+  ],
+  "updated": [
+    {
+      "text": "Item 1: 0 editable",
+      "fragments": [
+        "label",
+        "draft",
+        "grow"
+      ],
+      "box": [
+        0,
+        0,
+        174,
+        64
+      ]
+    },
+    {
+      "text": "Summary 1:1",
+      "fragments": [
+        "fallback"
+      ],
+      "box": [
+        186,
+        0,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "Next item",
+      "fragments": [
+        "next"
+      ],
+      "box": [
+        0,
+        76,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "",
+      "fragments": [],
+      "box": [
+        186,
+        32,
+        174,
+        0
+      ]
+    },
+    {
+      "text": "0",
+      "fragments": [],
+      "box": [
+        186,
+        44,
+        174,
+        20
+      ]
+    }
+  ],
+  "resized": [
+    {
+      "text": "Item 1: 0 editable",
+      "fragments": [
+        "label",
+        "draft",
+        "grow"
+      ],
+      "box": [
+        0,
+        0,
+        174,
+        108
+      ]
+    },
+    {
+      "text": "Summary 1:1",
+      "fragments": [
+        "fallback"
+      ],
+      "box": [
+        186,
+        0,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "Next item",
+      "fragments": [
+        "next"
+      ],
+      "box": [
+        0,
+        120,
+        174,
+        20
+      ]
+    },
+    {
+      "text": "",
+      "fragments": [],
+      "box": [
+        186,
+        32,
+        174,
+        0
+      ]
+    },
+    {
+      "text": "0",
+      "fragments": [],
+      "box": [
+        186,
+        44,
+        174,
+        20
+      ]
+    }
+  ],
+  "layouts": [
+    [
+      [
+        "editable",
+        0,
+        true
+      ],
+      [
+        "summary",
+        1,
+        false
+      ],
+      [
+        "next",
+        0,
+        false
+      ],
+      [
+        "empty",
+        1,
+        true
+      ],
+      [
+        "zero",
+        1,
+        false
+      ]
+    ],
+    [
+      [
+        "editable",
+        0,
+        true
+      ],
+      [
+        "summary",
+        1,
+        false
+      ],
+      [
+        "next",
+        0,
+        false
+      ],
+      [
+        "empty",
+        1,
+        true
+      ],
+      [
+        "zero",
+        1,
+        false
+      ]
+    ]
+  ],
+  "draft": {
+    "value": "retained draft",
+    "selection": [
+      2,
+      6,
+      "backward"
+    ],
+    "focused": true,
+    "retained": true
+  }
+}

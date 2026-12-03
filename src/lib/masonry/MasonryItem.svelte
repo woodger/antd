@@ -1,5 +1,6 @@
 <script lang="ts" generics="Data">
   import { untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { createMasonryMotion, type createMasonryRuntime } from './masonry.dom';
   import type { MasonryEntry } from './masonry.engine';
   import type { MasonryProps } from './masonry.types';
@@ -74,7 +75,7 @@
   {style}
 >
   {#if content !== undefined && content !== null}
-    {#if typeof content === 'function'}{@render content()}{:else if typeof content !== 'boolean'}{content}{/if}
+    <RenderContent value={content} />
   {:else}
     {@render itemRender?.({ ...entry.item, index: entry.index, column })}
   {/if}

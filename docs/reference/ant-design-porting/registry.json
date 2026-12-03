@@ -2234,6 +2234,19 @@
           "note": "Snippets заменяют React render nodes; 0/false/пустая строка children имеют приоритет над renderer. Callback сохраняет все поля item и computed column, сравнение util isEqual предотвращает повтор одинакового результата и feedback loop. CSSMotionList использует строковые ключи, geometry map сохраняет исходный key."
         },
         {
+          "id": "composed-cell-content",
+          "title": "Ordered nested content in Masonry cells",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-masonry-content-capture.mjs",
+            "tests/reference/ant-design-masonry-content.json",
+            "tests/browser/masonry/masonry-content.spec.ts",
+            "tests/package/masonry/masonry.ssr.test.ts"
+          ],
+          "note": "Readonly nested arrays render in order, and defined children include empty arrays and zero before itemRender. Two identical Ant Design 6.6.8 captures verify the layout callback payload, exact cell geometry, and a retained draft and selection. Fresh remeasures a growing descendant without replacing the item data. Server rendering leaves both the renderer and the composed cell unmounted."
+        },
+        {
           "id": "lifecycle-motion",
           "title": "Fresh, appear/leave, SSR, native focus и cleanup",
           "state": "supported",
