@@ -720,6 +720,12 @@ handling. Custom icons retain mousedown and click and editor
 focus on selection. This is also checked with standard
 declarative Svelte handlers.
 
+When Escape dismisses the open list in the standard editor or `components.input`,
+`onInputKeyDown` and the selector's `onKeyDown` run before `onOpenChange(false)`.
+The list consumes the key at the selector, so a containing dialog stays open.
+A replacement popup that omits the list leaves Escape to its parent.
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
+
 The browser comparison covers 15 React owners and 195 actions,
 and SSR covers 142 states. Additional checks cover closed
 tags submission, `maxCount`, and keyboard hooks. Full original

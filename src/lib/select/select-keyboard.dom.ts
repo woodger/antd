@@ -12,3 +12,18 @@ export function selectPlatformKeyOffset(event: KeyboardEvent): -1 | 0 | 1 {
 
   return keyCode === 78 ? 1 : -1;
 }
+
+/** Keeps native dismissal synchronous after the root hook, including when the hook throws. */
+export function dismissSelectEditorEscape(
+  event: KeyboardEvent, notify: ((event: KeyboardEvent) => void) | undefined, dismiss: () => void
+) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  try {
+    notify?.(event);
+  }
+  finally {
+    dismiss();
+  }
+}

@@ -5791,6 +5791,20 @@
           "note": "Two Ant Design 6.6.8 captures drive native keys with macOS and Linux platform strings. In the open list the macOS shortcuts move and wrap the active option, skip disabled options, and apply backfill before confirmation. They leave closed lists and the browser default alone. Both the default editor and components.input provide the input-level hook and bubbling onKeyDown and onKeyUp; the traces also cover activation, change, selection, and focus."
         },
         {
+          "id": "editor-escape-events",
+          "title": "Escape dismissal and editor, root, and window keyboard events",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/select/select-escape-events.spec.ts",
+            "tests/reference/ant-design-choice-escape-events-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 recordings compare closed Escape, propagation stopped at the input, and dismissal followed by keyup. The standard editor bubbles through the root hook before synchronous Native dismissal. The intrinsic replacement uses its existing deferred close and relies on DOM bubbling for window handlers. A popup without the option list leaves Escape available to ancestors, stays open on ArrowDown or Enter, and produces no onActive call. The standard editor keeps preventing the browser default for an Escape it consumes."
+        },
+        {
           "id": "popup-placement",
           "title": "AutoComplete popup alignment and local direction",
           "state": "supported",
@@ -14399,6 +14413,21 @@
             "docs/reference/components/select.md"
           ],
           "note": "Two recordings from Ant Design 6.6.8 and rc-select 1.10.1 cover standard and intrinsic custom editors on macOS and Linux platform strings. Ctrl+N and Ctrl+P act in the open macOS list, preserve editor focus, and allow the browser's default key handling. Navigation wraps, skips disabled items, and uses the cyclic offset from an inactive index. The test preserves the closed native Select editor's selected label while comparing all activation and callback traces against the recorded release."
+        },
+        {
+          "id": "editor-escape-events",
+          "title": "Escape dismissal and root keyboard hook order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/fixtures/ant-design-select-platform-keys-capture.mjs",
+            "tests/browser/select/select-escape-events.spec.ts",
+            "tests/reference/ant-design-choice-escape-events-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 deliver the editor and root hooks before onOpenChange(false), with input and root as their respective currentTargets. A user-stopped event stays at the input. Closed Escape and replacement content without the option list allow window bubbling. Svelte keeps synchronous editor dismissal and prevents the browser's default for a consumed Escape so containing native dialogs stay open."
         },
         {
           "id": "focus-action",

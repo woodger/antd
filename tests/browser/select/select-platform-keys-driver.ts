@@ -8,7 +8,7 @@ export const platformKeyOptions = [
 ];
 
 export const platformKeyFields = ['select', 'select-custom', 'complete', 'complete-custom'] as const;
-export type PlatformKeyField = typeof platformKeyFields[number];
+export const escapeKeyFields = [...platformKeyFields, 'select-custom-popup', 'complete-custom-popup'] as const;
 
 export const platformVersions = {
   mac: '5.0 (Macintosh; Intel Mac OS X 10_15_7)',
@@ -16,7 +16,15 @@ export const platformVersions = {
 };
 
 export type PlatformKeyEvent = ['input' | 'down' | 'up', string, boolean]
+  | ['input' | 'down' | 'up', 'Escape', boolean, 'editor' | 'root' | 'other']
   | ['active', string | null] | ['select', string] | ['change', string | undefined] | ['open', boolean];
+
+declare global {
+  interface Window {
+    choiceEscapeEvents?: { targetIsWindow: boolean; receiverIsWindow: boolean; prevented: boolean; }[];
+    stopChoiceEscape?: boolean;
+  }
+}
 
 /** Supplies the platform string read by rc-select without relying on the test host OS. */
 export function setPlatformVersion(appVersion: string) {
@@ -40,6 +48,50 @@ export async function observePlatformKeys(page: Page) {
     ['select', () => input.press('Enter')]
   ];
 
+  return observeKeySteps(page, actions);
+}
+
+/** Records Escape from closed, open, and replacement popups, with and without propagation. */
+export async function observeEscapeKeys(page: Page, field: typeof escapeKeyFields[number]) {
+  const input = page.locator('#platform-editor');
+  await page.evaluate(() => {
+    window.choiceEscapeEvents = [];
+    window.onkeydown = function (event) {
+      if (event.key === 'Escape') {
+        window.choiceEscapeEvents?.push({
+          targetIsWindow: event.currentTarget === window,
+          receiverIsWindow: this === window,
+          prevented: event.defaultPrevented
+        });
+        event.preventDefault();
+      }
+    };
+  });
+
+  const actions: [string, () => Promise<void>][] = [
+    ['focus', () => input.focus()],
+    ['closed', () => input.press('Escape')],
+    ['open', () => input.click()],
+    ['stop-at-input', async () => {
+      await page.evaluate(() => { window.stopChoiceEscape = true; });
+      await input.press('Escape');
+    }],
+    ['dismiss', async () => {
+      await page.evaluate(() => { window.stopChoiceEscape = false; });
+      await page.keyboard.down('Escape');
+    }],
+    ['release', () => page.keyboard.up('Escape')]
+  ];
+  if (field.endsWith('-popup')) {
+    actions.push(['no-list-arrow', () => input.press('ArrowDown')]);
+    actions.push(['no-list-enter', () => input.press('Enter')]);
+  }
+
+  return observeKeySteps(page, actions);
+}
+
+/** Reports only the new component callbacks after each simulated user action. */
+async function observeKeySteps(page: Page, actions: [string, () => Promise<void>][]) {
   let eventCount = 0;
   const frames = [];
   for (const [step, run] of actions) {
@@ -70,7 +122,8 @@ async function readPlatformState(page: Page) {
       active: active?.textContent?.trim() ?? null,
       text: input.value,
       focused: input === document.activeElement,
-      events: JSON.parse(output.textContent) as PlatformKeyEvent[]
+      events: JSON.parse(output.textContent) as PlatformKeyEvent[],
+      ...(window.choiceEscapeEvents ? { windowEvents: window.choiceEscapeEvents } : {})
     };
   });
 }

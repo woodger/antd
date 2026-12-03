@@ -21,7 +21,7 @@
   import { createSelectOptionList } from './select-option-list.model.svelte';
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
-  import { selectPlatformKeyOffset } from './select-keyboard.dom';
+  import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
   import { connectPopup } from '../popup/popup.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -1042,7 +1042,15 @@
     }
   }
   const componentSpaceOpening = new WeakMap<KeyboardEvent, boolean>();
-  function componentInputRootKeyboard(event: KeyboardEvent) {
+  const editorEscapes = new WeakSet<KeyboardEvent>();
+  function editorRootKeyboard(event: KeyboardEvent) {
+    if (editorEscapes.delete(event)) {
+      dismissSelectEditorEscape(event, onKeyDown, () => {
+        if (!componentDestroyed) setOpen(false);
+      });
+      return;
+    }
+
     if (componentSpaceOpening.has(event)) {
       setOpen(true, false, componentSpaceOpening.get(event));
       componentSpaceOpening.delete(event);
@@ -1803,6 +1811,11 @@
     if (expanded && event.cancelBubble) {
       return;
     }
+    if (expanded && event.key === 'Escape' && (!customPopup || menuElement)) {
+      // The root hook observes dismissal even though the event stops there.
+      editorEscapes.add(event);
+      return;
+    }
     handleKeyboardNavigation(event, searchLocked);
   }
 
@@ -2530,7 +2543,7 @@
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
     onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
     onfocusout={inputSlot ? componentBlur : onBlur ? componentPublicBlur : undefined}
-    onkeydown={inputSlot ? componentInputRootKeyboard : onKeyDown ? event => onKeyDown?.(event) : undefined}
+    onkeydown={editorRootKeyboard}
     onkeyup={handleKeyUp}
     bind:this={defaultReference}
     data-ant-select-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}

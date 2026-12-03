@@ -4,14 +4,23 @@
 
   const query = new URLSearchParams(location.search);
   const field = query.get('field') ?? 'select';
-  const customEditor = field.endsWith('-custom');
+  const customEditor = field.includes('-custom');
   const components = customEditor ? { input: 'input' as const } : undefined;
+  const popupRender = field.endsWith('-popup') ? () => 'Replacement' : undefined;
   const theme = { token: { motion: false } };
   let events = $state<PlatformKeyEvent[]>([]);
 
-  /** Captures modifier navigation without recording the modifier key itself. */
+  /** Captures the editor and root phases separately, including user-stopped Escape. */
   function recordKey(phase: 'input' | 'down' | 'up', event: KeyboardEvent) {
-    if (event.key === 'n' || event.key === 'p') {
+    if (event.key === 'Escape') {
+      const editor = document.getElementById('platform-editor');
+      const root = editor?.closest('.ant-select');
+      const target = event.currentTarget === editor ? 'editor'
+        : event.currentTarget === root ? 'root' : 'other';
+      events.push([phase, 'Escape', event.defaultPrevented, target]);
+      if (phase === 'input' && window.stopChoiceEscape) event.stopPropagation();
+    }
+    else if (event.key === 'n' || event.key === 'p') {
       events.push([phase, event.key, event.defaultPrevented]);
     }
   }
@@ -22,6 +31,7 @@
     style: { width: 240 },
     virtual: false,
     defaultActiveFirstOption: !customEditor,
+    popupRender,
     onInputKeyDown: (event: KeyboardEvent) => recordKey('input', event),
     onKeyDown: (event: KeyboardEvent) => recordKey('down', event),
     onKeyUp: (event: KeyboardEvent) => recordKey('up', event),

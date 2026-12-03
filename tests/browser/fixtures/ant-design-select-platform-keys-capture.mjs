@@ -1,4 +1,4 @@
-// Captures rc-select platform shortcuts through the official Ant Design component wrappers.
+// Captures rc-select keyboard behavior through the official Ant Design component wrappers.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -7,7 +7,8 @@ import { chromium } from '@playwright/test';
 import keyboard from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
 import editor from '../../reference/ant-design-picker-editor-options-reference.json' with { type: 'json' };
 import {
-  observePlatformKeys, platformKeyFields, platformKeyOptions, platformVersions, setPlatformVersion
+  escapeKeyFields, observeEscapeKeys, observePlatformKeys, platformKeyFields, platformKeyOptions,
+  platformVersions, setPlatformVersion
 } from '../select/select-platform-keys-driver.ts';
 
 const { version, revision, archives, locale, timeZone } = keyboard.reference;
@@ -46,13 +47,23 @@ async function mount(page, scripts, field, appVersion) {
         setEvents(previous => [...previous, entry]);
       }
 
-      /** Records the same letter keys and default prevention as the Svelte fixture. */
+      /** Distinguishes the input and root phases and exercises an editor hook stopping Escape. */
       function recordKey(phase, event) {
-        if (event.key === 'n' || event.key === 'p') record(phase, event.key, event.defaultPrevented);
+        if (event.key === 'Escape') {
+          const editor = document.getElementById('platform-editor');
+          const root = editor?.closest('.ant-select');
+          const target = event.currentTarget === editor ? 'editor'
+            : event.currentTarget === root ? 'root' : 'other';
+          record(phase, 'Escape', event.defaultPrevented, target);
+          if (phase === 'input' && window.stopChoiceEscape) event.stopPropagation();
+        }
+        else if (event.key === 'n' || event.key === 'p') {
+          record(phase, event.key, event.defaultPrevented);
+        }
       }
 
       const autocomplete = field.startsWith('complete');
-      const customEditor = field.endsWith('-custom');
+      const customEditor = field.includes('-custom');
       const Field = autocomplete ? antd.AutoComplete : antd.Select;
       const props = {
         id: 'platform-editor',
@@ -61,6 +72,7 @@ async function mount(page, scripts, field, appVersion) {
         virtual: false,
         defaultActiveFirstOption: !customEditor,
         components: customEditor ? { input: 'input' } : undefined,
+        popupRender: field.endsWith('-popup') ? () => 'Replacement' : undefined,
         ...(autocomplete ? { backfill: true } : { showSearch: true }),
         onInputKeyDown: event => recordKey('input', event),
         onKeyDown: event => recordKey('down', event),
@@ -82,11 +94,13 @@ async function mount(page, scripts, field, appVersion) {
   assert.equal(actualVersion, version);
 }
 
-/** Records all branch and platform combinations in separate pages. */
-async function capture(browser, scripts) {
+/** Records each editor on a fresh page with the selected sequence of keys. */
+async function capture(browser, scripts, escape) {
   const samples = {};
-  for (const [platform, appVersion] of Object.entries(platformVersions)) {
-    for (const field of platformKeyFields) {
+  const fields = escape ? escapeKeyFields : platformKeyFields;
+  const platforms = escape ? [['linux', platformVersions.linux]] : Object.entries(platformVersions);
+  for (const [platform, appVersion] of platforms) {
+    for (const field of fields) {
       const page = await browser.newPage({ viewport, locale, timezoneId: timeZone });
       page.setDefaultTimeout(8000);
       const diagnostics = [];
@@ -96,8 +110,9 @@ async function capture(browser, scripts) {
       });
       try {
         await mount(page, scripts, field, appVersion);
-        samples[`${platform}-${field}`] = await observePlatformKeys(page);
-        assert.deepEqual(diagnostics, [], `${platform}-${field}`);
+        const key = escape ? field : `${platform}-${field}`;
+        samples[key] = escape ? await observeEscapeKeys(page, field) : await observePlatformKeys(page);
+        assert.deepEqual(diagnostics, [], key);
       }
       finally {
         await page.close();
@@ -109,6 +124,7 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the output path');
+const escape = process.argv[3] === 'escape';
 const [react, reactDOM, antd] = archives.map(loadScript);
 const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
 assert.equal(digest(dayjs), dayjsPin.sha256);
@@ -118,8 +134,8 @@ const browser = await chromium.launch({
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
 });
 try {
-  const samples = await capture(browser, scripts);
-  assert.deepEqual(await capture(browser, scripts), samples);
+  const samples = await capture(browser, scripts, escape);
+  assert.deepEqual(await capture(browser, scripts, escape), samples);
   const reference = { version, revision, archives, dayjs: dayjsPin,
     viewport, locale, timeZone, browser: browser.version(), repeat: 2 };
   const metadata = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');

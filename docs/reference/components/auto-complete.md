@@ -118,6 +118,13 @@ the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
 `onKeyDown` and `onKeyUp` receive the events that bubble to the root.
 [Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
 
+Escape reaches the root `onKeyDown` before an open option list closes.
+Stopping propagation at the editor keeps the popup open. When `popupRender`
+omits the option list, navigation leaves the popup open and `onActive` stays
+silent. Window listeners receive events that bubble to the window, with either
+the default editor or `components.input`.
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
+
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that
 order. Both change notifications and search keep their original listeners
