@@ -83,9 +83,12 @@ editor. Its mount leaves focus on the previous element.
 editor, including a replacement textarea. `currentTarget` is the editor
 element. In a single-value editor, Enter or Tab confirms an accepted draft
 before `onKeyDown`. Tab from an untouched editor keeps the panel available in
-the tab order as focus moves inside the picker. In an open picker, Escape resets
-the draft, calls `onKeyDown`, and then requests closure. The editor can confirm
-typed text while `open={false}` holds the panel closed.
+the tab order as focus moves inside the picker. Escape rolls back the calendar,
+reports the key with the draft text and its validation still in the editor, and
+requests closure. If rollback leaves the same formatted value, the focused field
+keeps its raw text. A retained empty or invalid draft is ineligible for Enter
+confirmation. On blur, `preserveInvalidOnBlur` controls whether to keep the raw
+text. The editor can confirm typed text while `open={false}` holds the panel closed.
 
 `event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
 closed single picker and moving to the native panel with ArrowDown. The
@@ -95,6 +98,7 @@ handler. The picker consumes Enter's browser default in forms and textareas.
 Composing keys report the event and skip picker actions. The focusable editor
 in multiple mode reports the key before handling its picker action.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-keyboard-reference.json)
+[Single editor Escape measurements](../../../tests/reference/ant-design-scalar-picker-escape-reference.json)
 
 ## Selector mouse callbacks
 
@@ -225,6 +229,14 @@ date. Removing `mode` returns the panel to `picker`. In 6.6.8, the
 first selection after removing `mode` can jump to the decade panel.
 [React measurements](../../../tests/browser/fixtures/ant-design-date-picker-panel-mode-browser.json.gz)
 
+Previous and next arrows are disabled when their destination panel
+lies entirely before `minDate` or after `maxDate`, respectively.
+For `picker="week"`, the full week containing a bound is available,
+including across month and year boundaries. An enabled arrow reports
+the shifted panel date and leaves the selection intact. A supplied
+`defaultPickerValue` opens its requested panel. Date cells still
+respect selection bounds. [React measurements](../../../tests/reference/ant-design-picker-header-bounds-reference.json) · [Browser comparison](../../../tests/browser/picker/picker-header-bounds.spec.ts)
+
 Without `mode`, choosing a decade, year, or month in the default DatePicker
 advances the calendar and updates the draft. An outside click with
 `needConfirm` discards the draft. Without confirmation it submits a valid
@@ -239,7 +251,8 @@ first position makes the editor read-only, including with
 `inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
 showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
-reverts on blur. `preserveInvalidOnBlur` retains it.
+reverts on blur. With `preserveInvalidOnBlur`, the editor keeps that text
+and reports `aria-invalid="true"` for as long as it remains invalid.
 `inputReadOnly` sets native readonly while keeping calendar and
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
@@ -300,6 +313,14 @@ the selected period. Sorting still compares full timestamps.
 With a disabled endpoint, it leaves endpoint order intact and
 allows reversed hidden dates within the same period.
 
+`locale.lang.monthBeforeYear` sets the button order in date and
+week headings. The month button uses `monthFormat` or the locale's
+short month names. `yearFormat` applies to the year and to both
+ends of decade and century headings. Heading formats use the
+calendar panel date, including the time supplied by
+`showTime.defaultOpenValue`. Updating the header locale keeps the
+open panel, editor focus and selection. [React measurements](../../../tests/reference/ant-design-picker-header-locale-reference.json) · [Browser comparison](../../../tests/browser/picker/picker-header-locale.spec.ts)
+
 `picker="quarter"` uses `YYYY-[Q]Q` and four quarters in a row.
 Locale supplies `fieldQuarterFormat`, `cellQuarterFormat`,
 `quarterPlaceholder`, and `rangeQuarterPlaceholder`. Range shows
@@ -345,8 +366,11 @@ reference until the mode changes.
 flags, steps, `use12Hours`, `hideDisabledOptions`, `disabledTime`,
 and `changeOnScroll` can go on the field or in `showTime`. Nested
 settings take precedence. `showTime.format` sets the panel format.
-`changeOnScroll` selects the nearest available cell 300ms after
-manual scroll. `needConfirm` defaults on for datetime and off
+`changeOnScroll` selects the nearest available cell 300 ms after
+manual scroll. Automatic alignment leaves the editor and draft unchanged
+for both single and range fields. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
+Closing cancels a pending scroll selection as
+the panel starts to leave. `needConfirm` defaults on for datetime and off
 for date. Selection changes the draft and calls
 `onCalendarChange`. OK reports the draft via `onOk` before
 `onChange` and closing. RangePicker calls `onOk` for each endpoint.
@@ -505,8 +529,12 @@ strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-
 [Transition captures](../../../tests/browser/fixtures/ant-design-date-picker-preset-transitions-source-manifest.json)
 
 Datetime column scroll persists between openings when values,
-time template, and rows stay the same. Changing the actual
-popup container creates new columns. A different function
+time template, and rows stay the same. A close in the same
+task as a scroll captures its final position before the browser
+delivers the scroll event. Reopening during leave uses the same
+position. [Scroll and close measurements](../../../tests/reference/ant-design-picker-close-scroll-observation.json)
+
+Changing the actual popup container creates new columns. A different function
 returning the same container keeps them. On datetime reset,
 `onPickerValueChange` accounts for time and milliseconds.
 Date-only compares calendar dates. If selected time is off

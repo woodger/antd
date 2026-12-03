@@ -42,14 +42,39 @@ moving to the other field. Without needConfirm, column selection is still
 a draft. Finishing the first endpoint moves to the second. Closing after
 that choice can reopen the second panel as in upstream useFocusLock.
 
+`onKeyDown(event)` receives one native event from the editor. Enter and Tab
+process confirmation before reporting the key. The final confirmation can
+emit `onChange` and request closure before the initiating key handler runs,
+including when the owner replaces the handler or removes the picker.
+Escape publishes the rollback, reports the key with both editors' draft text
+and validation, and requests closure. A synchronous change to the owner can
+restore one endpoint while the neighboring endpoint keeps its own error.
+
+Calling `event.preventDefault()` in `onKeyDown` cancels the fallback open
+when Enter starts with a closed panel, including when confirmation removes the
+picker. Moving focus after endpoint confirmation can make its own open request.
+The native input's `onkeydown` takes precedence when supplied and can cancel
+the picker action itself.
+Keys during composition are reported without confirming or closing the range.
+[React keyboard measurements](../../../tests/reference/ant-design-time-range-keyboard-reference.json)
+[Range Escape validation measurements](../../../tests/reference/ant-design-range-escape-validation-reference.json)
+
 Outside dismissal settles a typed endpoint after the clock panel closes.
 All enabled endpoints must finish before the picker submits their values.
 [Outside close behavior](date-picker.md#focus-callbacks)
 
-Escape cancels the calendar draft. Unparsed text with unchanged calendar value
-persists until blur. PreserveInvalidOnBlur controls restoration. AllowEmpty permits
-a null endpoint and Tab confirmation while keeping OK disabled for an empty
-panel. Clearing both calls onChange(null, null). A disabled endpoint is preserved.
+After Escape, unparsed text with unchanged calendar value persists until blur.
+`preserveInvalidOnBlur` can keep that text and its parse error afterward.
+When the owner changes the accepted range, each editor synchronizes when its
+formatted time changes. Supplying a new array with the same values can still
+restore a different calendar draft. Reformatting a field, selecting another
+time, or restoring formatted text after a clock unit preview clears the old
+parse error for the field whose text was replaced.
+[React validation measurements](../../../tests/reference/ant-design-clock-editor-validation-reference.json)
+
+AllowEmpty permits a null endpoint and Tab confirmation while keeping OK
+disabled for an empty panel. Clearing both calls onChange(null, null).
+A disabled endpoint is preserved.
 Now with explicit showNow confirms only the active field without onOk.
 Presets apply the whole pair immediately.
 

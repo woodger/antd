@@ -44,8 +44,9 @@ Input renders one input. Prefix, suffix, clear, and count add ant-input-affix-wr
 The suffix order is clear, count, then suffix content. Count and clear follow the
 upstream useCount and resolveOnChange rules in input-count.engine.ts and
 input-event.dom.ts. Root classes and semantic root styles stay on the outer
-element. Clicking inside the affix wrapper focuses the input. Use SpaceCompact
-or SpaceAddon for external composition.
+element. The affix wrapper focuses the input after its descendants' click
+handlers when the click reaches the mounted wrapper. Use SpaceCompact or
+SpaceAddon for external composition.
 
 AllowClear accepts a boolean or { disabled, clearIcon }. Omitted fields inherit
 ConfigProvider.input.allowClear. Explicit false disables the control. The default
@@ -72,6 +73,14 @@ onValueChange and before oninput. Native onchange still runs on native commit.
 An unchanged compositionend leaves onChange untouched. If exceedFormatter
 changed the result, the change has type=compositionend. OnCompositionStart and
 onCompositionEnd are available alongside native callbacks.
+
+Input keeps the mounted editor when the owner replaces spread props. An
+edit, clear click, or Enter key uses the callbacks that started the action.
+An exceedFormatter that removes the editor ends the edit before a value
+request. If focusing the editor during clear removes it before a change can
+be reported, the original onClear still runs.
+[React measurements](../../../tests/reference/ant-design-input-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/input-owner.spec.ts)
 
 OnPressEnter runs once before keyup, is blocked by isComposing, and resets on
 blur or disabled. OnKeyDown and onKeyUp extend the native handlers. For
@@ -112,6 +121,23 @@ The `?fixture=input-features` fixture extends the existing Input and Select
 integration. Unit, SSR, and browser tests cover count and IME, focus and Enter,
 clear and event order, refs, FormData, FormItem, Compact, variants, semantic
 styles, themes, and RTL.
+
+TextArea keeps its editor and Form root through repeated props spreads with
+the same wrapper. Edit, Enter, and composition callbacks retain the handlers
+that started the event. `compositionend` also reports an unchanged value, and
+an `exceedFormatter` that removes the field still completes the change with
+the clipped value. If focusing during clear removes the field, the original
+`onClear` completes the click. Native blur still reaches the handlers in
+place when a focused editor is removed.
+
+A multiline insertion reports one `onChange` for the resulting text. While
+the editor is mounted, each native input drives `bind:value`, `onValueChange`,
+and `oninput`. `onResize` observes the final size for that frame, so a callback
+can replace props, turn off `autoSize`, or remove the field. If a formatter
+replaces props while clipping, TextArea keeps the native selection within the
+clipped text. The pinned React run reset the caret to the start for that case.
+[React measurements](../../../tests/reference/ant-design-textarea-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/textarea-owner.spec.ts)
 
 Input and TextArea share the base prefixCls. A nonempty local prefix takes
 precedence. Empty and undefined values inherit ConfigProvider. The root, affix,

@@ -45,6 +45,16 @@ Tooltip stores it locally. `defaultOpen` sets the initial state.
 with other bindable props in the module, `open` follows Svelte
 semantics. Use `bind:open` to synchronize with the owner.
 
+The `onOpenChange` listener is read before the `bind:open` setter
+receives a request. The request reaches that listener even if the
+setter replaces props or removes Tooltip. Delayed triggers read
+the current `open` and listener when the delay elapses, including
+when the owner takes control during the delay. A request for the
+current value is already satisfied.
+[Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
+[React measurements](../../../tests/reference/ant-design-overlay-owner-reference.json) ·
+[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts)
+
 `disabled` hides the tooltip and open class and retains raw
 `open`. Trigger events and pending `mouseEnterDelay` continue
 updating that state and calling `onOpenChange` as in rc-trigger.

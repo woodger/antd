@@ -89,8 +89,11 @@ preserves positions. Disabled and allowEmpty accept a boolean or [start,end].
 Clearing preserves a disabled endpoint. DisabledDate receives { type, from },
 and disabledTime receives (date, 'start' | 'end', { from }). From follows field
 visit order as in rc-picker. Constraints check the endpoints. A disabled date
-inside the range can still be spanned. MinDate and maxDate constrain selection
-and navigation. Presets accept a pair or factory. PreviewValue defaults to
+inside the range can still be spanned. `minDate` and `maxDate` constrain selection
+and navigation. With two calendars, each visible arrow checks the
+destination of the calendar it belongs to. [Calendar navigation](date-picker.md#formatting-and-calendar-modes)
+
+Presets accept a pair or factory. PreviewValue defaults to
 'hover', and false disables preview. ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint.
 
@@ -98,6 +101,17 @@ Erasing the text of an endpoint edits only the field. On blur, the
 editor restores the selected date unless `preserveInvalidOnBlur` is
 enabled. The clear button still clears the selected range.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
+When Escape closes the calendar, a focused empty or unparsed field keeps its
+text and validation if the formatted date stays the same. With the default
+blur behavior, a parsed date rejected by the selection rules restores the
+accepted date on close. `preserveInvalidOnBlur` keeps the raw text after blur.
+Each endpoint is validated independently. When the owner supplies a new pair,
+an endpoint whose formatted date stays the same keeps its draft. Restoring or
+replacing invalid text with a valid date clears its editor error. React 6.6.8
+can keep that error after an endpoint switch or a controlled replacement has
+restored valid text.
+[React measurements](../../../tests/reference/ant-design-range-editor-validation-reference.json)
 
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
@@ -121,11 +135,19 @@ supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 `autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
 and `autoComplete`. [Editor options](date-picker.md#editor-options)
 
-`onKeyDown(event)` reports keys from either calendar editor. Enter can confirm
-a valid endpoint and move focus to the next one. That focus transfer can open a
+`onKeyDown(event)` reports keys from either calendar editor. Enter and Tab can
+confirm a valid endpoint before reporting the key. The initiating handler
+receives that key even if confirmation replaces the handler or removes the
+picker. Escape publishes the rollback, reports the key with both editors'
+draft text and validation, and requests closure. Enter leaves a retained
+empty endpoint available for further editing.
+
+Enter can move focus to the next endpoint. That focus transfer can open a
 closed range even when the handler cancels the key's browser default. When the
 owner holds `open={false}`, cancellation removes the key's opening request and
 preserves the separate request from a confirmed focus transfer.
+[React range keyboard measurements](../../../tests/reference/ant-design-calendar-range-keyboard-reference.json)
+[Range Escape validation measurements](../../../tests/reference/ant-design-range-escape-validation-reference.json)
 [Editor keyboard callbacks](date-picker.md#editor-keyboard-callbacks)
 
 Clicking the selector, including its separator or suffix, keeps the focused

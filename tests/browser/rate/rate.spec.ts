@@ -405,22 +405,28 @@ test(
   'Rate only applies autoFocus at mount and cleans tooltip timers when unmounted',
   async ({ page }) => {
     const root = page.locator('#fixture-rate');
+    const nativeElement = page.getByLabel('Rate native element', { exact: true });
+    const toggleMount = page.getByRole('button', { name: 'Toggle Rate mount', exact: true });
 
     await page.getByLabel('Autofocus Rate', { exact: true }).check();
 
     await expect(root).not.toBeFocused();
 
-    await page.getByRole('button', { name: 'Toggle Rate mount', exact: true }).click();
-    await page.getByRole('button', { name: 'Toggle Rate mount', exact: true }).click();
+    await toggleMount.click();
+    await expect(nativeElement).toBeEmpty();
 
+    await toggleMount.click();
+
+    await expect(nativeElement).toHaveText('UL');
     await expect(root).toBeFocused();
 
     await page.getByRole('combobox', { name: 'Rate tooltips', exact: true }).selectOption('string');
     await root.getByRole('radio', { name: '5', exact: true }).hover();
-    await page.getByRole('button', { name: 'Toggle Rate mount', exact: true }).click();
+    await toggleMount.click();
 
     await expect(root).toHaveCount(0);
     await expect(page.getByRole('tooltip')).toHaveCount(0);
+    await expect(nativeElement).toBeEmpty();
   }
 );
 

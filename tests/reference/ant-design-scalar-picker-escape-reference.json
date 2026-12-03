@@ -1,0 +1,1895 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "date": "2024-06-19T16:00:00Z",
+    "viewport": {
+      "width": 1050,
+      "height": 800
+    },
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "browser": "158.0.8127.88"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "single-date-invalid-escape",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-02-30"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-02-30",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-02-30",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "submit"
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-invalid-escape-preserve",
+        "preserve": true,
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-02-30"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-02-30",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-02-30",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "submit"
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-empty-escape",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            ""
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "key",
+              "Delete",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-19",
+              0,
+              2,
+              false,
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            ""
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "submit"
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-textarea-invalid-rollback",
+        "textarea": true,
+        "preserve": true,
+        "reaction": "replace",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-02-30"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-02-30"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-02-30",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "textarea",
+              false,
+              "2024-06-19",
+              1,
+              2,
+              false,
+              true
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-escape-remove",
+        "reaction": "remove",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-escape-revalue",
+        "reaction": "value",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-25"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-19",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "2024-06-25"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-25",
+              1,
+              2,
+              false,
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-date-enter-remove",
+        "reaction": "remove",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-19"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "2024-06-20"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "2024-06-20"
+          ],
+          "events": [
+            [
+              "calendar",
+              "2024-06-20",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              "2024-06-20"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "2024-06-20",
+              0,
+              2,
+              false,
+              false
+            ]
+          ],
+          "invalid": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-escape-replace",
+        "clock": true,
+        "time": true,
+        "reaction": "replace",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "10:00:00",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              1,
+              2,
+              false,
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-mask-escape-reformat",
+        "clock": true,
+        "time": true,
+        "mask": true,
+        "reaction": "format",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "calendar",
+              "11:00:00",
+              null
+            ],
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "10:00:00",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:00:00",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "10:00",
+              1,
+              2,
+              false,
+              false
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-member-escape-remove",
+        "clock": true,
+        "time": true,
+        "dateMember": true,
+        "reaction": "remove",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "calendar",
+              "10:00:00",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-mode-invalid-rollback",
+        "clock": true,
+        "time": true,
+        "dateMode": true,
+        "reaction": "replace",
+        "reactionWhen": "rollback",
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "11:15:00",
+              null
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "25:00:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              "10:00:00",
+              null
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "25:00:00",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              1,
+              2,
+              false,
+              true
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-invalid-escape",
+        "clock": true,
+        "time": true,
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "25:00:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "25:00:00",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-time-invalid-escape-preserve",
+        "clock": true,
+        "time": true,
+        "preserve": true,
+        "validation": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ],
+          "invalid": [
+            false
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "25:00:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "25:00:00",
+              0,
+              2,
+              false,
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ],
+          "invalid": [
+            true
+          ]
+        },
+        {
+          "step": [
+            "outside",
+            "start"
+          ],
+          "focused": "probe-outside",
+          "open": false,
+          "values": [
+            "25:00:00"
+          ],
+          "events": [],
+          "invalid": [
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostics": []
+}

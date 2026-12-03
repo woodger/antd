@@ -195,6 +195,9 @@
     <button type="button" onclick={() => {
       value = [dayjs.utc('2025-02-28T18:45:56.789Z'), dayjs.utc('2025-03-01T19:20:30.123Z')];
     }}>Set external interval</button>
+    <button type="button" onclick={() => {
+      value = [dayjs.utc('2025-02-28T18:45:56.789Z'), value?.[1] ?? null];
+    }}>Set external interval start</button>
     {#each ['2026-03-07', '2026-03-08'] as date (date)}
       <button type="button" onclick={() => {
         value = [dayjs(`${date}T01:30`), dayjs(`${date}T04:30`)];

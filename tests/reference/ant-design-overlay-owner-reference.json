@@ -1,0 +1,671 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTrigger": "3.10.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "tooltip-replace-binding",
+        "component": "Tooltip",
+        "change": "binding",
+        "at": true,
+        "actions": [
+          "trigger",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              0,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              1,
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "tooltip-remove-binding",
+        "component": "Tooltip",
+        "change": "binding",
+        "at": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popover-replace-binding",
+        "component": "Popover",
+        "change": "binding",
+        "at": true,
+        "actions": [
+          "trigger",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              0,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              1,
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popover-remove-binding",
+        "component": "Popover",
+        "change": "binding",
+        "at": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-replace-binding",
+        "component": "Popconfirm",
+        "change": "binding",
+        "at": true,
+        "actions": [
+          "trigger",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              0,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              1,
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-remove-binding",
+        "component": "Popconfirm",
+        "change": "binding",
+        "at": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popover-remove-listener",
+        "component": "Popover",
+        "change": "notify",
+        "at": true,
+        "remove": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popover-attach-listener",
+        "component": "Popover",
+        "change": "attach",
+        "at": true,
+        "actions": [
+          "trigger",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "after",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              1,
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "tooltip-delayed-handler",
+        "component": "Tooltip",
+        "change": "external",
+        "hover": true,
+        "actions": [
+          "hover-replace"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "hover-replace",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              1,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-cancel-replace",
+        "component": "Popconfirm",
+        "change": "notify",
+        "at": false,
+        "initialOpen": true,
+        "actions": [
+          "cancel",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "cancel",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ],
+            [
+              "after",
+              false
+            ],
+            [
+              "cancel",
+              0,
+              "BUTTON"
+            ],
+            [
+              "cancel-click",
+              0,
+              "BUTTON"
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              1,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-cancel-remove",
+        "component": "Popconfirm",
+        "change": "notify",
+        "at": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "cancel"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "cancel",
+          "mounted": false,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ],
+            [
+              "cancel",
+              0,
+              "BUTTON"
+            ],
+            [
+              "cancel-click",
+              0,
+              "BUTTON"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-confirm-replace",
+        "component": "Popconfirm",
+        "change": "confirm",
+        "initialOpen": true,
+        "actions": [
+          "confirm",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "confirm",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "confirm",
+              0,
+              "BUTTON"
+            ],
+            [
+              "open",
+              0,
+              false
+            ],
+            [
+              "confirm-click",
+              0,
+              "BUTTON"
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              1,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "popconfirm-pending-replace",
+        "component": "Popconfirm",
+        "change": "external",
+        "pending": true,
+        "initialOpen": true,
+        "actions": [
+          "confirm",
+          "replace",
+          "resolve",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "events": [
+          [
+            "after",
+            true
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "confirm",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "confirm",
+              0,
+              "BUTTON"
+            ],
+            [
+              "confirm-click",
+              0,
+              "BUTTON"
+            ]
+          ]
+        },
+        {
+          "action": "replace",
+          "mounted": true,
+          "visible": true,
+          "events": []
+        },
+        {
+          "action": "resolve",
+          "mounted": true,
+          "visible": false,
+          "events": [
+            [
+              "open",
+              0,
+              false
+            ],
+            [
+              "after",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "events": [
+            [
+              "open",
+              1,
+              true
+            ],
+            [
+              "after",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

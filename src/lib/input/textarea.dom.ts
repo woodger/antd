@@ -69,9 +69,8 @@ export function createTextAreaMeasure(
     shadow = undefined;
   }
 
-  // Applies sizes according to the calculated styles and limitations of rows. Notifies the actual
-  // change in geometry.
-  function sync() {
+  // Measures the live text using the current styles and row limits.
+  function applyAutoSize() {
     if (!active || !element.isConnected) {
       return;
     }
@@ -134,6 +133,12 @@ export function createTextAreaMeasure(
       if (max)
         element.style.maxHeight = `${max}px`;
     }
+  }
+
+  // Publishes the stable geometry outside the effects that apply autosize styles.
+  function reportSize() {
+    if (!active || !element.isConnected) return;
+
     const bounds = element.getBoundingClientRect();
     const dimensions = [
       Math.floor(bounds.width),
@@ -147,17 +152,24 @@ export function createTextAreaMeasure(
     }
   }
 
-  // Combines events ResizeObserver into one RAF while the connection is active.
+  // Coalesces style changes and ResizeObserver events into one notification per frame.
   function schedule() {
     if (active && !frame) {
       frame = view.requestAnimationFrame(() => {
         frame = 0;
-        sync();
+        applyAutoSize();
+        reportSize();
       });
     }
   }
   const observer = new view.ResizeObserver(schedule);
   observer.observe(element);
+
+  // Updates the editor synchronously and observes its final size after rendering.
+  function sync() {
+    applyAutoSize();
+    schedule();
+  }
 
   return {
     // Reproduces the authored style and changes the subscription to the general meter when

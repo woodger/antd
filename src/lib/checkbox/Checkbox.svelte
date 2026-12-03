@@ -19,7 +19,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { hasContentSlot } from '../render-content.engine';
-  import type { CheckboxChangeEvent, CheckboxProps } from './checkbox.types';
+  import type { CheckboxChangeEvent, CheckboxProps, CheckboxRef } from './checkbox.types';
 
   let {
     checked = $bindable(),
@@ -35,7 +35,10 @@
   const componentTheme = useComponentTheme('Checkbox');
   const wave = useWave('Checkbox', () => resolvedDisabled);
   const form = useForm();
-  const field = useFormField(() => ref);
+  let control = $state<HTMLInputElement>();
+  let controlRoot = $state<HTMLSpanElement>();
+  let controlRef = $state.raw<CheckboxRef>();
+  const field = useFormField(() => ref ?? controlRef);
   const formFeedback = useFormFeedback();
   const group = useCheckboxGroup();
   const initialDefault = untrack(() => props.defaultChecked ?? false);
@@ -55,6 +58,8 @@
     && group!.defaultValue.includes(groupValue) : initialDefault);
   let resolvedDisabled = $derived(Boolean(group?.disabled || (props.disabled ?? group?.disabled
     ?? field?.disabled ?? form?.disabled ?? config.componentDisabled)));
+  let fieldId = $derived(field?.id);
+  let inputId = $derived(props.id ?? (fieldId === group?.formFieldId ? undefined : fieldId));
   let nativeName = $derived(inGroup ? group?.name : props.name ?? field?.name);
   let nativeForm = $derived(props.form ?? (inGroup ? group?.form : undefined));
   let info = $derived({
@@ -100,7 +105,7 @@
   });
 
   $effect(() => {
-    const input = inputElement;
+    const input = control;
     if (!input || !inGroup || groupValue === undefined) {
       return;
     }
@@ -109,8 +114,8 @@
   });
 
   $effect(() => {
-    const input = inputElement;
-    const root = nativeElement;
+    const input = control;
+    const root = controlRoot;
     if (!input || !root) {
       return;
     }
@@ -122,15 +127,18 @@
       blur: () => input.blur()
     };
     ref = handle;
+    // Retain the same handle that Form saw before an unbound prop was replaced.
+    if (alive) controlRef = untrack(() => ref ?? handle);
 
     return () => {
+      controlRef = undefined;
       // The ref object can pass through the owner's $state proxy. DOM references retain their identity.
       if (ref?.input === input && ref.nativeElement === root) ref = undefined;
     };
   });
 
   onMount(() => {
-    if (props.autoFocus) inputElement?.focus();
+    if (props.autoFocus) control?.focus();
   });
 
   onDestroy(() => {
@@ -138,40 +146,49 @@
     clickLock.destroy();
   });
 
+  function setControl(node: HTMLInputElement | undefined) {
+    control = node;
+    inputElement = node;
+  }
+
+  function setControlRoot(node: HTMLSpanElement | undefined) {
+    controlRoot = node;
+    nativeElement = node;
+  }
+
   export function focus(options?: FocusOptions) {
-    inputElement?.focus(options);
+    control?.focus(options);
   }
 
   export function blur() {
-    inputElement?.blur();
+    control?.blur();
   }
 
   function handleChange(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
-    if (resolvedDisabled) {
+    if (!alive || resolvedDisabled) {
       return;
     }
 
     const next = event.currentTarget.checked;
+    const optionValue = inGroup ? groupValue : undefined;
+    const completeToggle = optionValue === undefined
+      ? undefined
+      : group?.prepareToggle(optionValue, next);
+    const { onCheckedChange, onChange, onchange } = props;
     const change: CheckboxChangeEvent = {
       target: { ...info.props, type: 'checkbox', checked: next },
       nativeEvent: event,
       stopPropagation: () => event.stopPropagation(),
       preventDefault: () => event.preventDefault()
     };
+
     checked = next;
     indeterminate = false;
-    props.onCheckedChange?.(checked);
-    if (!alive) {
-      return;
-    }
+    onCheckedChange?.call(props, alive ? checked : next);
+    onChange?.call(props, change);
+    completeToggle?.();
 
-    props.onChange?.(change);
-    if (!alive) {
-      return;
-    }
-
-    if (inGroup && groupValue !== undefined) group?.toggle(groupValue, next);
-    if (alive) props.onchange?.(event);
+    if (alive) onchange?.call(props, event);
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -208,7 +225,7 @@
   data-ant-checkbox-global={hasCustomPrefix ? rootPrefix : undefined}
   onmouseenter={event => props.onMouseEnter?.(event)}
   onmouseleave={event => props.onMouseLeave?.(event)}>
-  <span bind:this={nativeElement} class={[
+  <span bind:this={() => controlRoot, setControlRoot} class={[
     prefix,
     'ant-wave-target',
     resolvedChecked && `${prefix}-checked`,
@@ -219,8 +236,8 @@
   ]} title={props.title}
     style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
-    <input {...attributes} bind:this={inputElement} type="checkbox" class={`${prefix}-input`}
-      id={props.id ?? field?.id} name={nativeName} form={nativeForm}
+    <input {...attributes} bind:this={() => control, setControl} type="checkbox" class={`${prefix}-input`}
+      id={inputId} name={nativeName} form={nativeForm}
       value={typeof value === 'boolean' ? String(value) : value} defaultChecked={resolvedDefault}
       bind:checked={() => resolvedChecked, next => { checked = next; }}
       bind:indeterminate={() => indeterminate ?? false, next => { indeterminate = next; }}

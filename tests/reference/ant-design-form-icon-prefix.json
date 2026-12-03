@@ -1,0 +1,457 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1040,
+      "height": 880
+    },
+    "repeat": 2
+  },
+  "cases": {
+    "canonical": {
+      "initial": {
+        "outside": [
+          "anticon anticon-eye-invisible"
+        ],
+        "password": [
+          "glyph glyph-eye-invisible"
+        ],
+        "search": [
+          "glyph glyph-search"
+        ],
+        "search-loading": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "stepper": [
+          "glyph glyph-down",
+          "glyph glyph-up"
+        ],
+        "spinner": [
+          "glyph glyph-minus",
+          "glyph glyph-plus"
+        ],
+        "button": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-icon-only": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-small": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-large": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "clear": [
+          "glyph glyph-close-circle"
+        ],
+        "textarea-clear": [
+          "glyph glyph-close-circle"
+        ],
+        "feedback-success": [
+          "glyph glyph-check-circle",
+          "glyph glyph-question-circle"
+        ],
+        "feedback-warning": [
+          "glyph glyph-exclamation-circle"
+        ],
+        "feedback-error": [
+          "glyph glyph-close-circle"
+        ],
+        "feedback-validating": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "feedback-local": [
+          "glyph glyph-question-circle",
+          "local local-check-circle"
+        ],
+        "feedback-authored": [],
+        "authored": [
+          "glyph glyph-down"
+        ],
+        "inherit": [
+          "glyph glyph-eye-invisible"
+        ],
+        "override": [
+          "local local-eye-invisible"
+        ],
+        "reset": [
+          "anticon anticon-eye-invisible"
+        ]
+      },
+      "revealed": [
+        "glyph glyph-eye"
+      ],
+      "updated": {
+        "outside": [
+          "anticon anticon-eye-invisible"
+        ],
+        "password": [
+          "moved moved-eye"
+        ],
+        "search": [
+          "moved moved-search"
+        ],
+        "search-loading": [
+          "moved moved-loading moved-spin"
+        ],
+        "stepper": [
+          "moved moved-down",
+          "moved moved-up"
+        ],
+        "spinner": [
+          "moved moved-minus",
+          "moved moved-plus"
+        ],
+        "button": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-icon-only": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-small": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-large": [
+          "moved moved-loading moved-spin"
+        ],
+        "clear": [
+          "moved moved-close-circle"
+        ],
+        "textarea-clear": [
+          "moved moved-close-circle"
+        ],
+        "feedback-success": [
+          "moved moved-check-circle",
+          "moved moved-question-circle"
+        ],
+        "feedback-warning": [
+          "moved moved-exclamation-circle"
+        ],
+        "feedback-error": [
+          "moved moved-close-circle"
+        ],
+        "feedback-validating": [
+          "moved moved-loading moved-spin"
+        ],
+        "feedback-local": [
+          "local local-check-circle",
+          "moved moved-question-circle"
+        ],
+        "feedback-authored": [],
+        "authored": [
+          "moved moved-down"
+        ],
+        "inherit": [
+          "moved moved-eye-invisible"
+        ],
+        "override": [
+          "local local-eye-invisible"
+        ],
+        "reset": [
+          "anticon anticon-eye-invisible"
+        ]
+      },
+      "buttonStyles": {
+        "search": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "search-loading": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button-icon-only": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "button-small": {
+          "fontSize": "16px",
+          "alignment": "middle"
+        },
+        "button-large": {
+          "fontSize": "24px",
+          "alignment": "middle"
+        }
+      },
+      "updatedButtonStyles": {
+        "search": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "search-loading": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button-icon-only": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "button-small": {
+          "fontSize": "16px",
+          "alignment": "middle"
+        },
+        "button-large": {
+          "fontSize": "24px",
+          "alignment": "middle"
+        }
+      },
+      "edit": {
+        "sameEditor": true,
+        "focused": true,
+        "value": "secret draft",
+        "type": "text",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ]
+      },
+      "sameSpinner": true
+    },
+    "custom": {
+      "initial": {
+        "outside": [
+          "anticon anticon-eye-invisible"
+        ],
+        "password": [
+          "glyph glyph-eye-invisible"
+        ],
+        "search": [
+          "glyph glyph-search"
+        ],
+        "search-loading": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "stepper": [
+          "glyph glyph-down",
+          "glyph glyph-up"
+        ],
+        "spinner": [
+          "glyph glyph-minus",
+          "glyph glyph-plus"
+        ],
+        "button": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-icon-only": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-small": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "button-large": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "clear": [
+          "glyph glyph-close-circle"
+        ],
+        "textarea-clear": [
+          "glyph glyph-close-circle"
+        ],
+        "feedback-success": [
+          "glyph glyph-check-circle",
+          "glyph glyph-question-circle"
+        ],
+        "feedback-warning": [
+          "glyph glyph-exclamation-circle"
+        ],
+        "feedback-error": [
+          "glyph glyph-close-circle"
+        ],
+        "feedback-validating": [
+          "glyph glyph-loading glyph-spin"
+        ],
+        "feedback-local": [
+          "glyph glyph-question-circle",
+          "local local-check-circle"
+        ],
+        "feedback-authored": [],
+        "authored": [
+          "glyph glyph-down"
+        ],
+        "inherit": [
+          "glyph glyph-eye-invisible"
+        ],
+        "override": [
+          "local local-eye-invisible"
+        ],
+        "reset": [
+          "anticon anticon-eye-invisible"
+        ]
+      },
+      "revealed": [
+        "glyph glyph-eye"
+      ],
+      "updated": {
+        "outside": [
+          "anticon anticon-eye-invisible"
+        ],
+        "password": [
+          "moved moved-eye"
+        ],
+        "search": [
+          "moved moved-search"
+        ],
+        "search-loading": [
+          "moved moved-loading moved-spin"
+        ],
+        "stepper": [
+          "moved moved-down",
+          "moved moved-up"
+        ],
+        "spinner": [
+          "moved moved-minus",
+          "moved moved-plus"
+        ],
+        "button": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-icon-only": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-small": [
+          "moved moved-loading moved-spin"
+        ],
+        "button-large": [
+          "moved moved-loading moved-spin"
+        ],
+        "clear": [
+          "moved moved-close-circle"
+        ],
+        "textarea-clear": [
+          "moved moved-close-circle"
+        ],
+        "feedback-success": [
+          "moved moved-check-circle",
+          "moved moved-question-circle"
+        ],
+        "feedback-warning": [
+          "moved moved-exclamation-circle"
+        ],
+        "feedback-error": [
+          "moved moved-close-circle"
+        ],
+        "feedback-validating": [
+          "moved moved-loading moved-spin"
+        ],
+        "feedback-local": [
+          "local local-check-circle",
+          "moved moved-question-circle"
+        ],
+        "feedback-authored": [],
+        "authored": [
+          "moved moved-down"
+        ],
+        "inherit": [
+          "moved moved-eye-invisible"
+        ],
+        "override": [
+          "local local-eye-invisible"
+        ],
+        "reset": [
+          "anticon anticon-eye-invisible"
+        ]
+      },
+      "buttonStyles": {
+        "search": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "search-loading": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button-icon-only": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "button-small": {
+          "fontSize": "16px",
+          "alignment": "middle"
+        },
+        "button-large": {
+          "fontSize": "24px",
+          "alignment": "middle"
+        }
+      },
+      "updatedButtonStyles": {
+        "search": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "search-loading": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button": {
+          "fontSize": "14px",
+          "alignment": "middle"
+        },
+        "button-icon-only": {
+          "fontSize": "20px",
+          "alignment": "middle"
+        },
+        "button-small": {
+          "fontSize": "16px",
+          "alignment": "middle"
+        },
+        "button-large": {
+          "fontSize": "24px",
+          "alignment": "middle"
+        }
+      },
+      "edit": {
+        "sameEditor": true,
+        "focused": true,
+        "value": "secret draft",
+        "type": "text",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ]
+      },
+      "sameSpinner": true
+    }
+  }
+}

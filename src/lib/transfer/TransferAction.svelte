@@ -27,8 +27,9 @@
       return;
     }
 
+    const move = extra ? undefined : onMove;
     descriptor?.onClick?.(event);
-    if (!extra) onMove?.(event);
+    move?.(event);
   }
 </script>
 

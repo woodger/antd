@@ -59,7 +59,7 @@ import '@woodger/antd/styles.css';
 
 ### Using the library
 
-- Components, examples, and limitations. [Component catalog](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/components/README.md)
+- Components, examples, and limitations. [Component catalog](https://github.com/woodger/antd/tree/refs/heads/main/docs/reference/components)
 - Models, fields, validation rules, and submission. [Forms and validation](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/forms.md)
 - Appearance, sizes, and interface language. [Themes and localization](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/themes.md)
 - Theme inheritance, component settings, and `theme.useToken()`. [Theme context](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/theme-context.md)

@@ -1,0 +1,1607 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcSegmented": "1.4.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "controls": {
+    "Release": "#release",
+    "Rerender": "#rerender",
+    "Take control": "#control",
+    "Reverse": "#reverse",
+    "Remove month": "#remove-month",
+    "Restore month": "#restore-month",
+    "Populate": "#populate",
+    "Reset": "#reset"
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "prop-rejects",
+        "owner": "prop",
+        "initial": 0,
+        "reject": true,
+        "actions": [
+          "Weekly",
+          "Weekly",
+          "Space Monthly",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Space Monthly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "prop-rejects-arrows",
+        "owner": "prop",
+        "initial": "week",
+        "reject": true,
+        "actions": [
+          "ArrowRight Weekly",
+          "ArrowRight Monthly",
+          "ArrowLeft Monthly",
+          "ArrowUp Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "\"week\"",
+        "selected": [
+          "Weekly"
+        ],
+        "checked": [
+          "Weekly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight Weekly",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowRight Monthly",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Final",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "end"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft Monthly",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": "ArrowUp Zero",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Final",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              0
+            ],
+            [
+              "change",
+              0,
+              "end"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "prop-accepts-arrows",
+        "owner": "prop",
+        "initial": 0,
+        "actions": [
+          "Weekly",
+          "ArrowRight Weekly",
+          "ArrowLeft Monthly",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowRight Weekly",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft Monthly",
+          "mounted": true,
+          "value": "\"week\"",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "release-default",
+        "owner": "prop",
+        "initial": "month",
+        "defaultValue": "week",
+        "actions": [
+          "Release",
+          "Rerender",
+          "Zero",
+          "ArrowRight Zero",
+          "Reset"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "\"month\"",
+        "selected": [
+          "Monthly"
+        ],
+        "checked": [
+          "Monthly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Release",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Rerender",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "action": "ArrowRight Zero",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "release-after-reject",
+        "owner": "prop",
+        "initial": "month",
+        "defaultValue": "week",
+        "reject": true,
+        "actions": [
+          "Zero",
+          "Release",
+          "Monthly",
+          "Weekly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "\"month\"",
+        "selected": [
+          "Monthly"
+        ],
+        "checked": [
+          "Monthly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Zero",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": "Release",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": "Zero",
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Monthly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "take-and-release-local",
+        "defaultValue": "week",
+        "actions": [
+          "Monthly",
+          "Take control",
+          "Rerender",
+          "Release",
+          "Weekly",
+          "Reset"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "none",
+        "selected": [
+          "Weekly"
+        ],
+        "checked": [
+          "Weekly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Monthly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Take control",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Rerender",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Release",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": "Monthly",
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "local-options",
+        "defaultValue": "week",
+        "actions": [
+          "Monthly",
+          "Rerender",
+          "Reverse",
+          "Remove month",
+          "Restore month",
+          "Reset",
+          "Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "none",
+        "selected": [
+          "Weekly"
+        ],
+        "checked": [
+          "Weekly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Monthly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Rerender",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Reverse",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Remove month",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Restore month",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": null,
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": null,
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Zero",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "missing-prop",
+        "owner": "prop",
+        "initial": "missing",
+        "reject": true,
+        "actions": [
+          "Weekly",
+          "Monthly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "\"missing\"",
+        "selected": [],
+        "checked": [],
+        "focus": null,
+        "form": [],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "\"missing\"",
+          "selected": [],
+          "checked": [],
+          "focus": "Weekly",
+          "form": [],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Monthly",
+          "mounted": true,
+          "value": "\"missing\"",
+          "selected": [],
+          "checked": [],
+          "focus": "Monthly",
+          "form": [],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "empty-initial-options",
+        "empty": true,
+        "actions": [
+          "Populate",
+          "Weekly",
+          "Rerender",
+          "Reset"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "none",
+        "selected": [],
+        "checked": [],
+        "focus": null,
+        "form": [],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Populate",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Rerender",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [],
+          "focus": "Weekly",
+          "form": [],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-rejects",
+        "owner": "binding",
+        "initial": 0,
+        "reject": true,
+        "revisionIn": "binding",
+        "actions": [
+          "Monthly",
+          "Weekly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Monthly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-removes",
+        "owner": "binding",
+        "initial": 0,
+        "revisionIn": "binding",
+        "remove": true,
+        "actions": [
+          "Weekly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": false,
+          "value": null,
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-normalizes",
+        "owner": "binding",
+        "initial": 0,
+        "revisionIn": "binding",
+        "substitute": "month",
+        "actions": [
+          "Weekly",
+          "Weekly",
+          "ArrowLeft Monthly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft Monthly",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              1,
+              "week"
+            ],
+            [
+              "change",
+              1,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "change-removes",
+        "owner": "prop",
+        "initial": 0,
+        "revisionIn": "change",
+        "remove": true,
+        "actions": [
+          "Weekly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": false,
+          "value": null,
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "release-refused-by-binding",
+        "owner": "binding",
+        "initial": "month",
+        "defaultValue": 0,
+        "reject": true,
+        "actions": [
+          "Release",
+          "Weekly",
+          "ArrowRight Weekly",
+          "Reset"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "\"month\"",
+        "selected": [
+          "Monthly"
+        ],
+        "checked": [
+          "Monthly"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Release",
+          "mounted": true,
+          "value": "none",
+          "selected": [],
+          "checked": [],
+          "focus": null,
+          "form": [],
+          "events": []
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Weekly"
+          ],
+          "checked": [
+            "Weekly"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowRight Weekly",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "none",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "skips-disabled",
+        "owner": "prop",
+        "initial": 0,
+        "weeklyDisabled": true,
+        "actions": [
+          "ArrowRight Zero",
+          "ArrowLeft Monthly",
+          "ArrowLeft Zero"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight Zero",
+          "mounted": true,
+          "value": "\"month\"",
+          "selected": [
+            "Monthly"
+          ],
+          "checked": [
+            "Monthly"
+          ],
+          "focus": "Monthly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "month"
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft Monthly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Zero",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": "ArrowLeft Zero",
+          "mounted": true,
+          "value": "\"end\"",
+          "selected": [
+            "Final"
+          ],
+          "checked": [
+            "Final"
+          ],
+          "focus": "Final",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "end"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "no-control-rejection-reset",
+        "owner": "prop",
+        "initial": 0,
+        "reject": true,
+        "actions": [
+          "Weekly",
+          "Reset",
+          "Weekly"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "value": "0",
+        "selected": [
+          "Zero"
+        ],
+        "checked": [
+          "Zero"
+        ],
+        "focus": null,
+        "form": [
+          "on"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "Reset",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": []
+        },
+        {
+          "action": "Weekly",
+          "mounted": true,
+          "value": "0",
+          "selected": [
+            "Zero"
+          ],
+          "checked": [
+            "Zero"
+          ],
+          "focus": "Weekly",
+          "form": [
+            "on"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

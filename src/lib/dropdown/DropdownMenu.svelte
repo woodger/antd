@@ -27,9 +27,13 @@
     ?? (menu['aria-label'] === undefined ? labelReference : undefined)
     ?? (accessibleLabel ? undefined : labelledby));
 
-  function click(info: MenuClickInfo) {
-    if (isDropdownClick(info)) menu.onClick?.(info);
-  }
+  const click = $derived.by(() => {
+    const props = menu;
+    const notify = props.onClick;
+    return (info: MenuClickInfo) => {
+      if (isDropdownClick(info)) notify?.call(props, info);
+    };
+  });
 </script>
 
 <Menu {...menuProps} items={entries} {id} tabindex={menu.tabindex ?? -1} onClick={click}

@@ -30,6 +30,7 @@
   import RenderContent from '../RenderContent.svelte';
   import type { SliderRangeProps } from './slider-range.types';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderFocusRelease } from './slider-handle.dom';
 
   let { value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
     SliderRangeProps = $props();
@@ -37,7 +38,18 @@
   const componentTheme = useComponentTheme('Slider');
   const internal = useSliderInternal();
   const form = useForm();
-  const field = useFormField(() => ref);
+  // The mounted root outlives updates to the optional nativeElement binding.
+  let root = $state<HTMLDivElement>();
+  // Form and a reactive bind:ref share the same proxy for the lifetime of the control.
+  const controlRef = $state({
+    get nativeElement() { return root; },
+    focus: () => { if (mounted) inputs[0]?.focus(); },
+    blur: () => {
+      const element = root?.ownerDocument.activeElement;
+      if (element instanceof HTMLElement && root?.contains(element)) element.blur();
+    }
+  });
+  const field = useFormField(() => controlRef);
   const initialDefault = untrack(() => props.defaultValue);
   const autoFocus = untrack(() => props.autoFocus ?? props.autofocus);
   let inputs = $state<HTMLInputElement[]>([]);
@@ -53,6 +65,7 @@
   let cache = $state.raw<number[]>([]);
   let hovered = $state(-1);
   let focused = $state(-1);
+  const focusRelease = createSliderFocusRelease(() => { focused = -1; });
   let activeTooltip = $state(-1);
   let tooltipDismissed = $state(false);
   let locked = $state(false);
@@ -193,17 +206,21 @@
     const result = [...next].sort((a, b) => a - b);
     const changed = result.length !== raw.length
       || result.some((entry, item) => entry !== raw[item]);
+    const ownerValue = value;
+    const notify = props.onValueChange;
+
     if (changed) props.onChange?.(result);
-    if (!internal?.controlled) value = result;
+    if (mounted && !internal?.controlled && value === ownerValue) value = result;
     if (changed) {
-      props.onValueChange?.(result);
-      if (index >= 0) dispatchNative('input', index);
+      notify?.call(props, result);
+      if (mounted && index >= 0) dispatchNative('input', index);
     }
   }
 
-  function complete(index = -1) {
-    const result = [...raw];
-    props.onChangeComplete?.(result);
+  function complete(result: number[], notify: SliderRangeProps['onChangeComplete'], index = -1) {
+    notify?.call(props, result);
+    if (!mounted) return;
+
     locked = false;
     if (index >= 0) dispatchNative('change', index);
   }
@@ -240,21 +257,27 @@
     const startX = event.pageX;
     const startY = event.pageY;
     const startDirection = direction;
+    const target = event.currentTarget as HTMLElement;
     cache = origin;
     active = true;
     draggingIndex = index;
     draggingValue = origin[index];
     locked = handle;
     if (index >= 0) inputs[index]?.focus();
+    if (!mounted) return;
+
     tooltipDismissed = false;
     internal?.onDragStart?.({
       rawValues: origin, draggingIndex: index, draggingValue: origin[index]
     });
-    gesture = connectSliderRangeDrag(event.currentTarget as HTMLElement, event, move => {
-      if (!nativeElement) {
+    if (!mounted) return;
+
+    gesture = connectSliderRangeDrag(target, event, move => {
+      const node = root;
+      if (!node) {
         return;
       }
-      const rect = nativeElement.getBoundingClientRect();
+      const rect = node.getBoundingClientRect();
       const x = move.pageX - startX;
       const y = move.pageY - startY;
       const vertical = startDirection === 'btt' || startDirection === 'ttb';
@@ -279,6 +302,8 @@
         cache = next.values;
         draggingValue = next.value;
         publish(draggingDelete ? cache.filter((_, item) => item !== index) : cache, index);
+        if (!mounted) return;
+
         internal?.onDragChange?.({
           rawValues: cache,
           draggingIndex: index,
@@ -286,11 +311,15 @@
           deleteIndex: draggingDelete ? index : -1
         });
       }
-    }, () => {
+    }, release => {
       const target = draggingValue;
-      complete(index);
+      complete([...raw], props.onChangeComplete, index);
+      if (!mounted) return;
+
       cancel();
       if (target !== undefined) focusIndex(raw.lastIndexOf(target));
+      // The canceled pointerdown prevents the browser from sending a compatibility mouseup.
+      if (release.pointerType === 'mouse') focusRelease.schedule();
     }, cancel);
   }
 
@@ -317,23 +346,31 @@
       next[index] = point;
     }
     if (!raw.length) next.push(point);
+
+    const notify = event ? undefined : props.onChangeComplete;
     publish(next, focus);
     if (event) {
-      (nativeElement?.ownerDocument.activeElement as HTMLElement | null)?.blur?.();
+      if (!mounted) return;
+
+      (root?.ownerDocument.activeElement as HTMLElement | null)?.blur?.();
+      if (!mounted) return;
+
       focusIndex(focus);
       start(event, focus, next, false, removeCount);
     }
     else {
-      complete(focus);
+      // The mark completion uses handle order. The change callback gets the sorted value.
+      complete(next, notify, focus);
     }
   }
 
   function handleRootPointer(event: PointerEvent) {
-    if (event.defaultPrevented) {
+    const node = root;
+    if (event.defaultPrevented || !node) {
       return;
     }
     event.preventDefault();
-    const rect = nativeElement!.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();
     const ratio = direction === 'rtl' ? (rect.right - event.clientX) / rect.width
       : direction === 'btt' ? (rect.bottom - event.clientY) / rect.height
       : direction === 'ttb' ? (event.clientY - rect.top) / rect.height
@@ -375,12 +412,14 @@
       event.preventDefault();
       const next = offset.offset(raw, change, index);
       publish(next.values, index);
-      focusIndex(raw[index] === next.value ? index : raw.indexOf(next.value));
+      if (mounted) focusIndex(raw[index] === next.value ? index : raw.indexOf(next.value));
     }
     else if ((event.key === 'Delete' || event.key === 'Backspace')
       && editable && raw.length > settings.minCount) {
       const next = raw.filter((_, item) => item !== index);
       publish(next);
+      if (!mounted) return;
+
       focused = -1;
       focusIndex(Math.max(0, index - 1));
     }
@@ -388,8 +427,8 @@
 
   function handleKeyup(event: KeyboardEvent & { currentTarget: HTMLInputElement; }, index: number) {
     props.onkeyup?.(event);
-    if (!event.defaultPrevented && sliderRangeKey(event.key, direction) !== undefined) {
-      complete(index);
+    if (mounted && !event.defaultPrevented && sliderRangeKey(event.key, direction) !== undefined) {
+      complete([...raw], props.onChangeComplete, index);
     }
   }
 
@@ -397,21 +436,23 @@
     if (!mounted) {
       return;
     }
+    const native = props.oninput;
     if (!generated.has(event) && !sliderHandleDisabled(disabled, index)) {
       const next = offset.offset(
         raw, event.currentTarget.valueAsNumber - raw[index], index, 'dist'
       );
       publish(next.values);
     }
-    props.oninput?.(event);
+    native?.call(props, event);
   }
 
   function handleChange(event: Event & { currentTarget: HTMLInputElement; }) {
     if (!mounted) {
       return;
     }
-    if (!generated.has(event)) complete();
-    props.onchange?.(event);
+    const native = props.onchange;
+    if (!generated.has(event)) complete([...raw], props.onChangeComplete);
+    native?.call(props, event);
   }
 
   function handleEnter(event: PointerEvent & { currentTarget: HTMLInputElement; }, index: number) {
@@ -436,6 +477,7 @@
     if (!mounted) {
       return;
     }
+    focusRelease.cancelPending();
     focused = index;
     activeTooltip = index;
     tooltipDismissed = false;
@@ -449,15 +491,18 @@
     if (!mounted || !event.currentTarget.isConnected) {
       return;
     }
-    if (focused === index) focused = -1;
+    if (focused === index) {
+      focusRelease.cancelPending();
+      focused = -1;
+    }
     field?.onBlur();
     blurCallbacks.onBlur?.(event);
     blurCallbacks.onblur?.(event);
   }
 
   function handleReset(event: Event) {
-    const owner = props.form == null ? nativeElement?.closest('form')
-      : nativeElement?.ownerDocument.getElementById(props.form);
+    const owner = props.form == null ? root?.closest('form')
+      : root?.ownerDocument.getElementById(props.form);
     if (event.target !== owner || owner?.nodeName !== 'FORM') {
       return;
     }
@@ -474,22 +519,26 @@
 
   onMount(() => {
     mounted = true;
-    ref = {
-      get nativeElement() { return nativeElement; },
-      focus: () => { if (mounted) inputs[0]?.focus(); },
-      blur: () => {
-        const element = nativeElement?.ownerDocument.activeElement;
-        if (element instanceof HTMLElement && nativeElement?.contains(element)) element.blur();
-      }
-    };
+    ref = controlRef;
     if (autoFocus) inputs[0]?.focus();
   });
+
+  function setRoot(node: HTMLDivElement | undefined) {
+    root = node;
+    nativeElement = node;
+  }
 
   onDestroy(() => {
     mounted = false;
     cancel();
     for (const timer of resetTimers) clearTimeout(timer);
     ref = undefined;
+  });
+
+  $effect(() => {
+    if (root) {
+      return focusRelease.connect(root.ownerDocument);
+    }
   });
 
   $effect(() => {
@@ -578,7 +627,7 @@
 </style>
 
 <svelte:document onreset={handleReset} />
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions (The root routes the original click and drag along the track.) --><div bind:this={nativeElement} class={[prefixCls, 'ant-slider-css-var', componentTheme.className, 'range-root',
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions (The root routes the original click and drag along the track.) --><div bind:this={() => root, setRoot} class={[prefixCls, 'ant-slider-css-var', componentTheme.className, 'range-root',
   `${prefixCls}-${orientation}`, (internal?.direction ?? config.direction) === 'rtl' && `${prefixCls}-rtl`,
   disabledState[0] && `${prefixCls}-disabled`, marks.length && `${prefixCls}-with-marks`,
   locked && `${prefixCls}-lock`, props.class, config.slider?.class, props.rootClassName, classNames.root]}

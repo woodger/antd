@@ -1,0 +1,369 @@
+{
+  "reference": {
+    "antd": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTree": "1.4.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "bundles": {
+      "react": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "reactDom": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antdUmd": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+    },
+    "chromium": "158.0.8127.88"
+  },
+  "cases": {
+    "Tree": {
+      "initial": {
+        "tabIndex": "4",
+        "focused": false,
+        "active": null,
+        "selected": [],
+        "events": []
+      },
+      "tab": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "focus",
+            "tree",
+            false,
+            null
+          ]
+        ]
+      },
+      "arrow": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "key",
+            "tree",
+            true,
+            "ArrowDown"
+          ]
+        ]
+      },
+      "enter": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Beta",
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "select",
+            "beta"
+          ],
+          [
+            "key",
+            "tree",
+            true,
+            "Enter"
+          ]
+        ]
+      },
+      "blur": {
+        "tabIndex": "4",
+        "focused": false,
+        "active": null,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "active",
+            null
+          ],
+          [
+            "blur",
+            "tree",
+            false,
+            null
+          ]
+        ]
+      },
+      "pointer": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "down",
+            "tree",
+            false,
+            0
+          ],
+          [
+            "focus",
+            "tree",
+            false,
+            null
+          ],
+          [
+            "select",
+            "beta"
+          ]
+        ]
+      },
+      "context": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "down",
+            "tree",
+            false,
+            2
+          ],
+          [
+            "right",
+            "beta",
+            true
+          ],
+          [
+            "context",
+            "tree",
+            true,
+            2
+          ]
+        ]
+      },
+      "negative": {
+        "tabIndex": "-1",
+        "focused": false,
+        "active": null,
+        "selected": [],
+        "events": []
+      }
+    },
+    "DirectoryTree": {
+      "initial": {
+        "tabIndex": "4",
+        "focused": false,
+        "active": null,
+        "selected": [],
+        "events": []
+      },
+      "tab": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "focus",
+            "tree",
+            false,
+            null
+          ]
+        ]
+      },
+      "arrow": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "key",
+            "tree",
+            true,
+            "ArrowDown"
+          ]
+        ]
+      },
+      "enter": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": "Beta",
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "select",
+            "beta"
+          ],
+          [
+            "key",
+            "tree",
+            true,
+            "Enter"
+          ]
+        ]
+      },
+      "blur": {
+        "tabIndex": "4",
+        "focused": false,
+        "active": null,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "active",
+            null
+          ],
+          [
+            "blur",
+            "tree",
+            false,
+            null
+          ]
+        ]
+      },
+      "pointer": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": null,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "down",
+            "tree",
+            false,
+            0
+          ],
+          [
+            "focus",
+            "tree",
+            false,
+            null
+          ],
+          [
+            "select",
+            "beta"
+          ]
+        ]
+      },
+      "context": {
+        "tabIndex": "4",
+        "focused": true,
+        "active": null,
+        "selected": [
+          "Beta"
+        ],
+        "events": [
+          [
+            "down",
+            "tree",
+            false,
+            2
+          ],
+          [
+            "right",
+            "beta",
+            true
+          ],
+          [
+            "context",
+            "tree",
+            true,
+            2
+          ]
+        ]
+      },
+      "negative": {
+        "tabIndex": "-1",
+        "focused": false,
+        "active": null,
+        "selected": [],
+        "events": []
+      }
+    },
+    "negative": {
+      "tabIndex": "-1",
+      "focused": false,
+      "active": null,
+      "selected": [],
+      "events": []
+    },
+    "negativeFocus": {
+      "tabIndex": "-1",
+      "focused": true,
+      "active": "Alpha",
+      "selected": [],
+      "events": [
+        [
+          "active",
+          "alpha"
+        ],
+        [
+          "focus",
+          "tree",
+          false,
+          null
+        ]
+      ]
+    },
+    "unfocusable": {
+      "tabIndex": null,
+      "focused": false,
+      "active": null,
+      "selected": [],
+      "events": []
+    },
+    "disabled": {
+      "tabIndex": null,
+      "focused": false,
+      "active": null,
+      "selected": [],
+      "events": [
+        [
+          "down",
+          "tree",
+          false,
+          0
+        ]
+      ]
+    },
+    "canceled": {
+      "tabIndex": "0",
+      "focused": false,
+      "active": null,
+      "selected": [
+        "Beta"
+      ],
+      "events": [
+        [
+          "down",
+          "tree",
+          false,
+          0
+        ],
+        [
+          "select",
+          "beta"
+        ]
+      ]
+    }
+  }
+}

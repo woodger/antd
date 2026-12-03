@@ -1,0 +1,1921 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "react": "18.3.1",
+    "picker": {
+      "version": "1.12.2",
+      "integrity": "sha512-ZB1A+tzTQkgtR4flPrAMvxIAOelIIOOOsp22fU2Nad6PbZcJacnyGJUJqUH7ZS9mwxeUwurf1pLMKXrVsK1tlA=="
+    },
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "date": "2024-06-19T16:00:00Z",
+    "viewport": {
+      "width": 1050,
+      "height": 800
+    },
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "browser": "158.0.8127.88"
+  },
+  "samples": [
+    {
+      "profile": {
+        "id": "time-range-enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-enter-cancel",
+        "prevent": "Enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-enter-replace",
+        "reaction": "replace",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-enter-remove",
+        "reaction": "remove",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "date-range-time-enter",
+        "dateMode": true,
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-closed-enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-held-enter",
+        "open": false,
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-held-enter-cancel",
+        "open": false,
+        "prevent": "Enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-invalid-enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "25:00:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "25:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "25:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "25:00:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-escape",
+        "prevent": "Escape",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "10:00:00",
+                "18:00:00"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-tab",
+        "needConfirm": false,
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Tab"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Tab"
+          ],
+          "focused": "button",
+          "open": false,
+          "values": [
+            "11:15:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:15:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-mask-enter",
+        "mask": true,
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "ArrowUp"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              [
+                "11:00:00",
+                "18:00:00"
+              ],
+              "start"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "Enter",
+              "probe-start",
+              "input",
+              false,
+              "11:00:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "ArrowUp"
+          ],
+          "focused": "probe-end",
+          "open": true,
+          "values": [
+            "11:00:00",
+            "19:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "ArrowUp",
+              "probe-end",
+              "input",
+              false,
+              "18:00:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "calendar",
+              [
+                "11:00:00",
+                "19:00:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "11:00:00",
+            "19:00:00"
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "11:00:00",
+                "19:00:00"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:00:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-held-enter-remove",
+        "open": false,
+        "disabledStart": true,
+        "reaction": "remove",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "10:00:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "10:00:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-held-enter-remove-cancel",
+        "open": false,
+        "disabledStart": true,
+        "reaction": "remove",
+        "prevent": "Enter",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "focus",
+            "end"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "fill",
+            "end",
+            "19:45:00"
+          ],
+          "focused": "probe-end",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "19:45:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "10:00:00",
+                "19:45:00"
+              ],
+              "end"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "end",
+            "Enter"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "change",
+              [
+                "10:00:00",
+                "19:45:00"
+              ]
+            ],
+            [
+              "key",
+              "Enter",
+              "probe-end",
+              "input",
+              false,
+              "19:45:00",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-escape-replace",
+        "reaction": "replace",
+        "reactionWhen": "rollback",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "10:00:00",
+                "18:00:00"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "F2"
+          ],
+          "focused": "probe-start",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "key",
+              "F2",
+              "probe-start",
+              "input",
+              false,
+              "10:00:00",
+              1,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "time-range-escape-remove",
+        "reaction": "remove",
+        "reactionWhen": "rollback",
+        "range": true,
+        "time": true
+      },
+      "frames": [
+        {
+          "step": [
+            "initial",
+            "start"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": []
+        },
+        {
+          "step": [
+            "click",
+            "start"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "10:00:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": [
+            "fill",
+            "start",
+            "11:15:00"
+          ],
+          "focused": "probe-start",
+          "open": true,
+          "values": [
+            "11:15:00",
+            "18:00:00"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "11:15:00",
+                "18:00:00"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "step": [
+            "key",
+            "start",
+            "Escape"
+          ],
+          "focused": "body",
+          "open": false,
+          "values": [],
+          "events": [
+            [
+              "calendar",
+              [
+                "10:00:00",
+                "18:00:00"
+              ],
+              "start"
+            ],
+            [
+              "key",
+              "Escape",
+              "probe-start",
+              "input",
+              false,
+              "11:15:00",
+              0,
+              2,
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostics": []
+}

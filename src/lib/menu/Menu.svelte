@@ -152,6 +152,20 @@
   let rootEntries = $derived(responsive
     ? [...model.roots.slice(0, visibleCount), ...showMore ? [more.root] : []]
     : model.roots);
+  const submenuState = $derived({ keys: actualOpen, mode: actualMode, onOpenChange });
+  const commandState = $derived({
+    entries: model.entries,
+    overflowEntries: showMore ? more.entries : undefined,
+    selectedKeys: actualSelected,
+    selectable: isSelectable,
+    multiple,
+    submenu: submenuState,
+    onClick,
+    onSelect,
+    onDeselect
+  });
+  let committedCommand = untrack(() => commandState);
+  let destroyed = false;
 
   let active = $state<string | null>(null);
   let dropdownFocusKey = $derived(dropdown ? resolveDropdownFocusKey(dropdown.activeKey ?? active)
@@ -163,12 +177,19 @@
   const elements = new Map<string, HTMLElement>();
   const hoverHandlers = new Map<string, MenuBranchHover>();
   const handledKeys = new WeakSet<KeyboardEvent>();
-  const frames = new Set<number>();
+  let keyboardFocusFrame: number | undefined;
+  let keyboardFocusRevision = 0;
   let previous = untrack(() => ({ selectedKeys, openKeys, mode: actualMode, collapsed }));
   let inlineCache = untrack(() => [...actualOpen]);
   let overflowRevision = 0;
 
   onMount(() => { mounted = true; });
+
+  $effect.pre(() => {
+    // A retained Dropdown panel keeps its last visible Menu handlers while closed.
+    if (!dropdown || dropdown.visible) committedCommand = commandState;
+  });
+
   $effect(() => {
     const view = rootElement?.ownerDocument.defaultView;
     if (!view) {
@@ -184,9 +205,9 @@
   });
 
   onDestroy(() => {
+    destroyed = true;
     overflowRevision++;
-    frames.forEach(frame => cancelAnimationFrame(frame));
-    frames.clear();
+    cancelKeyboardFocus();
     hoverHandlers.clear();
   });
 
@@ -338,23 +359,28 @@
   }
 
   function setOpen(entry: MenuEntry, next: boolean) {
-    const keys = menuOpenKeys(actualOpen, entry, next, actualMode);
-    if (keys.length === actualOpen.length
-      && keys.every((key, index) => key === actualOpen[index])) {
+    if (destroyed) return;
+
+    requestSubmenu(entry, next, submenuState);
+  }
+
+  function requestSubmenu(entry: MenuEntry, next: boolean, state: typeof submenuState) {
+    const { keys: previous, mode, onOpenChange } = state;
+    const keys = menuOpenKeys(previous, entry, next, mode);
+    if (keys.length === previous.length && keys.every((key, index) => key === previous[index])) {
       return;
     }
 
-    opened = keys;
+    if (!destroyed) opened = keys;
     onOpenChange?.(keys);
   }
 
   function click(entry: MenuEntry, event: MouseEvent | KeyboardEvent) {
     const item = menuItem(entry);
-    if (disabled || item.disabled || dropdown && !dropdown.canActivate(event)) {
+    if (destroyed || disabled || item.disabled || dropdown && !dropdown.canActivate(event)) {
       return;
     }
 
-    const before = [...actualSelected];
     const { onMouseEnter: _enter, onMouseLeave: _leave, ...itemData } = item;
     const info: MenuClickInfo = {
       key: entry.key,
@@ -364,19 +390,47 @@
     };
     item.onClick?.(info);
     for (let parent = entry.parent; parent; parent = parent.parent) {
-      if (dropdown && !dropdown.canActivate(event)) return;
-      menuSubMenu(parent).onClick?.(info);
+      if (dropdown && event.defaultPrevented) return;
+
+      const branch = currentCommandBranch(parent);
+      menuSubMenu(branch).onClick?.(info);
     }
-    if (dropdown && !dropdown.canActivate(event)) return;
-    onClick?.(info);
-    if (dropdown) {
-      if (!dropdown.canActivate(event)) return;
-      dropdown.command();
+    if (dropdown && event.defaultPrevented) return;
+
+    completeCommand(entry.key, info, event);
+  }
+
+  function currentCommandState() {
+    return destroyed || dropdown && !dropdown.visible ? committedCommand : commandState;
+  }
+
+  function currentCommandBranch(branch: MenuEntry) {
+    const { entries, overflowEntries } = currentCommandState();
+    const current = overflowEntries?.get(branch.key) ?? entries.get(branch.key);
+    if (current?.kind === 'submenu' && current.path.length === branch.path.length
+      && current.path.every((key, index) => key === branch.path[index])) {
+      return current;
     }
 
-    if (isSelectable) {
-      const next = menuSelection(before, entry.key, multiple);
-      selected = next.keys;
+    return branch;
+  }
+
+  function completeCommand(key: string, info: MenuClickInfo, event: MouseEvent | KeyboardEvent) {
+    // The root click and the selection it requests share one Menu render.
+    const {
+      selectable, selectedKeys, multiple, submenu, onClick, onSelect, onDeselect
+    } = currentCommandState();
+    const { keys: openKeys, mode, onOpenChange } = submenu;
+    const closeSubmenus = !multiple && mode !== 'inline' && openKeys.length > 0;
+    const previousSelection = selectable ? [...selectedKeys] : undefined;
+    onClick?.(info);
+    if (dropdown && event.defaultPrevented) return;
+
+    dropdown?.command();
+    if (previousSelection !== undefined) {
+      const next = menuSelection(previousSelection, key, multiple);
+      if (!destroyed) selected = next.keys;
+
       const detail = { ...info, selectedKeys: [...next.keys] };
       if (next.deselect) {
         onDeselect?.(detail);
@@ -385,23 +439,29 @@
         onSelect?.(detail);
       }
     }
-    if (!multiple && actualMode !== 'inline' && actualOpen.length) {
-      opened = [];
+    if (closeSubmenus) {
+      if (!destroyed) opened = [];
       onOpenChange?.([]);
     }
   }
 
   function titleClick(entry: MenuEntry, event: MouseEvent) {
     const submenu = menuSubMenu(entry);
-    if (disabled || submenu.disabled || dropdown && !dropdown.canActivate(event)) {
+    if (destroyed || disabled || submenu.disabled || dropdown && !dropdown.canActivate(event)) {
       return;
     }
 
-    const toggles = actualMode === 'inline' || triggerSubMenuAction === 'click';
-    // The Dropdown trigger updates openKeys before notifying the heading.
-    if (dropdown && toggles) setOpen(entry, !actualOpen.includes(entry.key));
+    const inline = actualMode === 'inline';
+    const toggles = inline || triggerSubMenuAction === 'click';
+    const next = toggles && !actualOpen.includes(entry.key);
+    // rc-trigger requests popup visibility before forwarding the title click.
+    if (!inline && toggles) setOpen(entry, next);
     submenu.onTitleClick?.({ key: entry.key, domEvent: event });
-    if (!dropdown && toggles) setOpen(entry, !actualOpen.includes(entry.key));
+    if (inline) {
+      // The title click fixes the toggle direction. The request uses the owner's current keys.
+      const state = destroyed ? committedCommand.submenu : submenuState;
+      requestSubmenu(entry, next, state);
+    }
   }
 
   function focusItem(key: string) {
@@ -478,6 +538,61 @@
     return position & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1;
   }
 
+  function cancelKeyboardFocus() {
+    keyboardFocusRevision++;
+    if (keyboardFocusFrame !== undefined) {
+      cancelAnimationFrame(keyboardFocusFrame);
+      keyboardFocusFrame = undefined;
+    }
+  }
+
+  function enterKeyboardSubmenu(entry: MenuEntry) {
+    cancelKeyboardFocus();
+    const revision = keyboardFocusRevision;
+    setOpen(entry, true);
+    if (destroyed || revision !== keyboardFocusRevision) {
+      return;
+    }
+
+    // rc-menu waits five frames for the list and moves DOM focus on the following frame.
+    let remainingFrames = 5;
+
+    function findChild() {
+      keyboardFocusFrame = undefined;
+      if (destroyed || revision !== keyboardFocusRevision) {
+        return;
+      }
+
+      remainingFrames--;
+      if (remainingFrames > 0) {
+        keyboardFocusFrame = requestAnimationFrame(findChild);
+        return;
+      }
+
+      if (!actualOpen.includes(entry.key)) {
+        return;
+      }
+
+      const child = visibleLevel(menuLevel(entry.children), entry)[0];
+      if (!child) {
+        return;
+      }
+
+      const target = elements.get(child.key);
+      keyboardFocusFrame = requestAnimationFrame(() => {
+        keyboardFocusFrame = undefined;
+        if (destroyed || revision !== keyboardFocusRevision || !actualOpen.includes(entry.key)
+          || elements.get(child.key) !== target) {
+          return;
+        }
+
+        focusItem(child.key);
+      });
+    }
+
+    keyboardFocusFrame = requestAnimationFrame(findChild);
+  }
+
   async function keyboard(entry: MenuEntry | null, event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || disabled
       || dropdown && !isDropdownMenuKey(event)) {
@@ -494,6 +609,7 @@
     if (!action && !boundary) {
       return;
     }
+
     if (event.key.startsWith('Arrow') || boundary)
       event.preventDefault();
 
@@ -509,36 +625,36 @@
       const target = event.key === 'Home'
         ? candidates[0]
         : event.key === 'End' ? candidates.at(-1) : candidates[index];
-      if (target)
+      if (target) {
+        cancelKeyboardFocus();
         focusItem(target.key);
+      }
     }
     else if (entry.kind === 'submenu' && (action === 'children' || action === 'toggle')) {
-      if (event.key === 'Enter')
+      if (event.key === 'Enter') {
         event.preventDefault();
-      setOpen(entry, action === 'toggle' ? !actualOpen.includes(entry.key) : true);
+      }
 
       if (action === 'children') {
-        await tick();
-        await new Promise<void>(resolve => {
-          const frame = requestAnimationFrame(() => {
-            frames.delete(frame);
-            resolve();
-          });
-          frames.add(frame);
-        });
-        const first = visibleLevel(menuLevel(entry.children), entry)[0];
-        if (first && actualOpen.includes(entry.key))
-          focusItem(first.key);
+        enterKeyboardSubmenu(entry);
+      }
+      else {
+        setOpen(entry, !actualOpen.includes(entry.key));
       }
     }
     else if (action === 'parent' && entry.parent) {
+      cancelKeyboardFocus();
+      const focusRevision = keyboardFocusRevision;
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
       }
+
       setOpen(entry.parent, false);
       await tick();
-      focusItem(entry.parent.key);
+      if (!destroyed && focusRevision === keyboardFocusRevision) {
+        focusItem(entry.parent.key);
+      }
     }
   }
 
@@ -630,10 +746,11 @@
 
   function keydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLUListElement; }) {
     // Nested portals can share a container. Each event is handled once.
-    if (handledKeys.has(event)) {
+    if (destroyed || handledKeys.has(event)) {
       return;
     }
     handledKeys.add(event);
+    const notify = onkeydown;
     const target = event.composedPath().find((node): node is Element =>
       node instanceof Element && node.hasAttribute('data-menu-id'));
     const match = [...elements].find(([, element]) => element === target
@@ -644,8 +761,8 @@
       const entry = key === undefined ? null : navigationEntry(key) ?? null;
       void keyboard(entry, event);
     }
-    dropdown?.keydown(event, event.currentTarget);
-    onkeydown?.(event);
+    if (!destroyed) dropdown?.keydown(event, event.currentTarget);
+    notify?.(event);
   }
 
   export function focus(options?: FocusOptions) {

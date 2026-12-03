@@ -1,0 +1,139 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.88",
+    "clock": {
+      "now": "2024-09-15T12:34:56.789Z",
+      "start": "2024-02-29T15:16:17.123",
+      "end": "2024-03-01T18:19:20.456",
+      "midnight": "2024-02-29T00:00:00.000",
+      "view": {
+        "width": 1120,
+        "height": 720
+      }
+    }
+  },
+  "runs": [
+    [
+      {
+        "profile": {"name":"time-template","kind":"time","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-default-panel","kind":"time","initial":"panel-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-precise-value","kind":"time","initial":"selected","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-unavailable-template","kind":"time","initial":"disabled-template","endpoint":"start","manualMinute":17},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:15:17"],"columns":[420,420,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:15:17.100","15:15:17",null]]},"manualTop":476,"manual":{"fields":["15:18:17"],"columns":[420,504,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:15:17.100","15:15:17",null],["calendar","2024-02-29 15:18:17.100","15:18:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":476,"manual":{"fields":["15:18:17"],"columns":[420,504,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:18:17.100","15:18:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-live-panel","kind":"time","initial":"live-panel","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-range-start","kind":"time-range","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17",""],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:16:17.100",null],["15:16:17",""],"start"]]},"manualTop":616,"manual":{"fields":["15:22:17",""],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:16:17.100",null],["15:16:17",""],"start"],["calendar",["2024-02-29 15:22:17.100",null],["15:22:17",""],"start"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17",""],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:22:17.100",null],["15:22:17",""],"start"]]}}
+      },
+      {
+        "profile": {"name":"time-range-end","kind":"time-range","initial":"open-template","endpoint":"end","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["","18:19:20"],"columns":[504,532,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:19:20.400"],["","18:19:20"],"end"]]},"manualTop":616,"manual":{"fields":["","18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:19:20.400"],["","18:19:20"],"end"],["calendar",[null,"2024-03-01 18:22:20.400"],["","18:22:20"],"end"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"manualTop":616,"manual":{"fields":["","18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:22:20.400"],["","18:22:20"],"end"]]}}
+      },
+      {
+        "profile": {"name":"datetime","kind":"date","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["2024-09-15 15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:16:17.100","2024-09-15 15:16:17",null]]},"manualTop":616,"manual":{"fields":["2024-09-15 15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:16:17.100","2024-09-15 15:16:17",null],["calendar","2024-09-15 15:22:17.100","2024-09-15 15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["2024-09-15 15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:22:17.100","2024-09-15 15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"datetime-range","kind":"range","initial":"open-template","endpoint":"end","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["","2024-09-15 18:19:20"],"columns":[504,532,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:19:20.400"],["","2024-09-15 18:19:20"],"end"]]},"manualTop":616,"manual":{"fields":["","2024-09-15 18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:19:20.400"],["","2024-09-15 18:19:20"],"end"],["calendar",[null,"2024-09-15 18:22:20.400"],["","2024-09-15 18:22:20"],"end"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"manualTop":616,"manual":{"fields":["","2024-09-15 18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:22:20.400"],["","2024-09-15 18:22:20"],"end"]]}}
+      }
+    ],
+    [
+      {
+        "profile": {"name":"time-template","kind":"time","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-default-panel","kind":"time","initial":"panel-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-precise-value","kind":"time","initial":"selected","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-unavailable-template","kind":"time","initial":"disabled-template","endpoint":"start","manualMinute":17},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:15:17"],"columns":[420,420,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:15:17.100","15:15:17",null]]},"manualTop":476,"manual":{"fields":["15:18:17"],"columns":[420,504,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:15:17.100","15:15:17",null],["calendar","2024-02-29 15:18:17.100","15:18:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":476,"manual":{"fields":["15:18:17"],"columns":[420,504,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:18:17.100","15:18:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-live-panel","kind":"time","initial":"live-panel","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:16:17.100","15:16:17",null],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-02-29 15:22:17.100","15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"time-range-start","kind":"time-range","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["15:16:17",""],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:16:17.100",null],["15:16:17",""],"start"]]},"manualTop":616,"manual":{"fields":["15:22:17",""],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:16:17.100",null],["15:16:17",""],"start"],["calendar",["2024-02-29 15:22:17.100",null],["15:22:17",""],"start"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["",""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["15:22:17",""],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar",["2024-02-29 15:22:17.100",null],["15:22:17",""],"start"]]}}
+      },
+      {
+        "profile": {"name":"time-range-end","kind":"time-range","initial":"open-template","endpoint":"end","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["","18:19:20"],"columns":[504,532,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:19:20.400"],["","18:19:20"],"end"]]},"manualTop":616,"manual":{"fields":["","18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:19:20.400"],["","18:19:20"],"end"],["calendar",[null,"2024-03-01 18:22:20.400"],["","18:22:20"],"end"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"manualTop":616,"manual":{"fields":["","18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-03-01 18:22:20.400"],["","18:22:20"],"end"]]}}
+      },
+      {
+        "profile": {"name":"datetime","kind":"date","initial":"open-template","endpoint":"start","manualMinute":22},
+        "raw": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":["2024-09-15 15:16:17"],"columns":[420,448,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:16:17.100","2024-09-15 15:16:17",null]]},"manualTop":616,"manual":{"fields":["2024-09-15 15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:16:17.100","2024-09-15 15:16:17",null],["calendar","2024-09-15 15:22:17.100","2024-09-15 15:22:17",null]]}},
+        "control": {"aligned":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"idle":{"fields":[""],"columns":[420,448,476],"focus":"start","events":[["open",true]]},"manualTop":616,"manual":{"fields":["2024-09-15 15:22:17"],"columns":[420,616,476],"focus":"start","events":[["open",true],["calendar","2024-09-15 15:22:17.100","2024-09-15 15:22:17",null]]}}
+      },
+      {
+        "profile": {"name":"datetime-range","kind":"range","initial":"open-template","endpoint":"end","manualMinute":22},
+        "raw": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["","2024-09-15 18:19:20"],"columns":[504,532,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:19:20.400"],["","2024-09-15 18:19:20"],"end"]]},"manualTop":616,"manual":{"fields":["","2024-09-15 18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:19:20.400"],["","2024-09-15 18:19:20"],"end"],["calendar",[null,"2024-09-15 18:22:20.400"],["","2024-09-15 18:22:20"],"end"]]}},
+        "control": {"aligned":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"idle":{"fields":["",""],"columns":[504,532,560],"focus":"end","events":[["open",true]]},"manualTop":616,"manual":{"fields":["","2024-09-15 18:22:20"],"columns":[504,616,560],"focus":"end","events":[["open",true],["calendar",[null,"2024-09-15 18:22:20.400"],["","2024-09-15 18:22:20"],"end"]]}}
+      }
+    ]
+  ]
+}

@@ -129,15 +129,19 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
-The standard selector and the popup each deliver `onMouseDown` with their
-own DOM `currentTarget`. The popup delivers it before selection and preserves
-editor focus when pressing a tree option. Authored popup controls can take
-focus. A popup mounted inside the trigger still has its own public event
-boundary. Native handlers on a replacement root follow the physical DOM path.
+The standard selector and the popup content deliver `onMouseDown` with their
+own DOM `currentTarget`. Pressing a tree option preserves editor focus, and
+the popup delivers the callback before selection. Authored popup controls
+can take focus. A press on the outer padding allows the editor to blur.
+Closing after blur waits until the next task and is canceled if focus
+returns to the selector or enters the popup. A popup mounted inside the
+trigger still has its own public event boundary. Native handlers on a
+replacement root follow the physical DOM path.
 Selecting an option in single mode issues one close request even with an
 embedded popup. A controlled owner can keep it open.
 [Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
-[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
 `onMouseEnter` and `onMouseLeave` track the selector's boundary regardless of
 where the popup is mounted. Moving between the selector and an embedded
@@ -332,8 +336,9 @@ custom content.
 `popupRender` accepts `Snippet<[Snippet]>`. Call
 `{@render menu()}` within your Snippet to keep the tree or empty
 state in the panel. Nested fields can receive focus. Clicking the
-background keeps the panel and query. The panel boundary clears
-outer FormItem binding and status and Space.Compact context.
+background of authored content keeps the panel and query. In multiple mode,
+moving focus into a control inside the popup clears uncontrolled search.
+The panel boundary clears outer FormItem binding and status and Space.Compact context.
 Content mounts on first open and retains state between openings.
 Escape also closes the panel with a replaced or empty menu. With
 initial `open` or `defaultOpen`, Svelte renders a hidden panel in SSR
@@ -447,10 +452,16 @@ Removing the field cancels a pending token close.
 consumer adds children. `treeDefaultExpandAll` and
 `treeDefaultExpandedKeys` set initial expansion. TreeSelect
 stores panel expansion outside Tree. After load rejection,
-an expanded branch can retry up to Tree's upstream limit.
+loading retries while the branch stays expanded, up to Tree's
+upstream limit. `onTreeLoad(keys)` uses the handler from the
+start of the request and the loaded keys current at completion.
 There is no separate error callback or slot. A closed popup
 starts no new loads. An existing Promise can finish and call
-`onTreeLoad`. Results after unmount are ignored.
+`onTreeLoad` while the popup is closed or showing the empty
+search result. Restoring a filtered branch uses the settled
+keys or the same in-flight request. Results after TreeSelect
+unmount are ignored.
+[Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 `treeExpandAction=false | 'click' | 'doubleClick'` enables title
 expansion through the existing Tree and defaults to `false`.
@@ -474,6 +485,9 @@ The native combobox retains focus during panel actions. Arrow
 keys navigate and expand through Tree's keyboard engine. Enter
 selects the active node. Escape and Tab close the popup.
 Backspace removes the last available tag in empty search.
+After a keydown with a nonempty query, tag removal waits for
+250 ms without keydowns. This also applies to a custom editor.
+[Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)
 Single closes after selection and multiple stays open.
 `listHeight` bounds the tree viewport, defaulting to 256px.
 `onPopupScroll` receives viewport scroll events. `virtual`

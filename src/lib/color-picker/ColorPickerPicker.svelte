@@ -17,7 +17,7 @@
   import ColorPickerInputs from './ColorPickerInputs.svelte';
   import Segmented from '../segmented/Segmented.svelte';
 
-  let { prefixCls, value, mode, modes, format, props, onChange, onComplete, onMode, onFormat,
+  let { prefixCls, value, mode, modes, format, props, onChange, prepareComplete, onMode, onFormat,
     activeIndex = $bindable(0), dragging = $bindable(false) }: ColorPickerPanelProps = $props();
   const config = useConfig();
   let locale = $derived({ ...colorPickerRuRU, ...config.locale.colorPicker });
@@ -35,6 +35,7 @@
   })));
   let dragColors: { percent: number; color: string; }[] = [];
   let gesture: (() => void) | undefined;
+  let alive = true;
   let select = $state<HTMLDivElement>();
   let handler = $state<HTMLButtonElement>();
   const hueColors = [
@@ -57,7 +58,10 @@
     }
   });
 
-  onDestroy(() => gesture?.());
+  onDestroy(() => {
+    alive = false;
+    gesture?.();
+  });
 
   function fill(color: AggregationColor | ColorCore, info?: {
     type?: 'hue' | 'alpha'; value?: number;
@@ -70,30 +74,55 @@
   }) {
     const next = fill(color, info);
     pickerColor = next.isGradient() ? next.getColors()[activeIndex].color : next;
-    onChange(next, true);
+    onChange(next, 'drag');
+  }
+
+  // Palette completion uses the selected stop and the callback from the start of the gesture.
+  function preparePickerCompletion() {
+    const base = value;
+    const currentMode = mode;
+    const index = activeIndex;
+    const finish = prepareComplete();
+
+    return (candidate: AggregationColor | ColorCore) => {
+      finish(fillPickerColor(base, currentMode, index, candidate));
+      if (alive) forceSync++;
+    };
   }
 
   function completePicker(color: AggregationColor | ColorCore) {
-    onComplete(fill(color));
-    forceSync++;
+    const finish = preparePickerCompletion();
+    finish(color);
   }
 
   function handlePalette(event: PointerEvent) {
+    if (!alive) return;
+
+    const surface = select;
+    if (!surface) return;
+
     event.preventDefault();
     event.stopPropagation();
     gesture?.();
     handler?.focus();
-    let candidate = picker;
-    function update(point: PointerEvent) {
-      const bounds = select!.getBoundingClientRect();
-      candidate = calculatePickerColor(picker,
+    if (!alive) return;
+
+    const finish = preparePickerCompletion();
+    const atPointer = (point: PointerEvent) => {
+      const bounds = surface.getBoundingClientRect();
+      return calculatePickerColor(picker,
         (point.clientX - bounds.left) / bounds.width, (point.clientY - bounds.top) / bounds.height);
+    };
+    let candidate = atPointer(event);
+    changePicker(candidate);
+    if (!alive) return;
+
+    gesture = connectSliderRangeDrag(surface, event, point => {
+      candidate = atPointer(point);
       changePicker(candidate);
-    }
-    update(event);
-    gesture = connectSliderRangeDrag(event.currentTarget as HTMLElement, event, update, () => {
+    }, () => {
       gesture = undefined;
-      completePicker(candidate);
+      finish(candidate);
     }, () => { gesture = undefined; });
   }
 
@@ -105,9 +134,12 @@
       return;
     }
     event.preventDefault();
-    const next = calculatePickerColor(picker, hsb.s + horizontal / 100, 1 - hsb.b - vertical / 100);
+    const candidate = calculatePickerColor(picker,
+      hsb.s + horizontal / 100, 1 - hsb.b - vertical / 100);
+    const next = generateColor(candidate);
+    const finish = preparePickerCompletion();
     changePicker(next);
-    completePicker(next);
+    finish(next);
   }
 
   function handleDragStart(info: SliderDragInfo) {
@@ -119,7 +151,7 @@
       });
     }
     dragging = true;
-    onChange(generateColor([...dragColors].sort((a, b) => a.percent - b.percent)), true);
+    onChange(generateColor([...dragColors].sort((a, b) => a.percent - b.percent)), 'drag');
   }
 
   function handleDragChange(info: SliderDragInfo) {
@@ -131,25 +163,38 @@
       next[info.draggingIndex] = { ...next[info.draggingIndex], percent: info.draggingValue };
       next.sort((a, b) => a.percent - b.percent);
     }
-    onChange(generateColor(next), true);
+    onChange(generateColor(next), 'drag');
+  }
+
+  function completeGradient(values: number[]) {
+    const next = generateColor(colorList);
+    const index = activeIndex >= values.length ? values.length - 1 : undefined;
+    const finish = prepareComplete();
+
+    finish(next);
+    if (!alive) return;
+
+    if (index !== undefined) activeIndex = index;
+    dragging = false;
   }
 
   function deletePoint(index: number) {
     const next = [...colorList];
     next.splice(index, 1);
     const color = generateColor(next);
-    onChange(color);
-    onComplete(color);
+    onChange(color, 'delete');
   }
 
   function clear() {
-    if (value.cleared || props.disabled) {
+    const current = props;
+    if (value.cleared || current.disabled) {
       return;
     }
+    const notify = current.onClear;
     const next = generateColor({ ...value.toHsb(), a: 0 });
     next.cleared = true;
     onChange(next);
-    props.onClear?.();
+    notify?.call(current);
   }
 </script>
 
@@ -187,11 +232,7 @@
     <ColorPickerSlider {prefixCls} colors={colorList} value={colorList.map(entry => entry.percent)}
       max={100} gradient {activeIndex} onActive={index => { activeIndex = index; }}
       onDragStart={handleDragStart} onDragChange={handleDragChange} onKeyDelete={deletePoint}
-      onChangeComplete={values => {
-        onComplete(generateColor(colorList));
-        if (activeIndex >= values.length) activeIndex = values.length - 1;
-        dragging = false;
-      }} />
+      onChangeComplete={completeGradient} />
   {/if}
   <div class={`${prefixCls}-panel`}>
     <!-- svelte-ignore a11y_no_static_element_interactions (The two-dimensional palette delegates keyboard events to the native button handler.) -->

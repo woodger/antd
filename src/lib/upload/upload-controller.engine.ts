@@ -29,14 +29,15 @@ export function createUploadController<T = unknown>(
   const requests = new Map<string, UploadRequest | void>();
   // Restriction maxCount specifies separately the list and necessity of onChange.
   const publish = (
+    owner: Pick<UploadProps<T>, 'maxCount' | 'onChange'>,
     file: UploadFile<T> | UploadRcFile,
     list: readonly UploadFile<T>[],
     event?: { percent: number; }
   ) => {
-    const result = limitUploadList(file, list, options.props().maxCount);
+    const result = limitUploadList(file, list, owner.maxCount);
     options.setFiles(result.list);
     if (result.notify)
-      options.props().onChange?.({ file, fileList: result.list, ...(event ? { event } : {}) });
+      owner.onChange?.({ file, fileList: result.list, ...(event ? { event } : {}) });
   };
   // Doesn't publish a network response for a deleted file or destroyed Upload.
   const update = (
@@ -49,7 +50,7 @@ export function createUploadController<T = unknown>(
     }
     const item = { ...uploadFileObject<T>(file), ...patch };
     const list = updateUploadList(item, options.files());
-    publish(item, list, event);
+    publish(options.props(), item, list, event);
   };
   // Retains the original progress event for public onChange.
   const onProgress: UploadRef<T>['onProgress'] = (event, file) => {
@@ -73,6 +74,8 @@ export function createUploadController<T = unknown>(
     if (disposed) {
       return;
     }
+    // The initiating batch handler owns the limit and callbacks through publication.
+    const owner = { ...options.props() };
     const accepted = batch.filter(item => !Reflect.get(item.file, UPLOAD_LIST_IGNORE));
     let list = [...options.files()];
     const items = accepted.map(item => uploadFileObject<T>(item.file));
@@ -83,12 +86,12 @@ export function createUploadController<T = unknown>(
       }
       if (item.parsedFile) {
         items[index].status = 'uploading';
-        publish(items[index], list);
+        publish(owner, items[index], list);
       }
       else {
         const clone = new File([item.file], item.file.name, { type: item.file.type });
         const uploadFile = Object.assign(clone, { uid: item.file.uid });
-        publish(uploadFile, list);
+        publish(owner, uploadFile, list);
       }
     });
   };
@@ -123,11 +126,17 @@ export function createUploadController<T = unknown>(
         data: {}
       };
     }
-    const props = options.props();
-    const action = typeof props.action === 'function'
-      ? await props.action(file)
-      : props.action ?? '';
-    const data = typeof props.data === 'function' ? await props.data(file) : props.data ?? {};
+    const actionProps = options.props();
+    const action = typeof actionProps.action === 'function'
+      ? await actionProps.action(file)
+      : actionProps.action ?? '';
+
+    // Resolving the action can give the owner time to replace its data or data callback.
+    const dataProps = options.props();
+    const data = typeof dataProps.data === 'function'
+      ? await dataProps.data(file)
+      : dataProps.data ?? {};
+
     // Line beforeUpload in Ant wrapper does not replace the file; Blob/File is replaced.
     const transformed = result && typeof result === 'object' ? result : file;
     let parsed: UploadRcFile;
@@ -221,7 +230,7 @@ export function createUploadController<T = unknown>(
         item.status = 'removed';
     }
     abort(file);
-    publish({ ...file, status: 'removed' }, next);
+    publish(options.props(), { ...file, status: 'removed' }, next);
   }
   return {
     upload,

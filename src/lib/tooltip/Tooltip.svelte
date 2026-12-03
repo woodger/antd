@@ -149,7 +149,7 @@
       on(element, 'pointerenter', handleEnter),
       on(element, 'pointerleave', handleLeave),
       on(element, 'focusin', handleFocus),
-      on(element, 'focusout', handleBlur),
+      on(element, 'focusout', event => handleBlur(event, element)),
       external.connectClick(handleClick),
       on(element, 'contextmenu', handleContextMenu),
       on(element, 'touchstart', handleTouchStart)
@@ -196,7 +196,6 @@
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
-    const ownerValue = providedOpen;
     // Removing overrides does not cancel an upstream action already in progress.
     const independentActions = actionOverrides;
 
@@ -207,22 +206,19 @@
         || !available
         || !target?.isConnected
         || target !== anchor
-        || !Object.is(
-          providedOpen,
-          ownerValue
-        )
         || !independentActions && !actionOverrides && next
         && !wanted()
         || next === rawOpen) {
         return;
       }
 
+      const notifyOpen = onOpenChange;
       // When attached to an existing node, state belongs to its owner.
       if (!external) {
         uncontrolledOpen = next;
         open = next;
       }
-      onOpenChange?.(next);
+      notifyOpen?.(next);
     }
 
     if (delay !== 0) {
@@ -263,8 +259,7 @@
       request(true, (props.focusDelay ?? 0) * 1000);
   }
 
-  function handleBlur(event: FocusEvent) {
-    const target = anchor;
+  function handleBlur(event: FocusEvent, target = childAnchor) {
     function closeIfOutside() {
       if (!active || !target?.isConnected || target !== anchor) {
         return;
@@ -316,7 +311,10 @@
     dismissed = false;
     clicked = true;
     request(true);
-    if (!visible) clicked = false;
+    // onOpenChange can remove the trigger before request returns.
+    if (active && !visible) {
+      clicked = false;
+    }
   }
 
   function handleClick(event: MouseEvent) {
@@ -328,8 +326,12 @@
     if (visible && clickToHide) {
       dismiss();
     }
-    else if (!visible && show) showByClick(event);
-    if (sourceTouch) touched = false;
+    else if (!visible && show) {
+      showByClick(event);
+    }
+    if (active && sourceTouch) {
+      touched = false;
+    }
   }
 
   function handleContextMenu(event: MouseEvent) {

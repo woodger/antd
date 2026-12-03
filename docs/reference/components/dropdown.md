@@ -66,26 +66,37 @@ fallback to the initial `defaultOpen`.
 
 `onOpenChange(open, { source })` reports visibility requests. The
 button, hover, Escape, Tab, and outside click pass
-`source: 'trigger'`. On command selection, Dropdown passes `false`
-and `source: 'menu'` after `menu.onClick` and before Menu selection
-events. Combining `menu.selectable` and `menu.multiple` keeps the
-panel open. Owner-driven `open` and closing due to `disabled` do
-not call the callback. One Escape press sends one close request,
-even when the owner rejects it.
+`source: 'trigger'`. A request uses the listener current when it
+is issued, including when a `bind:open` setter replaces that listener
+or removes Dropdown. A delayed hover reads the listener when its
+timer runs. Owner-driven `open` and closing due to `disabled` do not
+call the callback. One Escape press sends one close request, even
+when the owner rejects it.
+
+On command selection, Dropdown reads `menu.selectable` and
+`menu.multiple` after `menu.onClick`. When both are true, it keeps
+the panel open. Otherwise, it reports `false` and `source: 'menu'`
+before Menu selection events, even if the command callback already
+closed the panel. Removing Dropdown during a command still allows
+that command's callbacks to finish with the last rendered settings.
 
 Handlers run from the item through its parent submenus, then
 `menu.onClick`. `DropdownMenuClickInfo` adds `keyPath` from the item to
-the root and `itemData` to the `key` and native `MouseEvent`. All
+the root and `itemData` to the `key` and native `MouseEvent`. The click
 handlers for a command receive the same object. `preventDefault`
 cancels remaining command handlers, selection changes, and closing.
 The owner handles asynchronous operations and errors.
 [Ant Design 6.6.8 event order](../../../tests/browser/fixtures/ant-design-dropdown-menu-reference.json)
+[Synchronous owner updates](../../../tests/reference/ant-design-dropdown-owner-reference.json)
 
 `trigger` accepts `'hover'`, `'click'`, `'contextMenu'`, or an array
 of these, defaulting to `['hover']`. An empty array leaves opening to
-the owner. `mouseEnterDelay` and `mouseLeaveDelay` are in seconds
-and default to 0.1. Pointer leave requests closing with `hover`
-and no `contextMenu`.
+the owner. `mouseEnterDelay` defaults to 0.15 seconds and
+`mouseLeaveDelay` to 0.1 seconds. Pointer leave requests closing with
+`hover` and no `contextMenu`. A pending trigger request compares its
+target with the current `open` at the deadline and uses the current
+`onOpenChange`.
+[Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating it moves the open panel to the new point.
@@ -107,6 +118,10 @@ Shift+Tab close the menu and continue the native Tab order.
 Escape and command selection restore focus to the trigger if it
 was inside the menu. If the action removes the trigger, the
 owner sets the new focus.
+
+The built-in menu uses Menu's keyboard focus rules for entering
+submenus, including when `menu.openKeys` is controlled.
+[Menu keyboard disclosure](menu.md#keyboard-disclosure)
 
 Pass one native focusable control in `children`, usually Button.
 Dropdown connects the first child element to the menu with

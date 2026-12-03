@@ -22,6 +22,14 @@ Loading blocks the button and Enter and leaves clearing available. Clicking the
 button keeps focus in the Input when it was already there. Typing alone leaves
 onSearch untouched.
 
+Enter and custom buttons keep the onSearch callback from the start of the
+action. Search reads the editor after the custom callback, so a synchronous
+value replacement is reflected in the query. When that callback removes the
+field, Search uses the text from the start of the action. The clear callback
+sequence stays with the original event through synchronous props updates.
+[React measurements](../../../tests/reference/ant-design-input-owner-reference.json) ·
+[Browser tests](../../../tests/browser/input/input-owner.spec.ts)
+
 Boolean enterButton shows a normal or primary icon button. A scalar provides text
 for a primary button. SearchIcon is inherited from inputSearch configuration, with
 a local prop taking precedence. Null and false hide the icon. A boolean enterButton

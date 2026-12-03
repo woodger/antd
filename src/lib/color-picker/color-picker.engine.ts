@@ -104,15 +104,20 @@ export function fillPickerColor(
   return generateColor(colors);
 }
 
-// Converts palette coordinates to saturation and brightness, with the Y axis inverted.
+// Converts palette coordinates to the raw color, before it is wrapped for each callback.
 export function calculatePickerColor(
   color: AggregationColor,
   x: number,
   y: number
-): AggregationColor {
+): ColorCore {
   const hsb = color.toHsb();
-  return generateColor({ h: hsb.h, s: Math.max(0, Math.min(1, x)),
-    b: 1 - Math.max(0, Math.min(1, y)), a: hsb.a });
+  const candidate = new ColorCore({
+    h: hsb.h,
+    s: Math.max(0, Math.min(1, x)),
+    b: 1 - Math.max(0, Math.min(1, y)),
+    a: hsb.a
+  });
+  return candidate;
 }
 
 // Formats the label in the selected color model. HEX shows alpha as a percentage.

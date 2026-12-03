@@ -1,0 +1,4222 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcPicker": "1.12.2",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "clock": "2024-02-08T15:30:00Z",
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "ru": "daf993577450babfdfd86ff503b2add6ca1519420943c53a69e249c6068dab4f",
+      "antdUmd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "date-lower",
+        "view": "2024-02-08",
+        "min": "2024-01-20",
+        "max": "2024-04-12"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-01-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-01-08 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-02-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-02-08 00:00:00",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-upper",
+        "view": "2024-03-25",
+        "min": "2024-01-15",
+        "max": "2024-04-12"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Mar2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:super-next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-04-25 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-04-25 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-03-25 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-03-25 00:00:00",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-edges",
+        "range": true,
+        "view": "2024-02-08",
+        "min": "2024-01-20",
+        "max": "2024-04-05"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "title": "Mar2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-01-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-01-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-02-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-03-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-03-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-04-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:super-next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-datetime",
+        "range": true,
+        "datetime": true,
+        "view": "2024-03-25",
+        "min": "2024-03-20",
+        "max": "2024-04-12"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Mar2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-04-25 09:20:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-04-25 09:20:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-03-25 09:20:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-03-25 09:20:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-outside-min",
+        "view": "2024-01-08",
+        "min": "2024-03-20",
+        "max": "2024-06-12"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Jan2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-02-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-02-08 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-03-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-03-08 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-outside-min",
+        "range": true,
+        "view": "2024-01-08",
+        "min": "2024-03-20",
+        "max": "2024-06-12"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Jan2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Jan2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-02-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-03-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-03-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-04-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-default-reset",
+        "range": true,
+        "view": "2024-02-08",
+        "selection": [
+          "2024-02-08",
+          "2024-02-12"
+        ],
+        "noDefaultView": true,
+        "min": "2024-02-20",
+        "max": "2024-04-05"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "title": "Mar2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "2024-02-08",
+          "2024-02-12"
+        ],
+        "callbacks": [
+          [
+            "view",
+            [
+              "2024-02-20 00:00:00",
+              "2024-02-12 00:00:00"
+            ],
+            {
+              "source": "reset",
+              "range": "start",
+              "mode": [
+                "date",
+                "date"
+              ]
+            }
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "2024-02-08",
+            "2024-02-12"
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "2024-02-08",
+            "2024-02-12"
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-03-20 00:00:00",
+                "2024-02-12 00:00:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-04-20 00:00:00",
+                "2024-02-12 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "2024-02-08",
+            "2024-02-12"
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-controlled",
+        "view": "2024-02-08",
+        "min": "2024-02-15",
+        "max": "2024-03-05",
+        "controlled": true
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-03-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-03-08 00:00:00",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-rtl-live",
+        "range": true,
+        "rtl": true,
+        "view": "2024-02-08",
+        "min": "2024-02-05",
+        "max": "2024-03-12",
+        "update": {
+          "min": "2024-01-15",
+          "max": "2024-04-12"
+        }
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "title": "Mar2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "update",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-03-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-04-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Feb2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-02-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "date",
+                  "date"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-02-08 00:00:00"
+              ],
+              [
+                "date",
+                "date"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "week-overlap-lower",
+        "picker": "week",
+        "locale": "ru_RU",
+        "view": "2026-01-05",
+        "min": "2026-01-01",
+        "max": "2026-04-01"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Янв2026",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Дек2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2025-12-05 00:00:00",
+              {
+                "source": "panel",
+                "mode": "week"
+              }
+            ],
+            [
+              "panel",
+              "2025-12-05 00:00:00",
+              "week"
+            ]
+          ]
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Дек2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Янв2026",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2026-01-05 00:00:00",
+              {
+                "source": "panel",
+                "mode": "week"
+              }
+            ],
+            [
+              "panel",
+              "2026-01-05 00:00:00",
+              "week"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "week-overlap-upper",
+        "picker": "week",
+        "range": true,
+        "locale": "ru_RU",
+        "view": "2024-11-15",
+        "min": "2024-11-10",
+        "max": "2024-12-31"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Ноя2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "title": "Дек2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                false,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Дек2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Янв2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-12-15 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "week",
+                  "week"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2025-01-15 00:00:00"
+              ],
+              [
+                "week",
+                "week"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:next",
+          "panels": [
+            {
+              "title": "Дек2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Янв2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:prev",
+          "panels": [
+            {
+              "title": "Ноя2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  false,
+                  true
+                ]
+              ]
+            },
+            {
+              "title": "Дек2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-11-15 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "week",
+                  "week"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-11-15 00:00:00"
+              ],
+              [
+                "week",
+                "week"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-decade",
+        "view": "2024-04-15",
+        "min": "2020-12-31",
+        "max": "2099-01-01"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Apr2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                false,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "year",
+          "panels": [
+            {
+              "title": "2020-2029",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "panel",
+              "2024-04-15 00:00:00",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "2020-2029",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:super-next",
+          "panels": [
+            {
+              "title": "2030-2039",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2034-04-15 00:00:00",
+              {
+                "source": "panel",
+                "mode": "year"
+              }
+            ],
+            [
+              "panel",
+              "2034-04-15 00:00:00",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "2020-2029",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-04-15 00:00:00",
+              {
+                "source": "panel",
+                "mode": "year"
+              }
+            ],
+            [
+              "panel",
+              "2024-04-15 00:00:00",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": "decade",
+          "panels": [
+            {
+              "title": "2000-2099",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "panel",
+              "2024-04-15 00:00:00",
+              "decade"
+            ]
+          ]
+        },
+        {
+          "action": "0:super-next",
+          "panels": [
+            {
+              "title": "2000-2099",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "2000-2099",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "range-quarter",
+        "range": true,
+        "picker": "quarter",
+        "view": "2024-02-08",
+        "min": "2024-01-26",
+        "max": "2026-01-31"
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                false,
+                false,
+                false
+              ]
+            ]
+          },
+          {
+            "title": "2025",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                false,
+                false,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                false,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          "",
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  false,
+                  false
+                ]
+              ]
+            },
+            {
+              "title": "2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "1:super-next",
+          "panels": [
+            {
+              "title": "2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  false,
+                  false
+                ]
+              ]
+            },
+            {
+              "title": "2026",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2025-02-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "quarter",
+                  "quarter"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2026-02-08 00:00:00"
+              ],
+              [
+                "quarter",
+                "quarter"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "1:super-next",
+          "panels": [
+            {
+              "title": "2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  false,
+                  false
+                ]
+              ]
+            },
+            {
+              "title": "2026",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": []
+        },
+        {
+          "action": "0:super-prev",
+          "panels": [
+            {
+              "title": "2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  false,
+                  false
+                ]
+              ]
+            },
+            {
+              "title": "2025",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  false,
+                  true,
+                  false
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            "",
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              [
+                "2024-02-08 00:00:00",
+                "2024-02-08 15:30:00"
+              ],
+              {
+                "source": "panel",
+                "range": "start",
+                "mode": [
+                  "quarter",
+                  "quarter"
+                ]
+              }
+            ],
+            [
+              "panel",
+              [
+                "2024-02-08 00:00:00"
+              ],
+              [
+                "quarter",
+                "quarter"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "date-disabled-days",
+        "view": "2024-02-08",
+        "min": "2024-02-01",
+        "max": "2024-04-01",
+        "disabled": true
+      },
+      "initial": {
+        "panels": [
+          {
+            "title": "Feb2024",
+            "arrows": [
+              [
+                "ant-picker-header-super-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-prev-btn",
+                true,
+                true,
+                true
+              ],
+              [
+                "ant-picker-header-next-btn",
+                false,
+                true,
+                false
+              ],
+              [
+                "ant-picker-header-super-next-btn",
+                true,
+                true,
+                true
+              ]
+            ]
+          }
+        ],
+        "fields": [
+          ""
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Mar2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-03-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-03-08 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": [
+            [
+              "view",
+              "2024-04-08 00:00:00",
+              {
+                "source": "panel",
+                "mode": "date"
+              }
+            ],
+            [
+              "panel",
+              "2024-04-08 00:00:00",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": "0:next",
+          "panels": [
+            {
+              "title": "Apr2024",
+              "arrows": [
+                [
+                  "ant-picker-header-super-prev-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-prev-btn",
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  "ant-picker-header-next-btn",
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  "ant-picker-header-super-next-btn",
+                  true,
+                  true,
+                  true
+                ]
+              ]
+            }
+          ],
+          "fields": [
+            ""
+          ],
+          "callbacks": []
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

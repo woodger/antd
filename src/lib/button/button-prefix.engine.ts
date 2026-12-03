@@ -1,16 +1,40 @@
+import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/button-prefix.css.js';
 
-/** Button variants share a namespace. Icon and loading classes follow the local prefix. */
-export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant') {
-  if (prefix === 'ant-btn' && rootPrefix === 'ant') {
+// Keep only glyph alignment and sizing. The two-character spacing rule uses the native label wrapper.
+const iconRules = (template.match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
+  .replaceAll(':where(.ant-btn-css-var)', '');
+
+/** Button, private token variables, and glyphs have independent namespaces. */
+export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefix = defaultIconPrefix) {
+  const customComponent = prefix !== 'ant-btn' || rootPrefix !== 'ant';
+  const customIcons = iconPrefix !== defaultIconPrefix;
+  if (!customComponent && !customIcons) {
     return undefined;
   }
 
-  const scope = `:where([data-ant-button-prefix=${JSON.stringify(prefix)}][data-ant-button-global=${JSON.stringify(rootPrefix)}])`;
-  const namespace = rootPrefix.replace(/\./g, '');
+  const owner = customComponent
+    ? `[data-ant-button-prefix=${JSON.stringify(prefix)}][data-ant-button-global=${JSON.stringify(rootPrefix)}]`
+    : '[data-ant-button-root]';
+  const namespace = rootPrefix.replaceAll('.', '');
+  let css = customComponent ? renderRules(template, prefix, namespace, `:where(${owner})`) : '';
+  if (customIcons) {
+    const scope = `:where(${owner}[data-ant-button-icon-prefix=${JSON.stringify(iconPrefix)}])`;
+    css += renderRules(iconRules, prefix, namespace, scope, iconClassSelector(iconPrefix));
+  }
+  return css.replace(/<\/style/gi, '<\\/style');
+}
 
-  return template.replace(
-    /\.ant-btn([-\w]*)|--ant-btn-|"ant-btn"|" ant-btn"/g,
+/** Scopes rules to the Button owner while preserving the icon wrapper's local class. */
+function renderRules(
+  rules: string,
+  prefix: string,
+  namespace: string,
+  scope: string,
+  icon = '.anticon'
+): string {
+  return rules.replace(
+    /\.ant-btn([-\w]*)|--ant-btn-|"ant-btn"|" ant-btn"|\.anticon(?![-\w])/g,
     (match, suffix: string | undefined) => {
       if (suffix !== undefined) {
         if (suffix === '-css-var') {
@@ -24,7 +48,10 @@ export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant') {
       if (match === '--ant-btn-') {
         return `--${namespace}-btn-`;
       }
+      if (match === '.anticon') {
+        return icon;
+      }
       return match === '"ant-btn"' ? `"${prefix}"` : `" ${prefix}"`;
     }
-  ).replace(/<\/style/gi, '<\\/style');
+  );
 }

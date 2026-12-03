@@ -151,7 +151,10 @@
   let sizeSelectProps: SizeChangerSelectProps = $derived.by(() => {
     // Select snapshots onChange before updating the bound size and calling onValueChange.
     const props = selectConfig;
-    const { onSelect, onDeselect, onValueChange: _onValueChange, ...selectProps } = props;
+    const {
+      onChange: notifySizeSelection, onSelect, onDeselect,
+      onValueChange: _onValueChange, ...selectProps
+    } = props;
     const { onActive } = props;
 
     /** Gives the owner a numeric size with the original Select option data. */
@@ -161,7 +164,7 @@
       const key = readSizeKey(value);
       const size = readSizeOption(key);
       if (size !== undefined) {
-        props.onChange?.(size, option);
+        notifySizeSelection?.call(props, size, option);
       }
     }
 
@@ -266,12 +269,13 @@
 
     const next = getPaginationState(pagination.total, requested, pagination.pageSize).current;
     const size = pagination.pageSize;
+    const notifyChange = onChange;
     const view = navigation?.ownerDocument.defaultView;
     const button = view && event?.currentTarget instanceof view.HTMLElement
       ? event.currentTarget : undefined;
     simpleText = next;
     current = next;
-    onChange?.(next, size);
+    notifyChange?.(next, size);
     await tick();
 
     if (button && (!button.isConnected || button.matches(':disabled'))) {
@@ -286,11 +290,14 @@
 
     const previous = pagination.current;
     const next = getPaginationState(pagination.total, previous, value);
+    // Function bindings and the size callback can replace props during this action.
+    const notifySize = onShowSizeChange;
+    const notifyChange = onChange;
     simpleText = next.current;
     pageSize = next.pageSize;
     current = next.current;
-    onShowSizeChange?.(previous, next.pageSize);
-    onChange?.(next.current, next.pageSize);
+    notifySize?.(previous, next.pageSize);
+    notifyChange?.(next.current, next.pageSize);
   }
 
   /** A labeled Select value wraps the same option key used by the plain selector. */
@@ -315,9 +322,10 @@
     }
 
     const props = selectConfig;
+    const notifyValue = props.onValueChange;
     // Select treats a string key as distinct from the numeric bound value, even on repetition.
     chooseSize(size, typeof key === 'string');
-    props.onValueChange?.(size);
+    notifyValue?.call(props, size);
   }
 
   function readSimple(input: HTMLInputElement): string | number {

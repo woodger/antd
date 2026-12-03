@@ -57,7 +57,6 @@
 
   $effect(() => {
     const input = trigger;
-    const withActions = delegated;
     if (input !== lastInput) {
       lastInput = input;
       anchorPoint = undefined;
@@ -65,7 +64,7 @@
     if (!input || !listenToInput) {
       return;
     }
-    return connectInput(input, withActions, onAnchorHoverChange);
+    return connectInput(input, onAnchorHoverChange);
   });
 
   onDestroy(() => {
@@ -86,12 +85,9 @@
     callback?.(next);
   }
 
-  // Tooltip actions ask the owner for changes. Delayed requests compare at delivery time.
+  // A delayed request stays queued across changes to the listener and visibility owner.
   function request(next: boolean, delay = 0, current = open) {
     cancelRequest();
-    if (!tooltip?.onOpenChange) {
-      return;
-    }
     if (delay === 0) {
       notify(next, current);
       return;
@@ -104,11 +100,7 @@
   }
 
   // Active range tooltips belong to the hidden upstream handle, so they skip these listeners.
-  function connectInput(
-    input: HTMLInputElement,
-    withActions: boolean,
-    anchorHover?: (hovered: boolean) => void
-  ) {
+  function connectInput(input: HTMLInputElement, anchorHover?: (hovered: boolean) => void) {
     let connected = true;
     let touched = false;
     let hoveredAnchor = false;
@@ -142,7 +134,7 @@
 
       hoveredAnchor = next;
       hover(point, next);
-      if (waitForMouse && withActions && tooltip?.onOpenChange) {
+      if (waitForMouse && delegated && tooltip?.onOpenChange) {
         pendingMouseHover = next;
       }
       else {
@@ -216,7 +208,7 @@
 
     function click(event: MouseEvent) {
       const show = actions.show.has('click');
-      if (!show && !clickToHide) {
+      if (!delegated || !show && !clickToHide) {
         return;
       }
       if (visible && clickToHide) request(false);
@@ -228,7 +220,7 @@
     }
 
     function contextMenu(event: MouseEvent) {
-      if (!actions.show.has('contextMenu')) {
+      if (!delegated || !actions.show.has('contextMenu')) {
         return;
       }
       event.preventDefault();
@@ -240,7 +232,7 @@
     }
 
     function touch() {
-      if (!actions.show.has('touch') && !actions.hide.has('touch')) {
+      if (!delegated || !actions.show.has('touch') && !actions.hide.has('touch')) {
         return;
       }
       touched = true;
@@ -253,31 +245,23 @@
       on(input, 'pointerenter', enterAnchorPointer, capture),
       on(input, 'pointermove', moveAnchorPointer, capture),
       on(input, 'pointerleave', leaveAnchorPointer, capture),
-      on(input, 'pointercancel', leaveAnchorPointer, capture)
-    ] : [on(input, 'pointerenter', event => hover(getPopupEventPoint(event), true), capture)];
-    if (withActions) {
-      if (anchorHover) {
-        disconnect.push(
-          on(input, 'mouseenter', finishMouseHover, capture),
-          on(input, 'mousemove', finishMouseHover, capture),
-          on(input, 'mouseleave', finishMouseHover, capture)
-        );
-      }
-      else {
-        disconnect.push(
-          on(input, 'mouseenter', event => hover(getPopupEventPoint(event), true), capture),
-          on(input, 'pointerleave', () => hover(undefined, false), capture),
-          on(input, 'mouseleave', () => hover(undefined, false), capture)
-        );
-      }
-      disconnect.push(
-        on(input, 'focus', focus, capture),
-        on(input, 'blur', blur, capture),
-        on(input, 'click', click, capture),
-        on(input, 'contextmenu', contextMenu, capture),
-        on(input, 'touchstart', touch, { ...capture, passive: true })
-      );
-    }
+      on(input, 'pointercancel', leaveAnchorPointer, capture),
+      on(input, 'mouseenter', finishMouseHover, capture),
+      on(input, 'mousemove', finishMouseHover, capture),
+      on(input, 'mouseleave', finishMouseHover, capture)
+    ] : [
+      on(input, 'pointerenter', event => hover(getPopupEventPoint(event), true), capture),
+      on(input, 'mouseenter', event => hover(getPopupEventPoint(event), true), capture),
+      on(input, 'pointerleave', () => hover(undefined, false), capture),
+      on(input, 'mouseleave', () => hover(undefined, false), capture)
+    ];
+    disconnect.push(
+      on(input, 'focus', focus, capture),
+      on(input, 'blur', blur, capture),
+      on(input, 'click', click, capture),
+      on(input, 'contextmenu', contextMenu, capture),
+      on(input, 'touchstart', touch, { ...capture, passive: true })
+    );
 
     return () => {
       connected = false;
@@ -298,7 +282,7 @@
 
   function dismiss(reason: 'escape' | 'outside') {
     if (!delegated) {
-      onDismiss();
+      if (reason === 'escape') onDismiss();
       return;
     }
     if (reason === 'escape' || clickToHide || actions.hide.has('touch')) request(false);

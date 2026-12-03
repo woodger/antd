@@ -1,0 +1,4064 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "records": [
+    {
+      "key": 0,
+      "title": "Zero"
+    },
+    {
+      "key": "a",
+      "title": "Alpha"
+    },
+    {
+      "key": "b",
+      "title": "Beta"
+    },
+    {
+      "key": "c",
+      "title": "Charlie"
+    },
+    {
+      "key": "d",
+      "title": "Delta"
+    },
+    {
+      "key": "e",
+      "title": "Echo"
+    },
+    {
+      "key": "locked",
+      "title": "Locked",
+      "disabled": true
+    }
+  ],
+  "defaultTargets": [
+    "c",
+    "d",
+    "locked",
+    "ghost"
+  ],
+  "profiles": [
+    {
+      "scenario": {
+        "id": "local-accepts",
+        "accept": true,
+        "actions": [
+          "Select Beta",
+          "Select Alpha",
+          "Move right",
+          "Select Beta",
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": []
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          true,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": null,
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Select Beta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "b"
+              ],
+              []
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Select Alpha",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha",
+                "Beta"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "b",
+                "a"
+              ],
+              []
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Beta",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            true,
+            true
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "b",
+              "a",
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "b",
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "b",
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Select Beta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Beta",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            true,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "b",
+              "a",
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move left",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Beta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            true,
+            true
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "a",
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-rejects",
+        "selected": [
+          0,
+          "c",
+          "locked"
+        ],
+        "actions": [
+          "Move right",
+          "Move right",
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Zero"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            0,
+            "c",
+            "locked"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Zero"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              0,
+              "c",
+              "locked"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c",
+                "locked"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                0,
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                0
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Zero"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              0,
+              "c",
+              "locked"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c",
+                "locked"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                0,
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                0
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move left",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Zero"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              0,
+              "c",
+              "locked"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                0
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "move-right-replaces-owner",
+        "selected": [
+          0,
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "targets": [
+              "b",
+              "ghost"
+            ],
+            "selected": [
+              "d",
+              "b"
+            ]
+          }
+        ],
+        "actions": [
+          "Move right",
+          "Move right",
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Zero",
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            0,
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Delta"
+              ]
+            },
+            {
+              "rows": [
+                "Beta"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "ghost"
+            ],
+            "selected": [
+              "d",
+              "b"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                0,
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                0,
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Delta"
+              ]
+            },
+            {
+              "rows": [
+                "Beta"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "ghost"
+            ],
+            "selected": [
+              "d",
+              "b"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [],
+              [
+                "b"
+              ]
+            ],
+            [
+              "change",
+              1,
+              [
+                "d",
+                "b",
+                "ghost"
+              ],
+              "right",
+              [
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move left",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Delta"
+              ]
+            },
+            {
+              "rows": [
+                "Beta"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "ghost"
+            ],
+            "selected": [
+              "d",
+              "b"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [
+                "d"
+              ],
+              []
+            ],
+            [
+              "change",
+              1,
+              [
+                "ghost"
+              ],
+              "left",
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "move-left-unmounts",
+        "selected": [
+          "d",
+          "c",
+          "locked",
+          "b"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "mounted": false
+          }
+        ],
+        "actions": [
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Beta"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie",
+              "Delta"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "d",
+            "c",
+            "locked",
+            "b"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move left",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "d",
+              "c",
+              "locked",
+              "b"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": false
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "b"
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "d",
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "move-removes-handler",
+        "selected": [
+          "a"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "notify": false
+          }
+        ],
+        "actions": [
+          "Move right",
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          false,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": false,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": false,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [],
+              []
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "move-installs-handler",
+        "notify": false,
+        "selected": [
+          "a"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "notify": true
+          }
+        ],
+        "actions": [
+          "Move right",
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          false,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a"
+          ],
+          "notify": false,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              []
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [],
+              []
+            ],
+            [
+              "change",
+              1,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "select-retargets-other-side",
+        "updates": [
+          {
+            "phase": "select",
+            "whenSelected": "b",
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ]
+          }
+        ],
+        "actions": [
+          "Select Charlie",
+          "Select Beta",
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": []
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          true,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": null,
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Select Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            true,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Select Beta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Beta",
+                "Locked"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            true,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move left",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Beta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            true,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [],
+              []
+            ],
+            [
+              "change",
+              1,
+              [
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "select-all-retargets-other-side",
+        "updates": [
+          {
+            "phase": "select",
+            "whenSelected": "b",
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ]
+          }
+        ],
+        "actions": [
+          "Select Charlie",
+          "Select all source",
+          "Move left"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": []
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          true,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": null,
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Select Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            true,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Select all source",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo"
+              ],
+              "checked": [
+                "Zero",
+                "Alpha",
+                "Echo"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Locked"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                0,
+                "a",
+                "b",
+                "e"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move left",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Delta",
+                "Echo"
+              ],
+              "checked": [
+                "Zero",
+                "Alpha",
+                "Echo"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [
+                0,
+                "a",
+                "e"
+              ],
+              []
+            ],
+            [
+              "change",
+              1,
+              [
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-row-replaces-owner",
+        "oneWay": true,
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "targets": [
+              "b",
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "a"
+            ]
+          }
+        ],
+        "actions": [
+          "Remove Charlie",
+          "Remove Delta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": true,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Remove Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Delta"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a"
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Remove Delta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Charlie",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Delta"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              1,
+              [
+                "a"
+              ],
+              []
+            ],
+            [
+              "change",
+              1,
+              [
+                "b",
+                "ghost"
+              ],
+              "left",
+              [
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-row-unselected",
+        "oneWay": true,
+        "selected": [
+          "a"
+        ],
+        "accept": true,
+        "actions": [
+          "Remove Charlie",
+          "Remove Delta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a"
+          ],
+          "notify": true,
+          "oneWay": true,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Remove Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Charlie",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Remove Delta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Charlie",
+                "Delta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-row-local-target",
+        "actions": [
+          "Select Charlie",
+          "Select Alpha",
+          "One way",
+          "Remove Delta",
+          "Remove Charlie"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": []
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          true,
+          true
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": null,
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Select Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            true,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Select Alpha",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "One way",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": [
+                "Charlie"
+              ]
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Remove Delta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a"
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "c",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Remove Charlie",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": null,
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              [
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-current-page",
+        "oneWay": true,
+        "pageSize": 2,
+        "selected": [
+          "e",
+          "a"
+        ],
+        "targets": [
+          "c",
+          "d",
+          "locked",
+          "ghost",
+          "e"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "targets": [
+              "b",
+              "d",
+              "ghost"
+            ]
+          }
+        ],
+        "actions": [
+          "Next target page",
+          "Remove current page"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta"
+            ],
+            "checked": []
+          }
+        ],
+        "disabled": [
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost",
+            "e"
+          ],
+          "selected": [
+            "e",
+            "a"
+          ],
+          "notify": true,
+          "oneWay": true,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Next target page",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Locked",
+                "Echo"
+              ],
+              "checked": [
+                "Echo"
+              ]
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost",
+              "e"
+            ],
+            "selected": [
+              "e",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Remove current page",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Delta"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "b",
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "e",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a"
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "e"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-all-filtered",
+        "oneWay": true,
+        "search": true,
+        "selected": [
+          "c",
+          "a"
+        ],
+        "targets": [
+          "b",
+          "d",
+          "locked",
+          "ghost",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "targets": [
+              "e",
+              "d",
+              "ghost"
+            ]
+          }
+        ],
+        "actions": [
+          "Filter target ta",
+          "Remove all data"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Beta",
+              "Delta",
+              "Locked",
+              "Charlie"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "b",
+            "d",
+            "locked",
+            "ghost",
+            "c"
+          ],
+          "selected": [
+            "c",
+            "a"
+          ],
+          "notify": true,
+          "oneWay": true,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Filter target ta",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Echo"
+              ],
+              "checked": [
+                "Alpha"
+              ]
+            },
+            {
+              "rows": [
+                "Beta",
+                "Delta"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 0,
+            "targets": [
+              "b",
+              "d",
+              "locked",
+              "ghost",
+              "c"
+            ],
+            "selected": [
+              "c",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Remove all data",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Charlie",
+                "Locked"
+              ],
+              "checked": [
+                "Alpha",
+                "Charlie"
+              ]
+            },
+            {
+              "rows": [
+                "Delta"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "e",
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "c",
+              "a"
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a"
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "locked",
+                "ghost",
+                "c"
+              ],
+              "left",
+              [
+                "b",
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "remove-all-unmounts",
+        "oneWay": true,
+        "selected": [
+          "c",
+          0
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "mounted": false
+          }
+        ],
+        "actions": [
+          "Remove all data"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Zero"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "c",
+            0
+          ],
+          "notify": true,
+          "oneWay": true,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Remove all data",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "c",
+              0
+            ],
+            "notify": true,
+            "oneWay": true,
+            "disabled": false,
+            "mounted": false
+          },
+          "events": [
+            [
+              "select",
+              0,
+              [
+                0
+              ],
+              []
+            ],
+            [
+              "change",
+              0,
+              [
+                "locked",
+                "ghost"
+              ],
+              "left",
+              [
+                "c",
+                "d"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "custom-replaces-owner",
+        "custom": true,
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "action",
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ]
+          }
+        ],
+        "actions": [
+          "Space move right",
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Space move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Charlie",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            },
+            {
+              "rows": [
+                "Delta"
+              ],
+              "checked": [
+                "Delta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "action",
+              0,
+              false
+            ],
+            [
+              "select",
+              1,
+              [],
+              [
+                "d"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Charlie",
+                "Echo",
+                "Locked"
+              ],
+              "checked": [
+                "Beta"
+              ]
+            },
+            {
+              "rows": [
+                "Delta"
+              ],
+              "checked": [
+                "Delta"
+              ]
+            }
+          ],
+          "disabled": [
+            false,
+            false
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": true
+          },
+          "events": [
+            [
+              "action",
+              1,
+              false
+            ],
+            [
+              "select",
+              1,
+              [],
+              [
+                "d"
+              ]
+            ],
+            [
+              "change",
+              1,
+              [
+                "b",
+                "d",
+                "ghost"
+              ],
+              "right",
+              [
+                "b"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "custom-disables-during-click",
+        "custom": true,
+        "prevent": true,
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "action",
+            "disabled": true,
+            "notify": false
+          }
+        ],
+        "actions": [
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": true,
+          "lists": [
+            {
+              "rows": [
+                "Zero",
+                "Alpha",
+                "Beta",
+                "Echo"
+              ],
+              "checked": []
+            },
+            {
+              "rows": [
+                "Charlie",
+                "Delta",
+                "Locked"
+              ],
+              "checked": []
+            }
+          ],
+          "disabled": [
+            true,
+            true
+          ],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a",
+              "c"
+            ],
+            "notify": false,
+            "oneWay": false,
+            "disabled": true,
+            "mounted": true
+          },
+          "events": [
+            [
+              "action",
+              0,
+              true
+            ],
+            [
+              "select",
+              1,
+              [],
+              [
+                "c"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "custom-unmounts",
+        "custom": true,
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "action",
+            "mounted": false
+          }
+        ],
+        "actions": [
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "c",
+              "d",
+              "locked",
+              "ghost"
+            ],
+            "selected": [
+              "a",
+              "c"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": false
+          },
+          "events": [
+            [
+              "action",
+              0,
+              false
+            ],
+            [
+              "select",
+              0,
+              [],
+              [
+                "c"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "custom-refreshes-then-unmounts",
+        "custom": true,
+        "detachAfterAction": true,
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "action",
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ]
+          }
+        ],
+        "actions": [
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": {
+            "revision": 1,
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": false
+          },
+          "events": [
+            [
+              "action",
+              0,
+              false
+            ],
+            [
+              "select",
+              1,
+              [],
+              [
+                "d"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                "a",
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                "a"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "custom-then-select",
+        "custom": true,
+        "selected": [
+          0,
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "action",
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ]
+          },
+          {
+            "phase": "select",
+            "mounted": false
+          }
+        ],
+        "actions": [
+          "Move right"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Zero"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            0,
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Move right",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": {
+            "revision": 2,
+            "targets": [
+              "d",
+              "ghost"
+            ],
+            "selected": [
+              "b",
+              "d"
+            ],
+            "notify": true,
+            "oneWay": false,
+            "disabled": false,
+            "mounted": false
+          },
+          "events": [
+            [
+              "action",
+              0,
+              false
+            ],
+            [
+              "select",
+              1,
+              [],
+              [
+                "d"
+              ]
+            ],
+            [
+              "change",
+              0,
+              [
+                0,
+                "c",
+                "d",
+                "locked",
+                "ghost"
+              ],
+              "right",
+              [
+                0
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "select-releases-control",
+        "selected": [
+          "a",
+          "c"
+        ],
+        "updates": [
+          {
+            "phase": "select",
+            "selected": null
+          }
+        ],
+        "actions": [
+          "Select Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "lists": [
+          {
+            "rows": [
+              "Zero",
+              "Alpha",
+              "Beta",
+              "Echo"
+            ],
+            "checked": [
+              "Alpha"
+            ]
+          },
+          {
+            "rows": [
+              "Charlie",
+              "Delta",
+              "Locked"
+            ],
+            "checked": [
+              "Charlie"
+            ]
+          }
+        ],
+        "disabled": [
+          false,
+          false
+        ],
+        "owner": {
+          "revision": 0,
+          "targets": [
+            "c",
+            "d",
+            "locked",
+            "ghost"
+          ],
+          "selected": [
+            "a",
+            "c"
+          ],
+          "notify": true,
+          "oneWay": false,
+          "disabled": false,
+          "mounted": true
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Select Beta",
+          "mounted": false,
+          "lists": [],
+          "disabled": [],
+          "owner": null,
+          "events": [
+            [
+              "select",
+              0,
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "errors": [
+            "Cannot read properties of undefined (reading 'filter')",
+            "Cannot read properties of undefined (reading 'filter')",
+            "The above error occurred in the <Transfer> component:\n\n    at InternalTransfer (<anonymous>:115285:16)\n    at div\n    at LocaleProvider (LocaleProvider:14589:5)\n    at MotionProvider (<anonymous>:10207:5)\n    at MotionWrapper (<anonymous>:17135:86)\n    at ProviderChildren (<anonymous>:17290:5)\n    at ConfigProvider (ConfigProvider:17636:81)\n    at Case (eval at evaluate (:370:30), <anonymous>:8:35)\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://reactjs.org/link/error-boundaries to learn more about error boundaries.",
+            "Cannot read properties of undefined (reading 'filter')",
+            "Cannot read properties of undefined (reading 'filter')"
+          ]
+        }
+      ]
+    }
+  ]
+}

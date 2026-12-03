@@ -19,6 +19,7 @@
   let {
     options,
     value = $bindable<Value | undefined>(),
+    value: providedValue,
     defaultValue,
     onChange,
     disabled = false,
@@ -41,10 +42,15 @@
   const componentTheme = useComponentTheme('Segmented');
   const generatedId = $props.id();
   const resets = new Set<ReturnType<typeof setTimeout>>();
-  const initialValue = untrack(
-    () => defaultValue ?? (typeof options[0] === 'object' ? options[0].value : options[0])
-  );
-  let selected = $derived(value ?? initialValue);
+  const radios = new Map<Value, HTMLInputElement>();
+  let active = true;
+  let localValue = $state(untrack(() => {
+    if (providedValue !== undefined) return undefined;
+
+    const first = options[0];
+    return defaultValue ?? (typeof first === 'object' ? first.value : first);
+  }));
+  let selected = $derived(providedValue ?? localValue);
   let items = $derived(normalizeSegmentedOptions(options));
   let nativeName = $derived(name ?? `ant-segmented-${generatedId}`);
   let isVertical = $derived(orientation ? orientation === 'vertical' : vertical);
@@ -58,7 +64,7 @@
       props: {
         ...rest,
         options,
-        value,
+        value: providedValue,
         defaultValue,
         onChange,
         disabled,
@@ -103,19 +109,51 @@
   });
   let classes = $derived(semantics.classes);
   let slotStyles = $derived(semantics.styles);
+  let root = $state<HTMLDivElement>();
   let group = $state<HTMLDivElement>();
   let moving = $state(false);
   let previousValue = untrack(() => selected);
+  let retainedFocus: HTMLInputElement | undefined;
+
+  $effect.pre(() => {
+    if (providedValue !== undefined) localValue = undefined;
+  });
 
   $effect(() => {
-    const node = nativeElement;
+    const node = root;
     if (node) {
       return connectFeedbackFocus(node);
     }
   });
   onDestroy(() => {
+    active = false;
+    radios.clear();
     for (const reset of resets)
       clearTimeout(reset);
+  });
+
+  $effect.pre(() => {
+    const element = root;
+    retainedFocus = undefined;
+    if (!element || !items.length) return;
+
+    const scope = element.getRootNode();
+    if ('activeElement' in scope) {
+      const focused = scope.activeElement;
+      retainedFocus = [...radios.values()].find(input => input === focused);
+    }
+  });
+
+  $effect(() => {
+    const input = retainedFocus;
+    retainedFocus = undefined;
+    if (!items.length || !input?.isConnected || input.disabled) return;
+
+    // Keyed moves can drop focus on the radio. Leave focus chosen by the owner in place.
+    const document = input.ownerDocument;
+    if (document.activeElement === document.body && input.getClientRects().length) {
+      untrack(() => input.focus({ preventScroll: true }));
+    }
   });
 
   $effect(() => {
@@ -147,16 +185,51 @@
     });
   });
 
+  function setRoot(node: HTMLDivElement | undefined) {
+    // The internal root stays valid when a new prop spread invalidates an unbound ref.
+    root = node;
+    nativeElement = node;
+  }
+
+  function registerRadio(input: HTMLInputElement, optionValue: Value) {
+    radios.set(optionValue, input);
+    return () => {
+      if (radios.get(optionValue) === input) radios.delete(optionValue);
+    };
+  }
+
+  function reconcileChecked() {
+    const selection = selected;
+    for (const [optionValue, input] of radios) {
+      const checked = optionValue === selection;
+      if (input.checked !== checked) input.checked = checked;
+    }
+  }
+
   function choose(next: Value) {
-    if (disabled
+    if (!active
+      || disabled
       || next === selected
       || !items.some(item => item.value === next
         && !item.disabled)) {
       return;
     }
 
+    const uncontrolled = providedValue === undefined;
+    const notify = onChange;
     value = next;
-    onChange?.(next);
+    // Local selection survives prop updates. A function binding may refuse the write or unmount.
+    if (active && uncontrolled && providedValue === undefined && value === next) {
+      localValue = next;
+    }
+    notify?.(next);
+  }
+
+  function handleChange(next: Value) {
+    choose(next);
+
+    // Native activation checks the requested radio before the owner responds to the change.
+    if (active && selected !== next) reconcileChecked();
   }
 
   async function handleKey(event: KeyboardEvent) {
@@ -178,34 +251,27 @@
       return;
     }
 
-    const root = nativeElement;
+    const element = root;
     choose(next);
     await tick();
-    if (root?.isConnected && root === nativeElement) {
-      root
-        .querySelectorAll<HTMLInputElement>('input')[items.findIndex(
-          item => item.value === next
-        )]
-        ?.focus();
+    if (active && element?.isConnected && element === root) {
+      radios.get(next)?.focus();
     }
   }
 
   function handleReset(event: Event) {
-    const root = nativeElement;
-    if (!root
-      || ![...root.querySelectorAll('input')].some(input => input.form === event.target)) {
+    const element = root;
+    if (!element || ![...radios.values()].some(input => input.form === event.target)) {
       return;
     }
 
     const reset = setTimeout(() => {
       resets.delete(reset);
-      if (!root.isConnected || root !== nativeElement) {
+      if (!active || !element.isConnected || element !== root) {
         return;
       }
 
-      root.querySelectorAll<HTMLInputElement>('input').forEach((input, index) => {
-        input.checked = items[index]?.value === selected;
-      });
+      reconcileChecked();
     }, 0);
     resets.add(reset);
   }
@@ -247,7 +313,8 @@
     <input type="radio" class={`${prefix}-item-input`} name={nativeName} checked={item.value === selected} disabled={disabled || item.disabled} aria-label={item['aria-label']
         ?? (hasIcon && (!hasLabel || item.label === true)
           ? item.title
-          : undefined)} onchange={() => choose(item.value)} onkeydown={handleKey} />
+          : undefined)} {@attach node => registerRadio(node, item.value)}
+      onchange={() => handleChange(item.value)} onkeydown={handleKey} />
     <div class={[`${prefix}-item-label`, classes.label]} title={item.title}
       style={inlineStyleText(slotStyles.label) || undefined}>
       <!-- CSS margin sets the icon-to-label spacing. A text space changes the original width. -->
@@ -260,7 +327,7 @@
   </label>
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`segmented-prefix:${prefix}`} />{/if}<div {...rest} bind:this={nativeElement} data-ant-segmented
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`segmented-prefix:${prefix}`} />{/if}<div {...rest} bind:this={() => root, setRoot} data-ant-segmented
   data-ant-segmented-prefix={hasCustomPrefix ? prefix : undefined} role="radiogroup" aria-label={rest['aria-label']
     ?? (rest['aria-labelledby']
       ? undefined

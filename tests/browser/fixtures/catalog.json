@@ -117,6 +117,26 @@
     "root": "select-theme-fixture"
   },
   {
+    "id": "select-platform-keys",
+    "module": "./SelectPlatformKeysFixture.svelte",
+    "root": "select-platform-keys-fixture"
+  },
+  {
+    "id": "selection-icon-prefix",
+    "module": "./SelectionIconPrefixFixtures.svelte",
+    "root": "selection-icon-prefix-fixture"
+  },
+  {
+    "id": "form-icon-prefix",
+    "module": "./FormIconPrefixFixtures.svelte",
+    "root": "form-icon-prefix-fixture"
+  },
+  {
+    "id": "status-icon-prefix",
+    "module": "./StatusIconPrefixFixtures.svelte",
+    "root": "status-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",
@@ -212,6 +232,11 @@
     "id": "form-choice-membership",
     "module": "./FormChoiceMembershipFixtures.svelte",
     "root": "form-choice-membership-fixture"
+  },
+  {
+    "id": "form-choice-paths",
+    "module": "./FormChoicePathsFixture.svelte",
+    "root": "form-choice-paths-fixture"
   },
   {
     "id": "form-item-row",
@@ -430,6 +455,11 @@
     "root": "switch-fixture"
   },
   {
+    "id": "switch-owner",
+    "module": "./SwitchOwnerFixture.svelte",
+    "root": "switch-owner-fixture"
+  },
+  {
     "id": "switch-prefix",
     "module": "./SwitchPrefixFixtures.svelte",
     "root": "switch-prefix-fixture"
@@ -488,6 +518,16 @@
     "id": "overlay-motion",
     "module": "./OverlayMotionFixtures.svelte",
     "root": "overlay-motion-fixture"
+  },
+  {
+    "id": "overlay-owner",
+    "module": "./OverlayOwnerFixture.svelte",
+    "root": "overlay-owner-fixture"
+  },
+  {
+    "id": "overlay-delay-owner",
+    "module": "./OverlayDelayOwnerFixture.svelte",
+    "root": "overlay-delay-owner-fixture"
   },
   {
     "id": "tooltip-unique",
@@ -570,6 +610,11 @@
     "root": "dropdown-menu-fixture"
   },
   {
+    "id": "dropdown-owner",
+    "module": "./DropdownOwnerFixture.svelte",
+    "root": "dropdown-owner-fixture"
+  },
+  {
     "id": "dropdown-placement",
     "module": "./DropdownPlacementFixtures.svelte",
     "root": "dropdown-placement-fixture"
@@ -595,9 +640,19 @@
     "root": "tabs-fixture"
   },
   {
+    "id": "tabs-owner",
+    "module": "./TabsOwnerFixture.svelte",
+    "root": "tabs-owner-fixture"
+  },
+  {
     "id": "collapse",
     "module": "./CollapseFixtures.svelte",
     "root": "collapse-fixture"
+  },
+  {
+    "id": "collapse-owner",
+    "module": "./CollapseOwnerFixture.svelte",
+    "root": "collapse-owner-fixture"
   },
   {
     "id": "collapse-source",
@@ -700,6 +755,11 @@
     "root": "steps-fixture"
   },
   {
+    "id": "steps-owner",
+    "module": "./StepsOwnerFixture.svelte",
+    "root": "steps-owner-fixture"
+  },
+  {
     "id": "tag",
     "module": "./TagFixtures.svelte",
     "root": "tag-fixture"
@@ -763,6 +823,11 @@
     "id": "segmented",
     "module": "./SegmentedFixtures.svelte",
     "root": "segmented-fixture"
+  },
+  {
+    "id": "segmented-owner",
+    "module": "./SegmentedOwnerFixture.svelte",
+    "root": "segmented-owner-fixture"
   },
   {
     "id": "segmented-theme",
@@ -971,6 +1036,11 @@
     "root": "textarea-fixture"
   },
   {
+    "id": "textarea-owner",
+    "module": "./TextAreaOwnerFixture.svelte",
+    "root": "textarea-owner-fixture"
+  },
+  {
     "id": "select-remote",
     "module": "./RemoteSelectFixtures.svelte",
     "root": "remote-select-fixture"
@@ -1009,6 +1079,16 @@
     "id": "date-picker-panel-mode",
     "module": "./DatePickerPanelModeFixtures.svelte",
     "root": "date-picker-panel-mode-fixture"
+  },
+  {
+    "id": "picker-header-locale",
+    "module": "./PickerHeaderLocaleFixture.svelte",
+    "root": "picker-header-fixture"
+  },
+  {
+    "id": "picker-header-bounds",
+    "module": "./PickerHeaderBoundsFixture.svelte",
+    "root": "picker-bounds-fixture"
   },
   {
     "id": "picker-components",
@@ -1066,6 +1146,11 @@
     "root": "tree-fixture"
   },
   {
+    "id": "tree-events",
+    "module": "./TreeEventsFixtures.svelte",
+    "root": "tree-events-fixture"
+  },
+  {
     "id": "tree-prefix",
     "module": "./TreePrefixFixtures.svelte",
     "root": "tree-prefix-fixture"
@@ -1094,6 +1179,16 @@
     "id": "menu",
     "module": "./MenuFixtures.svelte",
     "root": "menu-fixture"
+  },
+  {
+    "id": "menu-disclosure",
+    "module": "./MenuDisclosureFixture.svelte",
+    "root": "menu-disclosure-fixture"
+  },
+  {
+    "id": "menu-keyboard-focus",
+    "module": "./MenuKeyboardFocusFixture.svelte",
+    "root": "menu-keyboard-focus-fixture"
   },
   {
     "id": "auto-complete",
@@ -1161,6 +1256,11 @@
     "root": "input-features-fixture"
   },
   {
+    "id": "input-owner",
+    "module": "./InputOwnerFixture.svelte",
+    "root": "input-owner-fixture"
+  },
+  {
     "id": "input-native-reset",
     "module": "./InputNativeResetFixtures.svelte",
     "root": "input-native-reset-fixture"
@@ -1176,6 +1276,11 @@
     "root": "input-password-fixture"
   },
   {
+    "id": "input-password-owner",
+    "module": "./InputPasswordOwnerFixture.svelte",
+    "root": "password-owner-fixture"
+  },
+  {
     "id": "input-search",
     "module": "./InputSearchFixtures.svelte",
     "root": "input-search-fixture"
@@ -1186,9 +1291,19 @@
     "root": "input-otp-fixture"
   },
   {
+    "id": "input-otp-owner",
+    "module": "./InputOTPOwnerFixture.svelte",
+    "root": "otp-owner-fixture"
+  },
+  {
     "id": "rate",
     "module": "./RateFixtures.svelte",
     "root": "rate-fixture"
+  },
+  {
+    "id": "rate-owner",
+    "module": "./RateOwnerFixture.svelte",
+    "root": "rate-owner-fixture"
   },
   {
     "id": "rate-theme",
@@ -1261,6 +1376,11 @@
     "root": "calendar-fixture"
   },
   {
+    "id": "calendar-owner",
+    "module": "./CalendarOwnerFixture.svelte",
+    "root": "calendar-owner-fixture"
+  },
+  {
     "id": "calendar-theme",
     "module": "./CalendarThemeFixtures.svelte",
     "root": "calendar-theme-fixture"
@@ -1331,6 +1451,11 @@
     "root": "transfer-fixture"
   },
   {
+    "id": "transfer-owner",
+    "module": "./TransferOwnerFixture.svelte",
+    "root": "transfer-owner-fixture"
+  },
+  {
     "id": "transfer-compound",
     "module": "./TransferCompoundFixtures.svelte",
     "root": "transfer-compound-fixture"
@@ -1354,6 +1479,11 @@
     "id": "pagination-size-changer",
     "module": "./PaginationSizeChangerFixtures.svelte",
     "root": "pagination-size-changer-fixture"
+  },
+  {
+    "id": "pagination-owner",
+    "module": "./PaginationOwnerFixture.svelte",
+    "root": "pagination-owner-fixture"
   },
   {
     "id": "pagination-select-prefix",
@@ -1416,6 +1546,11 @@
     "root": "color-picker-fixture"
   },
   {
+    "id": "color-picker-owner",
+    "module": "./ColorPickerOwnerFixture.svelte",
+    "root": "color-owner-fixture"
+  },
+  {
     "id": "color-picker-viewport",
     "module": "./ColorPickerViewportFixtures.svelte",
     "root": "color-picker-viewport-fixture"
@@ -1453,6 +1588,11 @@
     "root": "input-number-features-fixture"
   },
   {
+    "id": "input-number-owner",
+    "module": "./InputNumberOwnerFixture.svelte",
+    "root": "input-number-owner-fixture"
+  },
+  {
     "id": "radio-features",
     "module": "./RadioFeaturesFixtures.svelte",
     "root": "radio-features-fixture"
@@ -1461,6 +1601,11 @@
     "id": "checkbox-features",
     "module": "./CheckboxFeaturesFixtures.svelte",
     "root": "checkbox-features-fixture"
+  },
+  {
+    "id": "checkable-owner",
+    "module": "./CheckableOwnerFixture.svelte",
+    "root": "checkable-owner-fixture"
   },
   {
     "id": "switch-features",
@@ -1908,6 +2053,16 @@
     "root": "slider-scalar-fixture"
   },
   {
+    "id": "slider-owner",
+    "module": "./SliderOwnerFixture.svelte",
+    "root": "slider-owner-fixture"
+  },
+  {
+    "id": "slider-root",
+    "module": "./SliderRootFixture.svelte",
+    "root": "slider-root-fixture"
+  },
+  {
     "id": "slider-prefix",
     "module": "./SliderPrefixFixtures.svelte",
     "root": "slider-prefix-fixture"
@@ -1921,6 +2076,11 @@
     "id": "slider-tooltip",
     "module": "./SliderTooltipFixtures.svelte",
     "root": "slider-tooltip-fixture"
+  },
+  {
+    "id": "slider-focus-release",
+    "module": "./SliderFocusReleaseFixture.svelte",
+    "root": "slider-focus-release-fixture"
   },
   {
     "id": "divider-theme",
@@ -2243,6 +2403,11 @@
     "root": "table-filter-state-fixture"
   },
   {
+    "id": "table-filter-owner",
+    "module": "./TableFilterOwnerFixture.svelte",
+    "root": "table-filter-owner-fixture"
+  },
+  {
     "id": "table-column-defaults",
     "module": "./TableColumnDefaultsFixture.svelte",
     "root": "table-column-defaults-fixture"
@@ -2283,6 +2448,11 @@
     "root": "table-pagination-fixture"
   },
   {
+    "id": "table-pager-owner",
+    "module": "./TablePagerOwnerFixture.svelte",
+    "root": "table-pager-owner-fixture"
+  },
+  {
     "id": "table-locale",
     "module": "./TableLocaleFixture.svelte",
     "root": "table-locale-fixture"
@@ -2301,6 +2471,11 @@
     "id": "table-sorter",
     "module": "./TableSorterFixture.svelte",
     "root": "table-sorter-fixture"
+  },
+  {
+    "id": "table-sort-owner",
+    "module": "./TableSortOwnerFixture.svelte",
+    "root": "table-sort-owner-fixture"
   },
   {
     "id": "table-sorter-tooltip",

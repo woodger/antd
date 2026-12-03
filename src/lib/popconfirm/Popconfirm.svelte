@@ -110,10 +110,9 @@
   let visible = $derived(!resolvedDisabled && hasTitle && rawOpen);
   let session = $derived(visible ? { owner: rawOpen } : null);
   const action = createPopconfirmAction(() => session, {
-    onSuccess: () => {
-      uncontrolledOpen = false;
-      open = false;
-      onOpenChange?.(false);
+    prepareSuccess() {
+      const notifyOpen = onOpenChange;
+      return () => commitOpen(false, notifyOpen);
     },
     onError: (error) => {
       errorSession = session ?? undefined;
@@ -205,9 +204,16 @@
       return;
     }
 
+    commitOpen(next, onOpenChange);
+  }
+
+  /** Publishes the visibility request after the binding has received it. */
+  function commitOpen(
+    next: boolean, notifyOpen: PopconfirmProps<OkHref, CancelHref>['onOpenChange']
+  ) {
     uncontrolledOpen = next;
     open = next;
-    onOpenChange?.(next);
+    notifyOpen?.(next);
   }
 
   /** Uses the actual Button tag if href changes between clicks. */
@@ -263,13 +269,14 @@
       return;
     }
 
+    const notifyCancel = onCancel;
     const afterAction = prepareClick(event, cancelButtonProps);
     if (event.defaultPrevented) {
       return;
     }
 
     request(false);
-    onCancel?.(event);
+    notifyCancel?.(event);
     afterAction?.();
   }
 </script>

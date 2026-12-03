@@ -135,6 +135,36 @@ submission, the hook still reports the configured state while native
 controls follow the submission lock. The ordinary Modal footer has an
 enabled scope that inherits the configured size. [React measurements](../../tests/browser/fixtures/ant-design-config-use-config-reference.json)
 
+## Icon namespace
+
+`iconPrefixCls` sets the classes of the built-in icons in `Select`,
+`AutoComplete`, the selectors in `TreeSelect` and `Cascader`, and
+the option columns in `Cascader` and `CascaderPanel`. It also applies to
+the clear icons in Input and TextArea, the visibility toggle in
+Input.Password, the search icon in Input.Search, InputNumber steppers,
+Button loading icons, and Form feedback and label tooltip icons. It sets
+the status and dismiss icons in Alert, the status indicators in Progress,
+and the regular status icons in Result.
+Icon classes are independent of the component classes set by `prefixCls`.
+For example, the loading icon uses `glyph`, `glyph-loading`, and
+`glyph-spin` under `iconPrefixCls="glyph"`.
+
+An omitted or empty icon prefix inherits from the enclosing provider.
+The default is `anticon`, which can also be set explicitly in a nested
+provider. Authored icon snippets supply their own classes. Form feedback
+reads the provider around its control, and a label tooltip reads the
+provider around its FormItem. Changing the icon prefix preserves editor
+focus and selection and updates icons in place, including an open Select's
+selected-option icon and a tiny Progress status icon in their portals.
+
+With runtime styles enabled, a custom namespace receives the icon reset
+and loading animation on the server and in the browser. The styles use
+the provider's CSP nonce. Button, Progress, and Result apply their icon
+size tokens to the configured namespace. In a tiny Progress tooltip, the
+icon uses the tooltip's text styling. [Selection control measurements](../../tests/reference/ant-design-selection-icon-prefix.json) ·
+[Form control measurements](../../tests/reference/ant-design-form-icon-prefix.json) ·
+[Status icon measurements](../../tests/reference/ant-design-status-icon-prefix.json)
+
 ## Style nonce
 
 Pass `csp={{ nonce }}` to ConfigProvider to apply the document policy nonce to

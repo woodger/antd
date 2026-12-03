@@ -1,4 +1,7 @@
+import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-card-tab-owner-reference.json'
+  with { type: 'json' };
+import topReference from '../../reference/ant-design-card-top-tab-owner-reference.json'
   with { type: 'json' };
 import { expect, test } from '../test';
 
@@ -53,3 +56,54 @@ test('Card reads the tab default on remount after removing the nested owner', as
   await expect(selected).toHaveText('Gamma');
   await expect(page.locator('#card-tab-events')).toHaveText('[]');
 });
+
+const controls = new Map(Object.entries(topReference.controls));
+
+/** Observes selection, Card content and the key supplied to its semantic callback. */
+function snapshot(page: Page) {
+  return page.evaluate(() => {
+    const card = document.querySelector('#card-owner-root');
+    const selected = card?.querySelector('[role="tab"][aria-selected="true"]');
+    const ownerClass = card && [...card.classList].find(name => name.startsWith('owner-top-'));
+    const report = document.querySelector('#card-tab-events');
+
+    return {
+      selected: selected?.textContent.trim() ?? null,
+      top: ownerClass?.slice('owner-top-'.length) ?? null,
+      body: Boolean(document.querySelector('#card-owner-body')),
+      events: JSON.parse(report?.textContent ?? '[]')
+    };
+  });
+}
+
+for (const { scenario, initial, frames, errors } of topReference.profiles) {
+  test('Card honors top-level tab ownership during ' + scenario.id, async ({ page }) => {
+    expect(errors).toEqual([]);
+    await page.goto('/card-tab-owner.html?profile=' + scenario.id);
+    await expect.poll(() => snapshot(page)).toEqual(initial);
+
+    const events: unknown[] = [...initial.events];
+    const binding: unknown[][] = [];
+    for (const { action, events: next, ...state } of frames) {
+      const control = controls.get(action);
+      if (control) {
+        await page.locator(control).dispatchEvent('click');
+      }
+      else {
+        await page.getByRole('tab', { name: action, exact: true }).click();
+      }
+      events.push(...next);
+
+      await expect.poll(() => snapshot(page)).toEqual({ ...state, events });
+      if (scenario.binding) {
+        for (const entry of next) {
+          if (entry[0] === 'change') {
+            const key = entry[2];
+            binding.push(['write', key], ['read', scenario.accept ? key : scenario.top]);
+          }
+        }
+        await expect(page.locator('#card-tab-binding')).toHaveText(JSON.stringify(binding));
+      }
+    }
+  });
+}

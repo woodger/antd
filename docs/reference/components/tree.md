@@ -80,16 +80,22 @@ Full list motion remains outside this comparison.
 to `treeData`. Loading is deduplicated by key. The pointer switcher
 waits for completion, while the keyboard can collapse a pending
 branch. `onLoad(keys,{event:'load',node})` runs before local
-`loadedKeys` updates. The owner accepts new controlled `loadedKeys`.
+`loadedKeys` updates. It calls the handler from the start of the
+request with the original node. The key is appended to the current
+loaded keys, preserving the owner's order and other entries. The
+owner accepts new controlled `loadedKeys`.
 Loading also starts for an initially expanded, visible, unloaded
 branch. A node with children does not load again. `isLeaf=true`
 prevents loading. `isLeaf=false` retains the switcher even on an
 empty loaded branch. Rejection clears loading and collapses the
 uncontrolled branch without `onLoad`. Expanding again allows retry.
+If the owner keeps a controlled branch expanded, loading retries
+when its pending request clears.
 After 10 failures, loading stops and the key is marked loaded
 without a successful `onLoad`. As upstream, the consumer handles
 errors in `loadData`, with no separate `onError` or public error
 state. Results after unmount leave state and callbacks untouched.
+[Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 Keyboard navigation uses one Tab stop on `role=tree` and
 `aria-activedescendant`. Up and Down cycle visible rows. Home and End
@@ -104,6 +110,19 @@ handling. Native buttons use `tabindex=-1`. Treeitem and checkbox
 roles and level, position, and set size describe the logical
 tree. `bind:nativeElement` gives the root. `bind:this` provides
 `focus(options)`, `blur()`, and `scrollTo(config)`.
+
+Tree and DirectoryTree accept `tabIndex` on the `role=tree`
+surface. Native `tabindex` takes precedence. Disabled and
+unfocusable trees omit the tab stop.
+
+`onFocus` and `onBlur` receive native events from the selector.
+`onKeyDown` runs after keyboard navigation or selection.
+`onMouseDown` runs before a row press moves focus, so
+`preventDefault()` can cancel the focus move. `onContextMenu`
+follows the node's `onRightClick`. Native lowercase handlers remain
+available alongside these callbacks. Reentering the tree after blur
+resumes navigation from its active row.
+[React measurements](../../../tests/reference/ant-design-tree-events-reference.json) · [Browser tests](../../../tests/browser/tree/tree-events.spec.ts)
 
 Tree supports `blockNode`, `showLine`, `showLine={{showLeafIcon:true}}`,
 `showIcon`, `icon`, `switcherIcon`, `switcherLoadingIcon`,

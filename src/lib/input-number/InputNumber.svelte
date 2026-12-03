@@ -18,14 +18,16 @@
     ...props
   }: InputNumberProps<Value> = $props();
 
+  let control = $state.raw<ReturnType<typeof InputNumberControl>>();
+
   export function focus(options?: InputNumberFocusOptions) {
-    ref?.focus(options);
+    control?.focus(options);
   }
 
   export function blur() {
-    ref?.blur();
+    control?.blur();
   }
 </script>
 
 <InputNumberControl {...props} rootClassName={props.rootClassName}
-  bind:value bind:inputElement bind:nativeElement bind:ref />
+  bind:this={control} bind:value bind:inputElement bind:nativeElement bind:ref />

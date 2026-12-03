@@ -1,0 +1,1419 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "local-click",
+        "local": true,
+        "actions": [
+          "Click",
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-rejects",
+        "actions": [
+          "Click",
+          "Click",
+          "ArrowLeft",
+          "ArrowRight"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowLeft",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              false,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              false,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "click-replaces-owner",
+        "update": {
+          "checked": false
+        },
+        "actions": [
+          "Click",
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "click-unmounts-from-change",
+        "update": {
+          "mounted": false
+        },
+        "actions": [
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": null,
+          "disabled": null,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "click-installs-handler",
+        "notify": false,
+        "update": {
+          "notify": true
+        },
+        "actions": [
+          "Click",
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "change",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "click-removes-handler",
+        "update": {
+          "notify": false
+        },
+        "actions": [
+          "Click",
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": false
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-replaces-owner",
+        "rtl": true,
+        "start": true,
+        "update": {
+          "checked": true
+        },
+        "actions": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowRight"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "ArrowLeft",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              1,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              1,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              1,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              1,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-unmounts-from-change",
+        "update": {
+          "mounted": false
+        },
+        "actions": [
+          "ArrowRight"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": null,
+          "disabled": null,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "arrow-disables-during-change",
+        "update": {
+          "disabled": true
+        },
+        "actions": [
+          "ArrowRight"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": "false",
+          "disabled": true,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": true,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "space-replaces-owner",
+        "update": {
+          "checked": false
+        },
+        "actions": [
+          "Space",
+          "Space"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Space",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              " ",
+              "keydown",
+              "BUTTON",
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Space",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              " ",
+              "keydown",
+              "BUTTON",
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "key",
+              1,
+              " ",
+              "keydown",
+              "BUTTON",
+              false,
+              false
+            ],
+            [
+              "change",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              1,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-unmounts-from-change",
+        "update": {
+          "mounted": false
+        },
+        "actions": [
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Enter",
+          "checked": null,
+          "disabled": null,
+          "owner": {
+            "revision": 1,
+            "checked": false,
+            "disabled": false,
+            "mounted": false,
+            "notify": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "Enter",
+              "keydown",
+              "BUTTON",
+              false,
+              false
+            ],
+            [
+              "change",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              true,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-accepts",
+        "accept": true,
+        "start": true,
+        "actions": [
+          "Click",
+          "ArrowRight",
+          "Click"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "ArrowRight",
+          "checked": "true",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": true,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Click",
+          "checked": "false",
+          "disabled": false,
+          "owner": {
+            "revision": 0,
+            "checked": false,
+            "disabled": false,
+            "mounted": true,
+            "notify": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              true,
+              "keydown",
+              "BUTTON",
+              false
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight",
+              "keydown",
+              "BUTTON",
+              false,
+              true
+            ],
+            [
+              "change",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false
+            ],
+            [
+              "click",
+              0,
+              false,
+              "click",
+              "BUTTON",
+              false,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

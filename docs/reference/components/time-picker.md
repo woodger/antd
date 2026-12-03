@@ -35,6 +35,11 @@ Typing a changed, nonempty draft in a closed time editor requests the
 panel. The draft stays in the editor until it is accepted or restored.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
 
+An invalid draft keeps its parse error while the editor retains its raw text.
+When the editor displays the formatted value again after previewing a clock
+unit, it clears that parse error. Selection restrictions still validate the
+underlying time. [React validation measurements](../../../tests/reference/ant-design-clock-editor-validation-reference.json)
+
 `showHour`, `showMinute`, `showSecond`, and `showMillisecond` set the columns.
 Omitted flags follow rc-picker format rules.
 Steps and disabledTime control units. HideDisabledOptions removes unavailable
@@ -86,15 +91,22 @@ focus before the next frame or holding `open={true}` keeps the draft open.
 
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
-selects the nearest allowed unit 300 ms after scrolling. Programmatic
-alignment leaves user input untouched. Selection changes and panel removal
-clear animation frames, scroll listeners, and delayed callbacks.
+selects the nearest allowed unit 300 ms after manual scrolling. Aligning
+columns on open or after a `pickerValue` change leaves the editor and its
+draft unchanged. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
+
+Selection changes and panel removal
+clear animation frames, scroll listeners, and delayed callbacks. Closing
+cancels a pending scroll selection as the panel starts to leave.
 
 Reopening a built-in time column restores its manual scroll when the selected
 time unit, template unit, and options match. A changed column with a matching
 row aligns to that row. If no row matches, the manual offset is retained.
-Restoration leaves the time value unchanged with `changeOnScroll` enabled.
-[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json)
+Closing captures the column's position even before the browser delivers a
+scroll event. Restoring that position leaves the time value unchanged with
+`changeOnScroll` enabled, including when reopening interrupts the leave.
+[Reopen measurements](../../../tests/reference/ant-design-picker-reopen-scroll-reference.json) ·
+[Scroll and close measurements](../../../tests/reference/ant-design-picker-close-scroll-observation.json)
 
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS
@@ -157,6 +169,21 @@ DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
 icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
+
+In the single-value editor, Enter and Tab handle confirmation before
+`onKeyDown`. Escape rolls back the calendar, reports the key with the draft
+text and validation still in the editor, and requests closure. When a synchronous
+owner update changes the value or format, the editor displays the replacement
+after the key callback. The initiating handler still receives the event if the
+owner removes the editor. `onKeyDown`
+also receives keys from a replacement textarea.
+[Single editor Escape measurements](../../../tests/reference/ant-design-scalar-picker-escape-reference.json)
+
+`event.preventDefault()` in `onKeyDown` can cancel the fallback opening
+request when Enter starts with the panel closed. The native input's
+`onkeydown` takes precedence when supplied and can cancel picker handling
+before confirmation. The focusable multiple editor reports the key before
+handling its own opening or confirmation. [React keyboard measurements](../../../tests/reference/ant-design-time-picker-keyboard-reference.json)
 
 The fixture is `?fixture=time-picker`. [Engine](../../../src/lib/picker/time-picker.engine.test.ts) · [SSR](../../../src/lib/picker/time-picker.ssr.test.ts) ·
 [Public package](../../../tests/package/picker/time-picker.ssr.test.ts) · [Browser](../../../tests/browser/picker/time-picker.spec.ts)

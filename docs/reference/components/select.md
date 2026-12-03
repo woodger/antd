@@ -335,6 +335,11 @@ microtask keep only the last callback. After unmount it is
 skipped. Existing native values, forms, controlled search on
 close, and synchronous blur are preserved.
 
+On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
+They keep focus on the editor and leave the browser's default key handling
+available. The shortcuts also apply to AutoComplete and custom editors.
+[Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
+
 Search defaults off for single and on for multiple.
 `showSearch` overrides those defaults. Tags always allows
 search, including with `showSearch={false}`. Clicking an
@@ -346,6 +351,9 @@ The owner's array is left intact.
 
 The remove button or Backspace with empty search removes an
 enabled selection. Backspace uses the last available selection.
+After a keydown with a nonempty query, tag removal waits for
+250 ms without keydowns. This also applies when confirming an
+option with Enter clears the query.
 Disabled options cannot be selected or removed individually,
 even if already selected. `allowClear` shows a clear button for
 all values. A user change sends a new callback array. Mutating
@@ -392,8 +400,9 @@ Include `'focus'` in `showAction` to request opening before `onFocus`.
 Pointer and keyboard actions retain their own triggers. A pointer press
 on a closed standard selector can request opening twice, through focus
 and through the press. A replacement root keeps its click toggle, which
-can close a popup just opened by focus. The default editor reports a close
-caused by blur before it calls `onBlur`.
+can close a popup just opened by focus. For ordinary native blur, the default
+editor reports the close before `onBlur`. Presses on the
+[popup padding](#mouse-boundary) defer the close until focus settles.
 [React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
 ```svelte
@@ -467,17 +476,31 @@ DOM boundary.
 [React mouse measurements](../../../tests/reference/ant-design-choice-mouse-events-observation.json)
 
 `onMouseDown` reports a press at the standard selector after opening
-logic, and at the native popover before option selection. A selector
+logic, and inside the popover content before option selection. A selector
 press that closes the menu reports the press before the close. Mouse and
 touch selection keep focus in the editor. Focusable content supplied by
 `popupRender` can receive focus, and native editor handlers keep their
 own targets and cancellation.
 
+A press on authored popup content can blur the editor and still deliver
+the content's click with the panel open. In `multiple` mode, moving focus
+into an authored control clears uncontrolled search. Leaving focus from the popup
+requests close on the next task. Returning focus to the selector or
+popup before that task keeps it open. A popup mounted inside the selector
+has its own focus boundary.
+
+Pressing the popover's outer padding lets the editor blur. If focus stays
+outside the selector and popup, `onOpenChange(false)` follows `onBlur`.
+Returning focus before the pending close keeps the popup open. Only popover
+content emits a popup `onMouseDown`.
+
 `onClick` belongs to the selector or the registered replacement root,
 including when `getPopupContainer` mounts the popover inside it. Authored
 native handlers follow the popover's physical DOM path.
 [Original gap measurements](../../../tests/reference/ant-design-select-press-events-observation.json) ·
-[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json)
+[Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json) ·
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
 ## Option content
 
@@ -711,6 +734,12 @@ in an open list. Native Select `onkeydown` can still cancel
 handling. Custom icons retain mousedown and click and editor
 focus on selection. This is also checked with standard
 declarative Svelte handlers.
+
+When Escape dismisses the open list in the standard editor or `components.input`,
+`onInputKeyDown` and the selector's `onKeyDown` run before `onOpenChange(false)`.
+The list consumes the key at the selector, so a containing dialog stays open.
+A replacement popup that omits the list leaves Escape to its parent.
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
 
 The browser comparison covers 15 React owners and 195 actions,
 and SSR covers 142 states. Additional checks cover closed
@@ -1010,7 +1039,10 @@ uncontrolled closed list, native behavior opens and selects the first
 option on the same Enter. With controlled `open`, Enter when closed
 first submits nonempty trimmed input, then calls `onInputKeyDown`
 and requests opening, as in upstream input submission. Selecting an
-already selected active option again deselects it.
+already selected active option again deselects it. Holding Enter
+confirms the active option once until key release or editor blur.
+The public keyboard callbacks still receive repeated keydowns.
+[Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)
 
 Blur adds the trimmed string without a duplicate. Escape closes
 the list and preserves input. Upstream preserves whitespace when

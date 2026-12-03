@@ -1,0 +1,3496 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "method": "Unmodified official Ant Design UMD, ReactDOM.flushSync in application callbacks, native Chromium input and focus"
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "repeat-edits-through-props",
+        "phase": "input",
+        "effect": "replace",
+        "repeat": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "type:0:123",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ],
+            [
+              "input",
+              3,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              3,
+              "124"
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ],
+            [
+              "input",
+              3,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              3,
+              "124"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ],
+            [
+              "input",
+              3,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              3,
+              "124"
+            ],
+            [
+              "focus",
+              4,
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "press:0:ArrowRight",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ],
+            [
+              "input",
+              3,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              3,
+              "124"
+            ],
+            [
+              "focus",
+              4,
+              0,
+              true
+            ],
+            [
+              "focus",
+              4,
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:1:5",
+          "owner": {
+            "revision": 5,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "5",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2"
+              ]
+            ],
+            [
+              "focus",
+              2,
+              2,
+              true
+            ],
+            [
+              "input",
+              2,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              2,
+              "123"
+            ],
+            [
+              "input",
+              3,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              3,
+              "124"
+            ],
+            [
+              "focus",
+              4,
+              0,
+              true
+            ],
+            [
+              "focus",
+              4,
+              1,
+              true
+            ],
+            [
+              "input",
+              4,
+              [
+                "1",
+                "5",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              4,
+              "154"
+            ],
+            [
+              "focus",
+              5,
+              2,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "complete-with-new-callbacks",
+        "phase": "input",
+        "effect": "replace"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ]
+          ]
+        },
+        {
+          "action": "fill:1:",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "",
+                "4"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-removes-change-callback",
+        "phase": "input",
+        "effect": "remove-handler"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": false,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": false,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-adds-change-callback",
+        "phase": "input",
+        "effect": "add-handler",
+        "notify": false
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": false,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "complete-while-input-unmounts",
+        "phase": "input",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "partial-while-input-unmounts",
+        "phase": "input",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:1",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-shortens-before-completion-check",
+        "phase": "input",
+        "effect": "shrink",
+        "length": 5
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 5,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus:0",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "length": 5,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:456",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "4",
+            "5",
+            "6"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "input",
+              1,
+              [
+                "4",
+                "5",
+                "6"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "456"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-shortens-after-completion",
+        "phase": "input",
+        "effect": "shrink",
+        "length": 5
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 5,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus:0",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "length": 5,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:12345",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "12345"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "12345"
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:6",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "6"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "12345"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "6"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "126"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-updates-value-before-focus",
+        "phase": "input",
+        "effect": "value",
+        "value": "abc",
+        "nextValue": "X"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": "abc",
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "a",
+          "b",
+          "c"
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "X",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "X",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:1:YZ",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "X",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "X",
+                "Y",
+                "Z"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "XYZ"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "X",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "X",
+            "Y",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "X",
+                "Y",
+                "Z"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "XYZ"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "X",
+                "Y",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "XY4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-disables-editor",
+        "phase": "input",
+        "effect": "disable"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": true
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": true
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "input-edits-completion-payload",
+        "phase": "input",
+        "effect": "mutate"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "Z"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "12Z"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "12Z"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "complete-while-change-unmounts",
+        "phase": "change",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "change-updates-value-before-focus",
+        "phase": "change",
+        "effect": "value",
+        "value": "abc",
+        "nextValue": "X"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": "abc",
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "a",
+          "b",
+          "c"
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "X",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "X",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:1:YZ",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "X",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "X",
+                "Y",
+                "Z"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "XYZ"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "focus-redirect-replaces-props",
+        "phase": "focus",
+        "effect": "replace",
+        "at": 0
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus:2",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "focus",
+              0,
+              2,
+              true
+            ],
+            [
+              "focus",
+              1,
+              0,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:1",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "focus",
+              0,
+              2,
+              true
+            ],
+            [
+              "focus",
+              1,
+              0,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "press:1:ArrowRight",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 1,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "focus",
+              0,
+              2,
+              true
+            ],
+            [
+              "focus",
+              1,
+              0,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "input",
+              1,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              1,
+              true
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "focus-redirect-unmounts",
+        "phase": "focus",
+        "effect": "unmount",
+        "at": 0
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus:2",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "focus",
+              0,
+              2,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "focus",
+              0,
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "focus-unmounts-during-advance",
+        "phase": "focus",
+        "effect": "unmount",
+        "at": 1
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:1",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              0,
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "input",
+              0,
+              [
+                "1"
+              ]
+            ],
+            [
+              "focus",
+              0,
+              1,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-replaces-props",
+        "phase": "format",
+        "effect": "replace"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "123"
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "format",
+              1,
+              "124"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-shortens-before-publishing",
+        "phase": "format",
+        "effect": "shrink",
+        "length": 5
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 5,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus:0",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "length": 5,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:12345",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "12345"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 0,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "12345"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "12345"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            [
+              "format",
+              1,
+              "123"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-updates-previous-value",
+        "phase": "format",
+        "effect": "value",
+        "value": "abc",
+        "nextValue": "123"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": "abc",
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "a",
+          "b",
+          "c"
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "123",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            0,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "fill:2:4",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "length": 3,
+            "value": "123",
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [
+            "1",
+            "2",
+            "4"
+          ],
+          "rootRef": true,
+          "focused": 2,
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "focus",
+              1,
+              2,
+              true
+            ],
+            [
+              "format",
+              1,
+              "124"
+            ],
+            [
+              "input",
+              1,
+              [
+                "1",
+                "2",
+                "4"
+              ]
+            ],
+            [
+              "change",
+              1,
+              "124"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-unmounts",
+        "phase": "format",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "length": 3,
+          "value": null,
+          "notify": true,
+          "disabled": false
+        },
+        "cells": [
+          "",
+          "",
+          ""
+        ],
+        "rootRef": true,
+        "focused": null,
+        "selection": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:0:123",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "length": 3,
+            "value": null,
+            "notify": true,
+            "disabled": false
+          },
+          "cells": [],
+          "rootRef": false,
+          "focused": null,
+          "selection": null,
+          "events": [
+            [
+              "focus",
+              0,
+              0,
+              true
+            ],
+            [
+              "format",
+              0,
+              "123"
+            ],
+            [
+              "input",
+              0,
+              [
+                "1",
+                "2",
+                "3"
+              ]
+            ],
+            [
+              "change",
+              0,
+              "123"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

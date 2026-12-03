@@ -22,7 +22,7 @@ async function mount(page: Page, profile: string) {
       events: JSON.parse(text) as unknown[][]
     };
   });
-  return { editor, option, read };
+  return { editor, popup, option, read };
 }
 
 /** Replay mouse and touch actions from the pinned React capture in order. */
@@ -60,6 +60,53 @@ for (const { profile, steps } of observation.react.filter(item => item.profile !
     await replay(page, profile, steps);
   });
 }
+
+for (const { listen, ...expected } of observation.popupPadding) {
+  test(`closes on popup padding ${listen ? 'with' : 'without'} a press callback`, async ({ page }) => {
+    const { editor, popup, read } = await mount(page, listen ? 'default' : 'without-press-callback');
+    await editor.click();
+
+    const point = await popup.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      const x = box.x + box.width / 2;
+      const y = box.y + 1;
+      if (node.ownerDocument.elementFromPoint(x, y) !== node) {
+        throw new Error('Pointer must hit the popup padding');
+      }
+      return { x, y };
+    });
+    await page.mouse.click(point.x, point.y);
+
+    await expect.poll(read).toEqual(expected);
+  });
+}
+
+test('keeps the panel when focus returns during a deferred blur close', async ({ page }) => {
+  const { editor, read } = await mount(page, 'default');
+  await editor.click();
+
+  await editor.evaluate(async node => {
+    if (!(node instanceof HTMLInputElement)) {
+      throw new Error('Missing the TreeSelect editor');
+    }
+    node.blur();
+    await Promise.resolve();
+    node.focus();
+
+    // Read the result after any close already posted by the blur handler.
+    await new Promise<void>(resolve => {
+      const turn = new MessageChannel();
+      turn.port1.onmessage = () => {
+        turn.port1.close();
+        turn.port2.close();
+        resolve();
+      };
+      turn.port2.postMessage(null);
+    });
+  });
+
+  await expect.poll(read).toEqual(observation.focusReturnBeforeClose);
+});
 
 test.describe('touch press', () => {
   test.use({ hasTouch: true });

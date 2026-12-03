@@ -75,6 +75,7 @@ import type { InputPasswordConfig } from '../input/input-password.types';
 import type { InputSearchConfig } from '../input/input-search.types';
 import type { InputOTPConfig } from '../input/input-otp.types';
 import type { TextAreaConfig } from '../input/textarea.types';
+import { defaultIconPrefix } from '../icon/icon-prefix.engine';
 import { getContext, setContext } from 'svelte';
 import { ruRU, type ComponentSize, type Variant, type Locale, type ResolvedThemeConfig } from '../types';
 
@@ -183,7 +184,7 @@ export interface ConfigContext {
 const configKey = Symbol('ant-design-config');
 const defaultConfig: ConfigContext = {
   getPrefixCls: (suffix, custom) => custom || (suffix ? `ant-${suffix}` : 'ant'),
-  iconPrefixCls: 'anticon',
+  iconPrefixCls: defaultIconPrefix,
   componentSize: 'medium',
   configuredComponentDisabled: false,
   componentDisabled: false,

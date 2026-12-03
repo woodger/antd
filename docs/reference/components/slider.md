@@ -67,6 +67,16 @@ the previously focused handle, so the next arrow key moves it.
 Marks and dots use the same native preset styling as range.
 A regular numeric Slider without divisions keeps its styling.
 
+In both modes, activating a mark calls the originating `onChangeComplete` with
+the requested value in the same action. It runs after `onChange` and
+`onValueChange` when the value changes. A second activation at the same value
+still completes. Synchronous owner updates keep the owner's replacement value
+and leave the pending callbacks with the action that started them. When a range
+`onChange` modifies its sorted array argument, mark completion retains the
+requested handle values.
+[React traces](../../../tests/reference/ant-design-slider-owner-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-owner.spec.ts)
+
 [React mark measurements](../../../tests/browser/fixtures/ant-design-slider-mark-content-reference.json) ·
 [Mark browser tests](../../../tests/browser/slider/slider-mark-content.spec.ts)
 
@@ -102,7 +112,9 @@ change, disabling, loss of capture, blur, or control removal
 cancels the active interaction with no late
 `onChangeComplete`. A new interaction is independent of the
 canceled one. Listeners and pending resets are cleaned up on
-removal.
+removal. When `onChange` detaches the Slider during a rail press,
+the native implementation stops the gesture before proceeding to capture or
+focus. React 6.6.8 attempts to focus the removed handle in this case.
 
 Single mode accepts upstream `ariaLabelForHandle`,
 `ariaLabelledByForHandle`, `ariaValueTextFormatterForHandle`,
@@ -155,6 +167,13 @@ error. Tooltip display does not call numeric callbacks.
 [React measurements](../../../tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json) ·
 [Browser tests](../../../tests/browser/slider/slider-formatted-tooltip.spec.ts)
 
+After mouseup or the end of a captured mouse drag, Slider clears the
+tooltip's focus state on the second animation frame. The handle stays
+focused. Hover and `open: true` can keep the tooltip visible. A new
+focus event supersedes a close queued for the second frame. Tooltip
+close actions can still request closure on an outside press.
+[Focus release comparison](../../../tests/browser/slider/slider-focus-release.spec.ts)
+
 `tooltip.alignPoint` uses the pointer-entry position for single
 and pinned range tooltips. The point stays fixed as the pointer
 moves inside the control or the value changes. Another entry
@@ -173,7 +192,9 @@ its tooltip on hover, focus, and drag when `open` is omitted.
 delays govern requests. With delegated actions, Escape and an
 enabled outside dismissal request closure. A zero-delay hover can
 report both the pointer and compatibility mouse events. A delayed
-request uses the current `open` state when its timer fires.
+request reads the current `open` and `tooltip.onOpenChange` when its
+timer fires. The owner can install the listener during the delay.
+[Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
 `tooltip.afterOpenChange(next)` runs after the actual transition
 of a separate tooltip. A pinned range reports each thumb's
@@ -279,7 +300,15 @@ touched handling.
 
 `ref.focus()` and `ref.blur()` work in both modes.
 `bind:nativeElement` and `ref.nativeElement` give the outer
-`div`. Unmount clears pointer and touch listeners, capture,
+`div`. Prop changes within either mode preserve the mounted root
+and Form's registered instance, including when the owner leaves
+`bind:ref` unset. An active range drag keeps its pointer origin through a
+synchronous owner value replacement. Later moves keep requesting
+values, and release completes with the current owner value.
+[React traces](../../../tests/reference/ant-design-slider-root-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-root.spec.ts)
+
+Unmount clears pointer and touch listeners, capture,
 reset timers, and the ref. SSR does not measure DOM, focus
 controls, or start callbacks or timers. Light, dark, compact
 modes, and the three existing primary colors are set by
@@ -305,8 +334,7 @@ resolves from `tooltip.getPopupContainer`, then
 `ConfigProvider.getPopupContainer`, then
 `tooltip.getTooltipContainer`. The local getters go inside
 `tooltip` for both single and range modes. The rest of
-`SliderTooltipProps` and the upstream focus release rules remain
-in the migration audit.
+`SliderTooltipProps` remains in the migration audit.
 [Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,

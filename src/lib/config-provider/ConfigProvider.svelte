@@ -78,6 +78,7 @@
   import { provideConfig, useConfig, type ConfigContext } from './config-context';
   import { provideDesignTokens, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getGridMediaCss, getGridMediaScope } from '../grid/grid-style.engine';
+  import { getIconPrefixCss } from '../icon/icon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { ComponentSize, CSPConfig, Variant, Locale, ThemeConfig } from '../types';
   import type { AntDesignLocale } from '../locale.types';
@@ -90,7 +91,7 @@
     children: Snippet;
     /** Shared class prefix. See the README for the components that use it. */
     prefixCls?: string;
-    /** Namespace for the default Modal confirmation icons. */
+    /** Namespace for the built-in icons that use the provider prefix. */
     iconPrefixCls?: string;
     /** Nonce for provider and component styles. An explicit object replaces the parent's CSP settings. */
     csp?: CSPConfig;
@@ -331,6 +332,9 @@
     () => getPrefixCls()
   );
   const runtimeStyles = useRuntimeStyles();
+  const resolvedIconPrefix = $derived(iconPrefixCls || parent.iconPrefixCls);
+  const iconCss = $derived(runtimeStyles && resolvedIconPrefix !== parent.iconPrefixCls
+    ? getIconPrefixCss(resolvedIconPrefix) : undefined);
   let requestedGridMediaScope = $derived(designTokens.enabled
     ? getGridMediaScope(designTokens.state.token) : undefined);
   let gridMediaScope = $derived(runtimeStyles || requestedGridMediaScope === parent.gridMediaScope
@@ -346,7 +350,7 @@
   const config: ConfigContext = {
     getPrefixCls,
     get iconPrefixCls() {
-      return iconPrefixCls || parent.iconPrefixCls;
+      return resolvedIconPrefix;
     },
     get csp() {
       return csp ?? parent.csp;
@@ -692,6 +696,8 @@
   <ThemeScopeStyle css={designTokens.state.scopeCSS} scope={designTokens.state.key} />
 {/if}{#if gridMediaCss && gridMediaScope}
   <ThemeScopeStyle css={gridMediaCss} scope={gridMediaScope} />
+{/if}{#if iconCss}
+  <ThemeScopeStyle css={iconCss} scope={`icon-prefix:${resolvedIconPrefix}`} />
 {/if}<div
   bind:this={element}
   class={[

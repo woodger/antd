@@ -1,0 +1,1578 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcMenu": "1.5.0",
+    "rcTrigger": "3.10.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "vertical-click",
+        "mode": "vertical",
+        "actions": [
+          "Branch",
+          "Nested",
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Nested",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Nested"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Nested leaf",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch",
+                "nested"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "nested",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "open",
+              0,
+              []
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "horizontal-click",
+        "mode": "horizontal",
+        "actions": [
+          "Branch",
+          "Nested",
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Nested",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Nested"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Nested leaf",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch",
+                "nested"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "nested",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "open",
+              0,
+              []
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-click",
+        "mode": "inline",
+        "actions": [
+          "Branch",
+          "Nested",
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Nested",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Nested"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Nested leaf",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "nested",
+              "click"
+            ],
+            [
+              "open",
+              0,
+              [
+                "branch",
+                "nested"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              0,
+              [
+                "nested"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Nested"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Nested leaf",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              0,
+              [
+                "nested",
+                "branch"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "dropdown-click",
+        "mode": "vertical",
+        "dropdown": true,
+        "actions": [
+          "Branch",
+          "Nested",
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Nested",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Nested"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Nested leaf",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch",
+                "nested"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "nested",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "open",
+              0,
+              []
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "hover-without-click-toggle",
+        "mode": "vertical",
+        "hover": true,
+        "actions": [
+          "dispatch title",
+          "hover title",
+          "leave title"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "dispatch title",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "hover title",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "leave title",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              []
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "disabled-title",
+        "mode": "vertical",
+        "disabled": true,
+        "actions": [
+          "dispatch title"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "dispatch title",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "controlled-reject",
+        "mode": "vertical",
+        "controlled": true,
+        "reject": true,
+        "actions": [
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "vertical-replace-title-from-open",
+        "mode": "vertical",
+        "controlled": true,
+        "update": "open",
+        "actions": [
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              1,
+              []
+            ],
+            [
+              "title",
+              1,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "horizontal-remove-from-open",
+        "mode": "horizontal",
+        "update": "open",
+        "remove": true,
+        "actions": [
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": false,
+          "open": [],
+          "visible": [],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "dropdown-remove-from-open",
+        "mode": "vertical",
+        "dropdown": true,
+        "update": "open",
+        "remove": true,
+        "actions": [
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": false,
+          "open": [],
+          "visible": [],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-owner-opens",
+        "mode": "inline",
+        "controlled": true,
+        "update": "title",
+        "externalKeys": [
+          "branch"
+        ],
+        "actions": [
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              1,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              1,
+              []
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-owner-closes",
+        "mode": "inline",
+        "controlled": true,
+        "update": "title",
+        "initial": [
+          "branch"
+        ],
+        "externalKeys": [],
+        "actions": [
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Branch"
+        ],
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              1,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              1,
+              [
+                "branch"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-owner-opens-sibling",
+        "mode": "inline",
+        "controlled": true,
+        "update": "title",
+        "externalKeys": [
+          "sibling"
+        ],
+        "actions": [
+          "Branch",
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch",
+            "Sibling"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling",
+            "Sibling leaf"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              1,
+              [
+                "sibling",
+                "branch"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Sibling"
+          ],
+          "visible": [
+            "Branch",
+            "Sibling",
+            "Sibling leaf"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              1,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              1,
+              [
+                "sibling"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-replace-open-callback",
+        "mode": "inline",
+        "update": "title",
+        "actions": [
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              1,
+              [
+                "branch"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "inline-remove-from-title",
+        "mode": "inline",
+        "update": "title",
+        "remove": true,
+        "actions": [
+          "Branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Branch",
+          "mounted": false,
+          "open": [],
+          "visible": [],
+          "focus": null,
+          "events": [
+            [
+              "title",
+              0,
+              "branch",
+              "click"
+            ],
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "vertical-keyboard",
+        "mode": "vertical",
+        "keyboard": true,
+        "actions": [
+          "Enter branch",
+          "Escape leaf"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": "Leaf",
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ]
+          ]
+        },
+        {
+          "action": "Escape leaf",
+          "mounted": true,
+          "open": [],
+          "visible": [
+            "Branch",
+            "Sibling"
+          ],
+          "focus": "Branch",
+          "events": [
+            [
+              "open",
+              0,
+              []
+            ],
+            [
+              "key",
+              0,
+              "Escape"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "rtl-keyboard",
+        "mode": "vertical",
+        "rtl": true,
+        "keyboard": true,
+        "actions": [
+          "ArrowLeft branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowLeft branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Leaf",
+            "Nested",
+            "Sibling"
+          ],
+          "focus": "Leaf",
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "key",
+              0,
+              "ArrowLeft"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "keyboard-remove-from-open",
+        "mode": "vertical",
+        "keyboard": true,
+        "update": "open",
+        "remove": true,
+        "actions": [
+          "ArrowRight branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "ArrowRight branch",
+          "mounted": false,
+          "open": [],
+          "visible": [],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "key",
+              0,
+              "ArrowRight"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "keyboard-remove-from-close",
+        "mode": "vertical",
+        "keyboard": true,
+        "update": "open",
+        "remove": true,
+        "initial": [
+          "branch"
+        ],
+        "actions": [
+          "Escape leaf"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [
+          "Branch"
+        ],
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Escape leaf",
+          "mounted": false,
+          "open": [],
+          "visible": [],
+          "focus": null,
+          "events": [
+            [
+              "open",
+              0,
+              []
+            ],
+            [
+              "key",
+              0,
+              "Escape"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "keyboard-replace-children",
+        "mode": "vertical",
+        "keyboard": true,
+        "update": "open",
+        "replaceLeaf": true,
+        "actions": [
+          "Enter branch"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "open": [],
+        "visible": [
+          "Branch",
+          "Sibling"
+        ],
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter branch",
+          "mounted": true,
+          "open": [
+            "Branch"
+          ],
+          "visible": [
+            "Branch",
+            "Nested",
+            "Replacement leaf",
+            "Sibling"
+          ],
+          "focus": "Nested",
+          "events": [
+            [
+              "open",
+              0,
+              [
+                "branch"
+              ]
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcUpload": "1.1.1",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1024,
+      "height": 720
+    },
+    "browser": "158.0.8127.88",
+    "repeat": 2
+  },
+  "samples": [
+    {
+      "sample": {"id":"function-data","drag":false},
+      "steps": [
+        {"step":"preparing","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"]],"files":[]},
+        {"step":"second-action-resolved","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["signed",0,"b.txt"],["data",1,"b.txt"]],"files":[]},
+        {"step":"waiting-for-second-data","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["signed",0,"b.txt"],["data",1,"b.txt"],["signed",0,"a.txt"],["data",2,"a.txt"],["data-ready",2,"a.txt"]],"files":[]},
+        {"step":"batch","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["signed",0,"b.txt"],["data",1,"b.txt"],["signed",0,"a.txt"],["data",2,"a.txt"],["data-ready",2,"a.txt"],["data-ready",1,"b.txt"],["change",3,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",3,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",3,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["request",3,"a.txt","/signed/0/a.txt",2,"put","3"],["request",3,"ready-b.txt","/signed/0/b.txt",1,"put","3"]],"files":[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]}
+      ]
+    },
+    {
+      "sample": {"id":"object-data","drag":true},
+      "steps": [
+        {"step":"preparing","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"]],"files":[]},
+        {"step":"second-action-resolved","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["signed",0,"b.txt"]],"files":[]},
+        {"step":"batch","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["signed",0,"b.txt"],["signed",0,"a.txt"],["change",2,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",2,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",2,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["request",2,"a.txt","/signed/0/a.txt",2,"put","2"],["request",2,"ready-b.txt","/signed/0/b.txt",1,"put","2"]],"files":[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]}
+      ]
+    },
+    {
+      "sample": {"id":"selected-batch","drag":false},
+      "steps": [
+        {"step":"batch","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["data",0,"a.txt"],["data-ready",0,"a.txt"],["data",0,"b.txt"],["data-ready",0,"b.txt"],["change",0,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",0,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",0,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["request",1,"a.txt","/signed/0/a.txt",0,"put","1"],["request",2,"ready-b.txt","/signed/0/b.txt",0,"put","2"]],"files":[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]},
+        {"step":"next-selection","events":[["before",0,"a.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"b.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"manual.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["before",0,"skip.txt",["a.txt","b.txt","manual.txt","skip.txt"]],["action",0,"a.txt"],["action",0,"b.txt"],["data",0,"a.txt"],["data-ready",0,"a.txt"],["data",0,"b.txt"],["data-ready",0,"b.txt"],["change",0,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",0,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",0,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["request",1,"a.txt","/signed/0/a.txt",0,"put","1"],["request",2,"ready-b.txt","/signed/0/b.txt",0,"put","2"],["before",2,"later.txt",["later.txt"]],["action",2,"later.txt"],["data",2,"later.txt"],["data-ready",2,"later.txt"],["change",2,"later.txt","uploading",[["later.txt","uploading"]]],["request",2,"later.txt","/signed/2/later.txt",2,"put","2"]],"files":[["later.txt","uploading"]]}
+      ]
+    },
+    {
+      "sample": {"id":"ref-batch","drag":true},
+      "steps": [
+        {"step":"batch","events":[["change",0,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",0,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",0,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]]],"files":[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]},
+        {"step":"next-selection","events":[["change",0,"a.txt","uploading",[["a.txt","uploading"],["b.txt",null],["manual.txt",null]]],["change",0,"b.txt","uploading",[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["change",0,"manual.txt",null,[["a.txt","uploading"],["b.txt","uploading"],["manual.txt",null]]],["before",1,"later.txt",["later.txt"]],["action",1,"later.txt"],["data",1,"later.txt"],["data-ready",1,"later.txt"],["change",1,"later.txt","uploading",[["later.txt","uploading"]]],["request",1,"later.txt","/signed/1/later.txt",1,"put","1"]],"files":[["later.txt","uploading"]]}
+      ]
+    }
+  ]
+}

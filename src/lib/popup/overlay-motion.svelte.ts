@@ -79,8 +79,12 @@ export function useOverlayMotion(
     let active = true;
     // At first Svelte closes the native popover. Snippet is still available from ref to callback.
     void tick().then(() => {
+      if (!active || current !== change) {
+        return;
+      }
+
       const { visible, afterOpenChange } = getInput();
-      if (!active || current !== change || visible !== current.visible || motion.state.phase) {
+      if (visible !== current.visible || motion.state.phase) {
         return;
       }
 

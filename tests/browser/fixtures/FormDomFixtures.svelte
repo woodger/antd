@@ -18,7 +18,15 @@
     { tag: 'removable', name: 'removable' }
   ];
   const initialValues = { people: ['Anna', 'Bob'] };
+  const query = new URLSearchParams(globalThis.location?.search);
+  const unboundSliders = query.has('unbound-sliders');
+  const unboundCheckables = query.has('unbound-checkables');
   let form = $state(createForm({ initialValues }));
+  let updatedSliders = $state(false);
+  let updatedCheckables = $state(false);
+  const scalarProps = $derived({ value: updatedSliders ? 24 : 20 });
+  const rangeProps = $derived({ value: updatedSliders ? [24, 82] : [20, 75] });
+  const checkableProps = $derived({ checked: updatedCheckables });
   let shown = $state(true);
   let removable = $state(true);
   let checkbox = $state<CheckboxRef>();
@@ -52,10 +60,15 @@
     const published: Record<string, unknown> = {
       checkbox, radio, number, slider, range, switch: switchRef, custom, raw, transfer
     };
+    const checkSlider = unboundSliders && (tag === 'slider' || tag === 'range');
+    const nativeElement = checkSlider && instance != null && typeof instance === 'object'
+      && 'nativeElement' in instance ? instance.nativeElement : undefined;
     snapshot = JSON.stringify({
       tag, instance: instance != null,
       stable: previous.has(tag) ? previous.get(tag) === instance : null,
-      sameRef: Object.hasOwn(published, tag) ? instance === published[tag] : null
+      sameRef: Object.hasOwn(published, tag) ? instance === published[tag] : null,
+      ...(checkSlider && { nativeSlider: nativeElement instanceof HTMLDivElement
+        && nativeElement.matches('.ant-slider') })
     });
     previous.set(tag, instance);
   }
@@ -90,6 +103,12 @@
       <button type="button" onclick={() => focus(name, name)}>Focus {name}</button>
     {/each}
     <button type="button" onclick={() => focus('person', ['people', 0])}>Focus first person</button>
+    {#if unboundSliders}
+      <button type="button" onclick={() => { updatedSliders = true; }}>Update Slider props</button>
+    {/if}
+    {#if unboundCheckables}
+      <button type="button" onclick={() => { updatedCheckables = true; }}>Update checkable props</button>
+    {/if}
     <button type="button" onclick={reset}>Reset DOM input</button>
     <button type="button" onclick={() => { removable = !removable; }}>Toggle DOM field</button>
     <button type="button" onclick={() => { shown = !shown; }}>Toggle DOM form</button>
@@ -108,10 +127,14 @@
               {:else if item.tag === 'search'}<InputSearch />
               {:else if item.tag === 'textarea'}<TextArea />
               {:else if item.tag === 'number'}<InputNumber bind:ref={number} />
+              {:else if item.tag === 'checkbox' && unboundCheckables}<Checkbox {...checkableProps} />
+              {:else if item.tag === 'radio' && unboundCheckables}<Radio {...checkableProps} />
               {:else if item.tag === 'checkbox'}<Checkbox bind:ref={checkbox} />
               {:else if item.tag === 'radio'}<Radio bind:ref={radio} />
               {:else if item.tag === 'switch'}<Switch bind:ref={switchRef} />
               {:else if item.tag === 'select'}<Select options={[{ value: 'a', label: 'A' }]} />
+              {:else if item.tag === 'slider' && unboundSliders}<Slider {...scalarProps} />
+              {:else if item.tag === 'range' && unboundSliders}<Slider range {...rangeProps} />
               {:else if item.tag === 'slider'}<Slider bind:ref={slider} />
               {:else if item.tag === 'range'}<Slider range bind:ref={range} />
               {:else if item.tag === 'otp'}<InputOTP />

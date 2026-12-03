@@ -11,15 +11,17 @@
     ...props
   }: RadioProps = $props();
 
+  let control = $state.raw<ReturnType<typeof Radio>>();
+
   provideRadioOptionType('button');
 
   export function focus(options?: FocusOptions) {
-    inputElement?.focus(options);
+    control?.focus(options);
   }
 
   export function blur() {
-    inputElement?.blur();
+    control?.blur();
   }
 </script>
 
-<Radio {...props} bind:checked bind:nativeElement bind:inputElement bind:ref />
+<Radio {...props} bind:this={control} bind:checked bind:nativeElement bind:inputElement bind:ref />

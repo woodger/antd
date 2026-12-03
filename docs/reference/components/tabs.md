@@ -42,10 +42,12 @@ then motion style. Each panel has its own overrides. For example,
 Live style updates preserve DOM, local state, drafts, selection,
 and focus.
 
-`bind:activeKey` holds the selected key. `defaultActiveKey` is read
-at creation. Without a key, the first available tab is selected.
-With a binding, set the initial value in the owner and omit
-`defaultActiveKey`. An unknown, removed, or disabled key displays
+`activeKey` controls the selected tab. If the owner rejects a
+request, its current key still determines the panel. `bind:activeKey`
+passes requests through the binding. `defaultActiveKey` is read at
+creation. Without a key, the first available tab is selected. With a
+binding, set the initial value in the owner and omit `defaultActiveKey`.
+An unknown, removed, or disabled key displays
 the first available panel. The external value is retained, so
 restoring that key's tab selects it again. With no available tabs,
 no panel is selected and the tablist can receive focus. Omitting
@@ -56,12 +58,19 @@ and semantic callbacks still receive an array in `props.items`.
 
 `onTabClick(key, MouseEvent)` runs on click and native Enter or
 Space activation, including on the selected tab. `preventDefault`
-cancels the panel change. The binding then updates and
-`onChange(key)` runs if the selected tab changed. Owner updates,
-default changes, fallback on removal or disabling, and focus
-movement leave `onChange` uncalled. Availability is rechecked
-after `onTabClick` because the handler can remove or disable
-the tab.
+cancels the panel change. Tab availability is rechecked after
+`onTabClick` because the handler can remove or disable the tab.
+
+An activation requests a change when the clicked tab differed from
+the selection at the start of the event. `onChange(key)` uses the
+listener current at that point, including when `onTabClick` or the
+binding setter replaces it. The binding runs before `onChange` and
+the request can finish even if the setter removes Tabs. If the owner
+already supplied the requested key, the activation skips the second
+write to the binding. Owner updates outside activation, default changes,
+fallback on removal or disabling, and focus movement leave `onChange`
+uncalled.
+[Ant Design 6.6.8 selection traces](../../../tests/reference/ant-design-tabs-owner-reference.json)
 
 Keyboard navigation uses manual activation. Arrow keys cycle
 focus, skipping disabled tabs. Home and End focus the first and
@@ -365,7 +374,8 @@ side. The upstream context-menu close action is click.
 Hover without click gets touch toggling. After touch, hover
 is ignored until the next handled click. A close action
 of `focus` fires on button blur even when focus enters the
-popup, as in upstream Trigger.
+popup, as in upstream Trigger. When blur has no next focus target,
+More waits for focus and removal to settle before requesting closure.
 
 ArrowDown, Enter, and Space on the button open the list
 without selecting. Up and Down then change the active item,
@@ -373,7 +383,9 @@ skipping disabled items. The first Up retains the upstream
 choice of the second-to-last enabled item. Tab moves focus
 into the list, where arrows, Home, and End move among native
 options. Selection from the More button with hover keeps
-the list open. Clicking an option closes it. Keyboard
+the list open. Clicking an option closes it. `onOverlayClick` follows
+the selection callbacks and uses the listener from the start of the
+click, including when the selection removes Tabs. Keyboard
 selection uses a native click, so public `onTabClick`
 continues to receive a MouseEvent, including its PointerEvent
 subtype. Close calls only `onEdit` and keeps the list open.

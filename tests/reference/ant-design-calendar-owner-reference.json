@@ -1,0 +1,879 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcPicker": "1.12.2",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "timezone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "initialValue": "2024-09-15T12:34:56.789Z",
+  "customValue": "2024-11-08T23:45:12.345Z",
+  "profiles": [
+    {
+      "scenario": {
+        "id": "keep-value",
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          {
+            "kind": "cell",
+            "target": "2024-10-02"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-02"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-02T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-02T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-02T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "replace-from-panel",
+        "update": {
+          "at": "panel"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          {
+            "kind": "cell",
+            "target": "2024-10-02"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-02"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              1,
+              "2024-10-02T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              1,
+              "2024-10-02T12:34:56.789Z"
+            ],
+            [
+              "select",
+              1,
+              "2024-10-02T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "replace-from-change",
+        "update": {
+          "at": "change"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-09-16"
+          },
+          {
+            "kind": "cell",
+            "target": "2024-09-17"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-09-16"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-09",
+          "selected": [
+            "2024-09-15"
+          ],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "change",
+              0,
+              "2024-09-16T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-09-16T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        },
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-09-17"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-09",
+          "selected": [
+            "2024-09-15"
+          ],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "change",
+              1,
+              "2024-09-17T12:34:56.789Z"
+            ],
+            [
+              "select",
+              1,
+              "2024-09-17T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "replace-date-from-panel",
+        "update": {
+          "at": "panel",
+          "value": "2025-02-20T18:17:16.543Z"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2025",
+            "Feb"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "replace-date-from-select",
+        "update": {
+          "at": "select",
+          "value": "2025-02-20T18:17:16.543Z"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2025",
+            "Feb"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "replace-mode-from-change",
+        "initialMode": "year",
+        "update": {
+          "at": "change",
+          "mode": "month"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-02"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "year",
+        "view": "2024",
+        "selected": [
+          "2024-09"
+        ],
+        "header": [
+          "2024",
+          null
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-02"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-02",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "change",
+              0,
+              "2024-02-15T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-02-15T12:34:56.789Z",
+              "month"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "remove-from-panel",
+        "update": {
+          "at": "panel",
+          "remove": true
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": false,
+          "mode": null,
+          "view": null,
+          "selected": [],
+          "header": [
+            null,
+            null
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "remove-from-change",
+        "custom": true,
+        "update": {
+          "at": "change",
+          "remove": true
+        },
+        "actions": [
+          {
+            "kind": "custom",
+            "target": "Custom selection"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          null,
+          null
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "custom",
+            "target": "Custom selection"
+          },
+          "mounted": false,
+          "mode": null,
+          "view": null,
+          "selected": [],
+          "header": [
+            null,
+            null
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-11-08T23:45:12.345Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-11-08T23:45:12.345Z"
+            ],
+            [
+              "select",
+              0,
+              "2024-11-08T23:45:12.345Z",
+              "customize"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "header-year-replace",
+        "initialMode": "year",
+        "update": {
+          "at": "panel",
+          "value": "2025-02-20T18:17:16.543Z"
+        },
+        "actions": [
+          {
+            "kind": "year",
+            "target": "2023"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "year",
+        "view": "2024",
+        "selected": [
+          "2024-09"
+        ],
+        "header": [
+          "2024",
+          null
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "year",
+            "target": "2023"
+          },
+          "mounted": true,
+          "mode": "year",
+          "view": "2025",
+          "selected": [
+            "2025-02"
+          ],
+          "header": [
+            "2025",
+            null
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2023-09-15T12:34:56.789Z",
+              "year"
+            ],
+            [
+              "change",
+              0,
+              "2023-09-15T12:34:56.789Z"
+            ],
+            [
+              "select",
+              0,
+              "2023-09-15T12:34:56.789Z",
+              "year"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "mode-only",
+        "update": {
+          "at": "panel",
+          "mode": "year"
+        },
+        "actions": [
+          {
+            "kind": "mode",
+            "target": "Year"
+          },
+          {
+            "kind": "cell",
+            "target": "2024-03"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "mode",
+            "target": "Year"
+          },
+          "mounted": true,
+          "mode": "year",
+          "view": "2024",
+          "selected": [
+            "2024-09"
+          ],
+          "header": [
+            "2024",
+            null
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-09-15T12:34:56.789Z",
+              "year"
+            ]
+          ]
+        },
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-03"
+          },
+          "mounted": true,
+          "mode": "year",
+          "view": "2024",
+          "selected": [
+            "2024-09"
+          ],
+          "header": [
+            "2024",
+            null
+          ],
+          "callbacks": [
+            [
+              "change",
+              1,
+              "2024-03-15T12:34:56.789Z"
+            ],
+            [
+              "select",
+              1,
+              "2024-03-15T12:34:56.789Z",
+              "month"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "attach-select-from-panel",
+        "initiallyNoSelect": true,
+        "update": {
+          "at": "panel"
+        },
+        "actions": [
+          {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          {
+            "kind": "cell",
+            "target": "2024-10-02"
+          }
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "mode": "month",
+        "view": "2024-09",
+        "selected": [
+          "2024-09-15"
+        ],
+        "header": [
+          "2024",
+          "Sep"
+        ],
+        "callbacks": []
+      },
+      "frames": [
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-01"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              0,
+              "2024-10-01T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              0,
+              "2024-10-01T12:34:56.789Z"
+            ]
+          ]
+        },
+        {
+          "action": {
+            "kind": "cell",
+            "target": "2024-10-02"
+          },
+          "mounted": true,
+          "mode": "month",
+          "view": "2024-10",
+          "selected": [],
+          "header": [
+            "2024",
+            "Sep"
+          ],
+          "callbacks": [
+            [
+              "panel",
+              1,
+              "2024-10-02T12:34:56.789Z",
+              "month"
+            ],
+            [
+              "change",
+              1,
+              "2024-10-02T12:34:56.789Z"
+            ],
+            [
+              "select",
+              1,
+              "2024-10-02T12:34:56.789Z",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

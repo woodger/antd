@@ -5,12 +5,13 @@ interface RadioGroupContext<Value extends RadioValue = RadioValue> {
   readonly value: Value | undefined;
   readonly defaultValue: Value | undefined;
   readonly name: string;
+  readonly formFieldId?: string;
   readonly disabled: boolean;
   readonly required: boolean;
   readonly optionType?: 'default' | 'button';
   readonly block?: boolean;
   register(input: HTMLInputElement, value: Value): () => void;
-  select(value: Value, event: RadioChangeEvent): void;
+  prepareSelection(value: Value, event: RadioChangeEvent<Value>): (() => void) | undefined;
 }
 
 const groupKey = Symbol('ant-design-radio-group');

@@ -110,6 +110,10 @@
   let focusFrame = 0;
   let focusView: Window | undefined;
   let active = true;
+  const overlayClicks = new WeakMap<MouseEvent, {
+    options: TabsMoreProps | undefined;
+    notify: TabsMoreProps['onOverlayClick'];
+  }>();
   let touched = false;
   let detachPortal: (() => void) | undefined;
   let motionProperties: string[] = [];
@@ -540,6 +544,24 @@
     return (show ? actions.show : actions.hide).has(kind);
   }
 
+  function handleMoreBlur(event: FocusEvent & { currentTarget: HTMLButtonElement }) {
+    const source = event.currentTarget;
+    const withoutTarget = event.relatedTarget === null;
+    if (withoutTarget) {
+      // Removing the focused trigger can dispatch blur before the component's cleanup runs.
+      queueMicrotask(closeOnBlur);
+    }
+    else {
+      closeOnBlur();
+    }
+
+    function closeOnBlur() {
+      if (!active || withoutTarget && getPopupActiveElement(source) === source) return;
+
+      if (supports('focus', false)) requestVisible(false);
+    }
+  }
+
   function requestVisible(next: boolean) {
     cancelPending();
     if (!active || next === visible) {
@@ -661,6 +683,20 @@
     onSelect(item.key, event);
     if (active && !keyboardClick) open = false;
   }
+
+  function captureOverlayClick(event: MouseEvent) {
+    if (!active) return;
+
+    // An option handler can replace or remove the popup before this click bubbles back.
+    const options = more;
+    overlayClicks.set(event, { options, notify: options?.onOverlayClick });
+  }
+
+  function notifyOverlayClick(event: MouseEvent) {
+    const captured = overlayClicks.get(event);
+    overlayClicks.delete(event);
+    captured?.notify?.call(captured.options, event);
+  }
 </script>
 
 <style>
@@ -765,10 +801,7 @@
     onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
     onfocus={() => {
       if (supports('focus', true)) requestVisible(true);
-    }}
-    onblur={() => {
-      if (supports('focus', false)) requestVisible(false);
-    }} onclick={event => {
+    }} onblur={handleMoreBlur} onclick={event => {
       if (!visible && supports('click', true))
         mousePoint = { left: event.clientX, top: event.clientY };
       if (visible ? supports('click', false) || supports('contextMenu', false)
@@ -810,7 +843,7 @@
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
       onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
-      onclick={event => more?.onOverlayClick?.(event)}>
+      onclickcapture={captureOverlayClick} onclick={notifyOverlayClick}>
       {#if rendered && more?.arrow}
         <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
       {/if}

@@ -1,0 +1,1081 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcTabs": "1.13.0",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "replace-on-tab-click",
+        "update": "click",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "drop-change-on-click",
+        "update": "click",
+        "drop": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "attach-change-on-click",
+        "update": "click",
+        "attach": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "rerender-uncontrolled",
+        "actions": [
+          "Beta",
+          "replace",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "replace",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": []
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "controlled-prop-reject",
+        "owner": "prop",
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Gamma",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "gamma"
+            ]
+          ]
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "alpha",
+              "click",
+              true
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "controlled-prop-accept",
+        "owner": "prop",
+        "actions": [
+          "Beta",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": "beta",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "alpha",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "owner-accepts-in-click",
+        "owner": "prop",
+        "update": "click",
+        "keyOnClick": "beta",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": "beta",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": "gamma",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "active-click-moves-owner",
+        "owner": "prop",
+        "update": "click",
+        "keyOnClick": "beta",
+        "actions": [
+          "Alpha",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": "beta",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "alpha",
+              "click",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": "gamma",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "owner-chooses-another-key",
+        "owner": "prop",
+        "update": "click",
+        "keyOnClick": "gamma",
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": "gamma",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": "gamma",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "alpha",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "alpha"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-replaces-callback",
+        "owner": "binding",
+        "update": "binding",
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": "beta",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": "gamma",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-rejects-and-replaces",
+        "owner": "binding",
+        "update": "binding",
+        "reject": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Gamma",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": false,
+          "owner": "alpha",
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "click",
+              true
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "binding-removes-tabs",
+        "owner": "binding",
+        "update": "binding",
+        "remove": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": false,
+          "tab": null,
+          "panel": null,
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "change-removes-tabs",
+        "owner": "prop",
+        "update": "change",
+        "remove": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "mounted": false,
+          "tab": null,
+          "panel": null,
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "keyboard-replace",
+        "update": "click",
+        "keyboard": true,
+        "actions": [
+          "Enter Beta",
+          "Space Gamma"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Enter Beta",
+          "mounted": true,
+          "tab": "beta",
+          "panel": "Content Beta",
+          "more": false,
+          "owner": null,
+          "focus": "beta",
+          "events": [
+            [
+              "tab",
+              0,
+              "beta",
+              "keydown",
+              false
+            ],
+            [
+              "change",
+              0,
+              "beta"
+            ]
+          ]
+        },
+        {
+          "action": "Space Gamma",
+          "mounted": true,
+          "tab": "gamma",
+          "panel": "Content Gamma",
+          "more": false,
+          "owner": null,
+          "focus": "gamma",
+          "events": [
+            [
+              "tab",
+              1,
+              "gamma",
+              "keydown",
+              false
+            ],
+            [
+              "change",
+              1,
+              "gamma"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "overflow-replace",
+        "update": "click",
+        "overflow": true,
+        "actions": [
+          "more",
+          "last option"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": null,
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "more",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": true,
+          "owner": null,
+          "focus": null,
+          "events": []
+        },
+        {
+          "action": "last option",
+          "mounted": true,
+          "tab": "section-12",
+          "panel": "Content Section 12",
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "section-12",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "section-12"
+            ],
+            [
+              "overlay",
+              0,
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "overflow-binding-remove",
+        "owner": "binding",
+        "update": "binding",
+        "overflow": true,
+        "remove": true,
+        "actions": [
+          "more",
+          "last option"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "tab": "alpha",
+        "panel": "Content Alpha",
+        "more": false,
+        "owner": "alpha",
+        "focus": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "more",
+          "mounted": true,
+          "tab": "alpha",
+          "panel": "Content Alpha",
+          "more": true,
+          "owner": "alpha",
+          "focus": null,
+          "events": []
+        },
+        {
+          "action": "last option",
+          "mounted": false,
+          "tab": null,
+          "panel": null,
+          "more": false,
+          "owner": null,
+          "focus": null,
+          "events": [
+            [
+              "tab",
+              0,
+              "section-12",
+              "click",
+              true
+            ],
+            [
+              "change",
+              0,
+              "section-12"
+            ],
+            [
+              "overlay",
+              0,
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

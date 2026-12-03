@@ -28,6 +28,8 @@
     onStep: () => void;
   } = $props();
   const config = useConfig();
+  const spinnerGlyphs = { up: 'plus', down: 'minus' } as const;
+  let glyph = $derived(spinner ? spinnerGlyphs[action] : action);
   let locale = $derived(config.locale.inputNumber ?? ruRU.inputNumber);
 </script>
 
@@ -60,7 +62,7 @@
   {#if content}<RenderContent value={content} />
   {:else}
     <span class={['action-icon', !spinner && action === 'up' && 'up-icon']}>
-      <Icon name={spinner ? action === 'up' ? 'plus' : 'minus' : 'down'} />
+      <Icon name={glyph === 'up' ? 'down' : glyph} iconName={glyph} />
     </span>
   {/if}
 </button>

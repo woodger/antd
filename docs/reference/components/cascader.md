@@ -183,12 +183,23 @@ including prevention of caret movement on the handled opening arrow.
 The lowercase key hooks continue to receive editor events.
 
 `onMouseDown` observes a standard selector press after its opening
-logic and a popup press before selection, even if the popup is mounted
+logic and a popup content press before selection, even if the popup is mounted
 inside the selector. Its popup `currentTarget` is the native popover.
-Mouse and touch selection preserve editor focus. A supplied native
-`onclick` can still cancel selector activation, so opening in that
-case waits for the click. `onClick` receives selector clicks and
+Mouse and touch selection preserve editor focus. An authored control in
+`popupRender` can receive focus. A press on authored content can blur the
+editor while keeping the popup and its click target alive. Focus leaving
+the popup requests close after focus settles outside the selector and popup.
+Stopping `mousedown` propagation in an authored button leaves its native
+focus action available.
+A supplied native `onclick` can still cancel selector activation, so
+opening in that case waits for the click. `onClick` receives selector clicks and
 activation of the clear button.
+
+Pressing outer padding supplied by `styles.popup.root` lets the editor
+blur. The close request follows `onBlur` if focus stays outside the
+selector and popup.
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
 For custom `children`, bind the snippet's key and click handlers to
 the native trigger to forward those events. `info.onClick()` can

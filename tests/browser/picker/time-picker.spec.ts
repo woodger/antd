@@ -273,6 +273,20 @@ test('TimePicker rejects restricted typed times while keeping raw invalid text o
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.567Z');
 });
 
+test('TimePicker restores valid clock text and clears its parse error after a preview', async ({ page }) => {
+  await control(page, 'Preserve invalid time').check();
+  await input(page).fill('25:00:00');
+  await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
+
+  await unit(page, 'hour 13').hover();
+  await expect(input(page)).toHaveValue('13:23:44');
+  await page.mouse.move(1, 1);
+
+  await expect(input(page)).toHaveValue('10:23:44');
+  await expect(input(page)).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(events(page)).toHaveText('open:true');
+});
+
 test('TimePicker retains a rejected controlled draft while the owner keeps the popup open', async ({ page }) => {
   await control(page, 'Accept time changes').uncheck();
   await control(page, 'Controlled time popup').check();

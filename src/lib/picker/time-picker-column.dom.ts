@@ -63,14 +63,14 @@ export function connectTimePickerColumn(
   changeOnScroll: () => boolean | undefined,
   onChange: (value: TimePickerOption['value']) => void,
   scroll?: TimeColumnScroll
-): () => void {
+) {
   const view = column.ownerDocument.defaultView!;
   let frame = 0;
   let scrolling = false;
   let distance: number | null = null;
   let attempts = 0;
   let disposed = false;
-  let restoredTop: number | undefined;
+  let ignoredTop: number | undefined;
 
   const selection = createTimeColumnScrollSelection(
     column,
@@ -87,6 +87,13 @@ export function connectTimePickerColumn(
   const first = column.querySelector<HTMLElement>('li');
   const target = selected === null ? null
     : column.querySelector<HTMLElement>(`[data-value="${selected}"]`);
+
+  /** Records the actual offset so an event from alignment cannot select a row. */
+  function setAlignedPosition(top: number) {
+    column.scrollTop = top;
+    ignoredTop = column.scrollTop;
+    return ignoredTop;
+  }
 
   /** Subdues the selected line to the top of the column while its markings are available. */
   function align() {
@@ -121,12 +128,12 @@ export function connectTimePickerColumn(
     distance = nextDistance;
 
     if (nextDistance <= 1) {
-      column.scrollTop = targetTop;
+      setAlignedPosition(targetTop);
       stopScroll();
       return;
     }
 
-    column.scrollTop = next;
+    setAlignedPosition(next);
     frame = view.requestAnimationFrame(align);
   }
 
@@ -137,18 +144,17 @@ export function connectTimePickerColumn(
       return;
     }
 
-    column.scrollTop = top;
-    restoredTop = column.scrollTop;
+    const restoredTop = setAlignedPosition(top);
     scroll?.remember(restoredTop);
   }
 
-  /** Software alignment does not start the selection of an element. */
+  /** Ignores an event from alignment or from the position captured on close. */
   function handleScroll() {
     const top = column.scrollTop;
     if (scroll && column.getClientRects().length) scroll.remember(top);
-    const restored = restoredTop === top;
-    if (!restored) restoredTop = undefined;
-    if (scrolling || restored || !changeOnScroll()) {
+    const unchanged = ignoredTop === top;
+    if (!unchanged) ignoredTop = undefined;
+    if (scrolling || unchanged || !changeOnScroll()) {
       selection.cancel();
       return;
     }
@@ -159,11 +165,19 @@ export function connectTimePickerColumn(
   column.addEventListener('scroll', handleScroll);
   align();
 
+  /** Cancels the closing session's selection and marks its last position as handled. */
+  function pauseSelection() {
+    selection.cancel();
+    ignoredTop = column.scrollTop;
+  }
+
   /** Removes the handler and cancels the delayed operations when the column is changed. */
-  return () => {
+  function disconnect() {
     disposed = true;
     stopScroll();
     selection.cancel();
     column.removeEventListener('scroll', handleScroll);
-  };
+  }
+
+  return { disconnect, pauseSelection };
 }

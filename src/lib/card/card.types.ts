@@ -56,7 +56,7 @@ export interface CardProps extends Omit<
   variant?: 'outlined' | 'borderless';
   containGrid?: boolean;
   tabList?: readonly CardTabItem[];
-  /** Supports bind:activeTabKey. */
+  /** Controlled tab key, taking precedence over tabProps.activeKey. Supports bind:activeTabKey. */
   activeTabKey?: string;
   /** Initial local value. Later prop changes do not reinitialize state. */
   defaultActiveTabKey?: string;

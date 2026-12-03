@@ -21,6 +21,7 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Icon from '../icon/Icon.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import type { ButtonColor, ButtonContent, ButtonElementProps } from './button.types';
   let {
     children,
@@ -70,7 +71,11 @@
   let rootPrefixCls = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-btn' || rootPrefixCls !== 'ant');
-  let prefixCss = $derived(runtimeStyles && getButtonPrefixCss(prefixCls, rootPrefixCls));
+  const customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
+  let prefixCss = $derived(runtimeStyles && getButtonPrefixCss(prefixCls, rootPrefixCls, customIconPrefix));
+  let prefixStyleScope = $derived(`button-prefix:${prefixCls}:${rootPrefixCls}`
+    + (customIconPrefix ? `:${customIconPrefix}` : ''));
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let compactItemClasses = $derived(compactClasses(prefixCls, config.direction, compact));
   let appearance = $derived(buttonAppearance(type, danger, color, variant, ghost, config.button));
@@ -196,6 +201,7 @@
     'data-ant-button-root': true,
     'data-ant-button-prefix': hasCustomPrefix ? prefixCls : undefined,
     'data-ant-button-global': hasCustomPrefix ? rootPrefixCls : undefined,
+    'data-ant-button-icon-prefix': customIconPrefix,
     target,
     rel,
     download,
@@ -270,7 +276,9 @@
         innerLoading && !loadingIcon && `${prefixCls}-loading-icon`,
         iconClassNames
       ]} style={iconStyle}>
-      {#if innerLoading}{#if loadingIcon}{@render value(loadingIcon)}{:else}<Icon name="loading" />{/if}{:else}{@render value(icon)}{/if}
+      {#if innerLoading}
+        {#if loadingIcon}{@render value(loadingIcon)}{:else}<Icon name="loading" iconName="loading" />{/if}
+      {:else}{@render value(icon)}{/if}
     </span>
   {:else}
     <ButtonLoadingIcon
@@ -288,7 +296,7 @@
   {:else if buttonHasContent(children)}<span bind:this={content} class={contentClasses}
     style={contentStyle}>{@render value(children, insert)}</span>{/if}
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`button-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}{#if href === undefined}<button
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixStyleScope} />{/if}{#if href === undefined}<button
   {...attributes}
   {...rootAttributes}
   bind:this={nativeElement}

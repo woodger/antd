@@ -1,7 +1,7 @@
 <script lang="ts" generics="Row extends object">
   // Coordinates data, selection, and expansion. Headers, body, and summaries share a column grid.
   // The virtual window limits only body rows.
-  import { untrack, type Snippet } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
   import type { Attachment } from 'svelte/attachments';
   import { useConfig } from '../config-provider/config-context';
   import { getTablePrefixCss, getTableSpinTheme } from './table-prefix.engine';
@@ -246,6 +246,9 @@
     return controlledFilters ? { ...storedFilters, ...controlledFilters } : storedFilters;
   });
   let childrenColumnName = $derived(expandable?.childrenColumnName || 'children');
+  const tableSource = $derived({
+    dataSource, columns: resolvedColumns, rowKey, mode, childrenColumnName
+  });
   let tableData = $derived(readTableData(activeSorts, appliedFilters));
   const columnTitleInfo: TableColumnTitleProps<Row> = $derived({
     sortColumns: getTableColumnTitleSorts(dataColumns, activeSorts, mode),
@@ -322,6 +325,9 @@
 
   let resolvedDisabled = $derived((disabled ?? config.componentDisabled) || loadingRequested);
   const pagerDisabled = $derived(resolvedDisabled || Boolean(pagerOptions?.disabled));
+  let destroyed = false;
+  onDestroy(() => { destroyed = true; });
+
   let selectionOptions = $derived(typeof rowSelection === 'object' ? rowSelection : undefined);
   const selection = createTableSelection({
     enabled: () => Boolean(rowSelection),
@@ -939,127 +945,262 @@
     return { ...styles, container: container || undefined };
   }
 
-  function readTableData(sorts: readonly TableSortState[], selected: TableFilters) {
-    return getTableData(dataSource, resolvedColumns, rowKey, sorts, selected, mode, childrenColumnName);
+  function readTableData(
+    sorts: readonly TableSortState[], selected: TableFilters, source = tableSource
+  ) {
+    return getTableData(
+      source.dataSource, source.columns, source.rowKey, sorts, selected, source.mode,
+      source.childrenColumnName
+    );
   }
 
-  interface TableChangeRequest {
-    sorts?: readonly TableSortState[];
-    filters?: TableFilters;
-    data?: ReturnType<typeof readTableData>;
-    pagination?: TableChange<Row>['pagination'];
-  }
-
-  /** Controlled columns can request data that differs from what is displayed. */
-  function getChangeData(requested?: TableChangeRequest) {
-    if (requested?.sorts === undefined && requested?.filters === undefined) {
-      return tableData;
-    }
-
-    return readTableData(requested.sorts ?? activeSorts, requested.filters ?? appliedFilters);
-  }
-
-  function notifyChange(action: TableChange<Row>['action'], requested?: TableChangeRequest) {
-    scrollport.resetAfterChange();
-    if (!onChange) {
-      return;
-    }
-
-    const data = requested?.data ?? getChangeData(requested);
-    const showSorters = multipleSort || data.sorters.length > 1;
-    const page = requested?.pagination ?? paging;
-    onChange({
+  function formatTableChange(
+    action: TableChange<Row>['action'],
+    page: TableChange<Row>['pagination'],
+    data: ReturnType<typeof readTableData>,
+    multiple: boolean,
+    includeFilters: boolean
+  ): TableChange<Row> {
+    const showSorters = multiple || data.sorters.length > 1;
+    // Each event owns its criterion arrays, which otherwise belong to the active data cache.
+    const selected = includeFilters ? Object.fromEntries(
+      Object.entries(data.filters).map(([key, values]) => [key, [...values]])
+    ) : undefined;
+    return {
       action,
       pagination: { current: page.current, pageSize: page.pageSize, total: page.total },
       sorter: data.sorter ? { ...data.sorter } : null,
       ...(showSorters ? { sorters: data.sorters.map(state => ({ ...state })) } : {}),
-      ...(hasFilters ? { filters: getTableFilters(resolvedColumns, data.filters, mode) } : {}),
+      ...(selected ? { filters: selected } : {}),
       currentDataSource: data.rows.map(row => row.record)
-    });
-  }
-
-  function changeSort(column: TableColumn<Row>, next: TableSorter | null) {
-    if (resolvedDisabled) {
-      return;
-    }
-
-    if (!controlledSorts.length && (sorter !== undefined || !multipleSort)) {
-      sorter = next;
-      notifyChange('sort');
-      return;
-    }
-
-    const requested = changeTableSorts(dataColumns, activeSorts, column, next?.order ?? null);
-    localSorts = requested;
-    // A controlled column displays the owner's order. Its event describes the requested order.
-    notifyChange('sort', controlledSorts.length ? { sorts: requested } : undefined);
-  }
-
-  function changePage(page: number, size: number) {
-    if (pagerDisabled) {
-      return;
-    }
-
-    // A pager handler can replace rows and total synchronously.
-    const request = {
-      data: tableData,
-      pagination: { current: page, pageSize: size, total: paging.total }
     };
+  }
+
+  /** Takes the sort request before the tooltip or binding can replace its owner. */
+  function prepareSortChange(column: TableColumn<Row>, next: TableSorter | null) {
+    if (resolvedDisabled) {
+      return undefined;
+    }
+
+    const useRootSorter = !controlledSorts.length && (sorter !== undefined || !multipleSort);
+    let requested: TableSortState[];
+    if (useRootSorter) {
+      // The function binding can change the value it receives.
+      requested = next ? [{ ...next }] : [];
+    }
+    else {
+      requested = changeTableSorts(dataColumns, activeSorts, column, next?.order ?? null);
+    }
+    const publish = captureSortChange(requested);
+
+    return () => {
+      if (!destroyed) {
+        if (useRootSorter) {
+          sorter = next;
+        }
+        else {
+          localSorts = requested;
+        }
+      }
+
+      if (!destroyed) {
+        scrollport.resetAfterChange();
+      }
+      publish?.();
+    };
+  }
+
+  /** Reports the requested rows with the settings that received the action. */
+  function captureSortChange(requested: readonly TableSortState[]) {
+    const notify = onChange;
+    if (!notify) {
+      return undefined;
+    }
+
+    const source = tableSource;
+    const selected = appliedFilters;
+    const page = paging;
+    const multiple = multipleSort;
+    const includeFilters = hasFilters;
+    return () => {
+      const sameSource = !destroyed && source === tableSource && selected === appliedFilters;
+      const displayed = sameSource ? activeSorts : undefined;
+      const accepted = displayed?.length === requested.length && displayed.every((sort, index) => {
+        const criterion = requested[index];
+        return sort.columnKey === criterion.columnKey && sort.order === criterion.order;
+      });
+      const data = accepted ? tableData : readTableData(requested, selected, source);
+      notify(formatTableChange('sort', page, data, multiple, includeFilters));
+    };
+  }
+
+  // Both pagers take the handlers for the current render before notifying the owner.
+  const pagerCallbacks = $derived.by(() => {
+    if (pagerDisabled) {
+      return {};
+    }
+
     const options = pagerOptions;
-    options?.onChange?.(page, size);
+    const publish = capturePagerChange();
+    return {
+      onShowSizeChange(previous: number, size: number) {
+        options?.onShowSizeChange?.(previous, size);
+      },
+      onChange(page: number, size: number) {
+        // Read the method on the captured settings object so it retains its receiver.
+        options?.onChange?.(page, size);
+        applyPageRequest(page, size);
+        publish?.(page, size);
+      }
+    };
+  });
+
+  /** Keeps the root callback and its data together through synchronous owner changes. */
+  function capturePagerChange() {
+    const notify = onChange;
+    if (!notify) {
+      return undefined;
+    }
+
+    const data = tableData;
+    const { total } = paging;
+    const multiple = multipleSort;
+    const includeFilters = hasFilters;
+    return (page: number, size: number) => {
+      const pagination = { current: page, pageSize: size, total };
+      notify(formatTableChange('paginate', pagination, data, multiple, includeFilters));
+    };
+  }
+
+  /** Each write can call a function binding that destroys this instance. */
+  function applyPageRequest(page: number, size: number) {
+    if (destroyed) {
+      return;
+    }
+
     current = page;
+    if (destroyed) {
+      return;
+    }
+
     pageSize = size;
+    if (destroyed) {
+      return;
+    }
+
     localPage = { current: page, pageSize: size };
-    notifyChange('paginate', request);
+    scrollport.resetAfterChange();
   }
 
   // Pager changes go through onChange so both instances read the same page.
   function keepPageRequest() {}
 
-  function changePagerSize(previous: number, size: number) {
-    if (!pagerDisabled) {
-      pagerOptions?.onShowSizeChange?.(previous, size);
-    }
-  }
+  const filterChangeContext = $derived({
+    source: tableSource,
+    sorts: activeSorts,
+    page: paging,
+    pager: pagerOptions,
+    pagerTotal: pagerOptions?.total,
+    total,
+    notify: onChange,
+    includeFilters: hasFilters,
+    multipleSort
+  });
 
-  function changeFilter(columnKey: string, values: TableFilterValue[]) {
-    if (resolvedDisabled) {
-      return;
-    }
-
+  /** Separates the requested criteria from the values sent to bind:filters. */
+  function getFilterRequest(columnKey: string, values: TableFilterValue[]) {
     const request = { ...appliedFilters, [columnKey]: [...values] };
-    const active = getTableFilters(resolvedColumns, request, mode);
-    if (areTableFiltersEqual(active, tableData.filters)) {
-      return;
+    const selected = getTableFilters(resolvedColumns, request, mode);
+    if (areTableFiltersEqual(selected, tableData.filters)) {
+      return undefined;
     }
 
     const onlyColumnFilters = controlledFilters !== undefined && !usesTableFilterState;
-    const reportRequested = onlyColumnFilters
-      || (controlledFilters !== undefined && Object.hasOwn(controlledFilters, columnKey));
     const next = onlyColumnFilters ? request : { ...storedFilters };
-    if (Object.hasOwn(active, columnKey)) {
-      next[columnKey] = active[columnKey];
+    if (Object.hasOwn(selected, columnKey)) {
+      next[columnKey] = [...selected[columnKey]];
     }
     else {
       delete next[columnKey];
     }
 
+    const keepColumnFilters = onlyColumnFilters || localColumnFilters !== undefined;
+    return { selected, next, keepColumnFilters };
+  }
+
+  /** The closing handler or a function binding can replace or remove the table. */
+  function prepareFilterChange(columnKey: string, values: TableFilterValue[]) {
+    if (resolvedDisabled) {
+      return undefined;
+    }
+
+    const request = getFilterRequest(columnKey, values);
+    if (!request) {
+      return undefined;
+    }
+
+    const context = filterChangeContext;
+    return () => {
+      applyFilterRequest(request.next, request.keepColumnFilters);
+      publishFilterChange(context, request.selected);
+    };
+  }
+
+  /** Resets the current page while the receiving table and its bindings still exist. */
+  function applyFilterRequest(next: TableFilters, keepColumnFilters: boolean) {
+    if (destroyed) {
+      return;
+    }
+
     // Retains the query for local mode after filteredValue is removed.
-    if (onlyColumnFilters || localColumnFilters !== undefined) {
+    if (keepColumnFilters) {
       localColumnFilters = next;
     }
 
     filters = next;
-    current = 1;
-    localPage = { ...localPage, current: 1 };
+    if (destroyed) {
+      return;
+    }
 
-    const options = pagerOptions;
-    const requestedFilters = reportRequested ? active : undefined;
-    const requestedPage = { current: 1, pageSize: paging.pageSize, total: paging.total };
-    const data = onChange && options?.onChange
-      ? getChangeData({ filters: requestedFilters }) : undefined;
-    options?.onChange?.(requestedPage.current, requestedPage.pageSize);
-    notifyChange('filter', { filters: requestedFilters, pagination: requestedPage, data });
+    current = 1;
+    if (!destroyed) {
+      localPage = { ...localPage, current: 1 };
+    }
+  }
+
+  /** Completes the event with the settings that accepted the action. */
+  function publishFilterChange(context: typeof filterChangeContext, selected: TableFilters) {
+    const { source, sorts, pager, notify } = context;
+    const sameSource = !destroyed && source === tableSource && sorts === activeSorts;
+    const samePaging = sameSource && pager === pagerOptions && context.total === total
+      && context.pagerTotal === pagerOptions?.total;
+    const page = {
+      current: 1,
+      pageSize: context.page.pageSize,
+      total: samePaging ? paging.total : context.page.total
+    };
+    const change = notify ? describeFilterChange(context, selected, page, sameSource) : undefined;
+
+    pager?.onChange?.(page.current, page.pageSize);
+    if (!destroyed) {
+      scrollport.resetAfterChange();
+    }
+    if (change) {
+      notify?.(change);
+    }
+  }
+
+  /** Reuses the accepted rows unless the owner has changed the source or rejected the criteria. */
+  function describeFilterChange(
+    context: typeof filterChangeContext,
+    selected: TableFilters,
+    page: TableChange<Row>['pagination'],
+    sameSource: boolean
+  ) {
+    const displayed = sameSource && !destroyed ? tableData : undefined;
+    const data = displayed && areTableFiltersEqual(displayed.filters, selected)
+      ? displayed : readTableData(context.sorts, selected, context.source);
+    return formatTableChange('filter', page, data, context.multipleSort, context.includeFilters);
   }
 
   /** Finds the name source in the array and lets the browser determine the snippet's accessible name. */
@@ -1550,7 +1691,7 @@
             wholeCell={!hasColumnFilter}
             description={sortDescription(nextSort?.order)}
             disabled={resolvedDisabled}
-            onSort={() => changeSort(column, nextSort)}
+            prepareSort={() => prepareSortChange(column, nextSort)}
           />
         {:else if hasTitleContent}
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>
@@ -1580,7 +1721,7 @@
             filterOnClose={column.filterOnClose}
             filterIcon={column.filterIcon}
             disabled={resolvedDisabled}
-            onApply={values => changeFilter(column.key, values)}
+            prepareApply={values => prepareFilterChange(column.key, values)}
           />
         {/if}
       </div>
@@ -1762,8 +1903,8 @@
     size={pagerSize}
     class={[`${prefix}-pagination ${prefix}-pagination-${alignment}`, pagerOptions?.class]
       .filter(Boolean).join(' ')}
-    onChange={changePage}
-    onShowSizeChange={changePagerSize}
+    onChange={pagerCallbacks.onChange}
+    onShowSizeChange={pagerCallbacks.onShowSizeChange}
   />
 {/snippet}
 

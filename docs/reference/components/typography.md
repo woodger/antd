@@ -75,11 +75,20 @@ outside dismissal. [Tooltip](tooltip.md#tooltip)
 Copy and edit tooltips inherit the same configuration. Copying, the
 success title, and entering edit mode retain their normal behavior.
 The ellipsis tooltip also accepts `destroyOnHidden`. Closing removes its
-content while preserving text measurement and the native shell. As in
-upstream, `onOpenChange` reports the raw open state even for text without
-truncation, while the tooltip itself stays hidden. Native CSS ellipsis
-first needs a hover measurement. JavaScript ellipsis is measured
-independently of the Tooltip trigger.
+content while preserving text measurement and the native shell. Turning
+off ellipsis, expanding it in `expandable=true` mode, or clearing the
+tooltip title removes the tooltip and cancels pending triggers. Restoring
+the tooltip starts from `open` or `defaultOpen` and mounts fresh content.
+The Typography element and its ref stay in place.
+
+With ellipsis enabled, `onOpenChange` reports raw visibility requests
+even when the text fits. The tooltip stays hidden until text truncates.
+`expandable='collapsible'` keeps the tooltip instance across toggles.
+A delayed trigger uses the current visibility owner and listener when
+the delay elapses.
+Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
+is measured independently of the Tooltip trigger.
+[Lifecycle comparison](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
 
 Scalar children and arrays provide exact text boundaries for SSR. A
 Snippet in an array remains an atomic item. A plain-text children Snippet

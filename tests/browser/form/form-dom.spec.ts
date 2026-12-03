@@ -65,6 +65,47 @@ for (const name of controls) {
   });
 }
 
+test('Form keeps unbound Slider instances through owner prop updates in both modes', async ({ page }) => {
+  await page.goto('/?fixture=form-dom&unbound-sliders');
+  await act(page, 'Focus slider');
+  await act(page, 'Focus range');
+
+  await act(page, 'Update Slider props');
+
+  const snapshot = page.getByRole('status', { name: 'DOM snapshot', exact: true });
+  for (const name of ['slider', 'range']) {
+    await act(page, `Focus ${name}`);
+
+    const field = page.locator(`[data-dom-field="${name}"]`);
+    const first = field.getByRole('slider').first();
+    await expect(first).toBeFocused();
+    await expect(first).toHaveValue('24');
+    expect(JSON.parse((await snapshot.textContent()) ?? 'null')).toMatchObject({
+      tag: name, instance: true, stable: true, nativeSlider: true
+    });
+  }
+});
+
+test('Form keeps unbound Checkbox and Radio instances through props updates', async ({ page }) => {
+  await page.goto('/?fixture=form-dom&unbound-checkables');
+  await act(page, 'Focus checkbox');
+  await act(page, 'Focus radio');
+
+  await act(page, 'Update checkable props');
+
+  const snapshot = page.getByRole('status', { name: 'DOM snapshot', exact: true });
+  for (const tag of ['checkbox', 'radio']) {
+    await act(page, 'Focus ' + tag);
+
+    const input = page.locator(`[data-dom-field="${tag}"] input`);
+    await expect(input).toBeFocused();
+    await expect(input).toBeChecked();
+    expect(JSON.parse((await snapshot.textContent()) ?? 'null')).toMatchObject({
+      tag, instance: true, stable: true
+    });
+  }
+});
+
 test('Form keeps literal and typed paths distinct when their upstream ref keys collide', async ({ page }) => {
   await page.goto('/?fixture=form-dom');
   for (const tag of ['nested', 'literal', 'numeric', 'string']) {

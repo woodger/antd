@@ -69,6 +69,12 @@ onChange, and onClick. ArrowLeft sets false and ArrowRight sets true, including
 in RTL. Repeating the arrow calls onChange even when the state matches, as in
 rc-switch, and leaves onClick untouched. OnKeyDown and native onkeydown run
 after arrow handling. External updates and reset leave these callbacks untouched.
+An initiated toggle retains its callbacks when the binding or an earlier handler
+synchronously changes props or removes the button. The change and click or key
+handlers receive the same native event with the original button as `currentTarget`.
+[React traces](../../../tests/reference/ant-design-switch-owner-reference.json) ·
+[Browser tests](../../../tests/browser/switch/switch-owner.spec.ts)
+
 OnFocus and onBlur extend lowercase handlers. Synthetic keydown uses keyCode
 37 or 39, the native equivalent of the which value normalized by React for
 rc-switch. Supply the code alongside the key.
@@ -85,7 +91,8 @@ PrefixCls changes classes and connects extracted CSS. RootClassName applies to
 the button.
 
 Bind:ref and bind:nativeElement expose the native button and clear on unmount.
-Bind:this also exposes focus(options?) and blur(). AutoFocus calls focus on
+Bind:this also exposes focus(options?) and blur(). Both use the retained button
+when the owner updates props. AutoFocus calls focus on
 mount. TabIndex aliases tabindex. Lowercase autofocus follows HTML behavior.
 Native form and reset behavior, the hidden field, cancelable onclick, labels
 hidden from the accessibility tree, and span handle keep the Svelte contract.

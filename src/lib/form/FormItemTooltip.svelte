@@ -2,6 +2,7 @@
   import Tooltip from '../tooltip/Tooltip.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { prefixedIconClass } from '../icon/icon-prefix.engine';
   import type { FormTooltipProps } from './form.types';
   import type { TooltipTrigger } from '../tooltip/tooltip.types';
 
@@ -33,7 +34,7 @@
 <style>
   /* The native Tooltip wrapper preserves the original label's flex and inline geometry. */
   :global([data-ant-form-item] .ant-tooltip-trigger:has(> [data-ant-form-tooltip])) { display: contents; }
-  .anticon {
+  [data-ant-form-tooltip-glyph] {
     display: inline-flex;
     align-items: center;
     color: inherit;
@@ -56,7 +57,8 @@
     {:else if children}<RenderContent value={children} />
     {:else}
       <!-- QuestionCircleOutlined from the Ant Design 6.6.8 UMD bundle, under MIT. See vendor/LICENSE.ant-design-icons. -->
-      <span class="anticon anticon-question-circle" aria-hidden="true">
+      <span class={prefixedIconClass(config.iconPrefixCls, 'question-circle')} data-ant-form-tooltip-glyph
+        aria-hidden="true">
         <svg viewBox="64 64 896 896" focusable="false" width="1em" height="1em"
           fill="currentColor" aria-hidden="true">
           <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" />

@@ -14,7 +14,7 @@ interface TimeScrollScope {
 }
 
 /** Retains positions for the same built-in panel and clears them when its owner changes. */
-export function createPickerTimeScrollMemory(read: () => TimeScrollScope, captureCalendar: () => void) {
+export function createPickerTimeScrollMemory(read: () => TimeScrollScope, capturePanel: () => void) {
   const memory: PickerTimeScrollMemory = new Map();
   let target: TimeScrollScope['target'];
   let panel: 'clock' | 'datetime' | undefined;
@@ -34,9 +34,9 @@ export function createPickerTimeScrollMemory(read: () => TimeScrollScope, captur
       if (panel !== next) memory.clear();
       panel = next;
     }
-    else if (wasOpen && !moved && panel === 'datetime') {
-      // DateTimePanel reads its last laid-out columns before Svelte hides the popup.
-      untrack(captureCalendar);
+    else if (wasOpen && !moved && panel) {
+      // Take the last layout before Svelte hides the popup or releases its columns.
+      untrack(capturePanel);
     }
     wasOpen = scope.open;
   });

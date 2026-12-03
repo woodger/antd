@@ -50,6 +50,7 @@
 
   let element = $state<HTMLUListElement>();
   let firstClickEnabled = false;
+  let captureClosingPosition: (() => void) | undefined;
   let signature = $derived(options.map(option =>
     `${option.value},${option.label},${option.disabled}`).join(';'));
 
@@ -67,18 +68,39 @@
       // A value outside the column's step has no row to align after the options change.
       const useSaved = saved && (saved.signature === columnKey
         || !options.some(option => option.value === selected));
+      /** Associates physical pixels with the options and selection of this layout. */
+      function storePosition(top: number) {
+        memory?.set(type, { signature: columnKey, top });
+      }
+
       const scroll = memory && {
         top: useSaved ? saved.top : undefined,
         /** Stores physical pixels for the same rendered column while the popup is open. */
         remember(top: number) {
-          if (scrollActive) memory.set(type, { signature: columnKey, top });
+          if (scrollActive) storePosition(top);
         }
       };
-      return connectTimePickerColumn(
-        column, selected, options, () => changeOnScroll, next => onChange(next), scroll
+      const controller = connectTimePickerColumn(
+        column, selected, options, () => scrollActive && changeOnScroll, next => onChange(next), scroll
       );
+      captureClosingPosition = () => {
+        controller.pauseSelection();
+        if (memory && column.isConnected && column.getClientRects().length) {
+          storePosition(column.scrollTop);
+        }
+      };
+
+      return () => {
+        captureClosingPosition = undefined;
+        controller.disconnect();
+      };
     });
   });
+
+  /** Captures a position before scroll events run and cancels the closing session's selection. */
+  export function captureScroll() {
+    captureClosingPosition?.();
+  }
 
   $effect(() => {
     const column = element;

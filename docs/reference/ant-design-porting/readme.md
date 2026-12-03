@@ -5,7 +5,7 @@
 The coverage summary is generated from registry.json. The component types and
 documentation define public APIs and behavior. The registry records audit status
 and agreed scope. A candidate entry is pending a scope decision. [Coverage summary](./status.md) ·
-[Registry](./registry.json) · [Component types and documentation](../components/README.md)
+[Registry](./registry.json) · [Component types and documentation](../components/readme.md)
 
 ## Project priorities
 

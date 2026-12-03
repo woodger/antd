@@ -198,6 +198,8 @@ test(
 
 test('Segmented cancels motion on resize, removal and reduced motion changes', async ({ page }) => {
   const root = page.locator('#fixture-segmented');
+  const ref = page.getByRole('status', { name: 'Segmented native element' });
+  await expect(ref).toHaveText('fixture-segmented');
 
   await page.getByLabel('Block Segmented').check();
   await root.evaluate(
@@ -241,6 +243,7 @@ test('Segmented cancels motion on resize, removal and reduced motion changes', a
   await page.getByLabel('Mount Segmented').uncheck();
 
   await expect(root).toHaveCount(0);
+  await expect(ref).toBeEmpty();
   expect(await animation.evaluate(value => value.playState)).toBe('idle');
 });
 

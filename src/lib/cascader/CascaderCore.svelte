@@ -45,6 +45,7 @@
   import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { getCascaderPrefixCss } from './cascader-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useForm, useFormField } from '../form/form-context';
@@ -64,6 +65,7 @@
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
   import {
     blurSelectComponent, focusSelectComponent, mergeSelectComponentAttributes,
     selectComponentInputElement
@@ -187,10 +189,12 @@
   let selectPrefix = $derived(config.getPrefixCls('select', prefixCls));
   let cascaderPrefix = $derived(config.getPrefixCls('cascader', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
   let selectPrefixCss = $derived(
-    runtimeStyles && !panel && getSelectPrefixCss(selectPrefix, rootPrefix)
+    runtimeStyles && !panel && getSelectPrefixCss(selectPrefix, rootPrefix, customIconPrefix)
   );
   let cascaderPrefixCss = $derived(
     runtimeStyles && getCascaderPrefixCss(cascaderPrefix, selectPrefix, rootPrefix)
@@ -341,6 +345,7 @@
   });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
+  let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   let alignedPopupPlacement = $state<string>();
   const alignment: {
     open: boolean;
@@ -514,15 +519,16 @@
     };
   });
   $effect(() => {
-    if (!popup || !onMouseDown) {
+    const surface = popup;
+    if (!surface) {
       return;
     }
 
-    const releaseFocus = on(popup, 'mousedown', preservePopupMouseFocus, { capture: true });
-    const releasePress = on(popup, 'mousedown', popupMouseDown);
+    const connection = connectSelectPopupPress(surface, preservePopupMouseFocus, popupMouseDown);
+    popupPress = connection;
     return () => {
-      releasePress();
-      releaseFocus();
+      connection.disconnect();
+      popupPress = undefined;
     };
   });
   $effect(() => {
@@ -637,7 +643,7 @@
       getAnchorWidth: () => source.width,
       // With a public mousedown listener, preserve focus in that event instead. Canceling
       // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
-      preserveFocus: () => !children && !onMouseDown,
+      preserveFocus: event => event.target !== surface && !onMouseDown && preservesPopupFocus(event),
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -646,6 +652,10 @@
       onPlacement: () => { },
       onVisibilityChange: next => { shown = next; },
       onDismiss: reason => {
+        if (reason === 'outside' && popupRender) {
+          scheduleClose();
+          return;
+        }
         requestOpen(false);
         if (reason === 'escape') focus();
       }
@@ -707,7 +717,7 @@
   }
 
   /** Complete the event before dismissal. A subsequent request supersedes this close. */
-  function scheduleClose() {
+  function scheduleClose(blurOwner?: HTMLElement) {
     if (disposed) {
       return;
     }
@@ -715,7 +725,12 @@
     cancelScheduledClose();
     closeTimer = setTimeout(() => {
       closeTimer = undefined;
-      requestOpen(false);
+      if (!blurOwner) {
+        requestOpen(false);
+      }
+      else if (root === blurOwner && blurOwner.isConnected && !hasSelectOwnedFocus(blurOwner, popup)) {
+        closeFromBlur();
+      }
     }, 0);
   }
   function publish(next: CascaderInternalPath[]) {
@@ -1160,14 +1175,26 @@
     if (!disposed) onClick?.(event);
   }
 
-  /** Preserve focus even when popup content stops its own mousedown from bubbling. */
+  /** The built-in menu retains editor focus. Authored controls can take focus. */
+  function preservesPopupFocus(event: Event) {
+    if (children) {
+      return false;
+    }
+    return !popupRender || event.composedPath().some(target => target instanceof Element
+      && target.hasAttribute('data-ant-cascader-menu'));
+  }
+
+  /** Preserve menu focus even when an option stops its mousedown from bubbling. */
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (!children) event.preventDefault();
+    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
   }
 
   /** Options report a press before the click that publishes the new path. */
   function popupMouseDown(event: MouseEvent) {
-    if (!disposed && popupVisible) onMouseDown?.(event);
+    if (!disposed && popupVisible) {
+      cancelScheduledClose();
+      onMouseDown?.(event);
+    }
   }
 
   function triggerClick(event?: MouseEvent) {
@@ -1204,30 +1231,44 @@
       callback?.(event);
     }
   }
+  function closeFromBlur() {
+    requestOpen(false);
+    if (isMultiple) internalSearch = '';
+  }
+
   function blurWithin(event: FocusEvent) {
     const element = root;
     if (!element) {
+      return;
+    }
+    const fromPopup = event.currentTarget === popup;
+    if (!fromPopup && isPopupEvent(event)) {
       return;
     }
     const target = event.relatedTarget;
     if (target instanceof Node && (element.contains(target) || popup?.contains(target))) {
       return;
     }
+    const press = popupPress?.pressRegion(popup);
     queueMicrotask(() => {
       if (root !== element || !element.isConnected) {
         return;
       }
-      const current = getPopupActiveElement(element);
-      const popupTarget = popup && getPopupActiveElement(popup);
-      if (current && element.contains(current)
-        || popupTarget && popup?.contains(popupTarget)) {
+      if (hasSelectOwnedFocus(element, popup)) {
         return;
       }
       focused = false;
       enterHeld = false;
       field?.onBlur();
-      requestOpen(false);
-      if (isMultiple) internalSearch = '';
+      if (press === 'content' || disposed) {
+        return;
+      }
+      if (visible && (fromPopup || press === 'padding')) {
+        scheduleClose(element);
+      }
+      else {
+        closeFromBlur();
+      }
     });
   }
   let enterHeld = false;
@@ -1554,6 +1595,7 @@
   </div>
 {:else}
   <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix} data-ant-path-choice-control
+    data-ant-select-icon-prefix={customIconPrefix}
     data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
     data-ant-path-choice-single={!children && !isMultiple || undefined}
     data-ant-path-choice-multiple={!children && isMultiple || undefined}
@@ -1648,7 +1690,7 @@
                         event.stopPropagation();
                         removeTag(item.path);
                       }}>
-                      {#if remove === undefined}<Icon name="close" />
+                      {#if remove === undefined}<Icon name="close" iconName="close" />
                       {:else}<RenderContent value={remove} />{/if}
                     </button>
                   {/if}
@@ -1736,14 +1778,17 @@
       {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
         aria-label={clearLabel} onmousedown={event => event.preventDefault()}
         onclick={clickClear}>
-        {#if clearIcon === undefined}<Icon name="close-circle-filled" />
+        {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
       {#if !authoredSuffix && fallbackHasSuffix}
         <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
           style={css.suffix} aria-hidden="true">
           {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
-          {:else}<Icon name={loading ? 'loading' : visible && canSearch ? 'search' : 'down'} />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+          {:else}
+            {@const glyph = loading ? 'loading' : visible && canSearch ? 'search' : 'down'}
+            <Icon name={glyph} iconName={glyph} />
+          {/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
         </span>
       {/if}
     {/if}

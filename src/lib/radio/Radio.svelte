@@ -16,7 +16,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { hasContentSlot } from '../render-content.engine';
-  import type { RadioChangeEvent, RadioProps } from './radio.types';
+  import type { RadioChangeEvent, RadioProps, RadioRef } from './radio.types';
 
   let {
     checked = $bindable<boolean | undefined>(),
@@ -30,7 +30,10 @@
   const componentTheme = useComponentTheme('Radio');
   const wave = useWave('Radio', () => resolvedDisabled);
   const form = useForm();
-  const field = useFormField(() => ref);
+  let control = $state<HTMLInputElement>();
+  let controlRoot = $state<HTMLSpanElement>();
+  let controlRef = $state.raw<RadioRef>();
+  const field = useFormField(() => ref ?? controlRef);
   const formFeedback = useFormFeedback();
   const group = useRadioGroup();
   const optionType = useRadioOptionType();
@@ -38,7 +41,6 @@
   const resets = new Set<ReturnType<typeof setTimeout>>();
   const clickLock = createCheckableClickLock();
   let alive = true;
-  let control = $derived(inputElement);
   let value = $derived(props.value ?? 'on');
   let button = $derived((group?.optionType || optionType) === 'button');
   let radioPrefix = $derived(config.getPrefixCls('radio', props.prefixCls));
@@ -54,6 +56,8 @@
       ? group.disabled || Boolean(props.disabled)
       : props.disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
+  let fieldId = $derived(field?.id);
+  let inputId = $derived(props.id ?? (fieldId === group?.formFieldId ? undefined : fieldId));
   let nativeGroup = $derived({ name: group?.name ?? props.name ?? field?.name, form: props.form });
   let info = $derived({ props: {
     ...props,
@@ -98,7 +102,7 @@
   });
 
   onMount(() => {
-    if (props.autoFocus) inputElement?.focus();
+    if (props.autoFocus) control?.focus();
   });
 
   $effect(() => {
@@ -112,7 +116,7 @@
 
   $effect(() => {
     const input = control;
-    const root = nativeElement;
+    const root = controlRoot;
     if (!input || !root) {
       return;
     }
@@ -124,8 +128,11 @@
       blur: () => input.blur()
     };
     ref = handle;
+    // Retain the same handle that Form saw before an unbound prop was replaced.
+    if (alive) controlRef = untrack(() => ref ?? handle);
 
     return () => {
+      controlRef = undefined;
       // The ref can pass through the owner's $state proxy. DOM references keep their identity.
       if (ref?.input === input && ref.nativeElement === root) ref = undefined;
     };
@@ -146,42 +153,48 @@
     for (const reset of resets) clearTimeout(reset);
   });
 
+  function setControl(node: HTMLInputElement | undefined) {
+    control = node;
+    inputElement = node;
+  }
+
+  function setControlRoot(node: HTMLSpanElement | undefined) {
+    controlRoot = node;
+    nativeElement = node;
+  }
+
   export function focus(options?: FocusOptions) {
-    inputElement?.focus(options);
+    control?.focus(options);
   }
 
   export function blur() {
-    inputElement?.blur();
+    control?.blur();
   }
 
   function handleChange(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
-    if (resolvedDisabled) {
+    if (!alive || resolvedDisabled) {
       return;
     }
 
     const next = event.currentTarget.checked;
+    const { onCheckedChange, onChange, onchange } = props;
     const change: RadioChangeEvent = {
       target: { ...info.props, type: 'radio', checked: next },
       nativeEvent: event,
       stopPropagation: () => event.stopPropagation(),
       preventDefault: () => event.preventDefault()
     };
+    const completeSelection = next ? group?.prepareSelection(value, change) : undefined;
 
     if (!group) {
       checked = next;
-      props.onCheckedChange?.(next);
-    }
-    if (!alive) {
-      return;
+      onCheckedChange?.call(props, next);
     }
 
-    props.onChange?.(change);
-    if (!alive) {
-      return;
-    }
+    onChange?.call(props, change);
+    completeSelection?.();
 
-    if (group && next) group.select(value, change);
-    if (alive) props.onchange?.(event);
+    if (alive) onchange?.call(props, event);
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -244,7 +257,7 @@
   onclick={clickLock.label}
   onmouseenter={event => props.onMouseEnter?.(event)}
   onmouseleave={event => props.onMouseLeave?.(event)}>
-  <span bind:this={nativeElement} class={[
+  <span bind:this={() => controlRoot, setControlRoot} class={[
       prefix,
       !button && 'ant-wave-target',
       resolvedChecked && `${prefix}-checked`,
@@ -255,10 +268,10 @@
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input
       {...attributes}
-      bind:this={inputElement}
+      bind:this={() => control, setControl}
       type="radio"
       class={`${prefix}-input`}
-      id={props.id ?? field?.id}
+      id={inputId}
       name={nativeGroup.name}
       form={nativeGroup.form}
       value={String(value)}

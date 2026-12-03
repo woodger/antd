@@ -274,7 +274,7 @@ test(
 );
 
 test(
-  'Switch change callback can synchronously unmount without invoking a stale source click',
+  'Switch completes its originating click when onChange synchronously unmounts it',
   async ({ page }) => {
     await page.getByLabel('Remove source switch on change', { exact: true }).check();
 
@@ -282,7 +282,7 @@ test(
 
     await expect(page.getByRole('switch', { name: 'Source switch', exact: true })).toHaveCount(0);
     await expect(page.getByLabel('Source switch events', { exact: true }))
-      .toHaveText('native-click|checked:true|change:true:click:BUTTON');
+      .toHaveText('native-click|checked:true|change:true:click:BUTTON|click:true:click');
     await expect(page.getByLabel('Source switch refs', { exact: true })).toHaveText('false');
   }
 );

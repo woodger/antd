@@ -181,16 +181,25 @@ from children. Use a function binding with a getter and setter to
 let the owner reject a selection. Native checked state is restored
 from typed values, including the distinction between 0 and `'0'`.
 
+An option callback can replace the options, change the controlled value, or
+unmount the group. The original group `onChange` still receives the same
+event. Binding updates and `onValueChange` require the group to be mounted.
+[React measurements](../../../tests/reference/ant-design-checkable-owner-reference.json) ·
+[Browser tests](../../../tests/browser/selection-control-owner.spec.ts)
+
 The existing native fieldset, defaults and reset, required and group
 disabled rules, unique names, primitive types, and option deduplication
 are preserved. These differ from React's arbitrary values, controlled
 state, and child Radio disabled precedence. Upstream Radio tokens
 and separate theme algorithms apply to Radio, RadioButton, and
 RadioGroup. Native-only themes keep their styling. Local and shared
-prefix CSS and Wave are included. React diagnostics and statics and
-nested Form `NamePath` support remain pending. The additional
+prefix CSS and Wave are included. React diagnostics and statics remain pending. The additional
 fixture is `?fixture=radio-features`. [Browser tests](../../../tests/browser/radio/radio-features.spec.ts) ·
 [Package SSR tests](../../../tests/package/radio/radio-features.ssr.test.ts)
+
+Connect RadioGroup to a nested path through the [FormItem control snippet](../forms.md#control-adapters).
+The fieldset owns the FormItem ID. When a keyed FormList row moves, the inputs
+use the new path's native name and keep the row's selected value.
 
 `?fixture=radio-prefix` compares prefixes with the official UMD.
 [Browser test](../../../tests/browser/radio/radio-prefix.spec.ts)

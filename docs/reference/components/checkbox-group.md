@@ -60,6 +60,9 @@ aria-label, or aria-labelledby. A validation error or label activation focuses
 the first available option. An empty group can receive focus without an extra
 Tab stop.
 
+For a nested path, connect the group through the [FormItem control snippet](../forms.md#control-adapters).
+The fieldset owns the FormItem ID and options can supply their own IDs.
+
 Nonempty normalized options take priority over children. Empty options leave the
 snippet, including Checkbox inside Row, Col, or other containers.
 
@@ -84,6 +87,13 @@ OnChange(values) runs before onValueChange. Callback arrays are independent
 of state. Options retain the sorting and normalization above. A getter and
 setter function binding lets the owner decline a change, restoring native checked
 from typed values without conflating 0 and '0'.
+
+The checkbox callback runs before the group's original `onChange`. The
+request uses the option order and selection from the start of the action,
+even if the checkbox callback replaces the options or removes the group.
+Binding updates and `onValueChange` require the group to be mounted.
+[React measurements](../../../tests/reference/ant-design-checkable-owner-reference.json) ·
+[Browser tests](../../../tests/browser/selection-control-owner.spec.ts)
 
 SkipGroup keeps Checkbox standalone with its own checked, name, and callbacks.
 An outer native fieldset's disabled still applies. Nested groups have isolated

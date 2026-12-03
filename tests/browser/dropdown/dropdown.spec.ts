@@ -307,7 +307,7 @@ test(
 
     await before.focus();
     await trigger(page).hover();
-    await page.clock.runFor(99);
+    await page.clock.runFor(149);
 
     await expect(menu(page)).toBeHidden();
 

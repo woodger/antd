@@ -1,0 +1,4259 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "reactDom": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "checkbox-stable-options",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "none",
+        "update": "replace-owner",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Alpha",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Alpha",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              0,
+              0,
+              false,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              false,
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              0,
+              0,
+              false,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                false
+              ]
+            ],
+            [
+              "item",
+              0,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                false,
+                ""
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-replaces-options",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "replace-options",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              "",
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              [
+                "",
+                0
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-removes-child",
+        "control": "checkbox",
+        "rendering": "children",
+        "phase": "item",
+        "update": "remove-item",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              [
+                0,
+                ""
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-unmounts-group",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "remove-group",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": false,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-drops-group-callback",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "drop-callback",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": false,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": false,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-disables-group",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "disable",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": true,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": true
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": true
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-changes-selection",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "new-selection",
+        "accept": false,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "",
+              false,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              []
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-skips-group",
+        "control": "checkbox",
+        "rendering": "children",
+        "phase": "item",
+        "update": "skip",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": true,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": true,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              false,
+              false,
+              "click",
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": true,
+            "selection": [
+              0,
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              false,
+              false,
+              "click",
+              "INPUT"
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              [
+                0,
+                ""
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-group-replaces-owner",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "group",
+        "update": "replace-owner",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false,
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              [
+                0,
+                false,
+                ""
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "checkbox-group-unmounts",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "group",
+        "update": "remove-group",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": false,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-stable-options",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "none",
+        "update": "replace-owner",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Alpha",
+          "Delta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Alpha",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              0,
+              0,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              0,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Delta",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": "delta"
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": true,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              0,
+              0,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              0,
+              true,
+              true
+            ],
+            [
+              "item",
+              0,
+              "delta",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              "delta",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-replaces-options",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "replace-options",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": ""
+          },
+          "inputs": [
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-removes-child",
+        "control": "radio",
+        "rendering": "children",
+        "phase": "item",
+        "update": "remove-item",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": ""
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-unmounts-group",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "remove-group",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": false,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-drops-group-callback",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "drop-callback",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": false,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": false,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-disables-group",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "disable",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": true,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": true
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": true
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": true
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-changes-selection",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "new-selection",
+        "accept": false,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-holds-controlled-selection",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "replace-owner",
+        "accept": false,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-holds-authored-selection",
+        "control": "radio",
+        "rendering": "children",
+        "phase": "item",
+        "update": "replace-owner",
+        "accept": false,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-button-arrow",
+        "control": "radio",
+        "rendering": "buttons",
+        "phase": "item",
+        "update": "replace-owner",
+        "accept": true,
+        "actions": [
+          "Alpha>ArrowRight",
+          "Beta>ArrowRight"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Alpha>ArrowRight",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Beta>ArrowRight",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": ""
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-group-replaces-owner",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "group",
+        "update": "replace-owner",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Gamma",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": ""
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-group-unmounts",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "group",
+        "update": "remove-group",
+        "accept": true,
+        "actions": [
+          "Beta"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": false,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "scenario": {
+        "id": "checkbox-typed-keys",
+        "control": "checkbox",
+        "rendering": "options",
+        "phase": "item",
+        "update": "replace-options",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Delta"
+        ],
+        "alias": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              false
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Delta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": [
+              0,
+              "0"
+            ]
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": true,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              [
+                0,
+                false
+              ]
+            ],
+            [
+              "item",
+              1,
+              "0",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              [
+                0,
+                "0"
+              ]
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "radio-typed-keys",
+        "control": "radio",
+        "rendering": "options",
+        "phase": "item",
+        "update": "replace-options",
+        "accept": true,
+        "actions": [
+          "Beta",
+          "Delta"
+        ],
+        "alias": true
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "owner": {
+            "revision": 0,
+            "names": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": 0
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Beta",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "Beta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": false
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "Delta",
+          "owner": {
+            "revision": 1,
+            "names": [
+              "Gamma",
+              "Alpha",
+              "Delta"
+            ],
+            "mounted": true,
+            "disabled": false,
+            "notify": true,
+            "skip": false,
+            "selection": "0"
+          },
+          "inputs": [
+            {
+              "label": "Alpha",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "label": "Gamma",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Alpha",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "label": "Delta",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              false,
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              "item",
+              1,
+              "0",
+              true,
+              "click",
+              "INPUT"
+            ],
+            [
+              "group",
+              1,
+              "0",
+              true,
+              true
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

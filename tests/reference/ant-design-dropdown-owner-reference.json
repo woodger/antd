@@ -1,0 +1,1136 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "rcDropdown": "1.0.3",
+    "rcMenu": "1.5.0",
+    "rcTrigger": "3.10.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f",
+      "reactDom": "f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "757565ef36133bb4aef5d5ba4c8de74df07c692115b73280cbd8525dcef64b8d"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "trigger-replace-binding",
+        "update": "binding",
+        "source": "trigger",
+        "when": true,
+        "actions": [
+          "trigger",
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "selection": [],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "beta"
+          ],
+          "events": [
+            [
+              "dropdown",
+              0,
+              true,
+              "trigger"
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "dropdown",
+              1,
+              false,
+              "trigger"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "trigger-remove-binding",
+        "update": "binding",
+        "source": "trigger",
+        "when": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "dropdown",
+              0,
+              false,
+              "trigger"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "trigger-remove-listener",
+        "update": "visibility",
+        "source": "trigger",
+        "when": true,
+        "remove": true,
+        "actions": [
+          "trigger"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "selection": [],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "trigger",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "dropdown",
+              0,
+              true,
+              "trigger"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "delayed-hover",
+        "update": "external",
+        "hover": true,
+        "actions": [
+          "hover-replace"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "selection": [],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "hover-replace",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "beta"
+          ],
+          "events": [
+            [
+              "dropdown",
+              1,
+              true,
+              "trigger"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "menu-close-replace-binding",
+        "update": "binding",
+        "source": "menu",
+        "when": false,
+        "selectable": false,
+        "initialOpen": true,
+        "actions": [
+          "Alpha",
+          "trigger",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              0,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "alpha"
+          ],
+          "events": [
+            [
+              "dropdown",
+              1,
+              true,
+              "trigger"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              1,
+              false,
+              "menu"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "menu-close-remove-listener",
+        "update": "visibility",
+        "source": "menu",
+        "when": false,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              0,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "menu-replace-on-click",
+        "update": "menu",
+        "selectable": false,
+        "initialOpen": true,
+        "actions": [
+          "Alpha",
+          "trigger",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              1,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "trigger",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "alpha"
+          ],
+          "events": [
+            [
+              "dropdown",
+              1,
+              true,
+              "trigger"
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              1,
+              false,
+              "menu"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "menu-change-close-policy",
+        "update": "menu",
+        "multiple": true,
+        "selected": [
+          "beta",
+          "gamma"
+        ],
+        "initialOpen": true,
+        "actions": [
+          "Alpha",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "beta",
+            "gamma"
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "visible": true,
+          "selection": [
+            "beta",
+            "gamma"
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "deselect",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click",
+              [
+                "gamma"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "menu-remove-on-click",
+        "update": "menu",
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              0,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "leaf-owner-closes",
+        "update": "item",
+        "externalClose": true,
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              1,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "leaf-replaces-branch",
+        "update": "item",
+        "nested": true,
+        "selected": [
+          "alpha"
+        ],
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "branch",
+              1,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              1,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              1,
+              false,
+              "menu"
+            ],
+            [
+              "deselect",
+              1,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "branches",
+              1,
+              []
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "leaf-removes-menu",
+        "update": "item",
+        "nested": true,
+        "remove": true,
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "branch",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              0,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "branches",
+              0,
+              []
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "selection-replaces-branches",
+        "update": "select",
+        "nested": true,
+        "resetBranches": true,
+        "initialOpen": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": true,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "branch",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click"
+            ],
+            [
+              "dropdown",
+              0,
+              false,
+              "menu"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha",
+                "branch"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ],
+            [
+              "branches",
+              0,
+              []
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "standalone-replace-on-click",
+        "standalone": true,
+        "update": "menu",
+        "selectable": false,
+        "selected": [
+          "beta"
+        ],
+        "actions": [
+          "Alpha",
+          "Beta"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": true,
+          "visible": false,
+          "selection": [
+            "beta"
+          ],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        },
+        {
+          "action": "Beta",
+          "mounted": true,
+          "visible": false,
+          "selection": [
+            "beta"
+          ],
+          "events": [
+            [
+              "item",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              1,
+              "beta",
+              [
+                "beta"
+              ],
+              "click"
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": {
+        "id": "standalone-remove-on-click",
+        "standalone": true,
+        "update": "menu",
+        "remove": true,
+        "actions": [
+          "Alpha"
+        ]
+      },
+      "initial": {
+        "mounted": true,
+        "visible": false,
+        "selection": [
+          "beta"
+        ],
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "mounted": false,
+          "visible": false,
+          "selection": [],
+          "events": [
+            [
+              "item",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "menu",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click"
+            ],
+            [
+              "select",
+              0,
+              "alpha",
+              [
+                "alpha"
+              ],
+              "click",
+              [
+                "alpha"
+              ]
+            ]
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

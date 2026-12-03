@@ -18,24 +18,24 @@ const node = {
 function setup(load: (node: TreeEventNode) => PromiseLike<unknown>) {
   let loaded: TreeKey[] = [];
   let loading: TreeKey[] = [];
-  const finish = vi.fn();
+  const onLoad = vi.fn();
   const fail = vi.fn();
   const controller = createTreeLoader({
     load,
+    onLoad: () => onLoad,
     loaded: () => loaded,
     loading: () => loading,
     setLoading: keys => {
       loading = keys;
     },
-    finish: (keys, event, success) => {
-      finish(keys, event, success);
+    setLoaded: keys => {
       loaded = keys;
     },
     fail
   });
   return {
     controller,
-    finish,
+    onLoad,
     fail,
     get loading() {
       return loading;
@@ -53,11 +53,12 @@ describe('Tree async load lifecycle', () => {
     let loaded: TreeKey[] = [];
     const controller = createTreeLoader<Data>({
       load,
+      onLoad: () => undefined,
       fieldNames: () => ({ key: 'id', children: 'nodes' }),
       loading: () => loading,
       loaded: () => loaded,
       setLoading: keys => { loading = keys; },
-      finish: keys => { loaded = keys; },
+      setLoaded: keys => { loaded = keys; },
       fail: () => {}
     });
     const preloaded = { ...node, id: 'p', payload: 'Parent',
@@ -92,7 +93,7 @@ describe('Tree async load lifecycle', () => {
 
     expect(h.loaded).toEqual(['p']);
     expect(h.loading).toEqual([]);
-    expect(h.finish).toHaveBeenCalledWith(['p'], node, true);
+    expect(h.onLoad).toHaveBeenCalledWith(['p'], { event: 'load', node });
     expect(h.controller.load(node)).toBeUndefined();
   });
   it(
@@ -104,7 +105,7 @@ describe('Tree async load lifecycle', () => {
       expect(h.loading).toEqual([]);
       expect(h.loaded).toEqual([]);
       expect(h.fail).toHaveBeenCalledWith('p');
-      expect(h.finish).not.toHaveBeenCalled();
+      expect(h.onLoad).not.toHaveBeenCalled();
     }
   );
   it(
@@ -117,7 +118,8 @@ describe('Tree async load lifecycle', () => {
 
       expect(load).toHaveBeenCalledTimes(10);
       expect(h.fail).toHaveBeenCalledTimes(9);
-      expect(h.finish).toHaveBeenLastCalledWith(['p'], node, false);
+      expect(h.onLoad).not.toHaveBeenCalled();
+      expect(h.loaded).toEqual(['p']);
       expect(h.controller.load(node)).toBeUndefined();
     }
   );
@@ -135,7 +137,8 @@ describe('Tree async load lifecycle', () => {
     resolve();
     await pending;
 
-    expect(h.finish).not.toHaveBeenCalled();
+    expect(h.onLoad).not.toHaveBeenCalled();
+    expect(h.loaded).toEqual([]);
     expect(h.fail).not.toHaveBeenCalled();
   });
 });

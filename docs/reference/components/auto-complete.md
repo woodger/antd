@@ -56,15 +56,24 @@ provided through `components.input` or a registered `children` editor.
 suggestions counts as leaving the selector. [Mouse boundary](select.md#mouse-boundary)
 
 `onMouseDown` runs after the selector handles opening and before a popup
-press becomes a selection. `onClick` reports selector or replacement-root
-clicks. The popup owns its events even when its DOM is inside the selector.
-Authored native listeners follow their physical DOM path.
+content press becomes a selection. Pressing the outer padding lets the editor
+blur. The close request follows `onBlur` if focus stays outside the selector
+and popup. `onClick` reports selector or replacement-root clicks. The popup
+owns its events even when its DOM is inside the selector. Authored native
+listeners follow their physical DOM path.
+
+A press on authored popup content keeps the suggestions and search text
+when the editor blurs. Focusable controls in `popupRender` receive native
+focus. When focus leaves the popup, it closes after focus settles outside
+both the selector and popup.
 
 `onSelect` uses the option record and callback from the start of the selection.
 It keeps them if `onChange` synchronously removes or replaces the option or
 installs a new `onSelect`. If `onChange` removes the focused field, native blur
 can request close before the selection callback runs.
 [Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json) ·
 [Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
 
 An edit keeps its original `showSearch.onSearch` when `onChange` synchronously
@@ -113,6 +122,18 @@ and IME Enter skips selection. Backfill temporarily changes display text
 until confirmation. Rc-select runtime defaults defaultActiveFirstOption to
 false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
+On macOS, `Ctrl+N` and `Ctrl+P` move through the open suggestions and use
+the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
+`onKeyDown` and `onKeyUp` receive the events that bubble to the root.
+[Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
+
+Escape reaches the root `onKeyDown` before an open option list closes.
+Stopping propagation at the editor keeps the popup open. When `popupRender`
+omits the option list, navigation leaves the popup open and `onActive` stays
+silent. Window listeners receive events that bubble to the window, with either
+the default editor or `components.input`.
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
+
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that
 order. Both change notifications and search keep their original listeners

@@ -1,7 +1,7 @@
 <script lang="ts" generics="DateType">
   // Connects Calendar modes to the calendar adapter and selection state. The grid preserves the
   // cell order used by keyboard navigation and tabIndex.
-  import { untrack, type Snippet } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
   import CalendarHeader from './CalendarHeader.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -73,6 +73,9 @@
   let previousMode = untrack(() => mode);
   let previousSelection = untrack(() => actualValue);
   let focusIndex = $state<number>();
+  let destroyed = false;
+  onDestroy(() => { destroyed = true; });
+
   let mergedLocale = $derived(calendarLocale(config.locale.calendar, locale));
   let filledLocale = $derived(calendarFilledLocale(mergedLocale.lang));
   let info = $derived({
@@ -227,22 +230,29 @@
     return [contextClasses[slot], localClasses[slot]].filter(Boolean).join(' ');
   }
 
+  /** Retains the listeners for this selection through synchronous owner updates. */
   function select(next: DateType, source: CalendarSelectInfo['source']) {
     const previous = actualValue;
     const currentMode = actualMode;
     const currentPanel = panelType;
+    const adapter = generateConfig;
+    const notifyPanel = onPanelChange;
+    const notifyChange = onChange;
+    const notifySelection = onSelect;
+
     innerValue = next;
 
-    if (!calendarSameDate(next, previous, generateConfig)) {
-      if (currentPanel === 'date' && !calendarSameMonth(next, previous, generateConfig)
-        || currentPanel === 'month' && !calendarSameYear(next, previous, generateConfig)) {
-        onPanelChange?.(next, currentMode!);
+    if (!calendarSameDate(next, previous, adapter)) {
+      const panelChanged = currentPanel === 'date'
+        ? !calendarSameMonth(next, previous, adapter) : !calendarSameYear(next, previous, adapter);
+      if (panelChanged) {
+        notifyPanel?.(next, currentMode!);
       }
 
-      onChange?.(next);
+      notifyChange?.(next);
     }
 
-    onSelect?.(next, { source });
+    notifySelection?.(next, { source });
   }
 
   function changeMode(next: CalendarMode) {
@@ -255,9 +265,13 @@
       return;
     }
 
-    select(cell.date, panelType);
-    // PickerPanel updates the displayed date even when the owner rejects a controlled value.
-    pickerValue = cell.date;
+    const next = cell.date;
+    select(next, panelType);
+
+    // PickerPanel moves the grid to the cell after notifying the owner.
+    if (!destroyed) {
+      pickerValue = next;
+    }
   }
 
   function handleKeydown(event: KeyboardEvent, cell: typeof cells[number]) {

@@ -9,7 +9,7 @@
 
   let {
     prefix, label, accessibleLabel, titleId, labelledby, titleContent, order, directions,
-    sortIcon, description, tooltip, wholeCell, disabled, onSort
+    sortIcon, description, tooltip, wholeCell, disabled, prepareSort
   }: {
     prefix: string;
     label?: string;
@@ -24,7 +24,7 @@
     tooltip: boolean | TableSorterTooltipProps;
     wholeCell: boolean;
     disabled: boolean;
-    onSort: () => void;
+    prepareSort: () => (() => void) | undefined;
   } = $props();
 
   const designTheme = useDesignTokenContext();
@@ -68,10 +68,11 @@
       return;
     }
 
+    const sort = prepareSort();
     if (!iconTarget || icon && event.composedPath().includes(icon)) {
       tooltipClick?.(event);
     }
-    onSort();
+    sort?.();
   }
 
   /** Fields, links, and other controls keep their own actions inside the heading. */

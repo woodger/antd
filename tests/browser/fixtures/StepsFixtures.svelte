@@ -24,6 +24,7 @@
   let reversed = $state(false);
   let empty = $state(false);
   let mounted = $state(true);
+  let nativeElement = $state<HTMLOListElement>();
   let responsive = $state(true);
   let rich = $state(false);
   let customIcon = $state(false);
@@ -198,6 +199,7 @@
   >
     <div class="surface">{#if mounted}<Steps
       id="fixture-steps"
+      bind:nativeElement
       {items}
       {current}
       {status}
@@ -238,4 +240,5 @@
 
   </ConfigProvider>
   <output aria-label="Steps changes">{JSON.stringify(changes)}</output>
+  <output aria-label="Steps native list">{nativeElement?.id}</output>
 </section>

@@ -58,7 +58,7 @@ export function timePickerSharedProps<DateType extends object>(
     allowClear: true,
     onfocus: props.onfocus ?? props.onFocus,
     onblur: props.onblur ?? props.onBlur,
-    onkeydown: props.onkeydown ?? props.onKeyDown,
+    onKeyDown: props.onKeyDown,
     onCalendarChange: (value, text) => {
       onCalendarChange?.call(props, value, text, {});
     },

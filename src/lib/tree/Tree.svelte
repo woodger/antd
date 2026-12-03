@@ -45,6 +45,7 @@
   import TreeIcon from './TreeIcon.svelte';
   import TreeTitle from './TreeTitle.svelte';
   type Entry = TreeEntity<Data & TreeBasicDataNode<Data>>;
+  type SelectorEvent<T extends Event> = T & { currentTarget: EventTarget & HTMLDivElement; };
   let {
     nativeElement = $bindable(),
     _themeStyle,
@@ -115,10 +116,18 @@
     classNames,
     styles,
     style,
-    tabindex = 0,
+    tabIndex = 0,
+    tabindex,
+    onKeyDown,
     onkeydown,
+    onFocus,
     onfocus,
+    onBlur,
     onblur,
+    onMouseDown,
+    onmousedown,
+    onContextMenu,
+    oncontextmenu,
     ...attributes
   }: TreeProps<Data> = $derived(componentProps);
   const config = useConfig();
@@ -134,6 +143,7 @@
   const generated = $props.id();
   let index = $derived(buildTreeEntities(treeData, fieldNames));
   let blocked = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
+  let selectorTabIndex = $derived(tabindex !== undefined ? tabindex : tabIndex);
   let context = $derived(_componentConfig ? config.tree : undefined);
   let semanticProps = $derived<TreeProps<Data>>({
     ...componentProps,
@@ -295,17 +305,17 @@
   });
   const loader = createTreeLoader<Data>({
     load: node => loadData?.(node),
+    onLoad: () => onLoad,
     fieldNames: () => fieldNames,
     loaded: () => actualLoaded,
     loading: () => loading,
     setLoading: keys => {
       loading = keys;
     },
-    finish: (keys, node, success) => {
-      if (success)
-        onLoad?.(keys, { event: 'load', node });
-      if (loadedKeys === undefined)
+    setLoaded: keys => {
+      if (loadedKeys === undefined) {
         loaded = keys;
+      }
     },
     fail: key => {
       if (expandedKeys === undefined)
@@ -504,7 +514,8 @@
       expand(entry, event, node, true);
     onDoubleClick?.(event, node);
   }
-  function focusIn(event: FocusEvent & { currentTarget: EventTarget & HTMLDivElement; }) {
+  function focusIn(event: SelectorEvent<FocusEvent>) {
+    const notify = disposed ? undefined : onFocus;
     focused = true;
     if (!pointerFocus && active === null && !blocked) {
       setActive(
@@ -512,6 +523,39 @@
       );
     }
     onfocus?.(event);
+    notify?.(event);
+  }
+  function focusOut(event: SelectorEvent<FocusEvent>) {
+    const notify = disposed ? undefined : onBlur;
+    focused = false;
+    onblur?.(event);
+    notify?.(event);
+  }
+
+  // Requests follow the native dispatch, including nested presses triggered by a callback.
+  const pointerFocusRequests = new WeakMap<MouseEvent, boolean>();
+  function rowMouseDown(event: MouseEvent, allowDrag = false) {
+    if (!onMouseDown) {
+      mouseFocus(event, allowDrag);
+      return;
+    }
+
+    pointerFocusRequests.set(event, allowDrag);
+  }
+  function selectorMouseDown(event: SelectorEvent<MouseEvent>) {
+    const allowDrag = pointerFocusRequests.get(event);
+    pointerFocusRequests.delete(event);
+
+    if (!disposed) onMouseDown?.(event);
+    if (allowDrag !== undefined && !disposed && !event.defaultPrevented) {
+      mouseFocus(event, allowDrag);
+    }
+    onmousedown?.call(event.currentTarget, event);
+  }
+  function contextMenu(event: SelectorEvent<MouseEvent>) {
+    const notify = disposed ? undefined : onContextMenu;
+    oncontextmenu?.call(event.currentTarget, event);
+    notify?.(event);
   }
   function mouseFocus(event: Event, allowDrag = false) {
     if (!allowDrag) event.preventDefault();
@@ -537,8 +581,13 @@
     }
     mouseFocus(event, true);
   }
-  function keyboard(event: KeyboardEvent & { currentTarget: EventTarget & HTMLDivElement; }) {
-    if (blocked || event.isComposing || event.defaultPrevented) {
+  function keyboard(event: SelectorEvent<KeyboardEvent>) {
+    if (blocked) {
+      return;
+    }
+    const notify = disposed ? undefined : onKeyDown;
+    if (event.isComposing || event.defaultPrevented) {
+      notify?.(event);
       return;
     }
     const position = visible.findIndex(entry => entry.key === active);
@@ -597,6 +646,7 @@
       }
     }
     onkeydown?.(event);
+    notify?.(event);
   }
   export function focus(options?: FocusOptions) {
     focusElement?.focus(options);
@@ -713,7 +763,7 @@
         classes.itemSwitcher
       ]} style={slots.itemSwitcher} aria-label={node.expanded
           ? config.locale.tree?.collapse ?? 'Collapse'
-          : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded} onmousedown={mouseFocus} onclick={event => expand(entry, event)}>{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if node.loading}{#if switcherLoadingIcon}{@render switcherLoadingIcon(node)}{:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}{:else if switcherIcon}{@render switcherIcon({ ...node, isLeaf })}{:else}<TreeIcon name={showLine ? node.expanded ? 'minus' : 'plus' : 'caret'} class={showLine
+          : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded} onmousedown={rowMouseDown} onclick={event => expand(entry, event)}>{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if node.loading}{#if switcherLoadingIcon}{@render switcherLoadingIcon(node)}{:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}{:else if switcherIcon}{@render switcherIcon({ ...node, isLeaf })}{:else}<TreeIcon name={showLine ? node.expanded ? 'minus' : 'plus' : 'caret'} class={showLine
             ? `${componentPrefix}-switcher-line-icon`
             : `${componentPrefix}-switcher-icon`} />{/if}</button>{/if}
     {#if hasCheck}<button type="button" data-ant-tree-checkbox role="checkbox" tabindex="-1" aria-checked={node.halfChecked ? 'mixed' : node.checked} aria-labelledby={`${nodeId(entry.key)}-title`} disabled={unavailable || entry.node.disableCheckbox} class={[
@@ -721,7 +771,7 @@
         node.checked && `${componentPrefix}-checkbox-checked`,
         node.halfChecked && `${componentPrefix}-checkbox-indeterminate`,
         (unavailable || entry.node.disableCheckbox) && `${componentPrefix}-checkbox-disabled`
-      ]} onmousedown={mouseFocus} onclick={event => check(entry, event)}><span class={`${componentPrefix}-checkbox-inner`}></span></button>{/if}
+      ]} onmousedown={rowMouseDown} onclick={event => check(entry, event)}><span class={`${componentPrefix}-checkbox-inner`}></span></button>{/if}
     <button type="button" data-ant-tree-content tabindex="-1" class={[
         `${componentPrefix}-node-content-wrapper`,
         `${componentPrefix}-node-content-wrapper-${isLeaf
@@ -729,7 +779,7 @@
           : node.expanded ? 'open' : 'close'}`,
         !unavailable && (node.selected || drag.highlightedKey === entry.key)
           && `${componentPrefix}-node-selected`
-      ]} onmousedown={event => mouseFocus(event, nodeDraggable && !unavailable)} onclick={event => click(entry, event)} ondblclick={event => doubleClick(entry, event, node)} onmouseenter={event => {
+      ]} onmousedown={event => rowMouseDown(event, nodeDraggable && !unavailable)} onclick={event => click(entry, event)} ondblclick={event => doubleClick(entry, event, node)} onmouseenter={event => {
           // A retained DOM node can still receive events after unmount.
           if (!disposed) onMouseEnter?.({ event, node });
         }} onmouseleave={event => {
@@ -770,12 +820,10 @@
     classes.root,
     rootClassName
   ]} style={rootStyle} dir={config.direction}>
-  <div {...attributes} bind:this={focusElement} class={`${componentPrefix}-list`} style={semantic.listStyle} role="tree" tabindex={!blocked && focusable ? tabindex : undefined} aria-multiselectable={multiple || undefined} aria-disabled={blocked || undefined} aria-activedescendant={renderedNodes.some(entry => entry.key === active)
+  <div {...attributes} bind:this={focusElement} class={`${componentPrefix}-list`} style={semantic.listStyle} role="tree" tabindex={!blocked && focusable ? selectorTabIndex : undefined} aria-multiselectable={multiple || undefined} aria-disabled={blocked || undefined} aria-activedescendant={renderedNodes.some(entry => entry.key === active)
       ? nodeId(active!)
-      : undefined} onkeydown={keyboard} onfocus={focusIn} onblur={event => {
-          focused = false;
-          onblur?.(event);
-        }}>
+      : undefined} onkeydown={keyboard} onfocus={focusIn} onblur={focusOut}
+    onmousedown={selectorMouseDown} oncontextmenu={onContextMenu ? contextMenu : oncontextmenu}>
     {#if draggable}<span bind:this={indentMeasurer} class={`${componentPrefix}-indent-unit`}
       aria-hidden="true" style={'position:absolute;'
         + 'visibility:hidden;'

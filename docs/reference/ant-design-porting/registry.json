@@ -395,7 +395,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/float-button/float-button.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/float-button/float-button.spec.ts"
@@ -760,7 +760,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/typography/typography.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/typography/typography.spec.ts"
@@ -904,9 +904,13 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
-            "tests/browser/tooltip/tooltip-unique.spec.ts"
+            "tests/browser/tooltip/tooltip-unique.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "tests/reference/ant-design-typography-tooltip-lifecycle-observation.json",
+            "tests/browser/typography/typography-tooltip-lifecycle.spec.ts"
           ],
-          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Fresh сохраняет границу непрозрачного Snippet. Полный delegated API и геометрия CSS-transform/scroll-container остаются в области аудита."
+          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Полный delegated API и геометрия CSS-transform/scroll-container остаются в области аудита."
         },
         {
           "id": "component-theme",
@@ -1907,7 +1911,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/layout/layout.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/layout/layout.spec.ts"
@@ -2442,7 +2446,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/space/space.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/space/space-compact.spec.ts"
@@ -3562,6 +3566,23 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d. Публичный DropdownOpenChangeInfo передаёт trigger или menu. Порядок команды сверяется с UMD: item, подменю, menu.onClick, onOpenChange(false, { source: 'menu' }), затем события выбора. Selectable multiple сохраняет панель открытой. Владельцы могут отклонить запрос, аргумент open и bind:open сохраняют прежнюю модель. Table передаёт только boolean от триггера и API фильтра. Source закрывает панель при preventDefault в item callback и дважды просит закрытие при Escape с отклонённым open. Svelte сохраняет отмену нативной команды и один запрос Escape. Обе особенности сняты в исходных журналах."
         },
         {
+          "id": "command-callback-owner",
+          "title": "Callbacks Dropdown при синхронном обновлении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/DropdownMenu.svelte",
+            "tests/reference/ant-design-dropdown-owner-reference.json",
+            "tests/browser/fixtures/DropdownOwnerFixture.svelte",
+            "tests/browser/dropdown/dropdown-owner.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-dropdown 1.0.3, rc-trigger 3.10.1 и rc-menu 1.5.0 дают 15 профилей и 22 действия. Проверены смена и удаление владельца в onOpenChange или bind:open, замена обработчика во время hover delay, закрытие и удаление из item/menu callbacks. Два дополнительных UMD-сценария сверяют текущие open и onOpenChange при срабатывании таймера и значение mouseEnterDelay по умолчанию 150 мс. Callback сохраняет source='trigger'. В React синхронная смена выполняется внутри onOpenChange; в Svelte отдельно проверен function binding setter, который вызывается раньше. Dropdown читает условия закрытия после menu.onClick, сообщает исходный source и не восстанавливает фокус при удалении. Начатая команда завершает уведомления даже при уже закрытой панели."
+        },
+        {
           "id": "extended-api",
           "title": "Глобальная конфигурация, классы открытия и ref",
           "state": "supported",
@@ -3826,6 +3847,20 @@
           "note": "Single/multiple/selectable, selectedKeys/defaultSelectedKeys, item/parent/root onClick и onSelect/onDeselect. KeyPath идёт от листа к корню без групп; itemData сохраняет исходный numeric key. Повторный single click сохраняет выбранный key и вызывает onDeselect, как rc-menu 1.5.0. String/number/Snippet labels/extra, icons, danger и disabled. Native link Enter активирует callback один раз через native click; legacy React instance info.item не переносится."
         },
         {
+          "id": "command-callback-owner",
+          "title": "Выбор и закрытие подменю при синхронном обновлении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-dropdown-owner-reference.json",
+            "tests/browser/fixtures/DropdownOwnerFixture.svelte",
+            "tests/browser/dropdown/dropdown-owner.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Общий с Dropdown замер UMD 6.6.8 и rc-menu 1.5.0 проверяет отдельный Menu и Menu в Dropdown. Обработчики на пути команды обновляются по мере её продвижения. Корневой onClick, select/deselect и автоматическое закрытие подменю завершаются с настройками корневого Menu на момент входа. Удаление сохраняет оставшиеся вызовы и исключает запись локального состояния. Controlled selectedKeys продолжают управлять отображением."
+        },
+        {
           "id": "label-content",
           "title": "Составные подписи пунктов, групп и подменю Menu",
           "state": "supported",
@@ -3889,6 +3924,34 @@
             "tests/package/menu/menu.ssr.test.ts"
           ],
           "note": "Controlled/default openKeys, задержки по runtime rc-menu (open/close 0.1 s), ленивый popup и forceSubMenuRender. Native popover с outside/Escape, RTL и верхним выравниванием боковых подменю. Inline сохраняет descendant keys при закрытии, popup удаляет их. InlineCollapsed/Sider переводит меню в vertical и кэширует uncontrolled inline keys; controlled ключи остаются у владельца. Заголовки свёрнутых подменю сохраняют HTML title, подсказки листовых пунктов описаны в collapsed-tooltip. SubMenu.theme меняет только собственный popup; nested default использует тему корневого Menu. Дополнительные scoped light/dark rules ограничивают CSS предков в native popover без смены DOM/keyboard/focus; обычные CSS rules остаются fallback без @scope."
+        },
+        {
+          "id": "submenu-disclosure-order",
+          "title": "Порядок onTitleClick и onOpenChange у подменю",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-menu-disclosure-reference.json",
+            "tests/browser/fixtures/MenuDisclosureFixture.svelte",
+            "tests/browser/menu/menu-disclosure.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-menu 1.5.0 и rc-trigger 3.10.1 охватывают 20 профилей и 40 действий. Click-popup запрашивает ключи до onTitleClick, включая Dropdown. Inline сначала вызывает заголовок, потом применяет исходное направление переключения к текущим openKeys. Проверены controlled accept/reject, обновление соседней ветки, сохранение/удаление вложенных ключей, hover, disabled и удаление во время callback. Enter, стрелка RTL и Escape сохраняют исходный onkeydown и фокус, пока меню подключено. Сверены события, aria-expanded и видимость подписанных пунктов."
+        },
+        {
+          "id": "keyboard-submenu-focus",
+          "title": "Keyboard focus when entering a popup submenu",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "tests/reference/ant-design-menu-keyboard-focus-observation.json",
+            "tests/browser/fixtures/ant-design-menu-keyboard-focus-capture.mjs",
+            "tests/browser/menu/menu-keyboard-focus.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Ten profiles recorded twice from the published Ant Design 6.6.8 bundle (rc-menu 1.5.0) match callback order, aria-expanded and focused rows in Menu and Dropdown. The first available child is resolved after five animation frames and focused on the following frame. A later move takes precedence, including a key pressed between lookup and focus. A root parent arrow retains the pending move. The traces cover deferred and rejected controlled keys, disabled children, horizontal navigation and vertical LTR/RTL navigation."
         },
         {
           "id": "keyboard-contexts",
@@ -4350,6 +4413,20 @@
           "note": "Auto threshold50, context/local override, numeric/string options и current size; прежние sorting/dedup/invalid filtering сохранены. onShowSizeChange перед onChange, затем Select callbacks; размер Pagination перекрывает Select size. Два совпадающих React 6.6.8 UMD-прогона подтверждают поля выбранной опции для local groups и унаследованного fieldNames, порядок callbacks при ограничении current и отсутствие Select onChange при повторе размера. Svelte onValueChange сообщает каждое числовое подтверждение до Select onChange. Components.sizeChanger получает snippet с value/disabled/class/options/onChange; параметры showSizeChanger принадлежат встроенному Select. Deprecated selectComponentClass удалён. Встроенный Select получает popupMatchSelectWidth=false и parent-container перед spread showSizeChanger: user props перекрывают defaults, own undefined наследует provider. Проверены шесть public nested cases, actual width/stretch и local/user/global container priority; существующий Native intrinsic nav layout сохранён."
         },
         {
+          "id": "size-callback-owner",
+          "title": "Page and size callbacks through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "tests/browser/fixtures/PaginationOwnerFixture.svelte",
+            "tests/reference/ant-design-pagination-owner-reference.json",
+            "tests/browser/pagination/pagination-owner.spec.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-pagination 1.4.0 and rc-select 1.10.1 cover replacement of local and inherited settings, edits to the same Select settings object, and removal from onShowSizeChange with built-in and custom changers. The page notification and delegated Select callbacks use the handlers installed at the action's start. The next selection uses the updated handlers. Svelte preserves the original option and method receiver, publishes its onValueChange in the existing position, and also retains handlers through functional page and pageSize binding updates."
+        },
+        {
           "id": "popup-style",
           "title": "Direct popupStyle and semantic layer precedence",
           "state": "supported",
@@ -4743,6 +4820,20 @@
           "note": "MaxCount считает реальные шаги, исключая ellipses; номера и callbacks относятся к исходному индексу. Percent подавлен для inline."
         },
         {
+          "id": "change-callback-owner",
+          "title": "Запрос смены шага при синхронном обновлении из item.onClick",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/steps/Steps.svelte",
+            "tests/reference/ant-design-steps-owner-reference.json",
+            "tests/browser/fixtures/StepsOwnerFixture.svelte",
+            "tests/browser/steps/steps-owner.spec.ts",
+            "docs/reference/components/steps.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 и rc-steps 1.2.3 дали 14 профилей и 34 действия. item.onClick идёт перед первоначальным onChange. Значение current при активации определяет необходимость запроса, исходный индекс сохраняется при смене initial, maxCount-окна и списка, в том числе при удалении шага или Steps. Mouse, Enter, Space, disabled и preventDefault покрыты. При таких же обновлениях Svelte сохраняет фокус на существующем шаге, восстанавливает соседний при отключении или удалении и освобождает ref при unmount. В исходнике одиночный item.onClick вызывает TypeError после callback; в Svelte самостоятельный обработчик рабочий."
+        },
+        {
           "id": "global-config",
           "title": "ConfigProvider.steps: общие классы и semantic styles",
           "state": "supported",
@@ -5080,6 +5171,22 @@
             "tests/browser/tabs/tabs.spec.ts"
           ],
           "note": "Сохранены native button tabs и именованные панели, bind/default activeKey, first-wins duplicates и пустые ключи, fallback к первой enabled без изменения owner value, lazy/forceRender/destroyOnHidden, FormData, controlled callbacks и cancellation. Manual arrows/Home/End, owned focus recovery и keyed state, RTL/sizes/native themes и mobile placement до 575px — согласованный v1; v1-ready не означает полный React API. Item destroyOnHidden имеет приоритет над общим флагом в согласованном Svelte v1; в rc-tabs 1.13.0 явно заданный общий флаг имеет приоритет над item."
+        },
+        {
+          "id": "selection-callback-owner",
+          "title": "Выбор Tabs при синхронной смене владельца и отклонении activeKey",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/Tabs.svelte",
+            "src/lib/tabs/TabsOverflow.svelte",
+            "tests/reference/ant-design-tabs-owner-reference.json",
+            "tests/browser/fixtures/TabsOwnerFixture.svelte",
+            "tests/browser/tabs/tabs-owner.spec.ts",
+            "tests/browser/tabs/tabs-overflow.spec.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены."
         },
         {
           "id": "overflow",
@@ -5686,6 +5793,34 @@
           "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
         },
         {
+          "id": "platform-option-keys",
+          "title": "macOS Ctrl+N and Ctrl+P navigation and editor keyboard callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/select/select-platform-keys.spec.ts",
+            "tests/reference/ant-design-select-platform-keys-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures drive native keys with macOS and Linux platform strings. In the open list the macOS shortcuts move and wrap the active option, skip disabled options, and apply backfill before confirmation. They leave closed lists and the browser default alone. Both the default editor and components.input provide the input-level hook and bubbling onKeyDown and onKeyUp; the traces also cover activation, change, selection, and focus."
+        },
+        {
+          "id": "editor-escape-events",
+          "title": "Escape dismissal and editor, root, and window keyboard events",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/select/select-escape-events.spec.ts",
+            "tests/reference/ant-design-choice-escape-events-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 recordings compare closed Escape, propagation stopped at the input, and dismissal followed by keyup. The standard editor bubbles through the root hook before synchronous Native dismissal. The intrinsic replacement uses its existing deferred close and relies on DOM bubbling for window handlers. A popup without the option list leaves Escape available to ancestors, stays open on ArrowDown or Enter, and produces no onActive call. The standard editor keeps preventing the browser default for an Escape it consumes."
+        },
+        {
           "id": "popup-placement",
           "title": "AutoComplete popup alignment and local direction",
           "state": "supported",
@@ -5925,12 +6060,17 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-auto-complete-press-events-observation.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
+            "tests/reference/ant-design-choice-popup-content-observation.json",
             "tests/browser/auto-complete/auto-complete-press-events.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
+            "tests/browser/popup/choice-popup-content.spec.ts",
             "tests/package/auto-complete/auto-complete-press-events.ssr.test.ts",
             "docs/reference/components/auto-complete.md"
           ],
-          "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal."
+          "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored popup content keeps the query on a background press and accepts native focus and clicks. A deferred close checks the current owner and popup."
         },
         {
           "id": "selection-callback-owner",
@@ -6566,7 +6706,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/cascader.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -6819,14 +6959,19 @@
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
             "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-cascader-control-events-observation.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
+            "tests/reference/ant-design-choice-popup-content-observation.json",
             "tests/browser/cascader/cascader-control-events.spec.ts",
             "tests/browser/cascader/cascader-editor.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
+            "tests/browser/popup/choice-popup-content.spec.ts",
             "tests/package/cascader/cascader-control-events.ssr.test.ts",
             "tests/package/cascader/cascader-control-events.types.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Four pinned React profiles replay in the package with the original event order and the native selector or forwarded trigger as currentTarget. The popup press reaches onMouseDown once before selection, including nested containers and touch, and uses the native popover as currentTarget. The old editor keyboard prevention and explicit trigger arrow navigation remain. Native onclick can veto click opening. Escape reaches onKeyDown before close and stays inside the selector. Additional checks cover clear, controlled opening rejection, replacing a callback while open, SSR attributes, and strict hydration."
+          "note": "Four pinned React profiles replay in the package with the original event order and the native selector or forwarded trigger as currentTarget. The popup press reaches onMouseDown once before selection, including nested containers and touch, and uses the native popover as currentTarget. The old editor keyboard prevention and explicit trigger arrow navigation remain. Native onclick can veto click opening. Escape reaches onKeyDown before close and stays inside the selector. Additional checks cover clear, controlled opening rejection, replacing a callback while open, SSR attributes, and strict hydration. Seven repeated profiles with consumer-supplied popup padding verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored popup controls receive native focus and click while the built-in menu preserves editor focus. Leaving the popup defers the close."
         },
         {
           "id": "selection-owner-close",
@@ -7279,7 +7424,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/checkbox/checkbox.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/checkbox/checkbox-group.spec.ts"
@@ -7359,6 +7504,19 @@
           "note": "CheckboxChangeEvent сохраняет тип target.value/checked, stopPropagation/preventDefault вызывают DOM методы; lowercase native events сохранены. Общий с Radio label click lock очищает RAF при unmount. AutoFocus при mount, tabIndex, bindable input/span/ref и bind:this focus/blur. Function binding восстанавливает отклонённый выбор по typed registration, не смешивая 0 и строковый 0. Callback может синхронно удалить controls; blur keyed removal не читает уничтоженный parent render."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Grouped Checkbox selection through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "tests/browser/selection-control-owner.spec.ts",
+            "tests/reference/ant-design-checkable-owner-reference.json",
+            "docs/reference/components/checkbox-group.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d capture option and authored child changes. The original Group.onChange receives the initiating selection after the child changes options, skipGroup, disabled or value, or unmounts the group. The native binding and onValueChange run only while the group is mounted. Mounted children keep their input refs and registration through spread props updates. The typed-keys observation records the upstream duplicate key for values 0 and '0'. Removing Beta and reordering Gamma before Alpha leaves a second Alpha in the DOM. Svelte keeps one option per typed key."
+        },
+        {
           "id": "native-boundary",
           "title": "Preserved Svelte and native contracts with React conventions tracked separately",
           "state": "partial",
@@ -7398,7 +7556,7 @@
           "evidence": [
             "docs/reference/theme-context.md"
           ],
-          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API. Вложенные Form NamePath остаются отдельным пробелом."
+          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API."
         },
         {
           "id": "source-wave",
@@ -7635,6 +7793,22 @@
             "tests/browser/color-picker/color-picker.spec.ts"
           ],
           "note": "Mode options сортируются single/gradient; переключение кеширует gradient до изменения single color. Drag сохраняет raw identity и цвета, добавляет interpolated stop, удаляет после 130px. Keyboard Delete сохраняет исходную возможность удалить последние точки и порядок callbacks."
+        },
+        {
+          "id": "interaction-callback-owner",
+          "title": "ColorPicker callback ownership and pointer cleanup",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "src/lib/color-picker/ColorPickerPicker.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/reference/ant-design-color-picker-owner-reference.json",
+            "tests/browser/fixtures/ColorPickerOwnerFixture.svelte",
+            "tests/browser/color-picker/color-picker-owner.spec.ts",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures at 984592267de88fbf9cdaecc96a56629e721c709d record 23 profiles and 41 actions. Discrete edits retain originating completion and clear callbacks, including both completions after gradient stop deletion. Palette changes use live props while release uses the initiating handler, mode, and stops. Hue and gradient slider releases read the current handler. The native palette keyboard completes an initiated edit. The React pointer-start unmount cases leave callbacks that read a null getBoundingClientRect target and send late completion. Key deletion also reads a null hideHelp target after its callbacks. The Svelte teardown cancels pending pointer input and delivers the already initiated discrete callbacks. Raw React errors remain in the reference."
         },
         {
           "id": "controlled-lifecycle",
@@ -8099,10 +8273,13 @@
             "src/lib/picker/DatePickerTimePanel.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/reference/ant-design-picker-close-scroll-observation.json",
+            "tests/browser/fixtures/ant-design-picker-close-scroll-capture.mjs",
             "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "tests/browser/picker/picker-close-scroll.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Two byte-identical Ant Design 6.6.8 captures include six datetime profiles with a trusted wheel event, scalar and both range endpoints, an endpoint switch, an owner value update, and an off-grid value after a constraint change. The reopened column restores its physical scroll position unless a changed column can align to a matching row. Chromium checks visible offsets, selected and disabled rows, field text, focus, and callback order. The native popup removes its DOM and restores the measured column position on reopen."
+          "note": "Two byte-identical Ant Design 6.6.8 captures include six datetime profiles with a trusted wheel event, scalar and both range endpoints, an endpoint switch, an owner value update, and an off-grid value after a constraint change. The reopened column restores its physical scroll position unless a changed column can align to a matching row. Chromium checks visible offsets, selected and disabled rows, field text, focus, and callback order. The native popup removes its DOM and restores the measured column position on reopen. Two additional runs at 984592267de88fbf9cdaecc96a56629e721c709d cover closing in the same task as a minute scroll and closing before the 300 ms selection delay, with and without interrupting leave. React can publish a calendar draft from the old scroll after the close or reopening. Both callback sequences are retained. Svelte cancels the old gesture at close, restores its physical offset, and verifies a new scroll against the source."
         },
         {
           "id": "structured-preset-labels",
@@ -8385,6 +8562,38 @@
           "note": "Ant Design 6.6.8, rc-picker 1.12.2. 15 независимо повторённых браузерных профилей и 92 действия сверяют принятие и отклонение mode, заголовки, активную границу, независимый pickerValue, переходы дат/периодов, time/showTime, multiple и ограничения. onPickerValueChange сохраняет снимок прежних режимов, onPanelChange сообщает предложенный режим. Смена mode оставляет поле, текст, выбор и portal. При снятии mode Native использует picker. Raw Source переключает день на decade после снятия mode у одиночного поля и выбрасывает TypeError у диапазона. Native focus и source в onCalendarChange сохранены. Девять DOM-free SSR профилей сверяют поля, открытый Svelte shell сохраняет свою панель. Strict hydration проверяет оба редактора, каретку, FormData и очистку. Публичные React TimePicker/TimeRangePicker принудительно передают mode=undefined."
         },
         {
+          "id": "calendar-header-bounds",
+          "title": "Calendar navigation within minDate and maxDate",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-header-bounds-reference.json",
+            "tests/browser/fixtures/PickerHeaderBoundsFixture.svelte",
+            "tests/browser/picker/picker-header-bounds.spec.ts",
+            "tests/browser/picker/date-picker-week-bounds.spec.ts",
+            "docs/reference/components/date-picker.md",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 14 profiles and 57 actions. The direction-specific limit checks the destination panel edge at the selected period, including weeks across month and year boundaries. An enabled arrow keeps its shifted date and reports the initiating panel and active endpoint. Explicit defaultPickerValue remains the starting view even outside the bounds. Selection-based opening resets still apply the limits. The replay covers paired calendars, datetime, quarter, year and decade, controlled pickerValue, RTL, live bounds, and disabledDate. Native range callbacks preserve an explicit null for an unselected endpoint. Two Svelte keyboard checks verify bounded focus and a permitted step."
+        },
+        {
+          "id": "calendar-header-locale",
+          "title": "Localized order and formats in calendar headings",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "tests/reference/ant-design-picker-header-locale-reference.json",
+            "tests/browser/fixtures/PickerHeaderLocaleFixture.svelte",
+            "tests/browser/picker/picker-header-locale.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 12 profiles and 20 states. Date and week headings follow monthBeforeYear, including Japanese and Korean provider locales and live local overrides. The month and year formats use the panel date and its template time. Decade and century labels format both endpoints with the date adapter, including leap-day clamping. The comparison covers single and range date, datetime, month, quarter, year, and calendar navigation. Reordering retains the buttons, popup, editor, focus, and selection. Header updates and navigation emit no value changes."
+        },
+        {
           "id": "component-editors",
           "title": "Пользовательский редактор и кнопка подтверждения",
           "state": "supported",
@@ -8509,12 +8718,15 @@
             "src/lib/picker/SinglePicker.svelte",
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-picker-keyboard-reference.json",
+            "tests/reference/ant-design-calendar-range-keyboard-reference.json",
+            "tests/reference/ant-design-scalar-picker-escape-reference.json",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
             "tests/browser/picker/picker-keyboard.spec.ts",
             "tests/package/picker/picker-keyboard.ssr.test.ts",
             "docs/reference/components/date-picker.md",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
+          "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Ten additional calendar range profiles with 59 frames verify the initiating handler across synchronous replacement or removal, including datetime, masked, and authored textarea editors. Escape still exposes the draft text during the key callback. The scalar Escape capture covers 13 calendar and clock profiles with 74 frames. It records the original text and validation during Escape after a synchronous owner update. When the formatted calendar value stays the same, raw text remains until blur and a cancelled empty or invalid edit cannot submit on a subsequent Enter. The Svelte editor clears the old parse error when it restores formatted text. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
         },
         {
           "id": "panel-date-ownership",
@@ -8600,6 +8812,23 @@
             "docs/reference/components/range-picker.md"
           ],
           "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
+        },
+        {
+          "id": "range-editor-validation",
+          "title": "Validation of preserved date range text",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-range-editor-validation-reference.json",
+            "tests/reference/ant-design-range-escape-validation-reference.json",
+            "tests/browser/fixtures/ant-design-picker-editor-validation-capture.mjs",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
+            "tests/browser/picker/range-picker.spec.ts",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error. Two identical captures of range Escape cover 13 calendar and clock profiles with 89 frames. They verify both editor states during synchronous owner updates, incomplete text staying in the focused date editor after Escape even after the range was previously confirmed, and independent synchronization of replaced controlled endpoints. Enter leaves a retained blank editor open for editing. In the default blur mode, Escape still restores parsed dates rejected by the selection rules, including week bounds."
         },
         {
           "id": "authored-panel-pointer-focus",
@@ -8936,12 +9165,14 @@
             "tests/browser/fixtures/DatetimeConfigFixtures.svelte",
             "tests/browser/fixtures/ant-design-datetime-config-reference.json",
             "tests/browser/fixtures/ant-design-picker-clock-options-reference.json",
+            "tests/reference/ant-design-clock-alignment-observation.json",
             "tests/browser/datetime-config-metrics.ts",
             "tests/browser/picker/datetime-config.spec.ts",
             "tests/browser/picker/picker-clock-options.spec.ts",
+            "tests/browser/picker/clock-alignment.spec.ts",
             "tests/package/picker/datetime-config.ssr.test.ts"
           ],
-          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source."
+          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source. Two captures at 984592267de88fbf9cdaecc96a56629e721c709d show unexpected calendar drafts when automatic time alignment finishes with changeOnScroll enabled in DatePicker and RangePicker. The native calendar ignores events from alignment and matches the source control for a subsequent manual scroll."
         },
         {
           "id": "datetime-confirm-order",
@@ -9550,7 +9781,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/form/form.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -10687,6 +10918,25 @@
           "note": "Eighteen server-rendered Ant Design 6.6.8 cases cover standalone controls, named and nameless styled items, standalone and nested noStyle fields, and hidden noStyle items. The earlier Svelte build gave standalone noStyle controls a styled item class. The wrappers now follow FormItem layout context. Browser checks also switch the global prefix and verify the same named, checked, focused checkbox input remains mounted."
         },
         {
+          "id": "choice-control-name-path",
+          "title": "CheckboxGroup and RadioGroup in nested FormList fields",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/forms.md",
+            "src/lib/checkbox/Checkbox.svelte",
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "src/lib/radio/Radio.svelte",
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/fixtures/FormChoicePathsFixture.svelte",
+            "tests/browser/fixtures/ant-design-form-choice-paths-capture.mjs",
+            "tests/reference/ant-design-form-choice-paths-observation.json",
+            "tests/browser/form/form-choice-paths.spec.ts",
+            "tests/package/form/form-choice-membership.ssr.test.ts"
+          ],
+          "note": "The FormItem control adapter connects authored and options-based groups at a list path. Eight steps from two Ant Design 6.6.8 runs cover typed values and callback order, external writes, row movement, exact-path reset, and submission. The fieldset owns the field ID and SSR preserves the ID of a separately named child field. Native FormData uses the full path. The React move frame shows a cleared radio with its value still selected in the store. Svelte restores checked state after the inherited native names change. The browser check also activates the FormItem label and verifies input focus."
+        },
+        {
           "id": "rule-transform",
           "title": "ValidationRule.transform: значение для отдельного правила",
           "state": "supported",
@@ -11408,6 +11658,20 @@
           "note": "Отдельный InputPassword сохраняет API Input, controlled/local visibility, click/mouseover и Enter/Space без repeat, disabled/tabIndex, suffix/iconRender, inputPassword config/semantic slots и locale.global.show/hide. Native button заменяет React span role=button, bind:this и именованные DOM bindings заменяют InputRef. Подключены local/shared prefixCls, независимый inputPrefixCls, component tokens и variant inheritance. Всплывающий mouseover при смене SVG под указателем может вызвать дополнительные переключения, как в Ant Design 6.6.8."
         },
         {
+          "id": "input-password-owner-actions",
+          "title": "Input.Password visibility and affix focus through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/Input.svelte",
+            "src/lib/input/InputPassword.svelte",
+            "tests/browser/input/input-password-owner.spec.ts",
+            "tests/reference/ant-design-input-password-owner-reference.json",
+            "docs/reference/components/input-password.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d record 65 actions in 19 profiles. Visibility callbacks precede affix focus. Nested activation uses the rendered visibility and sees callbacks and disabled state from a synchronous owner render. Local requests apply only to the surviving editor. Controlled acknowledgement follows the native action. DOM identity, selection, both public refs, FormData and detached attributes are observed. Svelte keeps the hidden value attribute absent across owner renders and external values, including where React repopulates it."
+        },
+        {
           "id": "input-search",
           "title": "Input.Search: search/clear/Enter, loading/IME, custom buttons и Compact",
           "state": "supported",
@@ -11420,6 +11684,21 @@
             "tests/browser/input/input-search.spec.ts"
           ],
           "note": "InputSearch сохраняет Input API, порядок onSearch(clear) перед onChange, Enter/IME/loading, focus, Compact composition, inputSearch semantic/config и различие Input/button variant fallback. EnterButton принимает snippet с getButtonProps/getNativeProps, сохраняющими собственные callbacks/disabled/loading. Default icon button именуется через locale.searchText. Data/class/style/hidden принадлежат Compact. Native refs делегируются Input."
+        },
+        {
+          "id": "editing-callback-owner",
+          "title": "Input and Input.Search actions through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/Input.svelte",
+            "src/lib/input/InputSearch.svelte",
+            "tests/browser/input/input-owner.spec.ts",
+            "tests/reference/ant-design-input-owner-reference.json",
+            "docs/reference/components/input.md",
+            "docs/reference/components/input-search.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover repeated editing, IME and count formatters, clear, Enter, and native and Ant Design search buttons. The mounted input stays registered when props are spread again. The action retains its callbacks and cloned change event. Clear focuses after capturing callbacks; focus removal completes onClear. Search retains the original callback and reads a synchronous replacement value from the editor. For Enter and both custom button types the pinned upstream calls onSearch with undefined after synchronous removal, despite the declared string. Svelte preserves the text at the start of the action."
         },
         {
           "id": "input-otp",
@@ -11440,6 +11719,20 @@
             "tests/browser/fixtures/FormRichLabelControls.svelte"
           ],
           "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
+        },
+        {
+          "id": "input-otp-editing-callbacks",
+          "title": "Input.OTP edits and focus through synchronous prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/InputOTP.svelte",
+            "src/lib/input/InputOTPCell.svelte",
+            "tests/browser/input/input-otp-owner.spec.ts",
+            "tests/reference/ant-design-input-otp-owner-reference.json",
+            "docs/reference/components/input-otp.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover 53 actions in 20 profiles. An edit uses the initiating length for patching and focus. Publication sees props and previous cells after a synchronous formatter update. The same render supplies both callbacks and completion length, including through removal. A value rendered by a callback reaches the cells and focus guard before advancing. Focus redirection retains the originating handler. Svelte's native blur and Form group registration are checked separately."
         },
         {
           "id": "input-subcomponents",
@@ -11484,6 +11777,20 @@
             "docs/reference/theme-context.md"
           ],
           "note": "Компонентные tokens Input и composed Password/Search/OTP подключены к CSS. Local/shared prefixCls обычного Input подключён; Password/Search имеют независимые prefixCls/inputPrefixCls; OTP поддерживает собственный local/shared prefix и общий Input namespace. Deprecated internal hooks исключены. Согласованные string bind:value, native refs/hidden и React dev diagnostics сохраняют прежнюю границу."
+        },
+        {
+          "id": "textarea-editing-callbacks",
+          "title": "TextArea edit callbacks, multiline input, and resize through prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/TextArea.svelte",
+            "src/lib/input/textarea.dom.ts",
+            "tests/browser/input/textarea-owner.spec.ts",
+            "tests/reference/ant-design-textarea-owner-reference.json",
+            "docs/reference/components/input.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover 79 actions in 22 profiles. The mounted editor and Form root survive prop replacement. Edit, clear, focus, Enter, and IME retain originating callbacks. A formatter that removes TextArea still reports the clipped edit. The resize connection reports settled dimensions, including through synchronous replacement, disposal, and disabling autoSize. Svelte retains bind:value, onValueChange and oninput for each native input and delivers native blur on disposal. Repeated native reports of one multiline edit share its formatting and emit one onChange. Svelte preserves the native caret when a formatter replaces props. The pinned React run resets the caret to zero for that case."
         },
         {
           "id": "textarea-remaining",
@@ -11815,6 +12122,19 @@
           "note": "Native buttons, исходные 600ms/200ms hold, mouse/touch и cleanup, Shift x10, opt-in focused wheel, keyboard/changeOnBlur, onChange/onInput/onPressEnter/onStep. Emitter keyboard соответствует реализации rc-input-number, а не опечатке keydown в таблице Ant Design."
         },
         {
+          "id": "action-callback-owner",
+          "title": "InputNumber input, Enter, and stepping through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/InputNumberControl.svelte",
+            "tests/browser/input-number/input-number-owner.spec.ts",
+            "tests/reference/ant-design-input-number-owner-reference.json",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover typed drafts, IME, Enter, Shift, wheel, keyboard and held steps. The initiating action retains onChange, onInput, onPressEnter, onStep and the applied step metadata. An onKeyDown change to keyboard applies to subsequent key events. The step reads the live configuration when it begins. Svelte supplies the native input as the Enter event currentTarget, and mount-sensitive bindings and DOM work keep their Svelte lifecycle. Separately, the source schedules 600ms/200ms repeats and a full-width dot replay when onChange removes the field. Svelte completes the original notification and cancels later work. When onKeyDown sets the value to 7 while Enter commits a draft of 99, both emit the original clamped request of 10. React displays the old text 1 with aria-valuenow 7. Svelte displays the current owner value."
+        },
+        {
           "id": "lifecycle-forms",
           "title": "Bindings, refs, SSR, native формы и жизненный цикл",
           "state": "supported",
@@ -12122,7 +12442,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/mentions.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/mentions/mentions.spec.ts"
@@ -12559,7 +12879,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/radio/radio.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/radio/radio-button.spec.ts"
@@ -12640,6 +12960,19 @@
           "note": "RadioChangeEvent target/value сохраняет тип, option/Radio onChange предшествует Group.onChange и onValueChange. Native events сохранены; stopPropagation/preventDefault вызывают DOM методы. Label bubble lock как useBubbleLock с RAF cleanup; autoFocus при mount, tabIndex, refs input/span и bind:this focus/blur. Group ref — fieldset, onFocus/onBlur всплывают от inputs. Function binding восстанавливает отклонённый native выбор по типизированным участникам, без смешения 0 и строкового 0; callback может синхронно удалить controls."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Grouped Radio selection through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/selection-control-owner.spec.ts",
+            "tests/reference/ant-design-checkable-owner-reference.json",
+            "docs/reference/components/radio.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover pointer and native Radio.Button arrow selection. The original Group.onChange receives the member's event through synchronous option, controlled value, and lifecycle changes. Native binding and onValueChange require a mounted group. The mounted Radio and RadioButton keep their input refs through spread props updates. The typed-keys observation records how stringifying numeric 0 and string '0' leaves a duplicate Alpha after reordering and can check Alpha when another option owns the selection. Svelte uses typed keys and restores the checked input from the accepted value."
+        },
+        {
           "id": "orientation",
           "title": "Orientation и vertical alias",
           "state": "supported",
@@ -12689,7 +13022,7 @@
           "evidence": [
             "docs/reference/theme-context.md"
           ],
-          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API. Вложенные Form NamePath остаются отдельным пробелом."
+          "note": "Source theme tokens и algorithms применяются к CSS; Wave подключён. Local/shared prefixCls CSS подключён; React diagnostics/statics остаются пробелами; native-only mode/primary/compact сохраняют прежнее оформление. V1-ready не означает полный React API."
         },
         {
           "id": "source-wave",
@@ -12860,6 +13193,20 @@
             "tests/browser/rate/rate.spec.ts"
           ],
           "note": "Стрелки изменяют значение без перемещения фокуса, Enter выбирает полный star и работает при keyboard=false. Нативная кнопка добавляет Space; корневая ul получает radiogroup и видимый focus. Как rc-rate, aria-checked кумулятивный. Ручной focus/blur игнорируются при disabled; autoFocus только при mount."
+        },
+        {
+          "id": "interaction-callback-owner",
+          "title": "Rate сохраняет callbacks начатого действия при синхронной смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/Rate.svelte",
+            "tests/reference/ant-design-rate-owner-reference.json",
+            "tests/browser/fixtures/RateOwnerFixture.svelte",
+            "tests/browser/rate/rate-owner.spec.ts",
+            "docs/reference/components/rate.md"
+          ],
+          "note": "Два одинаковых захвата UMD 6.6.8 и rc-rate 1.0.1 дали 18 профилей и 58 действий. Hover reset передаёт управление исходному onChange или onMouseLeave после синхронной смены value, count, обработчика или unmount. Arrow и Enter сохраняют исходный onKeyDown после выбора. У Svelte onKeyDown/onkeydown и onMouseLeave/onmouseleave получают тот же native event с currentTarget=UL. Подавление повторного Enter на нативной кнопке и выбор по Space проверены отдельно от исходного div."
         },
         {
           "id": "appearance",
@@ -14027,13 +14374,18 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
+            "src/lib/select/select-popup-boundary.dom.ts",
             "tests/reference/ant-design-select-press-events-observation.json",
             "tests/reference/ant-design-select-press-surfaces-reference.json",
+            "tests/reference/ant-design-choice-popup-padding-observation.json",
+            "tests/reference/ant-design-choice-popup-content-observation.json",
             "tests/browser/select/select-press-events.spec.ts",
+            "tests/browser/popup/choice-popup-padding.spec.ts",
+            "tests/browser/popup/choice-popup-content.spec.ts",
             "tests/package/select/select-press-events.ssr.test.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR."
+          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored content retains its native click and takes focus within the open popup. Moving focus into the popup clears uncontrolled multiple search, and leaving the popup defers close."
         },
         {
           "id": "selection-callback-owner",
@@ -14062,6 +14414,51 @@
             "docs/reference/components/select.md"
           ],
           "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
+        },
+        {
+          "id": "held-keys",
+          "title": "Enter confirmation and Backspace after search during repeated keydown",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-search-key-lock.dom.ts",
+            "tests/reference/ant-design-select-held-keys-observation.json",
+            "tests/browser/fixtures/ant-design-select-held-keys-capture.mjs",
+            "tests/browser/select/select-held-keys.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 confirm once per held Enter in the open list. Keyup and editor blur release the lock while input and root callbacks continue receiving repeats. Keydowns extend the 250 ms Backspace lock after a query, including when Enter clears the query. The capture records repeated and separate presses, custom input, disabled tag order, and remount. The existing uncontrolled tags shortcut still opens and chooses on the initial Enter."
+        },
+        {
+          "id": "platform-option-keys",
+          "title": "macOS Ctrl+N and Ctrl+P option navigation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/fixtures/ant-design-select-platform-keys-capture.mjs",
+            "tests/browser/select/select-platform-keys.spec.ts",
+            "tests/reference/ant-design-select-platform-keys-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two recordings from Ant Design 6.6.8 and rc-select 1.10.1 cover standard and intrinsic custom editors on macOS and Linux platform strings. Ctrl+N and Ctrl+P act in the open macOS list, preserve editor focus, and allow the browser's default key handling. Navigation wraps, skips disabled items, and uses the cyclic offset from an inactive index. The test preserves the closed native Select editor's selected label while comparing all activation and callback traces against the recorded release."
+        },
+        {
+          "id": "editor-escape-events",
+          "title": "Escape dismissal and root keyboard hook order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/fixtures/ant-design-select-platform-keys-capture.mjs",
+            "tests/browser/select/select-escape-events.spec.ts",
+            "tests/reference/ant-design-choice-escape-events-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 deliver the editor and root hooks before onOpenChange(false), with input and root as their respective currentTargets. A user-stopped event stays at the input. Closed Escape and replacement content without the option list allow window bubbling. Svelte keeps synchronous editor dismissal and prevents the browser's default for a consumed Escape so containing native dialogs stay open."
         },
         {
           "id": "focus-action",
@@ -14739,6 +15136,37 @@
           "note": "Name/form, повторные значения FormData, first-input id, initial-default reset с удалением добавленных точек и отменой reset. Ref.focus/blur/nativeElement в обоих режимах. SSR не вызывает DOM/focus/callbacks/timers; cleanup снимает capture, listeners, timers и refs, поздние blur/change не читают уничтоженную модель."
         },
         {
+          "id": "interaction-callback-owner",
+          "title": "Slider mark completion and owner updates during input",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/reference/ant-design-slider-owner-reference.json",
+            "tests/browser/fixtures/SliderOwnerFixture.svelte",
+            "tests/browser/slider/slider-owner.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover mark, arrow, and rail actions in both modes. A mark keeps the original completion and requested value through synchronous owner replacement and unmount. Repeating a mark completes without an extra change. In range mode completion retains the requested handle values when onChange edits its separate sorted argument. The Svelte onValueChange belongs to the same request and follows binding updates. Single mode retains cancellation on synchronous value replacement during a keyboard gesture. Both modes detach safely during a rail press. The React capture records a failed focus call on the removed handle."
+        },
+        {
+          "id": "owner-root-lifetime",
+          "title": "Slider root refs and range drags through owner prop updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "tests/reference/ant-design-slider-root-reference.json",
+            "tests/browser/fixtures/SliderRootFixture.svelte",
+            "tests/browser/slider/slider-root.spec.ts",
+            "tests/browser/form/form-dom.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two matching UMD 6.6.8 captures cover element identity and focus/blur in single and range, including repeated real pointer moves after a range rail or handle callback synchronously replaces the model. Svelte uses the mounted root for range geometry, native form reset, and the public ref. The bound-ref scenarios leave bind:nativeElement unset. Form.getFieldInstance retains the same Slider ref and native root through updates when the consumer omits bind:ref."
+        },
+        {
           "id": "native-adapter",
           "title": "Boundary between native controls and the React event and instance API",
           "state": "partial",
@@ -14763,9 +15191,11 @@
             "src/lib/slider/SliderRange.svelte",
             "src/lib/tooltip/tooltip.types.ts",
             "tests/browser/slider/slider-range.spec.ts",
-            "tests/browser/tooltip/tooltip-unique.spec.ts"
+            "tests/browser/tooltip/tooltip-unique.spec.ts",
+            "tests/reference/ant-design-slider-focus-release-observation.json",
+            "tests/browser/slider/slider-focus-release.spec.ts"
           ],
-          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Типизированные formatter и rootClassName проверены в formatted-tooltip-content. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Полные SliderTooltipProps, исходный mouseup focus-open lifecycle и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
+          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Типизированные formatter и rootClassName проверены в formatted-tooltip-content. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Восемь UMD-сценариев сверяют снятие состояния подсказки по mouseup после двух кадров, фактический фокус, hover, drag, повторный фокус и pinned range. Внешнее нажатие следует Tooltip close actions. Полные SliderTooltipProps и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
         },
         {
           "id": "formatted-tooltip-content",
@@ -14817,9 +15247,11 @@
             "tests/browser/fixtures/SliderTooltipFixtures.svelte",
             "tests/browser/fixtures/ant-design-slider-tooltip-reference.json",
             "tests/browser/slider/slider-tooltip.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
             "tests/package/slider/slider-tooltip.ssr.test.ts"
           ],
-          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
+          "note": "The Ant Design 6.6.8 UMD reference contains 108 frames across 29 scenarios. Tooltip action requests compare against Slider or its owner, which controls visibility. Tracked behavior includes zero-delay pointer and compatibility mouse requests before accepting hover, delayed request cancellation, local and inherited delays, ignored and accepted requests, new context-menu coordinates while open, and close requests on touch and viewport resize. Three additional UMD traces cover attaching onOpenChange during a pending hover or leave with explicit and default triggers. The hidden active range trigger follows the thumb and its popup handles hover requests. Single and pinned range tooltips use Tooltip default motion or the supplied name and report actual transitions through afterOpenChange. Reduced motion, theme motion, an empty name, interrupted motion, and pending unmounts are covered. Shared panels run their group transition, with individual completion callbacks available for separate tooltips. Native focus and value handling remain with Slider."
         },
         {
           "id": "component-theme-tokens",
@@ -15292,7 +15724,7 @@
             "tests/package/switch/switch-features.ssr.test.ts",
             "tests/browser/switch/switch-features.spec.ts"
           ],
-          "note": "OnCheckedChange/onChange перед onClick, native MouseEvent/KeyboardEvent с button currentTarget. ArrowLeft задаёт false, ArrowRight true, RTL не меняет значения; повторная стрелка вызывает onChange даже без изменения, как rc-switch. Native keyCode 37/39 соответствует нормализованному React which, включая синтетические events. Затем onKeyDown/native onkeydown; стрелки не вызывают onClick. Внешние изменения/reset не вызывают callbacks, синхронный unmount прекращает последующие handlers."
+          "note": "OnCheckedChange/onChange перед onClick, native MouseEvent/KeyboardEvent с button currentTarget. ArrowLeft задаёт false, ArrowRight true, RTL не меняет значения; повторная стрелка вызывает onChange даже без изменения, как rc-switch. Native keyCode 37/39 соответствует нормализованному React which, включая синтетические events. Затем onKeyDown/native onkeydown; стрелки не вызывают onClick. Внешние изменения/reset не вызывают callbacks. Синхронный unmount сохраняет обработчики уже начатого действия."
         },
         {
           "id": "semantic-config",
@@ -15332,6 +15764,20 @@
             "tools/ant-design-css-recipes.json"
           ],
           "note": "47 правил из закреплённого dist/antd.css, включая reduced motion, без keyframes. Рецепт побайтно сохраняет прежний vendor-файл; меняется только css-variable root selector. Отдельный общий theme/token engine не входит в этот CSS-рецепт."
+        },
+        {
+          "id": "interaction-callback-owner",
+          "title": "Switch input callbacks and native ref through owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/switch/Switch.svelte",
+            "tests/reference/ant-design-switch-owner-reference.json",
+            "tests/browser/fixtures/SwitchOwnerFixture.svelte",
+            "tests/browser/switch/switch-owner.spec.ts",
+            "docs/reference/components/switch.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover 12 profiles and 24 actions with controlled rejection and acceptance, local toggles, clicks, Enter, Space and native arrows including RTL. The original onClick or onKeyDown completes when onChange replaces or removes the switch. Svelte additionally verifies the binding setter, onCheckedChange, and the lowercase keydown callback in order with the same native event on the button. The mounted button remains the target of focus and blur through synchronous prop replacement."
         },
         {
           "id": "native-boundary",
@@ -15557,7 +16003,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/time-picker.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -15611,10 +16057,14 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/picker/time-picker-column.dom.ts",
             "tests/browser/picker/time-picker.spec.ts",
+            "tests/browser/picker/clock-alignment.spec.ts",
+            "tests/browser/fixtures/ant-design-clock-alignment-capture.mjs",
+            "tests/reference/ant-design-clock-alignment-observation.json",
             "tests/package/picker/time-picker.ssr.test.ts"
           ],
-          "note": "Preview не меняет calendar/value, включая disabled и unaligned units. Manual scroll выбирает ближайший enabled unit через 300 ms; scroll alignment, timers и RAF очищаются при замене выбора/unmount. Native buttons/arrows/Home/End, ArrowDown input, popover и focus restoration — согласованная Svelte accessibility adaptation. SSR панели hidden без browser APIs; native FormData содержит display string, Form model сохраняет Dayjs."
+          "note": "Preview не меняет calendar/value, включая disabled и unaligned units. Manual scroll выбирает ближайший enabled unit через 300 ms; scroll alignment, timers и RAF очищаются при замене выбора/unmount. Native buttons/arrows/Home/End, ArrowDown input, popover и focus restoration — согласованная Svelte accessibility adaptation. SSR панели hidden без browser APIs; native FormData содержит display string, Form model сохраняет Dayjs. Two Ant Design 6.6.8 runs at 984592267de88fbf9cdaecc96a56629e721c709d show onCalendarChange after automatic alignment with changeOnScroll already enabled. Empty editors become drafts, existing hidden milliseconds can round, and an unavailable template minute can change without user scrolling. Native records the physical position even on the last alignment frame and suppresses the queued scroll event. The source control enables changeOnScroll after alignment. Its exact manual selection trace matches Native for the single clock and both time range boundaries."
         },
         {
           "id": "presentation",
@@ -15883,6 +16333,54 @@
           "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint."
         },
         {
+          "id": "range-editor-keyboard",
+          "title": "Clock range keyboard confirmation and callback order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-time-range-keyboard-reference.json",
+            "tests/reference/ant-design-range-escape-validation-reference.json",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 16 profiles and 76 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure with the original text and validation of both editors. The validation replay includes synchronous owner removal and simultaneous invalid drafts and checks that a formatted replacement clears the affected parse error. Enter while held closed records the key's fallback request and the focus transition's independent request. The fallback can run after the editor is removed and cancellation suppresses it. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+        },
+        {
+          "id": "clock-editor-validation",
+          "title": "Clock editor validation follows displayed text replacement",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-clock-editor-validation-reference.json",
+            "tests/browser/fixtures/ant-design-picker-editor-validation-capture.mjs",
+            "tests/browser/picker/time-picker.spec.ts",
+            "tests/browser/picker/time-range-picker.spec.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Two byte-identical Ant Design 6.6.8 captures cover 11 clock profiles and 33 frames. An unchanged formatted endpoint keeps its raw text and parse error when the owner changes the other endpoint or clones the range. A different value or format, a clock choice, and a finished unit preview replace the affected editor's text. In React, that editor can remain aria-invalid after the replacement. Svelte clears the old parse error when writing the formatted time and still evaluates selection restrictions. Escape with an unchanged formatted value keeps the invalid text and its error."
+        },
+        {
+          "id": "single-editor-keyboard",
+          "title": "Single clock keyboard confirmation and callback ownership",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/time-picker-props.engine.ts",
+            "tests/reference/ant-design-time-picker-keyboard-reference.json",
+            "tests/reference/ant-design-scalar-picker-escape-reference.json",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
+            "tests/browser/picker/picker-keyboard.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover 14 profiles and 53 frames. The scalar replays cover TimePicker, DatePicker in time mode, and DatePicker.TimePicker, including confirmation before onKeyDown, Escape rollback, textareas, masks, held visibility, and synchronous callback replacement or unmount. The additional Escape capture observes the draft and its validation from the initiating handler through owner changes, including a masked reformat and unmount. The Svelte editor clears the stale parse error when formatted time replaces the invalid draft. Svelte consumes Enter's browser default and retains early onkeydown cancellation on the native input. React hides the multiple selector's input and does not report its keys. Svelte retains its focusable multiple editor and reports each key before the native picker action."
+        },
+        {
           "id": "extra-footer-mode",
           "title": "Current panel mode in the time footer",
           "state": "supported",
@@ -15968,11 +16466,14 @@
             "src/lib/picker/time-picker-column.dom.ts",
             "src/lib/picker/PickerTimeColumn.svelte",
             "tests/reference/ant-design-picker-reopen-scroll-reference.json",
+            "tests/reference/ant-design-picker-close-scroll-observation.json",
+            "tests/browser/fixtures/ant-design-picker-close-scroll-capture.mjs",
             "tests/browser/picker/picker-reopen-scroll.spec.ts",
+            "tests/browser/picker/picker-close-scroll.spec.ts",
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout."
+          "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout. Two additional runs at 984592267de88fbf9cdaecc96a56629e721c709d verify the offset when an owner closes before the scroll event. They also record stale React calendar callbacks when the owner closes before the 300 ms timeout or reopens during leave. Svelte cancels the pending selection on close and resumes selection only on a new scroll. The complete source callback sequences are retained."
         },
         {
           "id": "advanced-api",
@@ -16301,6 +16802,22 @@
             "tests/browser/transfer/transfer.spec.ts"
           ],
           "note": "Локальное или controlled выделение с onSelectChange до onChange. Enabled-only ranges, reset anchor при поиске, скрытые выбранные строки сохраняются. Select all/current/invert и deselect работают с исходными порядком и disabled boundaries. Смена data чистит selection без callbacks; undefined освобождает controlled selection в пустое локальное состояние."
+        },
+        {
+          "id": "operation-callback-owner",
+          "title": "Перенос и удаление через синхронные обновления владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/Transfer.svelte",
+            "src/lib/transfer/TransferAction.svelte",
+            "src/lib/dropdown/Dropdown.svelte",
+            "tests/reference/ant-design-transfer-owner-reference.json",
+            "tests/browser/fixtures/TransferOwnerFixture.svelte",
+            "tests/browser/transfer/transfer-owner.spec.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Два одинаковых захвата React UMD 6.6.8 дали 19 профилей и 42 действия. Move left/right, oneWay row/page/all и custom action сохраняют исходный onChange, порядок ключей и неизвестные targets при замене списка, обработчика или unmount. Custom onClick предшествует актуальному onSelectChange и исходному onChange даже после preventDefault. Очистка локального выделения и выбор одной или всех строк соблюдают порядок source callbacks. При unmount из команды удаления Dropdown обрабатывает focusout без relatedTarget до чтения состояния меню. Отдельный raw профиль показывает TypeError React при освобождении selectedKeys из callback. Native сохраняет пустое выделение и принимает следующий выбор."
         },
         {
           "id": "search-render",
@@ -16898,9 +17415,11 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/tree-select/tree-select.ssr.test.ts",
-            "tests/browser/tree-select/tree-select.spec.ts"
+            "tests/browser/tree-select/tree-select.spec.ts",
+            "tests/reference/ant-design-tree-load-owner-observation.json",
+            "tests/browser/tree/tree-load-owner.spec.ts"
           ],
-          "note": "Панель — существующий Tree с native popover, input сохраняет focus и aria-activedescendant. Во время поиска loadData отключён; закрытый popup не начинает новые загрузки. TreeExpanded/Loaded keys и callbacks, onPopupScroll/listHeight. Form raw values/required/reset, locale, themes/RTL и Compact. 92 CSS-правила; prefix внутренних узлов нормализован к общему Tree."
+          "note": "Панель — существующий Tree с native popover, input сохраняет focus и aria-activedescendant. Во время поиска loadData отключён; закрытый popup не начинает новые загрузки. TreeExpanded/Loaded keys и callbacks, onPopupScroll/listHeight. onTreeLoad сохраняет обработчик со старта и получает текущие keys при завершении; удерживаемая раскрытой ветка повторяет загрузку после отказа. Три UMD 6.6.8 сценария сверяют параллельные запросы, повтор и завершение при пустой выдаче поиска. Native сохраняет один запрос при восстановлении ветки до его завершения; размонтирование всего TreeSelect отменяет публикацию результата. Raw trace хранит дополнительный аргумент rc-tree; контракт TreeSelect объявляет keys. Form raw values/required/reset, locale, themes/RTL и Compact. 92 CSS-правила; prefix внутренних узлов нормализован к общему Tree."
         },
         {
           "id": "data-schema",
@@ -17512,12 +18031,14 @@
           "evidence": [
             "src/lib/tree-select/TreeSelectControl.svelte",
             "tests/reference/ant-design-tree-select-press-events-observation.json",
+            "tests/reference/ant-design-choice-popup-content-observation.json",
             "tests/browser/tree-select/tree-select-press-events.spec.ts",
             "tests/browser/tree-select/tree-select-pointer.spec.ts",
+            "tests/browser/popup/choice-popup-content.spec.ts",
             "tests/package/tree-select/tree-select-trigger.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup onMouseDown runs before selection with the popup as currentTarget and the field focused. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive."
+          "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup content reports onMouseDown before selection with the popup as currentTarget and the field focused. An outer padding press allows blur. The deferred close checks the active element of the current selector and popup before requesting closure. Captures from Ant Design 6.6.8 cover padding with and without a press callback and focus returning before the pending close. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive. A background press preserves a single query and focusing an authored control in multiple mode clears uncontrolled search."
         },
         {
           "id": "selection-callback-owner",
@@ -17604,6 +18125,21 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
+        },
+        {
+          "id": "held-keys",
+          "title": "Backspace recovery after editing the TreeSelect search",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/select/select-search-key-lock.dom.ts",
+            "tests/reference/ant-design-select-held-keys-observation.json",
+            "tests/browser/fixtures/ant-design-select-held-keys-capture.mjs",
+            "tests/browser/select/select-held-keys.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "The Ant Design 6.6.8 runtime uses the rc-select 1.10.1 search lock in TreeSelect. The default and authored editors protect selected tags after erasing the query. Repeated and separate Backspace presses during the quiet period leave the tags alone while still delivering key callbacks. After the pause, Backspace removes the last enabled tag. A new mount starts without the previous editor's timer."
         },
         {
           "id": "inherited-scrollbar",
@@ -18199,7 +18735,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/upload/upload.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -18227,11 +18763,15 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/upload/upload-controller.engine.ts",
             "src/lib/upload/upload-controller.engine.test.ts",
             "src/lib/upload/upload-request.dom.test.ts",
-            "tests/browser/upload/upload.spec.ts"
+            "tests/browser/upload/upload.spec.ts",
+            "tests/browser/upload/upload-batch-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-upload-batch-owner-capture.mjs",
+            "tests/reference/ant-design-upload-batch-owner-observation.json"
           ],
-          "note": "Async action/data, method/headers/withCredentials, progress/success/error; customRequest(options,{defaultRequest}). beforeUpload=false оставляет ручную отправку потребителю как upstream. MaxCount ограничивает список, не транспорт. Удаление/unmount abort активных запросов; browser/file APIs только в lifecycle. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) синхронный unmount внутри customRequest оставляет возвращённый транспорт без отмены. Svelte вызывает abort для незавершённого транспорта, как только фабрика возвращает его после unmount."
+          "note": "Async action/data, method/headers/withCredentials, progress/success/error; customRequest(options,{defaultRequest}). beforeUpload=false оставляет ручную отправку потребителю как upstream. MaxCount ограничивает список, не транспорт. Удаление/unmount abort активных запросов; browser/file APIs только в lifecycle. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) синхронный unmount внутри customRequest оставляет возвращённый транспорт без отмены. Svelte вызывает abort для незавершённого транспорта, как только фабрика возвращает его после unmount. Four identical repeated captures from that runtime and rc-upload 1.1.1 cover concurrent signing, object and function data replacement, a transformed payload, and owner updates during selection and imperative batch callbacks. Each file reads data after action completes and retains its result. The initial handler and maxCount apply across one publication. Each request reads current transport props when dispatched."
         },
         {
           "id": "presentation",
@@ -18972,7 +19512,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/avatar/avatar.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/avatar/avatar-group.spec.ts"
@@ -19712,7 +20252,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/badge/badge.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/badge/badge-ribbon.spec.ts"
@@ -20116,7 +20656,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/calendar/calendar.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/calendar/calendar.spec.ts"
@@ -20133,6 +20673,20 @@
             "tests/browser/calendar/calendar.spec.ts"
           ],
           "note": "Value/mode props + callbacks, начальные defaultValue/getNow/month, очистка при controlled release; отдельный pickerValue при отклонённом value. Порядок panel/change/select и date/month/year/customize sources сохранены; time/milliseconds/UTC не нормализуются. Это объём текущего этапа, не полный API React и его зависимостей."
+        },
+        {
+          "id": "selection-callback-owner",
+          "title": "Обработчики Calendar при синхронной замене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/calendar/CalendarCore.svelte",
+            "tests/reference/ant-design-calendar-owner-reference.json",
+            "tests/browser/fixtures/CalendarOwnerFixture.svelte",
+            "tests/browser/calendar/calendar-owner.spec.ts",
+            "docs/reference/components/calendar.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-picker 1.12.2 дают 11 профилей и 16 действий. Проверены замена и добавление обработчиков, синхронная подмена value и mode, удаление Calendar, выбор даты и месяца в сетке, год в стандартном заголовке, пользовательский headerRender и переключатель режима. Исходные обработчики завершают выбор в порядке panel → change → select с теми же timestamp и source. После клика по ячейке сетка следует выбранной дате, а заголовок отображает текущий value. Новый выбор использует обновлённые обработчики."
         },
         {
           "id": "ranges-header",
@@ -20402,7 +20956,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/card/card.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/card/card.spec.ts"
@@ -20450,17 +21004,18 @@
         },
         {
           "id": "tab-owner",
-          "title": "Controlled selection through tabProps.activeKey",
+          "title": "Controlled selection and release of Card tab keys",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/card/Card.svelte",
             "tests/reference/ant-design-card-tab-owner-reference.json",
+            "tests/reference/ant-design-card-top-tab-owner-reference.json",
             "tests/browser/card/card-tab-owner.spec.ts",
             "tests/package/card/card-tab-owner.ssr.test.ts",
             "docs/reference/components/card.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. Two matching live captures record seven states with controlled tabProps.activeKey: rejected clicks still emit onTabClick followed by onTabChange, owner updates replace selection, and releasing the key retains the last owner selection while Tabs is mounted. Prior Svelte selected the clicked tab immediately. Native Card preserves its top-level bind:activeTabKey contract and callback order, and SSR retains the precedence of the top-level and nested values over defaults."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. The nested capture records seven states with controlled tabProps.activeKey. Two matching top-level captures add 10 profiles and 32 actions. activeTabKey takes precedence, including the empty key, and a rejected request publishes onTabClick followed by onTabChange while preserving selection and semantic callback props. Releasing the final controlled key keeps the last accepted selection. Removing tabList resets the local selection so remount reads current props and defaults. Native function bindings verify acceptance, rejection and removal during the setter, before the initiating onTabChange. Package SSR covers initial precedence."
         },
         {
           "id": "component-theme-tokens",
@@ -20872,6 +21427,20 @@
             "tests/browser/collapse/collapse.spec.ts"
           ],
           "note": "Сохранены readonly items, первый duplicate, пустой/неизвестный key, activation order и bind перед onChange с отдельными массивами. Defaults читаются один раз; accordion использует первый key без перезаписи owner. Native heading/button, ARIA links/regions, Enter/Space, independent extra и focus repair. Retain/destroy/forceRender, FormData, reorder/removal/unmount, nested/modal и touch проверяются отдельно."
+        },
+        {
+          "id": "disclosure-callback-owner",
+          "title": "Controlled Collapse и порядок callbacks при синхронной смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/collapse/Collapse.svelte",
+            "tests/reference/ant-design-collapse-owner-reference.json",
+            "tests/browser/fixtures/CollapseOwnerFixture.svelte",
+            "tests/browser/collapse/collapse-owner.spec.ts",
+            "docs/reference/components/collapse.md"
+          ],
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8 и rc-collapse 1.2.0 дают 13 профилей и 30 действий. При отказе обычного activeKey или binding остаются панели владельца, включая accordion, числовой 0 и скрытые ключи. Семантический callback видит переданный prop. Снятие управления закрывает панели, defaultActiveKey действует при первом unbound mount. Новый локальный выбор переживает spread. onChange и item.onItemClick завершают исходное раскрытие при замене настроек или unmount, function binding отдельно подтверждает запись до callbacks и сохранение согласованных отдельных массивов. Enter проходит тот же путь."
         },
         {
           "id": "source-content-config",
@@ -21493,7 +22062,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/image/image.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/image/image-preview-group.spec.ts"
@@ -22769,6 +23338,22 @@
           "note": "Popover передаёт числовой уровень триггеру и содержимому. Вложенная панель получает слой владельца плюс 100 с учётом явного zIndex, темы и приоритета root styles. Браузерная сверка включает Popover в Modal и Popover с дочерними Dropdown, Menu и Tooltip."
         },
         {
+          "id": "visibility-callback-owner",
+          "title": "Запрос видимости и завершение работы удалённого Popover",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Общий UMD-набор подтверждает исходный onOpenChange при изменении bind:open, присоединении обработчика и удалении Popover. Отложенные hover/blur используют текущие open и onOpenChange при срабатывании таймера; равное состояние завершает запрос без события. Удаление из bind:open или onOpenChange отменяет отложенный callback и работу с фокусом или состоянием отключённой панели."
+        },
+        {
           "id": "open-change-motion",
           "title": "Завершение смены видимости и CSS-анимация",
           "state": "supported",
@@ -23151,6 +23736,20 @@
           "note": "Начальное значение — первый option, включая disabled; удалённый/отсутствующий value не исправляется. Native radio без value сохраняет FormData=on, как rc-segmented 1.4.0. ConfigProvider.componentDisabled не применяется, как в upstream."
         },
         {
+          "id": "selection-owner",
+          "title": "Controlled Segmented, native radio и порядок onChange при смене владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/segmented/Segmented.svelte",
+            "tests/reference/ant-design-segmented-owner-reference.json",
+            "tests/browser/fixtures/SegmentedOwnerFixture.svelte",
+            "tests/browser/segmented/segmented-owner.spec.ts",
+            "docs/reference/components/segmented.md"
+          ],
+          "note": "Два одинаковых прогона UMD 6.6.8 дали 16 профилей и 57 действий. При отказе сохраняются checked, стили, FormData и исходный value для семантических callbacks. Снятие управления очищает выбор, дальнейший локальный выбор переживает обновление props и options. Function binding подтверждает запись до исходного onChange при замене props или unmount. Перестановка сохраняет фокус на доступном radio. Браузерные проверки закрепляют Svelte-контракты: один запрос на стрелку, восстановление фокуса при удалении, синхронизация checked после native reset и отказ binding при undefined."
+        },
+        {
           "id": "layout",
           "title": "Направления, размеры, block/round, snippets и semantic slots",
           "state": "supported",
@@ -23424,7 +24023,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/statistic/statistic.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/statistic/statistic-timer.spec.ts"
@@ -24260,6 +24859,20 @@
           "note": "Два одинаковых прогона Ant Design 6.6.8, rc-table 1.11.1 и rc-pagination 1.4.0 дают 58 состояний и 24 SSR-снимка. Перенесены шесть положений, none, пустой список, первый вариант на каждой стороне, RTL и три независимых префикса. Два nav используют одну страницу и размер. Проверены default, принятие и отклонение вложенных current/pageSize, размер, порядок onShowSizeChange → pagination.onChange → Table.onChange, фильтрация, trim, скрытие при нуле и hideOnSinglePage, simple с локальным текстом, быстрый переход с клавиатуры, семантические стили, внешнее total и снимок события при синхронной замене строк. Native props/bindings и total режима server имеют приоритет, загруженные строки server сохраняются. Строгая гидратация проверяет оба пейджера и сохранение редактора. Deprecated pagination.position исключён."
         },
         {
+          "id": "pager-callback-owner",
+          "title": "Обработчики и данные Table при синхронном обновлении из пейджера",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "tests/reference/ant-design-table-pager-owner-reference.json",
+            "tests/browser/fixtures/TablePagerOwnerFixture.svelte",
+            "tests/browser/table/table-pager-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали семь профилей и десять действий. Смена страницы и размера завершает исходную цепочку вызовов с прежними строками, total, фильтрами и сортировкой при обновлении владельца, отключении или скрытии пейджера и удалении таблицы. При изменении полей сохранённого объекта pagination следующий вызов его метода использует новое поле и тот же receiver. Следующее действие берёт обновлённые настройки. Девять браузерных тестов включают два сценария Svelte с функциями bind:current и bind:pageSize. Удаление таблицы прекращает записи в её привязки."
+        },
+        {
           "id": "local-locale",
           "title": "Локальный словарь Table и содержимое пустой ячейки",
           "state": "supported",
@@ -24319,6 +24932,21 @@
             "tests/package/table/table-filter-state.types.ts"
           ],
           "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона девяти профилей дают 29 состояний и девять SSR-снимков. Проверены filteredValue с null, переходы к управлению и обратно, начальный defaultFilteredValue, forced filtered и восстановление черновика при reset с подтверждением. Скрытые и responsive колонки сохраняют участие в обработке данных. При управлении только колонками учитываются заданные владельцем критерии. При сочетании с filters или defaultFilters карты Table задают остальные колонки, bind:filters передаёт запрос. onChange получает нормализованные активные критерии и запрошенные строки, включая server mode с переданной страницей. Строгая гидратация сохраняет кнопку и фокус, клавиатура подтверждает один запрос, обновление владельца закрывает устаревший черновик."
+        },
+        {
+          "id": "filter-callback-owner",
+          "title": "Обработчики и данные Table при синхронном обновлении из фильтра",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "src/lib/table/TableFilter.svelte",
+            "tests/reference/ant-design-table-filter-owner-reference.json",
+            "tests/browser/fixtures/TableFilterOwnerFixture.svelte",
+            "tests/browser/table/table-filter-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали девять профилей и 14 действий. onOpenChange или pagination.onChange могут заменить данные, сортировку, фильтры и обработчики или удалить таблицу. onChange завершает исходное действие со строками под запрошенным фильтром. confirm запрашивает закрытие до сброса страницы, clearFilters с confirm и closeDropdown запрашивает закрытие после события. Обновление метода того же объекта pagination сохраняет receiver. В Native фильтры события содержат только активные критерии, в исходном снимке для сброса также есть null. Четыре дополнительные проверки Svelte покрывают замену и удаление в bind:filters, удаление в bind:current и отклонённый фильтр. Записи в привязки прекращаются после удаления."
         },
         {
           "id": "filter-option-content",
@@ -24416,6 +25044,23 @@
             "tests/package/table/table-sorter.types.ts"
           ],
           "note": "Ant Design 6.6.8, rc-table 1.11.1. Два одинаковых UMD-прогона 15 профилей дают 63 состояния и 15 серверных снимков. Проверены sortDirections таблицы и колонки, повторы и пустой список, defaultSortOrder, sortOrder с null и снятием управления, приоритеты multiple включая ноль, порядок критериев события, дерево, responsive, удалённая сортировка и sortIcon. Компаратор получает направление. Событие передаёт запрошенные строки при управляемом sortOrder. Native сохраняет скалярный bind:sorter и кнопку с Enter и Space. Полный список доступен через onChange.sorters. Строгая гидратация сохраняет DOM и фокус."
+        },
+        {
+          "id": "sorter-callback-owner",
+          "title": "Обработчик и данные Table при синхронном обновлении из сортировки",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/Table.svelte",
+            "src/lib/table/TableSortButton.svelte",
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/reference/ant-design-table-sort-owner-reference.json",
+            "tests/browser/fixtures/TableSortOwnerFixture.svelte",
+            "tests/browser/table/table-sort-owner.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 дали десять профилей и 17 действий мышью и Enter. Управляемая колонка сообщает запрошенное направление и строки при принятии, отклонении и изменении запроса владельцем. При замене источника, фильтра, пейджера, обработчика или удалении Table завершается исходное событие. onOpenChange подсказки срабатывает перед сортировкой, включая замену и удаление таблицы. В Svelte те же запросы проверены с функцией bind:sorter. Записи в привязку и операции с DOM прекращаются после удаления."
         },
         {
           "id": "sorter-tooltip",
@@ -25818,6 +26463,22 @@
           "note": "Контекст Tooltip доступен триггеру и popup. Вложенный слой, явный ноль, базовый токен темы и перенос DOM проверены по исходным профилям. Для встроенных TooltipPopup тот же расчёт применяется без повторного смещения."
         },
         {
+          "id": "visibility-callback-owner",
+          "title": "Запрос видимости Tooltip при изменении владельца",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Два совпавших UMD-прогона общего набора дают 13 профилей и 22 действия. При замене или удалении Tooltip в bind:open запрос завершает исходный onOpenChange. Следующий клик использует актуальный обработчик. Отложенные hover/blur сравниваются с текущим open и берут текущий onOpenChange при выполнении таймера. Четыре UMD-сценария сверяют видимость, фокус и вызовы при смене владельца. При удалении завершение видимости отменяется."
+        },
+        {
           "id": "open-change-motion",
           "title": "Завершение смены видимости и CSS-анимация",
           "state": "supported",
@@ -26319,7 +26980,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/tree/tree.component.ts",
-            "docs/reference/components/README.md",
+            "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/package/compound-component-types.types.ts",
@@ -26348,9 +27009,11 @@
           "evidence": [
             "src/lib/tree/tree-load.engine.test.ts",
             "tests/package/tree/tree.ssr.test.ts",
-            "tests/browser/tree/tree.spec.ts"
+            "tests/browser/tree/tree.spec.ts",
+            "tests/reference/ant-design-tree-load-owner-observation.json",
+            "tests/browser/tree/tree-load-owner.spec.ts"
           ],
-          "note": "Загрузка при раскрытии/начальном expanded; дедупликация pending, loadedKeys/onLoad, дети принадлежат потребителю. Rejection снимает loading и сворачивает uncontrolled ветку без отдельного onError; повтор до исходного лимита 10. После unmount результаты игнорируются."
+          "note": "Загрузка при раскрытии/начальном expanded; дедупликация pending, loadedKeys/onLoad, дети принадлежат потребителю. onLoad сохраняет обработчик и узел со старта, дополняет текущие keys без изменения порядка и повтора других ключей. Rejection снимает loading и сворачивает uncontrolled ветку без отдельного onError; удерживаемая раскрытой ветка повторяет загрузку до исходного лимита 10. Два UMD 6.6.8 сценария сверяют параллельные запросы и повтор. После unmount результаты игнорируются."
         },
         {
           "id": "keyboard",
@@ -26362,6 +27025,21 @@
             "tests/browser/tree/tree.spec.ts"
           ],
           "note": "Один tree tab stop и aria-activedescendant, логические level/pos/setsize, Up/Down/Home/End, physical Left/Right даже в RTL, Enter/Space. Disabled не исключает строки из навигации и сохраняет pointer expansion switcher. Native buttons вместо React span handlers; showLine/icons/titleRender/filterTreeNode, 98 CSS-правил без TreeSelect/collapse motion."
+        },
+        {
+          "id": "selector-events",
+          "title": "Selector tab index and native focus, keyboard, and mouse callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree.types.ts",
+            "src/lib/tree/Tree.svelte",
+            "tests/reference/ant-design-tree-events-reference.json",
+            "tests/browser/tree/tree-events.spec.ts",
+            "tests/package/tree/tree.ssr.test.ts",
+            "docs/reference/components/tree.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-tree 1.4.0 cover Tree and DirectoryTree tab order, disabled and unfocusable selectors, and focus, keyboard, mouse, and context-menu events. Arrow navigation and selection run before onKeyDown, onMouseDown can prevent the focus move while the click still selects, and onContextMenu follows onRightClick. The Svelte selector uses native events and retains its active row across blur. Native tabindex takes precedence, and lowercase mouse handlers keep their DOM receiver. SSR renders only the DOM attributes without running event callbacks."
         },
         {
           "id": "virtual-drag-directory",
@@ -29387,6 +30065,23 @@
             "tests/package/popup/z-index-context.ssr.test.ts"
           ],
           "note": "Popconfirm разрешает и передаёт уровень через Popover. Сверены вложенный Popconfirm, потомки в description и явные overrides, включая нулевой контекст родителя."
+        },
+        {
+          "id": "visibility-callback-owner",
+          "title": "Получатель событий открытия, отмены и подтверждения Popconfirm",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popconfirm/popconfirm.model.svelte.ts",
+            "tests/reference/ant-design-overlay-owner-reference.json",
+            "tests/browser/fixtures/OverlayOwnerFixture.svelte",
+            "tests/browser/popup/overlay-owner.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Ant Design 6.6.8. Запрос видимости фиксирует onOpenChange перед записью bind:open. Отложенные hover/blur используют текущие open и onOpenChange в Popover, который обслуживает триггер. Cancel сохраняет исходные onCancel и совместимый onClick после синхронной смены или удаления владельца. Синхронный успех и успешный Promise одной открытой карточки используют обработчик закрытия от начала подтверждения. Устаревшие задачи по-прежнему отменяются. В raw случае Cancel с синхронным обновлением React afterOpenChange(false) предшествует onCancel. Svelte сохраняет завершение после tick и обоих callbacks кнопки."
         },
         {
           "id": "open-change-motion",
@@ -32691,6 +33386,59 @@
           "note": "Общий source resolver: local nonempty prefix wins, undefined/empty provider prefix наследует parent, suffix сохраняет точную роль. App/Layout/Sider/Header/Content/Footer, Statistic/Timer, QRCode, Timeline, Steps, Divider, Flex, Segmented, Avatar/Group, Badge/Ribbon, Tag/CheckableTag/Group, Empty, Skeleton/primitives, Spin, Progress, Result, Alert, Collapse, Affix, Tooltip/Popover/Popconfirm, Slider, BorderBeam, Masonry, Splitter, Anchor, Space/Compact/Addon, Breadcrumb и Row подключены; последующие расширения описаны ниже, остальные families подключаются отдельно. Source theme namespace fallback следует class prefix, inherited/local cssVar.prefix приоритетнее; explicit undefined сбрасывает inherited namespace к текущему provider. Theme/color defaults без настройки prefix не меняются. 13 raw UMD cases и 3 transitions, включая nested/reset/sibling scopes, live prefix/value identity и SSR. Display components отдельно сверяются с девятью raw UMD cases и тремя transitions; ambient typography/direction совпадают с Native provider DOM, текущее время Timer исключено из metrics. Divider/Flex/Segmented сверяются ещё с девятью raw UMD cases и тремя transitions; текущий FormData Segmented сохраняет исходное on. Status/display группа сверяется по 17 вариантам в девяти raw UMD cases и трём transitions. Прежние Native group spacing, Tag default и CheckableTag RTL classes, Skeleton wrappers учитываются явно; Badge number и Ribbon CSS отдельно используют общий prefix. Alert/Collapse/активный Affix сверяются ещё с девятью raw UMD cases и тремя transitions; SSR Affix не закрепляется, prefix update сохраняет редактор внутри раскрытой панели. Popup/single/range группа сверяется с 45 raw UMD cases и 15 transitions; delegated Tooltip/Popover namespaces независимы от local owner prefix, открытые DOM surfaces сохраняются. BorderBeam подключает также private variable namespace и двухмерный CSS scope; исходный shared-class cache defect записан отдельно и не перенесён. Masonry подключён с local priority, root/item/motion classes и отдельным global namespace inline width; source RTL-alias observation сохранён отдельно. Splitter подключён для всех частей и отдельного global namespace lazy preview; обновления сохраняют активный drag и существующее поведение hidden panels. Source shared-class CSS cache observation записан отдельно. Anchor подключён с inherited item prefixes, explicit per-item override и независимым Affix prefix. Source omission local owner→items записан raw/matched observations; Native сохраняет coherent classes/spacing/ink. Space family подключена с независимыми local prefixes, global Badge selector и Addon private variable namespace. Source shared-class Badge cache observation записан отдельно; существующие Compact adapters сохранены. Breadcrumb подключён для root/items/links/overlay/separators; исходный local separator namespace omission записан raw/matched measurements. Unbound Dropdown state сохраняется при parent spread updates, с прежними Native bind/callback/default fallback contracts. Row подключён отдельно от Col с прежним gutter context и responsive observer; Col/private namespace/Form prefix/media CSS подключены отдельными features. Button подключён для root/parts/states/Compact с независимым global namespace служебных variant variables; legacy theme bridge и Native disabled loading сохранены. FloatButton family подключена с owner inheritance, независимым Button namespace, global progress/WAAPI variables и отдельно записанными Source owner/cache observations. Radio/RadioButton/RadioGroup подключены с generated-option prefixes, независимым Badge namespace и сохранением Native fieldset/input/form/reset contracts; Source defaultChecked/no-op selector observations записаны отдельно. Checkbox/CheckboxGroup подключены с generated-option prefixes, независимым Row namespace и сохранёнными native mixed/form/reset contracts; Source Row cache observation записан raw/fresh. Switch подключён для root/parts/states с canonical variables и сохранением Native form/binding/reset/callback/focus contracts. Rate подключён для root/state/star/layers и character context с canonical token marker и независимым Tooltip namespace; raw UMD и live transitions сохраняют Native value/DOM/ref/focus contracts. Listy подключён для raw/virtual корней и parts с canonical tokens, shared link reset и сохранением Native measurement/cache/scroll/ref/focus contracts. Tour подключён для panel/mask/placeholder/primary/placement/arrow classes с отдельными global Button selectors/private Tooltip variables. Shared-class Source cache с потерей Button margins записан raw/fresh; native portal/layout/zIndex/keyboard и открытый step/editor сохраняются. Подключение prefix/theme/grid-media CSS не создаёт whitespace text nodes вокруг native roots и ConfigProvider; внутреннее содержимое, пользовательские пробелы и focus/value/ref contracts сохранены. Общая SSR boundary matrix и live browser scenario защищают inline composition. Mentions подключён для editor/mirror/variants/status и popup/menu, с отдельным global private cmp-mentions namespace и сохранением Native triggers/value/query/IME/ref/focus/FormData и plain empty fallback. Image/ImagePreviewGroup подключены с независимыми thumbnail/group namespaces, canonical variables и сохранением Native dialog/transforms/current/ref/focus; independent single previewPrefixCls подключён отдельно с raw observation недостающего Source CSS и сохранением Native viewer styling. Dropdown подключён с owner menu namespace, независимым Button prefix и сохранёнными canonical tokens, Native label/direction/portal/binding/focus/typeahead contracts; raw/public counterpart measurements отделяют существующие structural boundaries. Menu подключён с рекурсивными owner classes, независимым Typography namespace, canonical variables/link reset и scoped themes; Source dashed Divider owner omission записан raw/matched, Native DOM/ref/IDs/open/selection/focus сохранены. Pagination подключён с local classes, отдельным global actual-metric namespace и canonical tokens; Native nav/buttons/active colors/wireframe/Select/bindings/draft/focus сохранены, raw/public itemRender font counterparts разделены. Drawer подключён для panel/mask/placements/content с независимым Button namespace и canonical tokens; native WAA/backdrop selectors используют атрибуты, открытый dialog/draft/focus/IDs/scroll сохраняются. Modal/Confirm подключены с local parts, независимым Button namespace и canonical variables; native dialog/centering/IDs/draft/focus сохраняются, Source лишний local Confirm header записан raw/matched. MessageHolder/App.message подключены с local classes, независимыми global private Notification metrics и canonical tokens; очередь, native popover/viewport/motion/deadlines и внешний фокус сохраняются, Source stale status classes записаны raw/refreshed. NotificationHolder/App.notification подключены для всех placement/parts с отдельными global private metrics и canonical status backgrounds; native queue/viewport/motion/ARIA/focus/deadlines сохранены, Source stale status classes записаны raw/refreshed. Upload/Dragger подключены с owner trigger/list/state classes и wrapper/RTL scopes, canonical tokens/link reset и независимыми Button/Progress/Tooltip namespaces; file input/refs/focus и выполняющийся transport сохраняются. Tree подключён для root/nodes/checkbox/switcher/lines с independent Row namespace и canonical tokens; native IDs/refs/focus/state/pending load сохранены. TreeSelect сохраняет canonical child CSS adapter до собственного prefix этапа; raw initial nonselectable selection observation записан отдельно. Transfer подключён с owner list/actions/state classes и независимыми общими Checkbox/Input/Button/Pagination namespaces; canonical tokens, query/selection/focus/refs и pager draft/page сохранены. Select подключён для control/tags/popup с отдельным global private variable namespace и canonical tokens; native wrapper/options/form/reset/compact, query/selection/focus/IDs и открытый popup сохранены. AutoComplete подключён через Select template с независимыми общими Input/TextArea namespaces; native editor/refs/IDs/query/selection/focus/forms и открытый popup сохранены. TreeSelect подключён для Select control/tags и отдельного dropdown owner с сохранённым Native Tree adapter; query/selection/focus/refs/IDs/form/pending load сохранены. Raw local tree style omission отделён от public inherited-prefix counterpart. Cascader/Panel подключены с отдельными Select/Cascader owners, общим Row namespace и canonical tokens; native input width, handlers, refs/IDs/query/selection/focus/paths и popup/Panel keyboard сохраняются. Raw local padding omission и Panel root direction отделены от public counterparts. Table подключён для owner/parts/filters/pager с independent shared child namespaces и canonical tokens; Native controls, draft/focus/selection/DOM/IDs и fixed scroll сохраняются."
         },
         {
+          "id": "selection-icon-prefix",
+          "title": "Inherited icon namespaces for selection controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "src/lib/icon/icon-prefix.engine.ts",
+            "src/lib/select/SelectIcon.svelte",
+            "src/lib/select/select-prefix.engine.ts",
+            "tests/reference/ant-design-selection-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-selection-icon-prefix-capture.mjs",
+            "tests/browser/config-provider/selection-icon-prefix.spec.ts",
+            "tests/package/config-provider/selection-icon-prefix.ssr.test.ts",
+            "docs/reference/config-provider.md#icon-namespace"
+          ],
+          "note": "Two repeated captures of Ant Design 6.6.8 cover canonical and custom component prefixes, sibling and nested icon namespaces, empty-string inheritance and an explicit anticon reset. Select, AutoComplete, TreeSelect control, Cascader control and panel use the same observed glyph classes. Native SVG glyphs receive the classes on their existing elements. A live prefix change preserves focus and the selected option in an external portal. Chromium checks scoped icon alignment and active loading animations. SSR verifies that the icon reset uses the inherited CSP nonce."
+        },
+        {
+          "id": "form-icon-prefix",
+          "title": "Inherited icon namespaces for form controls and loading buttons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/icon/Icon.svelte",
+            "src/lib/button/button-prefix.engine.ts",
+            "src/lib/form/FormFeedbackIcon.svelte",
+            "tests/reference/ant-design-form-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-form-icon-prefix-capture.mjs",
+            "tests/browser/config-provider/form-icon-prefix.spec.ts",
+            "tests/package/config-provider/form-icon-prefix.ssr.test.ts",
+            "docs/reference/config-provider.md#icon-namespace"
+          ],
+          "note": "Two repeated captures of Ant Design 6.6.8 cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. The built-in clear, password, search, stepper, Form feedback, Form tooltip, and Button loading glyphs follow their nearest icon namespace. Feedback and label tooltip glyphs can read different providers. Chromium checks the password editor and loading SVG identity, focus, selection, spinner activity, and Button alignment and sizes after a live prefix change. The documented native Input.Search enterButton=true layout is measured against the official icon-only Button, and the raw React Input.Search measurement remains in the reference. SSR checks glyph classes and CSP nonces on icon and Button styles."
+        },
+        {
+          "id": "status-icon-prefix",
+          "title": "Inherited icon namespaces for Alert, Progress, and Result",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/alert/Alert.svelte",
+            "src/lib/progress/Progress.svelte",
+            "src/lib/result/Result.svelte",
+            "src/lib/icon/icon-prefix.engine.ts",
+            "tests/reference/ant-design-status-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-status-icon-prefix-capture.mjs",
+            "tests/browser/config-provider/status-icon-prefix.spec.ts",
+            "tests/package/config-provider/status-icon-prefix.ssr.test.ts",
+            "docs/reference/config-provider.md#icon-namespace"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. Alert status and dismiss glyphs preserve their sizes, hover color, and disabled pointer behavior. Progress line, step, circle, and dashboard glyphs use their measured sizes and colors. A tiny dark Progress tooltip retains its visible named icon when the namespace changes, and the focused Alert close button keeps its node and focus. Result glyphs and authored content marked with the active namespace use the configured size. The exception illustrations retain their own markup. SSR verifies icon classes and the inherited CSP nonce on component rules."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",
@@ -32890,7 +33638,7 @@
           "evidence": [
             "src/lib/component.types.ts",
             "src/lib/index.ts",
-            "docs/reference/components/README.md#derive-component-types",
+            "docs/reference/components/readme.md#derive-component-types",
             "tests/package/public-component-types.types.ts",
             "tests/package/PublicComponentTypes.svelte"
           ],

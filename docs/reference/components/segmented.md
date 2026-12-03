@@ -46,10 +46,17 @@ light, dark, and compact colors and dimensions remain available.
 The fixture is `?fixture=segmented-theme`. [Official CSS tokens](../../../tests/reference/ant-design-segmented-tokens-reference.json) ·
 [Sizes and pseudo-states](../../../tests/browser/fixtures/ant-design-segmented-theme-reference.json) · [SSR](../../../tests/package/segmented/segmented-theme.ssr.test.ts) · [Browser](../../../tests/browser/segmented/segmented-theme.spec.ts)
 
-Value supports binding. DefaultValue is read at creation. When omitted, the first
-option is selected even if disabled. External value changes leave onChange(value)
-untouched. Removing the selected option leaves its value in the model. Restoring
-the option checks it again. Size inherits ConfigProvider. Orientation takes
+When `value` is defined, the selected style and checked radio follow the supplied value.
+`onChange` reports a proposed value. A binding receives the write before the callback
+that began the action, even if its setter replaces props or removes Segmented. A function
+binding can keep its current value or substitute another. Semantic callbacks receive the
+supplied `value`, which stays undefined when the component owns the selection.
+
+`defaultValue` initializes an uncontrolled instance. When omitted, the first option
+is selected even if disabled. Releasing control by setting `value` to undefined clears the
+selection. A new local choice then persists across prop updates. External value changes
+leave `onChange` untouched. Removing the selected option leaves its value in the model.
+Restoring the option checks it again. Size inherits ConfigProvider. Orientation takes
 priority over vertical, and block and shape=round follow reference styling.
 Disabled applies to all radios, and option.disabled to one. Pass disabled
 explicitly because Segmented follows Ant Design 6.6.8 and reads no
@@ -59,14 +66,23 @@ The radiogroup contains native label, input[type=radio], and div labels. Name
 is shared by the inputs and unique between instances by default. The root has
 tabindex=0 when enabled. Native Tab also reaches the selected radio. Arrow keys
 cycle through enabled options in array order regardless of RTL and orientation.
-An arrow selection suppresses the second native toggle and focuses the selected
-radio. Bind:nativeElement exposes the root div.
+An arrow key sends one selection request and focuses the requested radio. A rejected
+request can leave focus on one radio and selection on another. Reordering keeps
+focus on the same available radio. Removing the focused option lets the library's
+focus recovery choose an available control. Bind:nativeElement exposes the root div.
 
 The upstream FormData contract is preserved. The radio omits its value attribute,
 so the selected enabled option submits "on" under name. Read the typed value
 through binding or onChange. Native reset leaves the model and onChange intact.
 Checked is reconciled with the current value after reset. FormItem integration
 and option.value serialization remain outside this contract.
+
+The React 6.6.8 recording shows that native arrow handling can send a second change
+when an owner rejects the first request. Its native reset can also leave `checked`
+out of sync with the selected style. Svelte sends one request per arrow key and
+restores the checked state after reset.
+[React traces](../../../tests/reference/ant-design-segmented-owner-reference.json) ·
+[Browser checks](../../../tests/browser/segmented/segmented-owner.spec.ts)
 
 A change between existing visible options creates the standard thumb. Layout
 geometry uses label offsets and client sizes after the DOM update and avoids

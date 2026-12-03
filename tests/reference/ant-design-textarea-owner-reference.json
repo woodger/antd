@@ -1,0 +1,4660 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "react": "18.3.1",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "method": "Unmodified Ant Design production UMD, real Chromium input and resize, ReactDOM.flushSync in owner callbacks"
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "plain-edits-through-repeated-props",
+        "phase": "change",
+        "effect": "replace",
+        "repeat": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:first\nline",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "first\nline",
+            "focused": true,
+            "selection": [
+              10,
+              10
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nline",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:second",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "second",
+            "focused": true,
+            "selection": [
+              6,
+              6
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nline",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "second",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "second",
+            "focused": false,
+            "selection": [
+              6,
+              6
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nline",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "second",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "second",
+            "focused": true,
+            "selection": [
+              0,
+              6
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nline",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "second",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "fill:third",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "third",
+            "focused": true,
+            "selection": [
+              5,
+              5
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nline",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "second",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              2,
+              "change",
+              "third",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "wrapped-edits-through-repeated-props",
+        "phase": "change",
+        "effect": "replace",
+        "repeat": true,
+        "allowClear": true,
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "SPAN",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:two",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "two",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              2,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              2
+            ]
+          ]
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "next",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              2,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              2
+            ],
+            [
+              "change",
+              2,
+              "change",
+              "next",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "next",
+            "focused": false,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              2,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              2
+            ],
+            [
+              "change",
+              2,
+              "change",
+              "next",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              3,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "next",
+            "focused": true,
+            "selection": [
+              0,
+              4
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              2,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              2
+            ],
+            [
+              "change",
+              2,
+              "change",
+              "next",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              3,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              3,
+              "TEXTAREA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-acceptance-after-props-spread",
+        "phase": "change",
+        "effect": "accept",
+        "repeat": true,
+        "model": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": "seed",
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": "one",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:two",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "two",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "two",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "two",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "two",
+            "focused": false,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "two",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "two",
+            "focused": true,
+            "selection": [
+              0,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "fill:accepted",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": "accepted",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "accepted",
+            "focused": true,
+            "selection": [
+              8,
+              8
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              2,
+              "change",
+              "accepted",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "controlled-rejection-after-props-spread",
+        "phase": "change",
+        "effect": "replace",
+        "repeat": true,
+        "model": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": "seed",
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": "seed",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:two",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "seed",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "seed",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": false,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": "seed",
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              0,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "two",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              2,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              2,
+              "TEXTAREA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "change-removes-focused-editor",
+        "phase": "change",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-replaces-callbacks",
+        "phase": "clear",
+        "effect": "replace",
+        "allowClear": true,
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "SPAN",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ]
+        },
+        {
+          "action": "fill:next",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "next",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "next",
+              "input",
+              true,
+              false
+            ],
+            [
+              "change",
+              1,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-removes-editor-in-change",
+        "phase": "clear",
+        "effect": "unmount",
+        "allowClear": true,
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "SPAN",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "SPAN",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "click",
+              "",
+              "click",
+              true,
+              false
+            ],
+            [
+              "clear",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clear-removes-editor-in-focus",
+        "phase": "focus",
+        "effect": "unmount",
+        "allowClear": true,
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "SPAN",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "clear",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "clear",
+              0
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "clear",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-replaces-handlers",
+        "phase": "enter",
+        "effect": "replace"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "enter",
+              0,
+              "Enter"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "enter",
+              0,
+              "Enter"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              true
+            ],
+            [
+              "enter",
+              1,
+              "Enter"
+            ],
+            [
+              "key",
+              1,
+              "Enter",
+              false,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-removes-editor",
+        "phase": "enter",
+        "effect": "unmount"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "press:Enter",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "enter",
+              0,
+              "Enter"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              true
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "enter",
+              0,
+              "Enter"
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              false,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "composition-unchanged-end"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "begin",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ]
+          ]
+        },
+        {
+          "action": "fill:a",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "a",
+            "focused": true,
+            "selection": [
+              1,
+              1
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "a",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "ime-enter",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "a",
+            "focused": true,
+            "selection": [
+              1,
+              1
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "a",
+              "input",
+              true,
+              false
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "end",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "a",
+            "focused": true,
+            "selection": [
+              1,
+              1
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "a",
+              "input",
+              true,
+              false
+            ],
+            [
+              "key",
+              0,
+              "Enter",
+              true,
+              false
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "a",
+              "compositionend",
+              true,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "composition-clips-before-original-end-handler",
+        "phase": "finish",
+        "effect": "replace",
+        "count": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "begin",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ]
+          ]
+        },
+        {
+          "action": "fill:abcde",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "abcde",
+            "focused": true,
+            "selection": [
+              5,
+              5
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abcde",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "end",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "abc",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abcde",
+              "input",
+              true,
+              false
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "abc",
+              "compositionend",
+              true,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ]
+          ]
+        },
+        {
+          "action": "fill:12345",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "123",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abcde",
+              "input",
+              true,
+              false
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "abc",
+              "compositionend",
+              true,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ],
+            [
+              "format",
+              1,
+              "12345"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "123",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "composition-change-removes-editor",
+        "phase": "finish",
+        "effect": "unmount",
+        "count": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "begin",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ]
+          ]
+        },
+        {
+          "action": "fill:abcde",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "abcde",
+            "focused": true,
+            "selection": [
+              5,
+              5
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abcde",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "end",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "compose-start",
+              0,
+              "compositionstart"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abcde",
+              "input",
+              true,
+              false
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "compositionend",
+              "abc",
+              "compositionend",
+              true,
+              false
+            ],
+            [
+              "compose-end",
+              0,
+              "compositionend"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-replaces-change-callback",
+        "phase": "format",
+        "effect": "remove-handler",
+        "count": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:abcde",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": false,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "abc",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abc",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:another",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": false,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "ano",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abc",
+              "input",
+              true,
+              false
+            ],
+            [
+              "format",
+              1,
+              "another"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "formatter-removes-editor-before-publish",
+        "phase": "format",
+        "effect": "unmount",
+        "count": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:abcde",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abc",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "abcde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "abc",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "multiline-clipping-publishes-once",
+        "count": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "fill:ab\ncde",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "ab\n",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "ab\ncde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "ab\n",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "fill:12345\nx",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "123",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "format",
+              0,
+              "ab\ncde"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "ab\n",
+              "input",
+              true,
+              false
+            ],
+            [
+              "format",
+              0,
+              "12345\nx"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "123",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "mousedown-replaces-handlers",
+        "phase": "mousedown",
+        "effect": "replace",
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "click",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              4,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "mousedown",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "mousedown",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": false,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "mousedown",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              1,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "click",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "mousedown",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "blur",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "mousedown",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "blur-replaces-handlers",
+        "phase": "blur",
+        "effect": "replace",
+        "defaultValue": "seed"
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": false,
+          "width": 240
+        },
+        "editor": {
+          "value": "seed",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": null
+        },
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "focus",
+          "owner": {
+            "revision": 0,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": false,
+            "selection": [
+              0,
+              0
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "blur",
+              0,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "seed",
+            "focused": true,
+            "selection": [
+              0,
+              4
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "blur",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": null
+          },
+          "events": [
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "blur",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              1,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "autosize-stays-attached-through-props",
+        "phase": "change",
+        "effect": "replace",
+        "repeat": true,
+        "autosize": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": true,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": [
+            240,
+            30,
+            "none"
+          ]
+        },
+        "events": [
+          [
+            "resize",
+            0,
+            240,
+            30
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "fill:first\nsecond\nthird",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": {
+            "value": "first\nsecond\nthird",
+            "focused": true,
+            "selection": [
+              18,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              70,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ]
+          ]
+        },
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              30,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              240,
+              30
+            ]
+          ]
+        },
+        {
+          "action": "width",
+          "owner": {
+            "revision": 3,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              30,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              240,
+              30
+            ],
+            [
+              "resize",
+              3,
+              180,
+              30
+            ]
+          ]
+        },
+        {
+          "action": "fill:one\ntwo",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one\ntwo",
+            "focused": true,
+            "selection": [
+              7,
+              7
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              50,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              240,
+              30
+            ],
+            [
+              "resize",
+              3,
+              180,
+              30
+            ],
+            [
+              "change",
+              3,
+              "change",
+              "one\ntwo",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              4,
+              180,
+              50
+            ]
+          ]
+        },
+        {
+          "action": "blur-ref",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one\ntwo",
+            "focused": false,
+            "selection": [
+              7,
+              7
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              50,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              240,
+              30
+            ],
+            [
+              "resize",
+              3,
+              180,
+              30
+            ],
+            [
+              "change",
+              3,
+              "change",
+              "one\ntwo",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              4,
+              180,
+              50
+            ],
+            [
+              "blur",
+              4,
+              "TEXTAREA"
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 4,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one\ntwo",
+            "focused": true,
+            "selection": [
+              0,
+              7
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              50,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              240,
+              30
+            ],
+            [
+              "resize",
+              3,
+              180,
+              30
+            ],
+            [
+              "change",
+              3,
+              "change",
+              "one\ntwo",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              4,
+              180,
+              50
+            ],
+            [
+              "blur",
+              4,
+              "TEXTAREA"
+            ],
+            [
+              "focus",
+              4,
+              "TEXTAREA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "resize-callback-replaces-props",
+        "phase": "resize",
+        "effect": "replace",
+        "autosize": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": true,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": [
+            240,
+            30,
+            "none"
+          ]
+        },
+        "events": [
+          [
+            "resize",
+            0,
+            240,
+            30
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "fill:first\nsecond\nthird",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": {
+            "value": "first\nsecond\nthird",
+            "focused": true,
+            "selection": [
+              18,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              70,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ]
+          ]
+        },
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              30,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ]
+          ]
+        },
+        {
+          "action": "fill:one\ntwo\nthree\nfour",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": {
+            "value": "one\ntwo\nthree\nfour",
+            "focused": true,
+            "selection": [
+              18,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              90,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one\ntwo\nthree\nfour",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              90
+            ]
+          ]
+        },
+        {
+          "action": "width",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one\ntwo\nthree\nfour",
+            "focused": true,
+            "selection": [
+              18,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              90,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one\ntwo\nthree\nfour",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              90
+            ],
+            [
+              "resize",
+              2,
+              180,
+              90
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 180
+          },
+          "editor": {
+            "value": "one\ntwo\nthree\nfour",
+            "focused": true,
+            "selection": [
+              0,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              90,
+              "none"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one\ntwo\nthree\nfour",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              1,
+              240,
+              90
+            ],
+            [
+              "resize",
+              2,
+              180,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "resize-callback-removes-editor",
+        "phase": "resize",
+        "effect": "unmount",
+        "autosize": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": true,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": [
+            240,
+            30,
+            "none"
+          ]
+        },
+        "events": [
+          [
+            "resize",
+            0,
+            240,
+            30
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "fill:first\nsecond\nthird",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ]
+          ]
+        },
+        {
+          "action": "focus-ref",
+          "owner": {
+            "revision": 1,
+            "mounted": false,
+            "model": null,
+            "notify": true,
+            "autoSize": true,
+            "width": 240
+          },
+          "editor": null,
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "resize-callback-disables-autosize",
+        "phase": "resize",
+        "effect": "stop-autosize",
+        "autosize": true
+      },
+      "initial": {
+        "owner": {
+          "revision": 0,
+          "mounted": true,
+          "model": null,
+          "notify": true,
+          "autoSize": true,
+          "width": 240
+        },
+        "editor": {
+          "value": "",
+          "focused": false,
+          "selection": [
+            0,
+            0
+          ],
+          "root": "TEXTAREA",
+          "size": [
+            240,
+            30,
+            "none"
+          ]
+        },
+        "events": [
+          [
+            "resize",
+            0,
+            240,
+            30
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "action": "fill:first\nsecond\nthird",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "first\nsecond\nthird",
+            "focused": true,
+            "selection": [
+              18,
+              18
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              30,
+              "vertical"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ]
+          ]
+        },
+        {
+          "action": "fill:one",
+          "owner": {
+            "revision": 1,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 240
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              240,
+              30,
+              "vertical"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "action": "width",
+          "owner": {
+            "revision": 2,
+            "mounted": true,
+            "model": null,
+            "notify": true,
+            "autoSize": false,
+            "width": 180
+          },
+          "editor": {
+            "value": "one",
+            "focused": true,
+            "selection": [
+              3,
+              3
+            ],
+            "root": "TEXTAREA",
+            "size": [
+              180,
+              30,
+              "vertical"
+            ]
+          },
+          "events": [
+            [
+              "resize",
+              0,
+              240,
+              30
+            ],
+            [
+              "focus",
+              0,
+              "TEXTAREA"
+            ],
+            [
+              "change",
+              0,
+              "change",
+              "first\nsecond\nthird",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              0,
+              240,
+              70
+            ],
+            [
+              "resize",
+              1,
+              240,
+              30
+            ],
+            [
+              "change",
+              1,
+              "change",
+              "one",
+              "input",
+              true,
+              false
+            ],
+            [
+              "resize",
+              2,
+              180,
+              30
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

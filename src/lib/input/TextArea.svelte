@@ -85,9 +85,10 @@
   let prefixCss = $derived(runtimeStyles && getInputPrefixCss(componentPrefix));
   const compact = useCompact();
   const form = useForm();
+  let editorElement = $state<HTMLTextAreaElement>();
   const controlRef = {
     get nativeElement() {
-      return rootElement;
+      return wrapper ?? editorElement;
     },
     focus, blur
   };
@@ -103,10 +104,13 @@
   let dirty = $state(false);
   let composing = false;
   let alive = true;
+  let lastNativeInput: string | undefined;
+  let lastInputEdit: { raw: string; value: string; } | undefined;
   let wrapper = $state<HTMLSpanElement>();
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
   let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
+  let blurCallbacks = untrack(readBlurCallbacks);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
 
@@ -236,6 +240,7 @@
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
         .join(' ') || undefined,
+      onbeforeinput: handleBeforeInput,
       oninput: handleInput,
       onkeydown: handleKeyDown,
       onfocus: handleFocus,
@@ -267,26 +272,18 @@
   );
 
   $effect(() => {
-    rootElement = wrapper ?? nativeElement;
+    rootElement = wrapper ?? editorElement;
   });
   $effect(() => {
     if (blocked)
       focused = false;
   });
   $effect(() => {
-    if (!nativeElement) {
+    const element = editorElement;
+    if (!element) {
       return;
     }
-    const element = nativeElement;
-    const connection = createTextAreaMeasure(element, bounds => {
-      onResize?.(bounds);
-      if (element.style.height)
-        resized = true;
-      if (mouseDown
-        && element.ownerDocument.defaultView!.getComputedStyle(element).resize === 'both') {
-        dirty = true;
-      }
-    });
+    const connection = createTextAreaMeasure(element, bounds => handleResize(element, bounds));
     measure = connection;
     return () => {
       connection.destroy();
@@ -295,7 +292,7 @@
     };
   });
   $effect(() => {
-    const element = nativeElement;
+    const element = editorElement;
     const sizing = typeof autoSize === 'object' ? { ...autoSize } : autoSize;
     const css = leafStyle;
     void text;
@@ -308,84 +305,179 @@
     if (element)
       untrack(() => measure?.configure(sizing, css));
   });
+  $effect.pre(() => {
+    // Native blur may fire as the focused editor's owner is removed.
+    blurCallbacks = readBlurCallbacks();
+  });
+
   onDestroy(() => {
     alive = false;
     removeMouseUp?.();
     rootElement = undefined;
   });
 
-  function publish(event: Event, raw: string, legacy = false) {
-    const element = nativeElement;
-    if (!element) {
+  function setEditorElement(element: HTMLTextAreaElement | undefined) {
+    lastNativeInput = undefined;
+    lastInputEdit = undefined;
+    editorElement = element;
+    nativeElement = element;
+  }
+
+  function readBlurCallbacks() {
+    return { onBlur, onblur };
+  }
+
+  function handleResize(element: HTMLTextAreaElement, bounds: { width: number; height: number; }) {
+    if (!alive || editorElement !== element || !element.isConnected) return;
+
+    onResize?.(bounds);
+    if (!alive || editorElement !== element || !element.isConnected) return;
+
+    if (element.style.height) resized = true;
+    const view = element.ownerDocument.defaultView;
+    if (mouseDown && view?.getComputedStyle(element).resize === 'both') dirty = true;
+  }
+
+  function publish(event: Event, raw: string, reportChange = true) {
+    const element = editorElement;
+    if (!alive || !element) {
       return;
     }
-    const next = textAreaExceedValue(raw, count, composing);
-    const notifyLegacy = legacy || event.type === 'compositionend' && raw !== next && next !== text;
+
+    const notifyValue = onValueChange;
+    const notifyChange = reportChange ? onChange : undefined;
+    const compositionEnd = event.type === 'compositionend';
+    const startingText = compositionEnd ? text : undefined;
+    let next = raw;
+    if (reportChange) {
+      next = textAreaExceedValue(raw, count, composing);
+      if (!compositionEnd) lastInputEdit = { raw, value: next };
+    }
+    else if (lastInputEdit?.raw === raw) {
+      next = lastInputEdit.value;
+    }
+    const reportValue = !compositionEnd || raw !== next && next !== (alive ? text : startingText);
     const selection = raw !== next ? [element.selectionStart, element.selectionEnd] : undefined;
-    useDefault = false;
-    fieldValue.update(next);
-    if (notifyLegacy)
-      onValueChange?.(next);
-    onChange?.(textAreaChangeEvent(event, element, next));
+    const change = notifyChange ? textAreaChangeEvent(event, element, next) : undefined;
+
+    // The formatter may dispose the editor. The originating notification still completes.
+    if (alive) {
+      useDefault = false;
+      fieldValue.update(next);
+    }
+    if (reportValue) notifyValue?.(next);
+    if (change) notifyChange?.(change);
+
+    if (!alive) return;
     void tick().then(() => {
-      if (!alive || nativeElement !== element || !element.isConnected) {
+      if (!alive || editorElement !== element || !element.isConnected) {
         return;
       }
       if (element.value !== text)
         element.value = text;
       if (selection)
         element.setSelectionRange(selection[0], selection[1]);
+      lastNativeInput = element.value;
       measure?.sync();
     });
   }
+
+  function handleBeforeInput(event: InputEvent & { currentTarget: HTMLTextAreaElement; }) {
+    // A new editing attempt may start from the same bound value after a rejection.
+    lastNativeInput = event.currentTarget.value;
+    lastInputEdit = undefined;
+    attributes.onbeforeinput?.(event);
+  }
+
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLTextAreaElement; }) {
-    publish(event, event.currentTarget.value, true);
-    oninput?.(event);
-  }
-  function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement; }) {
-    if (event.key === 'Enter' && !event.isComposing) {
-      onPressEnter?.(event);
+    const notify = oninput;
+    const element = event.currentTarget;
+    const raw = element.value;
+    // Chromium can emit several native inputs for a single multiline insertion.
+    if (alive) {
+      const changed = !event.isTrusted || (raw !== lastNativeInput && raw !== text);
+      lastNativeInput = raw;
+      publish(event, raw, changed);
     }
-    onKeyDown?.(event);
-    onkeydown?.(event);
+    notify?.(event);
+    if (alive && editorElement === element) lastNativeInput = element.value;
   }
+
+  function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement; }) {
+    const notifyEnter = onPressEnter;
+    const notifyKey = onKeyDown;
+    const notifyNative = onkeydown;
+    if (event.key === 'Enter' && !event.isComposing) {
+      notifyEnter?.(event);
+    }
+    notifyKey?.(event);
+    notifyNative?.(event);
+  }
+
   function handleFocus(event: FocusEvent & { currentTarget: HTMLTextAreaElement; }) {
+    const notify = onFocus;
+    const notifyNative = onfocus;
     focused = true;
-    onFocus?.(event);
-    onfocus?.(event);
+    notify?.(event);
+    notifyNative?.(event);
   }
+
   function handleBlur(event: FocusEvent & { currentTarget: HTMLTextAreaElement; }) {
+    const { onBlur: notify, onblur: notifyNative } = blurCallbacks;
     focused = false;
     field?.onBlur();
-    onBlur?.(event);
-    onblur?.(event);
+    notify?.(event);
+    notifyNative?.(event);
   }
+
   function handleCompositionStart(event: CompositionEvent & { currentTarget: HTMLTextAreaElement; }) {
+    const notify = onCompositionStart;
+    const notifyNative = oncompositionstart;
     composing = true;
-    onCompositionStart?.(event);
-    oncompositionstart?.(event);
+    notify?.(event);
+    notifyNative?.(event);
   }
+
   function handleCompositionEnd(event: CompositionEvent & { currentTarget: HTMLTextAreaElement; }) {
+    const notify = onCompositionEnd;
+    const notifyNative = oncompositionend;
     composing = false;
     publish(event, event.currentTarget.value);
-    onCompositionEnd?.(event);
-    oncompositionend?.(event);
+    notify?.(event);
+    notifyNative?.(event);
   }
+
   function handleClear(event: MouseEvent) {
-    const element = nativeElement;
-    if (!element) {
+    const element = editorElement;
+    if (!alive || !element) {
       return;
     }
+
+    const notifyValue = onValueChange;
+    const notifyChange = onChange;
+    const notifyClear = onClear;
     useDefault = false;
     fieldValue.update('');
+
+    const wasMounted = alive;
     focus();
-    onValueChange?.('');
-    onChange?.(textAreaChangeEvent(event, element, ''));
-    onClear?.();
+    const editor = editorElement;
+    if (wasMounted && (!alive || !editor)) {
+      notifyClear?.();
+      return;
+    }
+
+    const change = notifyChange ? textAreaChangeEvent(event, editor ?? element, '') : undefined;
+    notifyValue?.('');
+    if (change) notifyChange?.(change);
+    notifyClear?.();
   }
+
   function handleMouseDown(
     event: MouseEvent & { currentTarget: EventTarget & HTMLTextAreaElement; }
   ) {
+    const notify = onMouseDown;
+    const notifyNative = onmousedown;
     mouseDown = true;
     removeMouseUp?.();
     const document = event.currentTarget.ownerDocument;
@@ -396,14 +488,17 @@
     };
     document.addEventListener('mouseup', up);
     removeMouseUp = () => document.removeEventListener('mouseup', up);
-    onMouseDown?.(event);
-    onmousedown?.(event);
+    notify?.(event);
+    notifyNative?.(event);
   }
+
   /** Focuses the textarea. cursor selects the start, end, or all text. */
   export function focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }) {
-    const element = nativeElement;
-    element?.focus(options);
-    if (element && options?.cursor) {
+    const element = editorElement;
+    if (!alive || !element) return;
+
+    element.focus(options);
+    if (alive && editorElement === element && options?.cursor) {
       const length = element.value.length;
       element.setSelectionRange(
         options.cursor === 'end' ? length : 0,
@@ -411,8 +506,9 @@
       );
     }
   }
+
   export function blur() {
-    nativeElement?.blur();
+    editorElement?.blur();
   }
 </script>
 
@@ -424,7 +520,7 @@
   {@const initial = untrack(nativeEditorValue.prepare)}
   {#if initial.value === ''}
     <!-- A hydration marker inside an empty textarea changes its selection direction. -->
-    <textarea {...editorAttributes} bind:this={nativeElement}
+    <textarea {...editorAttributes} bind:this={() => editorElement, setEditorElement}
       {@attach nativeEditorValue.connect}></textarea>
   {:else}
     <!-- A literal textarea loses its SSR text before Svelte initializes its value. -->
@@ -432,7 +528,7 @@
       this={'textarea'}
       {...editorAttributes}
       {...initial.valueAttributes}
-      bind:this={nativeElement}
+      bind:this={() => editorElement, setEditorElement}
       {@attach nativeEditorValue.connect}
     >{initial.body}</svelte:element>
   {/if}
@@ -473,7 +569,9 @@
           localClasses?.clear
         ]} style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
         onpointerdown={event => event.preventDefault()} onclick={handleClear}>
-        {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}{:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" />{:else}{clear.clearIcon || '✖'}{/if}
+        {#if typeof clear.clearIcon === 'function'}{@render clear.clearIcon()}
+        {:else if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
+        {:else}{clear.clearIcon || '✖'}{/if}
       </button>{/if}{#if feedback.hasFeedback}<span class={`${componentPrefix}-textarea-suffix`}>{#if feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if counter.show}<span class={[
           `${componentPrefix}-data-count`,
           contextClasses?.count,

@@ -26,6 +26,7 @@
     toggleTreeSelect
   } from './tree-select.engine';
   import { expandTreeParents, treeCheckDisabled } from '../tree/tree.engine';
+  import { appendLoadedTreeKey } from '../tree/tree-load.engine';
   import { treeSelectChildren, treeSelectData, treeSelectNodeValue } from './tree-select-data.engine';
   import { treeSelectLimit } from './tree-select-limit.engine';
   import { treeSelectPastedSearch, treeSelectTokenSearch } from './tree-select-token.engine';
@@ -39,6 +40,7 @@
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { createSelectSearchKeyLock } from '../select/select-search-key-lock.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
@@ -56,6 +58,7 @@
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { getTreeSelectPrefixCss } from './tree-select-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -186,9 +189,12 @@
   let prefix = $derived(config.getPrefixCls('select', prefixCls));
   let treePrefix = $derived(config.getPrefixCls('tree-select', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  let customIconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   let privateNamespace = $derived(rootPrefix.replaceAll('.', ''));
   const runtimeStyles = useRuntimeStyles();
-  let selectPrefixCss = $derived(runtimeStyles && getSelectPrefixCss(prefix, rootPrefix));
+  let selectPrefixCss = $derived(runtimeStyles
+    && getSelectPrefixCss(prefix, rootPrefix, customIconPrefix));
   let treePrefixCss = $derived(runtimeStyles && getTreeSelectPrefixCss(treePrefix, rootPrefix));
   let popupMotionName = $derived(selectPopupMotionName(animation, transitionName, prefix, rootPrefix));
   let popupMotionCss = $derived(runtimeStyles && selectPopupMotionCss(prefix, rootPrefix));
@@ -273,7 +279,8 @@
       ? String(maxTagPlaceholder) : undefined);
   let tagContent = $state<HTMLDivElement>();
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
-  let pendingClose: { channel: MessageChannel; source?: 'clear'; } | undefined;
+  type CloseReason = { source: 'clear' } | { source: 'blur'; owner: HTMLElement };
+  let pendingClose: { channel: MessageChannel; source?: CloseReason['source']; } | undefined;
   let selectorMouseDown: MessageChannel | undefined;
   let componentDestroyed = false;
   let clearingSelection = false;
@@ -335,6 +342,7 @@
   const cancelledKeys = new WeakSet<Event>();
   const openingKeys = new WeakSet<Event>();
   const forwardedKeys = new WeakSet<Event>();
+  const searchKeyLock = createSelectSearchKeyLock();
   let enterLocked = false;
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement>();
@@ -477,6 +485,7 @@
   let searchExpanded = $state.raw<TreeKey[]>([]);
   let expandedByUser = false;
   let loaded = $state.raw<TreeKey[]>([]);
+  const pendingLoads = new Map<TreeKey, Promise<void>>();
   let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : expanded));
   let initialized = untrack(() => defaultOpen || open === true);
   function initializePanel() {
@@ -494,6 +503,8 @@
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
+    pendingLoads.clear();
+    searchKeyLock.clear();
     clearCloseOnRemoval = clearingSelection && pendingClose?.source === 'clear';
     cancelClose();
     selectorMouseDown?.port1.close();
@@ -872,12 +883,14 @@
       return;
     }
 
-    if (state.customSelector || event.relatedTarget instanceof Node && popup?.contains(event.relatedTarget)) {
+    const target = event.relatedTarget;
+    const enteredPopup = target instanceof Node && popup?.contains(target);
+    if (state.customSelector || enteredPopup) {
       focused = false;
     }
-    if (state.customSelector && state.multiple && state.query && !clearingSelection) {
+    if ((state.customSelector || enteredPopup) && state.multiple && state.query && !clearingSelection) {
       internalSearch = '';
-      state.searchConfig.onSearch?.('');
+      if (state.customSelector) state.searchConfig.onSearch?.('');
     }
 
     const notify = state.onBlur;
@@ -899,20 +912,21 @@
   }
   function customRootKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & RootElement; }) {
     const wasOpen = visible;
+    const searchLocked = !componentDestroyed && searchKeyLock.observe(Boolean(search));
     if (event.key === 'Enter' || event.key === ' ') {
       if (event.key === 'Enter' || !suffixSearch) event.preventDefault();
       if (!wasOpen) {
         requestOpen(true, true);
       }
       else {
-        handleKeyboard(event, true);
+        handleKeyboard(event, true, searchLocked);
       }
     }
-    else if (event.key === 'Backspace' && isMultiple && !search) {
+    else if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
       const last = [...display].reverse().find(item => !item.disabled);
       if (last) choose(last.value, 'selection', false);
     }
-    else if (wasOpen) handleKeyboard(event, true);
+    else if (wasOpen) handleKeyboard(event, true, searchLocked);
     onKeyDown?.(event);
   }
   function componentRootContext(): TreeSelectRootContext<RootElement> {
@@ -1190,7 +1204,7 @@
   }
   function clearMouseDown(event: MouseEvent) {
     event.preventDefault();
-    if (!isMultiple && visible) scheduleClose('clear');
+    if (!isMultiple && visible) scheduleClose({ source: 'clear' });
   }
   function isPopupEvent(event: Event) {
     // The dispatch path survives a synchronous detach during option selection.
@@ -1238,17 +1252,22 @@
       }
     }
   }
-  function scheduleClose(source?: 'clear') {
+  function scheduleClose(reason?: CloseReason) {
     cancelClose();
     // rc-select useOpen defers false through MessageChannel until after click and close callbacks.
     const channel = new MessageChannel();
-    const request = { channel, source };
+    const request = { channel, source: reason?.source };
     pendingClose = request;
     channel.port1.onmessage = () => {
       if (pendingClose !== request) {
         return;
       }
-      requestOpen(false);
+      if (reason?.source === 'blur') {
+        closeAfterBlur(reason.owner);
+      }
+      else {
+        requestOpen(false);
+      }
     };
     channel.port2.postMessage(null);
   }
@@ -1333,9 +1352,45 @@
     } as TreeEventNode<Data>;
   }
   function loadPanel(node: TreeEventNode) {
-    return loadData?.(panelNode(node)) ?? Promise.resolve();
+    if (componentDestroyed) {
+      return Promise.resolve();
+    }
+    const { key } = node;
+    const pending = pendingLoads.get(key);
+    if (pending) {
+      return pending;
+    }
+
+    // Filtering can replace the Tree with the empty view before the request settles.
+    const notify = onTreeLoad;
+    const response = loadData?.(panelNode(node));
+    const request = Promise.resolve(response).then(
+      () => completePanelLoad(key, notify)
+    ).finally(() => {
+      pendingLoads.delete(key);
+    });
+    if (!componentDestroyed) {
+      pendingLoads.set(key, request);
+    }
+    return request;
+  }
+
+  function completePanelLoad(key: TreeKey, notify: TreeSelectProps['onTreeLoad']) {
+    if (componentDestroyed) {
+      return;
+    }
+    const keys = appendLoadedTreeKey(treeLoadedKeys ?? loaded, key);
+    notify?.(keys);
+
+    if (!componentDestroyed && treeLoadedKeys === undefined) {
+      loaded = keys;
+    }
   }
   function preserveEditorFocus(event: MouseEvent) {
+    if (event.target === popup) {
+      return false;
+    }
+
     // Upstream OptionList cancels mousedown inside Tree but allows it on popup padding.
     if (componentResponsive && event.target instanceof Node
       && !(treeElement ?? menuElement)?.contains(event.target)) {
@@ -1353,7 +1408,8 @@
     }
   }
   function popupMouseDown(event: MouseEvent & { currentTarget: HTMLDivElement; }) {
-    if (!visible) {
+    // rc-select attaches the press handler to the popup content, inside the padded shell.
+    if (!visible || event.target === event.currentTarget) {
       return;
     }
 
@@ -1365,6 +1421,23 @@
 
     clearTimeout(popupMouseDownTimer);
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
+  }
+  function hasOwnedFocus(element: HTMLElement) {
+    const target = getPopupActiveElement(element);
+    const popupTarget = popup && getPopupActiveElement(popup);
+    return target && element.contains(target) || popupTarget && popup?.contains(popupTarget);
+  }
+  function closeAfterBlur(element: HTMLElement) {
+    // Focus can return before the deferred close runs, including in a popup owned by this selector.
+    if (componentDestroyed || !element.isConnected || root !== element || hasOwnedFocus(element)) {
+      cancelClose();
+      return;
+    }
+
+    requestOpen(false);
+    if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot) {
+      internalSearch = '';
+    }
   }
   function blurWithin(event: FocusEvent) {
     if (componentDestroyed) {
@@ -1387,10 +1460,7 @@
       if (componentDestroyed || !element.isConnected || root !== element) {
         return;
       }
-      const target = getPopupActiveElement(element);
-      const popupTarget = popup && getPopupActiveElement(popup);
-      if (target && element.contains(target)
-        || popupTarget && popup?.contains(popupTarget)) {
+      if (hasOwnedFocus(element)) {
         return;
       }
       focused = false;
@@ -1398,9 +1468,12 @@
       if (componentDestroyed || mouseDownInPopup) {
         return;
       }
-      requestOpen(false);
-      if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot)
-        internalSearch = '';
+      if (visible) {
+        scheduleClose({ source: 'blur', owner: element });
+      }
+      else {
+        closeAfterBlur(element);
+      }
     });
   }
   function inputKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
@@ -1437,12 +1510,15 @@
     if (!componentDestroyed && event.target === editor && !cancelledKeys.has(event)
       && !event.isComposing && (!blocked || inputSlot)) {
       if (inputSlot && openingKeys.has(event) && visible && (event.key === 'Enter' || event.key === ' ')) onOpenChange?.(true);
-      if (!componentDestroyed) handleKeyboard(event, visible && !openingKeys.has(event));
+      if (!componentDestroyed) {
+        const searchLocked = searchKeyLock.observe(Boolean(search));
+        handleKeyboard(event, visible && !openingKeys.has(event), searchLocked);
+      }
     }
     const notify = componentDestroyed ? committedControl?.onKeyDown : onKeyDown;
     notify?.(event);
   }
-  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean) {
+  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean) {
     if (event.key === 'Escape') {
       if (wasOpen) {
         event.preventDefault();
@@ -1455,7 +1531,7 @@
       requestOpen(false);
       return;
     }
-    if (event.key === 'Backspace' && isMultiple && !search) {
+    if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
       const last = [...display].reverse().find(item => !item.disabled);
       if (last) {
         event.preventDefault();
@@ -1713,6 +1789,7 @@
   <TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
 {:else}
 <div data-ant-tree-choice-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
+  data-ant-select-icon-prefix={customIconPrefix}
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
   data-ant-tree-choice-source-theme={Boolean(selectTheme.className) || undefined}
   data-ant-tree-choice-multiple={isMultiple || undefined}
@@ -1788,7 +1865,8 @@
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
               aria-label={`${config.locale.removeText ?? 'Remove'} ${tagText(item)}`}
               onpointerdown={event => event.preventDefault()} onclick={() => choose(item.value, 'selection')}>
-              {#if removeIcon === undefined}<Icon name="close" />{:else}<RenderContent value={removeIcon ?? '×'} />{/if}
+              {#if removeIcon === undefined}<Icon name="close" iconName="close" />
+              {:else}<RenderContent value={removeIcon ?? '×'} />{/if}
             </button>{/if}
         {/if}
       </span>
@@ -1864,7 +1942,9 @@
       {#if typeof suffix === 'function'}{@render suffix({ searchValue: search, open: visible,
           focused: editorFocused, showSearch: suffixSearch, loading })}
       {:else if suffix != null}<RenderContent value={suffix} />
-      {:else if defaultSuffix}<Icon name={loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'} />
+      {:else if defaultSuffix}
+        {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
+        <Icon name={glyph} iconName={glyph} />
       {:else}<RenderContent value={suffixIcon} />{/if}{#if suffix == null && feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
     </div>
   {/if}
@@ -1876,7 +1956,7 @@
         if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
       }}
       onmousedown={clearMouseDown} onclick={clear}>
-      {#if allowClear === true}<Icon name="close-circle-filled" />
+      {#if allowClear === true}<Icon name="close-circle-filled" iconName="close-circle" />
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
   {/if}
@@ -1912,11 +1992,8 @@
       styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
       aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
         active = key;
-      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded} onLoad={(keys) => {
-          onTreeLoad?.(keys);
-          if (treeLoadedKeys === undefined)
-            loaded = keys;
-        }} loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
+      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
+      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
           search
           && String(
             index.values.has(node.key as TreeSelectRawValue)

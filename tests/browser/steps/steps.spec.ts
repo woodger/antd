@@ -226,6 +226,8 @@ test('Steps keeps the same focused button while keyed steps are reordered', asyn
 test(
   'Steps restores an outside neighbor when emptied or unmounted and does not steal an outside focus choice',
   async ({ page }) => {
+    const ref = page.getByRole('status', { name: 'Steps native list' });
+    await expect(ref).toHaveText('fixture-steps');
     await step(page, 'Step review').focus();
     await hotkey(page, 'Q');
 
@@ -238,8 +240,10 @@ test(
 
     await expect(host(page)).toHaveCount(0);
     await expect(button(page, 'After Steps')).toBeFocused();
+    await expect(ref).toBeEmpty();
 
     await hotkey(page, 'G');
+    await expect(ref).toHaveText('fixture-steps');
     await step(page, 'Step review').focus();
     await button(page, 'Before Steps').focus();
     await hotkey(page, 'G');

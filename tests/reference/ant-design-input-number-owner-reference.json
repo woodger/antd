@@ -1,0 +1,3284 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "bundles": {
+      "react": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "reactDom": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "dayjs": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "antd": "be97fafd18723f8f8906faa5b6d7926e56046aa0345677ed90aae64a88fa3b30"
+    }
+  },
+  "profiles": [
+    {
+      "scenario": {
+        "id": "numeric-keyboard",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "none",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              0,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              0,
+              1
+            ],
+            [
+              "step",
+              0,
+              1,
+              1,
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keyboard-uses-originating-step",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 0,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "0",
+            "value": "0",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "step",
+              1,
+              0,
+              2,
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "shift-uses-originating-offset",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 20,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "press:Shift+ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:Shift+ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 11,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "11",
+            "value": "11",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "Shift"
+            ],
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              11
+            ],
+            [
+              "step",
+              0,
+              11,
+              "10",
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 9,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "9",
+            "value": "9",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "Shift"
+            ],
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              11
+            ],
+            [
+              "step",
+              0,
+              11,
+              "10",
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              1,
+              9
+            ],
+            [
+              "step",
+              1,
+              9,
+              2,
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keyboard-uses-originating-value-type",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "mode",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": "2",
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": "0",
+            "step": "2",
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "0",
+            "value": "0",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              1,
+              "0"
+            ],
+            [
+              "step",
+              1,
+              "0",
+              "2",
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keydown-updates-step-before-dispatch",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "key",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "3",
+            "value": "3",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "step",
+              1,
+              3,
+              2,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "step",
+              1,
+              3,
+              2,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              1,
+              1
+            ],
+            [
+              "step",
+              1,
+              1,
+              2,
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keydown-disables-keyboard-for-later-events",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "key",
+        "update": "keyboard",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": false
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              1,
+              2
+            ],
+            [
+              "step",
+              1,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": false
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              1,
+              2
+            ],
+            [
+              "step",
+              1,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keyboard-rejection-keeps-value",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": false,
+        "actions": [
+          "press:ArrowUp",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowDown",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 1,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "ArrowDown"
+            ],
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "step",
+              1,
+              0,
+              2,
+              "down",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keyboard-unmounts-during-change",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "wheel-disables-after-current-step",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": true,
+        "keyboard": true,
+        "phase": "change",
+        "update": "wheel",
+        "accept": true,
+        "actions": [
+          "wheel:up",
+          "wheel:down"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": true,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "wheel:up",
+          "canceled": true,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "wheel"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "wheel:down",
+          "canceled": false,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "wheel"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "wheel-keeps-listener-after-owner-update",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": true,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "wheel:up",
+          "wheel:down"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": true,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "wheel:up",
+          "canceled": true,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": true,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "wheel"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "wheel:down",
+          "canceled": true,
+          "owner": {
+            "revision": 1,
+            "value": 0,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": true,
+            "keyboard": true
+          },
+          "input": {
+            "text": "0",
+            "value": "0",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "wheel"
+            ],
+            [
+              "change",
+              1,
+              0
+            ],
+            [
+              "step",
+              1,
+              0,
+              2,
+              "down",
+              "wheel"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "hold-updates-next-repeat",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 20,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "down",
+          "advance:599",
+          "advance:1",
+          "advance:200",
+          "release",
+          "advance:1000"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "down",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:599",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2",
+            "value": "2",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:1",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 4,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "4",
+            "value": "4",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              4
+            ],
+            [
+              "step",
+              1,
+              4,
+              2,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:200",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 6,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "6",
+            "value": "6",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              4
+            ],
+            [
+              "step",
+              1,
+              4,
+              2,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              6
+            ],
+            [
+              "step",
+              1,
+              6,
+              2,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "release",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 6,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "6",
+            "value": "6",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              4
+            ],
+            [
+              "step",
+              1,
+              4,
+              2,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              6
+            ],
+            [
+              "step",
+              1,
+              6,
+              2,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:1000",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 6,
+            "step": 2,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "6",
+            "value": "6",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              4
+            ],
+            [
+              "step",
+              1,
+              4,
+              2,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              1,
+              6
+            ],
+            [
+              "step",
+              1,
+              6,
+              2,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "typing-keeps-originating-handler",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:2.50",
+          "fill:3"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2.50",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2.5,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2.50",
+            "value": "2.5",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:3",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "3",
+            "value": "3",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "input",
+              1,
+              "3"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "typing-drops-handler-for-later-input",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "drop",
+        "accept": true,
+        "actions": [
+          "fill:2.50",
+          "fill:3"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2.50",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2.5,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": false,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2.50",
+            "value": "2.5",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:3",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": false,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "3",
+            "value": "3",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              1,
+              3
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "typing-owner-overrides-value",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "value",
+        "accept": false,
+        "actions": [
+          "fill:2.50",
+          "fill:3"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2.50",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 7,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "7",
+            "value": "7",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:3",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 7,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "3",
+            "value": "7",
+            "focused": true
+          },
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "input",
+              1,
+              "3"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "typing-unmounts-during-change",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "fill:2.50"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2.50",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2.5,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "rounded-draft-unmounts-during-change",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": 1,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "fill:2.55"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1.0",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2.55",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2.55,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2.55
+            ],
+            [
+              "input",
+              0,
+              "2.55"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "composition-keeps-originating-input",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "compose:2.50",
+          "fill:3"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "compose:2.50",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2.5,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2.50",
+            "value": "2.5",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "fill:3",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 3,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "3",
+            "value": "3",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              0,
+              2.5
+            ],
+            [
+              "input",
+              0,
+              "2.50"
+            ],
+            [
+              "change",
+              1,
+              3
+            ],
+            [
+              "input",
+              1,
+              "3"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-uses-originating-handler",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:99",
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:99",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "99",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 10,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "10",
+            "value": "10",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 10,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "10",
+            "value": "10",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ],
+            [
+              "key",
+              1,
+              "Enter"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "enter-unmounts-during-change",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "fill:99",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:99",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "99",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 10,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keydown-replaces-enter-handler",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "enter-key",
+        "update": "replace",
+        "accept": true,
+        "actions": [
+          "fill:99",
+          "press:Enter",
+          "press:Enter"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:99",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "99",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 10,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "10",
+            "value": "10",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 10,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "10",
+            "value": "10",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ],
+            [
+              "key",
+              1,
+              "Enter"
+            ],
+            [
+              "enter",
+              1,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "string-precision-step",
+        "value": "2.1",
+        "step": "0.1",
+        "stringMode": true,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "step",
+        "accept": true,
+        "actions": [
+          "press:ArrowUp",
+          "press:Shift+ArrowUp"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": "2.1",
+            "step": "0.1",
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2.1",
+            "value": "2.1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "press:ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": "2.2",
+            "step": "0.2",
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "2.2",
+            "value": "2.2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              "2.2"
+            ],
+            [
+              "step",
+              0,
+              "2.2",
+              "0.1",
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Shift+ArrowUp",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": "4.2",
+            "step": "0.2",
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "4.2",
+            "value": "4.2",
+            "focused": true
+          },
+          "events": [
+            [
+              "key",
+              0,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              0,
+              "2.2"
+            ],
+            [
+              "step",
+              0,
+              "2.2",
+              "0.1",
+              "up",
+              "keyboard"
+            ],
+            [
+              "key",
+              1,
+              "Shift"
+            ],
+            [
+              "key",
+              1,
+              "ArrowUp"
+            ],
+            [
+              "change",
+              1,
+              "4.2"
+            ],
+            [
+              "step",
+              1,
+              "4.2",
+              "2",
+              "up",
+              "keyboard"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "scenario": {
+        "id": "stepper-unmounts-during-change",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "down",
+          "release",
+          "advance:600",
+          "advance:200"
+        ],
+        "observation": "late-callbacks"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "down",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "release",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:600",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:200",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 2,
+            "step": 1,
+            "stringMode": false,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ],
+            [
+              "change",
+              0,
+              2
+            ],
+            [
+              "step",
+              0,
+              2,
+              1,
+              "up",
+              "handler"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "keydown-replaces-value-before-enter",
+        "value": 1,
+        "step": 1,
+        "stringMode": false,
+        "max": 10,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "enter-key",
+        "update": "value",
+        "accept": false,
+        "actions": [
+          "fill:99",
+          "press:Enter"
+        ],
+        "observation": "stale-editor"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:99",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": 1,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "99",
+            "value": "1",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "press:Enter",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": 7,
+            "step": 1,
+            "stringMode": false,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "7",
+            "focused": true
+          },
+          "events": [
+            [
+              "input",
+              0,
+              "99"
+            ],
+            [
+              "key",
+              0,
+              "Enter"
+            ],
+            [
+              "change",
+              0,
+              10
+            ],
+            [
+              "enter",
+              0,
+              "Enter",
+              "DIV"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "full-width-dot-unmounts-during-input",
+        "value": "1",
+        "step": 1,
+        "stringMode": true,
+        "max": 100,
+        "precision": null,
+        "wheel": false,
+        "keyboard": true,
+        "phase": "change",
+        "update": "remove",
+        "accept": true,
+        "actions": [
+          "fill:2。5",
+          "advance:100"
+        ],
+        "observation": "late-callbacks"
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "canceled": null,
+          "owner": {
+            "revision": 0,
+            "value": "1",
+            "step": 1,
+            "stringMode": true,
+            "mounted": true,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": {
+            "text": "1",
+            "value": "1",
+            "focused": false
+          },
+          "events": [],
+          "errors": []
+        },
+        {
+          "action": "fill:2。5",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": "25",
+            "step": 1,
+            "stringMode": true,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              "25"
+            ],
+            [
+              "input",
+              0,
+              "2。5"
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "action": "advance:100",
+          "canceled": null,
+          "owner": {
+            "revision": 1,
+            "value": "2.5",
+            "step": 1,
+            "stringMode": true,
+            "mounted": false,
+            "notify": true,
+            "wheel": false,
+            "keyboard": true
+          },
+          "input": null,
+          "events": [
+            [
+              "change",
+              0,
+              "25"
+            ],
+            [
+              "input",
+              0,
+              "2。5"
+            ],
+            [
+              "change",
+              0,
+              "2.5"
+            ],
+            [
+              "input",
+              0,
+              "2.5"
+            ]
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

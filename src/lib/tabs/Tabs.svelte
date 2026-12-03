@@ -94,7 +94,9 @@
   let rootId = $derived(id ?? `ant-tabs-${generatedId}`);
   let items = $derived(normalizeTabsItems(sourceItems));
   let uncontrolledKey = $state<string>();
-  let selectedKey = $derived(getTabsActiveKey(items, activeKey ?? uncontrolledKey ?? initialDefault));
+  // Writing a bindable prop requests a key. Its owner still controls the displayed selection.
+  const currentKey = $derived(providedActiveKey ?? uncontrolledKey);
+  let selectedKey = $derived(getTabsActiveKey(items, currentKey ?? initialDefault));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
   // Ant Design maps logical placement before applying the local rc-tabs direction.
@@ -108,7 +110,7 @@
   let semanticProps = $derived({
     ...rest,
     items: items.map(item => ({ ...item, destroyOnHidden: item.destroyOnHidden })),
-    activeKey,
+    activeKey: currentKey,
     defaultActiveKey,
     onChange,
     onTabClick,
@@ -288,6 +290,8 @@
   }
 
   function activate(key: string, sourceEvent: MouseEvent | KeyboardEvent) {
+    if (!active) return;
+
     const event = getTabsClickEvent(sourceEvent, root);
     if (!event) {
       return;
@@ -296,20 +300,26 @@
       return;
     }
 
+    const previousKey = selectedKey;
+    const notify = onChange;
     onTabClick?.(key, event);
     if (!active
       || event.defaultPrevented
       || !items.some(
         (item) => item.key === key && !item.disabled
       )
-      || key === selectedKey) {
+      || key === previousKey) {
       return;
     }
 
-    activeKey = key;
-    // A prop spread may replace the local assignment. A bound owner supplies its own result.
-    if (providedActiveKey === undefined && activeKey === key) uncontrolledKey = key;
-    onChange?.(key);
+    if (key !== selectedKey) {
+      activeKey = key;
+      // The unbound choice survives prop spreads. A binding can reject the assignment or unmount.
+      if (active && providedActiveKey === undefined && activeKey === key) {
+        uncontrolledKey = key;
+      }
+    }
+    notify?.(key);
   }
 </script>
 
