@@ -1,8 +1,8 @@
-import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
-export type EmptyContent = string | number | boolean | null | Snippet;
-/** default/simple – previous aliases of built-in images; other lines – URL. */
+export type EmptyContent = Exclude<RenderEmptyContent, undefined>;
+/** A standalone string selects a built-in image alias or a URL. */
 export type EmptyImage = EmptyContent;
 export type EmptyDescription = EmptyContent;
 export interface EmptySemanticSlots<Value = string> {

@@ -22174,6 +22174,19 @@
           "note": "PRESENTED_IMAGE_DEFAULT/SIMPLE соответствуют сохранённым aliases. URL img получает исходные alt/draggable; 0 и true следуют isReactRenderable 1.14.0. ConfigProvider.empty image/class/style и object/function slots root/image/description/footer; raw callback props, local→context image fallback, nested record replacement. Source root style order, local prefix/rootClassName и bind:nativeElement/ref; cleanup после unmount и SSR без присваивания refs. Три кадра React UMD 6.6.8 подтверждают применение, очистку и откат отдельных свойств CSS objects при сохранении footer input, draft, focus и selection."
         },
         {
+          "id": "structured-content",
+          "title": "Composed illustrations, descriptions, and footers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-empty-content-capture.mjs",
+            "tests/reference/ant-design-empty-content.json",
+            "tests/browser/empty/empty-content.spec.ts",
+            "tests/package/empty/empty.ssr.test.ts"
+          ],
+          "note": "Readonly nested arrays support text, numbers, and Snippets in all three slots. Two identical Ant Design 6.6.8 captures confirm order, overrides, and an unchanged footer draft across an update. The public Svelte package preserves the server-rendered input through strict hydration. The illustration stays inert, and the footer retains native focus recovery after a focused control is removed."
+        },
+        {
           "id": "theme-paint",
           "title": "Aliases/algorithm Empty и исходные global SVG colors",
           "state": "supported",
