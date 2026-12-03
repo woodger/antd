@@ -179,7 +179,18 @@ test(
 
     await start(page).press('Escape');
 
+    await expect(start(page)).toBeFocused();
+    await expect(start(page)).toHaveValue('2025-02-29');
+    await expect(start(page)).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Read range FormData', exact: true }).focus();
+
     await expect(start(page)).toHaveValue('2026-10-12');
+    await expect(start(page)).not.toHaveAttribute('aria-invalid');
+    await expect(page.getByLabel('Range value', { exact: true }))
+      .toHaveText('["2026-10-12","2026-10-14"]');
+    await expect(page.getByLabel('Range FormData', { exact: true })).toHaveText('');
   }
 );
 

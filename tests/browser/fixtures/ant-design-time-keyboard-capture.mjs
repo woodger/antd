@@ -157,6 +157,49 @@ const scalarProfiles = [
   { id: 'single-time-invalid-escape-preserve', clock: true, time: true, preserve: true,
     steps: invalidTimeEscape }
 ];
+const dateStartError = [['click', 'start'], invalidDate];
+const timeStartError = [['click', 'start'], invalidTime];
+const dateStartDraft = [...editDate, invalidDate];
+const dateEndDraft = [
+  ['click', 'end'], ['fill', 'end', '2024-06-27'], ['fill', 'end', '2024-02-30']
+];
+const timeStartDraft = [...editClock, invalidTime];
+const timeEndDraft = [['click', 'end'], ['fill', 'end', '19:45:00'], ['fill', 'end', '25:00:00']];
+const escapeEnd = ['key', 'end', 'Escape'];
+const readEndHandler = ['key', 'end', 'F2'];
+const rangeEscapeProfiles = [
+  { id: 'range-escape-date-start', reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...dateStartDraft, escape, readHandler] },
+  { id: 'range-escape-date-end-remove', textarea: true, reaction: 'remove', reactionWhen: 'rollback',
+    steps: [...dateEndDraft, escapeEnd] },
+  { id: 'range-escape-date-both', preserve: true, reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...dateStartDraft, ...dateEndDraft, escapeEnd, readEndHandler] },
+  { id: 'range-escape-date-peer-invalid', preserve: true, reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...dateStartError, ...dateEndDraft, escapeEnd, readEndHandler] },
+  { id: 'range-escape-date-revalue', preserve: true, reaction: 'value', reactionWhen: 'rollback',
+    steps: [...dateStartDraft, ['click', 'end'], ['fill', 'end', '2024-02-30'], escapeEnd, readEndHandler] },
+  { id: 'range-escape-date-untouched-error', steps: [...dateStartError, escape, outside] },
+  { id: 'range-escape-date-empty', steps: [
+    ['click', 'start'], ['fill', 'start', ''], escape, ...reopenAndConfirmDate, outside
+  ] },
+  { id: 'range-escape-date-peer-revalue', reaction: 'value', reactionWhen: 'F2', steps: [
+    ['click', 'end'], ['fill', 'end', '2024-02-30'], readEndHandler, escapeEnd
+  ] },
+  { id: 'range-escape-date-after-confirm', acceptChanges: true, steps: [
+    ['fill', 'start', '2024-06-20'], ['key', 'start', 'Tab'],
+    ['fill', 'end', '2024-06-27'], ['key', 'end', 'Enter'], invalidDate, escape, outside
+  ] },
+  { id: 'range-escape-time-start', time: true, reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...timeStartDraft, escape, readHandler] },
+  { id: 'range-escape-time-end-remove', time: true, dateMode: true, textarea: true,
+    reaction: 'remove', reactionWhen: 'rollback', steps: [...timeEndDraft, escapeEnd] },
+  { id: 'range-escape-time-both', time: true, preserve: true, needConfirm: false,
+    reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...timeStartDraft, ...timeEndDraft, escapeEnd, readEndHandler] },
+  { id: 'range-escape-time-peer-invalid', time: true, preserve: true, needConfirm: false,
+    reaction: 'replace', reactionWhen: 'rollback',
+    steps: [...timeStartError, ...timeEndDraft, escapeEnd, readEndHandler] }
+];
 
 /** Checks the bytes of the official archive and its script before using the bundle. */
 function readBundle({ name, member, sha256, scriptSha256 }) {
@@ -198,7 +241,8 @@ async function mount(page, scripts, profile) {
     const textFormat = profile.time ? 'HH:mm:ss'
       : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD';
     const initialTexts = values.map(value => value.format(textFormat));
-    const replacement = dayjs('2024-06-25 15:26:37');
+    const replacement = dayjs(profile.range ? '2024-06-21 15:26:37' : '2024-06-25 15:26:37');
+    const replacementValue = profile.range ? [replacement, values[1]] : replacement;
     const format = profile.mask ? { format: textFormat, type: 'mask' } : textFormat;
     window.takeRangeKeys = () => events.splice(0);
 
@@ -206,7 +250,8 @@ async function mount(page, scripts, profile) {
     function Fixture() {
       const [revision, setRevision] = useState(0);
       const [mounted, setMounted] = useState(true);
-      const [value, setValue] = useState(profile.reaction === 'value' ? values[0] : undefined);
+      const controlled = profile.reaction === 'value' || profile.acceptChanges;
+      const [value, setValue] = useState(controlled ? defaultValue : undefined);
       const [shortFormat, setShortFormat] = useState(false);
       const editorFormat = shortFormat ? { format: 'HH:mm', type: 'mask' } : format;
 
@@ -217,7 +262,7 @@ async function mount(page, scripts, profile) {
         if (profile.reaction === 'remove') ReactDOM.flushSync(() => setMounted(false));
         if (profile.reaction === 'value') {
           ReactDOM.flushSync(() => {
-            setValue(replacement);
+            setValue(replacementValue);
             setRevision(1);
           });
         }
@@ -249,8 +294,9 @@ async function mount(page, scripts, profile) {
               if (initialText) reactToEvent('rollback');
             },
             onOpenChange: open => events.push(['open', open]),
-            onChange: (_, text) => {
+            onChange: (next, text) => {
               events.push(['change', text]);
+              if (profile.acceptChanges) setValue(next);
               reactToEvent('change');
             },
             onKeyDown: (...args) => {
@@ -258,6 +304,12 @@ async function mount(page, scripts, profile) {
               const input = event.currentTarget;
               const validation = profile.validation
                 ? [input.getAttribute('aria-invalid') === 'true'] : [];
+              if (profile.validation && profile.range) {
+                const editors = document.querySelectorAll('#probe-start, #probe-end');
+                validation.push(Array.from(editors, editor => [
+                  editor.value, editor.getAttribute('aria-invalid') === 'true'
+                ]));
+              }
               events.push(['key', event.key, input.id, input.localName, event.defaultPrevented,
                 input.value, revision, args.length, event.nativeEvent.isComposing, ...validation]);
               if (event.key === profile.prevent) event.preventDefault();
@@ -313,7 +365,8 @@ const groups = {
   range: { profiles: rangeProfiles, flags: { range: true, time: true } },
   clock: { profiles: clockProfiles, flags: { clock: true, time: true } },
   calendar: { profiles: calendarProfiles, flags: { range: true } },
-  scalar: { profiles: scalarProfiles, flags: { validation: true } }
+  scalar: { profiles: scalarProfiles, flags: { validation: true } },
+  'range-escape': { profiles: rangeEscapeProfiles, flags: { range: true, validation: true } }
 };
 assert.ok(output && Object.hasOwn(groups, group), 'Pass the output path and a valid profile group');
 const [react, reactDOM, antd] = pinned.archives.map(readBundle);

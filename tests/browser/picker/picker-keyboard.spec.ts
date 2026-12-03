@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test';
 import calendarRangeReference from '../../reference/ant-design-calendar-range-keyboard-reference.json'
   with { type: 'json' };
 import reference from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
+import rangeEscapeReference from '../../reference/ant-design-range-escape-validation-reference.json'
+  with { type: 'json' };
 import scalarReference from '../../reference/ant-design-scalar-picker-escape-reference.json'
   with { type: 'json' };
 import clockReference from '../../reference/ant-design-time-picker-keyboard-reference.json'
@@ -18,7 +20,7 @@ test.use({
 
 const samples = [
   ...reference.samples, ...calendarRangeReference.samples, ...timeRangeReference.samples,
-  ...scalarReference.samples,
+  ...scalarReference.samples, ...rangeEscapeReference.samples,
   ...clockReference.samples.filter(
     ({ profile }) => !profile.multiple
   )
@@ -83,29 +85,55 @@ const formattedAfterError: Partial<Record<string, string[]>> = {
   'single-date-invalid-escape': ['outside'],
   'single-date-textarea-invalid-rollback': ['Escape', 'F2', 'outside'],
   'single-time-mode-invalid-rollback': ['Escape', 'F2'],
-  'single-time-invalid-escape': ['outside']
+  'single-time-invalid-escape': ['outside'],
+  'range-escape-date-untouched-error': ['outside'],
+  'range-escape-date-after-confirm': ['outside']
 };
+const restoredEndpoints: Partial<Record<string, number[]>> = {
+  'range-escape-date-start': [0],
+  'range-escape-date-both': [0, 1],
+  'range-escape-date-peer-invalid': [1],
+  'range-escape-date-revalue': [0],
+  'range-escape-time-start': [0],
+  'range-escape-time-both': [0, 1],
+  'range-escape-time-peer-invalid': [1]
+};
+
+/** Checks the recorded sticky error at the field whose text was replaced. */
+function expectedEditorError<Flag>(invalid: Flag, textReplaced: boolean): Flag | false {
+  if (!textReplaced) return invalid;
+
+  expect(invalid).toBe(true);
+  return false;
+}
 
 /** Replays the source with the native event API and the editor's validation contract. */
 function expectedFrame(id: string, frame: Frame) {
   const { step, events, ...state } = frame;
   const action = step[0] === 'key' ? step[2] : step[0];
   // React can leave aria-invalid after replacing the raw text with the accepted value.
-  const clearedError = formattedAfterError[id]?.includes(action);
+  const rangeRestored = action === 'Escape' || action === 'F2' ? restoredEndpoints[id] : undefined;
+  const restored = formattedAfterError[id]?.includes(action) ? [0] : rangeRestored;
   const callbacks: unknown[][] = events.filter(event => event[0] !== 'submit').map(event => {
     if (event[0] !== 'key') {
       return event;
     }
     const [name, key, field, nodeName, prevented, text, version, _args, composing, ...error] = event;
-    if (clearedError && key !== 'Escape') {
-      expect(error).toEqual([true]);
-      return [name, key, field, nodeName, prevented, text, version, 1, composing, false];
+    if (restored && key !== 'Escape') {
+      const index = field === 'probe-end' ? 1 : 0;
+      error[0] = expectedEditorError(error[0], restored.includes(index));
+      if (Array.isArray(error[1])) {
+        error[1] = error[1].map(([value, invalid], index) => [
+          value, expectedEditorError(invalid, restored.includes(index))
+        ]);
+      }
     }
     return [name, key, field, nodeName, prevented, text, version, 1, composing, ...error];
   });
-  if (clearedError && 'invalid' in state) {
-    expect(state.invalid).toEqual([true]);
-    return { ...state, invalid: [false], callbacks };
+  if (restored && 'invalid' in state) {
+    const invalid = state.invalid.map((value, index) =>
+      expectedEditorError(value, restored.includes(index)));
+    return { ...state, invalid, callbacks };
   }
   if (id === 'date-textarea-enter' && step[0] === 'key') {
     // Native Enter confirms the value without a newline or reopening the popup.

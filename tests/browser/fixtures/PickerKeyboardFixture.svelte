@@ -12,6 +12,7 @@
     dateMode?: boolean;
     dateMember?: boolean;
     disabledStart?: boolean;
+    acceptChanges?: boolean;
     reaction?: string;
     reactionWhen?: string;
     needConfirm?: boolean;
@@ -26,13 +27,15 @@
   import { flushSync, type Snippet } from 'svelte';
   import { ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, enUS }
     from '@woodger/antd';
-  import type { DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart }
-    from '@woodger/antd';
+  import type {
+    DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart, RangePickerValue
+  } from '@woodger/antd';
 
   let { profile, native = false }: { profile: PickerKeyboardProfile; native?: boolean; } = $props();
   const first = dayjs('2024-06-19 15:26:37');
   const last = dayjs('2024-06-22 17:28:39');
   const replacement = dayjs('2024-06-25 15:26:37');
+  const rangeReplacement = dayjs('2024-06-21 15:26:37');
   const pair: [typeof first, typeof first] = [first, last];
   const clockPair: [typeof first, typeof first] = [
     dayjs('2024-06-19 10:00:00'), dayjs('2024-06-19 18:00:00')
@@ -42,7 +45,13 @@
   let version = $state(0);
   let mounted = $state(true);
   let ownerValue = $state<typeof first>();
+  let acceptedRange = $state.raw<RangePickerValue | null>();
   let controlledValue = $derived(profile.reaction === 'value' ? ownerValue ?? first : undefined);
+  let controlledRange = $derived.by((): RangePickerValue | null | undefined => {
+    if (profile.acceptChanges) return acceptedRange === undefined ? pair : acceptedRange;
+
+    return profile.reaction === 'value' ? [ownerValue ?? first, last] : undefined;
+  });
   let shortFormat = $state(false);
   let textFormat = $derived(shortFormat ? 'HH:mm' : profile.time ? 'HH:mm:ss'
     : profile.showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD');
@@ -71,7 +80,16 @@
       throw new Error('Expected a keyboard event from the picker editor');
     }
 
-    const validation = profile.validation ? [input.getAttribute('aria-invalid') === 'true'] : [];
+    const validation: unknown[] = profile.validation
+      ? [input.getAttribute('aria-invalid') === 'true'] : [];
+    if (profile.validation && profile.range) {
+      const editors = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        '#probe-start, #probe-end'
+      );
+      validation.push(Array.from(editors, editor => [
+        editor.value, editor.getAttribute('aria-invalid') === 'true'
+      ]));
+    }
     record(name, event.key, input.id, input.localName, event.defaultPrevented, input.value,
       revision, args.length, event.isComposing, ...validation);
     if (event.key === profile.prevent) {
@@ -91,6 +109,12 @@
     reactToEvent('change');
   }
 
+  /** Records the proposal before the controlled owner can accept it. */
+  function changeDateRange(value: RangePickerValue | null, text: unknown) {
+    change(value, text);
+    if (profile.acceptChanges) acceptedRange = value;
+  }
+
   /** Applies the configured owner reaction during the selected callback. */
   function reactToEvent(event: string) {
     if (event !== (profile.reactionWhen ?? 'change')) return;
@@ -98,7 +122,7 @@
     if (profile.reaction === 'remove') flushSync(() => { mounted = false; });
     if (profile.reaction === 'value') {
       flushSync(() => {
-        ownerValue = replacement;
+        ownerValue = profile.range ? rangeReplacement : replacement;
         version = 1;
       });
     }
@@ -151,18 +175,22 @@
             <DatePicker.RangePicker {...common} picker="time" {panelRender}
               id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
               needConfirm={profile.needConfirm}
+              components={profile.textarea ? { input: textarea } : undefined}
               disabled={profile.disabledStart ? [true, false] : undefined} />
           {:else}
             <TimeRangePicker {...common} {panelRender}
               id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
               needConfirm={profile.needConfirm}
+              components={profile.textarea ? { input: textarea } : undefined}
               disabled={profile.disabledStart ? [true, false] : undefined} />
           {/if}
         {/if}
       {:else if profile.range}
         {#if mounted}
           <RangePicker {...common} {panelRender} id={{ start: 'probe-start', end: 'probe-end' }}
-            defaultValue={pair} components={profile.textarea ? { input: textarea } : undefined}
+            value={controlledRange} defaultValue={controlledRange === undefined ? pair : undefined}
+            components={profile.textarea ? { input: textarea } : undefined}
+            onChange={changeDateRange}
             disabled={profile.disabledStart ? [true, false] : undefined} />
         {/if}
       {:else if profile.clock}

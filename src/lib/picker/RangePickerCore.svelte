@@ -407,10 +407,13 @@
     };
   });
   let renderedPanel = $derived(readPanelView());
-  let escapeEditorTexts = $state.raw<[string, string]>();
+  let escapeEditors = $state.raw<{
+    texts: [string, string];
+    invalid: (boolean | undefined)[];
+  }>();
   let displayedTexts = $derived.by(() => {
-    if (escapeEditorTexts) {
-      return escapeEditorTexts;
+    if (escapeEditors) {
+      return escapeEditors.texts;
     }
 
     const pair: [string, string] = presetHover && previewValue ? dateTexts(presetHover) : [...texts];
@@ -500,6 +503,8 @@
     : formatPicker(committed[1], lang.locale, formats));
   let previousDateStartText = untrack(() => dateStartText);
   let previousDateEndText = untrack(() => dateEndText);
+  let previousDateSettings = untrack((): RangeTextSettings | undefined =>
+    time ? undefined : { locale: lang.locale, formats });
   let timeStartText = $derived(time ? formatPicker(calendar[0], lang.locale, formats) : undefined);
   let timeEndText = $derived(time ? formatPicker(calendar[1], lang.locale, formats) : undefined);
   let timePanelWasOpen = false;
@@ -569,6 +574,8 @@
   $effect(() => {
     const start = dateStartText;
     const end = dateEndText;
+    const previousSettings = previousDateSettings;
+    previousDateSettings = time ? undefined : { locale: lang.locale, formats };
     // A prefix or theme change retains both draft endpoints when the value and display are unchanged.
     const modelChanged = !time && value !== undefined
       ? value !== previousDateValue : committed !== previousCommitted;
@@ -584,10 +591,9 @@
       return;
     }
 
-    calendar = [...committed];
-    submit = [...committed];
-    // Each clock editor follows its own formatted value, even when the owner replaces the pair.
-    if (!time) setFormattedTexts([start ?? '', end ?? '']);
+    const editorTexts: [string, string] | undefined = time ? undefined : [start ?? '', end ?? ''];
+    const previousControlledSettings = value == null ? undefined : previousSettings;
+    untrack(() => syncCommittedRange(committed, editorTexts, previousControlledSettings));
     previousCommitted = committed;
     previousDateValue = value;
     previousDateStartText = start;
@@ -613,7 +619,7 @@
     if (previousVisible && !next) {
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
       if (!destroyed && !time && !preserveInvalidOnBlur) {
-        setFormattedTexts(dateTexts(calendar));
+        untrack(restoreDateEditorsAfterClose);
       }
     }
     previousVisible = next;
@@ -1289,6 +1295,30 @@
     setFormattedEditorText(index, text);
   }
 
+  /** Keeps incomplete text in focus and restores rejected calendar dates on close. */
+  function restoreDateEditorsAfterClose() {
+    const root = rootElement;
+    const focusedEditor = root ? getPopupActiveElement(root) : null;
+    for (const [index, editor] of inputs().entries()) {
+      if (editor && editor === focusedEditor && !readOnly && hasUnparsedEditorText(index)) {
+        continue;
+      }
+      restoreEditorText(index);
+    }
+  }
+
+  /** Separates unfinished typing from a parsed date rejected by the selection rules. */
+  function hasUnparsedEditorText(index: number) {
+    const text = texts[index];
+    if (text === '') {
+      return true;
+    }
+    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
+      return parsedInputs[index] === null;
+    }
+    return parseFieldInput(text, calendar[index]) === null;
+  }
+
   /** A portaled panel and the two editors share the focus boundary. */
   function isPickerFocus(target: EventTarget | null) {
     return target instanceof Node && (rootElement?.contains(target) || popup?.contains(target));
@@ -1691,6 +1721,31 @@
       send(index, 'input');
     }
   }
+  /** An owner can replace one date while the adjacent editor still has a draft. */
+  function syncCommittedRange(
+    next: RangePickerValue<DateType>,
+    editorTexts: [string, string] | undefined,
+    previousSettings: RangeTextSettings | undefined
+  ) {
+    const previousTexts = editorTexts && previousSettings && dateTexts(calendar, previousSettings);
+    calendar = [...next];
+    submit = [...next];
+    if (!editorTexts) {
+      // Clock editors already track their formatted calendar values individually.
+      return;
+    }
+    if (!previousTexts) {
+      setFormattedTexts(editorTexts);
+      return;
+    }
+
+    for (const [index, text] of editorTexts.entries()) {
+      if (text !== previousTexts[index]) {
+        setFormattedEditorText(index, text);
+      }
+    }
+  }
+
   /** Synchronizes both editors to calendar text and drops their previous parses. */
   function setFormattedTexts(next: [string, string]) {
     texts = next;
@@ -1849,6 +1904,7 @@
       ? typeof id === 'string' ? id : id?.start ?? field?.id
       : typeof id === 'object' ? id.end : undefined;
     const invalid = inputInvalid(index);
+    const editorInvalid = escapeEditors?.invalid[index] ?? invalid;
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(editorAutofocus(index)),
@@ -1862,7 +1918,7 @@
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
       'aria-controls': `ant-range-picker-${generatedId}`,
-      'aria-invalid': invalid || field?.invalid || resolvedStatus === 'error'
+      'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
       required: attributes.required ?? field?.required,
@@ -2046,8 +2102,9 @@
       applyRangeAction(index, 'field-switch');
     }
     if (!destroyed && (!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
-      const validText = opened || maskKey?.enterValid
-        || parseFieldInput(event.currentTarget.value, calendar[index]);
+      const text = event.currentTarget.value;
+      const validText = maskKey?.enterValid
+        || text !== '' && (opened || parseFieldInput(text, calendar[index]));
       if (validText) {
         applyRangeAction(index, 'keyboard-submit');
       }
@@ -2069,19 +2126,24 @@
     }
   }
 
-  /** Keeps the DOM draft readable during Escape even if the rollback flushes the owner. */
+  /** Keeps the editor text and its displayed validation during synchronous rollback. */
   function cancelRangeOnEscape(
     event: PickerEditorEvent<KeyboardEvent>, index: number, notify: typeof onKeyDown
   ) {
     const close = captureClose();
-    const previousTexts = escapeEditorTexts;
-    escapeEditorTexts = displayedTexts;
+    const previous = escapeEditors;
+    if (!previous) {
+      const invalid = inputs().map(editor =>
+        editor && editor.getAttribute('aria-invalid') === 'true');
+      escapeEditors = { texts: displayedTexts, invalid };
+    }
+
     try {
       send(index, 'esc');
       notify?.(event);
     }
     finally {
-      escapeEditorTexts = previousTexts;
+      escapeEditors = previous;
     }
 
     event.preventDefault();

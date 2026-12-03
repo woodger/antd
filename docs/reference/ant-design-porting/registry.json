@@ -8760,11 +8760,14 @@
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-range-editor-validation-reference.json",
+            "tests/reference/ant-design-range-escape-validation-reference.json",
             "tests/browser/fixtures/ant-design-picker-editor-validation-capture.mjs",
+            "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
             "tests/browser/picker/range-picker.spec.ts",
+            "tests/browser/picker/picker-keyboard.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error."
+          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error. Two identical captures of range Escape cover 13 calendar and clock profiles with 89 frames. They verify both editor states during synchronous owner updates, incomplete text staying in the focused date editor after Escape even after the range was previously confirmed, and independent synchronization of replaced controlled endpoints. Enter leaves a retained blank editor open for editing. In the default blur mode, Escape still restores parsed dates rejected by the selection rules, including week bounds."
         },
         {
           "id": "authored-panel-pointer-focus",
@@ -16197,11 +16200,12 @@
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
             "tests/reference/ant-design-time-range-keyboard-reference.json",
+            "tests/reference/ant-design-range-escape-validation-reference.json",
             "tests/browser/fixtures/ant-design-time-keyboard-capture.mjs",
             "tests/browser/picker/picker-keyboard.spec.ts",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Two identical Ant Design 6.6.8 captures cover 16 profiles and 76 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure with the original draft text still in the editor. Enter while held closed records the key's fallback request and the focus transition's independent request. The fallback can run after the editor is removed and cancellation suppresses it. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
+          "note": "Two identical Ant Design 6.6.8 captures cover 16 profiles and 76 frames from TimePicker.RangePicker and DatePicker.RangePicker in time mode. Enter and Tab process confirmation before reporting onKeyDown. The initiating handler survives synchronous replacement or removal. Escape reports after rollback and before closure with the original text and validation of both editors. The validation replay includes synchronous owner removal and simultaneous invalid drafts and checks that a formatted replacement clears the affected parse error. Enter while held closed records the key's fallback request and the focus transition's independent request. The fallback can run after the editor is removed and cancellation suppresses it. Chromium replays focus, text, masks, and callback order. Svelte reports one native event and suppresses picker actions during composition or early native onkeydown cancellation."
         },
         {
           "id": "clock-editor-validation",
