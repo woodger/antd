@@ -42,6 +42,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed titles, descriptions, and icons in Steps and Timeline.
 - Accept nested content in Empty illustrations, descriptions, and footers.
 - Accept nested content in Masonry items.
+- Render composed descriptions and children in Spin.
 - Support Slider's `vertical` prop in single and range mode.
 
 ### Fixed

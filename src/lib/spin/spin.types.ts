@@ -1,9 +1,10 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type SpinSize = 'small' | 'medium' | 'large';
-export type SpinContent = string | number | Snippet | null | boolean;
+export type SpinContent = Exclude<RenderEmptyContent, undefined>;
 export type SpinSemanticSlots<Value = string> = Partial<Record<
   'root' | 'section' | 'indicator' | 'description' | 'container', Value
 >>;

@@ -31159,6 +31159,19 @@
           "note": "Standalone/children, default true, finite normalized delay и restart/cancel; размеры small/medium/large, source description и scalar children, locale/RTL/native palettes. SSR не создаёт таймеров. Native delay округляет/ограничивает положительное число, показывает delay=0 синхронно и заново откладывает уже видимый индикатор при смене delay; React debounce 5.0.2 сохраняет видимый статус при смене положительной delay. Этот ранее согласованный контракт сохранён и отделён от Source-покрытия."
         },
         {
+          "id": "composed-content",
+          "title": "Composed Spin descriptions and children",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/fixtures/ant-design-spin-content-capture.mjs",
+            "tests/reference/ant-design-spin-content.json",
+            "tests/browser/spin/spin-content.spec.ts",
+            "tests/package/spin/spin-source.ssr.test.ts"
+          ],
+          "note": "Nested readonly arrays render authored fragments in order and preserve empty slot and zero behavior. Two matching Ant Design 6.6.8 captures cover the delayed indicator appearing after an owner update, plus draft value, selection, and node identity. Strict Svelte hydration retains the server-rendered draft. The native busy container retains its immediate inert state and focus parking while the indicator is delayed."
+        },
+        {
           "id": "children-focus",
           "title": "Сохранение children, inert и focus lifecycle",
           "state": "supported",

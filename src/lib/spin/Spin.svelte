@@ -12,6 +12,7 @@
   import SpinProgress from './SpinProgress.svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { ruRU } from '../types';
   import type { SpinProps, SpinSemanticInfo, SpinSemanticSlots } from './spin.types';
 
@@ -235,7 +236,7 @@
   {#if hasDescription}
     <div class={[`${prefix}-description`, semantics.classes.description]}
       style={inlineStyleText(semantics.styles.description)}
-      data-ant-spin-part="description">{#if typeof description === 'function'}{@render description()}{:else if typeof description !== 'boolean'}{description}{/if}</div>
+      data-ant-spin-part="description"><RenderContent value={description} /></div>
   {:else if description === 0}0{/if}
 {/snippet}
 
@@ -271,5 +272,5 @@
   {/if}
   {#if hasChildren}<div bind:this={content} class={[`${prefix}-container`, semantics.classes.container]}
     style={inlineStyleText(semantics.styles.container)} data-ant-spin-part="container" inert={spinning}
-    aria-busy={spinning}>{#if typeof children === 'function'}{@render children()}{:else if typeof children !== 'boolean'}{children}{/if}</div>{/if}
+    aria-busy={spinning}><RenderContent value={children} /></div>{/if}
 </div>

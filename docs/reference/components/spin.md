@@ -39,8 +39,14 @@ default animation and any CSS animations or transitions inside the
 indicator. The owner of a custom Snippet manages its timers and SVG or
 JavaScript animation. Wrapper height follows its content.
 
-`description` accepts a string, number, or passive Snippet. `indicator` is
-a passive Snippet that replaces the four dots. It receives
+`description` and `children` accept scalars, Snippets, and nested readonly
+arrays. Entries render in order. An empty description array keeps the
+description slot, and `description={0}` renders zero beside the indicator.
+An explicitly supplied `children` value, including an empty array, selects the
+nested layout. [React content measurements](../../../tests/reference/ant-design-spin-content.json) ·
+[Browser and hydration tests](../../../tests/browser/spin/spin-content.spec.ts)
+
+`indicator` is a passive Snippet that replaces the four dots. It receives
 `{ percent, prefixCls, class, style }`. Existing Snippets without parameters
 keep working. The snippet’s style is CSS text for a native style attribute.
 Svelte applies the dot class and semantic style to a decorative
