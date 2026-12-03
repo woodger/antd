@@ -27,6 +27,7 @@
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
   import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { datePickerEnUS } from './date-picker.locale';
+  import { getRangePickerPlaceholder, mergeTimePickerLocale } from './picker-locale.engine';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
   import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
@@ -364,10 +365,7 @@
   retainPickerReplacementFocus(() => ({
     popup, panel: panelReplacement, count: multiplePanels ? 2 : 1, prefix
   }));
-  let periodPlaceholder = $derived(picker === 'week' ? lang.rangeWeekPlaceholder
-    : picker === 'quarter' ? lang.rangeQuarterPlaceholder
-    : picker === 'month' ? lang.rangeMonthPlaceholder
-    : picker === 'year' ? lang.rangeYearPlaceholder : lang.rangePlaceholder);
+  let periodPlaceholder = $derived(getRangePickerPlaceholder(lang, picker));
   let showCurrent = $derived(Boolean(showNow && (mode === 'date' || time && mode === 'time')));
   let hover = $state.raw<DateType | null>(null);
   let presetHover = $state.raw<RangePickerValue<DateType> | null>(null);
@@ -471,9 +469,11 @@
       return Array.isArray(time.placeholder)
         ? time.placeholder : [time.placeholder, time.placeholder];
     }
-    return locale?.timePickerLocale?.rangePlaceholder
-      ?? config.locale.datePicker?.timePickerLocale?.rangePlaceholder
-      ?? datePickerEnUS.timePickerLocale.rangePlaceholder;
+
+    const clock = mergeTimePickerLocale(
+      config.locale.datePicker?.timePickerLocale, locale?.timePickerLocale
+    );
+    return getRangePickerPlaceholder(lang, 'time', clock.rangePlaceholder);
   });
   let localClearConfig = $derived(time ? time.allowClear : allowClear);
   let providerClearConfig = $derived(time ? config.timePicker?.allowClear : config.datePicker?.allowClear);
@@ -1910,7 +1910,7 @@
       id: fieldId,
       name: name ?? field?.name,
       placeholder: time ? timePlaceholder?.[index]
-        : placeholder?.[index] ?? periodPlaceholder[index],
+        : placeholder?.[index] ?? periodPlaceholder?.[index],
       type: 'text',
       role: 'combobox',
       'aria-haspopup': 'dialog',

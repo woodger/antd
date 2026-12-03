@@ -43,6 +43,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Use the disabled text color for arrows on disabled Dropdown submenus.
 - Keep TreeSelect text boundaries when registering prefix and popup styles.
 - Use the mode's default format when a DatePicker or RangePicker locale format is empty.
+- Fall back to date placeholders when a localized calendar or time mode has no label.
 
 ## [0.1.5]
 

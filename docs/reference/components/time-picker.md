@@ -110,8 +110,12 @@ scroll event. Restoring that position leaves the time value unchanged with
 
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS
-switches to English. ConfigProvider.timePicker sets variant, class, style, icons,
-clear, and semantic configuration. A nested object replaces the parent.
+switches to English. After merging, an empty or missing time label uses the date
+label. When the time range's pair of placeholders is missing, it uses the date
+labels. An explicit empty `placeholder` hides the hint.
+
+ConfigProvider.timePicker sets variant, class, style, icons, clear, and semantic
+configuration. A nested object replaces the parent.
 ClassNames and styles support root, prefix, input, suffix, and popup root,
 content, item, footer, and container. A local callback receives raw props with
 resolved variant. Context follows both upstream TimePicker and SinglePicker

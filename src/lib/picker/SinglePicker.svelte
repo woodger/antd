@@ -19,6 +19,7 @@
   import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { createDatePickerEngine, pickerFormats, nextPickerPanelMode } from './date-picker.engine';
   import { datePickerEnUS } from './date-picker.locale';
+  import { getPickerPlaceholder, mergeTimePickerLocale } from './picker-locale.engine';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
   import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
@@ -398,14 +399,19 @@
   let suffixContent = $derived(time
     ? time.suffixIcon === undefined ? pickerConfig?.suffixIcon : time.suffixIcon
     : suffixIcon !== undefined ? suffixIcon : pickerConfig?.suffixIcon);
-  let placeholderText = $derived(time
-    ? attributes.placeholder ?? locale?.timePickerLocale?.placeholder
-      ?? config.locale.datePicker?.timePickerLocale?.placeholder
-      ?? datePickerEnUS.timePickerLocale.placeholder
-    : attributes.placeholder ?? (picker === 'week' ? actualLocale.weekPlaceholder
-      : picker === 'quarter' ? actualLocale.quarterPlaceholder
-      : picker === 'month' ? actualLocale.monthPlaceholder
-      : picker === 'year' ? actualLocale.yearPlaceholder : actualLocale.placeholder));
+  let placeholderText = $derived.by(() => {
+    if (attributes.placeholder != null) {
+      return attributes.placeholder;
+    }
+    if (!time) {
+      return getPickerPlaceholder(actualLocale, picker);
+    }
+
+    const clock = mergeTimePickerLocale(
+      config.locale.datePicker?.timePickerLocale, locale?.timePickerLocale
+    );
+    return getPickerPlaceholder(actualLocale, 'time', clock.placeholder);
+  });
   let displayText = $derived(hoverValue
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
   let escapeEditor = $state.raw<{ text: string; invalid: boolean; calendarText?: string; }>();

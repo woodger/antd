@@ -8768,6 +8768,20 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Two independent React captures cover 38 calendar and clock profiles with default, localized, long, masked, and callable formats. Empty locale format strings use the active mode's default for single and range fields, including date, datetime, week, month, quarter, and year. The browser replay confirms typed dates and both range endpoints and preserves the focused range input when a local format changes to an empty string. Calendar inputs reserve at least ten characters plus two. Measured Svelte widths match all five React width samples in the same Chromium viewport, including 179 px for a date and 348 px for a range. A first formatter callback forces readonly even when inputReadOnly=false. Live updates change the intrinsic width and rendered value while preserving the editor and focus. Strict hydration retains both server inputs, focus, and selection."
         },
         {
+          "id": "editor-locale-placeholder",
+          "title": "Locale placeholder fallback for calendar periods and time",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-locale.engine.ts",
+            "tests/reference/ant-design-picker-placeholder.json",
+            "tests/browser/fixtures/ant-design-picker-placeholder-capture.mjs",
+            "tests/browser/picker/picker-placeholder.spec.ts",
+            "tests/package/picker/picker-placeholder.ssr.test.ts"
+          ],
+          "note": "Two identical React 6.6.8 captures cover 16 profiles. After merging the locale, an empty period or time label and an absent range label fall back to the generic date label or pair. Missing generic range labels omit the placeholder attributes. An empty explicit placeholder remains effective. The Svelte browser comparison keeps the range editor and its focus during a locale update."
+        },
+        {
           "id": "editor-key-down",
           "title": "Editor onKeyDown and keyboard confirmation order",
           "state": "supported",

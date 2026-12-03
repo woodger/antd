@@ -1,0 +1,114 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "cases": [
+    {
+      "id": "week-empty-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "week-missing-range-label",
+      "initial": [
+        "From local date",
+        "To local date"
+      ]
+    },
+    {
+      "id": "month-empty-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "month-missing-range-label",
+      "initial": [
+        "From local date",
+        "To local date"
+      ]
+    },
+    {
+      "id": "quarter-empty-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "quarter-missing-range-label",
+      "initial": [
+        "From local date",
+        "To local date"
+      ]
+    },
+    {
+      "id": "year-empty-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "year-missing-range-label",
+      "initial": [
+        "From local date",
+        "To local date"
+      ]
+    },
+    {
+      "id": "year-explicit-empty-label",
+      "initial": [
+        ""
+      ]
+    },
+    {
+      "id": "year-explicit-range-label",
+      "initial": [
+        "",
+        "Choose end"
+      ]
+    },
+    {
+      "id": "date-missing-generic-range-label",
+      "initial": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "time-empty-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "time-undefined-label",
+      "initial": [
+        "Local date"
+      ]
+    },
+    {
+      "id": "time-inherited-label",
+      "initial": [
+        "Select time"
+      ]
+    },
+    {
+      "id": "time-undefined-range-label",
+      "initial": [
+        "From local date",
+        "To local date"
+      ]
+    },
+    {
+      "id": "year-range-locale-update",
+      "initial": [
+        "From year",
+        "To year"
+      ],
+      "update": [
+        "Start date",
+        "End date"
+      ]
+    }
+  ]
+}

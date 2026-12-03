@@ -289,7 +289,13 @@ endpoints. For example,
 `picker="month"` and `picker="year"` are supported on DatePicker
 and RangePicker. Their default formats are `YYYY-MM` and `YYYY`.
 Placeholders and formats come from their locale fields. Explicit
-`format` takes precedence. `showTime` is ignored in both modes.
+`format` and `placeholder` take precedence. After locale inheritance, an
+empty or missing period label uses the date label. When the period's pair
+of placeholders is missing, the range uses the date labels. An explicit
+empty `placeholder` hides the hint.
+[React placeholder measurements](../../../tests/reference/ant-design-picker-placeholder.json)
+
+`showTime` is ignored in both modes.
 `needConfirm` defaults to `false`, and explicit confirmation
 calls `onOk` before `onChange`. Period selection preserves hidden
 day and month with upstream Day.js clamping. For example, January
