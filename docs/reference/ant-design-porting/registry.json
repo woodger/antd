@@ -33627,6 +33627,23 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. The portalled glyph matches the inherited icon classes, the component close class, and the SVG artwork. The measured glyph is 18 px and the themed button is 28 px. Renaming the provider keeps the same popup, button, focused step and SVG. Enter reports step 1, and reopening checks the authored close icon and explicit anticon reset. Chromium also checks the custom glyph with prebuilt styles, and package SSR checks the CSP nonce before any Tour portal mounts."
         },
         {
+          "id": "popconfirm-icon-prefix",
+          "title": "Warning glyph and authored icon spacing in the active Popconfirm namespace",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/overlay-prefix.engine.ts",
+            "src/lib/vendor/popconfirm.css",
+            "tests/reference/ant-design-popconfirm-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-popconfirm-icon-prefix-capture.mjs",
+            "tests/browser/popconfirm/popconfirm-icon-prefix.spec.ts",
+            "tests/package/popconfirm/popconfirm-icon-prefix.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. The built-in exclamation-circle SVG follows the inherited icon prefix and uses the measured 18 px size and 12 px inline-end margin. A matching authored mark receives the same sizing and spacing, and a plain mark keeps its 26 px line height and 0 px margin. Renaming retains the popup, SVG and focus. The same action stays pending through a second rename and closes once after it resolves. The inherited default namespace can be reset explicitly. Svelte retains decorative numeric zero inside its icon slot. Package SSR checks custom classes and the CSP nonce, and Chromium checks isolated namespace styles and prebuilt sizing."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

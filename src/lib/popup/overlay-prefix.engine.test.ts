@@ -22,7 +22,9 @@ describe('Overlay prefix stylesheets', () => {
       expect(css).not.toMatch(/@keyframes|ant-(?:fade|zoom)|unique-container/);
       if (kind === 'popconfirm') {
         expect(css).toContain('.tenant-popconfirm.ant-popover');
-        expect(css).toContain('.tenant-popconfirm-message-icon .anticon');
+        expect(css).toContain(
+          '.tenant-popconfirm-message-icon:where(:not([data-popconfirm-icon-prefix])) .anticon'
+        );
         expect(css).not.toContain('.tenant-popover');
       }
       else {
@@ -40,4 +42,12 @@ describe('Overlay prefix stylesheets', () => {
         .not.toContain('</style');
     });
   }
+
+  it('scopes the canonical Popconfirm icon rule to the literal configured class', () => {
+    const css = getOverlayPrefixCss('popconfirm', 'ant-popconfirm', popconfirm, 'glyph.ant-popconfirm');
+
+    expect(css).toContain(':where([data-popconfirm-icon-prefix="glyph.ant-popconfirm"])');
+    expect(css).toContain('[class~="glyph.ant-popconfirm"]{font-size:var(--ant-font-size);');
+    expect(css).not.toContain('z-index:');
+  });
 });

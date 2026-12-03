@@ -68,10 +68,14 @@ disables the card. The title supplies the dialog name and the
 description supplies its accessible description.
 [Rendering arrays and retaining content](popover.md#title-and-content)
 `icon` accepts decorative Button content, including nested readonly arrays
-of strings, numbers, and Svelte Snippets. `undefined` keeps the warning sign.
-`null`, `false`, and
-the empty string remove the slot. `children` contains one main DOM node,
-usually a Button. Its attributes and handlers are preserved.
+of strings, numbers, and Svelte Snippets. `undefined` renders the upstream
+filled exclamation circle with the nearest `ConfigProvider.iconPrefixCls`.
+The active icon class receives the themed font size, line height, and inline
+end margin. Authored icons supply their own classes. The slot renders numeric
+zero and hides its content from assistive technology. `null`, `false`, and the
+empty string remove the slot. `children` contains one main DOM node, usually a
+Button. Its attributes and handlers are preserved.
+[React icon measurements](../../../tests/reference/ant-design-popconfirm-icon-prefix.json)
 
 Popover provides click and native button Enter and Space opening,
 the 12 Tooltip placements, `arrow`, and `autoAdjustOverflow`. Cancel

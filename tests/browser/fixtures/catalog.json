@@ -615,6 +615,11 @@
     "root": "popconfirm-action-content-fixture"
   },
   {
+    "id": "popconfirm-icon-prefix",
+    "module": "./PopconfirmIconPrefixFixtures.svelte",
+    "root": "popconfirm-icon-prefix-fixture"
+  },
+  {
     "id": "popconfirm-action-links",
     "module": "./PopconfirmActionLinksFixture.svelte",
     "root": "popconfirm-action-links-fixture"

@@ -13,6 +13,8 @@
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { statusIcons } from '../icon/status-icons';
   import prefixTemplate from '../vendor/popconfirm-prefix.css.js';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -20,7 +22,6 @@
   import type { PopoverRef } from '../popover/popover.types';
   import Popover from '../popover/Popover.svelte';
   import Button from '../button/Button.svelte';
-  import Icon from '../icon/Icon.svelte';
 
   type ActionElement = HTMLButtonElement | HTMLAnchorElement;
   type ActionClick<Target extends ActionElement = ActionElement> =
@@ -69,10 +70,15 @@
 
   const config = useConfig();
   let prefix = $derived(config.getPrefixCls('popconfirm', prefixCls));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const customIconPrefix = $derived(iconPrefix === defaultIconPrefix ? undefined : iconPrefix);
+  const warningClass = $derived(prefixedIconClass(iconPrefix, 'exclamation-circle'));
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(
-    runtimeStyles && getOverlayPrefixCss('popconfirm', prefix, prefixTemplate)
+  const prefixCss = $derived(
+    runtimeStyles && getOverlayPrefixCss('popconfirm', prefix, prefixTemplate, iconPrefix)
   );
+  const prefixScope = $derived(`popconfirm-prefix:${prefix}`
+    + (customIconPrefix === undefined ? '' : `:${customIconPrefix}`));
   let resolvedTrigger = $derived(trigger || config.popconfirm?.trigger || 'click');
   let enterDelay = $derived(mouseEnterDelay ?? config.popconfirm?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.popconfirm?.mouseLeaveDelay ?? 0.1);
@@ -305,19 +311,40 @@
     margin-inline-start: 0;
     white-space: normal;
   }
-  .anticon { display: inline-flex; }
+  [data-ant-popconfirm-warning] {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: -0.125em;
+    /* Keep the built-in glyph sized when using a custom namespace with prebuilt CSS. */
+    font-size: var(--ant-font-size);
+    line-height: 1;
+    margin-inline-end: var(--ant-margin-xs);
+  }
+  [data-ant-popconfirm-warning] > svg {
+    display: inline-block;
+    vertical-align: inherit;
+  }
   [data-ant-popconfirm-error] {
     margin: 8px 0 0;
     color: var(--ant-color-error);
   }
 </style>
 
+{#snippet warningIcon()}
+  <span data-ant-popconfirm-warning class={warningClass}><svg
+    viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor"
+    data-icon="exclamation-circle" focusable="false"><path
+      d={statusIcons['exclamation-circle-filled']}
+    /></svg></span>
+{/snippet}
+
 {#snippet content()}
   <div bind:this={overlay} data-ant-popconfirm-content="" class={`${rendered.prefix}-inner-content`} tabindex="-1">
     <div class={`${rendered.prefix}-message`}>
       {#if showIcon}<span class={[`${rendered.prefix}-message-icon`, rendered.semantics.classNames.icon]}
-        style={rendered.semantics.styles.icon} aria-hidden="true"><span class="anticon">{#if rendered.icon === undefined}<Icon name="warning" />
-        {:else}<RenderContent value={rendered.icon} />{/if}</span></span>{/if}
+        data-popconfirm-icon-prefix={customIconPrefix} style={rendered.semantics.styles.icon}
+        aria-hidden="true">{#if rendered.icon === undefined}{@render warningIcon()}
+        {:else}<RenderContent value={rendered.icon} />{/if}</span>{/if}
       <div data-ant-popconfirm-message-text="" class={`${rendered.prefix}-message-text`}>
         <div id={titleId} class={[`${rendered.prefix}-title`, rendered.semantics.classNames.title]}
           style={rendered.semantics.styles.title}><RenderContent value={rendered.title} /></div>
@@ -340,7 +367,7 @@
   </div>
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popconfirm-prefix:${prefix}`} />{/if}<Popover content={hasTitle ? content : undefined} bind:ref bind:open={() => visible, request}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={hasTitle ? content : undefined} bind:ref bind:open={() => visible, request}
   trigger={resolvedDisabled ? [] : resolvedTrigger} mouseEnterDelay={enterDelay} mouseLeaveDelay={leaveDelay}
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}
