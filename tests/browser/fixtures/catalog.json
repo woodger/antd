@@ -147,6 +147,11 @@
     "root": "table-icon-prefix-fixture"
   },
   {
+    "id": "pagination-icon-prefix",
+    "module": "./PaginationIconPrefixFixtures.svelte",
+    "root": "pagination-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",

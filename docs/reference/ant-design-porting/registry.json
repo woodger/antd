@@ -33475,6 +33475,24 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles give identical measurements across canonical, provider, and local Table component prefixes. The five Table glyphs match the measured artwork, classes, sizes, and colors. Sibling and nested namespaces, empty inheritance, and explicit resets remain independent. Two live updates keep the external filter popup, search glyph, focused editor, backward text selection, and draft option. Sorting and filter confirmation deliver one action each, and authored icons retain their classes. SSR checks glyph classes and the inherited CSP nonce. Native buttons and unthemed CSS sort arrows retain their contracts."
         },
         {
+          "id": "pagination-icon-prefix",
+          "title": "Inherited icon namespaces for standalone and delegated paging controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/PaginationIcon.svelte",
+            "src/lib/pagination/PaginationJumpIcon.svelte",
+            "src/lib/pagination/PaginationControl.svelte",
+            "src/lib/transfer/TransferPagination.svelte",
+            "tests/reference/ant-design-pagination-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-pagination-icon-prefix-capture.mjs",
+            "tests/browser/pagination/pagination-icon-prefix.spec.ts",
+            "tests/package/pagination/pagination-icon-prefix.ssr.test.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Single and double arrows and the ellipsis match the measured shapes and namespaces. The ellipsis uses sizeLG under both runtime and prebuilt styles, and the jump arrow and ellipsis retain the hover and keyboard focus states. Simple Pagination, Table, and Transfer inherit the icon prefix from their providers. Empty and explicit default scopes, live updates, focused quick-jumper draft and selection, native paging callbacks, and authored icons are checked in Chromium. SSR verifies glyph classes and CSP nonces on icon resets."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

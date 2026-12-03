@@ -8,9 +8,10 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getPaginationState, getPageSizeOptions } from '../pagination/pagination.engine';
+  import PaginationIcon from '../pagination/PaginationIcon.svelte';
+  import PaginationJumpIcon from '../pagination/PaginationJumpIcon.svelte';
   import { transferPaginationItems } from './transfer.engine';
   import { ruRU } from '../types';
-  import Icon from '../icon/Icon.svelte';
   import Select from '../select/Select.svelte';
 
   let { current, pageSize, total, simple, showSizeChanger, showLessItems, disabled, onChange,
@@ -26,6 +27,7 @@
     class?: string;
   } = $props();
   const config = useConfig();
+  const rtl = $derived(config.direction === 'rtl');
   let prefix = $derived(config.getPrefixCls('pagination'));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
@@ -113,12 +115,12 @@
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`transfer-pagination-prefix:${prefix}:${rootPrefix}`} />{/if}<ul data-ant-pagination-prefix={prefix} data-ant-pagination-root-prefix={rootPrefix} class={[`${prefix} ant-pagination-css-var ${prefix}-small ${prefix}-mini`,
     componentTheme.className,
     simple && `${prefix}-simple`,
-    disabled && `${prefix}-disabled`, config.direction === 'rtl' && `${prefix}-rtl`,
+    disabled && `${prefix}-disabled`, rtl && `${prefix}-rtl`,
     className]} style={componentTheme.style} aria-label={strings.label}>
   <li class={[`${prefix}-prev`, (disabled || current <= 1) && `${prefix}-disabled`]}>
     <button type="button" class={`${prefix}-item-link`} aria-label={strings.previous}
       disabled={disabled || current <= 1} onclick={() => change(current - 1)}>
-      <Icon name={config.direction === 'rtl' ? 'right' : 'left'} />
+      <PaginationIcon name={rtl ? 'right' : 'left'} />
     </button>
   </li>
   {#if simple}
@@ -140,10 +142,12 @@
         </li>
       {:else}
         <li class={page === 'jump-prev' ? `${prefix}-jump-prev` : `${prefix}-jump-next`}>
-          <button type="button" class="jump-button" {disabled}
+          <button type="button" class={`${prefix}-item-link jump-button`} {disabled}
             aria-label={page === 'jump-prev' ? strings.jumpPrevious : strings.jumpNext}
             onclick={() => change(current + (page === 'jump-prev' ? -1 : 1)
-              * (showLessItems ? 3 : 5))}><span aria-hidden="true">•••</span></button>
+              * (showLessItems ? 3 : 5))}>
+            <PaginationJumpIcon direction={(page === 'jump-prev') !== rtl ? 'left' : 'right'} {prefix} />
+          </button>
         </li>
       {/if}
     {/each}
@@ -152,7 +156,7 @@
       (disabled || current >= paginationState.pageCount) && `${prefix}-disabled`]}>
     <button type="button" class={`${prefix}-item-link`} aria-label={strings.next}
       disabled={disabled || current >= paginationState.pageCount} onclick={() => change(current + 1)}>
-      <Icon name={config.direction === 'rtl' ? 'left' : 'right'} />
+      <PaginationIcon name={rtl ? 'left' : 'right'} />
     </button>
   </li>
   {#if showSizeChanger}

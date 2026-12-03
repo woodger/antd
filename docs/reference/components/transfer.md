@@ -100,6 +100,7 @@ supported. An explicit `pageSize` sets the controlled page size. Select
 current and invert act on the current page. Select all acts on all
 enabled rows in the results. Empty results reset the page and local
 page size. Temporarily disabling pagination preserves the current page.
+Paging arrows and ellipses follow `ConfigProvider.iconPrefixCls`.
 `oneWay` allows moves only to the right. Removal and remove current or
 all leave disabled rows in place. `showSelectAll=false` hides header
 controls while retaining the count.
