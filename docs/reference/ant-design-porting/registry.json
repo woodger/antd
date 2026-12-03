@@ -21025,6 +21025,22 @@
           "note": "Title/extra/cover/actions, Meta и children Card/Grid используют RenderEmptyContent. Body следует source child count: ноль и пустая строка учитываются, массив пустых детей не создаёт body. Очистка body сбрасывает его наблюдаемое состояние Grid. Два UMD-профиля проверяют стили, ноль, отсутствие body, Skeleton, реактивные слоты, дочерние Tabs и действия, редактирование и сохранение DOM/фокуса. Пакетный SSR проверяет Card/Meta/Grid и прохождение подписей в Tabs."
         },
         {
+          "id": "action-icon-prefix",
+          "title": "Inherited icon namespace for authored Card actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/card/Card.svelte",
+            "src/lib/card/card-prefix.engine.ts",
+            "tests/reference/ant-design-card-action-icons.json",
+            "tests/browser/fixtures/ant-design-card-action-icon-capture.mjs",
+            "tests/browser/card/card-action-icon.spec.ts",
+            "tests/package/card/card-prefix.ssr.test.ts",
+            "docs/reference/components/card.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 UMD measurements at revision 984592267de88fbf9cdaecc96a56629e721c709d cover full action width, token sizes, hover color, native focus and one keyboard activation for canonical LTR and local RTL. Changing glyph to moved keeps the old glyph-only action full width in React's live document. A fresh moved document gives the previous action intrinsic width and the default description color. Svelte updates the owned rules to match the fresh destination. Nested owners, independent link styling, prebuilt rules and the SSR nonce are covered separately."
+        },
+        {
           "id": "compound-members",
           "title": "Card.Grid, Card.Meta",
           "state": "supported",

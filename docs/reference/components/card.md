@@ -27,6 +27,17 @@ with equal shares of the width. Use native buttons and links for interactive
 action content. Hoverable changes styling and leaves the container's role
 and keyboard behavior alone.
 
+An action whose outer element carries the active `ConfigProvider.iconPrefixCls`
+uses the Card font size and line height, fills its action cell and changes color
+on hover. Updating the namespace preserves the focused control and activation
+callback. The styles apply to each Card's own actions, including inside a nested
+provider. With `zeroRuntime`, supply prebuilt rules for a custom icon namespace.
+
+The React 6.6.8 measurement preserves the styles of the old action class after
+a live namespace change. Starting the same Card in a fresh document with the
+new namespace clears those styles. Svelte follows the fresh-document result
+when the namespace changes. [React measurements](../../../tests/reference/ant-design-card-action-icons.json)
+
 An empty Card omits its body. Zero and an empty string count as children.
 Arrays containing only booleans, nullish values, and empty arrays omit the body.
 Loading replaces children with an active Skeleton

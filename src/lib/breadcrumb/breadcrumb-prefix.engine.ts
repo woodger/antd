@@ -1,27 +1,10 @@
 // Preserves the canonical tokens while scoping link and icon rules to their active namespaces.
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { defaultIconPrefix, iconClassSelector, selectScopedIconRules } from '../icon/icon-prefix.engine';
 import template from '../vendor/breadcrumb-prefix.css.js';
 
 const defaultIconScope = ':where(:not([data-ant-breadcrumb-icon-prefix]))';
 const selector = /\.ant-breadcrumb([-\w]*)|"( ?)ant-breadcrumb"|:where\(:not\(\[data-ant-breadcrumb-icon-prefix\]\)\)|\.anticon(?![-\w])/g;
-const iconRules = selectIconRules(template);
-
-/** The flat recipe shares one declaration for icon and bare SVG siblings. */
-function selectIconRules(css: string): string {
-  const rules: string[] = [];
-  for (const line of css.split('\n')) {
-    if (!line.includes(defaultIconScope)) {
-      continue;
-    }
-
-    const boundary = line.indexOf('{');
-    const selectors = line.slice(0, boundary).split(',');
-    const scopedSelectors = selectors.filter(selector => selector.includes(defaultIconScope));
-    rules.push(scopedSelectors.join(',') + line.slice(boundary));
-  }
-
-  return rules.join('\n');
-}
+const iconRules = selectScopedIconRules(template, defaultIconScope);
 
 /** Uses one substitution pass so a configured class cannot be reinterpreted as a source selector. */
 function localizeBreadcrumbRules(rules: string, prefix: string, iconPrefix = defaultIconPrefix) {

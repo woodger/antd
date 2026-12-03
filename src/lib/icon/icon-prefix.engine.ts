@@ -11,6 +11,23 @@ export function iconClassSelector(className: string): string {
   return `[class~=${JSON.stringify(className)}]`;
 }
 
+/** Selects the marked selector branches from flat generated rules with simple selector lists. */
+export function selectScopedIconRules(css: string, scope: string): string {
+  const rules: string[] = [];
+  for (const line of css.split('\n')) {
+    if (!line.includes(scope)) {
+      continue;
+    }
+
+    const boundary = line.indexOf('{');
+    const selectors = line.slice(0, boundary).split(',');
+    const scopedSelectors = selectors.filter(selector => selector.includes(scope));
+    rules.push(scopedSelectors.join(',') + line.slice(boundary));
+  }
+
+  return rules.join('\n');
+}
+
 /** Prepares the flat status component stylesheet and its icon-dependent rules. */
 export function createStatusPrefixStyles(
   template: string,

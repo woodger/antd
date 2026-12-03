@@ -955,6 +955,11 @@
     "root": "card-fixture"
   },
   {
+    "id": "card-action-icons",
+    "module": "./CardActionIconFixtures.svelte",
+    "root": "card-action-icon-fixture"
+  },
+  {
     "id": "card-theme",
     "module": "./CardThemeFixtures.svelte",
     "root": "card-theme-fixture"

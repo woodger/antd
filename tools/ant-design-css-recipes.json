@@ -663,6 +663,10 @@
       {
         "pattern": "\\.ant-card(?![-\\w])",
         "replacement": ".ant-card:where(.ant-card-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-card:where\\(\\.ant-card-css-var\\)) (?=\\.ant-card-actions.*\\.anticon(?:$|[^\\w-]))",
+        "replacement": "$1:where(:not([data-ant-card-icon-prefix])) >"
       }
     ],
     "keyframes": [],
@@ -684,6 +688,10 @@
       {
         "pattern": "\\.ant-card(?![-\\w])",
         "replacement": ".ant-card:where(.ant-card-css-var)"
+      },
+      {
+        "pattern": "^(\\.ant-card:where\\(\\.ant-card-css-var\\)) (?=\\.ant-card-actions.*\\.anticon(?:$|[^\\w-]))",
+        "replacement": "$1:where(:not([data-ant-card-icon-prefix])) >"
       }
     ],
     "keyframes": [],
