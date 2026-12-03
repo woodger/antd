@@ -144,7 +144,8 @@ the clear icons in Input and TextArea, the visibility toggle in
 Input.Password, the search icon in Input.Search, InputNumber steppers,
 Button loading icons, and Form feedback and label tooltip icons. It sets
 the status and dismiss icons in Alert, the status indicators in Progress,
-and the regular status icons in Result.
+the regular status icons in Result, and the built-in edit and copy icons
+in Typography.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -163,7 +164,8 @@ the provider's CSP nonce. Button, Progress, and Result apply their icon
 size tokens to the configured namespace. In a tiny Progress tooltip, the
 icon uses the tooltip's text styling. [Selection control measurements](../../tests/reference/ant-design-selection-icon-prefix.json) ·
 [Form control measurements](../../tests/reference/ant-design-form-icon-prefix.json) ·
-[Status icon measurements](../../tests/reference/ant-design-status-icon-prefix.json)
+[Status icon measurements](../../tests/reference/ant-design-status-icon-prefix.json) ·
+[Typography icon measurements](../../tests/reference/ant-design-typography-icon-prefix.json)
 
 ## Style nonce
 

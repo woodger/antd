@@ -33439,6 +33439,21 @@
           "note": "Repeated Ant Design 6.6.8 captures cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. Alert status and dismiss glyphs preserve their sizes, hover color, and disabled pointer behavior. Progress line, step, circle, and dashboard glyphs use their measured sizes and colors. A tiny dark Progress tooltip retains its visible named icon when the namespace changes, and the focused Alert close button keeps its node and focus. Result glyphs and authored content marked with the active namespace use the configured size. The exception illustrations retain their own markup. SSR verifies icon classes and the inherited CSP nonce on component rules."
         },
         {
+          "id": "typography-icon-prefix",
+          "title": "Inherited icon namespaces for Typography actions and editing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyIcon.svelte",
+            "tests/reference/ant-design-typography-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-typography-icon-prefix-capture.mjs",
+            "tests/browser/typography/typography-icon-prefix.spec.ts",
+            "tests/package/typography/typography-icon-prefix.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover canonical and custom component prefixes, nested overrides, empty-string inheritance, and an explicit anticon reset. All five built-in action glyphs use the icon namespace independently of the editor prefix. Renaming it preserves the pending copy button, spinner, and open tooltip, as well as the active editor node, focus, draft, and backward selection. The copy writes the measured text to the real clipboard and shows its success icon until the reset. Authored icons keep their classes. Chromium checks the native reduced-motion duration with runtime and prebuilt styles, and SSR checks inherited CSP nonces on icon styles."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

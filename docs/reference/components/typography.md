@@ -113,6 +113,12 @@ headings, decorations, ellipsis, actions, and the separate editor root.
 Changing it preserves DOM, drafts, selection, focus, and copy state. The
 theme variable namespace and nested Tooltip prefix remain independent.
 
+The built-in edit, confirm, copy, loading, and copied icons inherit
+`ConfigProvider.iconPrefixCls`. An icon prefix change updates a pending
+copy and an active editor in place. Authored icons keep their own classes,
+and the default confirmation icon keeps its component class for positioning.
+[React measurements](../../../tests/reference/ant-design-typography-icon-prefix.json)
+
 `theme.components.Typography` applies `titleMarginTop`, `titleMarginBottom`,
 alias overrides, and algorithms to regular text and the editor. Global
 tokens, nested, reset, and sibling scopes, and a separate CSS variable
