@@ -4,13 +4,15 @@
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from './icon-prefix.engine';
   import {
-    calendarIconPath, checkIconPath, clockCircleIconPaths, rightIconPath, swapRightIconPath
+    calendarIconPath, checkIconPath, clockCircleIconPaths, leftIconPath,
+    rightIconPath, swapRightIconPath
   } from './outline-icon-paths';
 
   const paths = {
     calendar: [calendarIconPath],
     check: [checkIconPath],
     'clock-circle': clockCircleIconPaths,
+    left: [leftIconPath],
     right: [rightIconPath],
     'swap-right': [swapRightIconPath]
   };

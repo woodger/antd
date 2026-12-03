@@ -173,6 +173,11 @@ their built-in artwork, as in Ant Design 6.6.8. Image semantic resolvers receive
 that effective record. Use `closeIcon` to customize the close control and
 `actionsRender` to customize the toolbar. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
 
+The built-in close, navigation, zoom, rotation, and flip icons use
+`ConfigProvider.iconPrefixCls`. In RTL, the navigation controls swap their
+left and right glyphs. Updating the namespace keeps the open viewer and the
+focused control. [Icon measurements](../../../tests/reference/ant-design-image-viewer-icons.json)
+
 The preview supports themes, RTL, Russian and English accessible labels, and
 reduced motion. The image recipe extracts 58 rules and four progress keyframes.
 Icons come from Ant Design Icons SVG 4.6.0 with the existing MIT license.

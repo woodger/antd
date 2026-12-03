@@ -170,6 +170,7 @@ Collapse uses it for its default arrow. Steps uses it for finish, error,
 and collapsed-range icons.
 DatePicker and TimePicker use it for their suffix and clear icons, along with
 the range separators and the remove icons in multiple selection.
+Image and PreviewGroup use it for their built-in preview controls.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -209,7 +210,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Message and Notification icon measurements](../../tests/reference/ant-design-feedback-icon-prefix.json) ·
 [Collapse and Steps icon measurements](../../tests/reference/ant-design-navigation-icon-prefix.json) ·
 [Date and time picker icon measurements](../../tests/reference/ant-design-picker-icon-prefix.json) ·
-[Mentions clear and loading measurements](../../tests/reference/ant-design-mentions-loading.json)
+[Mentions clear and loading measurements](../../tests/reference/ant-design-mentions-loading.json) ·
+[Image preview icon measurements](../../tests/reference/ant-design-image-viewer-icons.json)
 
 ## Style nonce
 

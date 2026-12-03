@@ -22255,6 +22255,23 @@
           "note": "Twelve Ant Design 6.6.8 UMD cases establish the actionsRender info.icons buttons, render order, zoom bounds, group navigation and RTL glyphs. Svelte exposes the same controls as snippets, with previous and next available for groups of at least two images. The effective preview supplies built-in artwork. Top-level group icons replace that artwork in child-opened preview=false mode, with omitted, explicit undefined and partial records handled as in the source. Built-in navigation uses prev/next without deprecated left/right aliases."
         },
         {
+          "id": "preview-icon-prefix",
+          "title": "Inherited icon namespace for Image and PreviewGroup controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImagePreviewIcon.svelte",
+            "src/lib/image/ImagePreviewIcons.svelte",
+            "src/lib/icon/OutlinedIcon.svelte",
+            "tests/reference/ant-design-image-viewer-icons.json",
+            "tests/browser/fixtures/ant-design-image-viewer-icons-capture.mjs",
+            "tests/browser/image/image-viewer-icons.spec.ts",
+            "tests/package/image/image-action-icons.ssr.test.ts",
+            "docs/reference/components/image.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover a canonical LTR viewer and a globally prefixed RTL viewer. The nine built-in controls use 18 px glyphs in the default theme. Both viewers swap arrows in RTL and rotate the vertical flip artwork by one quarter turn. Updating iconPrefixCls in the open portal retains the viewer, the focused zoom button and its SVG. Next emits the same index change. The nested Image restores anticon explicitly and renders its authored close icon. The canonical viewer also matches with prebuilt CSS."
+        },
+        {
           "id": "preview-metadata",
           "title": "Preview source and alternative text",
           "state": "supported",

@@ -1326,6 +1326,11 @@
     "root": "image-group-fixture"
   },
   {
+    "id": "image-viewer-icons",
+    "module": "./ImageViewerIconsFixtures.svelte",
+    "root": "image-viewer-icons-fixture"
+  },
+  {
     "id": "input-features",
     "module": "./InputFeaturesFixtures.svelte",
     "root": "input-features-fixture"
