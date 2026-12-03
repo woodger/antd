@@ -33580,6 +33580,23 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Text, picture, picture-card, and picture-circle report the same artwork, icon sizes, colors, and vertical alignment after a provider update. Dragger applies the inherited namespace to authored glyphs and respects its disabled color. The live file keeps the same request, loading SVG, row, input, and focused action, then completes with the same callback sequence. Chromium also checks a literal icon class with punctuation, sibling scope isolation, and one slower spinner under reduced motion with prebuilt styles. SSR checks both default and custom glyphs and the provider's CSP nonce."
         },
         {
+          "id": "float-button-icon-prefix",
+          "title": "Inherited icon namespace and icon-only sizing for FloatButton, Group, and BackTop",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/FloatButton.svelte",
+            "src/lib/float-button/FloatButtonIcon.svelte",
+            "src/lib/float-button/float-button-prefix.engine.ts",
+            "tests/reference/ant-design-float-button-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-float-button-icon-prefix-capture.mjs",
+            "tests/browser/float-button/float-button-icon-prefix.spec.ts",
+            "tests/package/float-button/float-button-icon-prefix.ssr.test.ts",
+            "docs/reference/components/float-button.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. FileText, Close, and BackTop match the glyph classes and artwork. The selected namespace receives the themed 27 px size on icon-only buttons, and authored icons with text measure 14 px. Renaming the provider keeps the open group, focus, BackTop button, and the scroll progress at 0.36turn. Enter closes the group and BackTop scrolls the target to zero. Chromium checks sibling scope isolation with a literal punctuated prefix. Package SSR checks the default reset and CSP nonce on the sizing rule."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

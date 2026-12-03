@@ -1051,6 +1051,11 @@
     "root": "float-button-prefix-fixture"
   },
   {
+    "id": "float-button-icon-prefix",
+    "module": "./FloatButtonIconPrefixFixtures.svelte",
+    "root": "float-button-icon-prefix-fixture"
+  },
+  {
     "id": "float-button-theme",
     "module": "./FloatButtonThemeFixtures.svelte",
     "root": "float-button-theme-fixture"

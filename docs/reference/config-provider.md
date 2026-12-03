@@ -154,7 +154,9 @@ uses it for the overflow, add, and remove icons. Tree uses it for
 switchers, loading indicators, and drag handles. It also applies to
 the file and folder icons in DirectoryTree and the switchers in TreeSelect.
 Upload uses it for file, loading, and action icons. Dragger styles
-authored glyphs in that namespace.
+authored glyphs in that namespace. It also sets the namespace for FloatButton,
+FloatButton.Group, and FloatButton.BackTop icons and the sizing of authored
+glyphs in their icon-only buttons.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -182,7 +184,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Menu and Dropdown icon measurements](../../tests/reference/ant-design-menu-icon-prefix.json) ·
 [Tabs edit icon measurements](../../tests/reference/ant-design-tabs-edit-icon-prefix.json) ·
 [Tree icon measurements](../../tests/reference/ant-design-tree-icon-prefix.json) ·
-[Upload icon measurements](../../tests/reference/ant-design-upload-icon-prefix.json)
+[Upload icon measurements](../../tests/reference/ant-design-upload-icon-prefix.json) ·
+[FloatButton icon measurements](../../tests/reference/ant-design-float-button-icon-prefix.json)
 
 ## Style nonce
 

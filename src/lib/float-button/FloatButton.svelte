@@ -6,6 +6,7 @@
   import FloatButtonIcon from './FloatButtonIcon.svelte';
   import { buttonHasContent, buttonText } from '../button/button.engine';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { useFloatButton } from './float-button-context';
@@ -44,8 +45,16 @@
     ? group.prefixCls : config.getPrefixCls('float-btn', customizePrefixCls));
   let rootPrefixCls = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
-  const hasCustomPrefix = $derived(prefixCls !== 'ant-float-btn' || rootPrefixCls !== 'ant');
-  let prefixCss = $derived(runtimeStyles && getFloatButtonPrefixCss(prefixCls, rootPrefixCls));
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
+  const hasCustomPrefix = $derived(
+    prefixCls !== 'ant-float-btn' || rootPrefixCls !== 'ant' || iconPrefix !== undefined
+  );
+  const prefixCss = $derived(
+    runtimeStyles && getFloatButtonPrefixCss(prefixCls, rootPrefixCls, iconPrefix)
+  );
+  const prefixScope = $derived(`float-button-prefix:${prefixCls}:${rootPrefixCls}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   let actualShape = $derived(group?.shape || shape);
   let individual = $derived(group?.individual ?? true);
   let actualIcon = $derived(!buttonHasContent(content) && !icon ? defaultIcon : icon);
@@ -152,6 +161,7 @@
     data-ant-float-root
     data-ant-float-prefix={hasCustomPrefix ? prefixCls : undefined}
     data-ant-float-global={hasCustomPrefix ? rootPrefixCls : undefined}
+    data-ant-float-icon-prefix={iconPrefix}
     _themeStyle={buttonThemeStyle}
     class={[
         `${prefixCls} ant-float-btn-css-var`,
@@ -170,5 +180,5 @@
       )}
     classNames={combinedClasses} styles={combinedStyles} {style} bind:nativeElement />
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`float-button-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}{#if tooltipProps}<Tooltip {...tooltipProps} style={[group
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}{#if tooltipProps}<Tooltip {...tooltipProps} style={[group
     && 'display:contents', tooltipProps.style].filter(Boolean).join(';')}>{@render node()}</Tooltip>{:else}{@render node()}{/if}
