@@ -12823,6 +12823,18 @@
           "note": "Four twice-repeated React and prior Svelte observations cover mouse and Enter selection when onChange replaces the options, prefix and callback or removes the textarea. The original callback runs after onChange with the original option and prefix. When the editor remains mounted, the text, focus and caret match React."
         },
         {
+          "id": "native-multiline-edits",
+          "title": "Native multiline input and change notifications",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/Mentions.svelte",
+            "tests/browser/mentions/mentions-count.spec.ts",
+            "docs/reference/components/mentions.md"
+          ],
+          "note": "One multiline edit reports one onChange, matching the published Ant Design 6.6.8. Svelte forwards every oninput in its existing change-before-input order for a new value. A repeated browser report uses the first formatting result. A controlled rejection leaves the owner value intact and allows the same draft to be proposed on the next attempt. Composition completion retains its existing callback path."
+        },
+        {
           "id": "editor-hydration",
           "title": "Textarea hydration, first edit, and native form reset",
           "state": "supported",

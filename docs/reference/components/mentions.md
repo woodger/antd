@@ -215,6 +215,10 @@ insertion and clearing operate on the full string.
 composition completion retains the normal `onChange` order of input
 events.
 
+A multiline insertion reports `onChange` once for the resulting text.
+Every native input still reaches `oninput`. An owner can reject the value
+and receive the same proposed edit again on the next attempt.
+
 With `count.show`, the editor and counter sit inside
 `rc-textarea-affix-wrapper`. Toggling the counter replaces the textarea
 and preserves its value. Replacement closes suggestions and removes

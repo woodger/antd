@@ -224,6 +224,7 @@
   let mounted = $state(false);
   let root = $state<HTMLDivElement>();
   let editor = $state<HTMLTextAreaElement>();
+  let nativeEdit: { element: HTMLTextAreaElement; raw: string; value: string; } | undefined;
   let mirror = $state<HTMLDivElement>();
   let prefixElement = $state<HTMLSpanElement>();
   let anchor = $state<HTMLSpanElement>();
@@ -295,6 +296,7 @@
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
         .join(' ') || undefined,
+      onbeforeinput: handleBeforeInput,
       oninput: publishEditorInput,
       onkeydown: handleKeydown,
       onkeyup: handleKeyup,
@@ -560,6 +562,12 @@
     onChange?.(next);
   }
 
+  function handleBeforeInput(event: EditorEvent<InputEvent>) {
+    // A controlled owner may reject the previous edit and receive the same draft again.
+    nativeEdit = undefined;
+    attributes.onbeforeinput?.(event);
+  }
+
   function publishEditorInput(event: EditorEvent) {
     if (blocked || readonly) {
       return;
@@ -567,13 +575,27 @@
 
     const element = event.currentTarget;
     const raw = element.value;
+    const input = event.type === 'input';
+    const trusted = input && event.isTrusted;
+    const unchanged = trusted && raw === text;
+    // A multiline insertion can report the draft or the owner's restored value more than once.
+    const repeated = trusted && !unchanged && nativeEdit?.element === element
+      && nativeEdit.raw === raw ? nativeEdit : undefined;
+    const reportChange = !unchanged && !repeated;
     const isComposing = composing || 'isComposing' in event && event.isComposing === true;
-    const next = inputExceedValue(raw, count, isComposing);
+    const next = reportChange ? inputExceedValue(raw, count, isComposing) : repeated?.value ?? raw;
     const selection = raw !== next ? { start: element.selectionStart, end: element.selectionEnd }
       : undefined;
 
-    change(next);
-    if (event.type === 'input') oninput?.(event);
+    if (reportChange) {
+      if (trusted) {
+        nativeEdit = { element, raw, value: next };
+      }
+      change(next);
+    }
+    if (input) {
+      oninput?.(event);
+    }
 
     void tick().then(() => {
       if (!alive || editor !== element || !element.isConnected) {
@@ -589,12 +611,14 @@
   }
 
   function handleCompositionStart(event: EditorEvent<CompositionEvent>) {
+    nativeEdit = undefined;
     composing = true;
     onCompositionStart?.(event);
     oncompositionstart?.(event);
   }
 
   function handleCompositionEnd(event: EditorEvent<CompositionEvent>) {
+    nativeEdit = undefined;
     composing = false;
     if (count) {
       publishEditorInput(event);

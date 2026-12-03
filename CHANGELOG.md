@@ -57,6 +57,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep TreeSelect text boundaries when registering prefix and popup styles.
 - Use the mode's default format when a DatePicker or RangePicker locale format is empty.
 - Fall back to date placeholders when a localized calendar or time mode has no label.
+- Report one Mentions change per multiline edit and forward every native input event.
 
 ## [0.1.5]
 
