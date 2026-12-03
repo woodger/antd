@@ -91,8 +91,11 @@ focus before the next frame or holding `open={true}` keeps the draft open.
 
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
-selects the nearest allowed unit 300 ms after scrolling. Programmatic
-alignment leaves user input untouched. Selection changes and panel removal
+selects the nearest allowed unit 300 ms after manual scrolling. Aligning
+columns on open or after a `pickerValue` change leaves the editor and its
+draft unchanged. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
+
+Selection changes and panel removal
 clear animation frames, scroll listeners, and delayed callbacks. Closing
 cancels a pending scroll selection as the panel starts to leave.
 

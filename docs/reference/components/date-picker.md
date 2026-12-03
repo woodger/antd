@@ -367,7 +367,9 @@ flags, steps, `use12Hours`, `hideDisabledOptions`, `disabledTime`,
 and `changeOnScroll` can go on the field or in `showTime`. Nested
 settings take precedence. `showTime.format` sets the panel format.
 `changeOnScroll` selects the nearest available cell 300 ms after
-manual scroll. Closing cancels a pending scroll selection as
+manual scroll. Automatic alignment leaves the editor and draft unchanged
+for both single and range fields. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
+Closing cancels a pending scroll selection as
 the panel starts to leave. `needConfirm` defaults on for datetime and off
 for date. Selection changes the draft and calls
 `onCalendarChange`. OK reports the draft via `onOk` before

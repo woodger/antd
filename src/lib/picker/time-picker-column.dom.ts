@@ -88,6 +88,13 @@ export function connectTimePickerColumn(
   const target = selected === null ? null
     : column.querySelector<HTMLElement>(`[data-value="${selected}"]`);
 
+  /** Records the actual offset so an event from alignment cannot select a row. */
+  function setAlignedPosition(top: number) {
+    column.scrollTop = top;
+    ignoredTop = column.scrollTop;
+    return ignoredTop;
+  }
+
   /** Subdues the selected line to the top of the column while its markings are available. */
   function align() {
     stopScroll();
@@ -121,12 +128,12 @@ export function connectTimePickerColumn(
     distance = nextDistance;
 
     if (nextDistance <= 1) {
-      column.scrollTop = targetTop;
+      setAlignedPosition(targetTop);
       stopScroll();
       return;
     }
 
-    column.scrollTop = next;
+    setAlignedPosition(next);
     frame = view.requestAnimationFrame(align);
   }
 
@@ -137,12 +144,11 @@ export function connectTimePickerColumn(
       return;
     }
 
-    column.scrollTop = top;
-    ignoredTop = column.scrollTop;
-    scroll?.remember(ignoredTop);
+    const restoredTop = setAlignedPosition(top);
+    scroll?.remember(restoredTop);
   }
 
-  /** Ignores events from an already captured position, including a late event on reopen. */
+  /** Ignores an event from alignment or from the position captured on close. */
   function handleScroll() {
     const top = column.scrollTop;
     if (scroll && column.getClientRects().length) scroll.remember(top);

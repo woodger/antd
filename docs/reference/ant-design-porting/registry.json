@@ -9107,12 +9107,14 @@
             "tests/browser/fixtures/DatetimeConfigFixtures.svelte",
             "tests/browser/fixtures/ant-design-datetime-config-reference.json",
             "tests/browser/fixtures/ant-design-picker-clock-options-reference.json",
+            "tests/reference/ant-design-clock-alignment-observation.json",
             "tests/browser/datetime-config-metrics.ts",
             "tests/browser/picker/datetime-config.spec.ts",
             "tests/browser/picker/picker-clock-options.spec.ts",
+            "tests/browser/picker/clock-alignment.spec.ts",
             "tests/package/picker/datetime-config.ssr.test.ts"
           ],
-          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source."
+          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source. Two captures at 984592267de88fbf9cdaecc96a56629e721c709d show unexpected calendar drafts when automatic time alignment finishes with changeOnScroll enabled in DatePicker and RangePicker. The native calendar ignores events from alignment and matches the source control for a subsequent manual scroll."
         },
         {
           "id": "datetime-confirm-order",
@@ -15939,10 +15941,14 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/picker/time-picker-column.dom.ts",
             "tests/browser/picker/time-picker.spec.ts",
+            "tests/browser/picker/clock-alignment.spec.ts",
+            "tests/browser/fixtures/ant-design-clock-alignment-capture.mjs",
+            "tests/reference/ant-design-clock-alignment-observation.json",
             "tests/package/picker/time-picker.ssr.test.ts"
           ],
-          "note": "Preview не меняет calendar/value, включая disabled и unaligned units. Manual scroll выбирает ближайший enabled unit через 300 ms; scroll alignment, timers и RAF очищаются при замене выбора/unmount. Native buttons/arrows/Home/End, ArrowDown input, popover и focus restoration — согласованная Svelte accessibility adaptation. SSR панели hidden без browser APIs; native FormData содержит display string, Form model сохраняет Dayjs."
+          "note": "Preview не меняет calendar/value, включая disabled и unaligned units. Manual scroll выбирает ближайший enabled unit через 300 ms; scroll alignment, timers и RAF очищаются при замене выбора/unmount. Native buttons/arrows/Home/End, ArrowDown input, popover и focus restoration — согласованная Svelte accessibility adaptation. SSR панели hidden без browser APIs; native FormData содержит display string, Form model сохраняет Dayjs. Two Ant Design 6.6.8 runs at 984592267de88fbf9cdaecc96a56629e721c709d show onCalendarChange after automatic alignment with changeOnScroll already enabled. Empty editors become drafts, existing hidden milliseconds can round, and an unavailable template minute can change without user scrolling. Native records the physical position even on the last alignment frame and suppresses the queued scroll event. The source control enables changeOnScroll after alignment. Its exact manual selection trace matches Native for the single clock and both time range boundaries."
         },
         {
           "id": "presentation",
