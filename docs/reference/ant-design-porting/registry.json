@@ -33597,6 +33597,21 @@
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. FileText, Close, and BackTop match the glyph classes and artwork. The selected namespace receives the themed 27 px size on icon-only buttons, and authored icons with text measure 14 px. Renaming the provider keeps the open group, focus, BackTop button, and the scroll progress at 0.36turn. Enter closes the group and BackTop scrolls the target to zero. Chromium checks sibling scope isolation with a literal punctuated prefix. Package SSR checks the default reset and CSP nonce on the sizing rule."
         },
         {
+          "id": "rate-icon-prefix",
+          "title": "Inherited icon namespace for both layers of Rate's default star",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/Rate.svelte",
+            "tests/reference/ant-design-rate-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-rate-icon-prefix-capture.mjs",
+            "tests/browser/rate/rate-icon-prefix.spec.ts",
+            "tests/package/rate/rate-icon-prefix.ssr.test.ts",
+            "docs/reference/components/rate.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Both active and background SVG layers match the glyph classes and artwork, logical clipping, sizes of 20, 29, and 15 px, authored character classes, and explicit default reset. Renaming keeps the focused radio, both SVGs, and the 1.5 rating, then the direction-aware arrow commits 2 and emits the same callbacks. The React list carries its supplied label with role null. Svelte exposes the labelled radiogroup and numbered radios. Chromium also checks built-in alignment with prebuilt styles, and package SSR checks the provider's CSP nonce."
+        },
+        {
           "id": "native-legacy-prefix-namespace",
           "title": "Preserved default styling namespace without upstream configuration",
           "state": "partial",

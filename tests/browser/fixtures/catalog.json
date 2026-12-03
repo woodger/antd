@@ -1356,6 +1356,11 @@
     "root": "rate-prefix-fixture"
   },
   {
+    "id": "rate-icon-prefix",
+    "module": "./RateIconPrefixFixtures.svelte",
+    "root": "rate-icon-prefix-fixture"
+  },
+  {
     "id": "border-beam-theme",
     "module": "./BorderBeamThemeFixtures.svelte",
     "root": "border-beam-theme-fixture"

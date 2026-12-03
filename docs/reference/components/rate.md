@@ -55,6 +55,12 @@ TooltipProps without children. Tooltip uses the existing display:contents wrappe
 and preserves star spacing.
 [Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
 
+Both layers of the default star use the nearest `ConfigProvider.iconPrefixCls`.
+An empty value inherits the parent prefix, and `anticon` selects the default
+namespace. Authored characters supply their own classes. Changing the icon
+prefix updates both layers in place and retains the focused radio and half rating.
+[React icon measurements](../../../tests/reference/ant-design-rate-icon-prefix.json)
+
 A nonempty prefixCls sets local Rate classes. Empty and undefined inherit
 ConfigProvider.prefixCls. States, star layers, and RateCharacterInfo.prefixCls
 use the resolved prefix. Tooltip keeps its own shared namespace. Canonical
@@ -98,7 +104,8 @@ and callbacks alone. Native buttons with type=button supply Space activation.
 The root ul has radiogroup and visible focus. The upstream cumulative aria-checked,
 aria-posinset and aria-setsize, and separate Tab stops are preserved. Decorative
 copies of characters stay out of the accessibility tree. The button name is its
-one-based number.
+one-based number. The React icon capture records `null` for the labelled list's
+role.
 
 The rate recipe verifies the pinned npm archive SHA-256 and extracts all 21 rules,
 adapting >div to >button and preserving declarations. Rate.svelte adds native
