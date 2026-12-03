@@ -51,14 +51,35 @@ async function mount(page, scripts, widget, profile) {
         mouseEnterDelay: seconds, blurDelay: seconds, classNames: { root: 'delay-owner-popup' },
         // Accepts the request from the listener that actually received it.
         onOpenChange(next) {
-          setEvents(previous => [...previous, [revision, next]]);
-          setOpen(next);
+          recordOpen(next);
         }
       };
-      const trigger = widget === 'typography'
-        ? h(antd.Typography.Paragraph, { id: 'delay-trigger', tabIndex: 0, style: { width: 128 },
-          ellipsis: { tooltip: props } }, text)
-        : h(components[widget], props, h('button', { id: 'delay-trigger', type: 'button' }, 'Trigger'));
+      // Keeps the optional event source only for Dropdown's declared two-argument callback.
+      function recordOpen(next, source) {
+        const event = source === undefined ? [revision, next] : [revision, next, source];
+        setEvents(previous => [...previous, event]);
+        setOpen(next);
+      }
+      // Dropdown exposes the trigger sequence and the event source through its own props.
+      function renderTrigger() {
+        if (widget === 'typography') {
+          return h(antd.Typography.Paragraph, {
+            id: 'delay-trigger', tabIndex: 0, style: { width: 128 }, ellipsis: { tooltip: props }
+          }, text);
+        }
+
+        const button = h('button', { id: 'delay-trigger', type: 'button' }, 'Trigger');
+        if (widget === 'dropdown') {
+          return h(antd.Dropdown, {
+            open, trigger: armed ? ['hover'] : [],
+            mouseEnterDelay: profile.id === 'default-enter' ? undefined : seconds,
+            menu: { items: [{ key: 'entry', label: 'Entry' }] },
+            classNames: props.classNames,
+            onOpenChange(next, info) { recordOpen(next, info.source); }
+          }, button);
+        }
+        return h(components[widget], props, button);
+      }
 
       // Commits the new visibility and handler without moving pointer or focus.
       function takeControl() {
@@ -67,7 +88,7 @@ async function mount(page, scripts, widget, profile) {
       }
 
       return h('section', { style: { padding: 120 } },
-        h(antd.ConfigProvider, { theme }, trigger),
+        h(antd.ConfigProvider, { theme }, renderTrigger()),
         h('button', { id: 'delay-outside', type: 'button' }, 'Outside'),
         h('button', { id: 'arm-delay', type: 'button', onClick: () => setArmed(true) },
           'Enable trigger actions'),
@@ -117,7 +138,10 @@ try {
   for (let run = 0; run < 2; run++) {
     const samples = [];
     for (const widget of delayOwnerWidgets) {
-      for (const profile of delayOwnerProfiles) {
+      const profiles = widget === 'dropdown'
+        ? delayOwnerProfiles.filter(profile => profile.id === 'reopen' || profile.id === 'default-enter')
+        : delayOwnerProfiles.filter(profile => profile.id !== 'default-enter');
+      for (const profile of profiles) {
         samples.push(await capture(browser, scripts, widget, profile));
       }
     }

@@ -91,9 +91,12 @@ The owner handles asynchronous operations and errors.
 
 `trigger` accepts `'hover'`, `'click'`, `'contextMenu'`, or an array
 of these, defaulting to `['hover']`. An empty array leaves opening to
-the owner. `mouseEnterDelay` and `mouseLeaveDelay` are in seconds
-and default to 0.1. Pointer leave requests closing with `hover`
-and no `contextMenu`.
+the owner. `mouseEnterDelay` defaults to 0.15 seconds and
+`mouseLeaveDelay` to 0.1 seconds. Pointer leave requests closing with
+`hover` and no `contextMenu`. A pending trigger request compares its
+target with the current `open` at the deadline and uses the current
+`onOpenChange`.
+[Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating it moves the open panel to the new point.

@@ -114,7 +114,7 @@ export interface DropdownProps {
   arrow?: boolean | DropdownArrowOptions;
   /** @defaultValue true */
   autoAdjustOverflow?: boolean | AdjustOverflow;
-  /** @defaultValue 0.1 */
+  /** @defaultValue 0.15 */
   mouseEnterDelay?: number;
   /** @defaultValue 0.1 */
   mouseLeaveDelay?: number;

@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Popconfirm, Popover, Tooltip, TypographyParagraph, type TooltipTrigger
+    ConfigProvider, Dropdown, Popconfirm, Popover, Tooltip, TypographyParagraph,
+    type DropdownOpenChangeInfo
   } from '@woodger/antd';
   import {
     delayOwnerProfiles, delayOwnerSeconds, delayOwnerText, delayOwnerWidgets
@@ -14,11 +15,13 @@
   let armed = $state(false);
   let revision = $state(0);
   let open = $state<boolean | undefined>(profile.initialOpen);
-  let events = $state<[number, boolean][]>([]);
+  type OpenEvent = [number, boolean, DropdownOpenChangeInfo['source']?];
+  let events = $state<OpenEvent[]>([]);
   const theme = { token: { motion: false } };
-  const noActions: readonly TooltipTrigger[] = [];
-  const hover: readonly TooltipTrigger[] = ['hover'];
-  const focus: readonly TooltipTrigger[] = ['focus'];
+  const noActions = [] as const;
+  const hover = ['hover'] as const;
+  const focus = ['focus'] as const;
+  const menu = { items: [{ key: 'entry', label: 'Entry' }] };
   const options = $derived({
     title: 'Delayed popup',
     defaultOpen: profile.defaultOpen,
@@ -34,8 +37,9 @@
 
   // The committed listener accepts the request and records its own revision.
   function makeListener(owner: number) {
-    return (next: boolean) => {
-      events.push([owner, next]);
+    return (next: boolean, info?: DropdownOpenChangeInfo) => {
+      const event: OpenEvent = info ? [owner, next, info.source] : [owner, next];
+      events.push(event);
       open = next;
     };
   }
@@ -60,6 +64,11 @@
       <Tooltip {...options} bind:open={() => open, () => {}} children={trigger} />
     {:else if widget === 'popover'}
       <Popover {...options} bind:open={() => open, () => {}} content="Body" children={trigger} />
+    {:else if widget === 'dropdown'}
+      <Dropdown {menu} trigger={armed ? hover : noActions}
+        mouseEnterDelay={profile.id === 'default-enter' ? undefined : delayOwnerSeconds}
+        classNames={options.classNames} onOpenChange={options.onOpenChange}
+        bind:open={() => open, () => {}} children={trigger} />
     {:else}
       <Popconfirm {...options} bind:open={() => open, () => {}} children={trigger} />
     {/if}

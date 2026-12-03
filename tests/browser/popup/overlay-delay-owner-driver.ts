@@ -1,11 +1,12 @@
 import type { Page } from '@playwright/test';
 
-export const delayOwnerWidgets = ['tooltip', 'typography', 'popover', 'popconfirm'] as const;
+export const delayOwnerWidgets = ['tooltip', 'typography', 'popover', 'popconfirm', 'dropdown'] as const;
 export const delayOwnerProfiles = [
   { id: 'claim-enter', action: 'enter', defaultOpen: false, initialOpen: undefined, nextOpen: false },
   { id: 'claim-blur', action: 'blur', defaultOpen: true, initialOpen: undefined, nextOpen: true },
   { id: 'reopen', action: 'enter', defaultOpen: true, initialOpen: true, nextOpen: false },
-  { id: 'already-open', action: 'enter', defaultOpen: false, initialOpen: undefined, nextOpen: true }
+  { id: 'already-open', action: 'enter', defaultOpen: false, initialOpen: undefined, nextOpen: true },
+  { id: 'default-enter', action: 'enter', defaultOpen: false, initialOpen: false, nextOpen: false }
 ] as const;
 export type DelayOwnerProfile = (typeof delayOwnerProfiles)[number];
 export const delayOwnerText = 'A long Typography paragraph used to measure an ellipsis before the overlay action.';
@@ -32,6 +33,21 @@ export async function observeDelayOwner(page: Page, profile: DelayOwnerProfile) 
   else {
     await trigger.hover();
   }
+
+  if (profile.id === 'default-enter') {
+    await page.clock.runFor(149);
+    const before = await snapshot(page);
+    await page.clock.runFor(1);
+    const { events } = await snapshot(page);
+    await page.clock.runFor(50);
+    const settled = await snapshot(page);
+    return [
+      { step: 'before-default-delay', ...before },
+      { step: 'default-delay-elapsed', events },
+      { step: 'settled', ...settled }
+    ];
+  }
+
   await page.clock.runFor(150);
   const queued = await snapshot(page);
 

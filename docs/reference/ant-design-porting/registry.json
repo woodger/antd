@@ -3574,9 +3574,11 @@
             "tests/reference/ant-design-dropdown-owner-reference.json",
             "tests/browser/fixtures/DropdownOwnerFixture.svelte",
             "tests/browser/dropdown/dropdown-owner.spec.ts",
+            "tests/reference/ant-design-overlay-delay-owner-observation.json",
+            "tests/browser/popup/overlay-delay-owner.spec.ts",
             "docs/reference/components/dropdown.md"
           ],
-          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-dropdown 1.0.3, rc-trigger 3.10.1 и rc-menu 1.5.0 дают 15 профилей и 22 действия. Проверены смена и удаление владельца в onOpenChange или bind:open, замена обработчика во время hover delay, закрытие и удаление из item/menu callbacks. В React синхронная смена выполняется внутри onOpenChange; в Svelte отдельно проверен function binding setter, который вызывается раньше. Dropdown читает условия закрытия после menu.onClick, сообщает исходный source и не восстанавливает фокус при удалении. Начатая команда завершает уведомления даже при уже закрытой панели."
+          "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-dropdown 1.0.3, rc-trigger 3.10.1 и rc-menu 1.5.0 дают 15 профилей и 22 действия. Проверены смена и удаление владельца в onOpenChange или bind:open, замена обработчика во время hover delay, закрытие и удаление из item/menu callbacks. Два дополнительных UMD-сценария сверяют текущие open и onOpenChange при срабатывании таймера и значение mouseEnterDelay по умолчанию 150 мс. Callback сохраняет source='trigger'. В React синхронная смена выполняется внутри onOpenChange; в Svelte отдельно проверен function binding setter, который вызывается раньше. Dropdown читает условия закрытия после menu.onClick, сообщает исходный source и не восстанавливает фокус при удалении. Начатая команда завершает уведомления даже при уже закрытой панели."
         },
         {
           "id": "extended-api",

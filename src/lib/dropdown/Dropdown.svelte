@@ -59,7 +59,7 @@
     align,
     arrow = false,
     autoAdjustOverflow = true,
-    mouseEnterDelay = 0.1,
+    mouseEnterDelay = 0.15,
     mouseLeaveDelay = 0.1,
     getPopupContainer,
     'aria-label': ariaLabel,
@@ -541,7 +541,6 @@
   ) {
     cancelPending();
     const requestAnchor = anchor;
-    const ownerValue = isOpen;
     // hover combined with contextMenu has no hideAction=hover. Leaving the trigger does not cancel the opening delay.
     const retainedHover = next && delay > 0 && alignPoint;
 
@@ -552,8 +551,7 @@
       if (source === 'trigger') {
         const canOpen = !next || !resolvedDisabled
           && (wanted() || retainedHover && alignPoint && supports('hover'));
-        if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor
-          || !Object.is(isOpen, ownerValue)) {
+        if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor) {
           return;
         }
       }
