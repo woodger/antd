@@ -455,6 +455,9 @@
   let selectedHasValue = $derived(hasSelectDisplayContent(selected?.label));
   let selectedText = $derived(typeof selected?.label === 'string' || typeof selected?.label === 'number'
     ? String(selected.label) : '');
+  let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
+    ? String(placeholder) : undefined);
+  let placeholderAriaHidden = $derived(placeholderText !== undefined || placeholder == null || undefined);
   let selectedLabelScope = $derived(labelFeatures || labelFeaturesUsed
     || typeof selected?.label === 'function' || Array.isArray(selected?.label));
   let renderOption = $derived(optionRender as Snippet<[
@@ -623,6 +626,16 @@
   let hiddenEmpty = $derived(filtered.length === 0
     && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
   let expanded = $derived(hydrated && isOpen && !resolvedDisabled && !hiddenEmpty);
+  let editorPlaceholder = $derived.by(() => {
+    if (multiple) {
+      return selectedValues.length ? undefined : placeholderText;
+    }
+    if (selectedLayer) {
+      return undefined;
+    }
+
+    return expanded && canSearch ? selectedText || placeholderText : placeholderText;
+  });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return expanded; },
@@ -721,7 +734,7 @@
   let matchedWidth = $derived(popupMatchSelectWidth ?? config.popupMatchSelectWidth ?? true);
   let realVirtual = $derived(effectiveVirtual !== false && matchedWidth !== false);
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
-  let listLabel = $derived(attributes['aria-label'] ?? placeholder ?? config.locale.searchText);
+  let listLabel = $derived(attributes['aria-label'] ?? placeholderText ?? config.locale.searchText);
   const popupRootStyle = $derived(
     resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
@@ -1244,7 +1257,8 @@
     };
     const own = ownComponentProps(inputSlot);
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({},
-      typeof inputSlot === 'object' ? { placeholder, ...generated } : generated, own, 'input');
+      typeof inputSlot === 'object' ? { placeholder: placeholderText, ...generated } : generated,
+      own, 'input');
     // Keep merge/cloneElement key positions, but never pass a CSS object to a DOM spread.
     merged.style = styleText;
     return { attributes: merged, register: registerInput };
@@ -2621,14 +2635,14 @@
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
         {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]} style={serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
           {:else}<RenderContent value={selected.label as RenderEmptyContent} />{/if}
-        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}>{placeholder ?? ''}</div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
+        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
       </div>
     {:else if inputSlot && inputContext && multiple}{@const multipleInputValue = componentInputValue}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)}
         {@attach selectStyle(() => semantics.styles.content)} bind:this={contentElement}>{#if !selectedValues.length && !multipleInputValue}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(semantics.styles.placeholder))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}
             style:opacity={1} style:order={responsiveTags ? -1 : undefined}><div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
               style={initialPlaceholderStyle} {...selectStyleAttributes(semantics.styles.placeholder)}
-              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden="true">{placeholder ?? ''}</div></div>{/if}{#each renderedTags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
+              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each renderedTags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined} style:order={responsiveTags ? index : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
@@ -2687,7 +2701,7 @@
         !multiple && expanded && canSearch && Boolean(search) && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
-      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{placeholder ?? ''}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden="true">{placeholder ?? ''}</div>{/if}{#if selectedLayer && selected}
+      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
         {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
           hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle)))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
@@ -2792,9 +2806,7 @@
         value={multiple
             ? search
             : expanded && canSearch ? search : selectedText}
-        placeholder={multiple
-            ? selectedValues.length ? undefined : placeholder
-            : selectedLayer && selected ? undefined : expanded && canSearch ? selectedText || placeholder : placeholder}
+        placeholder={editorPlaceholder}
         onkeydown={handleKeydown}
         onbeforeinput={handleBeforeInput}
         oninput={handleInput}
@@ -2842,7 +2854,7 @@
       {@attach portal}
       aria-busy={loading || undefined}
       onfocusout={handleListFocusOut}
-      aria-label={attributes['aria-label'] ?? placeholder ?? config.locale.searchText}
+      aria-label={listLabel}
     >
       <SelectPopupContent value={popupView.content} origin={originMenu} active={expanded} isolate={Boolean(popupRender)} />
     </div>

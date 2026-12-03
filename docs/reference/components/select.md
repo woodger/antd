@@ -389,6 +389,16 @@ Type the array explicitly, for example
 `required` rejects an empty array, and `min` and `max` bound the
 number of elements.
 
+## Placeholder
+
+`placeholder` accepts text, numbers, a Snippet, or nested arrays of content.
+For markup, pass a parameterless Snippet as `placeholder={hint}`.
+Text and numbers also supply the native editor's placeholder attribute.
+During search, the single selector hides its hint and multiple and tags
+remove theirs. Selecting an option removes the hint, and clearing
+restores it. With rich content, `aria-label` can name the editor and list.
+[React placeholder measurements](../../../tests/reference/ant-design-select-placeholder.json)
+
 ## List visibility
 
 `defaultOpen` sets only initial visibility. `open` controls it.

@@ -14074,6 +14074,21 @@
           "note": "Пассивный Snippet получает FlattenOption metadata и info.index после filter/sort: key/value/label, data текущей выдачи с owner identity обычных leaves и groupOption=false для плоских пунктов. Source key использует literal key/value, затем flattened index; 0/empty string/bigint сохраняются; extras доступны как unknown. Limit-disabled UI не подменяет raw data/disabled; synthetic и missing selected tags получают собственные временные records. Default/empty/alternate renderers, single/multiple/tags, selected labels, native buttons, FormData/reset/keyboard/focus и live renderer replacement сохранены. Closed SSR не вызывает Snippet. Raw 16 UMD cases pinned to rc-select study 1.10.1. Native DOM использует raw row key, отдельно от mapped selected value. Группы/fieldNames и option attrs подключены raw-option-data; остальные semantic/render API остаются gaps."
         },
         {
+          "id": "placeholder-content",
+          "title": "Renderable placeholders in single, multiple, and tags selectors",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select.types.ts",
+            "tests/reference/ant-design-select-placeholder.json",
+            "tests/browser/fixtures/ant-design-select-placeholder-capture.mjs",
+            "tests/browser/select/select-placeholder.spec.ts",
+            "tests/package/select/select-placeholder.ssr.test.ts"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover six profiles with text, zero, a React element, nested nodes, and an authored editor. Placeholder visibility is compared during typing, selection, and clearing in single, multiple, and tags. Svelte maps authored markup to Snippets and supplies the native editor attribute from scalar text or numbers. The React authored input serializes the element as [object Object]. Browser and SSR checks cover the actual markup, and strict hydration preserves the hint and editor before a reactive placeholder change."
+        },
+        {
           "id": "popup-visibility",
           "title": "Open/defaultOpen, controlled requests и bind:open",
           "state": "supported",

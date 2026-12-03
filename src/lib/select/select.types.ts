@@ -199,7 +199,8 @@ export interface SelectProps<
   EditorElement extends HTMLElement = HTMLInputElement
 > extends Omit<
   HTMLInputAttributes,
-  'value' | 'size' | 'class' | 'style' | 'prefix' | 'onchange' | 'oninput' | 'type' | keyof DOMAttributes<HTMLInputElement>
+  'value' | 'size' | 'class' | 'style' | 'prefix' | 'placeholder'
+    | 'onchange' | 'oninput' | 'type' | keyof DOMAttributes<HTMLInputElement>
 >, Omit<DOMAttributes<EditorElement | HTMLInputElement>, 'children' | 'onchange' | 'oninput'> {
   /** Root replaces the entire field, the input is an editor inside the standard field. */
   components?: SelectComponents<RootElement, EditorElement>;
@@ -226,6 +227,8 @@ export interface SelectProps<
   _autoWidth?: boolean;
   /** Blank list by default; tags can create values without options. */
   options?: readonly OptionType[];
+  /** Visible hint while empty. Text and numbers also supply the native editor placeholder. */
+  placeholder?: RenderEmptyContent;
   /** Displays the original fields value/label/options/groupLabel; the groups have one level. */
   fieldNames?: SelectFieldNames;
   /** The selected label from the raw option; an empty line uses the final fieldNames.label. */

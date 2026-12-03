@@ -36,6 +36,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply Card's action sizing and hover colors in the configured icon namespace.
 - Reset Avatar icon margins in the configured icon namespace.
 - Apply the configured icon namespace to the positioned Badge spinner.
+- Accept snippets, numbers, and nested content in Select placeholders.
 
 ### Fixed
 
