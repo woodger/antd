@@ -144,8 +144,14 @@ and `autoComplete`. [Editor options](date-picker.md#editor-options)
 confirm a valid endpoint before reporting the key. The initiating handler
 receives that key even if confirmation replaces the handler or removes the
 picker. Escape publishes the rollback, reports the key with both editors'
-draft text and validation, and requests closure. Enter leaves a retained
-empty endpoint available for further editing.
+draft text and validation, and requests closure. After reopening on a retained
+blank endpoint, Enter leaves it available for further editing.
+
+After selecting an end date with `allowEmpty={[true, false]}`, focus moves to
+the start. With no hover preview, Enter keeps the draft open and Tab confirms
+it. Enter can confirm the range while a date preview is visible in the start
+editor. Both confirmations pass `[null, end]` and `['', endText]` to `onChange`.
+[Empty start browser scenarios](../../../tests/browser/picker/range-picker.spec.ts)
 
 Enter can move focus to the next endpoint. That focus transfer can open a
 closed range even when the handler cancels the key's browser default. When the
