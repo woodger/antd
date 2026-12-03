@@ -113,6 +113,11 @@ and IME Enter skips selection. Backfill temporarily changes display text
 until confirmation. Rc-select runtime defaults defaultActiveFirstOption to
 false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
+On macOS, `Ctrl+N` and `Ctrl+P` move through the open suggestions and use
+the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
+`onKeyDown` and `onKeyUp` receive the events that bubble to the root.
+[Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
+
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that
 order. Both change notifications and search keep their original listeners

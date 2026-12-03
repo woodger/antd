@@ -5777,6 +5777,20 @@
           "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
         },
         {
+          "id": "platform-option-keys",
+          "title": "macOS Ctrl+N and Ctrl+P navigation and editor keyboard callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/select/select-platform-keys.spec.ts",
+            "tests/reference/ant-design-select-platform-keys-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two Ant Design 6.6.8 captures drive native keys with macOS and Linux platform strings. In the open list the macOS shortcuts move and wrap the active option, skip disabled options, and apply backfill before confirmation. They leave closed lists and the browser default alone. Both the default editor and components.input provide the input-level hook and bubbling onKeyDown and onKeyUp; the traces also cover activation, change, selection, and focus."
+        },
+        {
           "id": "popup-placement",
           "title": "AutoComplete popup alignment and local direction",
           "state": "supported",
@@ -14370,6 +14384,21 @@
             "docs/reference/components/select.md"
           ],
           "note": "Ant Design 6.6.8 and rc-select 1.10.1 confirm once per held Enter in the open list. Keyup and editor blur release the lock while input and root callbacks continue receiving repeats. Keydowns extend the 250 ms Backspace lock after a query, including when Enter clears the query. The capture records repeated and separate presses, custom input, disabled tag order, and remount. The existing uncontrolled tags shortcut still opens and chooses on the initial Enter."
+        },
+        {
+          "id": "platform-option-keys",
+          "title": "macOS Ctrl+N and Ctrl+P option navigation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-keyboard.dom.ts",
+            "tests/browser/fixtures/ant-design-select-platform-keys-capture.mjs",
+            "tests/browser/select/select-platform-keys.spec.ts",
+            "tests/reference/ant-design-select-platform-keys-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two recordings from Ant Design 6.6.8 and rc-select 1.10.1 cover standard and intrinsic custom editors on macOS and Linux platform strings. Ctrl+N and Ctrl+P act in the open macOS list, preserve editor focus, and allow the browser's default key handling. Navigation wraps, skips disabled items, and uses the cyclic offset from an inactive index. The test preserves the closed native Select editor's selected label while comparing all activation and callback traces against the recorded release."
         },
         {
           "id": "focus-action",

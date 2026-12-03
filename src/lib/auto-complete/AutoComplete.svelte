@@ -42,6 +42,7 @@
   import { createSelectOptionList } from '../select/select-option-list.model.svelte';
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from '../select/select-option-list.types';
   import { createSelectActive } from '../select/select-active.model.svelte';
+  import { selectPlatformKeyOffset } from '../select/select-keyboard.dom';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
@@ -632,6 +633,14 @@
     if (keyboard) optionList.scrollActive(index);
   }
 
+  function moveActive(rows: readonly SelectOptionListItem<Entry>[], index: number, offset: -1 | 1) {
+    const entries = rows.map(row => row.item);
+    activate(autoCompleteNext(entries, index, offset), true);
+    if (backfill) {
+      preview = optionList.items[active]?.item.value;
+    }
+  }
+
   function reservePointerUpdate() {
     if (pendingPointerUpdate) {
       return;
@@ -879,6 +888,11 @@
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') event.preventDefault();
       return;
     }
+    const platformOffset = visible ? selectPlatformKeyOffset(event) : 0;
+    if (platformOffset) {
+      moveActive(optionList.items, active, platformOffset);
+      return;
+    }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       if (!visible) {
         if (!(editor instanceof HTMLTextAreaElement))
@@ -886,14 +900,9 @@
         return;
       }
       event.preventDefault();
-      const rows = optionList.items.map(row => row.item);
-      activate(autoCompleteNext(
-        rows,
-        active < 0 && event.key === 'ArrowUp' ? rows.length : active,
-        event.key === 'ArrowDown' ? 1 : -1
-      ), true);
-      if (backfill)
-        preview = optionList.items[active]?.item.value;
+      const rows = optionList.items;
+      const up = event.key === 'ArrowUp';
+      moveActive(rows, active < 0 && up ? rows.length : active, up ? -1 : 1);
     }
     else if ((event.key === 'Enter' || event.key === 'Tab') && visible && !enterLock) {
       const option = optionList.items[active]?.item;
@@ -1165,11 +1174,15 @@
     if (state.visible && (!enter || !enterLock) && !space) {
       if (enter) enterLock = true;
       const rows = state.rows;
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        activate(autoCompleteNext(rows.map(row => row.item),
-          state.active < 0 && event.key === 'ArrowUp' ? rows.length : state.active,
-          event.key === 'ArrowDown' ? 1 : -1), true);
-        if (backfill) preview = optionList.items[active]?.item.value;
+      const canUsePlatformKey = !state.blocked && !state.readonly && !event.isComposing
+        && (!state.customPopup || menuElement);
+      const platformOffset = canUsePlatformKey ? selectPlatformKeyOffset(event) : 0;
+      if (platformOffset) {
+        moveActive(rows, state.active, platformOffset);
+      }
+      else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const up = event.key === 'ArrowUp';
+        moveActive(rows, state.active < 0 && up ? rows.length : state.active, up ? -1 : 1);
       }
       else if (enter || event.key === 'Tab') {
         const option = rows[state.active]?.item;
@@ -1622,7 +1635,7 @@
   bind:this={defaultRoot} dir={direction}
   data-ant-auto-complete-component-input={Boolean(inputSlot) || undefined}
   {...selectComponentHydrationAttributes(Boolean(inputSlot))}
-  {...inputSlot ? componentRootAttributes : {}}
+  {...inputSlot ? componentRootAttributes : { onkeydown: onKeyDown, onkeyup: onKeyUp }}
   {...selectStyleAttributes(semantics.styles.root)} style={initialRootStyle} {@attach rootStyle.attach}
   onmousedown={handleRootMouseDown}
   class={[

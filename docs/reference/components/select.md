@@ -335,6 +335,11 @@ microtask keep only the last callback. After unmount it is
 skipped. Existing native values, forms, controlled search on
 close, and synchronous blur are preserved.
 
+On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
+They keep focus on the editor and leave the browser's default key handling
+available. The shortcuts also apply to AutoComplete and custom editors.
+[Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
+
 Search defaults off for single and on for multiple.
 `showSearch` overrides those defaults. Tags always allows
 search, including with `showSearch={false}`. Clicking an

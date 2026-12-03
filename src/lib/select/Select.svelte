@@ -21,6 +21,7 @@
   import { createSelectOptionList } from './select-option-list.model.svelte';
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
+  import { selectPlatformKeyOffset } from './select-keyboard.dom';
   import { connectPopup } from '../popup/popup.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -1831,6 +1832,18 @@
         return;
       }
       enterLocked = true;
+    }
+
+    const platformOffset = expanded ? selectPlatformKeyOffset(event) : 0;
+    if (platformOffset) {
+      if (!customPopup || menuElement) {
+        const rows = optionList.items;
+        // An unset index starts at -1 on the cyclic list in rc-select.
+        const current = activeIndex === -1 ? rows.length - 1 : activeIndex;
+        const direction = platformOffset === 1 ? 'next' : 'previous';
+        activate(getEnabledIndex(rows, current, direction), true);
+      }
+      return;
     }
 
     if (expanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',

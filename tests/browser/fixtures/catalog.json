@@ -117,6 +117,11 @@
     "root": "select-theme-fixture"
   },
   {
+    "id": "select-platform-keys",
+    "module": "./SelectPlatformKeysFixture.svelte",
+    "root": "select-platform-keys-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",
