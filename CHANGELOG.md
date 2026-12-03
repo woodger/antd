@@ -13,10 +13,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply the ConfigProvider icon prefix to Table's sort arrows, filter trigger, filter search, and selection menu arrow.
 - Apply the ConfigProvider icon prefix to paging arrows and ellipses in Pagination, Table, and Transfer.
 - Apply the ConfigProvider icon prefix to Transfer's search, selection, move, and removal glyphs.
+- Apply the ConfigProvider icon prefix to Menu and Dropdown glyphs and the default Tabs overflow icon.
 
 ### Fixed
 
 - Keep selected text when confirming a Typography edit with Enter.
+- Use the disabled text color for arrows on disabled Dropdown submenus.
 
 ## [0.1.5]
 

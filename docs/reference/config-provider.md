@@ -148,7 +148,8 @@ the regular status icons in Result, and the built-in edit and copy icons
 in Typography. Table uses it for the sort arrows, filter trigger, filter
 search, and selection menu arrow. Paging arrows and ellipses in Pagination,
 Table, and Transfer also follow this setting. Transfer uses it for its
-search, selection menu, move, and removal glyphs.
+search, selection menu, move, and removal glyphs. Menu and Tabs use it for
+their default overflow icons, and Dropdown uses it for submenu arrows.
 Icon classes are independent of the component classes set by `prefixCls`.
 For example, the loading icon uses `glyph`, `glyph-loading`, and
 `glyph-spin` under `iconPrefixCls="glyph"`.
@@ -172,7 +173,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 [Typography icon measurements](../../tests/reference/ant-design-typography-icon-prefix.json) ·
 [Table icon measurements](../../tests/reference/ant-design-table-icon-prefix.json) ·
 [Paging icon measurements](../../tests/reference/ant-design-pagination-icon-prefix.json) ·
-[Transfer icon measurements](../../tests/reference/ant-design-transfer-icon-prefix.json)
+[Transfer icon measurements](../../tests/reference/ant-design-transfer-icon-prefix.json) ·
+[Menu and Dropdown icon measurements](../../tests/reference/ant-design-menu-icon-prefix.json)
 
 ## Style nonce
 

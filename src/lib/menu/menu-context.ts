@@ -14,6 +14,7 @@ export interface MenuContext {
   readonly registerPopup?: DropdownMenuContext['registerPopup'];
   readonly prefixCls: string;
   readonly rootPrefixCls: string;
+  readonly iconPrefixCls?: string;
   readonly rootClassName: string;
   readonly semantics: ReturnType<typeof menuSemantics>;
   readonly expandIcon: MenuProps['expandIcon'];

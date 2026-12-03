@@ -157,6 +157,11 @@
     "root": "transfer-icon-prefix-fixture"
   },
   {
+    "id": "menu-icon-prefix",
+    "module": "./MenuIconPrefixFixtures.svelte",
+    "root": "menu-icon-prefix-fixture"
+  },
+  {
     "id": "select-numeric",
     "module": "./BasicFixtures.svelte",
     "kind": "select-numeric",

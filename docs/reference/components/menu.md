@@ -211,7 +211,8 @@ in width, items, or indicator size recalculate the row.
 `disabledOverflow` disables this behavior.
 
 `overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
-omitted prop uses the Ant Design icon. Explicit `undefined`
+omitted prop uses the Ant Design ellipsis in the `ConfigProvider.iconPrefixCls`
+namespace. Explicit `undefined`
 renders `...`, and `null` and `false` leave its button without visible
 content. `overflowedIndicatorPopupClassName` styles the submenu
 surface.
@@ -359,6 +360,11 @@ The structured content checks cover leading and trailing icons, extras,
 collapsed titles, overflow commands, and Dropdown icons in LTR and RTL.
 They also cover focus, keyboard activation, and the original values in
 `itemData`. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-content-reference.json)
+
+Menu applies its icon size and spacing tokens to authored glyphs in the
+active `ConfigProvider.iconPrefixCls` namespace, including in collapsed
+menus and submenu portals. Authored glyphs supply their own classes.
+[Icon namespace measurements](../../../tests/reference/ant-design-menu-icon-prefix.json)
 
 ### Submenu popup content
 

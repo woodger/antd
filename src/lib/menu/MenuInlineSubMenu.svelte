@@ -67,6 +67,7 @@
 {#if present}
   <ul bind:this={list} id={exiting ? undefined : id} role="menu" data-menu-list="true"
     data-ant-menu-prefix={parent.prefixCls} data-ant-menu-root-prefix={parent.rootPrefixCls}
+    data-ant-menu-icon-prefix={parent.iconPrefixCls}
     data-ant-menu-inline-list data-ant-menu-motion={parent.rootPrefixCls}
     {hidden} inert={phase === 'leave' || locked || undefined}
     aria-hidden={phase === 'leave' || locked || undefined}

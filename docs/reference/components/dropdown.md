@@ -154,6 +154,13 @@ existing flex and min-width and the popup's explicit `dir`
 remain. The reference distinguishes these native details from
 Ant Design styles. [Raw reference and public styles.itemContent and root.direction comparisons](../../../tests/browser/fixtures/ant-design-dropdown-prefix-reference.json)
 
+The default submenu arrow uses `ConfigProvider.iconPrefixCls`, mirrors
+in RTL, and follows the submenu's disabled color. A down glyph in the
+active icon namespace uses the icon size token on a direct Button trigger
+with the shared Button prefix.
+Changing the icon namespace preserves the focused item and open branch.
+[Icon namespace measurements](../../../tests/reference/ant-design-menu-icon-prefix.json)
+
 `classNames` and `styles` accept slot objects or a function of
 the current props. `root` styles the Dropdown panel. `item`,
 `itemTitle`, `itemIcon`, and `itemContent` apply at all menu levels.

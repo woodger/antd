@@ -4,7 +4,8 @@
   import DropdownMenu from './DropdownMenu.svelte';
   import DropdownPopupContent from './DropdownPopupContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { getDropdownMotionCss, getDropdownPrefixCss } from './dropdown-prefix.engine';
+  import { getDropdownMotionCss, getDropdownPrefixCss, getDropdownTriggerIconCss }
+    from './dropdown-prefix.engine';
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
@@ -72,9 +73,13 @@
   let componentPrefix = $derived(config.getPrefixCls('dropdown', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const menuPrefix = $derived(menu?.prefixCls || `${componentPrefix}-menu`);
+  const iconPrefix = $derived(config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(
     runtimeStyles && getDropdownPrefixCss(componentPrefix, rootPrefix, menuPrefix)
+  );
+  const triggerIconCss = $derived(
+    runtimeStyles && getDropdownTriggerIconCss(componentPrefix, rootPrefix, iconPrefix)
   );
   const requestedPlacement = $derived(
     placement ?? (config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
@@ -1006,6 +1011,12 @@
     max-width: 100%;
     vertical-align: middle;
   }
+  [data-ant-dropdown-root-prefix="ant"][data-ant-dropdown-icon-prefix="anticon"]
+    > :global(.ant-btn > .anticon-down),
+  [data-ant-dropdown-root-prefix="ant"][data-ant-dropdown-icon-prefix="anticon"]
+    > :global(.ant-btn > .ant-btn-icon > .anticon-down) {
+    font-size: var(--ant-font-size-icon);
+  }
   [data-ant-dropdown-popup] {
     position: var(--ant-overlay-position, fixed);
     inset: auto;
@@ -1050,8 +1061,9 @@
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}
-  scope={`dropdown-prefix:${componentPrefix}:${rootPrefix}${menu?.prefixCls ? `:${menuPrefix}` : ''}`} />{/if}{#if mounted && motionCss}<ThemeScopeStyle css={motionCss}
-  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} bind:this={host} id={triggerId} role="presentation" class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu} onkeydown={handleTriggerKeydown}>{@render children()}</span>
+  scope={`dropdown-prefix:${componentPrefix}:${rootPrefix}${menu?.prefixCls ? `:${menuPrefix}` : ''}`} />{/if}{#if triggerIconCss}<ThemeScopeStyle css={triggerIconCss}
+  scope={`dropdown-trigger-icon:${componentPrefix}:${rootPrefix}:${iconPrefix}`} />{/if}{#if mounted && motionCss}<ThemeScopeStyle css={motionCss}
+  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation" class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu} onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}

@@ -211,6 +211,7 @@ existing cascade.
 
 More icon precedence is local `more.icon`, then global
 `tabs.more.icon ?? tabs.moreIcon`, then local `moreIcon`.
+The default ellipsis follows `ConfigProvider.iconPrefixCls`.
 Explicit local `more.icon`, including `null`, `false`, and
 `undefined`, overrides the fallback. Global `tabs.more` uses
 only `icon` as in 6.6.8. Set trigger and other options locally.

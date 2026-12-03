@@ -1,6 +1,11 @@
+import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import base from '../vendor/menu-prefix.css.js';
 import theme from '../vendor/menu-theme-prefix.css.js';
 import motion from '../vendor/menu-motion-prefix.css.js';
+
+const iconRules = base.match(/[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g)?.join('') ?? '';
+const roots = new Set(['', '-light', '-dark', '-inline', '-vertical', '-horizontal',
+  '-inline-collapsed', '-root', '-rtl', '-submenu', '-submenu-popup']);
 
 /** Saves a common namespace motion; the key frames coincide with all Menu. */
 export function getMenuMotionCss(rootPrefix: string) {
@@ -13,20 +18,39 @@ export function getMenuMotionCss(rootPrefix: string) {
   ).replace(/<\/style/gi, '<\\/style');
 }
 
-/** Menu/popup save canonical variables and scoped themes, Typography uses general prefix. */
-export function getMenuPrefixCss(prefix: string, rootPrefix: string) {
-  if (prefix === 'ant-menu' && rootPrefix === 'ant') {
+/** Keeps owner styles and icon selectors scoped to the menu and its portaled content. */
+export function getMenuPrefixCss(prefix: string, rootPrefix: string, iconPrefix = defaultIconPrefix) {
+  const customComponent = prefix !== 'ant-menu' || rootPrefix !== 'ant';
+  const customIcons = iconPrefix !== defaultIconPrefix;
+  if (!customComponent && !customIcons) {
     return undefined;
   }
 
-  const scope = `:where([data-ant-menu-prefix=${JSON.stringify(prefix)}]`
-    + `[data-ant-menu-root-prefix=${JSON.stringify(rootPrefix)}])`;
-  const roots = new Set(['', '-light', '-dark', '-inline', '-vertical', '-horizontal',
-    '-inline-collapsed', '-root', '-rtl', '-submenu', '-submenu-popup']);
+  const owner = `[data-ant-menu-prefix=${JSON.stringify(prefix)}]`
+    + `[data-ant-menu-root-prefix=${JSON.stringify(rootPrefix)}]`;
+  let css = customComponent ? renderRules(`${base}\n${theme}`, prefix, rootPrefix, `:where(${owner})`) : '';
+  if (customIcons) {
+    const scope = `:where(${owner}[data-ant-menu-icon-prefix=${JSON.stringify(iconPrefix)}])`;
+    css += renderRules(iconRules, prefix, rootPrefix, scope, iconPrefix);
+  }
 
-  return `${base}\n${theme}`.replace(
-    /\.ant-menu([-\w]*)|\.ant-(layout-header|typography[-\w]*)|"ant-menu"|" ant-menu"/g,
-    (match, suffix: string | undefined, shared: string | undefined) => {
+  return css.replace(/<\/style/gi, '<\\/style');
+}
+
+/** Preserves canonical tokens and rewrites layout and glyph selectors in one pass. */
+function renderRules(
+  rules: string,
+  prefix: string,
+  rootPrefix: string,
+  scope: string,
+  iconPrefix = defaultIconPrefix
+) {
+  return rules.replace(
+    /\.ant-menu([-\w]*)|\.ant-(layout-header|typography[-\w]*)|"ant-menu"|" ant-menu"|\.anticon(?!\w)([-\w]*)/g,
+    (match, suffix: string | undefined, shared: string | undefined, glyph: string | undefined) => {
+      if (glyph !== undefined) {
+        return iconPrefix === defaultIconPrefix ? match : iconClassSelector(`${iconPrefix}${glyph}`);
+      }
       if (shared !== undefined) {
         return `.${rootPrefix}-${shared}`;
       }
@@ -39,5 +63,5 @@ export function getMenuPrefixCss(prefix: string, rootPrefix: string) {
 
       return match === '"ant-menu"' ? `"${prefix}"` : `" ${prefix}"`;
     }
-  ).replace(/<\/style/gi, '<\\/style');
+  );
 }

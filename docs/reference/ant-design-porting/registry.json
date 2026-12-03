@@ -5045,7 +5045,7 @@
         "tests/browser/fixtures/ant-design-tabs-layout-metrics.json",
         "tests/browser/tabs/tabs-compat.spec.ts",
         "src/lib/tabs/TabsOverflow.svelte",
-        "src/lib/tabs/TabsMoreIcon.svelte",
+        "src/lib/icon/EllipsisIcon.svelte",
         "src/lib/tabs/tabs-overflow.engine.ts",
         "src/lib/tabs/tabs-overflow.dom.ts",
         "src/lib/tabs/tabs-overflow.engine.test.ts",
@@ -5197,7 +5197,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/tabs/TabsOverflow.svelte",
-            "src/lib/tabs/TabsMoreIcon.svelte",
+            "src/lib/icon/EllipsisIcon.svelte",
             "src/lib/tabs/tabs-overflow.engine.ts",
             "src/lib/tabs/tabs-overflow.dom.ts",
             "src/lib/tabs/tabs-overflow.engine.test.ts",
@@ -33507,6 +33507,24 @@
             "docs/reference/components/transfer.md"
           ],
           "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local Transfer prefixes. Search, down, left, right, and delete use the measured artwork and active namespace. Scoped rules apply the disabled text color to search and the icon size token to glyphs inside an action Button, including caller markup with the active class. Raw header and remove sizes are recorded. For the native comparison, public CSS applies the source header token to the trigger and inherits the row font for removal. Live updates preserve a focused query, its backward selection, a selected row, and an open selection menu. Browser checks also cover punctuation in prefixes, followed by move and remove actions. SSR verifies scoped selectors and inherited CSP nonces."
+        },
+        {
+          "id": "menu-dropdown-icon-prefix",
+          "title": "Inherited icon namespaces for menu glyphs and shared overflow controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/menu-prefix.engine.ts",
+            "src/lib/menu/MenuSubMenu.svelte",
+            "src/lib/dropdown/dropdown-prefix.engine.ts",
+            "src/lib/icon/EllipsisIcon.svelte",
+            "tests/reference/ant-design-menu-icon-prefix.json",
+            "tests/browser/fixtures/ant-design-menu-icon-prefix-capture.mjs",
+            "tests/browser/menu/menu-icon-prefix.spec.ts",
+            "tests/package/menu/menu-icon-prefix.ssr.test.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Two captures of three Ant Design 6.6.8 profiles cover canonical, shared RTL, and local component prefixes. Menu and Tabs overflow ellipses follow the provider. Menu applies token sizes and minimum widths to authored glyphs in normal, collapsed, and external submenu surfaces. Dropdown matches the measured arrow artwork, RTL direction, and disabled color, and applies the down glyph size to a direct trigger with the shared Button prefix. Live updates keep a focused submenu item and its arrow DOM while its branch stays open. The nested command fires once. Chromium also checks literal punctuation in icon prefixes, and package SSR checks the inherited CSP nonce on both stylesheets."
         },
         {
           "id": "native-legacy-prefix-namespace",

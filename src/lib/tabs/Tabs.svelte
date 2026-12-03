@@ -3,7 +3,7 @@
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';
   import TabsNav from './TabsNav.svelte';
-  import TabsMoreIcon from './TabsMoreIcon.svelte';
+  import EllipsisIcon from '../icon/EllipsisIcon.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTabsPrefixCss } from './tabs-prefix.engine';
@@ -334,7 +334,7 @@
   }
 </style>
 
-{#snippet defaultMore()}<TabsMoreIcon />{/snippet}
+{#snippet defaultMore()}<EllipsisIcon />{/snippet}
 {#snippet defaultAdd()}<TabsEditIcon name="plus" />{/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet defaultTabBar(props: TabsTabBarProps)}

@@ -67,6 +67,7 @@
 {#snippet originMenu(children?: Snippet)}
   <ul data-ant-menu-prefix={parent.dropdown ? undefined : parent.prefixCls}
     data-ant-menu-root-prefix={parent.dropdown ? undefined : parent.rootPrefixCls}
+    data-ant-menu-icon-prefix={parent.dropdown ? undefined : parent.iconPrefixCls}
     data-ant-dropdown-prefix={parent.dropdown?.prefixCls}
     data-ant-dropdown-root-prefix={parent.dropdown ? parent.rootPrefixCls : undefined}
     data-ant-dropdown-menu-prefix={parent.dropdown ? parent.prefixCls : undefined}
