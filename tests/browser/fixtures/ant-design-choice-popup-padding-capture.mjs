@@ -1,33 +1,15 @@
 // Runs the same physical focus and press profiles on the pinned published UMD.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import keyboard from '../../reference/ant-design-picker-keyboard-reference.json' with { type: 'json' };
-import editor from '../../reference/ant-design-picker-editor-options-reference.json' with { type: 'json' };
+import { choicePopupReactReference, loadChoicePopupReactScripts } from './choice-popup-react-source.mjs';
 import {
   observePopupPadding, paddingFields, paddingOptions, paddingProfiles
 } from '../popup/choice-popup-padding-driver.ts';
 
-const { version, revision, archives, locale, timeZone } = keyboard.reference;
-const { dayjs: dayjsPin } = editor.reference;
+const { version, revision, archives, dayjs: dayjsPin, locale, timeZone } = choicePopupReactReference;
 const viewport = { width: 980, height: 640 };
 const unfocusedWarning = 'Note: `defaultOpen` makes Select open without focus which means it will not close by click outside. You can set `autoFocus` if needed.';
-
-/** Identifies the archive and executable bytes independently. */
-function digest(data) {
-  return createHash('sha256').update(data).digest('hex');
-}
-
-/** Verifies the package and extracts the published browser entry. */
-function readScript({ name, member, sha256, scriptSha256 }) {
-  const path = `.upstream/artifacts/${name}`;
-  assert.equal(digest(readFileSync(path)), sha256, name);
-  const script = execFileSync('tar', ['-xOzf', path, member], { maxBuffer: 16 * 1024 ** 2 });
-  assert.equal(digest(script), scriptSha256, member);
-  return script.toString();
-}
 
 /** Mounts one control and records its callbacks synchronously to the output element. */
 async function mount(page, scripts, field, profile) {
@@ -110,10 +92,7 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
-const [react, reactDOM, antd] = archives.map(readScript);
-const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
-assert.equal(digest(dayjs), dayjsPin.sha256);
-const scripts = [react, reactDOM, dayjs, antd];
+const scripts = loadChoicePopupReactScripts();
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']

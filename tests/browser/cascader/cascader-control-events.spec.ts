@@ -207,14 +207,15 @@ test('keeps a nested popup click out of the custom trigger callback', async ({ p
   await expect(field).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('preserves editor focus when authored popup content stops mousedown', async ({ page }) => {
+test('lets authored popup content take focus when it stops mousedown', async ({ page }) => {
   const { field } = await load(page, 'popup-content');
   await field.press('ArrowDown');
   const previous = await calls(page);
+  const button = page.locator('#popup-button');
 
-  await page.locator('#popup-button').click();
+  await button.click();
 
-  await expect(field).toBeFocused();
+  await expect(button).toBeFocused();
   await expect(field).toHaveAttribute('aria-expanded', 'true');
   await expect.poll(async () => (await calls(page)).slice(previous.length))
     .toEqual([['popup-click', 'button', 'button', null, false]]);

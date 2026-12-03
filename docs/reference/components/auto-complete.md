@@ -62,12 +62,18 @@ and popup. `onClick` reports selector or replacement-root clicks. The popup
 owns its events even when its DOM is inside the selector. Authored native
 listeners follow their physical DOM path.
 
+A press on authored popup content keeps the suggestions and search text
+when the editor blurs. Focusable controls in `popupRender` receive native
+focus. When focus leaves the popup, it closes after focus settles outside
+both the selector and popup.
+
 `onSelect` uses the option record and callback from the start of the selection.
 It keeps them if `onChange` synchronously removes or replaces the option or
 installs a new `onSelect`. If `onChange` removes the focused field, native blur
 can request close before the selection callback runs.
 [Press measurements](../../../tests/reference/ant-design-auto-complete-press-events-observation.json) ·
 [Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json) ·
 [Selection callback measurements](../../../tests/reference/ant-design-auto-complete-selection-owner-observation.json)
 
 An edit keeps its original `showSearch.onSearch` when `onChange` synchronously

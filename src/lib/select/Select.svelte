@@ -798,7 +798,17 @@
       onAlign: position => { popupPlacement = position.alignedPlacement; },
       onPlacement: () => {},
       onVisibilityChange: next => { shown = next; },
-      onDismiss: () => rootSlot || inputSlot ? scheduleComponentClose() : setOpen(false)
+      onDismiss: reason => {
+        if (reason === 'outside' && customPopup) {
+          scheduleComponentClose(false, true);
+        }
+        else if (rootSlot || inputSlot) {
+          scheduleComponentClose();
+        }
+        else {
+          setOpen(false);
+        }
+      }
     }));
     source.connect(disconnect.forceAlign);
     source.forceAlign();
@@ -950,6 +960,9 @@
     return result;
   }
   function componentFocus(event: FocusEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
     focused = true;
     if (resolvedDisabled) {
       return;
@@ -959,24 +972,25 @@
     notify?.(event);
   }
   function componentBlur(event: FocusEvent) {
-    if (componentDestroyed) {
+    if (componentDestroyed || isPopupEvent(event)) {
       return;
     }
     focused = false;
     resetEditorKeyState();
     const state = committedBlurState;
     const disabled = state.componentInput ? componentInputBlurDisabled : state.disabled;
-    if (state.tagMode) {
-      if (!clearingSelection) submitTag(state.search);
-    }
-    else if (state.multiple) internalSearch = '';
-    if (state.expanded && !disabled && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget)))
+    finishEditorBlurQuery(state);
+    if (state.expanded && !disabled && popupPress?.pressRegion(list) !== 'content'
+      && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget))) {
       scheduleComponentClose(true);
+    }
     if (!state.componentInput || !disabled) field?.onBlur();
     if (!disabled) committedPublicBlur?.(event);
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (!componentDestroyed && !committedBlurState.disabled) committedPublicBlur?.(event);
+    if (!componentDestroyed && !committedBlurState.disabled && !isPopupEvent(event)) {
+      committedPublicBlur?.(event);
+    }
   }
   let componentCloseTimer: ReturnType<typeof setTimeout> | undefined;
   let componentCloseChannel: MessageChannel | undefined;
@@ -1538,11 +1552,8 @@
     if (componentDestroyed || !expanded) {
       return;
     }
-    const notify = onMouseDown;
-    if (notify) {
-      cancelComponentClose();
-      notify(event);
-    }
+    cancelComponentClose();
+    onMouseDown?.(event);
   }
 
   function isMenuIconEvent(event: Event) {
@@ -2132,13 +2143,11 @@
     resetEditorKeyState();
     const next = event.relatedTarget;
     const state = committedBlurState;
+    const enteredPopup = next instanceof Node && list?.contains(next);
 
-    if (!(next instanceof Node && list?.contains(next))) {
-      if (state.tagMode) {
-        if (!clearingSelection) submitTag(state.search);
-      }
-      else if (state.multiple) internalSearch = '';
-      closeFromNativeBlur(state.expanded);
+    finishEditorBlurQuery(state);
+    if (!enteredPopup) {
+      closeFromNativeBlur(state.expanded, 'editor');
     }
     field?.onBlur();
     committedBlur?.(event);
@@ -2152,19 +2161,32 @@
     }
 
     focused = false;
+    if (popupPress?.pressRegion(list) === 'content') {
+      return;
+    }
     const state = committedBlurState;
+    finishEditorBlurQuery(state);
+    closeFromNativeBlur(state.expanded, 'popup');
+  }
+
+  function finishEditorBlurQuery(state: typeof committedBlurState) {
     if (state.tagMode) {
       if (!clearingSelection) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
-    closeFromNativeBlur(state.expanded);
   }
 
-  function closeFromNativeBlur(wasOpen: boolean) {
-    // Let a press on the padded shell finish its focus transition before closing.
-    if (wasOpen && !componentDestroyed && popupPress?.isPaddingPress(list)) {
-      scheduleComponentClose(true, true);
-      return;
+  function closeFromNativeBlur(wasOpen: boolean, origin: 'editor' | 'popup') {
+    if (wasOpen && !componentDestroyed) {
+      const press = popupPress?.pressRegion(list);
+      if (press === 'content') {
+        return;
+      }
+      // Let native focus finish moving before dismissing from the popup boundary.
+      if (press === 'padding' || origin === 'popup') {
+        scheduleComponentClose(true, true);
+        return;
+      }
     }
     setOpen(false, true);
   }

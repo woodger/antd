@@ -558,8 +558,8 @@
       onVisibilityChange: next => {
         shown = next;
       },
-      onDismiss: () => {
-        if (Boolean(rootSlot) || Boolean(inputSlot)) {
+      onDismiss: reason => {
+        if (rootSlot || inputSlot || reason === 'outside' && customPopup) {
           scheduleClose();
         }
         else {
@@ -737,11 +737,8 @@
     if (componentDestroyed || !visible) {
       return;
     }
-    const notify = onMouseDown;
-    if (notify) {
-      cancelClearClose();
-      notify(event);
-    }
+    cancelClearClose();
+    onMouseDown?.(event);
   }
 
   function menuMouseDown(event: MouseEvent) {
@@ -966,8 +963,9 @@
     enterLock = false;
     preview = undefined;
     const target = event.relatedTarget;
-    if (!state.customPopup || !(target instanceof Node && state.popup?.contains(target))) {
-      if (!state.visible || !schedulePaddingBlurClose(state.popup)) {
+    const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
+    if (press !== 'content' && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
+      if (!state.visible || press !== 'padding' || !scheduleBlurClose()) {
         cancelClearClose();
         const notifyOpen = state.onOpenChange;
         if (state.visible) notifyOpen?.(false);
@@ -989,11 +987,13 @@
     focused = false;
     enterLock = false;
     preview = undefined;
-    if (!schedulePaddingBlurClose(popup)) requestOpen(false);
+    if (popupPress?.pressRegion(popup) !== 'content' && !scheduleBlurClose()) {
+      requestOpen(false);
+    }
   }
 
-  function schedulePaddingBlurClose(surface: HTMLDivElement | undefined) {
-    if (componentDestroyed || !popupPress?.isPaddingPress(surface)) {
+  function scheduleBlurClose() {
+    if (componentDestroyed) {
       return false;
     }
 
@@ -1161,6 +1161,9 @@
     innerOpen = next;
   }
   function componentRootFocus(event: FocusEvent) {
+    if (isPopupEvent(event)) {
+      return;
+    }
     const state = committedComponentState;
     focused = true;
     if (state.blocked) {
@@ -1171,15 +1174,16 @@
   }
   function componentRootBlur(event: FocusEvent) {
     // The default root uses the same teardown guard as merged custom callbacks.
-    if ((event.currentTarget as Element | null)?.isConnected === false) {
+    if ((event.currentTarget as Element | null)?.isConnected === false || isPopupEvent(event)) {
       return;
     }
     const state = committedComponentState;
     focused = false;
     enterLock = false;
     preview = undefined;
-    if (state.visible && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
-      && !schedulePaddingBlurClose(state.popup)) {
+    if (state.visible && popupPress?.pressRegion(state.popup) !== 'content'
+      && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
+      && !scheduleBlurClose()) {
       scheduleClose();
     }
     if (!state.blocked) {

@@ -482,6 +482,13 @@ touch selection keep focus in the editor. Focusable content supplied by
 `popupRender` can receive focus, and native editor handlers keep their
 own targets and cancellation.
 
+A press on authored popup content can blur the editor and still deliver
+the content's click with the panel open. In `multiple` mode, moving focus
+into an authored control clears uncontrolled search. Leaving focus from the popup
+requests close on the next task. Returning focus to the selector or
+popup before that task keeps it open. A popup mounted inside the selector
+has its own focus boundary.
+
 Pressing the popover's outer padding lets the editor blur. If focus stays
 outside the selector and popup, `onOpenChange(false)` follows `onBlur`.
 Returning focus before the pending close keeps the popup open. Only popover
@@ -492,7 +499,8 @@ including when `getPopupContainer` mounts the popover inside it. Authored
 native handlers follow the popover's physical DOM path.
 [Original gap measurements](../../../tests/reference/ant-design-select-press-events-observation.json) ·
 [Affix, popup and touch measurements](../../../tests/reference/ant-design-select-press-surfaces-reference.json) ·
-[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json)
+[Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
 ## Option content
 

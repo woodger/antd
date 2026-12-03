@@ -140,7 +140,8 @@ replacement root follow the physical DOM path.
 Selecting an option in single mode issues one close request even with an
 embedded popup. A controlled owner can keep it open.
 [Press comparison](../../../tests/browser/tree-select/tree-select-press-events.spec.ts) ·
-[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json)
+[React and previous package measurements](../../../tests/reference/ant-design-tree-select-press-events-observation.json) ·
+[Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
 `onMouseEnter` and `onMouseLeave` track the selector's boundary regardless of
 where the popup is mounted. Moving between the selector and an embedded
@@ -335,8 +336,9 @@ custom content.
 `popupRender` accepts `Snippet<[Snippet]>`. Call
 `{@render menu()}` within your Snippet to keep the tree or empty
 state in the panel. Nested fields can receive focus. Clicking the
-background of authored content keeps the panel and query. The panel boundary clears
-outer FormItem binding and status and Space.Compact context.
+background of authored content keeps the panel and query. In multiple mode,
+moving focus into a control inside the popup clears uncontrolled search.
+The panel boundary clears outer FormItem binding and status and Space.Compact context.
 Content mounts on first open and retains state between openings.
 Escape also closes the panel with a replaced or empty menu. With
 initial `open` or `defaultOpen`, Svelte renders a hidden panel in SSR

@@ -883,12 +883,14 @@
       return;
     }
 
-    if (state.customSelector || event.relatedTarget instanceof Node && popup?.contains(event.relatedTarget)) {
+    const target = event.relatedTarget;
+    const enteredPopup = target instanceof Node && popup?.contains(target);
+    if (state.customSelector || enteredPopup) {
       focused = false;
     }
-    if (state.customSelector && state.multiple && state.query && !clearingSelection) {
+    if ((state.customSelector || enteredPopup) && state.multiple && state.query && !clearingSelection) {
       internalSearch = '';
-      state.searchConfig.onSearch?.('');
+      if (state.customSelector) state.searchConfig.onSearch?.('');
     }
 
     const notify = state.onBlur;

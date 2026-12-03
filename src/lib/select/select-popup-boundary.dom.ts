@@ -13,35 +13,51 @@ export function hasSelectOwnedFocus(selector: Element, popup?: HTMLElement) {
   return Boolean(popupActive && popup?.contains(popupActive));
 }
 
-/** Tracks shell mousedown through its native blur and reports presses from the content. */
+type PopupPressRegion = 'padding' | 'content';
+
+/** Tracks the popup region through the native blur caused by its mousedown. */
 export function connectSelectPopupPress(
   surface: HTMLElement,
   preserveFocus: (event: MouseEvent) => void,
   reportPress: (event: MouseEvent) => void
 ) {
-  let paddingTask: ReturnType<typeof setTimeout> | undefined;
+  let region: PopupPressRegion | undefined;
+  let clearTask: ReturnType<typeof setTimeout> | undefined;
+  let disconnected = false;
 
-  /** A shell press only explains focus changes in the current native event. */
-  function clearPaddingPress() {
-    clearTimeout(paddingTask);
-    paddingTask = undefined;
+  /** Focus changes in later interactions belong to their own event. */
+  function clearPress() {
+    clearTimeout(clearTask);
+    clearTask = undefined;
+    region = undefined;
+  }
+
+  /** Keeps the gesture available while the browser performs its focus action. */
+  function recordPress(targetRegion: PopupPressRegion) {
+    clearPress();
+    region = targetRegion;
+    clearTask = setTimeout(clearPress, 0);
   }
 
   /** Only the content may cancel the focus action of its mousedown. */
   function capture(event: MouseEvent) {
     if (event.target === surface) {
-      clearPaddingPress();
-      paddingTask = setTimeout(clearPaddingPress, 0);
+      recordPress('padding');
     }
     else {
       preserveFocus(event);
     }
   }
 
-  /** The public callback observes the same inner boundary as rc-select's popup wrapper. */
+  /** Only an uncanceled content press can explain the upcoming native blur. */
   function notify(event: MouseEvent) {
-    if (event.target !== surface) {
-      reportPress(event);
+    if (event.target === surface) {
+      return;
+    }
+
+    reportPress(event);
+    if (!event.defaultPrevented && !disconnected && surface.isConnected) {
+      recordPress('content');
     }
   }
 
@@ -49,16 +65,17 @@ export function connectSelectPopupPress(
   const removePress = on(surface, 'mousedown', notify);
 
   /** Identifies the press only while the same popup owns the blur. */
-  function isPaddingPress(popup: HTMLElement | undefined) {
-    return popup === surface && paddingTask !== undefined;
+  function pressRegion(popup: HTMLElement | undefined) {
+    return popup === surface ? region : undefined;
   }
 
   /** Retargeting clears the gesture along with the old popup's listeners. */
   function disconnect() {
+    disconnected = true;
     removePress();
     removeCapture();
-    clearPaddingPress();
+    clearPress();
   }
 
-  return { isPaddingPress, disconnect };
+  return { pressRegion, disconnect };
 }
