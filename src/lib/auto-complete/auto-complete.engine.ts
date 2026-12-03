@@ -1,4 +1,5 @@
 // Resolves AutoComplete matches and the keyboard target on the shared Select list.
+import { renderContentSearchText } from '../render-content.engine';
 import type { SelectDataFields, SelectDataRow, SelectDataValue } from '../select/select-data.types';
 
 /** A native Snippet group label is excluded from search. Other fields follow upstream matching. */
@@ -10,8 +11,7 @@ export function autoCompleteMatchesData(
 ) {
   const field = group ? fields.label === 'children' ? 'label' : fields.label : fields.value;
   const value: unknown = Reflect.get(option, field);
-  const text = group && typeof value === 'function' ? ''
-    : Array.isArray(value) ? value.join('') : String(value ?? '');
+  const text = renderContentSearchText(value ?? '', { separator: '', omitSnippets: group });
   return text.toUpperCase().includes(search.toUpperCase());
 }
 

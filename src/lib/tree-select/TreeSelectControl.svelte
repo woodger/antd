@@ -40,6 +40,7 @@
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { createSelectSearchKeyLock } from '../select/select-search-key-lock.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
@@ -62,6 +63,7 @@
   import { getTreeSelectPrefixCss } from './tree-select-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { renderContentSearchText } from '../render-content.engine';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
@@ -821,14 +823,28 @@
     );
     return () => input.setCustomValidity('');
   });
+  /** Uses the popup's case folding for both highlighted and keyboard-active nodes. */
+  function matchesPanelSearch(node: Data | undefined): boolean {
+    const field = searchConfig.treeNodeFilterProp ?? 'value';
+    const value: unknown = node === undefined ? undefined : Reflect.get(node, field);
+    const label = renderContentSearchText(value);
+    return label.toLowerCase().includes(search.toLowerCase());
+  }
+
+  function highlightSearchMatch(node: TreeEventNode): boolean {
+    if (!search) {
+      return false;
+    }
+
+    const entry = typeof node.key === 'bigint' ? undefined : index.values.get(node.key);
+    return matchesPanelSearch(entry);
+  }
+
   function firstNode(nodes: typeof treeData): TreeKey | null {
     for (const node of nodes) {
       if (Reflect.get(node, 'disabled') || Reflect.get(node, 'selectable') === false)
         continue;
-      if (!search
-        || String(Reflect.get(node, searchConfig.treeNodeFilterProp ?? 'value')).toLowerCase().includes(
-          search.toLowerCase()
-        )) {
+      if (!search || matchesPanelSearch(node)) {
         return treeSelectNodeValue(node, index.fields);
       }
       const child = firstNode(treeSelectChildren(node, index.fields));
@@ -1832,7 +1848,10 @@
     ]}>
   {#if name??field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
   {#if leading}<div class={[`${prefix}-prefix`, classes.prefix]} style={css.prefix}><RenderContent value={leading} /></div>{/if}
-  <div data-ant-tree-choice-content class={[`${prefix}-content`, inputSlot && !isMultiple && display[0]?.label != null && String(display[0].label).trim() && `${prefix}-content-has-value`, inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]} style={css.content} bind:this={tagContent}>
+  <div data-ant-tree-choice-content class={[`${prefix}-content`,
+    inputSlot && !isMultiple && hasSelectDisplayContent(display[0]?.label) && `${prefix}-content-has-value`,
+    inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]}
+    style={css.content} bind:this={tagContent}>
     {#if !display.length && (!isMultiple || !placeholderQuery)}
       {#if componentResponsive}<div data-tree-choice-overflow-prefix style:order={-1}
         class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}>{@render controlPlaceholder()}</div>
@@ -1992,16 +2011,7 @@
       aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
         active = key;
       }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
-      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
-          search
-          && String(
-            index.values.has(node.key as TreeSelectRawValue)
-              ? Reflect.get(index.values.get(node.key as TreeSelectRawValue)!, searchConfig.treeNodeFilterProp ?? 'value')
-              : undefined
-          ).toLowerCase().includes(
-            search.toLowerCase()
-          )
-        )} />
+      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
     {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
       {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
       <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />

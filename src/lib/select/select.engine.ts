@@ -1,5 +1,6 @@
 // Processes the selection, search and transition on the available lines Select. Values retain the
 // difference between strings and numbers.
+import { renderContentSearchText } from '../render-content.engine';
 import type { SelectDataFields } from './select-data.types';
 
 // Considers the permissible limit achieved also at maxCount, equal to zero.
@@ -25,8 +26,9 @@ export function getSelectValues<Value extends string | number>(
 
 /** Harmonized Native default: label, trim and Unicode folding; fields go separately. */
 export function matchesSelectDataLabel(search: string, option: object, fields: SelectDataFields) {
-  const text: unknown = Reflect.get(option, fields.label);
-  return String(text ?? '').normalize('NFKD').toLowerCase()
+  const label: unknown = Reflect.get(option, fields.label);
+  const text = renderContentSearchText(label ?? '');
+  return text.normalize('NFKD').toLowerCase()
     .includes(search.trim().normalize('NFKD').toLowerCase());
 }
 

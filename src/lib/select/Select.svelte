@@ -2485,7 +2485,7 @@
           <div data-ant-select-item-group class={[`${prefix}-item ${prefix}-item-group`,
             typeof data.className === 'string' && data.className]}
             title={nativeTitle(selectDataTitle(option))} {@attach info.attach}>
-            {#if typeof content !== 'boolean'}{content ?? ''}{/if}
+            <RenderContent value={content as RenderEmptyContent} />
           </div>
         {:else}
         {@const initialRowStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(semantics.styles.popup.listItem, data.style)))}

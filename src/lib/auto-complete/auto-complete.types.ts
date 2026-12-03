@@ -29,7 +29,7 @@ export interface AutoCompleteSemanticInfo<
 
 export interface AutoCompleteOption {
   value: string;
-  label?: string | number | Snippet;
+  label?: RenderEmptyContent;
   key?: string | number | bigint;
   disabled?: boolean;
   title?: string;
@@ -38,7 +38,7 @@ export interface AutoCompleteOption {
   style?: SelectStyle;
 }
 export interface AutoCompleteGroup {
-  label?: string | number | Snippet;
+  label?: RenderEmptyContent;
   key?: string | number | bigint;
   options: readonly AutoCompleteOption[];
 }

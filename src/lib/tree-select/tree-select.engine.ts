@@ -1,5 +1,6 @@
 // Prepares node index, calculating checked, filtration and labels TreeSelect. The starting nodes
 // are saved separately from TreeDataNode for custom callbacks.
+import { renderContentSearchText } from '../render-content.engine';
 import { buildTreeEntities, conductTreeCheck, treeCheckDisabled } from '../tree/tree.engine';
 import type { TreeBasicDataNode, TreeDataNode, TreeKey } from '../tree/tree.types';
 import { treeSelectChildren, treeSelectFields, treeSelectNodeLabel, treeSelectNodeValue } from './tree-select-data.engine';
@@ -151,13 +152,17 @@ export function filterTreeSelect<Data extends object>(
   if (!search || config.filterTreeNode === false) {
     return nodes;
   }
-  const filter = typeof config.filterTreeNode === 'function'
-    ? config.filterTreeNode
-    : (text: string, node: Data) => String(Reflect.get(node, config.treeNodeFilterProp
-      ?? 'value')).toUpperCase().includes(
-        text.toUpperCase()
-      );
+  const filter = typeof config.filterTreeNode === 'function' ? config.filterTreeNode : matchesSearchField;
   const fields = treeSelectFields(fieldNames);
+
+  /** Searches raw node metadata without rendering title snippets. */
+  function matchesSearchField(text: string, node: Data): boolean {
+    const field = config.treeNodeFilterProp ?? 'value';
+    const value: unknown = Reflect.get(node, field);
+    const label = renderContentSearchText(value);
+    return label.toUpperCase().includes(text.toUpperCase());
+  }
+
   // Copies only displayed nodes and replaces their list of children with a filtered version.
   function visit(list: readonly Data[], keepAll = false): Data[] {
     return list.flatMap(node => {

@@ -5971,6 +5971,21 @@
           "note": "The public prop accepts RenderEmptyContent. Nested arrays render snippets and zero in order. Truthy blank content opens the listbox, and falsy content keeps it closed with empty options. Changing content keeps the query and editor. SSR defers the popup to mount."
         },
         {
+          "id": "rich-label-search",
+          "title": "Structured option and group labels",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "src/lib/auto-complete/auto-complete.engine.ts",
+            "src/lib/render-content.engine.ts",
+            "tests/reference/ant-design-option-content-search.json",
+            "tests/browser/select/option-content-search.spec.ts",
+            "tests/package/select/option-content-search.ssr.test.ts"
+          ],
+          "note": "RenderEmptyContent covers both labels. Group search joins raw array parts and retains all children of a match. Leaf search uses the value. Svelte keeps its existing opaque snippet boundary by omitting snippets from group search text. A React element contributes [object Object] in the recorded source case."
+        },
+        {
           "id": "inherited-variants",
           "title": "Общий variant, Form context и component defaults",
           "state": "supported",
@@ -14713,6 +14728,23 @@
           "note": "Ant Design6.6.8/rc-select1.10.1: общий pipeline сохраняет исходные records, literal key/value/index fallback, отдельные mapped value/label, one-level groups, last-value callback winner и shallow-copy arguments без deprecated props getter. Generic raw OptionType не требует canonical полей. Title/className/CSS object и whitelist DOM/data/aria attrs листьев, className/title headers, группы в measured viewport. Все primary40/169, SSR40, diagnostic4/16, attrs10/38 и paired mappedARIA2/10 actual UMD traces независимо повторены побайтно. Native logical aria-selected исправляет доказанное virtual против nonvirtual Source противоречие; mapped token lookup исправляет потерю выбора при literal value чтении. Native label/NFKD filter и удалённый disabled selected cache используют отдельные whole public Source owners1/3 и1/6 без ledger filtering; historical a231 browser baseline сохранён. Старые unit корпуса tags/sort/tokens/count перенаправлены на живые raw engines; splitSelectTokens сохраняется также для TreeSelect. Проверены57 новых browser cases:40 полных raw traces,10 attrs,2 one-level diagnostics и mapped token correction,4 strict hydration. SSR40 сохраняет реальные pure sort calls4 без DOM/interactive effects. Hydra сохраняет DOM/method/ref identity и FormData; оба AC unmount сразу после повторного выбора отменяют queued MessageChannel close, все ресурсы и поздние callbacks отсутствуют. Отдельный production consumer40/169 использует только публичный пакет и stylesheet, без React/server/source/tests modules; DOM/refs/полный owner state стабильны после unmount и0/1000ms. Existing browser regression1604 подтверждён across runs; два устаревших ColorPicker locators исправлены и весь изменённый29-case spec проверен повторно. Primitive selected-value binding сохранён; selected-label codec перенесён отдельным этапом selected-value-labels. Прочий extended API остаётся отдельным объёмом."
         },
         {
+          "id": "rich-label-search",
+          "title": "Rich group headings and option field search",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select-data.engine.ts",
+            "src/lib/select/select.engine.ts",
+            "src/lib/render-content.engine.ts",
+            "tests/browser/fixtures/ant-design-option-content-search-capture.mjs",
+            "tests/reference/ant-design-option-content-search.json",
+            "tests/browser/select/option-content-search.spec.ts",
+            "tests/package/select/option-content-search.ssr.test.ts"
+          ],
+          "note": "Select renders group arrays and snippets as content. Explicit fields in single and tags mode preserve the source's top-level concatenation and nested commas. Implicit label search preserves commas, trim, and NFKD matching and is compared through a public React filterOption. Snippets have the opaque element string used by the React filter."
+        },
+        {
           "id": "selected-value-labels",
           "title": "LabelInValue, optionLabelProp, labelRender и rich selected labels",
           "state": "supported",
@@ -17682,6 +17714,21 @@
             "docs/reference/render-empty.md"
           ],
           "note": "Local notFoundContent !== undefined перекрывает общий renderer. Falsy callback выбирает simple small Empty; отсутствие callback сохраняет native locale text. Native local zero остаётся видимым, в отличие от source popup; свежий baseline закреплён отдельно."
+        },
+        {
+          "id": "rich-label-search",
+          "title": "Filtering by structured TreeSelect titles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/tree-select.engine.ts",
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/render-content.engine.ts",
+            "tests/reference/ant-design-option-content-search.json",
+            "tests/browser/select/option-content-search.spec.ts",
+            "tests/package/select/option-content-search.ssr.test.ts"
+          ],
+          "note": "The built-in filter, popup highlighting, and keyboard activation use the raw field text with opaque snippets. Browser measurements of treeNodeFilterProp=title cover branch matches, matching descendants, and search reset. The authored input test also selects a highlighted rich title with Enter and keeps the editor focused."
         },
         {
           "id": "inherited-variants",

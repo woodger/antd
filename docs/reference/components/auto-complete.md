@@ -36,11 +36,13 @@ clears its inline declaration. The AutoComplete wrapper forwards
 shared Select provider style for that slot.
 [Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
-FilterOption defaults to false, matching rc-select combobox runtime. True
-matches value case-insensitively and preserves whitespace and Unicode forms.
-A matching group keeps all its children. Other groups filter their children.
-A predicate gets a shallow copy of the raw option or group. The showSearch
-object sets filterOption and onSearch. The old top-level props are removed.
+`showSearch.filterOption` defaults to `false`, matching rc-select combobox
+runtime. `true` matches option values and group labels case-insensitively
+and preserves whitespace and Unicode forms. A matching group keeps all its
+children. Option and group labels accept `RenderEmptyContent`. A group
+label contributes its scalar parts to the search, including those in nested
+arrays. Snippets contribute an empty field. A custom predicate gets a
+shallow copy of the raw option or group. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames
 and styles, and shared ConfigProvider.select follow Select except for the

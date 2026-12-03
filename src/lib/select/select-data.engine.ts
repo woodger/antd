@@ -1,6 +1,7 @@
 // Builds Select rows and indexes from user options. The cache retains selected labels when the
 // original options disappear.
 // @rc-component/select1.10.1 / @rc-component/util; MIT, vendor/LICENSE.rc-select and LICENSE.rc-util.
+import { renderContentSearchText } from '../render-content.engine';
 import type { SelectFieldNames, SelectScrollKey } from './select.types';
 import type {
   SelectDataAttributes, SelectDataCache, SelectDataDisplay, SelectDataFields, SelectDataFilter,
@@ -138,9 +139,11 @@ export function copySelectData<Data extends object>(
   return data === undefined ? {} : { ...data };
 }
 
-// The search compares text and combined label snippets without registering.
+// Mirrors rc-select's top-level join while keeping snippets opaque.
 function includes(value: unknown, query: string) {
-  return (Array.isArray(value) ? value : [value]).join('').toUpperCase().includes(query);
+  const text = Array.isArray(value) || typeof value === 'function'
+    ? renderContentSearchText(value, { separator: '' }) : [value].join('');
+  return text.toUpperCase().includes(query);
 }
 
 // Filtrates groups entirely when the title coincides or leaves suitable descendants.

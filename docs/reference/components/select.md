@@ -22,7 +22,8 @@ a mixed value type from binding, use `Select<string | number>`.
 `fieldNames` sets `value`, `label`, `options`, and `groupLabel`.
 Empty names use standard fields. `groupLabel` defaults to the
 resolved `label`. Grouping has one level. A nested group within
-children acts as a terminal option, as upstream.
+children acts as a terminal option, as upstream. Option and group
+labels in typed records can contain snippets and nested content arrays.
 
 ```svelte
 <script lang="ts">
@@ -1242,6 +1243,14 @@ filtering, and `true` retains label search. A
 nonempty query. In the same `showSearch` object, set
 `optionFilterProp` for explicit upstream fields and
 `autoClearSearchValue` for selection behavior.
+
+An explicit search field concatenates top-level array entries and
+uses commas inside nested arrays. Implicit label search in single
+and multiple modes retains commas at every level, trims the query,
+and compares normalized Unicode text. Both treat a snippet as an
+opaque element with the source's `[object Object]` string. Pass a
+text field in `optionFilterProp` or a custom predicate to search
+markup-associated text. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
 `searchValue` controls the query, and `onSearch` receives user
 input. The owner can reject an update by keeping `searchValue`

@@ -419,13 +419,16 @@ input readonly. Independent observations and a case with explicit
 
 The default filter prop is literal `value`, even with
 `fieldNames.value='code'`. For a custom schema, set
-`treeNodeFilterProp`. Case-insensitive search retains ancestors of
+`treeNodeFilterProp`. Title or label fields can contain nested arrays.
+The built-in filter keeps their commas and represents a snippet as the
+source's `[object Object]` string. Popup highlights and the initial
+keyboard target use the raw field text. Case-insensitive search retains ancestors of
 matches and all children of a matching parent. `filterTreeNode=false`
 keeps the whole tree. A callback supplies a predicate. Checking a
 filtered parent still uses the full tree. `autoClearSearchValue=true`
 clears local search after selection, and the owner clears controlled
 search. Automatic clearing does not call `onSearch`. Node loading is
-disabled during search.
+disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,
