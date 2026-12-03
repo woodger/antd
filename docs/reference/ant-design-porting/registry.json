@@ -834,9 +834,11 @@
           "evidence": [
             "src/lib/typography/typography.engine.test.ts",
             "tests/package/typography/typography.ssr.test.ts",
-            "tests/browser/typography/typography.spec.ts"
+            "tests/browser/typography/typography.spec.ts",
+            "tests/browser/fixtures/ant-design-typography-edit-confirmation-capture.mjs",
+            "tests/reference/ant-design-typography-edit-confirmation-observation.json"
           ],
-          "note": "Explicit text, icon/text triggers, maxLength/autoSize, enterIcon, trim и удаление CR/LF; Enter save+end, Escape cancel, blur save без end; фокус/каретка и возврат к edit icon. Внешний FormItem не получает editor value/name/blur. Svelte null-relatedTarget blur проверяет connected после tick, чтобы удаление focused DOM не вызывало save."
+          "note": "Explicit text, icon/text triggers, maxLength/autoSize, enterIcon, trim и удаление CR/LF; Enter save+end, Escape cancel, blur save без end; фокус/каретка и возврат к edit icon. Внешний FormItem не получает editor value/name/blur. Svelte null-relatedTarget blur проверяет connected после tick, чтобы удаление focused DOM не вызывало save. Ant Design 6.6.8 (984592267de8) allows native Enter insertion before keyup. Selecting han in Changed saves Cged. Svelte blocks the insertion on confirmation keydown and keeps the draft, selection, and keyup callback order."
         },
         {
           "id": "ellipsis",

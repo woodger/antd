@@ -41,7 +41,10 @@ top level and converts element nodes to `[object Object]`.
 the callbacks. The editor receives `editable.text` or string children.
 Input removes CR and LF, and saving trims whitespace. Enter calls
 `onChange` and `onEnd`, Escape calls `onCancel`, and blur calls only
-`onChange`. IME and Enter modifiers are taken into account.
+`onChange`. Plain Enter preserves selected text on keydown and confirms
+the draft on keyup. In Ant Design React 6.6.8, the textarea replaces the
+selection before confirmation. IME and Enter modifiers are taken into
+account. [React measurements](../../../tests/reference/ant-design-typography-edit-confirmation-observation.json)
 `triggerType`, `maxLength`, `autoSize`, `tooltip`, `icon`, and `tabIndex`
 are supported. `enterIcon={null}` hides the confirmation icon. A custom
 `enterIcon` Snippet receives the CSS class as its first argument in place

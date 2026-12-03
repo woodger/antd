@@ -11,6 +11,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Apply the ConfigProvider icon prefix to the built-in copy, edit, and confirmation icons in Typography.
 
+### Fixed
+
+- Keep selected text when confirming a Typography edit with Enter.
+
 ## [0.1.5]
 
 ### Added
