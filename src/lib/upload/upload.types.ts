@@ -231,7 +231,8 @@ export interface UploadProps<T = unknown> extends Omit<
   styles?: UploadSemanticValue<T>;
   locale?: UploadLocale;
   type?: 'select' | 'drag';
-  children?: Snippet;
+  /** Trigger content. The top-level value controls default select visibility and label association. */
+  children?: RenderEmptyContent;
   rootClassName?: string;
   /** The native ref is available after mount and cleared on unmount. */
   nativeElement?: HTMLSpanElement;

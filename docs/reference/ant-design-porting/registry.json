@@ -19451,7 +19451,7 @@
             "tests/package/upload/upload.ssr.test.ts",
             "tests/browser/upload/upload.spec.ts"
           ],
-          "note": "Children snippet, hasControlInside, keyboard chooser, multiple drop/accept, ShowUploadList flags/extra, исходные icons и thumbnail canvas. RU/EN, RTL, темы и disabled из ConfigProvider/Form. 91 CSS-правило и четыре keyframes из закреплённого архива; неиспользуемые collapse selectors исключены."
+          "note": "Children content and snippets, hasControlInside, keyboard chooser, multiple drop/accept, ShowUploadList flags/extra, исходные icons и thumbnail canvas. RU/EN, RTL, темы и disabled из ConfigProvider/Form. 91 CSS-правило и четыре keyframes из закреплённого архива; неиспользуемые collapse selectors исключены."
         },
         {
           "id": "component-theme",
@@ -19918,10 +19918,13 @@
             "tests/browser/fixtures/UploadTriggerFixtures.svelte",
             "tests/browser/fixtures/ant-design-upload-trigger-structure-reference.json",
             "tests/browser/fixtures/ant-design-upload-trigger-motion-reference.json",
+            "tests/browser/fixtures/ant-design-upload-trigger-content-capture.mjs",
+            "tests/reference/ant-design-upload-trigger-content-reference.json",
+            "tests/browser/upload/upload-trigger-content.spec.ts",
             "tests/package/upload/upload-trigger.ssr.test.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "Select сохраняется при пустом children во всех list types; card/circle forceRender удерживает тот же root/input и native FileList. Dragger в card/circle не получает второй appendAction select, input или кнопку. 16 raw UMD cases задают структуру и id/hidden; шесть raw motion cases задают начальный skip appear, leave/enter, root/input identity, local/shared prefix и pointerEvents/display style priority. Motion pointer-events:none идёт до обычного style; скрытый/disabled input теряет id. Native onChange/chooser остаются единичными, внешний draft/focus/selection и cleanup после старого deadline/unmount сохраняются. SSR создаёт один input без motion resources. Полный rc-upload internal ref и React-specific renderer boundaries не входят в этот блок."
+          "note": "Select сохраняется при пустом children во всех list types; card/circle forceRender удерживает тот же root/input и native FileList. Dragger сохраняет один picker и drag-container во всех list types. 16 raw UMD cases задают структуру и id/hidden; шесть raw motion cases задают skip appear, leave/enter, root/input identity, local/shared prefix и pointerEvents/display style priority. Motion pointer-events:none идёт до обычного style; внешний draft/focus/selection и cleanup после старого deadline/unmount сохраняются. Два одинаковых прогона Ant Design 6.6.8 дают 44 состояния children. Truthiness управляет hidden class и ID; пустой Dragger и select с явным display открывают chooser при доступной активации. Проверены вложенные Snippets, внешняя label, blocked и drop-only, ровно один onChange, удержание input/FileList/focus и строгая гидратация. Native Space покрыт реальным chooser. SSR создаёт один input без motion resources. Границы rc-upload ref описаны отдельно."
         },
         {
           "id": "ref-lifecycle",

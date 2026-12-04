@@ -179,15 +179,23 @@ samples all name the bar explicitly. Svelte retains its native
 name fallback. [Raw measurements](../../../tests/browser/fixtures/ant-design-upload-progress-motion-reference.json) ·
 [Browser tests](../../../tests/browser/upload/upload-progress-motion.spec.ts) · [SSR tests](../../../tests/package/upload/upload-progress-motion.ssr.test.ts)
 
-Upload keeps one native file input across list types. With
-empty `children`, the select card stays hidden and retains the
-input and selected files. Hidden or disabled input loses its
-ID. Dragger adds no second select trigger in card or circle.
-The card and circle trigger skips initial appear, preserves
-the input across hide and return, and uses upstream leave and
-enter keyframes. During transition, `pointer-events:none`
+Upload and Dragger accept text, numbers, Snippets, and nested
+arrays in `children`. The top-level value controls default
+visibility of the select area and the file input's label
+association. A direct `0` renders inside the hidden select
+area. An explicit `display` can reveal and activate that area.
+An empty array keeps the select area visible. Boolean values
+render no text.
+
+Upload retains its native input and selected files when the
+select area hides. Dragger keeps its drop area and inner
+container even with absent children. Card and circle Dragger
+use the same single picker. The select card and circle triggers
+skip initial appear and use upstream leave and enter keyframes.
+During transition, `pointer-events:none`
 precedes user `style`. Explicit `pointer-events` and `display`
 retain precedence. Tests cover controls, identity, and cleanup.
+[React trigger content and activation measurements](../../../tests/reference/ant-design-upload-trigger-content-reference.json) · [Browser and hydration tests](../../../tests/browser/upload/upload-trigger-content.spec.ts) ·
 [16 raw structure cases](../../../tests/browser/fixtures/ant-design-upload-trigger-structure-reference.json) · [Six motion scenarios](../../../tests/browser/fixtures/ant-design-upload-trigger-motion-reference.json)
 · [Browser tests](../../../tests/browser/upload/upload-trigger.spec.ts) · [SSR tests](../../../tests/package/upload/upload-trigger.ssr.test.ts)
 
@@ -199,24 +207,27 @@ the dependency license is included. [Upstream results](../../../tests/reference/
 · [rc-motion license](../../../src/lib/vendor/LICENSE.rc-motion)
 
 UploadDragger accepts `height` and defaults to
-`hasControlInside=false`. Its trigger uses `role=button` and
-opens the chooser with the keyboard. Ordinary Upload expects
-a native control inside its children Snippet by default. Pass
-local `disabled` to that control as well. Upload inherits
-`Form.disabled` and `ConfigProvider.componentDisabled`. Explicit
-`disabled` overrides context.
+`hasControlInside=false`. The entire drop area can open the
+chooser, including with no authored content. With
+`hasControlInside=false`, the trigger uses `role=button` and
+supports Enter and Space. Ordinary Upload expects a native
+control in its content by default. Set `hasControlInside=false`
+for a text-only trigger. Pass local `disabled` to controls you
+render. Explicit `disabled` overrides `Form.disabled` and
+`ConfigProvider.componentDisabled`.
 
-`openFileDialogOnClick=false` keeps drop without opening the
-chooser. `multiple`, `accept`, and `capture` pass to the hidden
+`openFileDialogOnClick=false` disables pointer and keyboard
+opening from the trigger and keeps drop. An external label can
+activate an associated enabled input. The input's ID is omitted
+for a falsy top-level `children` value or a disabled Upload.
+`multiple`, `accept`, and `capture` pass to the hidden
 input. Native selection usually relies on browser filtering.
 Drop uses `accept`. `accept={format,filter:'native'|predicate}`
 is supported. In rc-upload 1.1.1, single drop selects the
 first original file without accept filtering. This is
 preserved. The input resets after selection so the same file
-can be chosen again. Disabled or missing children removes
-the ID so a label cannot open the chooser. Native and input
-bindings supply DOM elements without starting transport in
-SSR.
+can be chosen again. Native and input bindings supply DOM
+elements without starting transport in SSR.
 
 `ConfigProvider.theme.components.Upload` applies
 `actionsColor`, `pictureCardSize`, aliases, and algorithms to the

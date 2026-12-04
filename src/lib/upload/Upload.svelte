@@ -2,6 +2,7 @@
   // Connects file selection, drag, and paste to the Upload controller. The controller prepares
   // batches, invokes callbacks, and cancels transport.
   import { onDestroy, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -107,6 +108,8 @@
   );
   let listOptions = $derived(typeof showUploadList === 'object' ? showUploadList : {});
   let card = $derived(listType === 'picture-card' || listType === 'picture-circle');
+  // Visibility and the file input ID follow the value's truthiness. The content still renders zero.
+  let hasTriggerChildren = $derived(Boolean(children));
   let semanticInfo = $derived({ props: {
     ...suppliedProps,
     listType,
@@ -219,7 +222,7 @@
   });
 
   function openDialog(event: MouseEvent | KeyboardEvent) {
-    if (blocked || !openFileDialogOnClick || !children || event.defaultPrevented) {
+    if (blocked || !openFileDialogOnClick || event.defaultPrevented) {
       return;
     }
     if (event instanceof KeyboardEvent) {
@@ -304,7 +307,7 @@
       {...attributes}
       {...directoryAttributes}
       bind:this={inputElement}
-      id={children && !blocked ? id ?? field?.id : undefined}
+      id={hasTriggerChildren && !blocked ? id ?? field?.id : undefined}
       type="file"
       {name}
       accept={typeof accept === 'string' ? accept : accept.format}
@@ -317,8 +320,9 @@
       style="display:none"
       onchange={changed}
       onclick={event => event.stopPropagation()}
-    />
-    {#if children}{#if type === 'drag'}<div class={`${componentPrefix}-drag-container`}>{@render children()}</div>{:else}{@render children()}{/if}{/if}
+    />{#if type === 'drag'}
+      <div class={`${componentPrefix}-drag-container`}><RenderContent value={children} /></div>
+    {:else}<RenderContent value={children} />{/if}
   </span>
 {/snippet}
 {#snippet list()}
@@ -335,7 +339,7 @@
 {/snippet}
 {#snippet listTrigger(appear: boolean)}{@render selectTrigger(true, appear)}{/snippet}
 {#snippet selectTrigger(animated = false, appear = false)}
-  <UploadSelectTrigger prefixCls={componentPrefix} disabled={blocked} visible={!!children}
+  <UploadSelectTrigger prefixCls={componentPrefix} disabled={blocked} visible={hasTriggerChildren}
     {animated} motionAppear={appear}
     class={[sharedClasses.trigger, semanticClasses.trigger].filter(Boolean).join(' ') || undefined}
     style={triggerStyle} children={trigger} />

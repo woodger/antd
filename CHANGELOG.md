@@ -48,6 +48,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed list titles, selection counts, and action labels in Transfer.
 - Render composed labels and graphics in Tag, CheckableTag, and CheckableTagGroup.
 - Render composed file-list details and action graphics in Upload and Dragger.
+- Accept composed content in Upload and Dragger triggers.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.
@@ -64,6 +65,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Open the file chooser from an empty Dragger when dialog activation is enabled.
 - Render nested Mentions count content in the browser and during SSR.
 - Keep Slider tooltip blur requests safe when a focused handle is removed.
 - Unmount inline Steps tooltip content after closing.
