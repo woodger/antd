@@ -2,6 +2,8 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Transfer, type TransferProps, type TransferItem, type TransferKey } from '@woodger/antd';
 import TransferFixtures from '../../browser/fixtures/TransferFixtures.svelte';
+import TransferRichContentFixture from '../../browser/fixtures/TransferRichContentFixture.svelte';
+import { transferRichContentProfiles } from '../../browser/transfer/transfer-rich-content-driver';
 
 describe('Transfer public package SSR', () => {
   it('exports typed controlled keys, callbacks and metadata rendering', () => {
@@ -40,6 +42,22 @@ describe('Transfer public package SSR', () => {
     expect(body).toContain('title="1/7"');
     expect(body).toContain('title="Item 2"');
     expect(body).not.toContain('title="Item 3"');
+  });
+
+  it.each(transferRichContentProfiles)('renders authored content for $id before hydration', profile => {
+    const body = render(TransferRichContentFixture, { props: { profile } }).body;
+
+    expect(body).toContain('<strong data-transfer-content-part="source-title">queue</strong>');
+    expect(body).toContain('<em data-transfer-content-part="target-title">destination</em>');
+    expect(body).toContain('<strong data-transfer-content-part="move">selected </strong>');
+    expect(body).toMatch(/<button[^>]+data-transfer-content-part="extra"[^>]*>Inspect selection/);
+
+    if (profile.labelFallbacks) {
+      expect(body).toContain('3 records');
+    }
+    else {
+      expect(body).toContain('<strong data-transfer-content-part="count-divider"> / </strong>');
+    }
   });
 
   it('renders public fixture/configuration without browser globals or queued work', () => {

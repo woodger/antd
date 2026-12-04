@@ -45,6 +45,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed descriptions and children in Spin.
 - Accept nested content from Input and TextArea count formatters.
 - Render composed affixes and icons in Input, Mentions, and the date and time pickers.
+- Render composed list titles, selection counts, and action labels in Transfer.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.

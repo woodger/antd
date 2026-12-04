@@ -1,5 +1,7 @@
 <script lang="ts">
   import Button from '../button/Button.svelte';
+  import { buttonLabel } from '../button/button.engine';
+  import RenderContent from '../RenderContent.svelte';
   import TransferIcon from './TransferIcon.svelte';
   import type { TransferAction, TransferActionInfo, TransferDirection } from './transfer.types';
 
@@ -11,8 +13,27 @@
     onMove?: (event: MouseEvent) => void;
     extra?: boolean;
   } = $props();
-  let descriptor = $derived(typeof action === 'object' && action !== null ? action : undefined);
-  let content = $derived(descriptor?.children ?? action);
+  let { descriptor, content } = $derived.by(() => {
+    if (typeof action === 'object' && action !== null && 'children' in action) {
+      return { descriptor: action, content: action.children };
+    }
+
+    return { descriptor: undefined, content: action };
+  });
+  let label = $derived.by(() => {
+    if (typeof content === 'function') {
+      return undefined;
+    }
+
+    // Empty fragments keep the arrow-only button and its accessible name.
+    if (Array.isArray(content) && !buttonLabel(content).parts.length) {
+      return undefined;
+    }
+
+    return content ?? undefined;
+  });
+  let accessibleLabel = $derived(Array.isArray(label) ? undefined
+    : typeof label === 'string' && label ? label : direction);
   let blocked = $derived(Boolean(descriptor?.disabled) || (!extra && disabled));
   let arrow = $derived(rtl
     ? direction === 'left' ? 'right' : 'left'
@@ -38,16 +59,15 @@
 {#if typeof content === 'function'}
   {@render content(info)}
 {:else if extra}
-  {#if typeof content !== 'boolean'}{content}{/if}
+  <RenderContent value={content} />
 {:else}
   <Button
     type="primary"
     size="small"
     disabled={blocked}
     {icon}
-    aria-label={typeof content === 'string' && content ? content : direction}
+    aria-label={accessibleLabel}
     onClick={handleClick}
-    children={typeof content === 'string' || typeof content === 'number'
-      || typeof content === 'boolean' ? content : undefined}
+    children={label}
   />
 {/if}

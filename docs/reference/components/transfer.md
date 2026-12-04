@@ -114,8 +114,12 @@ is off. The `footer` Snippet receives the full list props and
 determines layout even when its contents are empty. It replaces the
 truthiness check of the returned ReactNode.
 
-`actions` accepts text or a Snippet with `disabled`, `direction`,
-`icon`, and `onClick`. For custom disabled state and callbacks, use
+`titles` and `locale.titles` accept nested arrays of text, numbers, and
+snippets. Provide `titles` to set both list headings directly.
+
+The first two entries in `actions` can label the built-in move buttons
+with text or nested content. A direct snippet owns its control and receives
+`disabled`, `direction`, `icon`, and `onClick`. For custom disabled state and callbacks, use
 `{ children, disabled, onClick }`. Connect `info.disabled` and
 `info.onClick` to the native control in place of React's
 `cloneElement`. A custom `onClick` runs before the move.
@@ -123,10 +127,15 @@ The requested keys and `onChange` belong to the initiating action.
 The selection notification uses the current `onSelectChange` and the
 current selection of the other list after the custom callback runs.
 `preventDefault` leaves the move intact, as in Ant Design. Additional
-actions render separately. In `oneWay` mode, these are all entries
-after the first. `selectAllLabels` accepts text or a callback returning
-text or a Snippet. `0` renders. `null`, `false`, and the empty
-string use the default count.
+actions render as separate content, including entries in nested arrays.
+With `oneWay`, this applies to every entry after the first.
+
+`selectAllLabels` accepts scalars, nested arrays, and callbacks returning
+composed content. The callback receives the selected and filtered counts.
+`0` renders. `null`, `false`, and the empty string use the default count.
+An empty array or a callback returning `null` leaves the label empty.
+[React measurements](../../../tests/reference/ant-design-transfer-rich-content-reference.json) ·
+[Browser comparison](../../../tests/browser/transfer/transfer-rich-content.spec.ts)
 
 `ConfigProvider.transfer` sets `class`, `style`, semantic
 `classNames` and `styles`, and `selectionsIcon`. Source and target slots

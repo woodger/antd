@@ -4,8 +4,7 @@
   import type { DropdownItem } from '../dropdown/dropdown.types';
   import type { InputChangeEvent } from '../input/input.types';
   import type {
-    TransferListProps, TransferListBodyProps, TransferSearchOption, TransferContent,
-    TransferSectionInput
+    TransferListProps, TransferListBodyProps, TransferSearchOption, TransferSectionInput
   } from './transfer.types';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { transferSectionStyleText } from './transfer-style.engine';
@@ -171,11 +170,6 @@
   }
 </style>
 
-{#snippet text(content: TransferContent)}
-  {#if typeof content === 'function'}{@render content()}
-  {:else if typeof content !== 'boolean'}{content}{/if}
-{/snippet}
-
 <div class={[`${section.prefixCls}-section`, section.classNames.section,
     section.pagination && `${section.prefixCls}-section-with-pagination`,
     footer && `${section.prefixCls}-section-with-footer`]} style={sectionStyle}>
@@ -192,18 +186,18 @@
           onClick: info => command(info.key) }}>
         <button type="button" class={[`${section.prefixCls}-list-header-dropdown`,
             'dropdown-button']} disabled={section.disabled} aria-label={section.selectAll}>
-          {#if section.selectionsIcon !== undefined}{@render text(section.selectionsIcon)}
+          {#if section.selectionsIcon !== undefined}<RenderContent value={section.selectionsIcon} />
           {:else}<TransferIcon name="down" />{/if}
         </button>
       </Dropdown>
     {/if}
     <span class={`${section.prefixCls}-list-header-selected`}>
-      {#if hasCustomLabel}{@render text(label)}
+      {#if hasCustomLabel}<RenderContent value={label} />
       {:else}{selectedCount > 0 ? `${selectedCount}/` : ''}{filtered.length} {filtered.length > 1
           ? section.itemsUnit : section.itemUnit}{/if}
     </span>
     <span class={[`${section.prefixCls}-list-header-title`, section.classNames.title]}
-      style={styles.title}>{@render text(section.titleText)}</span>
+      style={styles.title}><RenderContent value={section.titleText} /></span>
   </div>
   <div class={[`${section.prefixCls}-list-body`, section.classNames.body]}
     style={styles.body}>

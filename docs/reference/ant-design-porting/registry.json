@@ -17469,6 +17469,23 @@
           "note": "Children получает данные/selection/semantic slots и callbacks; footer — полные list props и физическую сторону. Actions snippet получает handlers/disabled/icon вместо cloneElement; descriptor сохраняет собственный disabled/onClick. PreventDefault не отменяет перенос. Extra actions учитывают oneWay. Наличие footer/children snippet задаёт layout даже при пустом содержимом — явная Svelte adaptation."
         },
         {
+          "id": "structured-labels-actions",
+          "title": "Composed headings, count labels, and action content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/transfer.types.ts",
+            "src/lib/transfer/TransferSection.svelte",
+            "src/lib/transfer/TransferAction.svelte",
+            "tests/browser/fixtures/ant-design-transfer-rich-content-capture.mjs",
+            "tests/reference/ant-design-transfer-rich-content-reference.json",
+            "tests/browser/transfer/transfer-rich-content.spec.ts",
+            "tests/package/transfer/transfer.ssr.test.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover three profiles and 18 phases, including local and locale titles, selection count renderers, numeric zero, empty labels, move buttons and trailing content in one-way RTL. The built package compares ordered text and elements, disabled state, search selection and focus, controlled target updates and the complete callback ledger. SSR renders the same authored markup, and strict hydration retains the search focus and the original authored nodes. Direct action snippets retain their existing custom control contract."
+        },
+        {
           "id": "presentation",
           "title": "Semantic/config/locale, themes, RTL, native keyboard и SSR",
           "state": "supported",
