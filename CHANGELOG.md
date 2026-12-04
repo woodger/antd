@@ -72,6 +72,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Preserve multi-character separators around a selected Mentions suggestion.
 - Inherit FormItem status for `status=""` on Select, AutoComplete, TreeSelect,
   Cascader, InputNumber, Mentions, and the date and time pickers.
+- Complete Table row and page selection with the original callbacks and
+  records when an input or selection callback changes the settings.
 
 ## [0.1.5]
 

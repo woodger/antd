@@ -2498,6 +2498,11 @@
     "root": "table-selection-fixture"
   },
   {
+    "id": "table-selection-owner",
+    "module": "./TableSelectionOwnerFixture.svelte",
+    "root": "table-selection-owner-fixture"
+  },
+  {
     "id": "table-service-columns",
     "module": "./TableServiceColumnsFixture.svelte",
     "root": "table-service-columns-fixture"

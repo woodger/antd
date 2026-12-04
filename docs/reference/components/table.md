@@ -311,8 +311,17 @@ keys on the current page. `hideSelectAll` hides the header menu
 and checkbox. Radio has neither header control.
 
 `getCheckboxProps` and `getTitleCheckboxProps` set control
-attributes and callbacks. Their `onChange` receives the DOM `change`
-after Table events. `columnWidth`, `align`, and `fixed` set the
+attributes and callbacks. Their `onChange` runs after Table events
+and exposes the DOM `change` as `nativeEvent`. If a click or selection
+callback updates settings or data, the `change` completes with the
+callbacks, selected keys, and records from the start of activation.
+If the click callback disables the control, the pending `change`
+still reaches Table. The next action uses the updated settings.
+Canceling the native click prevents the selection request.
+[React comparisons](../../../tests/reference/ant-design-table-selection-owner-reference.json) ·
+[Browser tests](../../../tests/browser/table/table-selection-owner.spec.ts)
+
+`columnWidth`, `align`, and `fixed` set the
 service column's width, alignment, and fixed position. The menu
 supports keyboard interaction and restores focus to its button.
 

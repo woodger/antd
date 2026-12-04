@@ -1,0 +1,655 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "checkbox-click",
+        "replaceOn": "click",
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true a=A,b=B click",
+            "updated selection change single a,b a=A,b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-data",
+        "replaceOn": "click",
+        "replaceData": true,
+        "steps": [
+          "a",
+          "d"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "d",
+          "mounted": true,
+          "checked": [
+            "a",
+            "d"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click d true",
+            "updated select d=D true a=New A,d=D click",
+            "updated selection change single a,d a=New A,d=D",
+            "updated control change d true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-disable",
+        "replaceOn": "click",
+        "disableFirst": true,
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [
+            "a"
+          ],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b"
+          ],
+          "disabled": [
+            "a"
+          ],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true a=A,b=B click",
+            "updated selection change single a,b a=A,b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-select",
+        "replaceOn": "select",
+        "steps": [
+          "a:Space",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a:Space",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true a=A,b=B click",
+            "updated selection change single a,b a=A,b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-change",
+        "replaceOn": "change",
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true a=A,b=B click",
+            "updated selection change single a,b a=A,b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-reject",
+        "replaceOn": "select",
+        "reject": true,
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true b=B click",
+            "updated selection change single b b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "checkbox-unmount",
+        "replaceOn": "change",
+        "unmount": true,
+        "sync": true,
+        "steps": [
+          "a"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": false,
+          "checked": [],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "radio-click",
+        "radio": true,
+        "replaceOn": "click",
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "b"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true b=B click",
+            "updated selection change single b b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "radio-disable",
+        "radio": true,
+        "replaceOn": "click",
+        "disableFirst": true,
+        "steps": [
+          "a",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [
+            "a"
+          ],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "b"
+          ],
+          "disabled": [
+            "a"
+          ],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true b=B click",
+            "updated selection change single b b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "radio-select",
+        "radio": true,
+        "replaceOn": "select",
+        "steps": [
+          "a:Space",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a:Space",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "b"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "updated click b true",
+            "updated select b=B true b=B click",
+            "updated selection change single b b=B",
+            "updated control change b true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "title-click",
+        "replaceOn": "click",
+        "steps": [
+          "page",
+          "a"
+        ]
+      },
+      "frames": [
+        {
+          "step": "page",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true"
+          ]
+        },
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "b",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true",
+            "updated click a false",
+            "updated select a=A false b=B,c=C click",
+            "updated selection change single b,c b=B,c=C",
+            "updated control change a false"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "title-data",
+        "replaceOn": "click",
+        "replaceData": true,
+        "steps": [
+          "page",
+          "d"
+        ]
+      },
+      "frames": [
+        {
+          "step": "page",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true"
+          ]
+        },
+        {
+          "step": "d",
+          "mounted": true,
+          "checked": [
+            "a",
+            "d"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true",
+            "updated click d true",
+            "updated select d=D true a=New A,<missing>,<missing>,d=D click",
+            "updated selection change single a,d a=New A,d=D",
+            "updated control change d true"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "title-change",
+        "replaceOn": "change",
+        "steps": [
+          "page:Space",
+          "a"
+        ]
+      },
+      "frames": [
+        {
+          "step": "page:Space",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true"
+          ]
+        },
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "b",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click page true",
+            "initial selection change all a,b,c a=A,b=B,c=C",
+            "initial control change page true",
+            "updated click a false",
+            "updated select a=A false b=B,c=C click",
+            "updated selection change single b,c b=B,c=C",
+            "updated control change a false"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "shift-change",
+        "replaceOn": "multiple",
+        "steps": [
+          "a",
+          "c:Shift",
+          "b"
+        ]
+      },
+      "frames": [
+        {
+          "step": "a",
+          "mounted": true,
+          "checked": [
+            "a"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true"
+          ]
+        },
+        {
+          "step": "c:Shift",
+          "mounted": true,
+          "checked": [
+            "a",
+            "b",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "initial click c true",
+            "initial selection change multiple a,b,c a=A,b=B,c=C",
+            "initial control change c true"
+          ]
+        },
+        {
+          "step": "b",
+          "mounted": true,
+          "checked": [
+            "a",
+            "c"
+          ],
+          "disabled": [],
+          "events": [
+            "initial click a true",
+            "initial select a=A true a=A click",
+            "initial selection change single a a=A",
+            "initial control change a true",
+            "initial click c true",
+            "initial selection change multiple a,b,c a=A,b=B,c=C",
+            "initial control change c true",
+            "updated click b false",
+            "updated select b=B false a=A,c=C click",
+            "updated selection change single a,c a=A,c=C",
+            "updated control change b false"
+          ]
+        }
+      ]
+    }
+  ]
+}

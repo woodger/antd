@@ -1803,7 +1803,7 @@
         disabled={resolvedDisabled || Boolean(control?.disabled)}
         label={`${strings.selectRow} ${row.key}`}
         {control}
-        onToggle={(_, event) => selection.toggleRow(row, event)}
+        prepareToggle={event => selection.prepareRowToggle(row, event)}
       />
     {/snippet}
     {#if renderCell}
@@ -1838,7 +1838,7 @@
     disabled={resolvedDisabled || selection.header.disabled}
     label={strings.selectAll}
     control={selection.title}
-    onToggle={selection.togglePage}
+    prepareToggle={selection.preparePageToggle}
   />
 {/snippet}
 

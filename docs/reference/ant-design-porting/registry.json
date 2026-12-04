@@ -25017,6 +25017,21 @@
           "note": "Ant Design 6.6.8. Два одинаковых UMD-прогона 13 профилей дают 79 состояний и 13 снимков SSR. Checkbox и Radio принимают управляемые ключи и начальный набор из rowSelection. При отклонении Radio с общим name восстанавливает принятую отметку. Shift пропускает disabled и уважает checkStrictly. Снимки кэша сохраняют выбранные записи и вложенные связи после смены данных. onSelect получает событие активации, onChange публикует пять методов. Корневой Svelte callback сохраняет типы single/all и прежнее поведение серверных страниц. User control callbacks используют native change, records содержат известные записи. Пустые placeholders Source сохранены в измерениях. Стандартные и пользовательские команды проверены мышью и клавиатурой. getTitleCheckboxProps, hideSelectAll, ширина, выравнивание и явное fixed применяются к служебной колонке. Пользовательская шапка, содержимое, onCell и порядок вынесены в feature service-columns."
         },
         {
+          "id": "selection-callback-owner",
+          "title": "Table selection retains the callbacks and rows of the activated input",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableSelectionControl.svelte",
+            "src/lib/table/table-selection.model.svelte.ts",
+            "docs/reference/components/table.md",
+            "tests/browser/fixtures/ant-design-table-selection-owner-capture.mjs",
+            "tests/reference/ant-design-table-selection-owner-reference.json",
+            "tests/browser/table/table-selection-owner.spec.ts"
+          ],
+          "note": "Two matching captures of the official Ant Design 6.6.8 UMD cover 14 profiles and 28 actions. Row Checkbox, Radio, header Checkbox, Space and Shift preserve the activated input's callbacks, keys, and records across owner replacement from onClick, onSelect and onChange. The cases cover synchronous unmount, rejected controlled selection, replacement of the record and page, and disabling the activated input during the click. The raw capture records missing entries from React onSelect after a page replacement. Svelte keeps its known-record payload and the input callback's native change event. Separate browser scenarios cover a canceled click and a change with no preceding click."
+        },
+        {
           "id": "service-columns",
           "title": "Размещение и содержимое колонок выбора и раскрытия",
           "state": "supported",
