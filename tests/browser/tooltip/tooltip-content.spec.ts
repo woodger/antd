@@ -110,10 +110,26 @@ for (const mode of ['single', 'range', 'typography']) {
       await page.getByLabel('Tooltip content consumer', { exact: true }).selectOption(mode);
       await page.getByLabel('Fresh consumer content', { exact: true }).setChecked(fresh);
       const root = page.locator('.tooltip-content-consumer');
-      const anchor = mode === 'single' ? root.getByRole('slider')
-        : root.locator(mode === 'typography' ? '.ant-typography' : '.ant-slider-handle').first();
+      const anchor = root.locator(mode === 'typography' ? '.ant-typography' : '.ant-slider-handle')
+        .first();
       const popup = root.locator('[data-ant-tooltip]').first();
-      await anchor.hover();
+
+      /** Places the pointer on the visible handle underneath the track-wide native input. */
+      async function hoverAnchor() {
+        if (mode !== 'single') {
+          await anchor.hover();
+          return;
+        }
+
+        await anchor.scrollIntoViewIfNeeded();
+        const handle = await anchor.boundingBox();
+        if (!handle) {
+          throw new Error('Missing the single Slider handle');
+        }
+        await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+      }
+
+      await hoverAnchor();
 
       await expect(popup).toBeVisible();
       const content = popup.locator('[data-ant-tooltip-container]');
@@ -126,7 +142,7 @@ for (const mode of ['single', 'range', 'typography']) {
       await page.getByRole('button', { name: 'Update consumer title', exact: true }).click();
 
       await expect(content).toHaveText(fresh ? 'B' : 'A');
-      await anchor.hover();
+      await hoverAnchor();
 
       await expect(popup).toBeVisible();
       await expect(content).toHaveText('B');
