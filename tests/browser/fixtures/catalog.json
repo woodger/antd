@@ -1301,6 +1301,11 @@
     "root": "menu-fixture"
   },
   {
+    "id": "menu-mode",
+    "module": "./MenuModeFixture.svelte",
+    "root": "menu-mode-fixture"
+  },
+  {
     "id": "menu-disclosure",
     "module": "./MenuDisclosureFixture.svelte",
     "root": "menu-disclosure-fixture"

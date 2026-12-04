@@ -233,11 +233,15 @@ widths, the submenu keeps all items.
 
 `inlineIndent` defaults to 24px. `inlineCollapsed` changes inline
 mode to vertical. If omitted, `LayoutSider.collapsed` is used.
-Returning to inline restores cached uncontrolled `openKeys`.
-Controlled `openKeys` remain with the owner. If it accepted `[]`
-when collapsing, Menu leaves that array as supplied. A first-level
-item without an icon shows its first character and retains its
-full accessible name.
+Switching to a popup mode requests `onOpenChange([])` while the
+previous mode is still rendered. The new mode and local open keys
+commit together, which avoids mounting popups for discarded keys.
+Returning to inline restores the local keys cached from key changes
+in inline mode. Controlled `openKeys` continue to determine which
+submenus are open, including when the owner rejects the reset.
+A first-level item without an icon shows its first character and
+retains its full accessible name.
+[Ant Design 6.6.8 mode traces](../../../tests/reference/ant-design-menu-mode-reference.json)
 
 Submenus mount on first opening. `forceSubMenuRender` mounts
 them ahead of time, keeping closed popups hidden in horizontal

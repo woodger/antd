@@ -129,8 +129,10 @@
   let opened = $state.raw<string[]>(untrack(() => [...openKeys ?? defaultOpenKeys]));
   let actualSelected = $derived(selectedKeys ?? selected);
   let actualOpen = $derived(openKeys ?? opened);
-  let collapsed = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
-  let actualMode = $derived(collapsed ? 'vertical' : resolvedMode);
+  const requestedCollapse = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
+  const requestedMode = $derived(requestedCollapse ? 'vertical' : resolvedMode);
+  let collapsed = $state(untrack(() => requestedCollapse));
+  let actualMode = $state(untrack(() => requestedMode));
   let responsive = $derived(actualMode === 'horizontal' && !disabledOverflow);
   let overflowLayout = $state.raw<MenuOverflowLayout>();
   let visibleCount = $derived(overflowLayout?.visibleCount ?? model.roots.length);
@@ -182,7 +184,7 @@
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
   let keyboardFocusRevision = 0;
-  let previous = untrack(() => ({ selectedKeys, openKeys, mode: actualMode, collapsed }));
+  let previousKeys = untrack(() => ({ selectedKeys, openKeys }));
   let inlineCache = untrack(() => [...actualOpen]);
   let overflowRevision = 0;
 
@@ -299,30 +301,42 @@
   }
 
   $effect(() => {
-    const next = { selectedKeys, openKeys, mode: actualMode, collapsed };
+    const nextKeys = { selectedKeys, openKeys };
+    const nextMode = requestedMode;
+    const nextCollapsed = requestedCollapse;
 
     untrack(() => {
-      if (next.selectedKeys !== previous.selectedKeys)
-        selected = [...next.selectedKeys ?? []];
-      if (next.openKeys !== previous.openKeys)
-        opened = [...next.openKeys ?? []];
-      if (next.mode !== previous.mode || next.collapsed !== previous.collapsed) {
-        if (next.mode === 'inline') {
-          opened = [...inlineCache];
-        }
-        else {
-          opened = [];
-          onOpenChange?.([]);
-        }
+      if (nextKeys.selectedKeys !== previousKeys.selectedKeys) {
+        selected = [...nextKeys.selectedKeys ?? []];
       }
-      previous = next;
+      if (nextKeys.openKeys !== previousKeys.openKeys) {
+        opened = [...nextKeys.openKeys ?? []];
+      }
+      previousKeys = nextKeys;
+
+      if (nextMode === actualMode && nextCollapsed === collapsed) {
+        return;
+      }
+
+      // Rendering the mode first could mount a popup with discarded inline keys.
+      actualMode = nextMode;
+      collapsed = nextCollapsed;
+      if (nextMode === 'inline') {
+        opened = [...inlineCache];
+        return;
+      }
+
+      opened = [];
+      onOpenChange?.([]);
     });
   });
 
   $effect(() => {
     const keys = actualOpen;
-    if (actualMode === 'inline')
+    // Returning to inline with the same owner keys leaves the last inline cache intact.
+    if (untrack(() => requestedMode) === 'inline') {
       inlineCache = [...keys];
+    }
   });
 
   function id(key: string) {

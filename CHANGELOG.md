@@ -87,6 +87,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Align ArrowUp on an open list with no active option in Select and AutoComplete.
   Enter closes a single Select when the active row cannot be selected.
 - Keep the controlled Sider width and complete breakpoint requests with the original callback.
+- Apply Menu mode changes together with their open keys and restore the last inline disclosure.
 
 ## [0.1.5]
 

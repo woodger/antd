@@ -4026,11 +4026,14 @@
           "evidence": [
             "src/lib/menu/Menu.svelte",
             "tests/browser/menu/menu.spec.ts",
+            "tests/browser/menu/menu-mode.spec.ts",
+            "tests/browser/fixtures/ant-design-menu-mode-capture.mjs",
+            "tests/reference/ant-design-menu-mode-reference.json",
             "src/lib/vendor/menu-theme-scope.css",
             "tools/ant-design-css-recipes.json",
             "tests/package/menu/menu.ssr.test.ts"
           ],
-          "note": "Controlled/default openKeys, задержки по runtime rc-menu (open/close 0.1 s), ленивый popup и forceSubMenuRender. Native popover с outside/Escape, RTL и верхним выравниванием боковых подменю. Inline сохраняет descendant keys при закрытии, popup удаляет их. InlineCollapsed/Sider переводит меню в vertical и кэширует uncontrolled inline keys; controlled ключи остаются у владельца. Заголовки свёрнутых подменю сохраняют HTML title, подсказки листовых пунктов описаны в collapsed-tooltip. SubMenu.theme меняет только собственный popup; nested default использует тему корневого Menu. Дополнительные scoped light/dark rules ограничивают CSS предков в native popover без смены DOM/keyboard/focus; обычные CSS rules остаются fallback без @scope."
+          "note": "Controlled/default openKeys, задержки по runtime rc-menu (open/close 0.1 s), ленивый popup и forceSubMenuRender. Native popover с outside/Escape, RTL и верхним выравниванием боковых подменю. Inline сохраняет descendant keys при закрытии, popup удаляет их. По двум прогонам UMD 6.6.8 смена режима на popup запрашивает [] до обновления разметки. Режим и локальные ключи меняются вместе при смене mode, inlineCollapsed и адаптивном сворачивании Sider. Кэш inline обновляется по изменению ключей в inline; владелец сохраняет контроль над openKeys до его снятия. Заголовки свёрнутых подменю сохраняют HTML title, подсказки листовых пунктов описаны в collapsed-tooltip. SubMenu.theme меняет только собственный popup; nested default использует тему корневого Menu. Дополнительные scoped light/dark rules ограничивают CSS предков в native popover без смены DOM/keyboard/focus; обычные CSS rules остаются fallback без @scope."
         },
         {
           "id": "submenu-disclosure-order",
