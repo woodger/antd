@@ -247,6 +247,7 @@ export type {
   UploadUploaderRef,
   UploadRef,
   UploadLocale,
+  UploadListContent,
   UploadListOptions,
   UploadItemRenderActions,
   UploadListProgressProps,

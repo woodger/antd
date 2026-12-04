@@ -19499,7 +19499,7 @@
             "tests/browser/upload/upload-ref.spec.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "ReactElement clone/onClick forwarding и falsy render-function return fallback не воспроизводятся opaque Snippet API. Directory/pastable, render hooks, linkProps/progress, semantic/config API и imperative lifecycle вынесены в отдельные supported features. Ref переносит onBatchStart/onProgress/onSuccess/onError, актуальный fileList, nativeElement/inputElement, upload.abort и прежний прямой abort. React.Component base methods, saveUploader и структура экземпляра React rc-upload не воспроизводятся Svelte renderer."
+          "note": "ReactElement clone/onClick forwarding не воспроизводится opaque Snippet API: вложенное содержимое сохраняет нативное всплытие событий. Directory/pastable, render hooks, linkProps/progress, semantic/config API и imperative lifecycle вынесены в отдельные supported features. Ref переносит onBatchStart/onProgress/onSuccess/onError, актуальный fileList, nativeElement/inputElement, upload.abort и прежний прямой abort. React.Component base methods, saveUploader и структура экземпляра React rc-upload не воспроизводятся Svelte renderer."
         },
         {
           "id": "motion",
@@ -19777,7 +19777,7 @@
         },
         {
           "id": "action-icon-snippets",
-          "title": "Preview/download/remove icon snippets с текущим файлом",
+          "title": "File-list extra and preview/download/remove content",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -19789,9 +19789,13 @@
             "tests/browser/fixtures/UploadActionIconsFixtures.svelte",
             "tests/browser/fixtures/ant-design-upload-action-icons-reference.json",
             "tests/package/upload/upload-action-icons.ssr.test.ts",
+            "tests/reference/ant-design-upload-list-content-reference.json",
+            "tests/browser/fixtures/ant-design-upload-list-content-capture.mjs",
+            "tests/browser/upload/upload-list-content.spec.ts",
+            "tests/package/upload/upload-list-content.ssr.test.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "ShowUploadList previewIcon/downloadIcon/removeIcon — Snippet<[UploadFile<T>]> для содержимого стандартных controls. Undefined сохраняет исходный SVG; empty и zero соответствуют React Fragment, а не falsy render return. Видимость/predicates, status/disabled, locale labels и действия сохраняются. 21 raw UMD case, два action traces и пять transitions задают content/default vectors и доступность действий, включая per-file context. Updates сохраняют controls/input DOM и внешний draft/focus/selection; keyboard remove вызывает тот же callback. ReactElement inspection/clone/onClick forwarding не воспроизводятся opaque Snippet, его собственные DOM handlers имеют нативный порядок. SSR не создаёт timers."
+          "note": "Extra, previewIcon, downloadIcon и removeIcon принимают вложенное содержимое и Snippet с текущим файлом. Объект {render} возвращает данные с исходными правилами присутствия extra и fallback иконок. Четыре профиля Ant Design 6.6.8 в двух одинаковых прогонах фиксируют 36 состояний, включая zero/true/empty и обновление payload. Тесты проверяют совпадение подписей, standard Button icon-only, veto удаления, обновление списка и сохранение DOM и фокуса. Строгая гидратация Dragger сохраняет содержимое и сфокусированный download. 21 предыдущий UMD-вариант сохраняет исходные проверки file Snippets, отключённого удаления и внешнего редактора. Вложенные DOM-обработчики Snippet используют нативный порядок."
         },
         {
           "id": "error-message-metadata",

@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ProgressProps } from '../progress/progress.types';
+import type { RenderEmptyContent } from '../types';
 export interface UploadRcFile extends File {
   uid: string;
   lastModifiedDate?: Date;
@@ -100,15 +101,22 @@ export interface UploadItemRenderActions {
   preview: (event?: MouseEvent) => void;
   remove: () => void;
 }
+/** Content for a file-list slot. The object form computes a renderable value for the current file. */
+export type UploadListContent<T = unknown> = Exclude<RenderEmptyContent, Snippet>
+  | Snippet<[file: UploadFile<T>]>
+  | { render: (file: UploadFile<T>) => RenderEmptyContent; };
+
 export interface UploadListOptions<T = unknown> {
   showRemoveIcon?: boolean | ((file: UploadFile<T>) => boolean);
   showDownloadIcon?: boolean | ((file: UploadFile<T>) => boolean);
   showPreviewIcon?: boolean | ((file: UploadFile<T>) => boolean);
-  /** Snippet receives the current file; the missing prop preserves the original icon. */
-  removeIcon?: Snippet<[UploadFile<T>]>;
-  downloadIcon?: Snippet<[UploadFile<T>]>;
-  previewIcon?: Snippet<[UploadFile<T>]>;
-  extra?: Snippet<[UploadFile<T>]>;
+  /** A falsy value or render result uses the standard remove graphic. */
+  removeIcon?: UploadListContent<T>;
+  /** A falsy value or render result uses the standard download graphic. */
+  downloadIcon?: UploadListContent<T>;
+  /** A direct falsy value uses the standard preview graphic. The render result is used as returned. */
+  previewIcon?: UploadListContent<T>;
+  extra?: UploadListContent<T>;
 }
 /** Line Progress without percent/type and deprecated strokeWidth; percentage belongs to the file. */
 export type UploadListProgressProps = Omit<

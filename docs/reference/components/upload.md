@@ -134,7 +134,7 @@ hides remove by default and blocks it even with
 `showRemoveIcon=true`. Preview and download stay available as
 upstream. `showUploadList` takes `false` or an object with
 `showRemoveIcon`, `showDownloadIcon`, and `showPreviewIcon` as
-booleans or predicates. `extra` is a `Snippet<[UploadFile]>`.
+booleans or predicates. `extra` adds content after the filename.
 `listType` is `text`, `picture`, `picture-card`, or
 `picture-circle`. `previewFile` and `isImageUrl` customize
 thumbnails. By default they follow the upstream 200px canvas
@@ -258,21 +258,36 @@ The logic tests also cover locale fallback.
 [Ten upstream cases and four transitions](../../../tests/browser/fixtures/ant-design-upload-error-message-reference.json) ·
 [Browser tests](../../../tests/browser/upload/upload-error-message.spec.ts) · [SSR tests](../../../tests/package/upload/upload-error-message.ssr.test.ts) · [Logic tests](../../../src/lib/upload/upload.engine.test.ts)
 
-`showUploadList.previewIcon`, `downloadIcon`, and `removeIcon` are
-Snippets receiving `(file)` for standard action content. They
-leave visibility predicates, locale labels, status and disabled
-rules, and callbacks `onPreview`, `onDownload`, and `onRemove`
-intact. An omitted Snippet retains the original SVG. An empty
-Snippet leaves empty content and numeric zero renders. Preview
-is used in card and circle, and download only for `done`.
-Disabled removal remains blocked.
+The `extra`, `previewIcon`, `downloadIcon`, and `removeIcon` slots
+accept text, numbers, nested arrays, and Snippets. A file Snippet
+receives the current `UploadFile<T>`. For a function that returns
+content, use the `{ render: (file) => content }` form.
 
-A Snippet corresponds to React content or Fragment, with
-presence based on the Snippet itself. ReactElement inspection,
-cloning, and copying its `onClick` onto the button are outside
-this adaptation. Handlers on its nested DOM retain native
-event order, as for other opaque render Snippets. Tests cover
-content, retained controls and input DOM, and keyboard removal.
+```ts
+const showUploadList = {
+  showDownloadIcon: true,
+  downloadIcon: ['↓', [' Save']],
+  extra: {
+    render: (file: UploadFile) => file.size == null ? null : [' · ', file.size, ' bytes']
+  }
+};
+```
+
+`extra` shows numeric zero and gives an empty array its own slot.
+A falsy value or renderer result restores the default download or
+remove icon. Preview uses its default for a direct falsy value. A
+preview renderer can return zero or leave the action graphic blank.
+A supplied Snippet always owns its slot, even when it renders nothing.
+Preview appears in card and circle lists, and download applies to
+done files. The controls have localized accessible names. Events
+from Snippet markup follow native bubbling.
+
+[Published React list content measurements](../../../tests/reference/ant-design-upload-list-content-reference.json) ·
+[Browser and hydration tests](../../../tests/browser/upload/upload-list-content.spec.ts) ·
+[Package SSR tests](../../../tests/package/upload/upload-list-content.ssr.test.ts)
+
+Snippet coverage also includes retained controls and input DOM,
+an editor draft with selection, and keyboard removal.
 [21 upstream variants, actions, and transitions](../../../tests/browser/fixtures/ant-design-upload-action-icons-reference.json) ·
 [Browser tests](../../../tests/browser/upload/upload-action-icons.spec.ts) · [SSR tests](../../../tests/package/upload/upload-action-icons.ssr.test.ts)
 
