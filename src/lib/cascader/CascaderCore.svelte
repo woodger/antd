@@ -9,6 +9,7 @@
   import { onDestroy, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import type { Snippet } from 'svelte';
+  import type { RenderEmptyContent } from '../types';
   import type {
     CascaderInternalPath,
     CascaderOmittedTag,
@@ -77,6 +78,7 @@
     clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration
   } from '../select/select-components-hydration.dom';
   import { resolveSelectStyleFrame } from '../select/select-style.engine';
+  import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
@@ -237,7 +239,30 @@
   let searchLimitReached = $derived(
     !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
   );
-  let display = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
+  let selection = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
+  type DisplayItem = typeof selection[number] & { renderedLabel?: RenderEmptyContent; };
+  // Resolve each produced label once for display, titles, and overflow.
+  let display = $derived.by<DisplayItem[]>(() => {
+    const renderer = displayRender;
+    if (!renderer || typeof renderer === 'function') {
+      return selection;
+    }
+
+    return selection.map(item => {
+      const renderedLabel = renderer.render(item.labels, item.options);
+      const text = typeof renderedLabel === 'string' || typeof renderedLabel === 'number'
+        ? String(renderedLabel) : undefined;
+      return { ...item, renderedLabel, text };
+    });
+  });
+  let hasSelectedLabel = $derived.by(() => {
+    const first = display[0];
+    if (!isMultiple && first && 'renderedLabel' in first) {
+      return hasSelectDisplayContent(first.renderedLabel);
+    }
+
+    return display.length > 0;
+  });
   let context = $derived(config.cascader);
   let blocked = $derived(
     disabled ?? (panel ? config.componentDisabled
@@ -1465,6 +1490,13 @@
   function tagText(item: typeof display[number]) {
     return item.text === undefined ? undefined : getSelectTagText(item.text, maxTagTextLength);
   }
+
+  /** Keeps the original labels and options alongside the unshortened overflow label. */
+  function omittedTag(item: typeof display[number]): CascaderOmittedTag<OptionType> {
+    const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0];
+    return { label, labels: item.labels, options: item.options, value: item.pathValue, disabled: item.disabled };
+  }
+
   export function focus(options?: FocusOptions) {
     if (inputSlot) {
       focusSelectComponent(registration?.value, options);
@@ -1640,8 +1672,9 @@
 </style>
 
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
-  {#if displayRender}{@render displayRender(item.labels, item.options)}
+  {#if typeof displayRender === 'function'}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
+  {:else if 'renderedLabel' in item}<RenderContent value={item.renderedLabel} />
   {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
 {#snippet empty()}
@@ -1726,7 +1759,7 @@
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
         data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
-        `${selectPrefix}-content`, display.length && `${selectPrefix}-content-has-value`,
+        `${selectPrefix}-content`, hasSelectedLabel && `${selectPrefix}-content-has-value`,
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
@@ -1796,10 +1829,7 @@
                 {#snippet restLabel()}
                   {#if typeof maxTagPlaceholder === 'function'}
                     {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(
-                      omitted.map(item => ({
-                        label: item.text ?? item.shown[0], labels: item.labels, options: item.options,
-                        value: item.pathValue, disabled: item.disabled
-                      }))
+                      omitted.map(omittedTag)
                     )}
                   {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
                   {:else}+ {omitted.length} ...{/if}

@@ -169,9 +169,10 @@
         {@const pending = loading.includes(row.key)}
         {@const current = activeKey === null
           ? row.option[fields.value] === active[0] : row.key === activeKey}
+        {@const originalLabel = row.option[fields.label]}
+        {@const hasLabelTitle = !search || typeof optionRender !== 'object'}
         {@const title = typeof row.option.title === 'string' ? row.option.title
-          : typeof row.option[fields.label] === 'string' ? row.option[fields.label] as string
-          : undefined}
+          : hasLabelTitle && typeof originalLabel === 'string' ? originalLabel : undefined}
         <li {...optionAttributes(row.option, 'data-')} role="presentation" class={[
           `${prefixCls}-menu-item`,
           !row.leaf && `${prefixCls}-menu-item-expand`,
@@ -217,9 +218,9 @@
             <span data-ant-cascader-content class={`${prefixCls}-menu-item-content`}>
               {#snippet originNode()}{@render rowLabel(row)}{/snippet}
               {#if optionRender}
-                {@render optionRender(row.option, {
-                  path: row.options, searchValue: search, originNode
-                })}
+                {@const info = { path: row.options, searchValue: search, originNode }}
+                {#if typeof optionRender === 'function'}{@render optionRender(row.option, info)}
+                {:else}<RenderContent value={optionRender.render(row.option, info)} />{/if}
               {:else}{@render originNode()}{/if}
             </span>
             {#if pending && loadingIcon !== false}

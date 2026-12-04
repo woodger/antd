@@ -287,19 +287,36 @@ selection, focus, and popup position. Semantic popup styles retain
 precedence. Native-only themes retain their behavior.
 [Theme reference](../theme-context.md)
 
-Svelte Snippets replace ReactNode and render callbacks. `optionRender`
-receives the original option and info with `path`, `searchValue`, and
-`originNode`. Use `originNode` for search highlighting. React's
-search `option.label` contains a rendered node. Svelte keeps the
-original label and supplies the rendered content separately.
+`optionRender` accepts a Snippet or a descriptor with
+`render(option, info)` in Cascader and Panel. Both receive the original
+option and info with `path`, `searchValue`, and `originNode`. A producer can
+return `originNode` to keep the search highlights or combine it with other
+content. React puts search markup on a copy of the option. Svelte supplies
+that markup separately and keeps the original label. An empty return keeps
+the row available for selection. An authored option title still applies.
+
+`displayRender` accepts a Snippet or a descriptor with
+`render(labels, selectedOptions)`. The arrays cover the entire path in
+both modes. A missing option is `undefined`. The producer returns the label
+used for the field or tag. Text and numbers supply the full title, and
+`maxTagTextLength` only shortens the visible tag text. The overflow summary
+receives the full return value, including `0` or an empty value.
+
 `tagRender` receives a label Snippet, `closable`, `onClose`, and the
 rc path key. The `maxTagCount` summary tag has `isMaxTag=true` and no
 `value`, `index`, or `onClose`. `maxTagPlaceholder` receives the default
-label and original labels and options for each hidden path. A custom
-`displayRender` can be called again with those values. Custom
-`children` receives handlers and ARIA attributes for a native trigger,
-replacing React's `cloneElement`. `inputElement` is absent when it is
-used.
+or produced label, plus the original labels and options for each hidden
+path.
+
+Svelte renders rows on the server for Panel and an initially open popup.
+React renders popup rows after mount.
+[React measurements](../../../tests/reference/ant-design-cascader-producers-reference.json) ·
+[Package SSR](../../../tests/package/cascader/cascader-producers.ssr.test.ts) ·
+[Browser and hydration](../../../tests/browser/cascader/cascader-producers.spec.ts)
+
+Custom `children` receives handlers and ARIA attributes for a native
+trigger, replacing React's `cloneElement`. `inputElement` is absent when
+it is used.
 
 The inherited `components.root` option is accepted. The trigger is the
 standard field or the element supplied through `children`, following the

@@ -1,0 +1,44 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 960,
+      "height": 640
+    },
+    "repeat": 2
+  },
+  "server": [{"mode":"closed","calls":[["display",["Zero"],true]],"selection":true,"row":false},{"mode":"open","calls":[["display",["Zero"],true]],"selection":true,"row":false},{"mode":"panel","calls":[["option",true]],"selection":false,"row":true},{"mode":"missing","calls":[["display",["missing"],"null"]],"selection":true,"row":false}],
+  "cases": [
+    {"mode":"single","first":{"row":{"text":"+ Solo:30:solo:0","glyph":true,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"locked":{"text":"+ Locked:40:lock:0","glyph":true,"highlights":[],"title":"Locked","checked":"false","disabled":true},"choice":{"text":"* North/East:true:0","title":null,"glyph":true,"summary":null,"hasValue":true}},"searched":{"text":"+ North / Bay:12:bay:0","glyph":true,"highlights":["Bay"],"title":null,"checked":"false","disabled":false},"frames":[{"phase":"zero","row":{"text":"0","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"0","title":"0","glyph":false,"summary":null,"hasValue":true}},{"phase":"false","row":{"text":"","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":null,"hasValue":true}},{"phase":"null","row":{"text":"","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":null,"hasValue":false}},{"phase":"array","row":{"text":"","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":null,"hasValue":false}},{"phase":"text","row":{"text":"Row 12","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"Chosen North / East","title":"Chosen North / East","glyph":false,"summary":null,"hasValue":true}},{"phase":"blank","row":{"text":"","glyph":false,"highlights":[],"title":null,"checked":"false","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":null,"hasValue":false}}],"sameRow":true,"editor":{"same":true,"focused":true,"value":"Bay"},"events":"[[[0,\"bay\"],true]]","after":{"text":"North / Bay","title":"North / Bay","glyph":false,"summary":null,"hasValue":true}},
+    {"mode":"multiple","first":{"row":{"text":"+ Solo:30:solo:0","glyph":true,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"locked":{"text":"+ Locked:40:lock:0","glyph":true,"highlights":[],"title":"Locked","checked":"false","disabled":true},"choice":{"text":"* missing:true:0","title":null,"glyph":true,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"array\",null],[\"solo\",\"array\",null]]","hasValue":null}},"searched":null,"frames":[{"phase":"zero","row":{"text":"0","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"0","title":"0","glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"number\",0],[\"solo\",\"number\",0]]","hasValue":null}},{"phase":"false","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"boolean\",null],[\"solo\",\"boolean\",null]]","hasValue":null}},{"phase":"null","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"null\",null],[\"solo\",\"null\",null]]","hasValue":null}},{"phase":"array","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"array\",null],[\"solo\",\"array\",null]]","hasValue":null}},{"phase":"text","row":{"text":"Row 30","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"Chose...","title":"Chosen missing","glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"string\",\"Chosen North / East\"],[\"solo\",\"string\",\"Chosen Solo\"]]","hasValue":null}},{"phase":"blank","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"true","disabled":false},"choice":{"text":"","title":null,"glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"undefined\",null],[\"solo\",\"undefined\",null]]","hasValue":null}}],"sameRow":true,"editor":{"same":true,"focused":true,"value":""},"events":"[[[[\"missing\"],[0,\"east\"]],true]]","after":{"text":"missi...","title":"missing","glyph":false,"summary":"[[\"0__RC_CASCADER_SPLIT__east\",\"string\",\"East\"]]","hasValue":null}},
+    {"mode":"panel","first":{"row":{"text":"+ Solo:30:solo:0","glyph":true,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"locked":{"text":"+ Locked:40:lock:0","glyph":true,"highlights":[],"title":"Locked","checked":"false","disabled":true},"choice":null},"searched":null,"frames":[{"phase":"zero","row":{"text":"0","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null},{"phase":"false","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null},{"phase":"null","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null},{"phase":"array","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null},{"phase":"text","row":{"text":"Row 30","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null},{"phase":"blank","row":{"text":"","glyph":false,"highlights":[],"title":"Authored solo title","checked":"false","disabled":false},"choice":null}],"sameRow":true,"editor":null,"events":"[[[\"solo\"],true]]","after":null}
+  ]
+}

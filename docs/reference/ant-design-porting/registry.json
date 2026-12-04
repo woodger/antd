@@ -7093,6 +7093,23 @@
           "note": "Два совпавших прогона официального UMD 6.6.8, locale en-US, single LTR, multiple RTL и Panel RTL. Строка поиска сопоставляется со String(label), при этом вложенный Snippet соответствует opaque element. Подсветка применяется только к scalar labels. Проверены точные сегменты и разделитель пути, 0, nested label/placeholder/prefix/suffix/clear/remove/rest и loading/expand, результаты поиска и empty, original option/label identity, numeric key, keyboard selection, порядок событий и прежний FormData. Выбранная подпись и placeholder сохраняют DOM при поиске. Native скрывает их с приоритетом над authored display и восстанавливает inline style после отмены. Strict hydration проверяет серверный editor и узел подписи в popup, focus и callback после выбора."
         },
         {
+          "id": "option-display-producers",
+          "title": "Value-producing option and selected path renderers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/browser/fixtures/ant-design-cascader-producers-capture.mjs",
+            "tests/reference/ant-design-cascader-producers-reference.json",
+            "tests/browser/cascader/cascader-producers.spec.ts",
+            "tests/package/cascader/cascader-producers.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover single, multiple, and Panel. The descriptors preserve authored option identity, origin search highlighting, and selection from a visually empty row. Display producers keep the full selected path, scalar title, tag truncation, and original return value for maxTagPlaceholder. Svelte provides undefined for missing options, retains raw options in search, and includes initially open rows in SSR. Strict hydration checks both produced nodes, editor identity, and keyboard selection."
+        },
+        {
           "id": "component-input",
           "title": "Replacement editor inside the Cascader control",
           "state": "supported",

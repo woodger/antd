@@ -48,6 +48,24 @@ export interface CascaderRenderInfo<OptionType extends CascaderOptionData = Casc
   originNode: Snippet;
 }
 
+type CascaderOptionRenderArguments<OptionType extends CascaderOptionData> = [
+  option: OptionType, info: CascaderRenderInfo<OptionType>
+];
+
+type CascaderOptionRender<OptionType extends CascaderOptionData> =
+  Snippet<CascaderOptionRenderArguments<OptionType>> | {
+    render: (...args: CascaderOptionRenderArguments<OptionType>) => RenderEmptyContent;
+  };
+
+type CascaderDisplayRenderArguments<OptionType extends CascaderOptionData> = [
+  labels: CascaderContent[], selectedOptions: (OptionType | undefined)[]
+];
+
+type CascaderDisplayRender<OptionType extends CascaderOptionData> =
+  Snippet<CascaderDisplayRenderArguments<OptionType>> | {
+    render: (...args: CascaderDisplayRenderArguments<OptionType>) => RenderEmptyContent;
+  };
+
 /** Searches full paths and manages the search text through showSearch. */
 export interface CascaderSearchConfig<OptionType extends CascaderOptionData = CascaderOption> {
   filter?: (search: string, path: OptionType[], fields: CascaderFieldNames) => boolean;
@@ -153,7 +171,7 @@ export interface CascaderTagInfo {
 }
 
 export interface CascaderOmittedTag<OptionType extends CascaderOptionData = CascaderOption> {
-  /** Default label. A custom displayRender receives labels and options. */
+  /** The default label or the full label returned by a displayRender producer. */
   label: CascaderContent | undefined;
   labels: CascaderContent[];
   options: (OptionType | undefined)[];
@@ -235,8 +253,8 @@ export interface CascaderPanelProps<
   loadData?: (selectedOptions: OptionType[]) => void;
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
-  /** The snippet receives the original option. originNode preserves search highlights. */
-  optionRender?: Snippet<[OptionType, CascaderRenderInfo<OptionType>]>;
+  /** Receives the original option. originNode preserves search highlights. */
+  optionRender?: CascaderOptionRender<OptionType>;
   notFoundContent?: CascaderContent;
   disabled?: boolean;
   direction?: 'ltr' | 'rtl';
@@ -259,7 +277,8 @@ export interface CascaderProps<
   showSearch?: boolean | CascaderSearchConfig<OptionType>;
   /** Splitting clears the search without selecting paths. */
   tokenSeparators?: SelectTokenSeparators;
-  displayRender?: Snippet<[CascaderContent[], (OptionType | undefined)[]]>;
+  /** Receives all labels and options along each selected path. */
+  displayRender?: CascaderDisplayRender<OptionType>;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;

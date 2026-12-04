@@ -55,6 +55,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept content-producing callbacks in Tooltip and Popover, including Typography and AvatarGroup.
 - Evaluate computed Popconfirm titles and descriptions when the confirmation panel mounts.
 - Accept content-producing option renderers in Select and AutoComplete.
+- Accept content-producing option renderers in Cascader and CascaderPanel, and selected path renderers in Cascader.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.
