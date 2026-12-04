@@ -98,8 +98,10 @@ ConfigProvider and Form contexts are preserved.
 
 SpaceAddon corresponds to Space.Addon with a div around its authored content.
 Variant accepts outlined, filled, borderless, and underlined, defaulting to outlined.
-Status=error or warning changes border, background, and text. Disabled sets
-appearance only, without inheriting componentDisabled or disabling children.
+Addon uses its own `status`. `error` and `warning` change border, background,
+and text. `success` and `validating` add status classes, and `''` leaves
+the addon without a status class. Disabled sets appearance only, without
+inheriting componentDisabled or disabling children.
 Size comes only from Compact context. Outside Compact, componentSize leaves
 Addon alone. Native attributes, class, style, and bind:nativeElement are supported.
 

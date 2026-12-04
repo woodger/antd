@@ -247,7 +247,9 @@
   let rtl = $derived(resolvedDirection === 'rtl');
   let resolvedSize = $derived(size ?? compact?.size
     ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let resolvedVariant = $derived(variantContext.variant);
   type SemanticInfo = CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>;
   let semantic: SemanticInfo = $derived({

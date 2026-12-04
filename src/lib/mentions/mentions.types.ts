@@ -112,7 +112,7 @@ export interface MentionsProps extends Omit<
   /** @defaultValue false */
   allowClear?: boolean | InputAllowClear;
   size?: ComponentSize;
-  status?: 'error' | 'warning' | 'success' | 'validating';
+  status?: FormValidateStatus;
   /** @defaultValue 'outlined' */
   variant?: 'outlined' | 'borderless' | 'filled' | 'underlined';
   onChange?: (text: string) => void;

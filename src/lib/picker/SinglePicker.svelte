@@ -244,7 +244,7 @@
   let showNow = $derived(providedShowNow === undefined ? true : providedShowNow);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived((time ? time.status : status)
-    ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+    || ('status' in itemStatus ? itemStatus.status : field?.status));
   let now = $state.raw(untrack(() => adapter.getNow()));
   let draft = $state.raw<DateType | null>(untrack(() => mergedValue));
   let internalPanel = $state.raw(

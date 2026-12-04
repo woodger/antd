@@ -614,6 +614,10 @@ directly, for example `value={form.values.when}` and
 initial value. The consumer handles wire-format conversion,
 as upstream.
 
+DatePicker and RangePicker, including generated pickers, accept `error`,
+`warning`, `success`, `validating`, and `''` in `status`. Omission and `''`
+inherit the FormItem status. [Form status and feedback](../forms.md#status-and-feedback-icons)
+
 Enter opens or commits valid input. ArrowDown moves focus
 to the calendar. Arrows, PageUp, PageDown, Home, and End
 navigate the grid. Escape closes and restores focus. Time

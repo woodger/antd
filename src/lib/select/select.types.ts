@@ -319,7 +319,7 @@ export interface SelectProps<
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   /** @defaultValue false */
   allowClear?: boolean | SelectAllowClear;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   onValueChange?: (value: SelectValueModel<Value, Mode, LabelInValue>
     | (Mode extends 'multiple' | 'tags' ? never : undefined)) => void;
   /** Receives the selected option copies. A free tag without a source option contributes {}. */

@@ -1359,6 +1359,14 @@ remains in the accessible description and aria-invalid even with another
 visual status. On Input and Select, the visual error status also sets
 aria-invalid in the absence of model errors.
 
+Select, AutoComplete, TreeSelect, Cascader, InputNumber, Mentions, Transfer,
+and the date and time pickers accept `error`, `warning`, `success`,
+`validating`, and `''` in `status`. An omitted or empty value inherits the
+FormItem status. A nonempty value sets the control's visual status. FormItem
+still supplies its feedback icon and error description. The Input family
+documents its own empty-status behavior.
+[Input status](./components/input.md) · [React status measurements](../../tests/reference/ant-design-control-status.json)
+
 FormItem.hasFeedback enables a status icon. Form.feedbackIcons supplies a
 function `({ status, errors, warnings }) => ({ success, error, warning, validating })`.
 HasFeedback={{ icons }} overrides it for one field. Values are content or

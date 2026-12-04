@@ -305,7 +305,9 @@
   );
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   let resolvedSize = $derived(semanticSize ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let context = $derived(config.treeSelect);
   let semanticInfo = $derived<TreeSelectSemanticInfo<ValueType, Data, RootElement, EditorElement>>({ props: {
     ...componentProps, classNames, styles, size: semanticSize, status: resolvedStatus,

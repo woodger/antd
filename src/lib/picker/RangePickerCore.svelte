@@ -436,7 +436,7 @@
     : `bottom${actualPlacement.endsWith('Right') ? 'Right' : 'Left'}`);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived((time ? time.status : status)
-    ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+    || ('status' in itemStatus ? itemStatus.status : field?.status));
   let resolvedVariant = $derived(variantContext.variant);
   let resolvedSeparator = $derived(separator ?? config.rangePicker?.separator ?? undefined);
   let separatorAriaHidden = $derived(

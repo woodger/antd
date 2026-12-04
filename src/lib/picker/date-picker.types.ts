@@ -3,6 +3,7 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
 import type { Snippet } from 'svelte';
 import type { InputContent } from '../input/input.types';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { PickerLocale } from './picker-locale.types';
@@ -164,7 +165,8 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   /** @defaultValue true */
   showNow?: boolean;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  /** Visual status. An empty or omitted value inherits the FormItem status. */
+  status?: FormValidateStatus;
   prefix?: InputContent;
   /** true and undefined show the calendar and Form feedback. null, false, and '' hide the suffix. */
   suffixIcon?: InputContent;

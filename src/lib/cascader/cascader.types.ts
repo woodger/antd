@@ -275,7 +275,7 @@ export interface CascaderProps<
   removeIcon?: CascaderContent;
   loading?: boolean;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   variant?: CascaderSemantic['props']['variant'];
   classNames?: CascaderSemanticValue<string,
     NoInfer<CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>>>;

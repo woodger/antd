@@ -2,8 +2,21 @@ import registry from '../../porting-registry';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import reference from '../../browser/fixtures/ant-design-form-status-reference.json';
+import controlReference from '../../reference/ant-design-control-status.json';
 import FormStatusFixtures from '../../browser/fixtures/FormStatusFixtures.svelte';
 import FormStatusControls from '../../browser/fixtures/FormStatusControls.svelte';
+
+const controlStatusPrefixes = Object.values(controlReference.controlPrefixes)
+  .map(prefix => `${prefix}-status-`);
+
+const serverStatusProfiles = [
+  { id: 'local-validating', initialFormStatus: 'automatic', initialControlStatus: 'validating' },
+  { id: 'empty-under-warning', initialFormStatus: 'warning', initialControlStatus: '' },
+  {
+    id: 'success-under-error', initialFormStatus: 'error', initialControlStatus: 'success',
+    initialErrors: true
+  }
+] as const;
 
 describe('Form validation status public package', () => {
   it('pins source visual status priorities and error metadata separately', () => {
@@ -47,5 +60,25 @@ describe('Form validation status public package', () => {
     expect(transfer).toContain('aria-invalid="true"');
     expect(body).toContain(`id="${description}"`);
     expect(transfer).toContain('ant-transfer-status-success');
+  });
+
+  it.each(serverStatusProfiles)('renders the source status classes for $id', ({ id, ...props }) => {
+    const sample = controlReference.cases.find(({ profile }) => profile.id === id);
+    if (!sample) {
+      throw new Error(`Missing the source status profile ${id}`);
+    }
+
+    const { body } = render(FormStatusControls, { props });
+    const classes = [...body.matchAll(/\bclass="([^"]*)"/g)]
+      .flatMap(match => match[1].split(/\s+/));
+    const controlClasses = classes.filter(className =>
+      controlStatusPrefixes.some(prefix => className.startsWith(prefix))
+    );
+
+    expect(controlClasses.sort()).toEqual(Object.values(sample.classes).flat().sort());
+    if ('initialErrors' in props && props.initialErrors) {
+      expect(body).toContain('aria-invalid="true"');
+      expect(body).toContain('Stored error');
+    }
   });
 });

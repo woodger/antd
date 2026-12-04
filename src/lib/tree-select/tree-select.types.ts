@@ -296,7 +296,7 @@ export interface TreeSelectProps<
   styles?: TreeSelectSemanticValue<TreeSelectStyles, ValueType, Data, RootElement, EditorElement>;
   rootClassName?: string;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   /** @defaultValue 'outlined' */
   /** Priority: variant, Form, treeSelect config, global variant, */
   variant?: Variant;

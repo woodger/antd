@@ -87,7 +87,7 @@ export interface TimePickerProps<
   Mode extends DatePickerMode = 'time', DateType extends object = Dayjs
 > extends Omit<
   DatePickerProps<DateType>,
-  'showTime' | 'allowClear' | 'status' | 'onCalendarChange' | 'classNames' | 'styles'
+  'showTime' | 'allowClear' | 'onCalendarChange' | 'classNames' | 'styles'
     | 'onPanelChange' | 'onPickerValueChange' | 'disabledDate' | 'onChange'
     | 'prefix' | 'onclick' | 'mode' | 'multiple' | 'cellRender' | 'picker' | 'renderExtraFooter'
     | 'onFocus' | 'onBlur'
@@ -104,7 +104,6 @@ export interface TimePickerProps<
   allowClear?: boolean | { clearIcon?: TimePickerContent; };
   suffixIcon?: TimePickerContent | true;
   prefix?: TimePickerContent;
-  status?: 'error' | 'warning' | 'success' | 'validating';
   classNames?: TimePickerSemantic<DateType>;
   styles?: TimePickerSemantic<DateType, CSSStyle>;
   cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;

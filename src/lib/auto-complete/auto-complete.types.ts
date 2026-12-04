@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 import type { SelectComponents } from '../select/select-components.types';
 import type {
@@ -207,7 +208,7 @@ export interface AutoCompleteProps<
   /** Most recent active value in a microtask. null means no active row. */
   onActive?: (value: string | null) => void;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   /** @defaultValue 'outlined' */
   /** Reads Select config. A local variant overrides Form and the provider. */
   variant?: 'outlined' | 'borderless' | 'filled' | 'underlined';

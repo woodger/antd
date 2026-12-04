@@ -564,7 +564,9 @@
     };
   });
   let resolvedDisabled = $derived(disabled ?? field?.disabled ?? config.componentDisabled);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let semanticInfo = $derived<SelectSemanticInfo<Value, Mode, OptionType, LabelInValue, RootElement, EditorElement>>({ props: {
     ...componentProps,

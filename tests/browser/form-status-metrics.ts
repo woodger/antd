@@ -20,3 +20,18 @@ export function formStatusMetrics() {
 
   return { input: capture('input'), select: capture('select') };
 }
+
+/** Reads every visual status class so stale classes are visible after updates. */
+export function directControlStatusClasses(prefixes: Record<string, string>) {
+  const classes: Record<string, string[]> = {};
+  for (const [name, prefix] of Object.entries(prefixes)) {
+    const root = document.querySelector(`.status-control-${name} .${prefix}`);
+    if (!root) {
+      throw new Error(`Missing ${name} status control`);
+    }
+
+    const statusPrefix = `${prefix}-status-`;
+    classes[name] = [...root.classList].filter(className => className.startsWith(statusPrefix));
+  }
+  return classes;
+}

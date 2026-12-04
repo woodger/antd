@@ -181,6 +181,10 @@ icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
 
+TimePicker and TimeRangePicker accept `error`, `warning`, `success`,
+`validating`, and `''` in `status`. Omission and `''` inherit the FormItem
+status. [Form status and feedback](../forms.md#status-and-feedback-icons)
+
 In the single-value editor, Enter and Tab handle confirmation before
 `onKeyDown`. Escape rolls back the calendar, reports the key with the draft
 text and validation still in the editor, and requests closure. When a synchronous

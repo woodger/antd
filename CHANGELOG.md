@@ -52,6 +52,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed content in the normal and zero-width Layout Sider triggers.
 - Render composed thumbnail covers and close controls in Image and Image.PreviewGroup.
 - Render text, numbers, and nested content in Image loading placeholders.
+- Support the full `status` type on Select, AutoComplete, TreeSelect, Cascader,
+  InputNumber, Mentions, date and time pickers, and Space.Addon.
 
 ### Fixed
 
@@ -66,6 +68,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Fall back to date placeholders when a localized calendar or time mode has no label.
 - Report one Mentions change per multiline edit and forward every native input event.
 - Preserve multi-character separators around a selected Mentions suggestion.
+- Inherit FormItem status for `status=""` on Select, AutoComplete, TreeSelect,
+  Cascader, InputNumber, Mentions, and the date and time pickers.
 
 ## [0.1.5]
 

@@ -137,7 +137,9 @@
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let clearConfig = $derived(resolveInputClear(allowClear, config.mentions?.allowClear));
   let hasAffix = $derived(Boolean(clearConfig || feedback.hasFeedback));
   let semanticProps = $derived<MentionsSemanticProps>({

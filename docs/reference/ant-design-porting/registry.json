@@ -2546,9 +2546,12 @@
             "tests/browser/space/space-compact.spec.ts",
             "tests/browser/fixtures/ant-design-space-css-object-reference.json",
             "tests/browser/layout/layout-css-object.spec.ts",
-            "tests/package/layout/layout-css-object.ssr.test.ts"
+            "tests/package/layout/layout-css-object.ssr.test.ts",
+            "src/lib/space/space-compact.types.ts",
+            "tests/reference/ant-design-control-status.json",
+            "tests/browser/form/form-control-status.spec.ts"
           ],
-          "note": "Outlined/filled/borderless/underlined, error/warning, explicit disabled appearance и compact size; disabled не отключает children и не наследуется автоматически. CSS-объекты в style сериализуются на корне Addon."
+          "note": "Outlined/filled/borderless/underlined, explicit disabled appearance, and compact size. Disabled affects the addon's appearance. CSS objects apply to the root. Addon accepts all upstream status values. Error and warning have dedicated styles, success and validating add classes, and an empty status leaves those classes absent. The twice-repeated React capture verifies the local status inside FormItem."
         },
         {
           "id": "source-theme-aliases",
@@ -11027,6 +11030,29 @@
             "src/lib/transfer/Transfer.svelte"
           ],
           "note": "Используется существующий публичный FormValidateStatus: success/warning/error/validating/пустая строка. Явный prop приоритетнее metadata, включая явный пустой статус; автоматический порядок — validating, errors, warnings, touched либо hasFeedback+validated success, pristine без статуса. Приватный getFieldMeta читает точный binding, сохраняя публичную aggregate семантику isFieldTouched. Отсутствие meta не создаёт binding; правила/triggers/touched/reset модели не меняются. Двадцать девять неизменённых UMD-состояний фиксируют root/control classes, border colors и messages при metadata overrides, explicit empty, pending с прежней ошибкой, touched/validated, nameless, local control status и dark/compact/RTL. В nameless режиме передаётся только visual status: нет id/name/required/description/ref и model registration. Отдельный invalid в private context сохраняет доступность model errors при визуальном success/validating/empty и local status control; scoped child contexts передают этот флаг без association. InputOTP передаёт ячейкам visual status через private context, не расширяя публичный status Input/OTP; Cascader semantic props отражают разрешённые Form statuses. У Input/Select прежняя native политика aria-invalid для visual error без model errors сохранена: source не задаёт такой attribute, raw значения приложены. Реактивная смена сохраняет DOM/draft/focus/selection; pending validation, touched success и reset проверяются отдельно. Transfer root получает model aria-invalid/description независимо от visual status; пять отдельных UMD-состояний подтверждают connected description при default/success/warning/validating/empty. Package SSR выводит named/nameless/manual/automatic statuses и Transfer error association без DOM. HasFeedback/feedbackIcons имеют отдельную feature; остальной Field API остаётся в очереди."
+        },
+        {
+          "id": "direct-control-status",
+          "title": "Public control status values and FormItem inheritance",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form-error-list.types.ts",
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/input-number/input-number.types.ts",
+            "src/lib/select/select.types.ts",
+            "src/lib/tree-select/tree-select.types.ts",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "src/lib/mentions/mentions.types.ts",
+            "tests/browser/fixtures/ant-design-control-status-capture.mjs",
+            "tests/reference/ant-design-control-status.json",
+            "tests/browser/form/form-control-status.spec.ts",
+            "tests/package/form/form-status.ssr.test.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts",
+            "docs/reference/forms.md"
+          ],
+          "note": "All upstream status values are public on the measured input and selection controls. An empty local status inherits FormItem for these controls, including date and time pickers. A nonempty local status controls the field class. Form feedback, model errors, and their accessibility remain independently owned by FormItem. Twelve twice-repeated React profiles compare the status classes of twelve controls, including Transfer and Space.Addon. Native browser regressions include picker focus, caret, and error text. SSR and type assertions cover the public package and adapter-generated pickers. The Input variants retain their documented behavior under input-validation-status."
         },
         {
           "id": "field-initial-value",
