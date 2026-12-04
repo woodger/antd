@@ -6,6 +6,21 @@ import type { getPopupPosition, PopupSurfaceGeometry } from '../popup/popup-posi
 
 export const pickerPopupAnchorWidth = '--ant-picker-popup-anchor-width';
 export const pickerPopupViewportWidth = '--ant-picker-popup-max-width';
+export const pickerPopupDocumentScroll = 'data-picker-document-scroll';
+
+/** Detects when the document portal has its own zoom or transformed coordinate plane. */
+function requiresDocumentPlane(
+  body: HTMLElement, root: HTMLElement, view: NonNullable<Document['defaultView']>
+) {
+  const bodyStyle = view.getComputedStyle(body);
+  if (readPopupCSSZoom(body, bodyStyle, view) !== 1) {
+    return true;
+  }
+
+  return [bodyStyle, view.getComputedStyle(root)].some(style =>
+    [style.transform, style.translate, style.rotate, style.scale, style.perspective]
+      .some(value => value && value !== 'none'));
+}
 
 /** Reuses the portal's used width, including the selector stretch in local CSS units. */
 export function createPickerPopupPortal(
@@ -27,13 +42,15 @@ export function createPickerPopupPortal(
     probe.style.setProperty(pickerPopupViewportWidth, 'none');
   }
 
-  /** Distinguishes a collapsed portal plane from an ordinary viewport popup. */
+  /** Measures the resolved portal or the source's default body with the live popup left in place. */
   function measure(
     anchorWidth: number,
     align: (surface: PopupSurfaceGeometry) => ReturnType<typeof getPopupPosition>
   ) {
-    const target = getTarget();
-    if (!view || !target || popup.parentNode !== target) return;
+    if (!view) return;
+    const container = getTarget();
+    if (container && popup.parentNode !== container) return;
+    const target = container ?? body;
     if (previousTarget !== target) {
       previousTarget = target;
       scaleX = 1;
@@ -41,21 +58,31 @@ export function createPickerPopupPortal(
 
     const style = view.getComputedStyle(popup);
     const zoom = readPopupCSSZoom(popup, style, view);
-    const scale = readPopupPortalScale(popup, view);
-    const transformed = zoom !== 1 || !scale || scale.some(value => value !== 1);
-    if (!transformed && (target === body || target === documentElement)) return;
+    const documentPortal = target === body || target === documentElement;
+    let transformed: boolean;
+    if (documentPortal) {
+      transformed = zoom !== 1 || requiresDocumentPlane(body, documentElement, view);
+      if (!transformed) return;
+    }
+    else {
+      const scale = readPopupPortalScale(popup, view);
+      transformed = zoom !== 1 || !scale || scale.some(value => value !== 1);
+    }
 
     if (!measurePlane) {
-      const fit = createPopupPortalFit(popup, view, prepareSizing);
+      const fit = createPopupPortalFit(
+        popup, view, prepareSizing, () => popup.hasAttribute(pickerPopupDocumentScroll)
+      );
       measurePlane = createPopupPortalProjection(popup, getAuthoredStyle, 'absolute', fit);
     }
     minimumWidth = anchorWidth / scaleX;
-    let plane = measurePlane(style, zoom, align, !transformed);
+    const probeTarget = container ? undefined : body;
+    let plane = measurePlane(style, zoom, align, !transformed, probeTarget);
     if (plane && scaleX !== plane.scaleX) {
       // Stretch can itself change the measured scale in a perspective plane.
       scaleX = plane.scaleX;
       minimumWidth = anchorWidth / scaleX;
-      plane = measurePlane(style, zoom, align, !transformed);
+      plane = measurePlane(style, zoom, align, !transformed, probeTarget);
     }
 
     return { plane, zoom };

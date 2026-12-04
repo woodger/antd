@@ -9357,9 +9357,10 @@
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/date-picker.md",
-            "tests/reference/ant-design-picker-popup-retention-reference.json"
+            "tests/reference/ant-design-picker-popup-retention-reference.json",
+            "tests/reference/ant-design-picker-document-plane-reference.json"
           ],
-          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Остаются различия алгоритма позиционирования и границ обновления закрытого содержимого. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
+          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Геометрия портала по умолчанию проверена при CSS zoom, transform и прокрутке высокой панели. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Остаются различия алгоритма позиционирования, в том числе с пользовательскими переходами, и границ обновления закрытого содержимого. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
         },
         {
           "id": "component-config",
@@ -9424,7 +9425,7 @@
         },
         {
           "id": "popup-portal-geometry",
-          "title": "Picker placement and sizing in custom portals",
+          "title": "Picker placement and sizing in document and custom portals",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -9434,9 +9435,11 @@
             "src/lib/picker/range-picker-popup.dom.ts",
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-portal-reference.json",
-            "tests/browser/picker/picker-portal.spec.ts"
+            "tests/browser/picker/picker-portal.spec.ts",
+            "tests/reference/ant-design-picker-document-plane-reference.json",
+            "tests/browser/picker/picker-document-plane.spec.ts"
           ],
-          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Browser checks cover live geometry, draft and selection, keyboard focus, degenerate recovery, and slides. An enabled custom transition uses viewport positioning for its authored transform."
+          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Seventeen further profiles cover default body placement with CSS zoom and transforms, local scroll clipping, authored zoom, live draft focus and caret, and wheel and keyboard access for tall panels. Svelte projects the measured plane onto the existing top-layer surface and releases its document scroll range on close. An enabled custom transition uses viewport positioning for its authored transform."
         },
         {
           "id": "popup-alignment",
@@ -17090,7 +17093,7 @@
         },
         {
           "id": "popup-portal-geometry",
-          "title": "Picker placement and sizing in custom portals",
+          "title": "Picker placement and sizing in document and custom portals",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -17100,9 +17103,11 @@
             "src/lib/picker/range-picker-popup.dom.ts",
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-portal-reference.json",
-            "tests/browser/picker/picker-portal.spec.ts"
+            "tests/browser/picker/picker-portal.spec.ts",
+            "tests/reference/ant-design-picker-document-plane-reference.json",
+            "tests/browser/picker/picker-document-plane.spec.ts"
           ],
-          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Browser checks cover live geometry, draft and selection, keyboard focus, degenerate recovery, and slides. An enabled custom transition uses viewport positioning for its authored transform."
+          "note": "Matching captures of the published Ant Design 6.6.8 bundle cover scale, zoom, rotation, perspective, scroll clipping, relative sizes and authored insets across the shared single and range panels. Selector stretch uses portal CSS units. Range wrappers include the source arrow padding and active-field offsets. Seventeen further profiles cover default body placement with CSS zoom and transforms, local scroll clipping, authored zoom, live draft focus and caret, and wheel and keyboard access for tall panels. Svelte projects the measured plane onto the existing top-layer surface and releases its document scroll range on close. An enabled custom transition uses viewport positioning for its authored transform."
         },
         {
           "id": "popup-alignment",

@@ -887,14 +887,23 @@ bottom left. Numeric offsets are in pixels. Percentage
 is subtracted from the field's position and uses the field
 size. `overflow` governs flipping and shifting, and
 `htmlRegion` sets the area to check. With default settings,
-the panel also shifts inside the viewport when its size
-allows. Alignment respects scroll-container bounds and the
-panel stays in the browser's top layer.
+the panel also shifts inside the viewport when its size allows.
+The panel paints in the browser's top layer and uses its
+portal container's clipping bounds.
+
+The default panel takes its coordinate plane from `body`. CSS zoom
+on a local ancestor changes the field's painted bounds. The panel
+uses the body's scale and transform, or those of the explicit portal
+container. A live scale change preserves the panel node, focus, and
+text selection in authored content.
+[React measurements](../../../tests/reference/ant-design-picker-document-plane-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-document-plane.spec.ts)
 
 When a panel is taller than the viewport, the default portal or a container
 of `body` or `documentElement` uses document positioning. The page can scroll
-to its lower controls by wheel or keyboard focus, even when it had no
-scrollbar before opening. The extra scroll range lasts until the panel closes.
+to its lower controls by wheel or keyboard focus, even on a scaled page
+that fits entirely before opening. The extra scroll range lasts until the
+panel closes.
 With vertical adjustment enabled, a placement above the start of the document
 is shifted into the document. Ant Design 6.6.8 can flip the panel above that
 boundary at the bottom of a short page, clipping the upper controls.

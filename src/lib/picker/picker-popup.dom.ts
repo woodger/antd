@@ -4,13 +4,13 @@ import type { DatePickerPopupAlign, DatePickerProps } from './date-picker.types'
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import { connectPopup } from '../popup/popup.dom';
 import type { PopupCssMotionState } from '../popup/popup-css-motion.dom';
-import { clipPopupArea, getPopupScrollers } from '../popup/popup-geometry.dom';
+import { clipPopupArea, getPopupScrollers, readPopupCSSZoom } from '../popup/popup-geometry.dom';
 import { getPopupPlacement, getPopupPosition, type PopupSurfaceGeometry } from '../popup/popup-position.engine';
 import {
   getTooltipPosition, getTooltipViewportInsets, type TooltipPosition, type TooltipRect
 } from '../tooltip/tooltip.engine';
 import {
-  createPickerPopupPortal, pickerPopupAnchorWidth, pickerPopupViewportWidth
+  createPickerPopupPortal, pickerPopupAnchorWidth, pickerPopupDocumentScroll, pickerPopupViewportWidth
 } from './picker-popup-portal.dom';
 
 type Placement = NonNullable<DatePickerProps['placement']>;
@@ -29,8 +29,8 @@ type ConnectionOptions = Pick<Parameters<typeof connectPopup>[2],
 };
 
 type Projection = Exclude<InlineStyleLayer, string | undefined>;
+type ProjectedPopup = NonNullable<ReturnType<ReturnType<typeof createPickerPopupPortal>>>;
 type AlignmentResult = ReturnType<typeof getPopupPosition>;
-const documentScrollAttribute = 'data-picker-document-scroll';
 
 // rc-picker 1.12.2 PickerTrigger, MIT, vendor/LICENSE.rc-picker.
 const defaultPlacements: Record<Placement, DatePickerPopupAlign> = {
@@ -70,7 +70,7 @@ function readAlignment(
 
 /** Leaves a standard panel reachable when the original flip sends it outside the window. */
 function fitPickerViewport(
-  reference: DOMRect, bounds: DOMRect, viewport: TooltipRect, placement: Placement
+  reference: DOMRect, bounds: DOMRect, viewport: TooltipRect, placement: Placement, zoom = 1
 ): TooltipPosition {
   const horizontal = placement.endsWith('Right') ? 'right' : 'left';
   const vertical = placement.startsWith('top') ? 'top' : 'bottom';
@@ -80,10 +80,18 @@ function fitPickerViewport(
 
   return {
     ...result,
-    left: Math.floor(result.left),
-    top: Math.floor(result.top),
+    left: Math.floor(result.left) / zoom,
+    top: Math.floor(result.top) / zoom,
+    arrowX: result.arrowX / zoom,
+    arrowY: result.arrowY / zoom,
     sourceAlign: defaultPlacements[aligned]
   };
+}
+
+/** A scrollable popup with vertical adjustment can move below the top of the document. */
+function fitPickerDocumentTop(top: number, measured: PickerAlignment) {
+  const { adjustY, shiftY } = measured.align.overflow ?? {};
+  return measured.fitViewport || adjustY || shiftY ? Math.max(0, top) : top;
 }
 
 /** Intersects both Source positioning regions with the popup's scroll ancestors. */
@@ -163,7 +171,8 @@ export function connectPickerPopup(
   /** Carries scroll listeners when changing DOM-container panel. */
   function watchScrollers() {
     scrollTargets.forEach(target => target.removeEventListener('scroll', invalidateAlignment));
-    popupScrollers = getPopupScrollers(popup);
+    const target = options.getTarget() ?? body;
+    popupScrollers = getPopupScrollers(popup, 'host' in target ? null : target);
     scrollTargets = new Set([...getPopupScrollers(anchor), ...popupScrollers]);
     if (defaultView) scrollTargets.add(defaultView);
     for (const target of scrollTargets) {
@@ -173,11 +182,18 @@ export function connectPickerPopup(
     invalidateAlignment();
   }
 
+  /** A body portal can extend the page when the panel exceeds the window height. */
+  function usesDocumentPortal() {
+    const target = options.getTarget();
+    return !target || target === body || target === documentElement;
+  }
+
   /** A fixed popover adds no scrollable area. Use the document only if the surface can. */
-  function setDocumentScroll(enabled: boolean) {
+  function setDocumentScroll(enabled: boolean, fixed?: boolean) {
     const previous = scrollInDocument;
-    popup.toggleAttribute(documentScrollAttribute, enabled);
-    scrollInDocument = enabled && defaultView?.getComputedStyle(popup).position === 'absolute';
+    popup.toggleAttribute(pickerPopupDocumentScroll, enabled);
+    scrollInDocument = enabled && (fixed === undefined
+      ? defaultView?.getComputedStyle(popup).position === 'absolute' : !fixed);
 
     return previous !== scrollInDocument;
   }
@@ -193,36 +209,16 @@ export function connectPickerPopup(
     const frame = options.getMotion();
     const paintedMotion = !frame.renderReady || frame.running && frame.step !== 'prepare';
     if (!position || !paintedMotion && options.interactive !== false) {
-      const projected = options.canProject() ? measurePortal(reference.width, alignInPortal) : undefined;
+      let projected = options.canProject() ? measurePortal(reference.width, alignInPortal) : undefined;
       if (projected) {
-        setDocumentScroll(false);
-        previousOriginKey = '';
-        const { plane, zoom } = projected;
-        const measured = alignment;
-        if (plane && measured) {
-          const { bounds, alignment: result } = plane;
-          projection = plane.projection;
-          if (needsViewportFit(measured, bounds, viewport)) {
-            position = fitPickerViewport(reference, bounds, viewport, measured.placement);
-            const x = (position.left - bounds.left) / zoom;
-            const y = (position.top - bounds.top) / zoom;
-            projection = [...projection, ['translate', `${x}px ${y}px`, 'important']];
-          }
-          else {
-            position = positionedPicker(result, bounds, measured.placement);
-          }
+        const tall = usesDocumentPortal() && (projected.plane?.bounds.height ?? 0) > viewport.height;
+        if (popup.hasAttribute(pickerPopupDocumentScroll) !== tall) {
+          popup.toggleAttribute(pickerPopupDocumentScroll, tall);
+          // The probe reads the native fixed or absolute mode from the same attribute.
+          projected = measurePortal(reference.width, alignInPortal) ?? projected;
         }
-        else {
-          projection = undefined;
-          position = {
-            ...position,
-            left: -documentElement.clientWidth * 10,
-            top: -documentElement.clientHeight * 10,
-            placement: current.placement,
-            arrowX: 0,
-            arrowY: 0
-          };
-        }
+        const changedMode = setDocumentScroll(tall, projected.plane?.fixed);
+        measureProjected(reference, viewport, current.placement, projected, changedMode);
       }
       else {
         measureViewport(reference, bounds, viewport, current, placements);
@@ -240,6 +236,70 @@ export function connectPickerPopup(
       const { measured } = readMeasuredAlignment(reference, surface, viewport, current, placements);
       return solve(reference, surface, viewport, measured);
     }
+  }
+
+  /** Applies the measured portal plane, holding its document position while the reader scrolls. */
+  function measureProjected(
+    reference: DOMRect, viewport: TooltipRect, placement: Placement,
+    { plane, zoom }: ProjectedPopup, changedMode: boolean
+  ) {
+    const measured = alignment;
+    if (!plane || !measured) {
+      previousOriginKey = '';
+      projection = undefined;
+      position = {
+        ...position,
+        left: -documentElement.clientWidth * 10,
+        top: -documentElement.clientHeight * 10,
+        placement,
+        arrowX: 0,
+        arrowY: 0
+      };
+      return;
+    }
+
+    const { bounds, alignment: result } = plane;
+    if (scrollInDocument) {
+      const { scrollX = 0, scrollY = 0 } = defaultView ?? {};
+      const originKey = documentPositionKey(reference, viewport, measured, scrollX, scrollY);
+      if (!changedMode && position && projection && previousOriginKey === originKey) {
+        return;
+      }
+
+      const top = bounds.top + scrollY;
+      const alignedTop = fitPickerDocumentTop(top, measured);
+      projection = moveProjection(plane.projection, 0, (alignedTop - top) / zoom);
+      position = positionedPicker(result, { left: bounds.left + scrollX, top: alignedTop }, placement);
+      previousOriginKey = originKey;
+      return;
+    }
+
+    previousOriginKey = '';
+    projection = plane.projection;
+    if (needsViewportFit(measured, bounds, viewport)) {
+      position = fitPickerViewport(reference, bounds, viewport, measured.placement);
+      const x = (position.left - bounds.left) / zoom;
+      const y = (position.top - bounds.top) / zoom;
+      projection = moveProjection(projection, x, y);
+    }
+    else {
+      position = positionedPicker(result, bounds, measured.placement);
+    }
+  }
+
+  /** Offsets a projected panel in the live top layer's CSS units. */
+  function moveProjection(layer: Projection, x: number, y: number): Projection {
+    return x || y ? [...layer, ['translate', `${x}px ${y}px`, 'important']] : layer;
+  }
+
+  /** Identifies a document alignment independently of page scrolling. */
+  function documentPositionKey(
+    reference: DOMRect, viewport: TooltipRect, measured: PickerAlignment, scrollX: number, scrollY: number
+  ) {
+    return [
+      reference.x + scrollX, reference.y + scrollY, viewport.x, viewport.y,
+      previousSizeKey, JSON.stringify(measured)
+    ].join(':');
   }
 
   /** Saves configuration only when the trigger or panel reaches a Source measurement boundary. */
@@ -300,46 +360,55 @@ export function connectPickerPopup(
       projection = undefined;
       options.applyPosition(position);
     }
-    const maxWidth = `min(100vw, ${Math.max(0, viewport.width - 16)}px)`;
-    const widthChanged = popup.style.getPropertyValue(pickerPopupViewportWidth) !== maxWidth;
-    if (widthChanged) popup.style.setProperty(pickerPopupViewportWidth, maxWidth);
+    const zoom = defaultView
+      ? readPopupCSSZoom(popup, defaultView.getComputedStyle(popup), defaultView) : 1;
+    const widthChanged = setViewportWidth(reference.width, viewport.width, zoom);
     const viewportBox = hadProjection || widthChanged ? popup.getBoundingClientRect() : bounds;
-    const target = options.getTarget();
-    const documentPortal = !target || target === body || target === documentElement;
-    const modeChanged = setDocumentScroll(documentPortal && viewportBox.height > viewport.height);
+    const modeChanged = setDocumentScroll(usesDocumentPortal() && viewportBox.height > viewport.height);
     const box = modeChanged ? popup.getBoundingClientRect() : viewportBox;
     const geometry = {
       popup: { left: 0, top: 0, width: box.width, height: box.height },
       mirror: { right: viewport.x + viewport.width, bottom: viewport.y + viewport.height },
-      scaleX: 1,
-      scaleY: 1
+      scaleX: zoom,
+      scaleY: zoom
     };
     const { measured, refresh } = readMeasuredAlignment(reference, geometry, viewport, current, placements);
     const { scrollX = 0, scrollY = 0 } = defaultView ?? {};
     // Scrolling to reach the panel must keep its chosen side and document position.
-    const originKey = scrollInDocument ? [
-      reference.x + scrollX, reference.y + scrollY, viewport.x, viewport.y,
-      previousSizeKey, JSON.stringify(measured)
-    ].join(':') : [reference.x, reference.y, viewport.x, viewport.y].join(':');
+    const originKey = scrollInDocument
+      ? documentPositionKey(reference, viewport, measured, scrollX, scrollY)
+      : [reference.x, reference.y, viewport.x, viewport.y].join(':');
     const refreshViewport = refresh && !scrollInDocument;
     if (!position || refreshViewport || modeChanged || originKey !== previousOriginKey) {
       const result = solve(reference, geometry, viewport, measured);
       const insets = getTooltipViewportInsets(result, geometry);
       if (scrollInDocument) {
-        const top = insets.top + scrollY;
-        const { adjustY, shiftY } = measured.align.overflow ?? {};
-        const fitVertically = measured.fitViewport || adjustY || shiftY;
+        const top = fitPickerDocumentTop(insets.top + scrollY, measured);
         position = positionedPicker(result, {
-          left: insets.left + scrollX, top: fitVertically ? Math.max(0, top) : top
+          left: (insets.left + scrollX) / zoom, top: top / zoom
         }, measured.placement);
       }
       else {
         position = needsViewportFit(measured, { ...geometry.popup, ...insets }, viewport)
-          ? fitPickerViewport(reference, box, viewport, measured.placement)
-          : positionedPicker(result, insets, measured.placement);
+          ? fitPickerViewport(reference, box, viewport, measured.placement, zoom)
+          : positionedPicker(result, {
+            left: insets.left / zoom, top: insets.top / zoom
+          }, measured.placement);
       }
     }
     previousOriginKey = originKey;
+  }
+
+  /** Converts available and requested widths to the fixed popover's CSS units. */
+  function setViewportWidth(anchorWidth: number, viewportWidth: number, zoom: number) {
+    const available = Math.max(0, viewportWidth - 16);
+    const minWidth = `${Math.min(anchorWidth, available) / zoom}px`;
+    const maxWidth = zoom === 1 ? `min(100vw, ${available}px)` : `${available / zoom}px`;
+    const changedMin = popup.style.getPropertyValue(pickerPopupAnchorWidth) !== minWidth;
+    const changedMax = popup.style.getPropertyValue(pickerPopupViewportWidth) !== maxWidth;
+    if (changedMin) popup.style.setProperty(pickerPopupAnchorWidth, minWidth);
+    if (changedMax) popup.style.setProperty(pickerPopupViewportWidth, maxWidth);
+    return changedMin || changedMax;
   }
 
   /** Keeps rc-motion's classes while applying the built-in slide inside the portal matrix. */
@@ -375,7 +444,6 @@ export function connectPickerPopup(
     outsideEvents: 'mouse',
     autoAdjustOverflow: true,
     maxWidth: false,
-    anchorWidthVariable: pickerPopupAnchorWidth,
     getPosition: measure,
     applyPosition: apply,
     onPlacement: (_, value) => options.onPlacement(value.alignedPlacement),
