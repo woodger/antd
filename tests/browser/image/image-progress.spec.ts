@@ -106,3 +106,39 @@ test('Image percent updates retain the placeholder and finishing it loads the th
   await dynamic.getByRole('button', { name: 'Prepared thumbnail' }).click();
   await expect(page.getByRole('dialog', { name: 'Prepared thumbnail' })).toBeVisible();
 });
+
+test('Image keeps a composed placeholder until the resumed thumbnail loads', async ({ page }) => {
+  const response = Promise.withResolvers<void>();
+  await page.route('**/image-progress.svg', async route => {
+    await response.promise;
+    await route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'
+    });
+  });
+  const dynamic = page.locator('[data-image-progress="dynamic"]');
+  const thumbnail = dynamic.getByRole('button', { name: 'Prepared thumbnail' });
+  const loading = dynamic.locator('.ant-image-placeholder');
+  const image = dynamic.locator('img');
+  try {
+    await page.goto('/?fixture=image-progress', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('checkbox', { name: 'Composed image placeholder' }).check();
+    await page.getByRole('button', { name: 'Toggle image progress' }).click();
+
+    await expect(loading).toHaveText('Thumbnail loading0');
+    await expect(loading.locator('strong')).toHaveText('loading');
+    await expect(page.getByLabel('Thumbnail load count')).toHaveText('0');
+    await thumbnail.focus();
+    const pendingImage = await image.elementHandle();
+
+    response.resolve();
+
+    await expect(page.getByLabel('Thumbnail load count')).toHaveText('1');
+    await expect(loading).toHaveCount(0);
+    expect(await image.evaluate((node, before) => node === before, pendingImage)).toBe(true);
+    await expect(thumbnail).toBeFocused();
+  }
+  finally {
+    response.resolve();
+  }
+});

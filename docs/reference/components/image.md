@@ -38,14 +38,17 @@ Fallback replaces the image on original src failure. The root keeps
 ant-image-error even if fallback loads. A new src clears the error. The
 source probe follows useStatus and ignores results from old src values and
 events from detached img elements. OnError and onLoad receive the native event.
-Placeholder=true uses the upstream img background. A snippet renders until load
-and can render on its own without preview when src is missing. After mount,
-a cached complete img is handled so the placeholder can clear.
+`placeholder=true` uses the upstream image background. Nonempty strings,
+nonzero numbers, snippets, and nested lists render until the image loads.
+An authored placeholder renders on its own when `src` is missing. After mount,
+a cached complete image clears the placeholder. The pinned React wrapper
+interprets a bare array as options. Svelte renders its nodes like the React
+Fragment counterpart. [React loading reference](../../../tests/reference/ant-design-image-placeholder-content.json)
 
 `placeholder={{ progress: true }}` replaces the thumbnail and preview with an
 indeterminate loading surface. The owner enables the thumbnail request by
 setting `progress` to `false` or removing the progress configuration.
-An ordinary placeholder snippet can cover the resumed request until the image loads.
+Authored placeholder content can cover the resumed request until the image loads.
 `progress.percent` rounds finite values and clamps them to 0–100. A finite
 value gives the surface a progressbar role and a percentage label. An omitted
 or non-finite value sets `aria-busy` and announces `Loading` in a polite status.

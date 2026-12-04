@@ -51,6 +51,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Expose `supportServerRender` to Upload and Dragger semantic callbacks.
 - Render composed content in the normal and zero-width Layout Sider triggers.
 - Render composed thumbnail covers and close controls in Image and Image.PreviewGroup.
+- Render text, numbers, and nested content in Image loading placeholders.
 
 ### Fixed
 

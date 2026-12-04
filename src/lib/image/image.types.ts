@@ -127,8 +127,13 @@ export interface ImageProgressConfig {
   render?: Snippet<[Snippet, number]>;
 }
 
-/** Built-in loading placeholder, custom snippet, or owner-supplied progress. */
-export type PlaceholderType = boolean | Snippet | { progress?: boolean | ImageProgressConfig; };
+/** Owner-managed loading progress with the standard or custom progress markup. */
+export interface ImagePlaceholderConfig {
+  progress?: boolean | ImageProgressConfig;
+}
+
+/** Built-in loading background, authored content, or owner-supplied progress. */
+export type PlaceholderType = NonNullable<RenderEmptyContent> | ImagePlaceholderConfig;
 
 type ImageProgressSlot = 'root' | 'content' | 'rail' | 'indicator';
 type ImageProgressSlots<SlotValue> = Partial<Record<ImageProgressSlot, SlotValue>>;
@@ -199,7 +204,7 @@ export interface ImageProps extends Omit<
   preview?: boolean | ImagePreviewConfig;
   fallback?: string;
   /** Active progress occupies the Image root until the owner disables it. */
-  placeholder?: PlaceholderType;
+  placeholder?: PlaceholderType | null;
   rootClassName?: string;
   classNames?: ImageSemantic;
   /** Semantic CSS. The ordinary thumbnail applies the separate `style` prop to its img. */

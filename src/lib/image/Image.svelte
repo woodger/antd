@@ -10,7 +10,7 @@
   import { getImagePrefixCss } from './image-prefix.engine';
   import type { ImagePoint } from './image-preview.engine';
   import {
-    isImageCoverConfig, resolveImagePreviewAppearance, resolveImageSemantics
+    isImageContentConfig, resolveImagePreviewAppearance, resolveImageSemantics
   } from './image-semantic.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -61,7 +61,7 @@
   let appearance = $derived(resolveImagePreviewAppearance(config, context.image?.preview));
   const cover = $derived.by<ImageCoverConfig>(() => {
     const value = config.cover;
-    return isImageCoverConfig(value) ? value : { coverNode: value };
+    return isImageContentConfig(value) ? value : { coverNode: value };
   });
   let resolvedFallback = $derived(fallback ?? context.image?.fallback);
   let semanticProps = $derived<ImageSemanticProps>({
@@ -94,10 +94,16 @@
     } : null
   });
   let semantics = $derived(resolveImageSemantics(context.image, classNames, styles, semanticProps));
-  let progress = $derived(typeof placeholder === 'object' ? placeholder?.progress : undefined);
-  let canPreview = $derived(
-    !progress && Boolean(preview) && !(typeof placeholder === 'function' && !src)
-  );
+  const { progress, content: placeholderContent } = $derived.by(() => {
+    if (isImageContentConfig(placeholder)) {
+      return { progress: placeholder.progress, content: undefined };
+    }
+
+    const content = placeholder === true ? undefined : placeholder || undefined;
+    return { progress: undefined, content };
+  });
+  const waitingForSource = $derived(placeholderContent !== undefined && !src);
+  let canPreview = $derived(!progress && Boolean(preview) && !waitingForSource);
   let rootLayers = $derived([
     componentTheme.style,
     width === undefined ? undefined : `width:${dimension(width)}`,
@@ -109,7 +115,7 @@
   let internalOpen = $state(untrack(() => Boolean(config.open)));
   let actualOpen = $derived(config.open ?? internalOpen);
   let status = $state<'loading' | 'normal' | 'error'>(
-    untrack(() => typeof placeholder === 'function' ? 'loading' : 'normal')
+    untrack(() => placeholderContent !== undefined ? 'loading' : 'normal')
   );
   let displayed = $derived(status === 'error' && resolvedFallback ? resolvedFallback : src);
   let previousSource = untrack(() => src);
@@ -140,7 +146,7 @@
       return;
     }
     if (sourceSuspended || previousSource !== next) {
-      status = typeof placeholder === 'function' ? 'loading' : 'normal';
+      status = placeholderContent !== undefined ? 'loading' : 'normal';
       previousSource = next;
       sourceSuspended = false;
     }
@@ -245,7 +251,7 @@
       ? attributes['aria-label'] ?? alt ?? context.locale.image?.preview ?? 'Image preview'
       : attributes['aria-label']}
     onclick={click} onkeydown={keydown}>
-    {#if !(typeof placeholder === 'function' && !src)}
+    {#if !waitingForSource}
       {#key displayed}
         <img {...attributes} bind:this={imageElement} src={displayed || undefined}
           {alt} {width} {height}
@@ -273,8 +279,10 @@
           }} />
       {/key}
     {/if}
-    {#if typeof placeholder === 'function' && (!src || status === 'loading')}
-      <div class={`${componentPrefix}-placeholder`} aria-hidden="true">{@render placeholder()}</div>
+    {#if placeholderContent !== undefined && (!src || status === 'loading')}
+      <div class={`${componentPrefix}-placeholder`} aria-hidden="true">
+        <RenderContent value={placeholderContent} />
+      </div>
     {/if}
     {#if canPreview && config.cover !== false}
       <div class={[

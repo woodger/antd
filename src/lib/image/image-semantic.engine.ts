@@ -3,18 +3,22 @@
 import { resolveDialogMask } from '../dialog/dialog-interaction.engine';
 import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 import type {
-  ImageConfig, ImageCoverConfig, ImagePreviewConfig, ImageSemantic, ImageSemanticProps, ImageSlots
+  ImageConfig, ImageCoverConfig, ImagePlaceholderConfig, ImagePreviewConfig, ImageSemantic,
+  ImageSemanticProps, ImageSlots
 } from './image.types';
 
 const popupKeys = ['root', 'mask', 'body', 'footer', 'actions', 'close'] as const;
 const progressKeys = ['root', 'content', 'rail', 'indicator'] as const;
 type PreviewAppearance = Pick<ImagePreviewConfig, 'mask' | 'closeIcon'>;
 
-/** Separates cover placement options from nested arrays of authored content. */
-export function isImageCoverConfig(cover: ImagePreviewConfig['cover']): cover is ImageCoverConfig {
-  return cover !== null && typeof cover === 'object' && !Array.isArray(cover);
+/** Recognizes the settings object of a content slot. Arrays carry authored content. */
+export function isImageContentConfig<Config extends ImageCoverConfig | ImagePlaceholderConfig>(
+  value: RenderEmptyContent | Config
+): value is Config {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /** Inherits unset preview appearance fields and preserves an explicit native closeIcon=null. */

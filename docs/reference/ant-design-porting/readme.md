@@ -386,6 +386,11 @@ local and inherited close content in both preview modes. The capture retains
 the source invalid-child cases for placement-only and zero-valued cover options.
 [Image content measurements](../../../tests/reference/ant-design-image-preview-content.json)
 
+The Image loading reference records text, numbers, Fragment content, and the
+original array and no-source branches. Svelte keeps nested authored nodes in
+the loading surface and restores the thumbnail after owner-managed progress.
+[Image loading measurements](../../../tests/reference/ant-design-image-placeholder-content.json)
+
 Dropdown-prefix produces 77 trigger, menu, arrow, and status rules without
 rc-motion or upstream title flex:auto. The existing native label flex and
 min-width are preserved. Runtime separates Dropdown and menu owner namespaces
