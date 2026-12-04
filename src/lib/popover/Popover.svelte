@@ -21,7 +21,10 @@
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { consumePopconfirmTheme } from './popover-theme-context';
-  import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPortaledPopupLeave,
+    type PopupConnection
+  } from '../popup/popup.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -500,6 +503,7 @@
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
@@ -538,6 +542,16 @@
       disconnect();
       closing = false;
     };
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !visible) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => handlePopupHover(false));
   });
 
   onDestroy(() => {
@@ -919,7 +933,11 @@
     onpointerenter={(event) => {
       if (event.pointerType !== 'touch')
         handlePopupHover(true);
-    }} onpointerleave={() => handlePopupHover(false)} onfocusin={handlePopupFocus}
+    }} onpointerleave={event => {
+      if (!isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+        handlePopupHover(false);
+      }
+    }} onfocusin={handlePopupFocus}
     onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick ?? props.onPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}

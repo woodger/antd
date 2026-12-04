@@ -585,6 +585,11 @@
     "root": "overlay-controlled-open-fixture"
   },
   {
+    "id": "overlay-owned-popup",
+    "module": "./OverlayOwnedPopupFixtures.svelte",
+    "root": "overlay-owned-popup-fixture"
+  },
+  {
     "id": "tooltip-unique",
     "module": "./TooltipUniqueFixtures.svelte",
     "root": "tooltip-unique-fixture"

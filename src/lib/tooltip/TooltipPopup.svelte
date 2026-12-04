@@ -33,7 +33,9 @@
     hasTooltipContent,
     isTooltipCorner
   } from './tooltip.engine';
-  import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
+  } from '../popup/popup.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -387,6 +389,7 @@
           + designTokens.state.token.marginXXS : undefined),
       get outsideEvents() { return outsideEvents; },
       onDismiss: reason => onDismiss(reason),
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: {
         getTarget: () => configuredContainer ? portal.getTarget() : undefined,
         getAuthoredStyle: () => rootStyle
@@ -402,6 +405,16 @@
       connection = undefined;
       disconnect();
     };
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !visible || !onHoverChange) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => onHoverChange?.(false));
   });
 </script>
 
@@ -450,7 +463,11 @@
   onpointerenter={(event) => {
       if (event.pointerType !== 'touch')
         onHoverChange?.(true);
-    }} onpointerleave={() => onHoverChange?.(false)} onclick={semanticProps?.onPopupClick}
+    }} onpointerleave={event => {
+      if (!isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+        onHoverChange?.(false);
+      }
+    }} onclick={semanticProps?.onPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

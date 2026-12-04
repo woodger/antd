@@ -35,9 +35,9 @@ export function getPopupActiveElement(element: Element) {
   return root.activeElement ?? element.ownerDocument.activeElement;
 }
 
-/** Take into account the logical connection with the trigger, even when the panel is removed from the scope portal. */
-export function isPopupFocusWithin(scope: HTMLElement, element: Element | null): boolean {
-  let current = element;
+/** Checks containment through the anchors of open popups and through shadow hosts. */
+export function isPopupFocusWithin(scope: HTMLElement, target: EventTarget | null): boolean {
+  let current = target instanceof Element ? target : null;
   const visited = new Set<Element>();
   while (current && !visited.has(current)) {
     if (scope === current || scope.contains(current)) return true;
@@ -94,6 +94,23 @@ export function watchPopupMouseLeave(
     removeDocument();
     removeShadow?.();
   };
+}
+
+/** Reports departures from owned portals outside a surface's native pointerleave boundary. */
+export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeave: () => void) {
+  // The anchor chain determines ownership regardless of the portal's DOM location.
+  function ownsTarget(target: Node) {
+    return isPopupFocusWithin(surface, target);
+  }
+
+  // The surface handles native pointerleave for its own DOM descendants.
+  function leavePortal(_event: MouseEvent, origin: Node) {
+    if (!surface.contains(origin)) {
+      onLeave();
+    }
+  }
+
+  return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal);
 }
 
 // Starts measurement and returns one handle for popup updates and cleanup.
