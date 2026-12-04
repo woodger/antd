@@ -921,9 +921,11 @@
             "tests/reference/ant-design-overlay-delay-owner-observation.json",
             "tests/browser/popup/overlay-delay-owner.spec.ts",
             "tests/reference/ant-design-typography-tooltip-lifecycle-observation.json",
-            "tests/browser/typography/typography-tooltip-lifecycle.spec.ts"
+            "tests/browser/typography/typography-tooltip-lifecycle.spec.ts",
+            "tests/browser/popup/overlay-producer.spec.ts",
+            "tests/package/popup/overlay-producer.ssr.test.ts"
           ],
-          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Полный delegated API и геометрия CSS-transform/scroll-container остаются в области аудита."
+          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Ellipsis tooltip producers run while closed, including SSR. Полный delegated API и геометрия CSS-transform/scroll-container остаются в области аудита."
         },
         {
           "id": "component-theme",
@@ -20489,9 +20491,11 @@
             "tests/browser/fixtures/ant-design-overlay-content-reference.json",
             "tests/browser/popup/overlay-content.spec.ts",
             "tests/browser/popup/overlay-content-hydration.spec.ts",
-            "tests/package/popup/overlay-content.ssr.test.ts"
+            "tests/package/popup/overlay-content.ssr.test.ts",
+            "tests/browser/popup/overlay-producer.spec.ts",
+            "tests/package/popup/overlay-producer.ssr.test.ts"
           ],
-          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined использует обычное сохранение Popover. Оба getter, trigger, placement, arrow и delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api. Два новых UMD-профиля подтверждают приоритет getter. Svelte передаёт нативную кнопку переполнения. The inherited Popover options accept nested arrays in the overflow heading and body. Array entries use the same fresh cache. The Svelte group defers embedded Snippets until the first open or forceRender in the browser. Two strict hydration scenarios preserve the initial trigger and panel, including a forced hidden mount."
+          "note": "Тип производен от PopoverProps без children. Custom title/content, явные null/false/undefined, true/0, controlled open с onOpenChange и defaultOpen, снятие controlled без возврата default, native ARIA/wrapper class/style и дополнительные popup classes. Group destroyOnHidden по умолчанию true; false сохраняет DOM/state после первого открытия, явный undefined использует обычное сохранение Popover. Оба getter, trigger, placement, arrow и delays передаются. 33 последовательности официального UMD фиксируют видимое содержимое, callbacks и удерживаемые inputs/avatars; native shell/ARIA не включены в source snapshot. Нативная кнопка, focus recovery, source/theme scopes, ленивые SSR/snippets и восстановление при portal unmount сохраняются. Весь React Popover API не объявляется перенесённым: оставшиеся props отмечены в advanced-api. Два новых UMD-профиля подтверждают приоритет getter. Svelte передаёт нативную кнопку переполнения. The inherited Popover options accept nested arrays in the overflow heading and body. Array entries use the same fresh cache. The Svelte group evaluates producers and defers their embedded Snippets until the first open or forceRender in the browser. Two strict hydration scenarios preserve the initial trigger and panel, including a forced hidden mount."
         },
         {
           "id": "corner-placements",
@@ -23749,6 +23753,23 @@
             "src/lib/RenderContent.svelte"
           ],
           "note": "Two matching captures of the Ant Design 6.6.8 UMD record 26 profiles and 76 frames for Popover, Popconfirm, AvatarGroup and Tooltip. Nested fragments, zero, nullish and boolean children, whitespace, empty arrays, separate title and content sections, and shared panels are measured. The 25 direct comparison profiles preserve matching text, section structure, replacement-array freshness and mounted draft identity. The mutation profile records React retaining text after an in-place edit to the same array. The Svelte adapter tracks reactive array entries when visible or fresh, copies entries for the closed cache and keeps the selected Snippet and its captured state. An independent controlled shared-panel probe replaced both arrays while open and then again after closing. React retained the first text through reopen. Svelte retains live shared Popover content and Popconfirm's own hidden snapshot. Browser checks cover focus and selection, remount after destruction, and strict hydration."
+        },
+        {
+          "id": "content-producers",
+          "title": "Content-producing callbacks for Popover title and content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popover/popover.types.ts",
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "tests/browser/fixtures/ant-design-overlay-producer-capture.mjs",
+            "tests/reference/ant-design-overlay-producer-reference.json",
+            "tests/browser/popup/overlay-producer.spec.ts",
+            "tests/package/popup/overlay-producer.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Two identical Ant Design React 6.6.8 captures record eager production and section presence, including zero, an empty true section, and an unavailable empty result. With fresh=false the closed panel holds the last visible payload while both producers run. With fresh=true it displays the current result while hidden. Reopen retains an authored input and its draft. Packaged SSR records producer calls and strict hydration preserves the Svelte shell and focus. AvatarGroup uses the same data evaluation and defers returned Snippets to its first open or force render."
         },
         {
           "id": "corner-placements",
@@ -27140,6 +27161,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "MemoOverlay сохраняет особый приоритет title=0; truthy legacy overlay перекрывает title, falsy использует fallback. Boolean/вложенные массивы и пассивный Snippet используют общий renderer; true и пустой массив допускают пустую панель, false/NaN без fallback отключают показ. 24 публичных UMD-сценария закрепляют текст, visible и onOpenChange, включая escaping и массив со Snippet. Native suppression whitespace/controlled empty title, eager SSR/hidden shell и постоянная ARIA связь сохраняются и явно отличаются от Source. Typography передаёт overlay и сохраняет bigint/whitespace через собственный native adapter."
+        },
+        {
+          "id": "content-producers",
+          "title": "Content-producing callbacks for Tooltip titles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/typography/TypographyTooltip.svelte",
+            "tests/browser/fixtures/ant-design-overlay-producer-capture.mjs",
+            "tests/reference/ant-design-overlay-producer-reference.json",
+            "tests/browser/popup/overlay-producer.spec.ts",
+            "tests/package/popup/overlay-producer.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The selected title or overlay producer evaluates during SSR and closed owner updates. The authored option determines opening eligibility, so a producer returning undefined still opens an empty Tooltip. A direct title of zero wins before evaluating overlay. Two matching UMD captures verify zero, nested returned markup, close and reopen requests, and cached or refreshed data. Typography ellipsis passes the same producer through its existing measurement gate."
         },
         {
           "id": "fresh-cache",

@@ -9,8 +9,8 @@ import {
 import type {
   AdjustOverflow,
   TooltipArrow,
-  TooltipContent,
   TooltipPlacement,
+  TooltipProps,
   TooltipTrigger
 } from './tooltip.types';
 import type { AliasToken } from '../theme/theme-token.types';
@@ -30,16 +30,16 @@ export function getTooltipActions(
   return { show, hide };
 }
 
-/** Ant Design memoOverlay: 0 in the title is more priority even truthy over legacy. */
+/** Selects the override before evaluating the chosen producer. Direct title zero takes priority. */
 export function getTooltipContent(
-  title?: TooltipContent,
-  overlay?: TooltipContent
-): TooltipContent {
+  title?: TooltipProps['title'],
+  overlay?: TooltipProps['overlay']
+): TooltipProps['title'] {
   return title === 0 ? title : overlay || title || '';
 }
 
-/** Native contract overwhelms whitespace strings; truthy nodes and number 0 are available. */
-export function hasTooltipContent(value: TooltipContent): boolean {
+/** Tooltip availability comes from the authored value, including a producer with an empty result. */
+export function hasTooltipContent(value: TooltipProps['title']): boolean {
   return typeof value === 'string' ? Boolean(value.trim()) : Boolean(value) || value === 0;
 }
 

@@ -2,7 +2,7 @@ import type { Snippet } from 'svelte';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
-import type { RenderEmptyContent } from '../types';
+import type { ContentRenderer, RenderEmptyContent } from '../types';
 
 /** ReactNode is replaced by text, boolean, nested arrays and Svelte Snippet. */
 export type TooltipContent = RenderEmptyContent;
@@ -79,9 +79,10 @@ export interface TooltipConfig {
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
 export interface TooltipProps {
-  title?: TooltipContent;
-  /** Legacy content is more priority than title=0; falsy overlay uses the title. */
-  overlay?: TooltipContent;
+  /** A producer is evaluated with the owner. Its output follows the normal popup cache. */
+  title?: TooltipContent | ContentRenderer;
+  /** A truthy overlay takes precedence unless the title is the direct value zero. */
+  overlay?: TooltipProps['title'];
   /**
    * Updates content and the semantic container while the popup is closed.
    * @defaultValue false

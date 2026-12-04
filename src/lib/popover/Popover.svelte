@@ -4,7 +4,9 @@
   import PopupContentContext from '../popup/PopupContentContext.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
-  import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
+  import {
+    captureRenderContent, hasContentSlot, hasRenderableSection, isContentRenderer
+  } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -222,10 +224,9 @@
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let hasTitle = $derived(hasRenderableSection(title));
-  let hasBody = $derived(hasRenderableSection(content));
-  let available = $derived(hasTitle || hasBody);
-  let visible = $derived(!props.disabled && available && rawOpen);
+  let sections = $derived({ heading: resolveSection(title), body: resolveSection(content) });
+  let available = $derived(sections.heading.present || sections.body.present);
+  let visible = $derived(available && !props.disabled && rawOpen);
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
@@ -238,8 +239,10 @@
   let destroy = $derived(destroyOnHidden ?? false);
   let payload = $derived({
     id: providedId || fallbackId,
-    title,
-    content,
+    title: sections.heading.value,
+    content: sections.body.value,
+    hasTitle: sections.heading.present,
+    hasBody: sections.body.present,
     layers: containerLayers,
     containerClasses: [`${prefix}-container`, semantics.classNames.container],
     titleClasses: [`${prefix}-title`, semantics.classNames.title],
@@ -251,7 +254,6 @@
   let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderedTitle = $derived(hasRenderableSection(rendered.title));
   let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
   let rootClasses = $derived([
     prefix,
@@ -301,7 +303,7 @@
       get motionName() { return props.motion?.motionName; },
       get ariaLabel() { return ariaLabel; },
       get ariaLabelledby() {
-        return ariaLabel ? undefined : ariaLabelledby ?? (hasTitle ? titleId : undefined);
+        return ariaLabel ? undefined : ariaLabelledby ?? (sections.heading.present ? titleId : undefined);
       },
       get ariaDescribedby() { return ariaDescribedby; },
       get ariaBusy() { return ariaBusy; },
@@ -344,6 +346,16 @@
     }
     else if (destroy) initialized = false;
   });
+
+  /** Evaluates producer output with the source's section rules and retains native direct values. */
+  function resolveSection(source: PopoverProps['title']) {
+    if (isContentRenderer(source)) {
+      const value = source.render();
+      return { value, present: hasContentSlot(value) };
+    }
+
+    return { value: source, present: hasRenderableSection(source) };
+  }
 
   function capturePayload() {
     const current = payload;
@@ -907,9 +919,9 @@
 </style>
 
 {#snippet popupSections(sections: typeof payload)}
-  {#if hasRenderableSection(sections.title)}<div data-ant-popover-title="" id={titleId}
+  {#if sections.hasTitle}<div data-ant-popover-title="" id={titleId}
     class={sections.titleClasses} style={sections.titleStyle}><RenderContent value={sections.title} /></div>{/if}
-  {#if hasRenderableSection(sections.content)}<div class={sections.contentClasses}
+  {#if sections.hasBody}<div class={sections.contentClasses}
     style={sections.contentStyle}><RenderContent value={sections.content} /></div>{/if}
 {/snippet}
 
@@ -923,7 +935,7 @@
   data-ant-popover="" data-ant-custom-prefix={prefix !== 'ant-popover' || undefined}
   data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   aria-label={ariaLabel} aria-labelledby={!ariaLabel
-    ? ariaLabelledby ?? (renderedTitle ? titleId : undefined)
+    ? ariaLabelledby ?? (rendered.hasTitle ? titleId : undefined)
     : undefined} aria-describedby={ariaDescribedby} aria-busy={ariaBusy} class={[
         rootClasses,
         classPlacement && `${prefix}-placement-${classPlacement}`,

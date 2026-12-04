@@ -23,6 +23,7 @@
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
@@ -101,13 +102,20 @@
   let dismissed = false;
   let touched = false;
   let active = true;
-  let content = $derived(getTooltipContent(title, overlay));
-  let available = $derived(hasTooltipContent(content));
+  let contentSource = $derived(getTooltipContent(title, overlay));
+  let content = $derived(isContentRenderer(contentSource)
+    ? contentSource.render() : contentSource);
+  let available = $derived(hasTooltipContent(contentSource));
   let visible = $derived(!props.disabled && available && rawOpen);
   const describe = $derived(anchor && (!external || visible)
     ? external?.connectDescription ?? anchor : undefined);
   let popupVisited = $state(false);
-  const renderPopup = $derived(!external || props.forceRender || visible || popupVisited);
+  const popupContent = $derived.by(() => {
+    // React prepares the data while closed. The popup controls when to display the result.
+    const title = content;
+    const shouldMount = !external || props.forceRender || visible || popupVisited;
+    return shouldMount ? { title } : undefined;
+  });
 
   $effect.pre(() => {
     if (external && (visible || props.forceRender)) popupVisited = true;
@@ -382,7 +390,10 @@
   }
 </style>
 
-{#if !external}<span bind:this={wrapper} role="presentation" class={['ant-tooltip-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>{/if}{#if renderPopup}<TooltipPopup bind:this={popupController} title={content} color={props.color} prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host} {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
+{#if !external}<span bind:this={wrapper} role="presentation" class={['ant-tooltip-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
+  title={popupContent.title} contentAvailable={available} color={props.color}
+  prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
+  {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
   {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}
   sourceAnchor={Boolean(external)}
   outsideEvents={actionOverrides ? 'mouse' : undefined}

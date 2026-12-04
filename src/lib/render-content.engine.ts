@@ -1,5 +1,11 @@
 // Determines slot presence, caches content, and reads search text while retaining Snippet identity.
-import type { RenderEmptyContent } from './types';
+import type { ContentRenderer, RenderEmptyContent } from './types';
+
+/** Recognizes producers without treating an array or a Snippet as a render callback. */
+export function isContentRenderer(value: unknown): value is ContentRenderer {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    && 'render' in value && typeof value.render === 'function';
+}
 
 /** Copies array entries recursively and preserves the identity of selected Snippets. */
 export function captureRenderContent(

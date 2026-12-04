@@ -24,6 +24,13 @@ advance whether it is empty. An empty string, whitespace,
 the description link, which differs from upstream whitespace and
 controlled empty titles. Numeric zero renders. Text is escaped.
 
+Pass `{ render: () => content }` to `title` or `overlay` to compute its
+value. Tooltip evaluates the selected function even when the panel is
+closed and applies `fresh` to the result. The function can return `0`
+or leave an eligible tooltip empty. The direct value `title={0}` takes
+precedence over an `overlay` function.
+[React measurements](../../../tests/reference/ant-design-overlay-producer-reference.json)
+
 The trigger keeps its `FormItem` and `Space.Compact` context. Fields
 inside the popup use their own native associations and validation
 styles. They inherit the owner's Form size and variant. This also

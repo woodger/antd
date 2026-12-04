@@ -5,6 +5,7 @@ import type {
   TypographyTextProps
 } from './typography.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
+import type { ContentRenderer } from '../types';
 
 function isTooltipConfig(
   value: TypographyEllipsisConfig['tooltip']
@@ -16,7 +17,7 @@ export function typographyTooltip(
   value: TypographyEllipsisConfig['tooltip'],
   fallback: TypographyContent
 ): {
-  title: TypographyContent;
+  title: TypographyContent | ContentRenderer;
   options: Omit<TooltipProps, 'children' | 'title'>;
 } {
   if (value === true) {

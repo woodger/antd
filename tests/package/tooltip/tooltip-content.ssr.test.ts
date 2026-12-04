@@ -17,8 +17,9 @@ describe('Tooltip content public package SSR', () => {
       source: 'package/dist/antd.min.js',
       delegated: { tooltip: '1.5.2', trigger: '3.10.1' }
     });
-    expectTypeOf<TooltipProps['title']>().toEqualTypeOf<TooltipContent>();
-    expectTypeOf<TooltipProps['overlay']>().toEqualTypeOf<TooltipContent>();
+    type TooltipSource = TooltipContent | { render: () => TooltipContent; };
+    expectTypeOf<TooltipProps['title']>().toEqualTypeOf<TooltipSource>();
+    expectTypeOf<TooltipProps['overlay']>().toEqualTypeOf<TooltipSource>();
     expectTypeOf<TooltipProps['fresh']>().toEqualTypeOf<boolean | undefined>();
   });
 

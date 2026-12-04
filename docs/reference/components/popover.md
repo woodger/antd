@@ -28,6 +28,13 @@ empty section, as in upstream `isReactRenderable`.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-overlay-content-reference.json) ·
 [Browser tests](../../../tests/browser/popup/overlay-content.spec.ts)
 
+Pass `{ render: () => content }` to compute `title` or `content`.
+Popover evaluates both producers while closed. Their results determine
+which sections exist. Results of `0`, `true`, and `[]` keep a section,
+and results of `false`, `null`, `undefined`, or `''` omit it. The `fresh`
+setting controls what a hidden panel displays as the results change.
+[React measurements](../../../tests/reference/ant-design-overlay-producer-reference.json)
+
 Fields rendered in `title` or `content` use their own field associations
 and validation styles. The trigger keeps its enclosing `FormItem` and
 `Space.Compact` settings. The popup keeps the owner's Form defaults in

@@ -52,6 +52,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed node icons and switcher graphics in Tree and DirectoryTree.
 - Accept composed drag handles in Tree and DirectoryTree.
 - Render state-driven expand and trailing item icons in Menu and Dropdown.
+- Accept content-producing callbacks in Tooltip and Popover, including Typography and AvatarGroup.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.

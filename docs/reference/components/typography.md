@@ -82,7 +82,9 @@ content while preserving text measurement and the native shell. Turning
 off ellipsis, expanding it in `expandable=true` mode, or clearing the
 tooltip title removes the tooltip and cancels pending triggers. Restoring
 the tooltip starts from `open` or `defaultOpen` and mounts fresh content.
-The Typography element and its ref stay in place.
+The Typography element and its ref stay in place. The ellipsis tooltip
+accepts `{ title: { render: () => content } }` and reads the result while
+the tooltip is closed. [Tooltip content](tooltip.md#tooltip)
 
 With ellipsis enabled, `onOpenChange` reports raw visibility requests
 even when the text fits. The tooltip stays hidden until text truncates.

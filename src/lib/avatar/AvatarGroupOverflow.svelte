@@ -3,7 +3,8 @@
   import Avatar from './Avatar.svelte';
   import RenderContent from '../RenderContent.svelte';
   import Popover from '../popover/Popover.svelte';
-  import { captureRenderContent } from '../render-content.engine';
+  import { captureRenderContent, isContentRenderer } from '../render-content.engine';
+  import type { PopoverProps } from '../popover/popover.types';
   import { useConfig } from '../config-provider/config-context';
   import { ruRU, type RenderEmptyContent } from '../types';
   import type { AvatarGroupItem, AvatarGroupMax } from './avatar-group.types';
@@ -42,8 +43,23 @@
     if (open || popover.forceRender) visited = true;
   });
 
-  /** The overflow popup waits for a browser visit before invoking embedded Snippets. */
-  function prepareContent(value: RenderEmptyContent) {
+  /** Prepares callback data without mounting its authored Snippets before the first browser visit. */
+  function prepareContent(value: PopoverProps['title']) {
+    if (isContentRenderer(value)) {
+      return {
+        /** Keeps the section available so the overflow trigger can open it on its first visit. */
+        render() {
+          const content = value.render();
+          return !visited && typeof content === 'function' ? [] : prepareArray(content);
+        }
+      };
+    }
+
+    return prepareArray(value);
+  }
+
+  /** The overflow popup waits for a browser visit before invoking Snippets inside arrays. */
+  function prepareArray(value: RenderEmptyContent) {
     return !visited && Array.isArray(value)
       ? captureRenderContent(value, { omitSnippets: true })
       : value;

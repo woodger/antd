@@ -22,7 +22,7 @@ it('exports nested content from the package and keeps the required confirmation 
   });
   expectTypeOf<readonly RenderEmptyContent[]>().toExtend<PopoverContent>();
   expectTypeOf<ComponentProps<typeof Popover>['title']>()
-    .toEqualTypeOf<PopoverContent | null | undefined>();
+    .toEqualTypeOf<PopoverContent | { render: () => RenderEmptyContent } | null | undefined>();
   expectTypeOf<ComponentProps<typeof Popconfirm>['title']>()
     .toEqualTypeOf<Exclude<PopoverContent, boolean>>();
   expectTypeOf<ComponentProps<typeof Popconfirm>['description']>()
