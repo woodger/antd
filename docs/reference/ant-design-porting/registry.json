@@ -3607,7 +3607,7 @@
             "tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json",
             "tests/browser/fixtures/ant-design-dropdown-owned-popup-capture.mjs"
           ],
-          "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 26 states across five profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. The profiles cover immediate and delayed leave, a rejected close, a shared shadow root, selection, and focus."
+          "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 45 states across eleven profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. On return to the trigger, a zero-delay departure requests closing before entry requests opening. A rejected close retains the panel and receives just the close request. A delayed enter leaves the panel closed until its deadline, and entry cancels a delayed close. The profiles include a shared shadow root and the corresponding departure from the main panel."
         },
         {
           "id": "placement-and-context",

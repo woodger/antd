@@ -126,6 +126,7 @@
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusPending: 'first' | 'last' | null = null;
   let hovered = false;
+  let returningFromPortal = false;
   const hoveredSurfaces = new Set<HTMLElement>();
   const nestedPopups = new Set<HTMLElement>();
   let menuFocused = $state(false);
@@ -731,10 +732,26 @@
   }
 
   function handleEnter(event: PointerEvent) {
+    returningFromPortal = false;
     if (isTriggerDisabled() || event.pointerType === 'touch') {
       return;
     }
 
+    enterTrigger(event);
+  }
+
+  function handleMouseReturn(event: MouseEvent) {
+    if (!returningFromPortal) {
+      return;
+    }
+
+    returningFromPortal = false;
+    if (!isTriggerDisabled()) {
+      enterTrigger(event);
+    }
+  }
+
+  function enterTrigger(event: MouseEvent) {
     hovered = true;
     dismissed = false;
     if (supports('hover')) {
@@ -837,11 +854,20 @@
     requestHoverClose();
   }
 
-  function handlePortaledHoverEnd(_event: MouseEvent, origin: Node) {
+  function handlePortaledHoverEnd(event: MouseEvent, origin: Node) {
     // The panel and registered submenus already report pointer leave on their own surfaces.
-    if (!ownsMenuTarget(origin)) {
-      requestHoverClose();
+    if (ownsMenuTarget(origin)) {
+      return;
     }
+
+    const destination = event.relatedTarget;
+    if (destination instanceof Node && host?.contains(destination)) {
+      // The trigger's pointerenter precedes mouseout. Its mouseenter follows the leave request.
+      returningFromPortal = true;
+      hovered = false;
+    }
+
+    requestHoverClose();
   }
 
   function ownsNestedTarget(target: Node) {
@@ -1112,7 +1138,14 @@
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}
   scope={`dropdown-prefix:${componentPrefix}:${rootPrefix}${menu?.prefixCls ? `:${menuPrefix}` : ''}`} />{/if}{#if triggerIconCss}<ThemeScopeStyle css={triggerIconCss}
   scope={`dropdown-trigger-icon:${componentPrefix}:${rootPrefix}:${iconPrefix}`} />{/if}{#if mounted && motionCss}<ThemeScopeStyle css={motionCss}
-  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation" class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu} onkeydown={handleTriggerKeydown}>{@render children()}</span>
+  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span
+  data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix}
+  data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix}
+  data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation"
+  class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter}
+  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} ontouchstart={handleTouchStart}
+  onclick={handleClick} oncontextmenucapture={handleContextMenu}
+  onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}

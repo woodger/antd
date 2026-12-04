@@ -51,7 +51,7 @@ async function mount(page, scripts, profile) {
       const dropdown = {
         open, trigger: [profile.action], popupRender, destroyOnHidden: true,
         getPopupContainer: profile.sharedShadow ? getPortal : undefined,
-        mouseEnterDelay: 0, mouseLeaveDelay: profile.leaveDelay,
+        mouseEnterDelay: profile.enterDelay ?? 0, mouseLeaveDelay: profile.leaveDelay,
         onOpenChange: handleOpenChange, classNames: { root: 'owned-dropdown' }
       };
       return element(antd.ConfigProvider, { theme: { token: { motion: false } } },

@@ -69,6 +69,24 @@ async function moveThroughPortal(page: Page, option: Locator, profile: DropdownO
   return states;
 }
 
+/** Separates the popup departure from trigger entry and any delayed reopening. */
+async function returnToTrigger(page: Page, option: Locator, profile: DropdownOwnedPopupCase) {
+  const states = [await snapshot(page, 'open')];
+  if (profile.returnFrom === 'child') {
+    await option.hover();
+    states.push(await snapshot(page, 'child', profile.leaveDelay));
+  }
+
+  await page.locator('#owned-trigger').hover();
+  states.push(await snapshot(page, 'trigger'));
+  const delay = profile.enterDelay ?? profile.leaveDelay;
+  if (delay > 0) {
+    states.push(await snapshot(page, 'after-delay', delay));
+  }
+
+  return states;
+}
+
 /** Selects a portaled option before pressing a genuinely outside control. */
 async function selectInPortal(page: Page, option: Locator) {
   const states = [await snapshot(page, 'open')];
@@ -115,6 +133,10 @@ export async function observeDropdownOwnedPopup(page: Page, profile: DropdownOwn
     throw new Error('Expected the Select to use a separate portal');
   }
 
-  return profile.action === 'hover'
-    ? moveThroughPortal(page, option, profile) : selectInPortal(page, option);
+  if (profile.returnFrom) {
+    return returnToTrigger(page, option, profile);
+  }
+
+  return profile.action === 'hover' ? moveThroughPortal(page, option, profile)
+    : selectInPortal(page, option);
 }

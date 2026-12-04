@@ -123,6 +123,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Let Card tabs inherit their provider size when `tabProps.size` is explicitly undefined.
 - Keep Tabs More open while hovering an owned popup in a separate portal.
 - Keep Dropdown open while hovering or selecting from an owned popup in a separate portal.
+- Deliver Dropdown hover leave and entry in order when returning from a child portal to the trigger.
 - Preserve the current focus when selecting an option from an externally opened Select.
 - Honor controlled visibility when a Tooltip, Popover, or Popconfirm owner declines a request.
 - Keep separate Tooltip, Popover, and Popconfirm panels open while using their portaled child popups.

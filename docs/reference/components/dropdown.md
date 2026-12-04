@@ -102,6 +102,10 @@ An owned popup, such as a Select list opened from `popupRender`,
 belongs to Dropdown's hover and click area even in a separate portal.
 Hover dismissal starts when the pointer leaves the panel and its
 owned popups. This also works when both surfaces share a shadow root.
+Returning from the child portal to the trigger applies the leave request
+before trigger entry. A zero leave delay requests closing immediately.
+If the owner closes the popup, trigger entry can reopen it after
+`mouseEnterDelay`. Trigger entry cancels a pending delayed close.
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
 `contextMenu` opens the menu on right-click or a keyboard context

@@ -46,7 +46,8 @@
     <div style="margin-top:160px">
       <Dropdown {open} trigger={[profile.action]} popupRender={popupPanel} destroyOnHidden
         getPopupContainer={profile.sharedShadow ? getPortal : undefined}
-        mouseEnterDelay={0} mouseLeaveDelay={profile.leaveDelay} onOpenChange={handleOpenChange}
+        mouseEnterDelay={profile.enterDelay ?? 0} mouseLeaveDelay={profile.leaveDelay}
+        onOpenChange={handleOpenChange}
         classNames={{ root: 'owned-dropdown' }}>
         <button type="button" id="owned-trigger">Open Dropdown</button>
       </Dropdown>

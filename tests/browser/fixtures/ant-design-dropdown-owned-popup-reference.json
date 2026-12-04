@@ -272,6 +272,216 @@
         ]
       }
     ],
+    "return-from-child": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "return-from-child-with-enter-delay": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": false,
+        "childVisible": false,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "after-delay",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "return-from-child-with-leave-delay": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "after-delay",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      }
+    ],
+    "return-from-child-with-rejection": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "return-from-child-in-shadow": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "return-from-parent-panel": [
+      {
+        "step": "open",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": []
+      },
+      {
+        "step": "trigger",
+        "parentVisible": true,
+        "childVisible": true,
+        "value": "a",
+        "focus": "BODY",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      }
+    ],
     "select-click": [
       {
         "step": "open",
