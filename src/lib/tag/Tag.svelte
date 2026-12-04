@@ -14,6 +14,8 @@
   import { connectWaveLink } from '../wave/wave.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
   import CloseOutlined from '../icon/CloseOutlined.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
   import TagIcon from './TagIcon.svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -59,6 +61,7 @@
   let blocked = $derived(disabled ?? config.componentDisabled);
   let close = $derived(getTagClose(props, config.tag));
   let showClose = $derived(close.visible);
+  let styledContent = $derived(Boolean(icon) && hasContentSlot(children));
   const owned = new Set([
     'children', 'icon', 'closeIcon', 'closable', 'closeLabel', 'disabled', 'onClose',
     'onClick', 'onclick', 'id', 'dir', 'role', 'href', 'target', 'aria-label',
@@ -138,7 +141,7 @@
 
   function contentStyles(node: HTMLSpanElement) {
     const update = connectTagStyle(node);
-    $effect(() => update(icon ? [contextStyles.content, localStyles.content] : []));
+    $effect(() => update(styledContent ? [contextStyles.content, localStyles.content] : []));
   }
 
   function closeStyles(node: HTMLButtonElement) {
@@ -334,11 +337,11 @@
     style={untrack(() => iconStyle)}
     attach={iconStyles}
   />{/if}<span
-    class={['ant-tag-content', icon && contextClasses.content, icon && localClasses.content]}
-    style={untrack(() => icon ? contentStyle : undefined)}
+    class={['ant-tag-content', styledContent && contextClasses.content, styledContent && localClasses.content]}
+    style={untrack(() => styledContent ? contentStyle : undefined)}
     {@attach contentStyles}
     id={contentId}
-  >{@render children()}</span>
+  ><RenderContent value={children} /></span>
   {#if showClose}<button
     {...close.attributes}
     type="button"
@@ -355,7 +358,8 @@
     aria-disabled={'aria-disabled' in close.attributes
       ? close.attributes['aria-disabled'] : blocked || undefined}
     {@attach connectClose}
-  ><span aria-hidden="true" inert>{#if typeof close.icon === 'function'}{@render close.icon()}{:else if close.icon === undefined}<CloseOutlined />{:else if typeof close.icon !== 'boolean'}{close.icon ?? ''}{/if}</span></button>{/if}
+  ><span aria-hidden="true" inert>{#if close.icon === undefined}<CloseOutlined />
+    {:else}<RenderContent value={close.icon} />{/if}</span></button>{/if}
 {/snippet}
 
 <!-- Explicit a and span branches keep the SSR root in place during hydration and preserve focus. -->

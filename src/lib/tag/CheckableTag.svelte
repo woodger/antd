@@ -8,6 +8,7 @@
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import TagIcon from './TagIcon.svelte';
   import type { CheckableTagProps } from './tag.types';
 
@@ -136,5 +137,5 @@
   onclick={handleClick}
   onkeydown={handleKeyDown}
 >
-  {#if icon}<TagIcon {icon} />{/if}<span class="ant-tag-content">{@render children()}</span>
+  <TagIcon {icon} /><span class="ant-tag-content"><RenderContent value={children} /></span>
 </button>

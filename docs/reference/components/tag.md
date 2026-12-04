@@ -19,10 +19,9 @@
 </ConfigProvider>
 ```
 
-Tag shows a label with a required `children` Snippet. `icon` and a
-custom `closeIcon` accept Snippets. `closeIcon` also accepts text and
-numbers. Keep contents to short phrasing markup without nested
-controls other than a link. Icons are decorative, `aria-hidden`,
+Tag accepts text, numbers, snippets, and nested arrays in `children`,
+`icon`, and `closeIcon`. `children` is optional. Use short phrasing
+markup and links inside the tag. Icons are decorative, `aria-hidden`,
 and `inert`. With no nonempty `href`, the root is a `span` and
 adds no Tab stop or live region. `aria-label` or `aria-labelledby`
 gives the `span` a group role. A supplied `role` takes precedence.
@@ -81,18 +80,19 @@ local `styles.root`, and local `style`. `rootClassName` supplements
 `class`. Shorthand and longhand updates follow upstream style
 diffing. CSS strings preserve native `!important` precedence.
 
-Icon classes and styles apply to the Snippet's existing decorative
-wrapper. The close slot applies to the native button. As upstream,
-the content semantic slot applies when an icon is present. The
-existing internal content wrapper and description for the close
+Icon classes and styles apply to the decorative wrapper. The close
+slot applies to the native button. A truthy `icon` and supplied label
+enable the content semantic slot. An empty icon array enables that slot
+with zero icon gap. The existing internal content wrapper and description for the close
 button are retained. CheckableTag reads only context `class` and
 `style`, with local `style` taking precedence. Tag semantic settings
 and variant do not apply to CheckableTag.
 
 The close button is hidden without local or context close settings.
-`closeIcon=true` selects the default close Icon. Text, numbers, and
-Snippets replace its graphic inside the same native button. An
-empty string and 0 keep the control. Omitted props inherit context.
+`closeIcon=true` selects the default graphic. Text, numbers, snippets,
+and nested arrays supply custom graphics inside the same native button.
+An empty string, an empty array, and `0` keep the control.
+Omitted props inherit context.
 `closable=false` hides the button regardless of icon. `closeIcon=false`
 or `null` hides it unless `closable` is enabled. Explicit
 `closable=true` retains the inherited or default icon.
@@ -128,8 +128,9 @@ one. Hiding `closeIcon` also restores focus. Explicit focus chosen
 by the owner is preserved. Closing produces no additional
 announcement.
 
-Use `Tag.CheckableTag` or import `CheckableTag` directly. It requires `children`
-and accepts a decorative icon. It uses a native `type=button` button with
+Use `Tag.CheckableTag` or import `CheckableTag` directly. `children` and
+`icon` accept the same composed content as Tag. A numeric `0` also renders
+in the CheckableTag icon. It uses a native `type=button` button with
 `aria-pressed`. It does not act as a form field. `checked` defaults
 to `false` and is fully owner-controlled. `onChange` reports
 `!checked`. The owner sets the value, and there is no
@@ -157,8 +158,10 @@ FormData fields or automatic FormItem integration.
 Use `Tag.CheckableTagGroup` or import `CheckableTagGroup` directly. `TagType`
 describes the `Tag` component value with both members. `options` accepts
 strings, numbers, or records with `value`, `label`, `className`, and `style`.
-`label` also accepts a Snippet. Values preserve type and must be unique stable
-keys. Without options, the group is empty regardless of children.
+Each `label` accepts text, numbers, snippets, or nested arrays. Values
+preserve type and must be unique stable keys. Without options, the group
+is empty regardless of children.
+[React measurements](../../../tests/reference/ant-design-tag-rich-content-reference.json)
 
 ```svelte
 <script lang="ts">

@@ -26324,6 +26324,26 @@
           "note": "Single/multiple, controlled/defaultValue и переход к undefined по useControlledState 1.14.0, строгие типы значений, off-list values, порядок добавления/удаления и callbacks. Primitive/object options, Snippet labels, option className/style, root/item semantic objects/functions и приоритет context/local/option styles. Общий Tag context и исходный raw disabled, native div ref, ARIA/data filter, RTL и token gap. 34 сценария официальной UMD-сборки описывают начальные состояния и обновления. Существующие native CheckableTag button/aria-pressed, Enter, disabled, focus recovery и отсутствие FormData сохраняются; это не идентичный React DOM. Локальный prefixCls описан отдельно; дочерние CheckableTag сохраняют стандартный prefix, как upstream."
         },
         {
+          "id": "structured-content",
+          "title": "Composed labels and icons across the Tag family",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tag/tag.types.ts",
+            "src/lib/tag/Tag.svelte",
+            "src/lib/tag/TagIcon.svelte",
+            "src/lib/tag/CheckableTag.svelte",
+            "src/lib/tag/CheckableTagGroup.svelte",
+            "tests/browser/fixtures/ant-design-tag-rich-content-capture.mjs",
+            "tests/reference/ant-design-tag-rich-content-reference.json",
+            "tests/browser/tag/tag-rich-content.spec.ts",
+            "tests/browser/tag/tag-hydration.spec.ts",
+            "tests/package/tag/tag-rich-content.ssr.test.ts",
+            "docs/reference/components/tag.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover nested Tag and CheckableTag children and icons, CheckableTagGroup labels, local and inherited close graphics, and the zero and empty-array boundaries. The two LTR/RTL profiles include Space selection, a vetoed keyboard close, live content updates and group reordering, and an accepted close. The comparison retains equivalent text, ordered authored elements, slot presence, close naming and focus, node identity and callback order. SSR renders composed markup and strict hydration keeps the authored nodes and focused close control."
+        },
+        {
           "id": "native-boundaries",
           "title": "Preserved native controls, DOM, and snippet boundaries",
           "state": "partial",
@@ -26341,7 +26361,7 @@
             "tests/browser/tag/tag-prefix.spec.ts",
             "tests/browser/tag/tag-hydration.spec.ts"
           ],
-          "note": "Сохраняются согласованные адаптации: закрытие и выбор через native buttons, aria-pressed и Enter у CheckableTag, native disabled и курсор not-allowed; closeLabel/description имеют описанный приоритет. Закрытие удаляет DOM; wrapping, hit target, focus recovery и декоративные inert Snippet wrappers остаются прежними. Сохраняются private classes и default class при отсутствии color. Произвольный ReactNode и cloneElement не воспроизводятся буквально: icon/children/closeIcon используют описанные scalar/Snippet формы. Публичный Svelte API сохраняется; полное совпадение React DOM не заявляется."
+          "note": "Сохраняются согласованные адаптации: закрытие и выбор через native buttons, aria-pressed и Enter у CheckableTag, native disabled и курсор not-allowed; closeLabel/description имеют описанный приоритет. Закрытие удаляет DOM; wrapping, hit target, focus recovery и декоративные inert wrappers остаются прежними. Сохраняются private classes и default class при отсутствии color. Составные icon, children, closeIcon и подписи группы используют Svelte snippets и вложенные значения согласно structured-content. Публичный Svelte API сохраняется; полное совпадение React DOM не заявляется."
         },
         {
           "id": "global-prefix-cls",
