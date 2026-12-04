@@ -18,8 +18,9 @@ export type SelectStyle = CSSStyle;
 export type SelectPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 export type SelectPopupContent = string | number | boolean | null | undefined
   | Snippet<[origin: Snippet]> | readonly SelectPopupContent[];
-/** Pure producer is also called when closed popup; nullish result does not replace the menu. */
+/** Produces popup content, including while closed. A nullish result leaves the popup empty. */
 export type SelectPopupRender = (originMenu: Snippet) => SelectPopupContent;
+export type SelectPopupOverride = Snippet<[originMenu: Snippet]> | { render: SelectPopupRender; };
 type SelectControlSlots<Content> = Partial<Record<
   'root' | 'prefix' | 'suffix' | 'input' | 'placeholder' | 'content'
   | 'item' | 'itemContent' | 'itemRemove' | 'clear', Content

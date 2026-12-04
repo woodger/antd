@@ -7127,6 +7127,24 @@
           "note": "React 6.6.8 and Svelte call the producer at each matching path, including closed SSR, with original options, the popup prefix, and mapped key. An unsorted limit stops traversal. A sorted search prepares all matching labels before sorting and slicing. Zero and nested markup reach the row, string results supply its title, and an empty option renderer retains keyboard selection and the original change payload. The existing Snippet contract keeps originNode separate from the raw option."
         },
         {
+          "id": "popup-render-producer",
+          "title": "Value-producing popup renderer and retained menu content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-popup-render.engine.ts",
+            "src/lib/select/SelectPopupContent.svelte",
+            "tests/browser/fixtures/ant-design-path-popup-producer-capture.mjs",
+            "tests/reference/ant-design-path-popup-producer-reference.json",
+            "tests/browser/popup/path-popup-producer.spec.ts",
+            "tests/package/popup/path-popup-producer.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover closed producer calls, rich composition with a live menu, draft and DOM retention, scalar and empty replacement, restoring the origin, and keyboard selection with the original menu present. The descriptor caches the accepted result while closed. The authored Snippet keeps its live-update contract. Native initially open SSR outputs the established hidden popup and strict hydration preserves its editor and draft."
+        },
+        {
           "id": "component-input",
           "title": "Replacement editor inside the Cascader control",
           "state": "supported",
@@ -7550,7 +7568,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
-            "src/lib/cascader/CascaderPopupContent.svelte",
+            "src/lib/select/SelectPopupContentBody.svelte",
             "src/lib/form/form-feedback-context.ts",
             "src/lib/form/FormFeedbackIcon.svelte",
             "docs/reference/components/cascader.md",
@@ -11644,7 +11662,7 @@
             "src/lib/form/form-status.engine.ts",
             "src/lib/form/form-status.engine.test.ts",
             "src/lib/tree-select/TreeSelectControl.svelte",
-            "src/lib/tree-select/TreeSelectPopupContent.svelte",
+            "src/lib/select/SelectPopupContentBody.svelte",
             "src/lib/input/InputOTP.svelte",
             "tests/browser/fixtures/form-feedback-cases.ts",
             "tests/browser/fixtures/FormFeedbackCase.svelte",
@@ -11679,7 +11697,7 @@
             "src/lib/space/SpaceCompact.svelte",
             "src/lib/feedback.dom.ts",
             "src/lib/cascader/CascaderCore.svelte",
-            "src/lib/cascader/CascaderPopupContent.svelte",
+            "src/lib/select/SelectPopupContentBody.svelte",
             "src/lib/auto-complete/AutoComplete.svelte",
             "src/lib/mentions/Mentions.svelte",
             "src/lib/transfer/Transfer.svelte",
@@ -17903,7 +17921,7 @@
         "tests/browser/fixtures/tree-select-labels-hydration.server.ts",
         "tests/browser/fixtures/tree-select-labels-hydration.html",
         "tests/package/tree-select/tree-select-labels.ssr.test.ts",
-        "src/lib/tree-select/TreeSelectPopupContent.svelte",
+        "src/lib/select/SelectPopupContentBody.svelte",
         "src/lib/RenderContent.svelte",
         "tests/browser/fixtures/tree-select-surface-cases.ts",
         "tests/browser/fixtures/TreeSelectSurfaceFixtures.svelte",
@@ -18582,15 +18600,21 @@
           "evidence": [
             "src/lib/tree-select/TreeSelect.svelte",
             "src/lib/tree-select/TreeSelectControl.svelte",
-            "src/lib/tree-select/TreeSelectPopupContent.svelte",
+            "src/lib/select/SelectPopupContentBody.svelte",
+            "src/lib/select/SelectPopupContent.svelte",
+            "src/lib/select/select-popup-render.engine.ts",
             "tests/browser/fixtures/ant-design-tree-select-surface-reference.json",
             "tests/browser/fixtures/ant-design-tree-select-surface-ssr-reference.json",
             "tests/browser/tree-select/tree-select-surface.spec.ts",
             "tests/browser/tree-select/tree-select-surface-hydration.spec.ts",
             "tests/package/tree-select/tree-select-surface.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-path-popup-producer-capture.mjs",
+            "tests/reference/ant-design-path-popup-producer-reference.json",
+            "tests/browser/popup/path-popup-producer.spec.ts",
+            "tests/package/popup/path-popup-producer.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Snippet<[Snippet]> оборачивает или заменяет origin menu с Tree/empty. Popup сохраняет DOM и черновики между открытиями, getPopupContainer получает owner, origin удерживает фокус редактора. Клик по фону сохраняет открытую панель и поиск. Custom fields получают фокус с изоляцией binding, visual status и Compact текущего поля. При замене меню обновляются ARIA references. Source SSR откладывает portal до клиента. Native сохраняет скрытый initial-open shell и гидратирует его на месте до переноса в контейнер."
+          "note": "A Snippet or a value producer can wrap or replace the tree or empty view. The producer runs while closed and its accepted result retains the DOM and drafts until reopen. The legacy Snippet stays live. Authored controls can gain focus with field binding, status, and Compact isolated. The original menu keeps editor focus, and replacing it updates ARIA targets. Keyboard selection requires the tree. getPopupContainer receives the owner. React SSR runs the producer and postpones the portal. Svelte hydrates its existing, initially open server popup before positioning it."
         },
         {
           "id": "source-empty-popup-escape",
@@ -18724,7 +18748,7 @@
             "src/lib/form/form-status.engine.ts",
             "src/lib/form/form-status.engine.test.ts",
             "src/lib/tree-select/TreeSelectControl.svelte",
-            "src/lib/tree-select/TreeSelectPopupContent.svelte",
+            "src/lib/select/SelectPopupContentBody.svelte",
             "src/lib/input/InputOTP.svelte",
             "tests/browser/fixtures/form-feedback-cases.ts",
             "tests/browser/fixtures/FormFeedbackCase.svelte",

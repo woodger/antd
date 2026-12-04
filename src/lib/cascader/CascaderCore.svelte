@@ -53,7 +53,8 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
-  import CascaderPopupContent from './CascaderPopupContent.svelte';
+  import SelectPopupContent from '../select/SelectPopupContent.svelte';
+  import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
@@ -328,6 +329,11 @@
   });
   let popupVisible = $derived(!panel && visible);
   let mounted = $state(untrack(() => defaultOpen || open === true));
+  let popupView = $derived({
+    mounted,
+    active: popupVisible,
+    ...resolveSelectPopupOverride(popupRender, menus)
+  });
   let shown = $state(false);
   let focused = $state(false);
   let suffixMounted = $state(false);
@@ -1914,7 +1920,7 @@
     {/if}
   </div>
   <NoCompactStyle>
-    {#if mounted}
+    {#if popupView.mounted}
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
@@ -1935,8 +1941,8 @@
         {@attach popupMotion.attach}
         {@attach portal}
         onfocusout={blurWithin}>
-        {#if popupRender}<CascaderPopupContent {popupRender} menu={menus} />
-        {:else}{@render menus()}{/if}
+        <SelectPopupContent value={popupView.value} origin={menus} active={popupView.active}
+          isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
       </div>
     {/if}
   </NoCompactStyle>

@@ -341,10 +341,14 @@ requests a close. `removeIcon` changes a regular tag's
 remove content, and `null` uses `×`. `tagRender` supplies the entire
 custom content.
 
-`popupRender` accepts `Snippet<[Snippet]>`. Call
-`{@render menu()}` within your Snippet to keep the tree or empty
-state in the panel. Nested fields can receive focus. Clicking the
-background of authored content keeps the panel and query. In multiple mode,
+`popupRender` accepts a Snippet receiving the original menu or a descriptor
+with `render(menu)`. Call `{@render menu()}` within a Snippet to keep
+the tree or empty state. A producer can return the original menu, a
+Snippet receiving it, a scalar, or a nested array. Empty results
+create a panel with no menu. The producer runs while closed, including
+on the server. A new result takes effect when the popup opens again.
+Nested fields can receive focus. Clicking the background of authored
+content keeps the panel and query. In multiple mode,
 moving focus into a control inside the popup clears uncontrolled search.
 The panel boundary clears outer FormItem binding and status and Space.Compact context.
 Content mounts on first open and retains state between openings.
@@ -358,7 +362,9 @@ keeps an empty panel open after Escape and creates the open panel
 DOM on the client. The separate Form.Item feedback icon remains
 part of the Form port. [UMD reference](../../../tests/browser/fixtures/ant-design-tree-select-surface-reference.json) · [Upstream SSR](../../../tests/browser/fixtures/ant-design-tree-select-surface-ssr-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-surface.spec.ts) · [SSR tests](../../../tests/package/tree-select/tree-select-surface.ssr.test.ts) ·
-[Hydration](../../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts)
+[Hydration](../../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts) ·
+[Popup producer measurements](../../../tests/reference/ant-design-path-popup-producer-reference.json) ·
+[Popup producer browser checks](../../../tests/browser/popup/path-popup-producer.spec.ts)
 
 `classNames` and `styles` accept a slot object or function with
 `TreeSelectSemanticInfo<ValueType, Data>`. `info.props` contains

@@ -57,6 +57,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Accept content-producing option renderers in Select and AutoComplete.
 - Accept content-producing option renderers in Cascader and CascaderPanel, and selected path renderers in Cascader.
 - Resolve Cascader search result producers before sorting and limiting the results.
+- Accept content-producing popup renderers in Cascader and TreeSelect.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.

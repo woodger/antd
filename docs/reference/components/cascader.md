@@ -160,6 +160,16 @@ query, Left and Right preserve native caret and selection behavior.
 When custom popup content replaces the menu, navigation and selection
 wait for the original menu to mount. The built-in editor exposes menu
 relationships while their targets exist.
+
+`popupRender` accepts a Snippet receiving the original menu or a descriptor
+with `render(menu)`. The producer can return the original menu, a Snippet
+receiving it, a scalar, or a nested array. A return of `0` is visible.
+An empty return leaves the popup open with no menu. The producer runs
+while closed, including on the server. On reopen, the popup adopts a new
+producer result. Retained editor DOM keeps its native value meanwhile.
+[React measurements](../../../tests/reference/ant-design-path-popup-producer-reference.json) ·
+[Browser and hydration](../../../tests/browser/popup/path-popup-producer.spec.ts)
+
 The search field retains line height and text color after hiding the
 selected label. Typing again preserves the selected path. In multiple
 mode, Backspace also removes the last removable tag. Clear is a native

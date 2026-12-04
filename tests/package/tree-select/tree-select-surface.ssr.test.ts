@@ -1,7 +1,9 @@
 import { render } from 'svelte/server';
 import type { Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import type { TreeSelectAllowClear, TreeSelectProps, TreeSelectSuffix, TreeSelectSuffixInfo } from '@woodger/antd';
+import type {
+  SelectPopupRender, TreeSelectAllowClear, TreeSelectProps, TreeSelectSuffix, TreeSelectSuffixInfo
+} from '@woodger/antd';
 import registry from '../../porting-registry';
 import browser from '../../browser/fixtures/ant-design-tree-select-surface-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-select-surface-ssr-reference.json';
@@ -30,7 +32,9 @@ function slots(html: string, tag: 'div' | 'button', name: string) {
 
 describe('TreeSelect control slots and custom popup on the server', () => {
   it('exports the current slot types and pins both independent Source captures', () => {
-    expectTypeOf<TreeSelectProps['popupRender']>().toEqualTypeOf<Snippet<[Snippet]> | undefined>();
+    expectTypeOf<TreeSelectProps['popupRender']>().toEqualTypeOf<
+      Snippet<[Snippet]> | { render: SelectPopupRender; } | undefined
+    >();
     expectTypeOf<TreeSelectProps['allowClear']>().toEqualTypeOf<boolean | TreeSelectAllowClear | undefined>();
     expectTypeOf<TreeSelectProps['suffix']>().toEqualTypeOf<TreeSelectSuffix>();
     expectTypeOf<Snippet<[TreeSelectSuffixInfo]>>().toExtend<TreeSelectSuffix>();

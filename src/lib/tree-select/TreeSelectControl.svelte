@@ -35,7 +35,8 @@
   import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
   import { createTreeSelectLabelCache } from './tree-select-labels';
   import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
-  import TreeSelectPopupContent from './TreeSelectPopupContent.svelte';
+  import SelectPopupContent from '../select/SelectPopupContent.svelte';
+  import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
@@ -340,6 +341,11 @@
       : treeTitleRender || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
+  let popupView = $derived({
+    mounted,
+    active: visible,
+    ...resolveSelectPopupOverride(popupRender, menu)
+  });
   let shown = $state(false);
   let focused = $state(false);
   let editorFocused = $state(false);
@@ -1842,6 +1848,25 @@
 {#snippet panelLeafIcon(node: TreeEventNode)}
   <TreeTitle value={leafIcon} {node} />
 {/snippet}
+{#snippet menu()}
+  <div class="popup-body" role="presentation" bind:this={menuElement}
+    onpointerdown={customPopup && !onMouseDown ? event => {
+      if (preserveEditorFocus(event)) event.preventDefault();
+    } : undefined}>
+    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
+      height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
+      classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
+      styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
+      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
+        active = key;
+      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
+      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
+    {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
+      {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
+      <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />
+    </div>{/if}
+  </div>
+{/snippet}
 {#snippet controlPlaceholder()}
   <div class={['placeholder', `${prefix}-placeholder`, classes.placeholder]}
     style={serializeInlineStyleLayers([placeholderQuery ? 'visibility:hidden' : undefined, css.placeholder])}
@@ -2029,7 +2054,7 @@
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
   {/if}
-</div>{/if}<NoCompactStyle>{#if mounted}
+</div>{/if}<NoCompactStyle>{#if popupView.mounted}
 {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-tree-select-motion
@@ -2048,24 +2073,6 @@
   {@attach popupMotion.attach}
   {@attach portal}
   onfocusout={blurWithin}>
-  {#snippet menu()}
-  <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup && !onMouseDown ? event => {
-      if (preserveEditorFocus(event)) event.preventDefault();
-    } : undefined}>
-    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
-      height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
-      classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
-      styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
-      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
-        active = key;
-      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
-      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
-    {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
-      {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
-      <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />
-    </div>{/if}
-  </div>
-  {/snippet}
-  {#if popupRender}<TreeSelectPopupContent {popupRender} {menu} />{:else}{@render menu()}{/if}
+  <SelectPopupContent value={popupView.value} origin={menu} active={popupView.active}
+    isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
 </div>{/if}</NoCompactStyle>
