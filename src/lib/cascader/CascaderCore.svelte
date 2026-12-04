@@ -381,6 +381,7 @@
   });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
+  let menuElement = $state<HTMLDivElement>();
   let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   let alignedPopupPlacement = $state<string>();
   const alignment: {
@@ -440,7 +441,8 @@
       }
     }
   });
-  let activeId = $derived(activeRow && optionId(activeRow));
+  let popupMenuId = $derived(!popupRender || menuElement ? listId : undefined);
+  let activeId = $derived(activeRow && popupMenuId ? optionId(activeRow) : undefined);
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
   let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
@@ -1070,7 +1072,7 @@
       ...aria, id: controlId, type: 'text', role: attributes.role ?? 'combobox',
       class: [`${selectPrefix}-input`, classes.input].filter(Boolean).join(' '),
       style: inputStyle.text,
-      'aria-haspopup': 'menu', 'aria-controls': visible ? listId : undefined,
+      'aria-haspopup': 'menu', 'aria-controls': visible ? popupMenuId : undefined,
       'aria-expanded': visible, 'aria-activedescendant': visible ? activeId : undefined,
       'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined,
@@ -1444,12 +1446,14 @@
       return;
     }
 
+    // A replaced popup has no menu to dispatch navigation or selection to.
+    const menuMounted = menuElement?.isConnected;
     if (key === 'Enter' || key === ' ' && !canSearch) {
       event.preventDefault();
       if (!visible) {
         requestOpen(true);
       }
-      else if (wasOpen && (key === 'Enter' || panel) && !enterHeld) {
+      else if (wasOpen && (key === 'Enter' || panel) && !enterHeld && menuMounted) {
         if (activeRow) selectRow(activeRow, true);
       }
       if (key === 'Enter') enterHeld = true;
@@ -1466,7 +1470,7 @@
       if (!visible && key !== 'Backspace' && !editingSearch) {
         requestOpen(true);
       }
-      else if (visible) {
+      else if (visible && menuMounted) {
         navigateOpenColumns(key);
       }
     }
@@ -1692,6 +1696,7 @@
 {/snippet}
 {#snippet menus()}
   <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} {searchCursor}
+    bind:nativeElement={menuElement}
     searchRender={typeof searchConfig.render === 'function' ? searchConfig.render : undefined}
     {optionId} {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
     multiple={isMultiple} disabled={blocked} hover={expandTrigger === 'hover'} {rtl}
@@ -1869,7 +1874,7 @@
           {#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />
           {:else}<input bind:this={defaultEditor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
             data-ant-path-choice-input class={[`${selectPrefix}-input`, classes.input]} style={css.input}
-            aria-haspopup="menu" aria-controls={visible ? listId : undefined}
+            aria-haspopup="menu" aria-controls={visible ? popupMenuId : undefined}
             aria-expanded={visible} aria-activedescendant={visible ? activeId : undefined}
             aria-autocomplete={canSearch ? 'list' : 'none'}
             aria-label={attributes['aria-label']} aria-labelledby={attributes['aria-labelledby']}

@@ -53,7 +53,8 @@
   {:else if field === 'auto-complete'}
     <AutoComplete {...shared} options={contentOptions} virtual={false} popupRender={() => content} />
   {:else if field === 'cascader'}
-    <Cascader {...shared} options={contentOptions} popupRender={content} multiple={profile === 'multiple-button'} />
+    <Cascader {...shared} options={contentOptions} popupRender={content}
+      multiple={profile === 'multiple-button'} onChange={value => events.push(['change', value])} />
   {:else}
     <Tree {...shared} treeData={contentTree} virtual={false} popupRender={content}
       multiple={profile === 'multiple-button'}

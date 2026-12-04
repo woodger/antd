@@ -157,6 +157,9 @@ retains focus on selection. Up and Down move through enabled rows.
 Left and Right move between columns and swap in RTL. Backspace returns
 to the parent, Enter selects, and Escape closes. With a nonempty
 query, Left and Right preserve native caret and selection behavior.
+When custom popup content replaces the menu, navigation and selection
+wait for the original menu to mount. The built-in editor exposes menu
+relationships while their targets exist.
 The search field retains line height and text color after hiding the
 selected label. Typing again preserves the selected path. In multiple
 mode, Backspace also removes the last removable tag. Clear is a native

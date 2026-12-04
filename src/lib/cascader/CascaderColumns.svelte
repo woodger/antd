@@ -33,6 +33,7 @@
     optionRender,
     optionId,
     id,
+    nativeElement: host = $bindable(),
     label,
     classes,
     styles,
@@ -64,6 +65,7 @@
     optionRender?: CascaderProps<OptionType>['optionRender'];
     optionId: (row: CascaderRow<OptionType>) => string;
     id: string;
+    nativeElement?: HTMLDivElement;
     label: string;
     classes: { list?: string; listItem?: string; };
     styles: { list?: string; listItem?: string; };
@@ -76,8 +78,6 @@
     onKeyUp: (event: KeyboardEvent) => void;
     onScroll?: CascaderProps['onPopupScroll'];
   } = $props();
-  let host = $state<HTMLDivElement>();
-
   $effect(() => {
     void active;
     void searchCursor;

@@ -2,7 +2,7 @@ import observation from '../../reference/ant-design-choice-popup-content-observa
   with { type: 'json' };
 import { expect, test } from '../test';
 import {
-  contentFields, contentProfiles, observePopupContent, type ContentField, type ContentProfile
+  contentFields, contentProfiles, observePopupContent, observeReplacementKeyboard, type ContentField, type ContentProfile
 } from './choice-popup-content-driver';
 
 test.use({
@@ -37,4 +37,18 @@ for (const profile of contentProfiles) {
 test.describe('touch', () => {
   test.use({ hasTouch: true });
   replay('touch-button');
+});
+
+test('Cascader keyboard actions require a rendered menu', async ({ page }) => {
+  await page.goto('/choice-popup-content.html?field=cascader&profile=replacement');
+
+  expect(await observeReplacementKeyboard(page)).toEqual(observation.keyboardReplacement);
+  const editor = page.getByRole('combobox');
+  expect(await editor.getAttribute('aria-controls')).toBeNull();
+  expect(await editor.getAttribute('aria-activedescendant')).toBeNull();
+
+  await editor.press('Escape');
+
+  await expect(editor).toHaveAttribute('aria-expanded', 'false');
+  await expect(editor).toBeFocused();
 });
