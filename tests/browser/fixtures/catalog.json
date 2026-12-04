@@ -2308,6 +2308,11 @@
     "root": "picker-alignment-fixture"
   },
   {
+    "id": "picker-document-scroll",
+    "module": "./PickerDocumentScrollFixtures.svelte",
+    "root": "picker-document-scroll-fixture"
+  },
+  {
     "id": "picker-popup-motion",
     "module": "./PickerPopupMotionFixtures.svelte",
     "root": "picker-motion-fixture"

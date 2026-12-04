@@ -81,6 +81,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   an inner listener changes the settings of an enclosing provider.
 - Select the Form finish callback after validation, and complete that notification
   when a provider changes or removes the form during delivery.
+- Keep date and time panel controls reachable by scrolling the document when
+  the panel is taller than the viewport.
 
 ## [0.1.5]
 

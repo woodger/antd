@@ -893,6 +893,16 @@ the panel also shifts inside the viewport when its size
 allows. Alignment respects scroll-container bounds and the
 panel stays in the browser's top layer.
 
+When a panel is taller than the viewport, the default portal or a container
+of `body` or `documentElement` uses document positioning. The page can scroll
+to its lower controls by wheel or keyboard focus, even when it had no
+scrollbar before opening. The extra scroll range lasts until the panel closes.
+With vertical adjustment enabled, a placement above the start of the document
+is shifted into the document. Ant Design 6.6.8 can flip the panel above that
+boundary at the bottom of a short page, clipping the upper controls.
+[React measurements](../../../tests/reference/ant-design-picker-document-scroll-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-document-scroll.spec.ts)
+
 If the map has an entry for current `placement`, new offsets
 apply on the next measurement, for example after field
 resize or scroll. Without an entry, updating `popupAlign`

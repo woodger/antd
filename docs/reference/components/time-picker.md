@@ -216,10 +216,11 @@ wrapper layers in both single and multiple mode. A named field submits the
 comma-separated formatted times. Clearing reports an empty calendar selection
 and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)
 
-React diagnostics and the full rc-trigger API remain outside the port.
-Date and time pickers share `popupAlign`, `builtinPlacements`,
-and `transitionName`. TimePicker and TimeRangePicker use the custom
-container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
+Date and time pickers share `popupAlign`, `builtinPlacements`, and
+`transitionName`. TimePicker and TimeRangePicker use the custom container for
+sizing, placement, and built-in slides. A panel taller than the viewport can
+scroll with the page in the default document portal.
+[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

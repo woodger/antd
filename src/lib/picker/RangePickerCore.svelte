@@ -2458,6 +2458,9 @@
     background:transparent;
     overflow:visible;
   }
+  [data-picker-popup]:where([data-picker-document-scroll]) {
+    position:var(--ant-overlay-position, absolute);
+  }
   [data-picker-clear] {
     padding:0;
     border:0;
